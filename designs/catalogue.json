@@ -5350,6 +5350,52 @@
    }
   },
   {
+   "template": "cliff-waterfall",
+   "title": "Waterfall to the Sea",
+   "description": "A slender waterfall leaps from a green cliff straight into the sea, until a gust blows it back up in a rainbow veil.",
+   "tags": [
+    "waterfall",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "summer-postcards",
+   "category": "nature",
+   "face_gif": "gallery/cliff-waterfall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "cliff-waterfall-art",
+    "title": "Waterfall to the Sea",
+    "description": "A slender waterfall leaps from a green cliff straight into the sea, until a gust blows it back up in a rainbow veil.",
+    "gif": "gallery/cliff-waterfall-art.gif"
+   }
+  },
+  {
+   "template": "island-windmills",
+   "title": "Island Windmills",
+   "description": "Three white windmills on a golden island hill wait above a blue sea until a breeze comes in and turns their sails.",
+   "tags": [
+    "windmill",
+    "island",
+    "pixelart"
+   ],
+   "collection": "summer-postcards",
+   "category": "nature",
+   "face_gif": "gallery/island-windmills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "island-windmills-art",
+    "title": "Island Windmills",
+    "description": "Three white windmills on a golden island hill wait above a blue sea until a breeze comes in and turns their sails.",
+    "gif": "gallery/island-windmills-art.gif"
+   }
+  },
+  {
    "template": "kart-race",
    "title": "Kart Race",
    "description": "Three go-karts race round a bend by the sea: two bump side by side, the drivers trade a look, and a striped blimp floats over the beach.",
@@ -5968,6 +6014,75 @@
     "title": "Midnight Alpenglow",
     "description": "At midnight the sun paints a vast mountain rose and gold above a tundra pond, and a loon's wake crosses the reflection.",
     "gif": "gallery/great-peak-art.gif"
+   }
+  },
+  {
+   "template": "orca-pod",
+   "title": "Orca Pod",
+   "description": "A pod of orcas rises and dives in step through a misty strait between dark spruce islands.",
+   "tags": [
+    "alaska",
+    "orca",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/orca-pod.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "orca-pod-art",
+    "title": "Orca Pod",
+    "description": "A pod of orcas rises and dives in step through a misty strait between dark spruce islands.",
+    "gif": "gallery/orca-pod-art.gif"
+   }
+  },
+  {
+   "template": "braided-river",
+   "title": "Braided River",
+   "description": "From a small plane, a silver river braids across its gravel valley as cloud shadows slide over the forest and the summer tundra.",
+   "tags": [
+    "alaska",
+    "river",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/braided-river.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "braided-river-art",
+    "title": "Braided River",
+    "description": "From a small plane, a silver river braids across its gravel valley as cloud shadows slide over the forest and the summer tundra.",
+    "gif": "gallery/braided-river-art.gif"
+   }
+  },
+  {
+   "template": "musk-oxen",
+   "title": "Musk Oxen",
+   "description": "Musk oxen stand shoulder to shoulder in blowing snow at low winter sun, long coats swinging, with a calf safe between them.",
+   "tags": [
+    "alaska",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/musk-oxen.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "musk-oxen-art",
+    "title": "Musk Oxen",
+    "description": "Musk oxen stand shoulder to shoulder in blowing snow at low winter sun, long coats swinging, with a calf safe between them.",
+    "gif": "gallery/musk-oxen-art.gif"
    }
   }
  ]
