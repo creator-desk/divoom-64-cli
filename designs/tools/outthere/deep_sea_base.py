@@ -340,7 +340,7 @@ def base(f, pl):
 SKIN, SKIN_B, SKIN_P = '#985834', '#F0B488', '#D89464'
 A_INK = {'h': '#2A1420', 'f': SKIN, 'e': '#1C0C14', 'j': '#1E8C8C', 'J': '#4CC4B4', 'a': '#1E8C8C', 'k': SKIN, 'p': '#E8A878', 'l': '#3A2C54', 's': '#2A1420'}
 B_INK = {'h': '#7A2C18', 'f': SKIN_B, 'e': '#3A1C20', 'j': '#B02C5C', 'J': '#E85C80', 'a': '#B02C5C', 'k': SKIN_B, 'l': '#2C4878', 's': '#2A1420'}
-P_INK = {'h': '#F0503C', 'H': '#FFF4E4', 'f': SKIN_P, 'e': '#2A1420', 'j': '#244C90', 'J': '#4C84CC', 'a': '#244C90', 'k': SKIN_P, 'l': '#4C3028', 's': '#2A1420', 'b': '#E84C3C', 'y': '#FFE070'}
+P_INK = {'h': '#8E62DC', 'H': '#FFF4E4', 'f': SKIN_P, 'e': '#2A1420', 'j': '#244C90', 'J': '#4C84CC', 'a': '#244C90', 'k': SKIN_P, 'l': '#4C3028', 's': '#2A1420', 'b': '#E84C3C', 'y': '#FFE070'}
 
 # drawn facing left, 10 rows; mirrored for facing right
 BODY = {'stand': ['.hhh.', 'hhhhh', 'ffehh', 'ffffh', '.JJj.', 'JJjja', 'JJjja', 'kJjjk', '.lll.', '.s.s.'],
@@ -404,7 +404,7 @@ def cake(f, pl, k):
 
 TANG = {'o': '#E0701C', 'y': '#FF9C24', 'h': '#FFC84C', 'd': '#A8481C', 'w': '#F8F4E4', 'v': '#B4BCC0', 'g': '#5A94A0', 'c': '#B4E4DC',
         'G': '#24506C', 'K': '#3C7C90', 'i': '#E4FFF4', 'L': '#FFFBE0', 'p': '#8CA8AC', 'q': '#4C6874',
-        'H': '#F0503C', 'B': '#FFF4E4', 'F': SKIN_P, 'e': '#2A1420', 'J': '#3C6CB8'}
+        'H': '#8E62DC', 'B': '#FFF4E4', 'F': SKIN_P, 'e': '#2A1420', 'J': '#3C6CB8'}
 SUB = ['......hhh........',
        '.....hyyyo.......',
        '....hhhhhhhhh....',
