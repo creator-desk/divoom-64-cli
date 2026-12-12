@@ -443,10 +443,10 @@ def swing(k):
 
     arm = {}
     if POINT <= e < COUNT:
-        arm.update(sk.thick([(45, 51), (39, 45)], '#F4F0F4', 2.6))
+        arm.update(sk.thick([(45, 51), (39, 45)], '#EE7A66', 2.6))
         arm.update({q: SKIN for q in [(38, 44), (39, 44), (38, 43), (37, 43), (39, 43), (36, 42), (35, 41)]})
     elif COUNT <= e < DOWN:
-        arm.update(sk.thick([(44, 53), (37, 51)], '#F4F0F4', 2.6))
+        arm.update(sk.thick([(44, 53), (37, 51)], '#EE7A66', 2.6))
         arm.update(sk.rect(34, 46, 38, 48, SKIN))
         arm.update({(36, 46 + 2 * (e >= COUNT + 2)): SHADE, (36, 47): SHADE, (36, 49): SKIN, (37, 49): SKIN})
         for x in ((38,), (36, 38), (34, 36, 38))[(e - COUNT) // 2 if e < COUNT + 4 else 2]:
