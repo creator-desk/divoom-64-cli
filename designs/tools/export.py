@@ -78,7 +78,7 @@ COLLECTIONS = [
     ("summer-postcards", "Summer Postcards", "Summer towns and shores, one picture each, like the card you would send home."),
     ("games-summer", "Games III: Summer Games", "Outdoor and arcade games in summer light, each a game of our own."),
     ("summer-begins", "Summer Begins", "The first week of summer, one small happy moment in each picture."),
-    ("alaska", "Alaska", "Alaska in midsummer: water, mountains, forest and wildlife in long, low light."),
+    ("alaska", "Alaska", "Alaska, mostly in midsummer: water, mountains, forest and wildlife in long, low light."),
 ]
 
 MEMBERS = {

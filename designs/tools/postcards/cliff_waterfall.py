@@ -470,11 +470,7 @@ def compose(art):
     for k in range(FRAMES):
         e = k - k % 2
         f = dict(sky)
-        under = dict(f)
         sea(f, e, L)
-        for (x, y), c in under.items():                                # the far shore stands on the horizon
-            if y < L['horizon']:
-                f[(x, y)] = c
         f.update(front)
         surf(f, e, L, 1 - 0.9 * gust(e))
         rocks(f, art)

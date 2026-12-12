@@ -165,7 +165,7 @@ def state(i, k):
     sway = 0
     if i == SHAKER and k >= 36:
         sway = {36: 1, 38: 0, 40: 1}.get(k, 0)
-        dust = 2 if k < 36 else 1 if k < 38 else 0
+        dust = 1 if k < 38 else 0
         swing = k in (38,)
     return lean, swing, dust, sway
 

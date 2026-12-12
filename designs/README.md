@@ -420,7 +420,7 @@ The first week of summer, one small happy moment in each picture.
 
 ## Alaska
 
-Alaska in midsummer: water, mountains, forest and wildlife in long, low light.
+Alaska, mostly in midsummer: water, mountains, forest and wildlife in long, low light.
 
 <table>
 <tr><td align="center" valign="top"><img src="gallery/salmon-falls.gif" width="120" alt="Salmon Run, clock face"> <img src="gallery/salmon-falls-art.gif" width="120" alt="Salmon Run, art version"><br><b>Salmon Run</b><br><code>@salmon-falls</code><br><code>@salmon-falls-art</code></td><td align="center" valign="top"><img src="gallery/floatplane.gif" width="120" alt="Floatplane, clock face"> <img src="gallery/floatplane-art.gif" width="120" alt="Floatplane, art version"><br><b>Floatplane</b><br><code>@floatplane</code><br><code>@floatplane-art</code></td><td align="center" valign="top"><img src="gallery/moose-fireweed.gif" width="120" alt="Moose in the Fireweed, clock face"> <img src="gallery/moose-fireweed-art.gif" width="120" alt="Moose in the Fireweed, art version"><br><b>Moose in the Fireweed</b><br><code>@moose-fireweed</code><br><code>@moose-fireweed-art</code></td></tr>
