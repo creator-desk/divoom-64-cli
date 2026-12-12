@@ -5,13 +5,17 @@ through warm umber and plum to a deep blue-green by the water. Long roots hang f
 ledges, a rough ladder leans at the right, and two swimmers float on their backs in the bright patch.
 
 The story, 48 frames at 200 ms, once a loop: dust hangs in the shaft and nets of light slide over the rock by the water.
-A leaf lets go of the rim, turns down through the light, lands on the pool and sends out a ring. One of the five wheeling
-swallows swoops to look, skims the water with a smaller ring, and climbs back to the others. A thin cloud passes: the
-shaft dims and the turquoise deepens. Then the sun comes back, stronger for a moment, and the whole pool glows.
+A leaf lets go of the rim, turns down through the light, lands on the pool and sends out a ring. One of the wheeling
+swallows (three, two on the face) swoops to look, skims the water with a smaller ring, and climbs back to the others. A
+thin cloud passes: the shaft dims and the turquoise deepens. Then the sun comes back, stronger for a moment, and the
+whole pool glows.
 
 How it is made. The rock is limestone blocks (facets()): uneven cells, each lit on the side that faces the shaft. Every
 pixel has a resting step on a ramp and the steps the sun adds to it, so one number a frame, sun(k), drives the whole
 cavern. Everything that moves by whole pixels changes on even frames only.
+
+The swallows are always navy, so they keep to the lit shaft and the pool, at least 10 px from one another. On the face their
+circle runs up behind the roof, so one shows at a time.
 
 The face. The near vault of the roof hangs across the top, dark and even behind the clock and date; the opening lies in
 the right column, and the shaft comes out from behind the vault and falls whole to the pool. Nothing above row 28 moves
@@ -103,8 +107,7 @@ ART = dict(
     fronds=[((64, 60), (50, 49), 3), ((62, 62), (43, 57), 4)],
     swim=((8, 46), (22, 53)),
     leaf=[(46, 13), (43, 17), (45, 22), (41, 26), (42, 31), (37, 35), (39, 40), (35, 45), (36, 49)], leaf_end=(54, 62),
-    birds=[(41.4, 26.8, 8.5, 6.9, 0.49), (39.2, 30.2, 12.8, 6.4, 0.86), (30.6, 23.8, 10.4, 7.8, 0.48), (34.7, 22.6, 9.2, 6.8, 0.88),
-           (36.9, 25.7, 10.5, 7.7, 0)],
+    wheel=(35.2, 26.55, 9.1, 10.35, 0.31, 3),
 )
 FACE = dict(
     hole=[(57, 1), (55.6, 6), (56, 11), (54.6, 16), (57, 20), (62, 22), (70, 20), (76, 6), (70, 0), (62, 2)],
@@ -120,7 +123,7 @@ FACE = dict(
     fronds=[((65, 62), (52, 52), 3), ((62, 64), (45, 60), 3)],
     swim=((9, 48), (24, 54)),
     leaf=[(59, 12), (57, 17), (58, 22), (55, 26), (50, 30), (46, 34), (42, 39), (38, 44), (37, 49)], leaf_end=(55, 62),
-    birds=[(46.7, 33.1, 10.4, 3.7, 0.54), (34.0, 33.1, 9.0, 3.8, 0.55), (39.8, 33.2, 12.8, 3.9, 0.87), (41.4, 33.3, 12.3, 3.4, 0)],
+    wheel=(45.5, 24.9, -7.6, 13.5, 0.74, 2),
 )
 # stalactites: x, the row they leave the rock, length, half-width at the root
 SPIKES = {True: [(5, 21, 17, 3.4), (10.5, 14, 10, 2.6), (14.5, 9, 14, 2.4), (19, 5, 8, 2.2), (1, 28, 8, 2.4),
@@ -186,11 +189,11 @@ def shaft(L):
 def root_lines(v, L):
     """The roots: each a list of (x, y, shade) from the rim to the water, slightly curved, in uneven groups."""
     if v.art:                        # x at the rim, its row, the row it ends on, how far it drifts, how far it bows, its seed
-        specs = [(23.4, 11, 99, -3.2, -1.3, 1), (26.6, 13, 25, -0.6, 0.9, 3), (29.6, 13, 99, -2.4, 1.5, 2),
+        specs = [(21.6, 9, 99, -3.0, -1.0, 1), (24.0, 13, 24, -0.6, 0.9, 3), (26.2, 13, 99, -2.6, 1.0, 2),
                  (47.6, 15, 99, -1.6, 1.7, 5), (52.0, 15, 99, 0.6, -1.5, 8), (54.6, 14, 25, -0.4, 0.9, 7)]
     else:
         specs = [(20.6, 29, 99, -1.4, 0.8, 1), (24.6, 29, 36, 0.4, -0.6, 10), (28.4, 29, 99, -1.8, 0.9, 2),
-                 (44.4, 28, 36, -0.4, 0.6, 5), (48.0, 28, 99, -1.4, -0.9, 6), (57.6, 22, 32, 0.4, 0.5, 7)]
+                 (54.4, 25, 99, -1.2, 0.6, 6), (57.6, 22, 32, 0.4, 0.5, 7)]
     out = []
     for x, y0, y1, drift, bend, seed in specs:
         foot = min(y1, int(L['shore'](x)) + 2 + int(3 * noise(seed, 3, 5)))
@@ -212,10 +215,12 @@ SWIM_B = [[".......hh..", ".a.....ffh.", "..a..ccaa..", "...accc..a.", "...ccc..
 SKIN_A = {'h': '#2A1628', 'f': '#E09468', 'a': '#C87850', 'b': '#FF5A4C', 'l': '#C87850'}
 SKIN_B = {'h': '#6A2C22', 'f': '#FFD0A0', 'a': '#F0B084', 'c': '#FFC62E', 'l': '#F0B084'}
 
-# a swallow in three wheeling poses, flying right (mirrored for left)
-BIRD = [["..#..", "..##.", "#.###", ".##..", "#...."],
-        ["#....", ".##..", "#.###", "..##.", "..#.."],
-        ["#....", ".#.##", "..#.."]]
+# a swallow in four wheeling poses, flying right (mirrored for left): long thin wings, a small body, a forked tail
+BIRD = {'glide': ["#......", ".#.....", "..##...", "#..###.", ".##...."],
+        'turn': ["##.....", "..##.##", "...#...", "..#.#.."],
+        'climb': ["##....#", "..##.#.", "....#..", "...#...", ".##....", "..#...."],
+        'dive': ["....#..", "...#...", ".#.#...", "#.##...", "...##..", ".....#."]}
+BIRD_INK = {'#': '#1A1C44'}
 FERN = [["..LL..LL..", ".L..LL..L.", "L.lL.lL..L", ".l..gg.l..", "....gl...."],
         [".LL..L.", "L..LL.L", ".lLg..L", "..lgl.."]]
 LEAF = [["LL.", ".Ll"], [".L", "Ll", "l."], [".LL", "Ll."], ["L.", "Ll", ".l"]]
@@ -243,20 +248,24 @@ def ring(k, start, x, y, most, life=10):
 
 
 def birds_at(L, k):
-    """Each swallow's (x, y, pose, flying left) at frame k. Each wheels twice a loop round its own ellipse (a negative
-    width: the other way round); the last one, the diver, deepens one lower half of its ellipse to skim the water."""
+    """Each swallow's (x, y, pose, flying left) at frame k. They wheel twice a loop round one ellipse that leans with the
+    shaft, evenly spaced so that each has the air to itself; the first one deepens one lower half of it to skim the water."""
     k -= k % 2
+    cx, cy, rx, ry, lean, count = L['wheel']
+
+    def at(k, b):
+        a = 2 * math.pi * (2 * (k - SKIM) / FRAMES + 0.25 + b / count)
+        y = ry * math.sin(a)
+        if b == 0 and abs((k - SKIM + FRAMES // 2) % FRAMES - FRAMES // 2) < FRAMES // 8:
+            y += (L['skim'] - cy - ry) * math.sin(a) ** 2
+        return cx + rx * math.cos(a) - lean * y, cy + y
+
     out = []
-    for b, (cx, cy, rx, ry, off) in enumerate(L['birds']):
-        a = 2 * math.pi * (2 * k / FRAMES + off)
-        x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
-        if b == len(L['birds']) - 1:
-            a = 2 * math.pi * (2 * (k - SKIM) / FRAMES + 0.25)
-            x, y = cx + rx * math.cos(a), cy + ry * math.sin(a)
-            if abs(k - SKIM) < FRAMES // 8:
-                y += (L['skim'] - cy - ry) * math.sin(a) ** 2
-        turn = abs(math.cos(a)) > 0.86
-        out.append((x, y, 2 if turn else (0 if (k // 2 + b) % 4 < 3 else 1), rx * math.sin(a) > 0))
+    for b in range(count):
+        (x0, y0), (x, y), (x1, y1) = (at(k + d, b) for d in (-1, 0, 1))
+        dx, dy = x1 - x0, y1 - y0
+        pose = ('dive' if dy > 0 else 'climb') if abs(dy) > 0.7 * abs(dx) else 'turn' if y < cy else 'glide'
+        out.append((x, y, pose, dx < 0))
     return out
 
 
@@ -363,7 +372,8 @@ def scene(v):
     fore_tex = facets(4.0, 9, (lx, 30), 1.6)
     motes = dust(L, beam, ~water & ~hole & ~v_mask & ((YY > 28) | (XX > 55) | art), 3, 15 if art else 10)
     (ax, ay), (bx, by) = L['ladder']
-    out, over_dark = [], {}
+    touch = birds_at(L, SKIM)[0][0]
+    out = []
 
     def tones(s, lit):
         return {ch: wk.shade('wp_cenote_leaf', round(2 * (t + lit * s)) / 2) for ch, t in (('L', 6.2), ('l', 4.2), ('g', 2.4))}
@@ -424,7 +434,7 @@ def scene(v):
         wst = w_still + w_gain * s + bottom * (0.35 + 1.1 * glow) + 1.7 * net * s * (0.25 + glow)
         wst = wst + 3.4 * beam * np.clip(1 - (YY - ly + 6) / 8, 0, 1) * s
         rings = np.maximum(ring(k, LAND, L['leaf'][-1][0] + 1, L['leaf'][-1][1] + 1, 11, 12),
-                           ring(k, SKIM, L['birds'][-1][0], L['skim'] + 2, 7, 8))
+                           ring(k, SKIM, touch, L['skim'] + 2, 7, 8))
         wst = wst + np.where(w_still + w_gain > 12, -5.0, 4.5) * rings       # dark over the bright patch, light beyond it
         img = np.where(water[..., None], look(pool, wst), img)
         # the shaft, in front of the far wall and behind the near vault
@@ -467,13 +477,12 @@ def scene(v):
             t = min(1, (i - len(path) + 1) / 13)
             x, y = (p + (q - p) * t for p, q in zip(path[-1], L['leaf_end']))
             stamp(img, LEAF[(len(path) - 1) % 4], int(round(x)), int(round(y)), LEAF_INK)
-        for b, (x, y, pose, left) in enumerate(birds_at(L, k)):
-            x, y = int(round(x)) - 2, int(round(y)) - 2
-            if pose == 2 and any(x <= q[0] < x + 5 and y <= q[1] < y + 4 for path in roots for q in path):
-                pose = 0                                         # spread wings over a root would make a cross
-            if k % 2 == 0:                                       # dark over the light, slate blue over dark rock
-                over_dark[b] = (img[max(0, y):y + 5, max(0, x):x + 5] @ [0.299, 0.587, 0.114]).mean() < 72
-            stamp(img, BIRD[pose], x, y, {'#': '#7884BC' if over_dark[b] else '#1A1C44'}, left)
+        for x, y, pose, left in birds_at(L, k):
+            over = np.zeros((N, N, 3))
+            stamp(over, BIRD[pose], int(round(x)) - 3, int(round(y)) - 2, BIRD_INK, left)
+            seen = over.any(axis=2) & ~v_mask & (art | (YY > 27))   # it passes out of sight behind the roof
+            if seen.sum() > 5:
+                img = np.where(seen[..., None], over, img)
         # the near rock at our feet, with its ferns
         img = np.where(fore[..., None], look(rock, 1.6 + 0.7 * fore_tex + fore_up * (1.2 + 2.6 * s)), img)
         for root, tip, rise in L['fronds']:
@@ -482,7 +491,7 @@ def scene(v):
     return out
 
 
-def settle(frames, delta=5):
+def settle(frames, delta=4):
     """Let any pixel that would turn lighter, darker and lighter again within half a second (a bird crossing as the sun
     dims) change on even frames only: each of its colours then lasts two frames, which the comfort rule allows."""
     lum = np.stack(frames) @ [0.299, 0.587, 0.114]
