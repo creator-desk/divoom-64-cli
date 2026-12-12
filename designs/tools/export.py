@@ -142,7 +142,8 @@ MEMBERS = {
     "games-summer": ["kart-race", "beach-volleyball", "surf-game", "skate-park", "mini-golf", "penalty-kick",
                      "endless-runner", "gem-match", "stealth-mission", "biplane-loop"],
     "summer-begins": ["midsummer", "ice-cream-truck", "lemonade-stand", "campfire-night", "pool-day"],
-    "alaska": ["salmon-falls", "floatplane", "moose-fireweed", "bald-eagle", "puffins", "humpback-breach"],
+    "alaska": ["salmon-falls", "floatplane", "moose-fireweed", "bald-eagle", "puffins", "humpback-breach",
+               "ice-cave", "caribou-crossing", "inlet-train", "stilt-town", "fishing-fleet", "great-peak"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

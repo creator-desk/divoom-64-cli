@@ -5831,6 +5831,144 @@
     "description": "A humpback whale leaps out of a wide blue sound before a chain of snowy mountains, and comes down in a curtain of spray.",
     "gif": "gallery/humpback-breach-art.gif"
    }
+  },
+  {
+   "template": "ice-cave",
+   "title": "Ice Cave",
+   "description": "Light ripples over the blue hollows of a glacier cave, and a hiker's lamp warms the ice.",
+   "tags": [
+    "alaska",
+    "glacier",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/ice-cave.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "ice-cave-art",
+    "title": "Ice Cave",
+    "description": "Light ripples over the blue hollows of a glacier cave, and a hiker's lamp warms the ice.",
+    "gif": "gallery/ice-cave-art.gif"
+   }
+  },
+  {
+   "template": "caribou-crossing",
+   "title": "Caribou Crossing",
+   "description": "A long line of caribou comes down from the snowy hills and wades a silver braided river; one calf takes its time.",
+   "tags": [
+    "alaska",
+    "caribou",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/caribou-crossing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "caribou-crossing-art",
+    "title": "Caribou Crossing",
+    "description": "A long line of caribou comes down from the snowy hills and wades a silver braided river; one calf takes its time.",
+    "gif": "gallery/caribou-crossing-art.gif"
+   }
+  },
+  {
+   "template": "inlet-train",
+   "title": "Train along the Inlet",
+   "description": "A passenger train curves along a tidal inlet under steep green mountains, and white whales rise to watch it pass.",
+   "tags": [
+    "alaska",
+    "train",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/inlet-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "inlet-train-art",
+    "title": "Train along the Inlet",
+    "description": "A passenger train curves along a tidal inlet under steep green mountains, and white whales rise to watch it pass.",
+    "gif": "gallery/inlet-train-art.gif"
+   }
+  },
+  {
+   "template": "stilt-town",
+   "title": "Town on Stilts",
+   "description": "Painted houses stand on stilts along a narrow salmon creek, and someone in a yellow raincoat waters the porch flowers.",
+   "tags": [
+    "alaska",
+    "salmon",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "everyday",
+   "face_gif": "gallery/stilt-town.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "stilt-town-art",
+    "title": "Town on Stilts",
+    "description": "Painted houses stand on stilts along a narrow salmon creek, and someone in a yellow raincoat waters the porch flowers.",
+    "gif": "gallery/stilt-town-art.gif"
+   }
+  },
+  {
+   "template": "fishing-fleet",
+   "title": "Fishing Fleet",
+   "description": "Fishing boats rock at their floats in the last gold of a summer evening, while a sea otter cracks its supper among them.",
+   "tags": [
+    "alaska",
+    "boats",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "everyday",
+   "face_gif": "gallery/fishing-fleet.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "fishing-fleet-art",
+    "title": "Fishing Fleet",
+    "description": "Fishing boats rock at their floats in the last gold of a summer evening, while a sea otter cracks its supper among them.",
+    "gif": "gallery/fishing-fleet-art.gif"
+   }
+  },
+  {
+   "template": "great-peak",
+   "title": "Midnight Alpenglow",
+   "description": "At midnight the sun paints a vast mountain rose and gold above a tundra pond, and a loon's wake crosses the reflection.",
+   "tags": [
+    "alaska",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/great-peak.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "great-peak-art",
+    "title": "Midnight Alpenglow",
+    "description": "At midnight the sun paints a vast mountain rose and gold above a tundra pond, and a loon's wake crosses the reflection.",
+    "gif": "gallery/great-peak-art.gif"
+   }
   }
  ]
 }
