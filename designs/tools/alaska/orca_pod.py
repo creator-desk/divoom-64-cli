@@ -4,14 +4,15 @@ smooth, pewter and blue-green, and holds the islands upside down; between them o
 the middle. All is cool and silver and quiet.
 
 The story, once a loop: the strait is still. A first soft plume of breath, and a pod of orcas rises in step, one after
-another down a loose line, like a slow wave: fin tip, head and white patch, back and plume, the roll under. The calf
-comes up half a beat late, behind its mother, and hurries. The wave runs down the line once more, further along, with
-the calf in its place now. The last fin, the big bull's, slides under; rings spread and fade and the mist closes.
+another down a loose line, like a slow wave: fin tip, head and white patch, the long back and a wisp of breath, then
+the roll, head first. The calf comes up half a beat late, behind its mother, and hurries. The wave runs down the line
+once more, further along, with the calf in its place now. The last fin, the big bull's, slides under; rings spread and
+fade and the mist closes.
 
 Each orca is a drawing in five poses, cut off at its own line of water, and keeps its own lane. It moves on a pixel
-with each pose, and holds still while its back is highest, its white patch on the same pixels from head to back: so
-no pixel goes dark more than twice a loop. The face has the same strait, its islands in the side columns and its water
-lower."""
+with each pose, and holds still while its back is highest, its white patch on the same pixels from head to back: so no
+pixel lies under a dark back more than twice a loop. The face has the same strait, its islands in the side columns and
+its water lower."""
 import math
 import os
 import sys
@@ -32,94 +33,103 @@ MIST, MIST_SHADE = '#EDF0EC', '#CBD7DC'         # in the lane of light, and away
 LANE = 34                                       # the column the light comes down
 
 
-# ---- the orcas, facing right. k black, b gloss along the back, w white patch and chin, s the grey saddle
+# ---- the orcas, facing right. k black, b gloss along the back, w the white patch by the eye, s the grey saddle;
+# m half under water; f a fleck of light where the water parts
 
-ORCA = {'k': '#101A2C', 'b': '#3C5474', 'w': '#F8FCFA', 's': '#8C9EAE'}
+ORCA = {'k': '#101A2C', 'b': '#3C5474', 'w': '#F4F8F6', 's': '#6C8092'}
+WET = {'m': ('#101A2C', .5), 'f': ('#EEF4F2', .6)}
 BULL = {
-    'tip':  ["......k..........",
+    'tip':  [".....k...........",
+             ".....kk..........",
              "......kk.........",
-             "......bk.........",
-             "......bkk........"],
-    'head': [".......k.........",
-             ".......kk........",
-             ".......bk........",
-             ".......bk........",
-             ".......bkk.......",
-             ".......bkkbbbbb..",
-             "...bsskkkkkwwkkb.",
-             "..kkkkkkkkkkwwkkk",
-             "..kkkkkkkkkkkwww."],
-    'back': ["......k..........",
+             "....f..mm........"],
+    'head': [".....k...........",
+             ".....kk..........",
+             "......kk.bbbb....",
+             "......kkkkkkkbb..",
+             ".....bkkkkkkkkkb.",
+             ".....kkkkkkkwwkkb",
+             ".....mkkkkkkkwwkm",
+             "....f..mmm.mmmm.."],
+    'back': [".....k...........",
+             ".....kk..........",
              "......kk.........",
-             "......bk.........",
-             "......bk.........",
-             "......bkk........",
-             "......bkk........",
-             "....ssbkkbbbb....",
-             "..bsssskkwwkkkb..",
-             ".bkssskkkkwwkkkb.",
-             "kkkkkkkkkkkkkkkkk",
-             ".kkkkkkkkkkkkwww."],
+             "......kk.........",
+             "......kkk........",
+             ".....bkkkbbb.....",
+             "...bbsskkkkkbb...",
+             "..bkksskkkkkkkbb.",
+             ".kkkkkkkkkkwwkkkb",
+             ".mkkkkkkkkkkwwkkm",
+             "f.mm.mmmmmmmm..f."],
     'roll': ["......k..........",
              "......kk.........",
-             "......bk.........",
-             "......bk.........",
-             "......bkk........",
-             "....ssbkkbbb.....",
-             "..bsssskkkkkbb...",
-             ".bkkssskkkkkkkb..",
-             ".kkkkkkkkkkkkkk.."],
+             ".......kk........",
+             "....bbbkkkbb.....",
+             "..bbsskkkkkkb....",
+             ".kksskkkkkkkkb...",
+             ".kkkkkkkkkkkkk...",
+             "mkkkkkkkkkkkkm...",
+             "..mmmmmmmmmm.f..."],
     'fin':  ["......k..........",
              "......kk.........",
-             "......bk.........",
-             "......bkk........",
-             "....ssbkkbb......",
-             "...kkkkkkkkkk...."]}
+             "...bbbbkkb.......",
+             "..kksskkkkb......",
+             ".mkkkkkkkkm......",
+             ".f..mmm.mm......."]}
 COW = {
-    'tip':  ["....k........",
+    'tip':  ["...kk........",
              "....kk.......",
-             "....bkk......"],
-    'head': ["....k........",
+             ".....mm......"],
+    'head': ["...kk........",
+             "....kk.bbb...",
+             "....bkkkkkbb.",
+             "...bkkkkkwwkb",
+             "...mkkkkkkwwm",
+             ".....mm.mmm.."],
+    'back': ["...kk........",
              "....kk.......",
-             "....bkkkbbb..",
-             "..sskkkkwwkkb",
-             "..kkkkkkkkww."],
-    'back': ["....k........",
-             "....kk.......",
-             "....bkk......",
-             "..sssbkkbbb..",
-             ".bssskkwwkkkb",
-             "kkkkkkkkkkkkk",
-             ".kkkkkkkkkww."],
-    'roll': ["....k........",
-             "....kk.......",
-             "....bkkb.....",
-             "..sssbkkkbb..",
-             ".bsskkkkkkkb.",
-             "..kkkkkkkkk.."],
-    'fin':  ["....k........",
-             "....kk.......",
-             "...sbkkbb....",
-             "...kkkkkkk..."]}
+             "...bbkkbbb...",
+             "..bsskkkkkbb.",
+             ".kksskkkwwkkb",
+             ".mkkkkkkkwwkm",
+             "f.m.mmmmmm.."],
+    'roll': ["....kk.......",
+             ".....kk......",
+             "..bbbkkbb....",
+             ".bsskkkkkb...",
+             ".kksskkkkkb..",
+             "mkkkkkkkkkm..",
+             "..mmmmmmmm.f."],
+    'fin':  ["....kk.......",
+             "..bbbkkb.....",
+             ".bksskkkb....",
+             ".mkkkkkkm....",
+             "...mm.mm....."]}
 CALF = {
     'tip':  ["...k....",
-             "..kk...."],
-    'head': ["...kbb..",
-             "..kkwwkb",
-             ".kkkkkkw"],
+             "...mm..."],
+    'head': ["...kb...",
+             "..bkkkb.",
+             "..kkkkwk",
+             "..mkkkww",
+             "...mm.m."],
     'back': ["...k....",
-             "..bkkbb.",
-             ".skwwkkb",
-             "kkkkkkkw"],
-    'roll': ["...k....",
              "..bkkb..",
-             ".skkkkk.",
-             "kkkkkkkk"],
+             ".bkkkwkb",
+             ".mkkkwwm",
+             "..mm.mm."],
+    'roll': ["...k....",
+             "..bkbb..",
+             ".bkkkkb.",
+             ".mkkkkm.",
+             "..mm.m.."],
     'fin':  ["...k....",
-             "..bkkb.."]}
-SMALL = {p: ak.shrunk(rows, (), (3, 10)) for p, rows in COW.items()}
+             "..bkkb..",
+             "..mkkm.."]}
+SMALL = {p: ak.shrunk(rows, (), (2, 7)) for p, rows in COW.items()}
 POSES = [(0, 'tip'), (2, 'head'), (4, 'back'), (8, 'roll'), (10, 'fin'), (12, 'tip'), (14, None)]
-ON = [(0, 0), (2, 1), (4, 2), (8, 3), (10, 4)]      # how far on it has swum: still while its back is highest
+ON = [(0, 1), (4, 2), (8, 3), (10, 4), (12, 5)]      # how far on it has swum: still while its back is highest
 
 # (sprites, its middle column as it first shows, its row on the art and the face, the two frames it first shows,
 # how big its breath is, how far on it is the second time)
@@ -145,21 +155,25 @@ def orcas(f, worth, k, art):
             continue
         grid, wide = rows[pose], len(rows[pose][0])
         x0 = x - wide // 2 + ak.at_frame(ON, a)
-        under = [i for i, ch in enumerate(grid[-1]) if ch != '.']
-        for i in range(under[0] - 1, under[-1] + 2):            # its own dark shape in the smooth water, and a wet line
-            for j, much in ((1, .28), (2, .18), (3, .1)):
+        for j in range(1, 5):                                   # a soft reflection, broken by the water
+            for i in range(wide):
                 q = (x0 + i, y + j)
-                if q in f and under[0] + j - 1 <= i <= under[-1] - j + 1:
-                    f[q] = mix(f[q], ORCA['k'], much)
-        for i in (under[0] - 2, under[0] - 1, under[-1] + 1, under[-1] + 2):
-            if (x0 + i, y) in f:
-                f[(x0 + i, y)] = mix(f[(x0 + i, y)], '#F2F8F6', .32)
+                body = any(row[i] in 'kbsw' for row in grid[max(0, len(grid) - 1 - 2 * j):])
+                if (body and q in f and 2 + j // 2 <= i < wide - 2 - j // 2
+                        and noise(q[0] // 2, q[1], 31) > .18 + .14 * j):
+                    f[q] = mix(f[q], '#2A4454', .34 - .06 * j)
         ak.place(f, worth, grid, ORCA, x0, y - len(grid) + 1, eyes='w', head='s')
+        for j, row in enumerate(grid):
+            for i, ch in enumerate(row):
+                q = (x0 + i, y - len(grid) + 1 + j)
+                if ch in WET and q in f:
+                    f[q] = mix(f[q], *WET[ch])
 
 
-# ---- breath: a low bushy plume, three frames growing and five fading
+# ---- breath: a wisp of two or three slanting strands, three frames growing and five fading as it drifts back
 
-BREATH = [(.45, .5), (.75, .8), (1, .95), (1.04, .78), (1.1, .58), (1.16, .4), (1.22, .24), (1.28, .1)]
+BREATH = [(.5, .3, 0), (.8, .42, 0), (1, .48, 0), (1, .42, 0), (1, .34, 1), (1, .25, 1), (.95, .16, 2), (.9, .08, 2)]
+STRANDS = [(-1.9, 3.7, 0), (-.5, 5.2, 0), (1.3, 4.3, 1)]        # how far back or on its tip leans, its height, its root
 
 
 def plumes(f, k, art):
@@ -167,20 +181,21 @@ def plumes(f, k, art):
         a = k - t - 3
         if not 0 <= a < len(BREATH):
             continue
-        tall, strong = BREATH[a]
-        wide = len(rows['back'][0])
-        x0 = x - wide // 2 + 1 + wide - (5 if wide > 13 else 4)          # over the blowhole
-        y0 = y - {17: 5, 8: 3}.get(wide, 4)
-        high, half = 8.2 * size * tall, 2.9 * size * (.75 + .25 * tall)
-        for j in range(math.ceil(high) + 1):
-            u = j / high
-            w = half * (.36 + 1.1 * u ** .8 if u < .62 else 1.12 * math.sqrt(max(0, 1 - ((u - .62) / .42) ** 2)))
-            for i in range(-6, 7):
-                d = abs(i + .5 * u * a / 3) / max(.4, w + .8 * (vnoise(i + x, j + t, 1.7, 3) - .5))
-                q = (x0 + i, y0 - j)
-                if d < 1.25 and q in f and (art or q[1] > 28):
-                    soft = ease((1.25 - d) / .7) * strong * (.62 + .38 * min(1, u * 2))
-                    f[q] = mix(f[q], '#FBFDFC' if i < w * .4 else '#E2EAEE', min(.96, soft))
+        tall, strong, back = BREATH[a]
+        grid = rows['back']
+        wide = len(grid[0])
+        at = wide - (4 if wide > 9 else 2)                      # over the front of the head, well before the fin
+        x0 = x - wide // 2 + 2 + at
+        y0 = y - len(grid) + min(j for j, row in enumerate(grid) if row[at] != '.')
+        for n, (lean, high, root) in enumerate(STRANDS[:3 if size > .8 else 2]):
+            high = round(high * min(1.1, .35 + .7 * size) * tall)
+            for j in range(root, high):
+                u = j / max(1, high - 1)
+                if a > 3 and noise(n, j, t) < .16 * (a - 3):    # it thins out as it fades
+                    continue
+                q = (round(x0 + lean * u - back * (.4 + .6 * u)), y0 - j)
+                if q in f and (art or q[1] > 28):
+                    f[q] = mix(f[q], '#E6EDEE', strong * (1 - .35 * u))
 
 
 # ---- rings where each one went under
