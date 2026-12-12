@@ -8,8 +8,8 @@ behind the blades, with two bottle trees standing out of it and a band of mist a
 Beyond, rank after rank of spires fades into mauve haze under a clear, pale sky. One block is
 broken off flat, in three uneven slabs.
 
-The loop, 48 frames at 200 ms (9.6 s). Four sifakas, white with dark faces and long tails, each
-5 px wide sitting and at most 9 px long in the air, cross the canyon from a spire to the flat
+The loop, 48 frames at 200 ms (9.6 s). Four sifakas, white with brown caps, dark faces and
+long tails, each 7 px tall sitting and at most 9 px either way in the air, cross the canyon from a spire to the flat
 block. The first sits, looks round, gathers itself and leaps; a second follows, then a mother
 with a baby on her back. The last one climbs a spire farther off, looks down, scratches its
 head, and makes the longest leap of all, past the others' spire: it only just gets there and
@@ -217,115 +217,125 @@ def tree(f, x, y, far, rows=BOTTLE):
 
 # ---- the sifakas: white, with a dark face and a long tail, all seen from the side
 
-FUR = {'W': '#FFFFFF', 'V': '#B9B2D6', 'K': '#1E1630', 'k': '#5A4864', 'T': '#F4EFFA', 'B': '#FFF6E6', 'S': '#8C82B0'}
-# each pose's rows, the column of its feet, and how many rows hang below them (its tail)
+FUR = {'W': '#FFFFFF', 'V': '#C0BAE4', 'C': '#80492E', 'K': '#1E1630', 'E': '#F0B45C', 'H': '#33264A', 'T': '#FAF7FF',
+       'B': '#FFF6E6', 'S': '#7C72A6'}
+SHADED = '#463C78'                  # laid over the rock between its limbs in the air
+# each pose's rows, the column of its feet, and how many rows hang below them (its tail). A brown
+# cap, a pale brow, a small dark face with a lit eye, dark hands and feet; rock shows between the
+# limbs, a little shaded ('s') in the air. 'b' is its back and 'v' its front: whichever is
+# away from the sun, on the right, is lilac
 POSES = {
-    'sit': ([".WWW.",
-            "WWKKW",
-            ".WWKk",
-            ".WWW.",
-            "WWWWW",
-            "WWVVW",
-            "TWWWV",
-            "T....",
-            "T....",
-            ".T..."], 2, 3),
-    'look':    ([".WWW.",
-                 "WKKWW",
-                 "kKWW.",
-                 ".WWW.",
-                 "WWWWW",
-                 "WWVVW",
-                 "TWWWV",
-                 "T....",
-                 "T....",
-                 ".T..."], 2, 3),
-    'down': ([".....",
-             ".WWW.",
-             "WWWWK",
-             ".WWKK",
-             "WWWWk",
-             "WWVVW",
-             "TWWWV",
-             "T....",
-             "T....",
-             ".T..."], 2, 3),
-    'scratch1': ([".WWW.W",
-                 "WWKKWW",
-                 ".WWKkW",
-                 ".WWWWW",
-                 "WWWWV.",
-                 "WWVV..",
-                 "TWWWV.",
-                 "T.....",
-                 "T.....",
-                 ".T...."], 2, 3),
-    'scratch2': ([".WWW..",
-                 "WWKKW.",
-                 ".WWKkW",
-                 ".WWWWW",
-                 "WWWWVW",
-                 "WWVV..",
-                 "TWWWV.",
-                 "T.....",
-                 "T.....",
-                 ".T...."], 2, 3),
-    'crouch': (["....WWW",
-               "...WWKK",
-               ".WWWWKk",
-               "WWWWW..",
-               "WWVVWWW",
-               "TWWW.W.",
-               "T......",
-               "T......"], 3, 2),
-    'push': (["......WWW",
-             ".....WWKK",
-             ".....WWKk",
-             "....WWWWW",
-             "...WWWV..",
-             "..WWWV...",
-             ".WWWW....",
-             "WW..WW..."], 4, 0),
-    'rise': (["....WWW.W",
-             "T...WKKWW",
-             ".T..WKkW.",
-             ".T.WWWW..",
-             "..TWWW...",
-             "..WWWWW..",
-             ".WWV.WW..",
-             "WV......."], 4, 0),
-    'high': (["T..WWW...",
-             "T..WKK..W",
-             ".T.WKk.WW",
-             ".T.WWWWW.",
-             "..TWWW...",
-             "..WWWWW.W",
-             "..VWWWWWW",
-             "....VV..."], 4, 0),
-    'fall': (["TT.WWW...",
-             ".T.WKK.WW",
-             ".T.WKkWW.",
-             ".T.WWWW..",
-             "..TWWW..W",
-             "..WWWWWWW",
-             "..VVWWWW."], 4, 0),
-    'land': (["T..WWW.",
-             "T.WWKK.",
-             "T..WKk.",
-             "TWWWWWW",
-             ".WWWV.W",
-             ".WWWWVW"], 3, 0),
-    'wobble': (["TT......",
+    'sit': (["..CCWW.",
+            "..WWEK.",
+            "...WKK.",
+            "..bWv..",
+            "..bWVW.",
+            ".TbWVWv",
+            "T.bHWVH",
+            "T......",
+            "T......",
+            ".T....."], 4, 3),
+    'look': (["..WWCC.",
+             "..KEWW.",
+             "..KKW..",
+             "..bWv..",
+             "..bWVW.",
+             ".TbWVWv",
+             "T.bHWVH",
+             "T......",
+             "T......",
+             ".T....."], 4, 3),
+    'down': ([".......",
+             "..CC...",
+             ".CCWWW.",
+             "..bWEK.",
+             "..bWKKv",
+             ".TbWVWv",
+             "T.bHWVH",
+             "T......",
+             "T......",
+             ".T....."], 4, 3),
+    'scratch1': (["..CCWWH",
+                 "..WWEKW",
+                 "...WKKW",
+                 "..bWWv.",
+                 "..bWVW.",
+                 ".TbWVWv",
+                 "T.bHWVH",
+                 "T......",
+                 "T......",
+                 ".T....."], 4, 3),
+    'scratch2': (["..CCWW.",
+                 "..WWEK.",
+                 "...WKKH",
+                 "..bWWWv",
+                 "..bWVW.",
+                 ".TbWVWv",
+                 "T.bHWVH",
+                 "T......",
+                 "T......",
+                 ".T....."], 4, 3),
+    'crouch': (["....CCWW",
+               "....WWEK",
+               "..bWWWKK",
+               ".bWWWv..",
+               "TbWVWWv.",
+               "T.WvH.WH",
                "T.......",
-               "T..WWW.W",
-               "T.WWKKWW",
-               "T..WKkW.",
-               ".TWWWW..",
-               ".WWWVW..",
-               ".WWW.WW."], 4, 0),
+               ".T......"], 4, 2),
+    'push': (["....CCWW.",
+             "....WWEK.",
+             "....bWKK.",
+             "...bWWWWH",
+             "T..bWvs..",
+             ".TTWWv...",
+             "..WWsWv..",
+             ".WvssWWH.",
+             "HH......."], 4, 0),
+    'rise': (["...CCWW.H",
+             "...WWEKsW",
+             "....WKKW.",
+             "T..bWvss.",
+             ".T.bWvsW.",
+             ".T.bWvWsW",
+             "..TbWWs.H",
+             "....vWH.."], 4, 0),
+    'high': (["T..CCWW.H",
+             "T..WWEKsW",
+             ".T..WKKW.",
+             ".T.bWvss.",
+             "..TbWvssH",
+             "...bWvWW.",
+             "...bWWss.",
+             "....vWWs.",
+             "......WWH"], 4, 0),
+    'fall': (["TT.CCWW..",
+             ".T.WWEKsH",
+             ".T..WKKW.",
+             ".T.bWvs..",
+             "..TbWvs..",
+             "...bWvW..",
+             "...bWWsW.",
+             "....vWssW",
+             ".....H..H"], 4, 0),
+    'land': (["T.CCWW..",
+             "T.WWEK..",
+             "T..WKK..",
+             ".TbWWWWH",
+             ".TbWv...",
+             "..bWVWWv",
+             "..WWH.vH"], 4, 0),
+    'wobble': ([".TT......",
+               "T..CCWW.H",
+               "T..WWEK.W",
+               "T...WKKW.",
+               ".T.bWWv..",
+               "..TbWv...",
+               "...bWVWv.",
+               "...HW..WH"], 4, 0),
 }
 # the baby on its mother's back: where its 2 x 3 pixels go in each of her poses
-BABY = {'sit': (-1, 3), 'crouch': (0, 1), 'push': (2, 2), 'rise': (1, 2), 'high': (1, 2), 'fall': (1, 2), 'land': (0, 2)}
+BABY = {'sit': (1, 3), 'crouch': (1, 1), 'push': (2, 2), 'rise': (2, 3), 'high': (2, 2), 'fall': (2, 3), 'land': (1, 2)}
 
 
 def scenery(art):
@@ -431,19 +441,20 @@ def draw(f, step, U, masks, baby=False):
     pose = pose.lstrip('<')
     rows, foot, hang = POSES[pose]
     show = len(rows) - (hang if rock else 0)              # behind a rock its tail is hidden too
-    px = {(i, j): FUR[ch] for j, row in enumerate(rows[:show]) for i, ch in enumerate(row) if ch in FUR}
+    fur = dict(FUR, v=FUR['V' if way > 0 else 'W'], b=FUR['W' if way > 0 else 'V'], s=None)
+    px = {(i, j): fur[ch] for j, row in enumerate(rows[:show]) for i, ch in enumerate(row) if ch in fur}
     if baby and not rock:
         bx, by = BABY[pose]
-        for (i, j, c) in ((0, 0, 'B'), (1, 0, 'B'), (-1, 1, 'B'), (0, 1, 'k'), (1, 1, 'B'), (0, 2, 'B'), (2, 0, 'S'),
-                          (2, 1, 'S'), (1, 2, 'S')):
-            if c != 'S' or (bx + i, by + j) in px and px[(bx + i, by + j)] == FUR['W']:
+        for (i, j, c) in ((0, 0, 'C'), (-1, 0, 'C'), (0, 1, 'B'), (-1, 1, 'K'), (0, 2, 'B'), (-1, 2, 'B'), (1, 0, 'S'),
+                          (1, 1, 'S'), (1, 2, 'S')):
+            if c != 'S' or (bx + i, by + j) in px:
                 px[(bx + i, by + j)] = FUR[c]
     for (i, j), c in px.items():
         q = (x + way * (i - foot), y + U + j - (len(rows) - 1 - hang))
         if q in rock or low and q[1] > low:
             continue
         if 0 <= q[0] < N and 0 <= q[1] < N:
-            f[q] = c
+            f[q] = mix(f[q], SHADED, 0.5) if c is None else c
 
 
 MIST = '#FBEDE4'
