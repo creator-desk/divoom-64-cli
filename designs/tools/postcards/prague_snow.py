@@ -317,16 +317,17 @@ READER = ['..WWWWWW..',
           '...bdbbde.',
           '...bdbbde.',
           '..bbdbbdbe']
+# a round head on a cloak that widens to the ground: a hat's brim on this small a figure makes a cross
 CLOAK = ['..WW..',
-         '.WWWW.',
-         '..cc..',
-         '..cc..',
+         '..cb..',
+         '..cb..',
          '.bbbe.',
-         '.bbbe.',
-         '.bdbe.',
-         '.bdbe.',
-         '.bdbe.',
-         'bbdbbe']
+         'bbbbbe',
+         'bdbbbe',
+         'bdbdbe',
+         'bdbdbe',
+         'bdbdbe',
+         'bdbdbe']
 # for each tone of the stone: how light it is in the dusk, and how much a lamp adds
 FACING = {'d': (.03, .08), 'b': (.12, .23), 'c': (.16, .34), 'e': (.20, .62), 'P': (.36, .50)}
 
