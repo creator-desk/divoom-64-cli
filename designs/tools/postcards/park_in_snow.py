@@ -1,15 +1,15 @@
 """park-in-snow: Snow in the Park, Winter Postcards (a spare idea, undated). The low sun of a late winter afternoon stands
 between the towers of a city of our own and pours over a park hill. The snow is gold where the light lies and clear blue in
 the long shadows of bare trees, which fan out from under the sun and stripe the whole slope. At the foot of the hill a small
-stone bridge crosses a frozen stream, with an old park lamp at its far end and a grey squirrel on the end of its wall.
+stone bridge crosses a frozen stream, with an old park lamp at its far end and a grey squirrel on the low end stone of its wall.
 
-The story, once a loop (48 frames at 200 ms): frame 0 shows a child in red on a wooden sledge in the middle of the slope. She
+The story, once a loop (48 frames at 200 ms): frame 0 shows a child in a raspberry snowsuit on a wooden sledge in the middle of the slope. She
 swings out over the bridge in a fan of snow and is gone (3-12). Two friends follow on a long sledge (5), lean too far (11) and
 roll off into a drift (14); two hats come up out of it (20), then two happy faces (23). Past them, slowest of all and very
-upright, comes a grown-up in a plum coat on a tea tray (15-33), hands on the knees, turning once on the way, and stops in front
+upright, comes a grown-up in a bottle-green coat and a beret, seated on a tea tray (15-33), hands on the knees, turning once on the way, and stops in front
 of the squirrel. They look at each other, and the squirrel raises a nut like a mark out of ten (36-39). The park lamp warms to
 amber (31-38) and sinks again (41-48). The grown-up glides on over the bridge as straight as before, the friends run back up
-the hill with their sledge (35-46), and the red sledge comes out from behind the great tree (36) and down to where the loop
+the hill with their sledge (35-46), and the first sledge comes out from behind the great tree (36) and down to where the loop
 began.
 
 How it is drawn: each tree is one list of limbs, used for the tree and again for its shadow on the snow (skeleton(),
@@ -138,7 +138,7 @@ def ink(strokes, over=4):
 
 
 # (x, base row on the face, height on the face, height in the art, limbs, thickness)
-TREES = [(34.5, 45.0, 9, 11, 'd', .7), (47.5, 41.0, 13, 22, 'b', .85), (59.5, 40.0, 30, 36, 'c', 1.2)]
+TREES = [(26.5, 46.6, 8.5, 10, 'd', .7), (47.5, 41.0, 13, 22, 'b', .85), (59.5, 40.0, 30, 36, 'c', 1.2)]
 FROM = (22.0, 14.0)                 # the shadows fan out from under the sun, seen on ground that tilts towards us
 
 
@@ -242,7 +242,7 @@ def sun(im, art, warm):
 
 # ---- the ground
 
-PATH = [(64, 35.0), (57, 38.0), (50, 43.0), (42, 47.5), (34, 50.6), (27, 50.6), (22, 48.6), (14, 47.0), (9, 47.0), (0, 49.4),
+PATH = [(64, 35.0), (57, 38.0), (50, 43.0), (42, 47.5), (35, 50.0), (27, 49.2), (22, 47.6), (14, 47.0), (9, 47.0), (0, 49.4),
         (-14, 53.0)]
 DRIFT = (49.0, 55.5)                # the snowdrift: its middle and its top row
 
@@ -279,7 +279,7 @@ def land(art):
 
 
 # (where a tree stands, its limbs, how long its shadow is, how broad); two of them stand just behind the crest
-SHADOWS = [(34.5, 45.0, 'd', 30, 1.0), (41.0, 41.5, 'b', 40, 1.15), (47.5, 41.0, 'b', 44, 1.1), (53.5, 37.0, 'a', 46, 1.2),
+SHADOWS = [(27.0, 46.6, 'd', 30, 1.0), (41.0, 41.5, 'b', 40, 1.15), (47.5, 41.0, 'b', 44, 1.1), (53.5, 37.0, 'a', 46, 1.2),
            (59.5, 40.0, 'c', 40, 1.2)]
 
 
@@ -303,8 +303,8 @@ def ground(im, art, warm):
                 lv = 9.6
             s = shade[y, x]
             s = 1.0 if s > .55 else .5 if s > .25 else 0.0
-            if x < 23 and y < 60:                          # the towers' own shadow lies over the far bank
-                e = 20.5 + (y - top) * .5
+            if x < 20 and y < 60:                          # the towers' own shadow lies over the far bank
+                e = 17.5 + (y - top) * .2
                 s = 1.0 if x < e else .5 if x < e + 1 else s
                 lv = 7.4 if d < 1.2 else 5.6 - .25 * d
             put(im, x, y, snow(round(lv * 1.5) / 1.5, s, warm), 1.0 if d >= 0 else 1 - (top - y))
@@ -343,7 +343,7 @@ def parapet(x):
 def bridge(im, warm):
     """One round arch, its near side in shade; snow lies along the wall and catches the sun."""
     cx, cy, r = ARCH
-    for x in range(0, 24):
+    for x in range(0, 20):
         t = int(parapet(x + .5))
         foot = 60.4 + .8 * math.sin(x * 1.3)
         for y in range(t, N):
@@ -358,12 +358,12 @@ def bridge(im, warm):
             put(im, x, y, c)
         for y, c in ((t - 2, snow(9.6, 0, warm)), (t - 1, snow(6.5, 0, warm)), (t, '#66508A')):
             put(im, x, y, c)
-    for x in (21, 22, 23):                                 # the end post, where the squirrel sits
-        for y in range(49, 61):
-            put(im, x, y, '#E0B0A4' if x == 23 else '#8A6CA0' if y % 3 else '#735A92')
-        put(im, x, 49, '#66508A')
-        put(im, x, 48, snow(6.5, 0, warm))
-        put(im, x, 47, snow(9.6, 0, warm))
+    for y in range(int(parapet(19.5)) + 1, 61):            # its end takes a little of the sun
+        put(im, 19, y, '#C898A0')
+    for x in range(20, 27):                                # the wall steps down to a low end stone, where the squirrel sits
+        for y in range(56, 62):
+            put(im, x, y, snow(9.6, 0, warm) if y == 56 else snow(6.5, 0, warm) if y == 57 and x < 26 else
+                '#E0B0A4' if x == 26 else '#66508A' if y == 58 else '#735A92' if (x + y // 2) % 4 == 0 else '#8A6CA0')
 
 
 def lamp(im, art, g):
@@ -448,7 +448,7 @@ def route_y(x):
 
 # the red sledge's column at steps 24..40 (32 is frame 0), and the tea tray's at steps 8..35
 RED_X = [61, 59, 57, 54.5, 52, 49.5, 47, 44.4, 40, 36, 31, 26, 21, 15, 9, 2, -5]
-TRAY_X = [61, 59, 57, 54.5, 52, 50, 48, 46, 44, 41.5, 39, 36.5, 34, 32, 31, 31, 31, 31, 29, 26, 23, 19.5, 16.5, 13, 10, 5, -1, -8]
+TRAY_X = [61, 59, 57, 54.5, 53, 51.5, 50, 48.5, 47, 45, 42.5, 40, 38, 36.5, 35, 35, 35, 35, 33, 30.5, 27.5, 24, 20.5, 16.4, 13, 8.5, 2, -7]
 PAIR = [(60, 37.5), (56.5, 40.8), (54.4, 43.6), (54, 44.6), (52, 48.3), (50.5, 52)]          # steps 4..9
 
 
@@ -462,56 +462,58 @@ def at_step(b, first, places):
 
 # ---- people
 
-RED = {'p': '#FFE9C8', 'h': '#E8283C', 'H': '#A81840', 's': '#FFC89C', 'S': '#F09A84', 'd': '#3A1838', 'r': '#5E2C34', 'k': '#FFF2D8',
-       'j': '#F03440', 'J': '#B41C44', 'm': '#24306E', 'l': '#3A4690', 'b': '#22204C'}
-TEAL = {'p': '#FFF2D8', 'h': '#12A8A0', 'H': '#0A7484', 's': '#E8AC84', 'S': '#D08478', 'd': '#2A1430', 'r': '#2E1C2C', 'k': '#FF7A3C',
+RED = {'p': '#FFF4DC', 'h': '#4CCFA8', 'H': '#FFF4DC', 's': '#FFC89C', 'S': '#F09A84', 'd': '#3A1838', 'r': '#5E2C34', 'k': '#4CCFA8',
+       'j': '#DE2C70', 'J': '#A01C5C', 'm': '#4CCFA8', 'l': '#C4246A', 'b': '#7A4628'}
+TEAL = {'p': '#FFF2D8', 'h': '#12A8A0', 'H': '#0A7484', 's': '#E8AC84', 'S': '#D08478', 'd': '#2A1430', 'r': '#54303C', 'k': '#FF7A3C',
         'j': '#1CB8AC', 'J': '#0C7C8C', 'm': '#FF7A3C', 'l': '#3C3C78', 'b': '#22204C'}
 YELLOW = {'p': '#E8447C', 'h': '#FFC81E', 'H': '#E0901C', 's': '#A8684C', 'S': '#945048', 'd': '#200E24', 'r': '#22121E', 'k': '#E8447C',
           'j': '#FFCE28', 'J': '#E0941E', 'm': '#E8447C', 'l': '#5A3C80', 'b': '#22204C'}
-PLUM = {'n': '#3E2048', 'N': '#F4B02C', 'k': '#44408A', 's': '#FFCCA4', 'S': '#F0A088', 'd': '#2E1230', 'r': '#6E4658', 'y': '#F4B02C', 'Y': '#D08020',
-        'P': '#8A2C74', 'Q': '#6A1E62', 'L': '#B04A8C', 'm': '#F4B02C', 'b': '#2C1640'}
+ELDER = {'n': '#C4502C', 'N': '#943424', 's': '#FFCCA4', 'S': '#F0A088', 'd': '#2E1230', 'r': '#C2BED0', 'R': '#8E8AA6', 'y': '#FFF4DC',
+         'Y': '#DDB488', 'e': '#C05A50', 'P': '#1E7050', 'Q': '#12503F', 'L': '#3C9468', 'm': '#C4502C', 'k': '#5868A0', 'b': '#4A2A34'}
 
 # facing left, the way they ride
-KID = ['.hhhp....',
-       'hhhhh....',
-       'HHHHHr...',
-       'sdsSr....',
-       'ssssrkk..',
-       '.kkkkk.kk',
-       '.jjjjJ...',
-       'mjjjjJ...',
-       '.lljjJ...',
-       'bllllJ...']
-KID_SMALL = ['.hhp.', 'hhhh.', 'sdsr.', '.kkkk', 'mjjJ.', 'bllJ.']
-BEHIND = ['.hhhp....',
-          'hhhhh....',
-          'HHHHHr...',
-          'sdsSr....',
-          'ssssrkk..',
-          '.kkkkk.kk',
-          '.jjjjJ...',
-          'jjjjjJ...',
-          '.jjjjJ...',
-          '.llllJ...']
+KID = ['..pp.....',
+       '..hhh....',
+       '.HHHHH...',
+       '.hhhhhr..',
+       '.sdssr...',
+       '.sSss....',
+       '..kkkk.kk',
+       '..jjjjJk.',
+       '.mjjjjJ..',
+       '.lljjjJ..',
+       'bblllJJ..']
+KID_SMALL = ['..p..', '.hhh.', '.HHH.', '.sdr.', '.kkkk', 'mjjJ.', 'bllJ.']
+BEHIND = ['..pp.....',
+          '..hhh....',
+          '.HHHHH...',
+          '.hhhhhr..',
+          '.sdssr...',
+          '.sSss....',
+          '..kkkk.kk',
+          '..jjjjJk.',
+          '.jjjjjJ..',
+          '.jjjjjJ..',
+          '..lllJJ..']
 TUMBLE_A = ['..bb.....', '..ll..hh.', '.jjjjshhh', '.jjjjssdh', '.mJJJ.sh.', '...m.....']          # head over heels
 TUMBLE_B = ['.hh......', 'hhsjjj..b', 'hdssjjjll', '.hhsjjJll', '...mJJ..b']
 RUN = {'a': ['.phhh.', '.hhhhh', 'rHHHHH', '.rSsds', 'k.ssss', '.kkkk.', 'mjjjj.', '.Jjjjm', '.Jjjj.', '.ll.l.', 'bb..bb'],
        'b': ['.phhh.', '.hhhhh', 'rHHHHH', '.rSsds', '.kssss', 'kkkkk.', '.jjjj.', '.Jjjm.', '.Jjjj.', '..lll.', '..bbb.']}
 PEEK = {'hat': ['..pp..', '.hhhh.', 'hhhhhh', 'HHHHHH'],
-        'face': ['..pp..', '.hhhh.', 'hhhhhh', 'HHHHHH', 'sdssds', 'SsssSs', '.seos.']}
+        'face': ['..pp..', '.hhhh.', 'hhhhhh', 'HHHHHH', 'rdssdr', 'rSssSr', '.seos.']}
 
-# the grown-up on the tea tray, from four sides
+# the grown-up on the tea tray, from its sides: seated, with knees drawn up and a hand on each, the coat's hem spread on the tray
 SITTER = {
-    'side': ['...nnnn...', '..nnnnnn..', '..NNNNNN..', '.nnnnnnnn.', '..sssrr...', '..sdsrr...', '..Ssss....', '...yyyyy..', '...LPPyyy.',
-             '...LPPPQyy', '...LPPPQ..', '..LPPPPQ..', '.mPPPPPQ..', '.kkPPPPQ..', '.k.kkPPQ..', 'bb.bbPPQQ.'],
-    'front': ['...nnnn...', '..nnnnnn..', '..NNNNNN..', '.nnnnnnnn.', '...ssss...', '...dssd...', '...SssS...', '...yyyy...', '..LPyyPQ..',
-              '..LPPyPQ..', '.LLPPyPQQ.', '.L.PPPP.Q.', '.mkPPPPkm.', '..kkPPkk..', '..kkQQkk..', '..bb..bb..'],
-    'back': ['...nnnn...', '..nnnnnn..', '..NNNNNN..', '.nnnnnnnn.', '...rrrr...', '...rrrr...', '...yyyy...', '..LPyyPQ..', '..LPyyPQ..',
-             '..LPPyPQ..', '.LLPPPPQQ.', '.LPPPPPPQ.', '.LPPPPPPQ.', '.LPPQPPPQ.', '.PPPQPPPQ.', '.PPPQPPPQ.']}
+    'side': ['....nnnnn...', '...nnnnnnN..', '....sssrrRR.', '....sdsrrRR.', '....Ssssr...', '.....yYyYy..', '....LPPPPQyY', '.mmLLPPPPQy.',
+             '.kkkPPPPPQ..', '.kkkkPPPPQ..', '.kk.kkPPPQ..', '.kk..kPPPQQ.', 'bbb..PPPPQQQ'],
+    'front': ['....nnnnn...', '...nnnnnnN..', '...rssssr...', '...rdssdr...', '....SeeS....', '...yYyYyY...', '...LyYPPQ...', '..LPyYPPQQ..',
+              '..LmmPPmmQ..', '..PkkPPkkQ..', '.LPkkPPkkQQ.', '.LPkkPPkkQQ.', 'LLPbbPPbbQQQ'],
+    'back': ['....nnnnn...', '...nnnnnnN..', '...rrrrrr...', '...rrRRrr...', '....rRRr....', '...yYyYyY...', '...LPPPPQ...', '..LPPPPPPQ..',
+             '..LPPPPPPQ..', '..LPPPPPPQ..', '.LPPPQPPPQQ.', 'LLPPPQPPPPQQ', 'LPPPPQPPPPQQ']}
 # what the sitter shows at steps 8..35: one slow turn on the way down
 TURN = 'LLLLFFRRRBBBLLLLLLLLLLLLLLLL'
 
-SQUIRREL = {'g': '#5C5878', 'G': '#8480A0', 't': '#8E8AAC', 'T': '#B8B0C8', 'w': '#F0DCD0', 'd': '#1C1230', 'n': '#9A4C24', 'N': '#D07C38'}
+SQUIRREL = {'g': '#5C5878', 'G': '#8480A0', 't': '#6E6A90', 'T': '#9A94B4', 'w': '#F0DCD0', 'd': '#1C1230', 'n': '#9A4C24', 'N': '#D07C38'}
 SQUIRREL_ROWS = {'sit': ['.tT....', 'tTT..g.', 'tT..ggg', 'tT..gdg', 'tTgggg.', '.tggwnn', '..ggGg.'],
                  'nut': ['.tT..NN', 'tTT..nn', 'tT..ggg', 'tT..gdg', 'tTggg.g', '.tggww.', '..ggGg.']}
 
@@ -535,7 +537,7 @@ def stamp(im, rows, legend, x, foot, lit=1.0, flip=False, lean=0.0, keep=None):
 
 def light_at(x, y, art):
     """How sunlit a figure is that stands at (x, y): three soft steps, taken over the width of its feet."""
-    if x < 22:
+    if x < 20:
         return .75
     shade = land(art)
     xs = [int(round(x + i)) for i in range(-4, 5)]
@@ -551,7 +553,7 @@ def cast(im, x, y, length, half, art):
         q = i / 2
         for w in range(-half, half + 1):
             a, b = int(round(x + q * .8 + w)), int(round(y + 1 + q * .5))
-            if 24 <= a < N and 0 <= b < N and b > crest(a, art):
+            if 20 <= a < N and 0 <= b < N and b > crest(a, art):
                 put(im, a, b, snow(7, 1, 0), .9)
 
 
@@ -610,8 +612,8 @@ def fan(im, b, art):
     """The fan of snow where the red sledge swings on to the bridge."""
     age = at_step(b, 34, [0, .3, .6, .9])
     if age is not None:
-        puff(im, 27, 53, 77, 2.5, age, art, 7, 8)
-        puff(im, 26, 53, 78, 2.0, age, art, 3, 7, -1)
+        puff(im, 30, 52, 77, 2.5, age, art, 7, 8)
+        puff(im, 33, 53, 78, 2.0, age, art, 3, 7)
 
 
 def pair_ride(im, b, art):
@@ -700,21 +702,21 @@ def tray(im, b, art):
     side = at_step(b, 8, TURN)
     cast(im, x, fy, 7, 2, art)
     cx = int(round(x))
-    for i in range(-5, 6):
-        put(im, cx + i, fy, toned('#8E9CC8' if abs(i) == 5 else '#C8D4F0' if i < 2 else '#A4B2DC', lit))
-        if abs(i) < 5:
-            put(im, cx + i, fy + 1, toned('#6C78B0', lit))
-    put(im, cx - 6, fy - 1, toned('#E4ECFA', lit))
-    if x > 30:
-        put(im, cx + 6, fy - 1, toned('#A4B2DC', lit))
+    for i in range(-7, 8):                                 # a silver tray with a light rim, wider than the coat
+        put(im, cx + i, fy, toned('#F2F8FF' if abs(i) > 5 else '#B4C2E4' if i < 2 else '#98A8D4', lit))
+        if abs(i) < 7:
+            put(im, cx + i, fy + 1, toned('#6472A8', lit))
+    for i in (-8, 8):
+        put(im, cx + i, fy - 1, toned('#F2F8FF', lit))
     rows = SITTER['front' if side == 'F' else 'back' if side == 'B' else 'side']
-    if x > 47:                                             # smaller, further up the hill
-        rows = rows[:9] + rows[12 if x < 51 else 14 if x < 53.5 else 15:]
-    stamp(im, rows, PLUM, x, fy - 1, lit, flip=side == 'R')
+    if x > 52:                                             # smaller, further up the hill
+        rows = rows[:9] + rows[10:]
+        rows = rows[:6] + rows[7:]
+    stamp(im, rows, ELDER, x, fy - 1, lit, flip=side == 'R')
 
 
 def squirrel(im, b, art):
-    stamp(im, SQUIRREL_ROWS['nut' if 24 <= b < 27 else 'sit'], SQUIRREL, 21, 46)
+    stamp(im, SQUIRREL_ROWS['nut' if 24 <= b < 27 else 'sit'], SQUIRREL, 23, 55)
 
 
 # ---- a frame
@@ -746,8 +748,8 @@ def frame(k, art):
     trees(im, art, (2,))
     ice(im, warm)
     bridge(im, warm)
-    squirrel(im, b, art)
     fan(im, b, art)
+    squirrel(im, b, art)
     pair_ride(im, two, art)
     drift(im, two, art, warm)
     empty(im, two, art)
