@@ -94,7 +94,7 @@
   {
    "id": "artists-floating-world",
    "title": "Artists I: The Floating World",
-   "about": "Japanese woodblock prints by Hokusai and Hiroshige, redrawn at 64 pixels, each with a little motion of its own."
+   "about": "Japanese woodblock prints by Hokusai, Hiroshige and Yoshida, redrawn at 64 pixels, each with a little motion of its own."
   },
   {
    "id": "days-to-mark",
@@ -104,7 +104,7 @@
   {
    "id": "film-frontier",
    "title": "Film II: Frontier and Adventure",
-   "about": "Adventure film genres, each a scene of our own: the western, the cattle drive, the sea battle, jungle ruins, the duel, the mountain temple, the caravan, the road movie and the siege."
+   "about": "Adventure film genres, each a scene of our own: the western, the cattle drive, the sea battle, jungle ruins, the duel, the mountain temple, the caravan, the road movie, the siege, the longship and the treasure map."
   },
   {
    "id": "wild-places",
@@ -119,7 +119,7 @@
   {
    "id": "games-quests",
    "title": "Games II: Quests",
-   "about": "Games of quests and quiet work, each a game of our own: the starting village, the dungeon, the boss battle, the farm, the fishing pier, the adventure, the tower defense and the cave."
+   "about": "Games of quests and quiet work, each a game of our own: the starting village, the dungeon, the boss battle, the farm, the fishing pier, the adventure, the tower defense, the cave, the quest board, the city and the survival camp."
   },
   {
    "id": "music-stage-street",
@@ -2244,6 +2244,29 @@
    }
   },
   {
+   "template": "cold-brew",
+   "title": "Cold Brew",
+   "description": "A jar of cold brew glows amber on a sunny windowsill as milk blooms through a glass of iced coffee.",
+   "tags": [
+    "coldbrew",
+    "coffee",
+    "pixelart"
+   ],
+   "collection": "coffee-bar",
+   "category": "everyday",
+   "face_gif": "gallery/cold-brew.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "cold-brew-art",
+    "title": "Cold Brew",
+    "description": "A jar of cold brew glows amber on a sunny windowsill as milk blooms through a glass of iced coffee.",
+    "gif": "gallery/cold-brew-art.gif"
+   }
+  },
+  {
    "template": "noir-office",
    "title": "The Detective's Office",
    "description": "Neon through the blinds lays red bars across a detective at his desk at night.",
@@ -2701,6 +2724,29 @@
     "title": "Claw Machine",
     "description": "A claw machine in a dark arcade: the claw lowers over a heap of plush toys and grabs the chick, which slips out of the claw and tumbles back onto the pile.",
     "gif": "gallery/claw-machine-art.gif"
+   }
+  },
+  {
+   "template": "high-score",
+   "title": "High Score",
+   "description": "Three little champions on an arcade podium: the winner wobbles under a cup bigger than itself, and the next one bites it to see if it is gold.",
+   "tags": [
+    "highscore",
+    "arcade",
+    "pixelart"
+   ],
+   "collection": "games-arcade-night",
+   "category": "creative",
+   "face_gif": "gallery/high-score.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6F8FF",
+   "date": "#38E4FF",
+   "art": {
+    "template": "high-score-art",
+    "title": "High Score",
+    "description": "Three little champions on an arcade podium: the winner wobbles under a cup bigger than itself, and the next one bites it to see if it is gold.",
+    "gif": "gallery/high-score-art.gif"
    }
   },
   {
@@ -3211,6 +3257,29 @@
    }
   },
   {
+   "template": "paris-rooftops",
+   "title": "Paris Rooftops",
+   "description": "A couple lean together in a lit dormer over the zinc rooftops of Paris at blue hour, the city's lights coming on below the dark tower.",
+   "tags": [
+    "paris",
+    "nightcity",
+    "pixelart"
+   ],
+   "collection": "cities-after-dark",
+   "category": "nature",
+   "face_gif": "gallery/paris-rooftops.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#F0FFF8",
+   "date": "#7EF2C4",
+   "art": {
+    "template": "paris-rooftops-art",
+    "title": "Paris Rooftops",
+    "description": "A couple lean together in a lit dormer over the zinc rooftops of Paris at blue hour, the city's lights coming on below the dark tower.",
+    "gif": "gallery/paris-rooftops-art.gif"
+   }
+  },
+  {
    "template": "synthwave-drive",
    "title": "Synthwave Drive",
    "description": "A convertible drives a neon grid highway toward a striped sunset sun, between palms and wireframe mountains on the horizon.",
@@ -3372,6 +3441,98 @@
    }
   },
   {
+   "template": "record-shop",
+   "title": "Record Shop",
+   "description": "A small record shop late at night: crates of vinyl, a record turning on the counter, a lit listening booth and OPEN LATE in neon in the window.",
+   "tags": [
+    "vinyl",
+    "recordshop",
+    "pixelart"
+   ],
+   "collection": "music-late-night-radio",
+   "category": "creative",
+   "face_gif": "gallery/record-shop.gif",
+   "frames": 16,
+   "speed_ms": 156,
+   "clock": "#FFF3EA",
+   "date": "#E9A6FF",
+   "art": {
+    "template": "record-shop-art",
+    "title": "Record Shop",
+    "description": "A small record shop late at night: crates of vinyl, a record turning on the counter, a lit listening booth and OPEN LATE in neon in the window.",
+    "gif": "gallery/record-shop-art.gif"
+   }
+  },
+  {
+   "template": "on-air",
+   "title": "On Air",
+   "description": "A late-night radio studio: a microphone on its arm, a mixing desk with glowing meters and a red ON AIR light, over a sleeping city where a radio mast sends out its signal.",
+   "tags": [
+    "radio",
+    "latenight",
+    "pixelart"
+   ],
+   "collection": "music-late-night-radio",
+   "category": "creative",
+   "face_gif": "gallery/on-air.gif",
+   "frames": 20,
+   "speed_ms": 143,
+   "clock": "#FFF3EA",
+   "date": "#E9A6FF",
+   "art": {
+    "template": "on-air-art",
+    "title": "On Air",
+    "description": "A late-night radio studio: a microphone on its arm, a mixing desk with glowing meters and a red ON AIR light, over a sleeping city where a radio mast sends out its signal.",
+    "gif": "gallery/on-air-art.gif"
+   }
+  },
+  {
+   "template": "piano-bar",
+   "title": "Piano Bar",
+   "description": "Late in a hotel piano bar: a pianist's hands on the keys of a black grand under a brass lamp, a brandy glass of tips on the case and the city's lights far below the tall windows.",
+   "tags": [
+    "piano",
+    "latenight",
+    "pixelart"
+   ],
+   "collection": "music-late-night-radio",
+   "category": "creative",
+   "face_gif": "gallery/piano-bar.gif",
+   "frames": 16,
+   "speed_ms": 197,
+   "clock": "#FFF3EA",
+   "date": "#E9A6FF",
+   "art": {
+    "template": "piano-bar-art",
+    "title": "Piano Bar",
+    "description": "Late in a hotel piano bar: a pianist's hands on the keys of a black grand under a brass lamp, a brandy glass of tips on the case and the city's lights far below the tall windows.",
+    "gif": "gallery/piano-bar-art.gif"
+   }
+  },
+  {
+   "template": "rooftop-sax",
+   "title": "Rooftop Sax",
+   "description": "Late at night a saxophonist plays on a fire escape before a huge low moon, and her ribbons of music warm the neighbours' windows one by one.",
+   "tags": [
+    "saxophone",
+    "jazz",
+    "pixelart"
+   ],
+   "collection": "music-late-night-radio",
+   "category": "creative",
+   "face_gif": "gallery/rooftop-sax.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3EA",
+   "date": "#E9A6FF",
+   "art": {
+    "template": "rooftop-sax-art",
+    "title": "Rooftop Sax",
+    "description": "Late at night a saxophonist plays on a fire escape before a huge low moon, and her ribbons of music warm the neighbours' windows one by one.",
+    "gif": "gallery/rooftop-sax-art.gif"
+   }
+  },
+  {
    "template": "great-wave",
    "title": "The Great Wave",
    "description": "After Katsushika Hokusai, Under the Wave off Kanagawa (c. 1831). The great wave rolls, its claw of foam curling over three boats as they rise and dip, with Fuji small and still in the trough.",
@@ -3530,6 +3691,29 @@
     "title": "Moon Pine",
     "description": "After Utagawa Hiroshige, Moon Pine, Ueno (1857). Through the looped pine, cherry petals drift down by the far shore, ripples shift on the pond and a small boat rocks.",
     "gif": "gallery/moon-pine-art.gif"
+   }
+  },
+  {
+   "template": "sailing-boats",
+   "title": "Sailing Boats",
+   "description": "After Yoshida Hiroshi, Sailing Boats: Morning (1921). A breath of wind fills a tall square sail at first light, and the boat slides on over its own reflection.",
+   "tags": [
+    "shinhanga",
+    "sailing",
+    "pixelart"
+   ],
+   "collection": "artists-floating-world",
+   "category": "creative",
+   "face_gif": "gallery/sailing-boats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#14233F",
+   "date": "#7A2430",
+   "art": {
+    "template": "sailing-boats-art",
+    "title": "Sailing Boats",
+    "description": "After Yoshida Hiroshi, Sailing Boats: Morning (1921). A breath of wind fills a tall square sail at first light, and the boat slides on over its own reflection.",
+    "gif": "gallery/sailing-boats-art.gif"
    }
   },
   {
@@ -4016,6 +4200,52 @@
    }
   },
   {
+   "template": "longship",
+   "title": "Longship",
+   "description": "A dragon-prowed longship rows out of the fog of a fjord at dawn, and something large and gentle slides by beneath its bow.",
+   "tags": [
+    "longship",
+    "fjord",
+    "pixelart"
+   ],
+   "collection": "film-frontier",
+   "category": "creative",
+   "face_gif": "gallery/longship.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFE0A0",
+   "art": {
+    "template": "longship-art",
+    "title": "Longship",
+    "description": "A dragon-prowed longship rows out of the fog of a fjord at dawn, and something large and gentle slides by beneath its bow.",
+    "gif": "gallery/longship-art.gif"
+   }
+  },
+  {
+   "template": "treasure-map",
+   "title": "Treasure Map",
+   "description": "An old map by candlelight: its inked island wakes in full colour, a dotted path lights up, and a crab finds a crown in the treasure chest.",
+   "tags": [
+    "treasuremap",
+    "adventure",
+    "pixelart"
+   ],
+   "collection": "film-frontier",
+   "category": "creative",
+   "face_gif": "gallery/treasure-map.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#4A0A24",
+   "art": {
+    "template": "treasure-map-art",
+    "title": "Treasure Map",
+    "description": "An old map by candlelight: its inked island wakes in full colour, a dotted path lights up, and a crab finds a crown in the treasure chest.",
+    "gif": "gallery/treasure-map-art.gif"
+   }
+  },
+  {
    "template": "patagonia-towers",
    "title": "Patagonia",
    "description": "Three granite towers glow red in the first sun above a hanging glacier and a turquoise glacial lake, as a condor circles.",
@@ -4292,6 +4522,52 @@
    }
   },
   {
+   "template": "stone-forest",
+   "title": "Stone Forest",
+   "description": "White sifakas leap between razor-sharp limestone spires above a green canyon in Madagascar.",
+   "tags": [
+    "madagascar",
+    "lemur",
+    "pixelart"
+   ],
+   "collection": "wild-places",
+   "category": "nature",
+   "face_gif": "gallery/stone-forest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1A3C",
+   "date": "#3E1634",
+   "art": {
+    "template": "stone-forest-art",
+    "title": "Stone Forest",
+    "description": "White sifakas leap between razor-sharp limestone spires above a green canyon in Madagascar.",
+    "gif": "gallery/stone-forest-art.gif"
+   }
+  },
+  {
+   "template": "cenote-light",
+   "title": "Cenote",
+   "description": "A shaft of sun falls through the roof of a limestone cave onto a turquoise pool where two swimmers float and swallows circle.",
+   "tags": [
+    "cenote",
+    "cave",
+    "pixelart"
+   ],
+   "collection": "wild-places",
+   "category": "nature",
+   "face_gif": "gallery/cenote-light.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2D2",
+   "date": "#7FE6D8",
+   "art": {
+    "template": "cenote-light-art",
+    "title": "Cenote",
+    "description": "A shaft of sun falls through the roof of a limestone cave onto a turquoise pool where two swimmers float and swallows circle.",
+    "gif": "gallery/cenote-light-art.gif"
+   }
+  },
+  {
    "template": "sugar-shack",
    "title": "Sugar Shack",
    "description": "Steam rolls from a small timber sugar house as the last snow melts, and a drop of sap falls into the bucket on an old maple.",
@@ -4496,6 +4772,75 @@
     "title": "Cave Explorer",
     "description": "Deep in a glowing cave, a little caver leaps from wall to wall up to a golden winged boot.",
     "gif": "gallery/cave-explorer-art.gif"
+   }
+  },
+  {
+   "template": "quest-board",
+   "title": "Quest Board",
+   "description": "A tavern notice board by lantern light: a hand passes over the dragon and the slime and picks the lost cat, who strolls in for a scratch.",
+   "tags": [
+    "questboard",
+    "retrogaming",
+    "pixelart"
+   ],
+   "collection": "games-quests",
+   "category": "creative",
+   "face_gif": "gallery/quest-board.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#260A2A",
+   "date": "#5C0A1E",
+   "art": {
+    "template": "quest-board-art",
+    "title": "Quest Board",
+    "description": "A tavern notice board by lantern light: a hand passes over the dragon and the slime and picks the lost cat, who strolls in for a scratch.",
+    "gif": "gallery/quest-board-art.gif"
+   }
+  },
+  {
+   "template": "city-builder",
+   "title": "City Builder",
+   "description": "A toy city on a slab of land folds itself away at a tap, all but one stubborn little house, and springs up again.",
+   "tags": [
+    "citybuilder",
+    "isometric",
+    "pixelart"
+   ],
+   "collection": "games-quests",
+   "category": "creative",
+   "face_gif": "gallery/city-builder.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6F8FF",
+   "date": "#38E4FF",
+   "art": {
+    "template": "city-builder-art",
+    "title": "City Builder",
+    "description": "A toy city on a slab of land folds itself away at a tap, all but one stubborn little house, and springs up again.",
+    "gif": "gallery/city-builder-art.gif"
+   }
+  },
+  {
+   "template": "survival-camp",
+   "title": "Survival Camp",
+   "description": "A small camp in a dark forest: eyes open all round, the fire sinks, and the last log shows three shy guests with soup bowls.",
+   "tags": [
+    "survivalgame",
+    "retrogaming",
+    "pixelart"
+   ],
+   "collection": "games-quests",
+   "category": "creative",
+   "face_gif": "gallery/survival-camp.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6F8FF",
+   "date": "#38E4FF",
+   "art": {
+    "template": "survival-camp-art",
+    "title": "Survival Camp",
+    "description": "A small camp in a dark forest: eyes open all round, the fire sinks, and the last log shows three shy guests with soup bowls.",
+    "gif": "gallery/survival-camp-art.gif"
    }
   },
   {
@@ -4729,6 +5074,29 @@
    }
   },
   {
+   "template": "basement-show",
+   "title": "Basement Show",
+   "description": "A punk band squeezed into a basement beside the washing machine, seen over a bouncing crowd. Even the neighbour comes down to dance.",
+   "tags": [
+    "music",
+    "punk",
+    "pixelart"
+   ],
+   "collection": "music-stage-street",
+   "category": "creative",
+   "face_gif": "gallery/basement-show.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "basement-show-art",
+    "title": "Basement Show",
+    "description": "A punk band squeezed into a basement beside the washing machine, seen over a bouncing crowd. Even the neighbour comes down to dance.",
+    "gif": "gallery/basement-show-art.gif"
+   }
+  },
+  {
    "template": "starry-night",
    "title": "The Starry Night",
    "description": "After Vincent van Gogh, The Starry Night (1889). The great swirl turns slowly, and a wave of light crosses the sky, waking each star and then the moon.",
@@ -4959,6 +5327,29 @@
    }
   },
   {
+   "template": "cafe-terrace",
+   "title": "Café Terrace at Night",
+   "description": "After Vincent van Gogh, Café Terrace at Night (1888). Diners come and go under the yellow awning, the waiter goes from table to table, and the stars open like flowers.",
+   "tags": [
+    "vangogh",
+    "cafe",
+    "pixelart"
+   ],
+   "collection": "artists-colour-light",
+   "category": "creative",
+   "face_gif": "gallery/cafe-terrace.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "cafe-terrace-art",
+    "title": "Café Terrace at Night",
+    "description": "After Vincent van Gogh, Café Terrace at Night (1888). Diners come and go under the yellow awning, the waiter goes from table to table, and the stars open like flowers.",
+    "gif": "gallery/cafe-terrace-art.gif"
+   }
+  },
+  {
    "template": "space-station",
    "title": "Station Window",
    "description": "A blue planet turns past the round window of a space station, and a red mug floats by with its drop of tea as the sun comes up.",
@@ -5140,6 +5531,75 @@
     "title": "Time Machine",
     "description": "After H. G. Wells, The Time Machine (1895): a brass and crystal machine wakes in a quiet study, and a whole day and year go by outside the window.",
     "gif": "gallery/time-machine-art.gif"
+   }
+  },
+  {
+   "template": "three-moons",
+   "title": "Three Moons",
+   "description": "Under three moons, a little rover stops at a glowing plant in an alien desert and meets a shy creature with shining ears.",
+   "tags": [
+    "scifi",
+    "alien",
+    "pixelart"
+   ],
+   "collection": "film-out-there",
+   "category": "creative",
+   "face_gif": "gallery/three-moons.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2F7FF",
+   "date": "#FFD88A",
+   "art": {
+    "template": "three-moons-art",
+    "title": "Three Moons",
+    "description": "Under three moons, a little rover stops at a glowing plant in an alien desert and meets a shy creature with shining ears.",
+    "gif": "gallery/three-moons-art.gif"
+   }
+  },
+  {
+   "template": "deep-sea-base",
+   "title": "Deep-Sea Base",
+   "description": "A glass dome glows on the dark sea floor, a little orange submarine docks with a cake, and a puzzled anglerfish comes to look in.",
+   "tags": [
+    "ocean",
+    "scifi",
+    "pixelart"
+   ],
+   "collection": "film-out-there",
+   "category": "creative",
+   "face_gif": "gallery/deep-sea-base.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2F7FF",
+   "date": "#FFD88A",
+   "art": {
+    "template": "deep-sea-base-art",
+    "title": "Deep-Sea Base",
+    "description": "A glass dome glows on the dark sea floor, a little orange submarine docks with a cake, and a puzzled anglerfish comes to look in.",
+    "gif": "gallery/deep-sea-base-art.gif"
+   }
+  },
+  {
+   "template": "asteroid-miners",
+   "title": "Asteroid Miners",
+   "description": "Two astronauts drill a great amethyst out of an asteroid, net it before it floats away, and load it into their little patched tug.",
+   "tags": [
+    "space",
+    "astronaut",
+    "pixelart"
+   ],
+   "collection": "film-out-there",
+   "category": "creative",
+   "face_gif": "gallery/asteroid-miners.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2F7FF",
+   "date": "#FFD88A",
+   "art": {
+    "template": "asteroid-miners-art",
+    "title": "Asteroid Miners",
+    "description": "Two astronauts drill a great amethyst out of an asteroid, net it before it floats away, and load it into their little patched tug.",
+    "gif": "gallery/asteroid-miners-art.gif"
    }
   },
   {
@@ -5396,6 +5856,29 @@
    }
   },
   {
+   "template": "midnight-sun",
+   "title": "Midnight Sun",
+   "description": "The sun rolls along the mouth of a fjord at midnight, almost touches the sea and climbs again, as two friends watch from a cabin's jetty.",
+   "tags": [
+    "fjord",
+    "midnightsun",
+    "pixelart"
+   ],
+   "collection": "summer-postcards",
+   "category": "nature",
+   "face_gif": "gallery/midnight-sun.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "midnight-sun-art",
+    "title": "Midnight Sun",
+    "description": "The sun rolls along the mouth of a fjord at midnight, almost touches the sea and climbs again, as two friends watch from a cabin's jetty.",
+    "gif": "gallery/midnight-sun-art.gif"
+   }
+  },
+  {
    "template": "kart-race",
    "title": "Kart Race",
    "description": "Three go-karts race round a bend by the sea: two bump side by side, the drivers trade a look, and a striped blimp floats over the beach.",
@@ -5626,6 +6109,29 @@
    }
   },
   {
+   "template": "speedboat-slalom",
+   "title": "Speedboat Slalom",
+   "description": "Three toy speedboats weave between fat buoys on a mountain lake: one bumps and spins, one loses a straw hat, and the coral boat wins.",
+   "tags": [
+    "speedboat",
+    "summer",
+    "pixelart"
+   ],
+   "collection": "games-summer",
+   "category": "creative",
+   "face_gif": "gallery/speedboat-slalom.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "speedboat-slalom-art",
+    "title": "Speedboat Slalom",
+    "description": "Three toy speedboats weave between fat buoys on a mountain lake: one bumps and spins, one loses a straw hat, and the coral boat wins.",
+    "gif": "gallery/speedboat-slalom-art.gif"
+   }
+  },
+  {
    "template": "midsummer",
    "title": "Midsummer",
    "description": "Late sun on a flower meadow, and friends of all ages dance round the maypole until its ribbons make a braid.",
@@ -5738,6 +6244,29 @@
     "title": "Pool Day",
     "description": "Two bounces, one giant cannonball, and a flamingo float with a very wet reader in it.",
     "gif": "gallery/pool-day-art.gif"
+   }
+  },
+  {
+   "template": "summer-storm",
+   "title": "Summer Storm",
+   "description": "A thunderhead rolls over a glowing cornfield, seen from a porch swing under one warm quilt.",
+   "tags": [
+    "storm",
+    "summer",
+    "pixelart"
+   ],
+   "collection": "summer-begins",
+   "category": "nature",
+   "face_gif": "gallery/summer-storm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "summer-storm-art",
+    "title": "Summer Storm",
+    "description": "A thunderhead rolls over a glowing cornfield, seen from a porch swing under one warm quilt.",
+    "gif": "gallery/summer-storm-art.gif"
    }
   },
   {
