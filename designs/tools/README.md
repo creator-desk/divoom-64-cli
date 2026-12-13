@@ -93,8 +93,9 @@ python3 designs/tools/regenerate.py --check              # every design, then co
 python3 designs/tools/regenerate.py --check-only         # compare what is already built
 ```
 
-`--check` compares each face and art version, named as `export.py` names it,
-with the scene in `src/render/scenes/`, and lists any that differ and how.
+`--check` compares each face and art version, named and opened as
+`export.py` does it, with the scene in `src/render/scenes/`, and lists any that
+differ and how.
 Names are those of `pixoo show @<name>`. Generators run in parallel (`-j N`
 sets how many); `-v` prints each one's report.
 
