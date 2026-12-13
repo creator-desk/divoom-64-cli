@@ -22,7 +22,7 @@ import alaska_kit as ak  # noqa: E402
 from alaska_kit import N, mix, noise, tone, vnoise  # noqa: E402
 
 SLUG = 'inlet-train'
-META = {"title": "Train along the Inlet", "category": "nature",
+META = {"title": "Train along the Inlet", "category": "nature", "start": 28,
         "description": "A passenger train curves along a tidal inlet under steep green mountains, and white whales rise "
                        "to watch it pass. #alaska #train #pixelart"}
 

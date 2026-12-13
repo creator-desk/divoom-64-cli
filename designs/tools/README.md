@@ -177,6 +177,12 @@ It writes `designs/build/quiet-pond/` and prints the spacing checks and
 `pixoo check`'s findings for the face and the art version. `pixoo show
 designs/build/quiet-pond/scene.json` puts it on a panel.
 
+If the subject comes in late, open the loop on it: `"start": 20` beside the
+title moves frame 20 to the front of both versions and leaves the loop itself
+as it is. A video's cover is often its first frame. The frame numbers in the
+script still count from the start of its story. This needs layers drawn frame
+by frame, like the duck, and not ones that move on their own.
+
 The kits add what their collection needed: colour canvases with automatic
 legends (`mountains_kit.Canvas`, `coasts_kit.Canvas`), skies and clouds
 (`countryside_kit`, `places_kit`), per-pixel painted backdrops

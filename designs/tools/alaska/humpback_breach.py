@@ -20,7 +20,7 @@ import alaska_kit as ak  # noqa: E402
 from alaska_kit import N, mix, noise, tone, vnoise  # noqa: E402
 
 SLUG = 'humpback-breach'
-META = {"title": "Humpback Breach", "category": "nature",
+META = {"title": "Humpback Breach", "category": "nature", "start": 20,
         "description": "A humpback whale leaps out of a wide blue sound before a chain of snowy mountains, and comes "
                        "down in a curtain of spray. #alaska #whale #pixelart"}
 

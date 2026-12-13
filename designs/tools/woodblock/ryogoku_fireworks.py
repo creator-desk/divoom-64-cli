@@ -59,7 +59,7 @@ from woodblock_kit import N, mix, near_calm, stops_colour, noise  # noqa: E402
 SLUG = 'ryogoku-fireworks'
 FRAMES = 20
 SPEED = 200
-META = {"title": "Fireworks at Ryōgoku", "category": "creative",
+META = {"title": "Fireworks at Ryōgoku", "category": "creative", "start": 6,
         "description": "After Utagawa Hiroshige, Fireworks at Ryōgoku (1858). One great golden "
                        "firework opens slowly over the long bridge and droops away in falling sparks, "
                        "while lantern-lit boats rest on the dark river. #ukiyoe #hiroshige #pixelart"}

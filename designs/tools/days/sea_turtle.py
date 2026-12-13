@@ -41,7 +41,7 @@ from paint_kit import N, C, near_calm, finish  # noqa: E402
 SLUG = 'sea-turtle'
 FRAMES = 48
 SPEED = 200
-META = {"title": "Sea Turtle", "category": "holiday",
+META = {"title": "Sea Turtle", "category": "holiday", "start": 26,
         "description": "A green sea turtle glides through sunbeams over a coral reef, out of the deep blue and into "
                        "the light. #worldturtleday #ocean #pixelart"}
 

@@ -22,7 +22,7 @@ import alaska_kit as ak  # noqa: E402
 from alaska_kit import N, ease, mix, noise, tone, vnoise  # noqa: E402
 
 SLUG = 'orca-pod'
-META = {"title": "Orca Pod", "category": "nature",
+META = {"title": "Orca Pod", "category": "nature", "start": 20,
         "description": "A pod of orcas rises and dives in step through a misty strait between dark spruce islands. "
                        "#alaska #orca #pixelart"}
 

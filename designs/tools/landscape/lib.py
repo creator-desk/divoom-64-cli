@@ -122,6 +122,25 @@ def anim_sprite(frames, legend, opacity=None):
     return out
 
 
+def starting_at(scene, start):
+    """The same loop, opening on frame `start` of its story: every layer that moves has one drawing a
+    frame, and they turn together. Nothing else changes. A video's cover is often its first frame, so a
+    design whose subject arrives late opens on it (`"start"` in its META)."""
+    if not start:
+        return scene
+    layers = []
+    for layer in scene["layers"]:
+        if "poses" in layer:
+            drawings = [layer["rows"], *layer["poses"]]
+            assert len(drawings) == scene["frames"] > start > 0, (scene["name"], len(drawings), start)
+            drawings = drawings[start:] + drawings[:start]
+            layer = dict(layer, rows=drawings[0], poses=drawings[1:])
+        else:
+            assert layer["type"] == "sprite", f"{scene['name']}: a layer that moves on its own cannot start later"
+        layers.append(layer)
+    return dict(scene, layers=layers)
+
+
 def write(path, scene):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:

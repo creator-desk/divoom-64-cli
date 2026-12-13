@@ -15,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.append(os.path.dirname(HERE))
-from lib import Grid, sprite, anim_sprite, write, verify, run_check, previews  # noqa: E402,F401
+from lib import Grid, sprite, anim_sprite, starting_at, write, verify, run_check, previews  # noqa: E402,F401
 from paths import DESIGNS, SCRATCH, scratch_dir  # noqa: E402,F401
 
 FRAMES = 16
@@ -111,7 +111,7 @@ class Builder:
         return [r for _, r, o in self.items if o != 'art']
 
     def finish(self, background, text_colors, meta, speed_ms=150, frames=FRAMES, art_background=None):
-        sc = scene(self.name, background, self.layers, text_colors, frames, speed_ms)
+        sc = starting_at(scene(self.name, background, self.layers, text_colors, frames, speed_ms), meta.get('start', 0))
         out = os.path.join(DESIGNS, self.name)
         path = os.path.join(out, 'scene.json')
         write(path, sc)
@@ -138,6 +138,7 @@ class Builder:
             print('art: NO art-only layers yet; add some with b.art(layer, role)')
             return None
         sc = scene(self.name + '-art', background, [l for l, _ in items], ('#000000', '#000000'), frames, speed_ms)
+        sc = starting_at(sc, meta.get('start', 0))
         sc['device_text'] = []
         out = os.path.join(DESIGNS, self.name, 'art')
         path = os.path.join(out, 'scene.json')

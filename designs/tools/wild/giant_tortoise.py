@@ -32,7 +32,7 @@ from wild_kit import N, mix, noise, shade, smooth, vnoise  # noqa: E402
 SLUG = 'giant-tortoise'
 FRAMES = 48
 SPEED = 200
-META = {"title": "Giant Tortoise", "category": "nature",
+META = {"title": "Giant Tortoise", "category": "nature", "start": 26,
         "description": "A giant tortoise plods past tree cactus on a volcanic island, with a turquoise "
                        "bay behind. #galapagos #tortoise #pixelart"}
 
