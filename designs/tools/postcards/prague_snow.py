@@ -1,8 +1,8 @@
 """prague-snow: Prague Bridge, Winter Postcards (a spare idea, undated). The blue hour on an old stone bridge of our own in
-Prague, in falling snow. The parapet runs away from us on the right, past four iron gas lamps and three weathered stone
-figures, to a dark bridge tower with a steep wedge of a roof and a lit gate. Over the river the long castle lies on its hill,
-with a row of tiny gold windows and the thin spires of a great church. The figures are nobody in particular: a reader with a
-book, a lute player and a stargazer with a telescope. There is no cross, halo, crest or lettering anywhere.
+Prague, in falling snow. The parapet runs away from us on the right, past four iron gas lamps and two weathered stone
+figures, to a dark bridge tower with a steep wedge of a roof and a lit gate. Over the river the long castle lies whole on its
+hill, with a row of tiny gold windows and the thin spires of a great church in its middle. The figures are nobody in
+particular: a reader with a book, and someone in a cloak. There is no cross, halo, crest or lettering anywhere.
 
 The story, once a loop (48 frames at 200 ms): the lamplighter strolls off along the bridge (40-50, over the loop's join), and
 behind his back the near lamp sinks to a red ember (1-11). He looks round (9), comes back (12-23), reaches up with the pole (24)
@@ -27,7 +27,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postcards_kit as pk  # noqa: E402
-from postcards_kit import N, mix, rgb, hexc, vnoise  # noqa: E402
+from postcards_kit import N, mix, rgb, hexc, vnoise, smoothstep  # noqa: E402
 
 SLUG = 'prague-snow'
 FRAMES, SPEED = 48, 200
@@ -35,9 +35,9 @@ META = {"title": "Prague Bridge", "category": "creative",
         "description": "Gas lamps lead across an old stone bridge in falling snow, below a castle on its hill, and the "
                        "lamplighter comes back for the one that went out. #prague #snow #pixelart"}
 TEXT = ('#FFF6DC', '#FFCF8A')
-SKY = {False: [(0, '#0E1858'), (12, '#17226C'), (24, '#2C2F86'), (29, '#644C9C'), (35, '#A070AC'),
-               (41, '#C090B2'), (63, '#C090B2')],
-       True: [(0, '#0E1858'), (10, '#1A2470'), (17, '#38368E'), (24, '#7454A0'), (30, '#B080AE'), (63, '#B080AE')]}
+SKY = {False: [(0, '#0E1858'), (12, '#17226C'), (24, '#33328A'), (28, '#664E9E'), (33, '#A274B0'),
+               (39, '#C898B8'), (63, '#C898B8')],
+       True: [(0, '#0E1858'), (8, '#1A2470'), (14, '#403C98'), (20, '#7C58A8'), (27, '#B080AE'), (63, '#B080AE')]}
 
 # Every lit thing is one ramp from the blue of the evening to full lamplight, by way of rose, so that it never goes grey.
 pk.register_ramps({
@@ -77,8 +77,8 @@ EYE, SIDE, WALL = 1.7, 5.8, 1.1     # our eye, the parapet to our right, the par
 NEAR = 9.3                          # s at the near lamp
 DEPTH = 64.0                        # s times the distance
 HEAD = {False: 2.40, True: 3.40}    # the lamps' flames above our eye
-LAMPS = [1.0, 1.75, 2.75, 4.5]      # how many times as far as the near one
-FIGS = [1.33, 2.2, 3.5]
+LAMPS = [1.0, 1.6, 3.1, 5.0]      # how many times as far as the near one
+FIGS = [1.25, 2.05]                 # the two stone figures, with the second lamp between them
 
 
 def along(t):
@@ -140,103 +140,82 @@ WALL_C, WALL_D, ROOF_S, ROOF_D = '#3E3A7C', '#302D6A', '#98A0DC', '#6E74BC'
 
 
 def castle(im, art, lv):
-    """The long castle and the great church, small and hazy, with a row of gold windows."""
-    base, eave = (38, 35) if not art else (29, 24)
-    high = {12: 1, 13: 1, 14: 1, 15: 1, 34: 1, 35: 1, 36: 1, 37: 1, 38: 1, 50: 1, 51: 1, 52: 1}
-    for x in range(11, 54):
-        e = eave - high.get(x, 0) * (1 if not art else 2)
+    """The castle, whole: a long low block with its row of tiny windows, and the church's spires rising from its middle."""
+    x0, x1, eave, base = (11, 33, 32, 35) if not art else (11, 33, 22, 27)
+    for x in range(x0, x1 + 1):
+        wing = x < x0 + 4 or x > x1 - 4                    # a slightly higher pavilion at each end
+        e = eave - (1 if wing else 0)
         for y in range(e, base + 1):
-            edge = (x + 1 in high) != (x in high)
-            put(im, x, y, WALL_D if edge else WALL_C)
-        put(im, x, e - 1, ROOF_S)
+            put(im, x, y, WALL_D if x in (x0 + 4, x1) else WALL_C)
+        put(im, x, e, ROOF_S)
         if art:
-            put(im, x, e, ROOF_D)
-    tones = {'t': '#6E68B4', 'T': '#2C2A68', 's': ROOF_S, 'r': ROOF_D, 'n': '#3E3A7C', 'g': GOLD2}
-    rows = CHURCH[art]
-    for j, r in enumerate(rows):
+            put(im, x, e + 1, ROOF_D)
+    tones = {'T': '#2C2A68', 's': ROOF_S, 'r': ROOF_D, 'n': '#3E3A7C', 'g': GOLD2}
+    for j, r in enumerate(CHURCH[art]):
         for i, ch in enumerate(r):
             if ch in tones:
-                put(im, 18 + i, base + 1 - len(rows) + j, tones[ch])
+                put(im, 17 + i, base + 1 - len(CHURCH[art]) + j, tones[ch])
     y = base - 1
-    for x in range(12, 53, 2):
-        if 17 <= x <= 32:
-            continue
-        put(im, x, y, GOLD if x % 3 else GOLD2, .95)
-        if art and x % 4 == 0:
-            put(im, x, y - 2, GOLD2, .8)
-    for x, a in zip((16, 40), lv):
+    for x in (*range(x0 + 1, 16, 2), *range(28, x1, 2)):
+        put(im, x, y, GOLD)
+        if art:
+            put(im, x, y - 2, GOLD2, .85)
+    for x, a in zip((x0 + 3, 30), lv):
         put(im, x, y, WALL_C)
         put(im, x, y, '#7A4468', min(1, a * 2))
         put(im, x, y, GOLD, max(0, a * 2 - 1))
 
 
-CHURCH = {False: ['..T...T....T..',
-                  '..T...T....T..',
-                  '.tT..tT...tTT.',
-                  '.tT..tT...tTT.',
-                  '.tT..tT...tTT.',
-                  '.tTsstTsssTTTs',
-                  '.tTrrtTrrrTTTr',
-                  '.tTntTTnTntTTn',
-                  '.tTntTTnTntTTn',
-                  '.tTntgTnTntTTn',
-                  '.tTntTTnTntTTn'],
-          True: ['..........T...',
-                 '..........T...',
-                 '..T...T..tTT..',
-                 '..T...T..tTT..',
-                 '..T...T...T...',
-                 '.tT..tT..tTT..',
-                 '.tT..tT.tTTTT.',
-                 '.tT..tT.ssssss',
-                 'tTT.tTT.tTTTT.',
-                 'tTT.tTT.tTnTT.',
-                 'tTTstTTstTnTTs',
-                 'tnTstnTstTTTTs',
-                 'tnTrtnTrtTTTTr',
-                 'tTTrtTTrtTTTTr',
-                 'tTTntTTntTgTTn',
-                 'tnTntgTntTgTTn',
-                 'tnTntgTntTTTTn',
-                 'tTTntTTntTTTTn',
-                 'tTTntTTntTTTTn']}
+CHURCH = {False: ['........T..',
+                  '.T..T...T..',
+                  'nT.nT..nTT.',
+                  'nTsnTssnTTs',
+                  'nTrnTrrnTTr',
+                  'nTTnTTTnTTT',
+                  'nTgnTgTnTgT',
+                  'nTTnTTTnTTT'],
+          True: ['........T..',
+                 '........T..',
+                 '.T..T..nTT.',
+                 '.T..T..nTT.',
+                 '.T..T..nTT.',
+                 'nT.nT..nTT.',
+                 'nT.nT.nTTTT',
+                 'nT.nT.sssss',
+                 'nTsnTsnTTTT',
+                 'nTTnTTnTnTT',
+                 'nTTnTTnTnTT',
+                 'nTTnTTnTTTT',
+                 'nTTnTTnTTTT',
+                 'nTgnTgnTgTT',
+                 'nTgnTgnTgTT',
+                 'nTTnTTnTTTT']}
+BANK = {False: 42, True: 42}        # the first row of the river
 
 
 def hill(im, art):
-    """The castle's hill: a plain dark slope of snowy gardens, and a few roofs of the town at its foot."""
-    top, foot = (39, 44) if not art else (30, 43)
+    """The castle's hill, plain and dark, falling away to the right so that the near figure stands against the sky."""
+    top = 36 if not art else 28
     for x in range(10, N):
-        t = top + round(max(0, (x - 48) * .3) + max(0, (13 - x) * .4))
-        for y in range(t, foot + 1):
-            q = (y - t) / max(1, foot - t)
-            v = vnoise(x * .7 + y, y * 1.3, 4.5, 33)
-            put(im, x, y, ('#6670BA' if art else '#4A52A2') if y == t else mix('#3C4292' if v > .56 else '#2C2F74', '#20235C', q))
-    y0 = foot - 3                                          # low houses on the far bank
-    for x in range(51, N):
-        up = 1 if 55 <= x <= 58 else 0
-        for y in range(y0 - up, foot + 1):
-            put(im, x, y, '#8C96DA' if y == y0 - up else '#24245A' if x in (54, 58) else '#34326E')
-        if x in (52, 56, 60, 62):
-            put(im, x, foot - 1, GOLD2 if x == 60 else GOLD)
-    if art:                                                # the terraces of the castle's gardens
-        for x in range(10, N):
-            for y0, slope in ((35, .04), (39, -.05)):
-                y = round(y0 + slope * (x - 32))
-                if vnoise(x, y0, 5, 41) > .34:
-                    put(im, x, y, '#4E57A6')
+        t = round(top + (BANK[art] - 2 - top) * smoothstep((x - 34) / 13))
+        for y in range(t, BANK[art]):
+            q = (y - t) / max(1, BANK[art] - 1 - t)
+            put(im, x, y, '#5E68B4' if y == t else mix('#34388A', '#20235C', round(q * 4) / 4))
+    for x in (42, 55):                                     # two lamps on the far quay
+        put(im, x, BANK[art] - 1, GOLD)
 
 
 def river(im, art, b):
-    """The dark river: dusk along its far edge, and a few broad strokes of lamplight that swell and sink."""
-    y0 = 45 if not art else 44
+    """A clear stretch of dark river, with two broad strokes of the quay's lamplight that swell and sink."""
+    y0 = BANK[art]
     for y in range(y0, 54):
         for x in range(8, N):
-            put(im, x, y, mix('#5A4C92', '#1D2160', min(1, (y - y0) / 3.5)))
-    for i, (x, w) in enumerate(((31, 4), (41, 3), (53, 5), (62, 4))):
-        a = .62 + .26 * math.sin(2 * math.pi * (b / 32 + i * .27))
-        for j, (dx, ww) in enumerate(((0, w), (0, w - 2), (1, w - 1), (0, w - 2), (1, w - 3))):
-            for q in range(max(1, ww)):
-                put(im, x + dx - ww // 2 + q, y0 + 1 + j, '#F0A860', a * (.9, .45, .75, .4, .5)[j])
+            put(im, x, y, mix('#4A4690', '#181C58', min(1, (y - y0) / 3)))
+    for i, x in enumerate((42, 55)):
+        a = .66 + .24 * math.sin(2 * math.pi * (b / 32 + i * .4))
+        for y, half, w in ((1, 2, .95), (3, 2, .75), (5, 1, .5)):
+            for q in range(-half, half + 1):
+                put(im, x + q, y0 + y, '#F0A860', a * w * (1 if abs(q) < half else .5))
 
 
 def tower(im, art, g):
@@ -247,11 +226,8 @@ def tower(im, art, g):
         a, z = round(3 - 2.2 * t), round(6 + 2.2 * t)
         for x in range(a, z + 1):
             put(im, x, y, '#4E58A8' if x == a else '#30367C' if x > 5 + t else '#1C215A')
-    for x in range(3, 7):
+    for x in range(3, 7):                                  # one plain ridge
         put(im, x, peak, '#4E58A8')
-    for x in (3, 6):
-        for y in (1, 2):
-            put(im, x, peak - y, '#4E58A8' if y < 2 else '#98A2E0')
     for y in range(eave + 1, 49):
         for x in range(0, 10):
             put(im, x, y, '#3C3C7E' if x > 7 else '#282A66' if x > 2 else '#1E2054')
@@ -324,75 +300,62 @@ def parapet(im, g):
             im[min(N - 1, f), x] = lit('snow', .22 + .7 * lamp)
 
 
-READER = ['...SSSS....',
-          '..Sbbbbe...',
-          'SSSSSSSSSS.',
-          '..ddddbb...',
-          '..cccdbb...',
-          '..ccbbbe...',
-          '...cbbb....',
-          '..SbbbbSS..',
-          'P.bbbbbbbS.',
-          'PPbbbbbbbe.',
-          'PPPcbbdbbe.',
-          'dPPPccdbbe.',
-          '.dPddddbbe.',
-          '...bbbbbbe.',
-          '...bdbbdbe.',
-          '...bdbbdbe.',
-          '...bdbbdbe.',
-          '..bbdbbdbbe']
-LUTE = ['..WWW...',
-        '.WWWWW..',
-        '..ddd...',
-        '..ccc..N',
-        '.SbcSSN.',
-        'bbbbbNb.',
-        'bbPPNbe.',
-        'bPPPPbe.',
-        'bPPdcbe.',
-        'bbPPbbe.',
-        '.bbbdbe.',
-        '.bbbdbe.']
-STAR = ['.S..T',
-        'SSST.',
-        '.cT..',
-        'SbeS.',
-        'bbbe.',
-        'bbbe.',
-        'bbbe.']
-FACING = {'d': (.04, .12), 'b': (.14, .32), 'c': (.22, .46), 'e': (.22, .62), 'P': (.36, .50), 'N': (.4, .5), 'T': (.34, .4)}
+READER = ['..WWWWWW..',
+          '.dddddddd.',
+          '...cccb...',
+          '...cccb...',
+          '....bb....',
+          '...bbbb...',
+          '..bbbbbe..',
+          'PP.bbbbbe.',
+          'dPPbbbbbe.',
+          '.dPPcbbbe.',
+          '..dcccbbe.',
+          '...bdbbde.',
+          '...bdbbde.',
+          '...bdbbde.',
+          '...bdbbde.',
+          '...bdbbde.',
+          '..bbdbbdbe']
+CLOAK = ['..WW..',
+         '.WWWW.',
+         '..cc..',
+         '..cc..',
+         '.bbbe.',
+         '.bbbe.',
+         '.bdbe.',
+         '.bdbe.',
+         '.bdbe.',
+         'bbdbbe']
+# for each tone of the stone: how light it is in the dusk, and how much a lamp adds
+FACING = {'d': (.03, .08), 'b': (.12, .23), 'c': (.16, .34), 'e': (.20, .62), 'P': (.36, .50)}
 
 
 def statue(im, rows, x0, y0, light, foot, half):
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
-            if ch == 'W':                                  # a hat's snow, kept cool against the lamps behind it
-                put(im, x0 + i, y0 + j, '#B4BCF0' if j == 0 else '#8C94D4')
-            elif ch == 'S':
-                warm = (.28 if rows is READER else .12) * light
-                put(im, x0 + i, y0 + j, lit('snow', (.37 + warm) * (.75 + .25 * i / len(row))))
+            if ch == 'W':                                  # the hat's snow, kept cool against the lamps behind it
+                put(im, x0 + i, y0 + j, mix('#8C94D4', '#E2DCF2', light))
             elif ch != '.':
                 put(im, x0 + i, y0 + j, lit('statue', FACING[ch][0] + light * FACING[ch][1]))
     mid = x0 + len(rows[0]) / 2
     y1 = y0 + len(rows)
-    for y in range(y1, foot + 1):                          # the plinth
+    for y in range(y1, foot):                              # the plinth stands on the parapet's snow and leaves its line whole
         for x in range(round(mid - half), round(mid + half)):
             q = (x + .5 - mid) / half
             put(im, x, y, lit('snow', .34 + .4 * light) if y == y1 else lit('statue', .06 + light * (.14 + .4 * (q > .55))))
 
 
-BIRD = {'asleep': ['.....', '.hh..', 'hhbbt', '.gbb.'],
-        'awake': ['.hh..', 'oEhb.', '.gbbt', '.bbb.'],
-        'puffed': ['.hhb.', 'oEhbb', 'hgbbb', 'bbbbb']}
+BIRD = {'asleep': ['.....', '.hbb.', 'hhbbt'],
+        'awake': ['hh...', 'hEbb.', '.bbbt'],
+        'puffed': ['hhbb.', 'hEbbb', 'bbbbt']}
 
 
 def pigeon(im, x, y, k, light):
     """Asleep on the stone hat until the light is on it: one eye opens, it puffs itself up, and it sleeps again."""
     b = beat(k)
     rows = BIRD['puffed' if 25 <= b < 28 else 'awake' if 23 <= b < 30 else 'asleep']
-    tint = {'h': ('#4E5A9C', '#A4A8CC'), 'g': ('#42689C', '#5CB09C'), 'b': ('#5C66AA', '#E0D4D4'),
-            't': ('#38407C', '#6C6488'), 'o': ('#6A4A6C', '#F08C48'), 'E': ('#20204C', '#24183C')}
+    tint = {'h': ('#343C7C', '#46548C'), 'b': ('#464E90', '#6E80B4'), 't': ('#2C3270', '#38437A'), 'E': ('#46508C', '#FFB860')}
     for j, r in enumerate(rows):
         for i, ch in enumerate(r):
             if ch in tint:
@@ -413,7 +376,7 @@ def lamp(im, i, art, g):
     w = len(rows[0])
     y0 = hy - [7, 4, 3, 1][i]
     glow = g if i == 0 else 1.0
-    for y in range(y0 + len(rows), round(top) + 1):
+    for y in range(y0 + len(rows), round(top) + (1 if i == 0 else -1)):
         light = .10 + .75 * glow / (1 + ((y - hy) / (5 + 14 / (i + 1))) ** 2)
         put(im, cx, y, lit('iron', light * .75), 1 if i < 3 else .8)
         if i == 0:
@@ -439,7 +402,7 @@ def halo(im, i, art, g):
     """The ball of amber that a lamp makes in the falling snow."""
     x, _, s = along(LAMPS[i])
     hy = VY - HEAD[art] * s
-    R = [17, 10.5, 8, 6][i] * (1.12 if art else 1)
+    R = [17, 9, 7, 5.5][i] * (1.12 if art else 1)
     for y in range(N):
         for xx in range(N):
             d = math.hypot(xx - int(x), y - hy) / R
@@ -471,7 +434,7 @@ BODY = {
 def figure(im, art, k, g):
     u, pose, face = where(k)
     s = 5.75 + 1.9 * u
-    X = 3.25 + 2.35 * u
+    X = 2.85 + 2.75 * u
     foot = VY + EYE * s
     x, y = round(VX + X * s), round(foot)
     rows = list(BODY.get(pose, BODY['stand']))
@@ -558,17 +521,17 @@ def frame(k, art):
     tower(im, art, g)
     deck(im, g)
     parapet(im, g)
-    lift = 4 if art else 0
     for i in (3, 2, 1, 0):
-        if i < 3:
+        if i < 2:
             x, top, s = along(FIGS[i])
-            rows = (READER, LUTE, STAR)[i]
+            rows = (READER, CLOAK)[i]
             light = .10 + .74 * g if i == 0 else lamplight(SIDE - 1, DEPTH / s, g, 2.6)
-            y0 = round(top) - (1, 2, 1)[i] - len(rows) - (lift, lift // 2, 0)[i]
+            foot = round(top) - (2 if s > 5 else 1)
+            y0 = foot - len(rows) - ((6, 3) if art else (1, 1))[i]
             x0 = round(x - len(rows[0]) / 2)
-            statue(im, rows, x0, y0, light, round(top), (5, 3.5, 2)[i])
+            statue(im, rows, x0, y0, light, foot, (4, 3)[i])
             if i == 0:
-                pigeon(im, x0 + 3, y0 - 4, k, light)
+                pigeon(im, x0 + 3, y0 - 3, k, light)
         lamp(im, i, art, g)
         halo(im, i, art, g)
     figure(im, art, k, g)
