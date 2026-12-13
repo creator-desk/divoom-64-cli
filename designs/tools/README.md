@@ -177,11 +177,13 @@ It writes `designs/build/quiet-pond/` and prints the spacing checks and
 `pixoo check`'s findings for the face and the art version. `pixoo show
 designs/build/quiet-pond/scene.json` puts it on a panel.
 
-If the subject comes in late, open the loop on it: `"start": 20` beside the
-title moves frame 20 to the front of both versions and leaves the loop itself
-as it is. A video's cover is often its first frame. The frame numbers in the
-script still count from the start of its story. This needs layers drawn frame
-by frame, like the duck, and not ones that move on their own.
+If the subject comes in late, open the loop on it: `"start": 10` beside the
+title makes `export.py` write both versions with frame 10 first and the loop
+itself unchanged. A video's cover is often its first frame. The scene in
+`designs/build/` keeps the script's own order, so the review pictures still
+count from the start of the story. `start` must be a frame of the loop, and
+every layer a sprite, still or drawn frame by frame like the duck: other
+layers, such as the moon's `circle`, are refused.
 
 The kits add what their collection needed: colour canvases with automatic
 legends (`mountains_kit.Canvas`, `coasts_kit.Canvas`), skies and clouds

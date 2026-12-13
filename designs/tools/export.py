@@ -12,7 +12,8 @@ seasonal scene whose face is already built in.
 For each design this writes, relative to the repository root:
 
 - src/render/scenes/<template>.json and <template>-art.json, minified, so
-  `pixoo show @<template>` and `@<template>-art` work from the binary;
+  `pixoo show @<template>` and `@<template>-art` work from the binary. A
+  `start` in meta.json makes the exported loop open on that frame;
 - designs/gallery/<template>.gif and <template>-art.gif, 4x previews, the
   face with the panel's clock drawn as at --at (default 10:08);
 - designs/catalogue.json, every design with its title, description,
@@ -203,8 +204,29 @@ def plain(description):
     return re.sub(r"\s*#\w+", "", description).strip()
 
 
-def write_scene(src, template):
-    scene = json.loads(src.read_text())
+def starting_at(scene, start):
+    """The same loop, opening on frame `start`: the drawings of every layer that moves turn together
+    and nothing else changes. A layer that moves on its own cannot start later, so it is refused."""
+    if not start:
+        return scene
+    if not 0 < start < scene["frames"]:
+        raise SystemExit(f"{scene['name']}: start {start} is not a frame of its {scene['frames']}")
+    layers = []
+    for layer in scene["layers"]:
+        if layer["type"] != "sprite" or "to" in layer:
+            raise SystemExit(f"{scene['name']}: `start` needs sprites, still or drawn frame by frame")
+        if "poses" in layer:
+            drawings = [layer["rows"], *layer["poses"]]
+            if len(drawings) != scene["frames"]:
+                raise SystemExit(f"{scene['name']}: `start` needs a drawing for every frame")
+            drawings = drawings[start:] + drawings[:start]
+            layer = dict(layer, rows=drawings[0], poses=drawings[1:])
+        layers.append(layer)
+    return dict(scene, layers=layers)
+
+
+def write_scene(src, template, start=0):
+    scene = starting_at(json.loads(src.read_text()), start)
     scene["name"] = template
     (SCENES / f"{template}.json").write_text(json.dumps(scene, separators=(",", ":")) + "\n")
     return scene
@@ -334,7 +356,7 @@ def main():
             else:
                 meta = json.loads((d / "meta.json").read_text())
                 title, description = meta["title"], meta["description"]
-                face = write_scene(d / "scene.json", template)
+                face = write_scene(d / "scene.json", template, meta.get("start", 0))
             source = f"@{template}" if built_in else str(SCENES / f"{template}.json")
             gif(source, GALLERY / f"{template}.gif", at)
             entry = {
@@ -352,7 +374,7 @@ def main():
                 entry.update(clock=text.get("clock"), date=text.get("month_day"))
             if art_done and (d / "art" / "scene.json").exists():
                 art_meta = json.loads((d / "art" / "meta.json").read_text())
-                write_scene(d / "art" / "scene.json", f"{template}-art")
+                write_scene(d / "art" / "scene.json", f"{template}-art", art_meta.get("start", 0))
                 gif(str(SCENES / f"{template}-art.json"), GALLERY / f"{template}-art.gif", at)
                 entry["art"] = {
                     "template": f"{template}-art",
