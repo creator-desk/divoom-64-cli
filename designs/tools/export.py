@@ -78,7 +78,7 @@ COLLECTIONS = [
     ("summer-postcards", "Summer Postcards", "Summer towns and shores, one picture each, like the card you would send home."),
     ("games-summer", "Games III: Summer Games", "Outdoor and arcade games in summer light, each a game of our own."),
     ("summer-begins", "Summer Begins", "The first week of summer, one small happy moment in each picture."),
-    ("alaska", "Alaska", "Alaska in midsummer: water, mountains, forest and wildlife in long, low light."),
+    ("alaska", "Alaska", "Alaska, mostly in midsummer: water, mountains, forest and wildlife in long, low light."),
 ]
 
 MEMBERS = {
@@ -138,12 +138,14 @@ MEMBERS = {
     "film-out-there": ["space-station", "voyage-to-the-moon", "rocket-launch", "saucers-main-street", "harbour-monster",
                        "robot-in-the-rain", "neon-megacity", "time-machine"],
     "summer-postcards": ["boardwalk", "lighthouse-fog", "five-villages", "narrowboats", "overwater-huts",
-                         "steep-street", "blue-town", "colourful-harbour", "walled-city"],
+                         "steep-street", "blue-town", "colourful-harbour", "walled-city", "cliff-waterfall",
+                         "island-windmills"],
     "games-summer": ["kart-race", "beach-volleyball", "surf-game", "skate-park", "mini-golf", "penalty-kick",
                      "endless-runner", "gem-match", "stealth-mission", "biplane-loop"],
     "summer-begins": ["midsummer", "ice-cream-truck", "lemonade-stand", "campfire-night", "pool-day"],
     "alaska": ["salmon-falls", "floatplane", "moose-fireweed", "bald-eagle", "puffins", "humpback-breach",
-               "ice-cave", "caribou-crossing", "inlet-train", "stilt-town", "fishing-fleet", "great-peak"],
+               "ice-cave", "caribou-crossing", "inlet-train", "stilt-town", "fishing-fleet", "great-peak",
+               "orca-pod", "braided-river", "musk-oxen"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
