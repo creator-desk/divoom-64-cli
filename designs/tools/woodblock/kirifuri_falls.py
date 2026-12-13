@@ -17,13 +17,20 @@ thinning to Hokusai's grey-yellow. Bottom left, three small pilgrims in wide str
 pale robes stand on an ochre ledge and look up at the falls: one points, one leans on a
 staff, one carries an indigo bundle. Flat areas only: no grain, no dithering.
 
-The loop, 16 frames at 160 ms (2.56 s), calm and seamless. On every finger and across the
-sheet a few long, soft streaks of slightly paler water slide down the water's own line, 11
-px apart and 0.69 px a frame, each finger at its own phase. A pixel's level is a soft bump
-of where it sits along its finger, so as a streak passes it brightens once and fades once
-(two small steps up, two down, about 10 luma each) and is lit again only a whole loop
-later: only the pixels at a streak's head and tail change in a frame. At the foot of the
-falls a spray mist over the pool swells and settles once a loop. Nothing else moves.
+The loop, 32 frames at 160 ms (5.12 s), calm and seamless. The water is a pale blue-white
+body with Hokusai's blue-grey lines in it: a few staggered lines down the broad sheet and
+one down the shaded side of each finger. Near-white streaks pour down every finger and
+lane of the sheet: each a soft lead, a bright core and a fading tail, 6-7 px long, 48
+luma over the body at its core and 28 at its edge; every third one is a weaker streak in
+the edge tone only. They are 16 px apart and fall 1.5 px a frame at the lip, speeding to
+about 2 px a frame and drawing out longer at the foot, each finger at its own phase, so
+the fall never pulses as one. A line in the water lifts one step under a streak, so no
+streak crosses it. A pixel brightens once and fades once as a streak passes and is lit
+again only 1.7 s later. At the foot the spray swells once a loop, a puff swells twice a
+loop where each finger strikes the pool, each at its own phase, and a slow churn moves
+through it; two slow ripple rings, one pixel thick, spread across the pool from the foot.
+The foot's colours are held at least three frames each, so nothing there flicks up and
+back. Nothing else moves.
 
 The face. The clock sits on the Prussian band over x 12-52, y 4-24. The cliff rises to the
 top only in the side columns, pines on its crowns; under the clock a rounded crown meets
@@ -48,19 +55,23 @@ import woodblock_kit as wk  # noqa: E402
 from woodblock_kit import N, mix, near_calm, stops_colour, noise, hexof  # noqa: E402
 
 SLUG = 'kirifuri-falls'
-FRAMES = 16
+FRAMES = 32
 SPEED = 160
 META = {"title": "Kirifuri Falls", "category": "creative",
         "description": "After Katsushika Hokusai, Kirifuri Waterfall at Kurokami Mountain (c. 1832). "
-                       "Water slides softly down the falls' long fingers over the dark cliff while "
-                       "the spray breathes at its foot and three pilgrims look up. "
+                       "Bright water pours down the falls' long fingers over the dark cliff while "
+                       "the spray churns and ripples spread across the pool, and three pilgrims look up. "
                        "#ukiyoe #hokusai #pixelart"}
 
 # ---- the print's colours
 
 SKY = wk.SKY_YELLOW
-WATER = ['#C6D9E2', '#D3E3E9', '#DFEBEE']     # a finger's pale blue-white, and the streak's two levels
-STRAND = '#9DBACA'                            # a faint blue line between strands on the broad sheet
+# The water, darkest first: Hokusai's blue-grey lines down the water, the fall's pale
+# blue-white body, and a streak's soft edge and its near-white core (luma about 165, 200,
+# 228 and 248: a streak stands 30 and 48 above the body round it).
+BAND = '#8DABC2'                              # the blue-grey lines along each finger and the sheet
+WATER = ['#B6CEDD', '#D9E8F0', '#F4F9FB']     # body, a streak's edge, a streak's core
+POOL_RING = ['#3A6690', '#4A7499']            # a slow ripple ring on the pool: faint, fainter
 KEY = '#163258'                               # the falls' Prussian keyline
 POOL = ['#1F4776', '#2C5884']                 # the pool at the foot: deep, and its lighter top
 MIST = '#E4ECEC'
@@ -212,17 +223,31 @@ class Strand:
         t = self.s[i] / self.len
         return d[i], self.s[i], self.w0 + (self.w1 - self.w0) * t
 
+    def side(self, x, y):
+        """Which side of the path the pixel's centre lies: + to the right going down."""
+        q = np.array([x + 0.5, y + 0.5])
+        i = int(np.argmin(((self.P - q) ** 2).sum(axis=1)))
+        a, b = self.P[max(0, i - 1)], self.P[min(len(self.P) - 1, i + 1)]
+        tx, ty = b - a
+        return float(tx * (q[1] - self.P[i][1]) - ty * (q[0] - self.P[i][0])) * -1.0
+
 
 def strands(L):
     out = []
     rng = random.Random(L['seed'] + 1)
-    for (x0, y0, x1, y1, bow, w0, w1) in L['fingers']:
+    for f, (x0, y0, x1, y1, bow, w0, w1) in enumerate(L['fingers']):
         split = L['split']
         pts = wk.path((x0, y0 - 4), ((x0, split - 2), (x0 + bow, split + 4), (x0 + bow, split + 4)),
                       ((x0 + bow + (x1 - x0 - bow) * 0.3, split + 10),
                        (x1, y1 - (y1 - split) * 0.35), (x1, y1)))
-        out.append(Strand(pts, w0, w1, rng.random()))
+        st = Strand(pts, w0, w1, L['phases'][f] + rng.uniform(-0.04, 0.04))
+        st.weak = f % 3
+        out.append(st)
     return out
+
+
+def st_w(st, s):
+    return st.w0 + (st.w1 - st.w0) * s / st.len
 
 
 def falls_map(L):
@@ -240,7 +265,8 @@ def falls_map(L):
             if not hits:
                 continue
             hits.sort()
-            water[(x, y)] = (hits[0][1], hits[0][2])
+            i = hits[0][1]
+            water[(x, y)] = (i, hits[0][2], S[i].side(x, y) / max(0.5, st_w(S[i], hits[0][2])))
             if len(hits) > 1 and abs(hits[0][0] - hits[1][0]) < 0.5 and y > L['lip'] + 1:
                 lines.add((x, y))
     key = wk.ring(set(water))
@@ -258,14 +284,36 @@ def falls_map(L):
     return S, water, lines | parting, key - parting
 
 
+def fall_coord(st, s, L):
+    """Where arc length s sits in the streaks' own measure. The water speeds up as it falls:
+    a unit of the measure is 1 px at the lip and 1 + accel px at the foot, so a streak
+    falls faster and draws out longer on its way down."""
+    a = L['accel']
+    return st.len / a * math.log(1 + a * s / st.len) if a else s
+
+
 def streak_level(S, i, s, k, n, L):
-    """The streak's level (0, 1, 2) at arc length s of strand i in frame k: soft bumps spaced
-    `period` px apart sliding down the strand at period*cycles/n px a frame."""
+    """The streak's level at arc length s of strand i in frame k: 0 the body, 1 a streak's
+    soft edge, 2 its near-white core. Streaks are `period` apart in the fall's measure and
+    slide `cycles` periods down a loop, each strand at its own phase. Going up a streak
+    from below: a soft lead `lead` long, the bright core `core` long, a fading tail `tail`
+    long. Every third streak of a strand is a weak one, its core only an edge tone."""
+    st = S[i]
     P = L['period']
-    u = ((s - L['cycles'] * P * k / n) / P + S[i].off) % 1.0
-    b = max(0.0, 1.0 - abs(u - 0.5) / L['streak'])
-    b = wk.smoothstep(b)
-    return int(round(2 * b - 0.15)) if b > 0 else 0
+    pos = L['cycles'] * P * k / n + st.off * P - fall_coord(st, s, L)
+    j = math.floor(pos / P)
+    rel = pos - j * P                  # 0 at a streak's head, growing up its tail
+    if rel >= P - L['lead']:
+        lv = 1
+    elif rel < L['core']:
+        lv = 2
+    elif rel < L['core'] + L['tail']:
+        lv = 1
+    else:
+        lv = 0
+    if (j + st.weak) % 3 == 0:
+        lv = min(lv, 1)
+    return lv
 
 
 # ---- the pilgrims
@@ -356,7 +404,11 @@ ART = dict(
              (36.0, 0, 44.0, 51, 3.0, 1.6, 1.1)],
     pool=56, ledge=55, pilgrims=(0, 54),
     mist=(31.0, 55.0, 13.0, 4.0),
-    period=11.0, cycles=1, streak=0.28,
+    phases=(0.0, 0.55, 0.2, 0.75, 0.4),
+    period=16.0, cycles=3, accel=0.35, lead=1.0, core=2.5, tail=3.0, band=0.55,
+    rings=2, ring=(8.0, 34.0, 0.28),
+    hold=3,
+    sheet_lines=[(31, 1, 11), (34, 6, 15), (29, 11, 19)],
 )
 
 FACE = dict(
@@ -370,7 +422,11 @@ FACE = dict(
              (35.5, 26, 44.0, 54, 1.0, 1.5, 1.1)],
     pool=58, ledge=57, pilgrims=(0, 56),
     mist=(32.0, 57.0, 12.0, 3.0),
-    period=11.0, cycles=1, streak=0.28,
+    phases=(0.0, 0.55, 0.2, 0.75, 0.4),
+    period=16.0, cycles=3, accel=0.35, lead=1.0, core=2.5, tail=3.0, band=0.55,
+    rings=2, ring=(8.0, 34.0, 0.25),
+    hold=3,
+    sheet_lines=[(31, 28, 33), (34, 30, 36)],
 )
 
 
@@ -397,34 +453,115 @@ def compose(L, stops, n, keep):
     for p in key:
         if p in area:
             base[p] = KEY
+    # Hokusai's blue-grey lines: between the strands on the broad sheet, and down the
+    # shaded right side of each finger once it has parted from the others
+    sheet = {(x, y) for (x, y0, y1) in L['sheet_lines'] for y in range(y0, y1 + 1)}
+    lines = {p for p in lines if p not in water} | (sheet & set(water))
+    bands = set(lines)
+    for p, (i, s, t) in water.items():
+        if p[1] >= L['split'] + L['part'] and t > L['band']:
+            bands.add(p)
     for p in water:
-        base[p] = STRAND if p in lines else WATER[0]
+        base[p] = BAND if p in bands else WATER[0]
     for p in lines - set(water):
-        base[p] = STRAND
-    base.update(ledge(L))
-    base.update(pilgrims(*L['pilgrims']))
+        base[p] = BAND
+    pool = {(x, y) for y in range(L['pool'], N) for x in range(N)
+            if (x, y) in area and (x, y) not in water and (x, y) not in key}
+    figures = pilgrims(*L['pilgrims'])       # the spray never veils the pilgrims
+    front = dict(ledge(L))
+    front.update(figures)
+    base.update(front)
+    pool -= set(front)
     frames = []
     mx, my, rx, ry = L['mist']
+    feet = [tuple(st.P[-1]) for st in S]
+    r0, r1, flat = L['ring']
     for k in range(n):
         f = dict(base)
-        for p, (i, s) in water.items():
-            if p in lines or not keep(*p):
+        # the streaks pour down every finger; a line in the water lifts one step under one
+        for p, (i, s, t) in water.items():
+            if not keep(*p) or (p in lines and p not in water):
                 continue
             lv = streak_level(S, i, s, k, n, L)
-            f[p] = WATER[lv]
-        # the mist at the foot breathes: one slow swell a loop
+            if p in bands:
+                f[p] = BAND if lv == 0 else WATER[lv - 1]
+            else:
+                f[p] = WATER[lv]
+        # slow ripple rings spread across the pool from where the water strikes it
+        for (x, y) in pool:
+            if not keep(x, y):
+                continue
+            dx, dy = x + 0.5 - mx, y + 0.5 - my
+            e = math.hypot(dx, dy / flat)
+            grad = math.hypot(dx / e, dy / (flat * flat * e)) if e else 1.0
+            for j in range(L['rings']):
+                age = (k / n + j / L['rings']) % 1.0
+                r = r0 + (r1 - r0) * age
+                if abs(e - r) / grad < 0.6:     # a ring one pixel thick, all the way round
+                    fade = math.sin(math.pi * age)
+                    if fade > 0.55:
+                        f[(x, y)] = POOL_RING[1]
+                    elif fade > 0.2:
+                        f[(x, y)] = POOL_RING[0]
+        # the spray at the foot: one slow swell a loop over the whole foot, a puff where each
+        # finger strikes the pool, swelling twice a loop at its own phase, and a slow churn
         breath = 0.5 - 0.5 * math.cos(2 * math.pi * k / n)
-        for y in range(int(my - ry - 2), min(N, int(my + ry + 3))):
-            for x in range(int(mx - rx - 2), int(mx + rx + 3)):
-                if not (0 <= x < N) or not keep(x, y):
+        for y in range(int(my - ry - 3), min(N, int(my + ry + 3))):
+            for x in range(int(mx - rx - 3), int(mx + rx + 4)):
+                if not (0 <= x < N) or not keep(x, y) or (x, y) in figures:
                     continue
                 d = ((x + 0.5 - mx) / rx) ** 2 + ((y + 0.5 - my) / ry) ** 2
-                a = max(0.0, 1.0 - d) * (0.55 + 0.45 * breath)
+                a = max(0.0, 1.0 - d) * (0.5 + 0.4 * breath)
+                for i, (fx, fy) in enumerate(feet):
+                    ph = 2 * math.pi * (2 * k / n + S[i].off)
+                    pr = 2.2 + 0.9 * math.sin(ph)
+                    dd = ((x + 0.5 - fx) / pr) ** 2 + ((y + 0.5 - fy + 0.5) / (pr * 0.7)) ** 2
+                    a = max(a, (1.0 - dd) * (0.55 + 0.25 * math.sin(ph)))
+                churn = 0.12 * math.sin(2 * math.pi * ((x + 0.5) / 7.0 - 2 * k / n)) \
+                    * math.sin(2 * math.pi * ((y + 0.5) / 4.0 + k / n))
+                a = a + churn if a > 0.1 else a
                 lv = int(round(a * 3 - 0.2))
                 if lv > 0:
-                    f[(x, y)] = mix(f[(x, y)], MIST, 0.3 * lv)
+                    f[(x, y)] = mix(f[(x, y)], MIST, min(0.9, 0.3 * lv))
         frames.append({p: c for p, c in f.items() if 0 <= p[0] < N and 0 <= p[1] < N})
+    # the foot's spray and rings hold every colour at least `hold` frames, so no pixel there
+    # can flick up and back: a shorter run takes the colour before it
+    foot = {(x, y) for y in range(max(0, int(my - ry - 3)), N) for x in range(N)}
+    for p in foot:
+        if p not in frames[0]:
+            continue
+        seq = steady([f[p] for f in frames], L['hold'])
+        for f, c in zip(frames, seq):
+            f[p] = c
     return frames
+
+
+def steady(seq, hold):
+    """A looping colour sequence with every run of one colour at least `hold` frames long:
+    a shorter run takes the colour of the run before it, until none is left."""
+    n = len(seq)
+    seq = list(seq)
+    for _ in range(4 * n):
+        if len(set(seq)) == 1:
+            return seq
+        s0 = next(i for i in range(n) if seq[i] != seq[i - 1])
+        runs, i = [], s0
+        while True:
+            j = i
+            while seq[(j + 1) % n] == seq[i % n] and (j + 1) % n != s0:
+                j += 1
+            runs.append((i % n, j - i + 1))
+            i = j + 1
+            if i % n == s0:
+                break
+        short = [(a, ln) for a, ln in runs if ln < hold]
+        if not short:
+            return seq
+        a, ln = min(short, key=lambda r: r[1])
+        prev = seq[(a - 1) % n]
+        for t in range(ln):
+            seq[(a + t) % n] = prev
+    return seq
 
 
 def paint(v):
@@ -468,3 +605,5 @@ if __name__ == '__main__':
     wk.review(SLUG, face_keys=(0, 4, 8, 12), art_keys=(0, 4, 8, 12))
     moment_view('art', (14, 0, 49, 63), range(0, 8), scale=6, name='flow-art.png')
     moment_view('face', (14, 26, 49, 63), range(0, 8), scale=6, name='flow-face.png')
+    wk.key_frames(SLUG, [0, 4, 8, 12, 16, 20, 24, 28], 'art', name='moments-art.png')
+    wk.key_frames(SLUG, [0, 4, 8, 12, 16, 20, 24, 28], 'face', name='moments-face.png')
