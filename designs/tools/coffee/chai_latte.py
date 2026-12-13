@@ -1,17 +1,17 @@
 """chai-latte: a big round mug of speckled cream stoneware on a thick knitted mat in marigold and rust, on a rainy
 autumn afternoon. The chai is a warm tan under a thick cap of foam dusted with cinnamon. Behind it is a rain-dark
 window in plum and slate, with soft lights out of focus; amber lamplight comes from the front, at the left. Round the
-mug lie two cinnamon sticks tied with red thread, a star anise, three cardamom pods, a curl of orange peel and a small
+mug lie two cinnamon sticks tied with red thread, three cardamom pods, a curl of orange peel and a small
 brass spoon, and a ball of teal wool rests on the table behind the mat.
 
 The story, once a loop (48 frames; the steam and the rain move on every frame, all else on even ones, so p is one of
 24 poses of 0.4 s):
   p 0-1    quiet: the full mug steams, drops run down the glass
-  p 2-5    a hand in a mustard jumper, its sleeve pulled over the palm, drops a star anise on the foam
-  p 4-9    the star bobs and turns, and the foam closes round it; the ball of wool rolls a little by itself
+  p 2-5    a hand in a mustard jumper, its sleeve pulled over the palm, lays a cinnamon stick in the foam
+  p 4-9    the stick leans on the rim and swings slowly round; the ball of wool rolls a little by itself
   p 7-12   a small tabby's head comes up behind the table: it looks at the wool, the mug and the steam, and sniffs
   p 13-17  it sneezes a puff of cinnamon off the foam, gets a brown nose, looks about, and sinks out of sight
-  p 17-19  the hand takes the brass spoon and lifts the star out
+  p 17-19  the hand lifts the stick out
   p 20-23  it comes back with a small sieve and dusts new cinnamon over the foam
 
 The face has the mug below the date, and its steam goes up the panel's right edge. The art version's mug is half as
@@ -121,6 +121,7 @@ class Plan:
         # the mug: middle, half-width, the rim's middle row and half-height, foot
         self.cx, self.r, self.rim, self.ry, self.foot = (35, 18, 25, 5.0, 53) if art else (36, 14, 36, 4.0, 52)
         self.puff = 5.0 if art else 3.4                    # how high the foam stands over the rim
+        self.thick = 2.2 if art else 1.8                   # the stick in the foam
         self.ball = (6, 48)
         self.cat = (7, 30)
 
@@ -253,45 +254,16 @@ def mat(im, plan):
 
 # ---- the things on the table
 
-# a star anise, eight plump uneven pods: turned two ways, in the art version's size and the face's. a tip, b body,
-# s a shiny seed, h the heart
-STAR = ((('......aa.......', '..aa..bb..aaa..', '..abb.sb.bba...', '...bbbbbbbb....', 'aabb.bhhb.bbsaa',
-          'abbsbbhhbbbbbba', '....bbbbbb.....', '..bsb.bb.bbb...', '.aab..bb..bbaa.', '......aa.......'),
-         ('...aa....aa....', '...abb..bba....', 'aa..bb..bs..aa.', 'abbb.bbbb.bbbaa', '..bbbbhhbbbb...',
-          '..sbbbhhbbbs...', 'aabb.bbbb.bbbba', 'aa..bb..bb...aa', '...bbb..bbb....', '...aa....aa....')),
-        (('.....aa......', '.aa..bb..aaa.', '..bb.bb.bsb..', 'aa.bbhhbb..aa', 'aabbbhhbbbbaa', '...bbbbbb....',
-          '.abs.bb.bbb..', '.aa..aa...aa.'),
-         ('...aa..aa....', 'aa..bb.bb.aa.', '.abb.bsb.bbaa', '...bbhhbb....', '..bbbhhbbbb..', 'aab..bb..bsaa',
-          'aa..bb.bb..aa', '...aa...aa...')))
+def one_stick(im, low, high, r, wet=False):
+    """One rolled stick of cinnamon from its low end to its open end; wet: its low end is dark with chai."""
+    long = math.hypot(high[0] - low[0], high[1] - low[1])
 
-
-
-# the one that lies on the mat
-SMALL_STAR = ('...aa..a..',
-              '.a.bs.b.a.',
-              '.bbbbbbbb.',
-              '..bbhhbb..',
-              'abbbhhbsba',
-              '..bbbbbb..',
-              '.ab.bs.bb.',
-              '.a..aa..a.')
-
-
-def anise(im, x0, y0, small, turn, sunk=0.0, dark=0.0):
-    """A star anise with its middle at (x0, y0). turn counts small turns, each half the gap between two pods; sunk (0-1) is how far the
-    foam has closed over its arms; dark takes it down a step."""
-    rows = STAR[small][turn % 2]
-    if turn % 4 > 1:
-        rows = [r[::-1] for r in rows]
-    h, w = len(rows), len(rows[0])
-    ox, oy = round(x0 - (w - 1) / 2), round(y0 - (h - 1) / 2)
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            if ch == '.' or (sunk > .4 and ch == 'a') or (sunk > .8 and j == h - 1):
-                continue
-            lit = .8 * ((w / 2 - i) / w + (h / 2 - j) / h)
-            c = step(BARK, {'a': 1.7, 'b': 2.3, 's': 4.7, 'h': 3.4}[ch] + 1.1 * lit - dark)
-            dot(im, ox + i, oy + j, mixc(c, FOAM[3], .6) if sunk > .8 and j == h - 2 else c)
+    def bark(t, s):
+        if t > long - .2:                                  # the open end, pale round a dark roll
+            return BARK[0] if abs(s) < .4 and t < long + 1 else BARK[5]
+        q = 4 if s < -.45 else 1 if s < 0 else 3 if s < .6 else 2
+        return BARK[max(0, q - 2) if wet and t < 4 else q]
+    rod(im, low, high, r, r, bark)
 
 
 def sticks(im, x0, y0):
@@ -514,7 +486,7 @@ def dust(plan, x, y):
     return max(0, min(1, 1.5 - 1.25 * g)) * (.45 + .75 * noise(x, y, 31)) * (.65 + .6 * noise(x // 3, y // 2, 33))
 
 
-def foam(im, plan, p, star):
+def foam(im, plan, p, stick):
     """The rim, a line of tan chai, and the thick cap of foam with its cinnamon."""
     cx, rim, ry = plan.cx, plan.rim, plan.ry
     R = plan.half(rim)
@@ -540,23 +512,23 @@ def foam(im, plan, p, star):
                 c = mixc(c, step(SPICE, 2.4 - 1.2 * max(0, e)), .84 if q > .62 else .56 if q > .38 else .26)
             im[y, x] = c
             cap[x, y] = v
-    if star:
-        dy, turn, sunk = star
-        sx, sy, size = star_place(plan)
-        for (x, y), v in cap.items():                      # clean foam rises round it
-            e = math.hypot((x - sx) / (size + 1.3), (y - sy) / (size * .7 + 1.0))
-            if e <= 1:
-                im[y, x] = FOAM[5 if x < sx + 3 else 4] if v < .8 else FOAM[3]
-        anise(im, sx, sy + dy, not plan.art, turn, sunk, dark=.4)
+    if stick:
+        low, high = stick_at(plan, p)
+        one_stick(im, low, high, plan.thick)
+        x0, y0 = low                                       # the foam laps round its foot
+        for y in range(int(y0 - 2), int(y0 + 4)):
+            for x in range(int(x0 - 5), int(x0 + 5)):
+                e = math.hypot((x - x0 + .2) / 3.4, (y - y0 - .9) / 1.9)
+                if e <= 1 and (x, y) in cap:
+                    im[y, x] = FOAM[5 if y < y0 + 1 else 4]
 
 
-def star_place(plan):
-    return plan.cx - 1, plan.rim - plan.puff * .5 - .3, (7.4 if plan.art else 6.0)
-
-
-def star_at(p):
-    """The star's height on the foam, its turn, and how far the foam has closed round it."""
-    return {4: (-1, 0, 0), 5: (0, 0, 0), 6: (-1, 1, 0), 7: (0, 1, 0), 8: (0, 1, .5)}.get(p, (0, 1, 1) if 9 <= p <= 17 else None)
+def stick_at(plan, p):
+    """The stick in the foam: where it comes out, and its open end. It leans on the rim and swings slowly round."""
+    t = ease((p - 4) / 5)
+    if plan.art:
+        return (39 + 3 * t, 22.5 - .5 * t), (50 + 5 * t, 5 + 3.5 * t)
+    return (38 + 3 * t, 35.5), (52 + 4 * t, 30 - 1 * t)
 
 
 def puff(im, plan, p):
@@ -581,17 +553,13 @@ def puff(im, plan, p):
 
 def hand_at(plan, p):
     """(what it holds, where its fingertips are) or None."""
-    sx, sy, _ = star_place(plan)
-    far = {'art': (58, 2), 'face': (66, 32)}['art' if plan.art else 'face']
-    up, over = (7, 9.4) if plan.art else (2.4, 4.6)         # how high it holds the star, and the sieve
-    return {2: ('star', mid(far, (sx + 5, sy - up), .5)), 3: ('star', (sx + 4, sy - up)), 4: ('', (sx + 8, sy - up - .5)), 5: ('', mid(far, (sx + 5, sy - up), .35 if plan.art else .55)),
-            17: ('spoon', mid(far, (sx + 14, sy - 1), .5)), 18: ('spoon', (sx + 14, sy - 1.2)), 19: ('lift', (sx + 19, sy - up - 2 if plan.art else sy - 4)),
-            20: ('sieve', mid(far, (sx + 14, sy - over), .5)), 21: ('sieve', (sx + 12, sy - over)), 22: ('sieve', (sx + 10, sy - over)),
-            23: ('sieve', mid(far, (sx + 12, sy - over), .3 if plan.art else .6))}.get(p)
-
-
-def mid(a, b, t):
-    return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+    if plan.art:
+        return {2: ('stick', (60, 1)), 3: ('stick', (50, 4)), 4: ('', (54, 2)), 5: ('', (60, 1)),
+                17: ('', (60, 5)), 18: ('', (54, 8)), 19: ('stick', (57, 1)),
+                20: ('sieve', (51.5, 7)), 21: ('sieve', (46, 12.8)), 22: ('sieve', (44, 12.8)), 23: ('sieve', (54, 5))}.get(p)
+    return {2: ('stick', (59, 31.6)), 3: ('stick', (51, 30)), 4: ('', (54, 30)), 5: ('', (59, 31.6)),
+            17: ('', (59, 31)), 18: ('', (55, 29.6)), 19: ('stick', (56, 30)),
+            20: ('sieve', (56.5, 31)), 21: ('sieve', (47, 29.4)), 22: ('sieve', (45, 29.4)), 23: ('sieve', (58, 31.6))}.get(p)
 
 
 def hand(im, plan, p):
@@ -601,13 +569,8 @@ def hand(im, plan, p):
     what, (x, y) = at
     big = 1.15 if plan.art else 1
     sub = im.copy()
-    if what == 'star':
-        anise(sub, x - 4, y + 2, not plan.art, 0)
-    elif what in ('spoon', 'lift'):
-        bx, by = x - 14, y + (3.2 if what == 'spoon' else 2.0)
-        spoon(sub, (bx, by), (x + 2, y + .5))
-        if what == 'lift' or p == 18:
-            anise(sub, bx, by - 2, not plan.art, 1)
+    if what == 'stick':
+        one_stick(sub, (x - 12, y + 15) if plan.art else (x - 13, y + 4.2 if p < 19 else y + 2.5), (x + 3, y + .3), plan.thick, p == 19)
     elif what == 'sieve':
         sieve(sub, x - 9, y + .5, (x + 1, y), plan)
     # the forearm: from the fingers up and away to the right, past the panel's edge
@@ -650,10 +613,9 @@ def falling(im, plan, p):
     """Cinnamon from the sieve, as one soft band."""
     if p not in (21, 22):
         return
-    sx, sy, _ = star_place(plan)
     x0, y0 = hand_at(plan, p)[1]
     x0 -= 9
-    for y in range(int(y0) + 3, int(sy) + 2):
+    for y in range(int(y0) + 3, int(plan.rim - plan.puff * .5) + 2):
         for x in range(64):
             a = .55 * max(0, 1 - ((x - x0) / (5.2 + .12 * (y - y0))) ** 2)
             a *= .8 + .2 * math.sin(x * 1.1 + y * .3)
@@ -717,13 +679,11 @@ def scene(p, k, art):
     wool(im, plan.ball[0] + roll, plan.ball[1], roll / 6.2 * 1.6)
     handle(im, plan)
     mug(im, plan)
-    foam(im, plan, p, star_at(p))
+    foam(im, plan, p, 4 <= p <= 18)
     sticks(im, 3, 60)
-    sprite(im, SMALL_STAR, {'b': BARK[1], 'a': BARK[0], 'h': BARK[4], 's': BARK[5]}, 19, 54)
     peel(im, 53, 45)
     pods(im, ((48, 53), (53, 55), (58, 54)))
-    if not 17 <= p <= 19:
-        spoon(im, (50, 60), (64, 58))
+    spoon(im, (50, 60), (64, 58))
     falling(im, plan, p)
     puff(im, plan, p)
     low = im.copy()                                       # over the mug the steam moves with the poses
