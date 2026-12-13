@@ -225,9 +225,16 @@ def starting_at(scene, start):
     return dict(scene, layers=layers)
 
 
-def write_scene(src, template, start=0):
-    scene = starting_at(json.loads(src.read_text()), start)
-    scene["name"] = template
+def built_in_scene(src, template):
+    """A generated scene as it goes into src/render/scenes: named for its template, and opening on the
+    `start` its meta.json asks for. regenerate.py --check compares with this too."""
+    meta = src.with_name("meta.json")
+    start = json.loads(meta.read_text()).get("start", 0) if meta.exists() else 0
+    return dict(starting_at(json.loads(src.read_text()), start), name=template)
+
+
+def write_scene(src, template):
+    scene = built_in_scene(src, template)
     (SCENES / f"{template}.json").write_text(json.dumps(scene, separators=(",", ":")) + "\n")
     return scene
 
@@ -356,7 +363,7 @@ def main():
             else:
                 meta = json.loads((d / "meta.json").read_text())
                 title, description = meta["title"], meta["description"]
-                face = write_scene(d / "scene.json", template, meta.get("start", 0))
+                face = write_scene(d / "scene.json", template)
             source = f"@{template}" if built_in else str(SCENES / f"{template}.json")
             gif(source, GALLERY / f"{template}.gif", at)
             entry = {
@@ -374,7 +381,7 @@ def main():
                 entry.update(clock=text.get("clock"), date=text.get("month_day"))
             if art_done and (d / "art" / "scene.json").exists():
                 art_meta = json.loads((d / "art" / "meta.json").read_text())
-                write_scene(d / "art" / "scene.json", f"{template}-art", art_meta.get("start", 0))
+                write_scene(d / "art" / "scene.json", f"{template}-art")
                 gif(str(SCENES / f"{template}-art.json"), GALLERY / f"{template}-art.gif", at)
                 entry["art"] = {
                     "template": f"{template}-art",
