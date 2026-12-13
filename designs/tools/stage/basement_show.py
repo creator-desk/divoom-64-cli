@@ -845,7 +845,7 @@ def frames(art):
 
 def bulb(x, y):
     return outlined({(x, y): tone('brass', 5), (x - 1, y + 1): C('#FFD880'), (x, y + 1): C('#FFF8DC'), (x + 1, y + 1): C('#FFD880'),
-                     (x - 1, y + 2): C('#FFE8A8'), (x, y + 2): C('#FFFFF0'), (x + 1, y + 2): C('#FFE8A8'), (x, y + 3): C('#FFD880')},
+                     (x - 1, y + 2): C('#FFE8A8'), (x, y + 2): C('#FFFFF0'), (x + 1, y + 2): C('#FFE8A8'), (x - 1, y + 3): C('#F4BC60'), (x, y + 3): C('#FFD880'), (x + 1, y + 3): C('#F4BC60')},
                     C('#7A4A30'))
 
 
