@@ -8,10 +8,11 @@ wooded hill. It is drawn from the building's shapes, from no photograph; the roo
 
 The loop, 48 frames at 200 ms (9.6 s), is told in 32 poses on one shared beat: of every three frames two may change and
 the third holds (`pose`). A gap in the cloud has warmed the gold, and it eases back. A long cushion of snow lets go of
-the middle roof, slides off in one piece and puffs on the bank; broad rings cross the pond and the golden reflection
-sways and comes to rest. A grey heron, with snow on its own head and back, looks up at the roof, looks at its snow,
-shakes it off in two dignified shakes and changes legs. Then the gold warms again while new snow settles on the bare
-roof and on the heron, which shifts back to its first leg, until all is as it was.
+the middle roof, slides off, breaks into soft lumps and puffs on the bank; broad rings cross the pond and the golden
+reflection sways and comes to rest. A grey heron on one leg, its neck folded in an S and snow on its own head and back,
+stretches to look up at the roof, looks at its snow, shakes it off in two dignified shakes and changes legs. Then the
+gold warms again while new snow settles on the bare roof and on the heron, which shifts back to its first leg, until
+all is as it was.
 
 The pavilion (`pavilion`) is drawn from a few numbers for each version (`ART`, `FACE`): the front, and a narrow side in
 shade at the right. The pond mirrors the scene in colours of its own (`mirrored`), so that snow and sky lie dark in it
@@ -56,13 +57,13 @@ ART = dict(water=39, squash=0.70, finial=(35, 1),
            third=(12, 18, 27, 40, 44), second=(24, 29, 21, 45, 50), ground=(31, 36, 22, 45, 50), porch=(33, 38, 52, 60),
            ridge=[(0, 15), (8, 12), (16, 13), (26, 18), (40, 20), (50, 17), (58, 13), (63, 14)],
            bank=[(0, 33), (10, 34), (20, 36), (48, 36), (63, 35)], cushion=(16, 28), lands=(17, 36),
-           heron=(4, 45), pines=[(5, 37, 1.0, 1, 5), (61, 35, 0.9, -1, 3)])
+           heron=(4, 42), pines=[(5, 37, 1.0, 1, 5), (61, 35, 0.9, -1, 3)])
 FACE = dict(water=52, squash=0.50, finial=(35, 28),
             roofs=dict(top=(35.5, 30, 33, 1.0, 10.5, 1.0), middle=(35.5, 38, 41, 7.0, 15.5, 1.0), porch=(53.0, 45, 48, 1.0, 5.5, 0.8)),
             third=(34, 38, 29, 39, 42), second=(42, 46, 24, 43, 47), ground=(48, 50, 25, 43, 47), porch=(49, 51, 49, 57),
             ridge=[(0, 27), (9, 30), (18, 33), (30, 37), (44, 36), (54, 32), (63, 28)],
             bank=[(0, 47), (12, 48), (22, 50), (48, 50), (63, 48)], cushion=(20, 29), lands=(19, 50),
-            heron=(5, 54), pines=[(4, 50, 1.0, 1, 5), (61, 49, 0.9, -1, 3)])
+            heron=(4, 51), pines=[(4, 50, 1.0, 1, 5), (61, 49, 0.9, -1, 3)])
 
 
 def pose(k):
@@ -163,15 +164,20 @@ def boulder(f, lumps):
 
 # ---- the pavilion
 
+def roof_line(G, x, seed):
+    """A roof's snow at a column: how far out it lies (0 the ridge, 1 the tip), its surface and its last row."""
+    cx, top, eave, flat, half, lift = G
+    s = max(0.0, (abs(x - cx) - flat) / (half - flat))
+    surface = top + (eave - 1.6 - top) * (1 - (1 - s) ** 1.75) - lift * s ** 4
+    surface += 0.7 * (vnoise(x, seed, 4.0, 31) - 0.5) + (0.9 if s > 0.96 else 0)
+    return s, surface, eave - int(round(lift * s ** 4))
+
+
 def roof(f, G, warm, bare=None, seed=0):
     """A broad curved roof under snow. bare: (first column, last column, how much of it is covered again)."""
     cx, top, eave, flat, half, lift = G
     for x in range(math.ceil(cx - half), math.floor(cx + half) + 1):
-        dx = x - cx
-        s = max(0.0, (abs(dx) - flat) / (half - flat))
-        line = eave - int(round(lift * s ** 4))                      # the last row of snow at this column
-        surface = top + (eave - 1.6 - top) * (1 - (1 - s) ** 1.75) - lift * s ** 4
-        surface += 0.7 * (vnoise(x, seed, 4.0, 31) - 0.5) + (0.9 if s > 0.96 else 0)
+        s, surface, line = roof_line(G, x, seed)
         for y in range(int(round(surface)), line + 1):
             t = (y - surface) / max(1.0, eave - top)
             corner = cx + flat * 0.6 + (half * 0.66 - flat * 0.6) * min(1.0, (y - top + 0.5) / (eave - top))
@@ -256,23 +262,36 @@ def pavilion(f, L, p, big):
 
 
 def cushion(f, L, p):
-    """The long cushion on its way: down the roof, over the edge, through the air."""
+    """The long cushion on its way: it slips down along the roof's own slope, tips over the edge, and breaks into three
+    soft lumps before it lands. Its lower edge is rounded and uneven, with a lilac underside."""
     d = p - SLIDE
     if not 0 <= d < LAND - SLIDE:
         return
     a, z = L['cushion']
-    eave = L['roofs']['middle'][2]
-    land = L['lands'][1]
-    y0 = eave - 2 + [1, 3, 5.5, 9][d] * (land - eave) / 13.0
-    x0 = a - [0, 1, 1, 1][d]
-    w = z - a + 1 - [0, 0, 1, 2][d]
-    for i in range(w):
-        u = (i + 0.5) / w * 2 - 1
-        bend = [0.0, 0.5, 0.9, 0.4][d] * u * u
-        h = 3.4 * (1 - abs(u) ** 3) ** 0.5 + 0.6
-        for y in range(int(round(y0 + bend + 1.5 - h / 2)), int(round(y0 + bend + 1.5 + h / 2)) + 1):
-            e = y - (y0 + bend + 1.5 - h / 2)
-            f[(x0 + i, y)] = snow(9.8 if e < 1 else 8.4 if e < 2 else 6.2)
+    G = L['roofs']['middle']
+    big = L is ART
+    rows = {}                                                        # column: the snow's top and bottom there
+    if d < 2:
+        down, out = [(1.6, 1), (4.4, 2)][d] if big else [(1.2, 1), (3.0, 2)][d]
+        for x in range(a, z + 1):
+            u = (x - a + 0.5) / (z - a + 1) * 2 - 1
+            h = (4.4 if big else 3.4) * (1 - abs(u) ** 2.4) ** 0.55 * (0.74 + 0.5 * vnoise(x, d, 2.6, 41))
+            y = roof_line(G, x, 2)[1] + down + 0.7 * u * u
+            rows.setdefault(x - out, []).append((y, y + max(1.0, h)))
+    else:
+        fall = L['lands'][1] - G[2]
+        size = 1.0 if big else 0.8
+        for cx, dy, w, h in [(-4.4, 1.3, 2.8, 4.4), (0.5, 0.1, 2.6, 5.2), (4.7, -1.2, 2.2, 3.8)]:
+            mid = (a + z) / 2.0 - 2 + cx * size * (0.92 if d == 2 else 1.32)
+            y = G[2] + fall * (0.30 if d == 2 else 0.66) + dy * (0.8 if d == 2 else 1.7)
+            for x in range(math.ceil(mid - w * size), math.floor(mid + w * size) + 1):
+                half = h / 2 * size * math.sqrt(max(0.0, 1 - ((x - mid) / (w * size + 0.35)) ** 2))
+                rows.setdefault(x, []).append((y - half, y + half))
+    for x, spans in rows.items():
+        for y0, y1 in spans:
+            top, last = int(round(y0)), max(int(round(y0)), int(round(y1)) - 1)
+            for y in range(top, last + 1):
+                f[(x, y)] = snow(9.8 if y == top and last > top else 4.6 if y == last else 8.0)
 
 
 def puff(f, L, p):
@@ -338,66 +357,88 @@ def pond(f, scene, gold_cells, house, p, L):
 
 # ---- the heron
 
-HERON_C = {'W': '#C6CCE0', 'k': '#1C2038', 'G': '#8894B8', 'g': '#56608A', 'b': '#F0A030', 'l': '#B49468', 'e': '#1C2038'}
-# each pose is six rows down to the thigh, then two of legs
+HERON_C = {'N': '#C6CCE0', 'k': '#303A6C', 'G': '#8494BC', 'g': '#4C5888', 'b': '#E2D69C', 'l': '#8C8478'}
+# each pose is nine rows down to the belly; LEGS gives its last two rows and the folded leg against the belly
 HERONS = {
-    'rest': ["...kWW...",
-             "..k.Webbb",
-             "....W....",
-             "..GGGW...",
-             ".GGGGG...",
-             "ggg......"],
-    'up': ["......bb.",
-           "...kWeb..",
-           "..k.W....",
-           "..GGGW...",
-           ".GGGGG...",
-           "ggg......"],
-    'back': ["...WWk...",
-             "bbbeW.k..",
-             "....W....",
-             "..GGGW...",
-             ".GGGGG...",
-             "ggg......"],
-    'shake': ["...kWW...",
-              "..k.Webbb",
-              "g...W..g.",
-              ".gGGGWGg.",
-              ".GGGGGG..",
-              "ggg.g...."],
-    'shake2': ["...WWk...",
-               "bbbeW.k..",
-               ".g..W...g",
-               ".GGGGWGg.",
-               "gGGGGGG..",
-               ".ggg.g..."]}
-LEGS = {'left': ["...l.....", "...l....."], 'both': ["...ll....", "...ll...."], 'right': ["....l....", "....l...."]}
+    'rest': ["..........",
+             "....NN....",
+             "..kkkNbbb.",
+             ".k..N.....",
+             "...N......",
+             "...NN.....",
+             ".GG..NN...",
+             "GGGGGGN...",
+             "gggGGG...."],
+    'up': [".......bb.",
+           "....NNb...",
+           "..kkkN....",
+           ".k...N....",
+           ".....N....",
+           ".....N....",
+           ".GG..NN...",
+           "GGGGGGN...",
+           "gggGGG...."],
+    'back': ["..........",
+             "....NN....",
+             ".bbbNkkk..",
+             ".....N..k.",
+             "......N...",
+             ".....NN...",
+             ".GG..NN...",
+             "GGGGGGN...",
+             "gggGGG...."],
+    'shake': ["..........",
+              "....NN....",
+              "..kkkNbbb.",
+              ".k..N.....",
+              "...N......",
+              "g..NN..g..",
+              ".GGG.NNg..",
+              "GGGGGGNG..",
+              "ggGGGGg..."],
+    'shake2': ["..........",
+               "....NN....",
+               ".bbbNkkk..",
+               ".....N..k.",
+               "......N...",
+               ".g...NN.g.",
+               "gGGG.NNG..",
+               "GGGGGGNg..",
+               ".ggGGGg..."]}
+# the leg it stands on, then the folded one: a knee before the belly and a foot drawn up
+LEGS = {'left': [(3, 9), (3, 10), (6, 8), (5, 9)], 'both': [(3, 9), (3, 10), (5, 9), (5, 10)],
+        'right': [(5, 9), (5, 10), (3, 9), (2, 9)]}
 STORY = [(0, 'rest', 'left'), (9, 'up', 'left'), (13, 'back', 'left'), (16, 'shake', 'left'), (17, 'shake2', 'left'), (18, 'rest', 'left'),
          (19, 'shake', 'left'), (20, 'shake2', 'left'), (21, 'rest', 'left'), (22, 'rest', 'both'), (23, 'rest', 'right'),
          (29, 'rest', 'both'), (30, 'rest', 'left')]
-CAP = {'rest': [(4, -1), (5, -1)], 'up': [(3, 0), (4, 0)], 'back': [(3, -1), (4, -1)], 'shake': [(4, -1)], 'shake2': []}
-BACK = [(1, 3), (2, 3), (3, 2)]
+CAP = {'rest': [(4, 1), (5, 1)], 'up': [(4, 1), (5, 1)], 'back': [(4, 1), (5, 1)], 'shake': [(4, 1)], 'shake2': []}
+BACK = [(0, 7), (1, 6), (2, 6)]
 
 
 def heron(f, p, L):
     x0, y0 = L['heron']
     _, what, leg = [s for s in STORY if s[0] <= p][-1]
-    pk.sprite(f, x0, y0, HERONS[what][:5] + ['...' + LEGS[leg][0][3:]] + LEGS[leg], HERON_C)
-    pk.sprite(f, x0, y0 + 5, HERONS[what][5:], HERON_C)
+    pk.sprite(f, x0, y0, HERONS[what], HERON_C)
+    for i, j in LEGS[leg]:
+        f[(x0 + i, y0 + j)] = HERON_C['l']
     cover = 1.0 if p < 17 else 0.0 if p < 23 else smoothstep((p - 22) / 9.0)
-    for i, j in (CAP[what] + BACK if p != 16 else BACK[:1]):
+    for i, j in (CAP[what] + BACK if p != 16 else BACK[:2]):
         q = (x0 + i, y0 + j)
         f[q] = mix(f[q], '#FFFCF6', cover)
     for start, way in ((16, 1), (19, -1)):                          # crumbs thrown clear
         d = p - start
         if 0 <= d < 4:
             for i, (vx, vy) in enumerate([(-1.3, -0.8), (1.2, -1.0), (-0.7, -1.3)][:3 if way > 0 else 2]):
-                q = (int(round(x0 + 3 + vx * (d + 1.6))), int(round(y0 + 3 + vy * (d + 1.4) + 0.55 * d * d)))
+                q = (int(round(x0 + 3 + vx * (d + 1.6))), int(round(y0 + 5 + vy * (d + 1.4) + 0.55 * d * d)))
                 if q in f:
                     f[q] = mix(f[q], '#FFFCF6', [0.9, 0.8, 0.55, 0.3][d])
 
 
 # ---- falling snow
+
+# the larger flakes: small uneven blobs, never a shape with four arms
+FLAKES = [["aa", "a."], ["aa"], [".a", "aa"], ["aa", ".a"]]
+
 
 def flakes(art, L):
     """The lines the flakes run down: (column, spacing, phase, depth, how far down they last)."""
@@ -410,7 +451,7 @@ def flakes(art, L):
 
 
 def snowfall(f, p, art, L):
-    for x0, gap, ph, near, end in flakes(art, L):
+    for i, (x0, gap, ph, near, end) in enumerate(flakes(art, L)):
         for j in range(-1, 7):
             y = (j + ph + p / POSES) * gap
             if not -1 <= y < end + 1:
@@ -421,12 +462,9 @@ def snowfall(f, p, art, L):
                 a *= smoothstep((y - 29) / 6.0)
             if a <= 0.02:
                 continue
-            r = 1.55 if near else 1.05
-            for v in range(int(y - 2), int(y + 3)):
-                for u in range(int(x - 2), int(x + 3)):
-                    b = a * min(1.0, max(0.0, (r - math.hypot(u + 0.5 - x, v + 0.5 - y)) / 0.9))
-                    if b > 0.02 and (u, v) in f and (art or not near_calm(u, v)):
-                        f[(u, v)] = mix(f[(u, v)], '#FFFDF8' if near else '#F6F2F8', b)
+            rows = FLAKES[(i // 3 + j) % len(FLAKES)] if near else ["a"]
+            cover = pk.part_cover(rows, {'a': '#FFFDF8' if near else '#F6F2F8'}, math.floor(x), y)
+            pk.lay_part(f, cover, a, keep=lambda u, v: art or not near_calm(u, v))
 
 
 # ---- one frame
