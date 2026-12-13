@@ -2267,6 +2267,29 @@
    }
   },
   {
+   "template": "whipped-coffee",
+   "title": "Whipped Coffee",
+   "description": "A glossy swirl of whipped coffee on a tall glass of iced milk, and a sparrow who leaves with a moustache.",
+   "tags": [
+    "whippedcoffee",
+    "coffee",
+    "pixelart"
+   ],
+   "collection": "coffee-bar",
+   "category": "everyday",
+   "face_gif": "gallery/whipped-coffee.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "whipped-coffee-art",
+    "title": "Whipped Coffee",
+    "description": "A glossy swirl of whipped coffee on a tall glass of iced milk, and a sparrow who leaves with a moustache.",
+    "gif": "gallery/whipped-coffee-art.gif"
+   }
+  },
+  {
    "template": "noir-office",
    "title": "The Detective's Office",
    "description": "Neon through the blinds lays red bars across a detective at his desk at night.",
@@ -2494,6 +2517,29 @@
     "title": "Speakeasy",
     "description": "A peephole slides open, then a green door: gold light, a saxophone and a party spill into a 1920s alley.",
     "gif": "gallery/speakeasy-art.gif"
+   }
+  },
+  {
+   "template": "stakeout",
+   "title": "Stakeout",
+   "description": "Two sleepy detectives watch an all-night diner through a rainy windscreen, until the guest looks back.",
+   "tags": [
+    "detective",
+    "diner",
+    "pixelart"
+   ],
+   "collection": "film-after-dark",
+   "category": "creative",
+   "face_gif": "gallery/stakeout.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#EEF0F6",
+   "date": "#FF7A8A",
+   "art": {
+    "template": "stakeout-art",
+    "title": "Stakeout",
+    "description": "Two sleepy detectives watch an all-night diner through a rainy windscreen, until the guest looks back.",
+    "gif": "gallery/stakeout-art.gif"
    }
   },
   {
@@ -3280,6 +3326,29 @@
    }
   },
   {
+   "template": "elevated-train",
+   "title": "Elevated Train",
+   "description": "A silver train with honey-yellow windows sweeps round the bend on its steel legs, over a wet brick street where the flower shop is still open.",
+   "tags": [
+    "city",
+    "train",
+    "pixelart"
+   ],
+   "collection": "cities-after-dark",
+   "category": "nature",
+   "face_gif": "gallery/elevated-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F0FFF8",
+   "date": "#7EF2C4",
+   "art": {
+    "template": "elevated-train-art",
+    "title": "Elevated Train",
+    "description": "A silver train with honey-yellow windows sweeps round the bend on its steel legs, over a wet brick street where the flower shop is still open.",
+    "gif": "gallery/elevated-train-art.gif"
+   }
+  },
+  {
    "template": "synthwave-drive",
    "title": "Synthwave Drive",
    "description": "A convertible drives a neon grid highway toward a striped sunset sun, between palms and wireframe mountains on the horizon.",
@@ -3694,6 +3763,29 @@
    }
   },
   {
+   "template": "ejiri-gust",
+   "title": "A Gust at Ejiri",
+   "description": "After Katsushika Hokusai, Ejiri in Suruga Province (c. 1832). A gust carries sheets of paper and a straw hat away over the marsh while the travellers bend into the wind and the reeds and trees sway.",
+   "tags": [
+    "ukiyoe",
+    "hokusai",
+    "pixelart"
+   ],
+   "collection": "artists-floating-world",
+   "category": "creative",
+   "face_gif": "gallery/ejiri-gust.gif",
+   "frames": 20,
+   "speed_ms": 160,
+   "clock": "#F7EEDA",
+   "date": "#F4A27C",
+   "art": {
+    "template": "ejiri-gust-art",
+    "title": "A Gust at Ejiri",
+    "description": "After Katsushika Hokusai, Ejiri in Suruga Province (c. 1832). A gust carries sheets of paper and a straw hat away over the marsh while the travellers bend into the wind and the reeds and trees sway.",
+    "gif": "gallery/ejiri-gust-art.gif"
+   }
+  },
+  {
    "template": "sailing-boats",
    "title": "Sailing Boats",
    "description": "After Yoshida Hiroshi, Sailing Boats: Morning (1921). A breath of wind fills a tall square sail at first light, and the boat slides on over its own reflection.",
@@ -3760,6 +3852,29 @@
     "title": "Eid al-Fitr",
     "description": "A thin new moon over the rooftops, and a family sets out date cookies, sweets and tea under string lights for Eid. Eid Mubarak!",
     "gif": "gallery/eid-moon-art.gif"
+   }
+  },
+  {
+   "template": "pi-day",
+   "title": "Pi Day",
+   "description": "A golden lattice cherry pie cools on a spring windowsill, and its steam curls into a pi sign.",
+   "tags": [
+    "piday",
+    "pie",
+    "pixelart"
+   ],
+   "collection": "days-to-mark",
+   "category": "everyday",
+   "face_gif": "gallery/pi-day.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#FFE8C8",
+   "date": "#E8B27C",
+   "art": {
+    "template": "pi-day-art",
+    "title": "Pi Day",
+    "description": "A golden lattice cherry pie cools on a spring windowsill, and its steam curls into a pi sign.",
+    "gif": "gallery/pi-day-art.gif"
    }
   },
   {
@@ -4588,6 +4703,259 @@
     "title": "Sugar Shack",
     "description": "Steam rolls from a small timber sugar house as the last snow melts, and a drop of sap falls into the bucket on an old maple.",
     "gif": "gallery/sugar-shack-art.gif"
+   }
+  },
+  {
+   "template": "cherry-blossom-river",
+   "title": "Blossom River",
+   "description": "A small wooden boat drifts along a calm river under arching cherry trees in full bloom, as petals fall and float on the water.",
+   "tags": [
+    "cherryblossom",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "nature",
+   "face_gif": "gallery/cherry-blossom-river.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "cherry-blossom-river-art",
+    "title": "Blossom River",
+    "description": "A small wooden boat drifts along a calm river under arching cherry trees in full bloom, as petals fall and float on the water.",
+    "gif": "gallery/cherry-blossom-river-art.gif"
+   }
+  },
+  {
+   "template": "kite-day",
+   "title": "Kite Day",
+   "description": "Kites of every shape fly over a windy green hill on a spring morning, their tails fluttering, while one is caught in a budding tree.",
+   "tags": [
+    "kites",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "nature",
+   "face_gif": "gallery/kite-day.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "kite-day-art",
+    "title": "Kite Day",
+    "description": "Kites of every shape fly over a windy green hill on a spring morning, their tails fluttering, while one is caught in a budding tree.",
+    "gif": "gallery/kite-day-art.gif"
+   }
+  },
+  {
+   "template": "pub-session",
+   "title": "Pub Session",
+   "description": "Fiddle, tin whistle and frame drum play round a pub table by a glowing turf fire on a spring evening.",
+   "tags": [
+    "stpatricksday",
+    "tradmusic",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "holiday",
+   "face_gif": "gallery/pub-session.gif",
+   "frames": 20,
+   "speed_ms": 180,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "pub-session-art",
+    "title": "Pub Session",
+    "description": "Fiddle, tin whistle and frame drum play round a pub table by a glowing turf fire on a spring evening.",
+    "gif": "gallery/pub-session-art.gif"
+   }
+  },
+  {
+   "template": "spring-lambs",
+   "title": "Spring Lambs",
+   "description": "Lambs play in a green field by a dry-stone wall lined with daffodils, one springing into the air while the ewe grazes.",
+   "tags": [
+    "lambs",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "nature",
+   "face_gif": "gallery/spring-lambs.gif",
+   "frames": 20,
+   "speed_ms": 150,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "spring-lambs-art",
+    "title": "Spring Lambs",
+    "description": "Lambs play in a green field by a dry-stone wall lined with daffodils, one springing into the air while the ewe grazes.",
+    "gif": "gallery/spring-lambs-art.gif"
+   }
+  },
+  {
+   "template": "robin-nest",
+   "title": "Robin's Nest",
+   "description": "Three sky-blue robin eggs lie in a woven nest on a blossoming apple branch, and one cracks as a tiny chick peeps out.",
+   "tags": [
+    "robin",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "nature",
+   "face_gif": "gallery/robin-nest.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "robin-nest-art",
+    "title": "Robin's Nest",
+    "description": "Three sky-blue robin eggs lie in a woven nest on a blossoming apple branch, and one cracks as a tiny chick peeps out.",
+    "gif": "gallery/robin-nest-art.gif"
+   }
+  },
+  {
+   "template": "nowruz-table",
+   "title": "Nowruz",
+   "description": "A haft-sin table set by a spring window: wheatgrass, painted eggs, apples, a mirror, candles, hyacinth and a goldfish circling its bowl.",
+   "tags": [
+    "nowruz",
+    "haftsin",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "holiday",
+   "face_gif": "gallery/nowruz-table.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "nowruz-table-art",
+    "title": "Nowruz",
+    "description": "A haft-sin table set by a spring window: wheatgrass, painted eggs, apples, a mirror, candles, hyacinth and a goldfish circling its bowl.",
+    "gif": "gallery/nowruz-table-art.gif"
+   }
+  },
+  {
+   "template": "spring-equinox",
+   "title": "Equinox",
+   "description": "A spring meadow split down the middle, half in morning sun with flowers opening and half under a moonlit night sky, with one tree standing on the seam.",
+   "tags": [
+    "equinox",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "nature",
+   "face_gif": "gallery/spring-equinox.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "spring-equinox-art",
+    "title": "Equinox",
+    "description": "A spring meadow split down the middle, half in morning sun with flowers opening and half under a moonlit night sky, with one tree standing on the seam.",
+    "gif": "gallery/spring-equinox-art.gif"
+   }
+  },
+  {
+   "template": "holi-colours",
+   "title": "Holi",
+   "description": "Clouds of pink, yellow, green and violet powder burst over a sunny sandstone courtyard as friends play Holi under a marigold garland.",
+   "tags": [
+    "holi",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "holiday",
+   "face_gif": "gallery/holi-colours.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "holi-colours-art",
+    "title": "Holi",
+    "description": "Clouds of pink, yellow, green and violet powder burst over a sunny sandstone courtyard as friends play Holi under a marigold garland.",
+    "gif": "gallery/holi-colours-art.gif"
+   }
+  },
+  {
+   "template": "spring-shower",
+   "title": "Spring Shower",
+   "description": "Umbrellas of every colour cross a wet cobbled shopping street in a spring shower, under striped awnings and tulip window boxes, until a rainbow comes out over the rooftops.",
+   "tags": [
+    "spring",
+    "rain",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "nature",
+   "face_gif": "gallery/spring-shower.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "spring-shower-art",
+    "title": "Spring Shower",
+    "description": "Umbrellas of every colour cross a wet cobbled shopping street in a spring shower, under striped awnings and tulip window boxes, until a rainbow comes out over the rooftops.",
+    "gif": "gallery/spring-shower-art.gif"
+   }
+  },
+  {
+   "template": "first-planting",
+   "title": "First Planting",
+   "description": "Seedlings grow in a window box on a sunny sill beside a watering can, a trowel and a seed packet, as a bumblebee visits.",
+   "tags": [
+    "spring",
+    "gardening",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "everyday",
+   "face_gif": "gallery/first-planting.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "first-planting-art",
+    "title": "First Planting",
+    "description": "Seedlings grow in a window box on a sunny sill beside a watering can, a trowel and a seed packet, as a bumblebee visits.",
+    "gif": "gallery/first-planting-art.gif"
+   }
+  },
+  {
+   "template": "egg-hunt",
+   "title": "Egg Hunt",
+   "description": "Painted eggs hide all over a sunny spring garden, in the grass, the tulips, under the hedge and on the bench, while a white rabbit peeks out of the flowers.",
+   "tags": [
+    "egghunt",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "spring-arrives",
+   "category": "holiday",
+   "face_gif": "gallery/egg-hunt.gif",
+   "frames": 20,
+   "speed_ms": 200,
+   "clock": "#16234A",
+   "date": "#6A1A44",
+   "art": {
+    "template": "egg-hunt-art",
+    "title": "Egg Hunt",
+    "description": "Painted eggs hide all over a sunny spring garden, in the grass, the tulips, under the hedge and on the bench, while a white rabbit peeks out of the flowers.",
+    "gif": "gallery/egg-hunt-art.gif"
    }
   },
   {
@@ -6612,6 +6980,52 @@
     "title": "Musk Oxen",
     "description": "Musk oxen stand shoulder to shoulder in blowing snow at low winter sun, long coats swinging, with a calf safe between them.",
     "gif": "gallery/musk-oxen-art.gif"
+   }
+  },
+  {
+   "template": "gold-rush-street",
+   "title": "Gold Rush Street",
+   "description": "A small brass band marches through an old gold-rush town on the Fourth of July, and the dog behind it howls along.",
+   "tags": [
+    "alaska",
+    "brassband",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "everyday",
+   "face_gif": "gallery/gold-rush-street.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "gold-rush-street-art",
+    "title": "Gold Rush Street",
+    "description": "A small brass band marches through an old gold-rush town on the Fourth of July, and the dog behind it howls along.",
+    "gif": "gallery/gold-rush-street-art.gif"
+   }
+  },
+  {
+   "template": "glacier-calving",
+   "title": "Calving Glacier",
+   "description": "A slab of blue ice breaks from a towering glacier and plunges into the bay, and its wave rocks a floe of harbour seals.",
+   "tags": [
+    "alaska",
+    "glacier",
+    "pixelart"
+   ],
+   "collection": "alaska",
+   "category": "nature",
+   "face_gif": "gallery/glacier-calving.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "glacier-calving-art",
+    "title": "Calving Glacier",
+    "description": "A slab of blue ice breaks from a towering glacier and plunges into the bay, and its wave rocks a floe of harbour seals.",
+    "gif": "gallery/glacier-calving-art.gif"
    }
   }
  ]
