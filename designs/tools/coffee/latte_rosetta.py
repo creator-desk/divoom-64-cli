@@ -21,7 +21,7 @@ from coffee_kit import M  # noqa: E402
 SLUG = 'latte-rosetta'
 N = 30
 SETTLE = 24
-META = {"title": "Latte Rosetta", "category": "everyday",
+META = {"title": "Latte Rosetta", "category": "everyday", "start": 18,
         "description": "A rosetta of steamed milk is poured leaf by leaf into a latte on a walnut table. "
                        "#coffee #latteart #pixelart"}
 

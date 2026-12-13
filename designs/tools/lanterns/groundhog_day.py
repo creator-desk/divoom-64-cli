@@ -22,7 +22,7 @@ from lanterns_kit import M, C, N, mix  # noqa: E402
 SLUG = 'groundhog-day'
 FRAMES = 20
 SPEED = 200
-META = {"title": "Groundhog Day", "category": "holiday",
+META = {"title": "Groundhog Day", "category": "holiday", "start": 6,
         "description": "A groundhog pops out of its snowy burrow at sunrise, sees its long shadow on the snow "
                        "and ducks back in. #groundhogday #winter #pixelart"}
 

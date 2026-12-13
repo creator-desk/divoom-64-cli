@@ -22,7 +22,7 @@ from coffee_kit import M  # noqa: E402
 SLUG = 'latte-teddy'
 N = 32
 SETTLE = 26
-META = {"title": "Latte Teddy", "category": "everyday",
+META = {"title": "Latte Teddy", "category": "everyday", "start": 18,
         "description": "A teddy bear of steamed milk is poured and etched into a latte in a black cup on a "
                        "copper counter. #coffee #latteart #pixelart"}
 

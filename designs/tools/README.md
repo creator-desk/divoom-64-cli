@@ -93,8 +93,9 @@ python3 designs/tools/regenerate.py --check              # every design, then co
 python3 designs/tools/regenerate.py --check-only         # compare what is already built
 ```
 
-`--check` compares each face and art version, named as `export.py` names it,
-with the scene in `src/render/scenes/`, and lists any that differ and how.
+`--check` compares each face and art version, named and opened as
+`export.py` does it, with the scene in `src/render/scenes/`, and lists any that
+differ and how.
 Names are those of `pixoo show @<name>`. Generators run in parallel (`-j N`
 sets how many); `-v` prints each one's report.
 
@@ -176,6 +177,14 @@ python3 designs/tools/landscape/review.py quiet-pond
 It writes `designs/build/quiet-pond/` and prints the spacing checks and
 `pixoo check`'s findings for the face and the art version. `pixoo show
 designs/build/quiet-pond/scene.json` puts it on a panel.
+
+If the subject comes in late, open the loop on it: `"start": 10` beside the
+title makes `export.py` write both versions with frame 10 first and the loop
+itself unchanged. A video's cover is often its first frame. The scene in
+`designs/build/` keeps the script's own order, so the review pictures still
+count from the start of the story. `start` must be a frame of the loop, and
+every layer a sprite, still or drawn frame by frame like the duck: other
+layers, such as the moon's `circle`, are refused.
 
 The kits add what their collection needed: colour canvases with automatic
 legends (`mountains_kit.Canvas`, `coasts_kit.Canvas`), skies and clouds

@@ -28,7 +28,7 @@ from games_kit import C, N, DESIGNS, contrast, mix, rgb, near_calm, noise, outli
 SLUG = 'biplane-loop'
 FRAMES = 48
 SPEED = 200
-META = {"title": "Biplane Loop", "category": "creative",
+META = {"title": "Biplane Loop", "category": "creative", "start": 30,
         "description": "A little red biplane loops over summer farm fields, its smoke trail drawing a heart in the sky. "
                        "#biplane #heart #pixelart"}
 TEXT = ('#0A1840', '#5C0A38')                        # the series' daytime pair: the clock navy, the date plum

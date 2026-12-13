@@ -24,7 +24,7 @@ import alaska_kit as ak  # noqa: E402
 from alaska_kit import N, mix, noise, tone, vnoise  # noqa: E402
 
 SLUG = 'floatplane'
-META = {"title": "Floatplane", "category": "nature",
+META = {"title": "Floatplane", "category": "nature", "start": 20,
         "description": "A red floatplane lifts off a still mountain lake, and its wake breaks the mirrored peaks into "
                        "slow bands. #alaska #floatplane #pixelart"}
 

@@ -11,8 +11,8 @@ no names it runs them all. Only designs in export.py's MEMBERS are known here:
 run a design not yet in MEMBERS (one under review) with its own script.
 
   --check       afterwards, compare the output with src/render/scenes: each
-                face and art version, named as export.py names it, must be
-                the same scene as the built-in one
+                face and art version, named and opened as export.py does
+                it, must be the same scene as the built-in one
   --check-only  compare what is already in the output folder; run nothing
   --final       mark each regenerated design finished (FINAL, or art/FINAL
                 for a seasonal design) so export.py exports it
@@ -32,7 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ folders left in the repository
-from export import BUILT_IN, FOLDER, MEMBERS, SCENES  # noqa: E402
+from export import BUILT_IN, FOLDER, MEMBERS, SCENES, built_in_scene  # noqa: E402
 from paths import DESIGNS  # noqa: E402
 
 TOOLS = Path(__file__).resolve().parent
@@ -104,13 +104,6 @@ def run_all(jobs, workers, verbose):
         return list(pool.map(lambda j: run(j, verbose), jobs))
 
 
-def named(path, name):
-    """The scene with the name export.py gives it in src/render/scenes."""
-    scene = json.loads(path.read_text())
-    scene["name"] = name
-    return scene
-
-
 def minified(scene):
     """The text export.py writes for a scene."""
     return json.dumps(scene, separators=(",", ":")) + "\n"
@@ -148,7 +141,7 @@ def check(templates, everything):
             elif not src.exists():
                 problems.append(f"{name}: no {src.relative_to(OUT)} in the output")
             else:
-                made, text = named(src, name), shipped.read_text()
+                made, text = built_in_scene(src, name), shipped.read_text()
                 if made != json.loads(text):
                     problems.append(f"{name}: differs from the built-in scene: {difference(made, json.loads(text))}")
                     continue

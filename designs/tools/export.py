@@ -12,7 +12,8 @@ seasonal scene whose face is already built in.
 For each design this writes, relative to the repository root:
 
 - src/render/scenes/<template>.json and <template>-art.json, minified, so
-  `pixoo show @<template>` and `@<template>-art` work from the binary;
+  `pixoo show @<template>` and `@<template>-art` work from the binary. A
+  `start` in meta.json makes the exported loop open on that frame;
 - designs/gallery/<template>.gif and <template>-art.gif, 4x previews, the
   face with the panel's clock drawn as at --at (default 10:08);
 - designs/catalogue.json, every design with its title, description,
@@ -208,9 +209,37 @@ def plain(description):
     return re.sub(r"\s*#\w+", "", description).strip()
 
 
+def starting_at(scene, start):
+    """The same loop, opening on frame `start`: the drawings of every layer that moves turn together
+    and nothing else changes. A layer that moves on its own cannot start later, so it is refused."""
+    if not start:
+        return scene
+    if not 0 < start < scene["frames"]:
+        raise SystemExit(f"{scene['name']}: start {start} is not a frame of its {scene['frames']}")
+    layers = []
+    for layer in scene["layers"]:
+        if layer["type"] != "sprite" or "to" in layer:
+            raise SystemExit(f"{scene['name']}: `start` needs sprites, still or drawn frame by frame")
+        if "poses" in layer:
+            drawings = [layer["rows"], *layer["poses"]]
+            if len(drawings) != scene["frames"]:
+                raise SystemExit(f"{scene['name']}: `start` needs a drawing for every frame")
+            drawings = drawings[start:] + drawings[:start]
+            layer = dict(layer, rows=drawings[0], poses=drawings[1:])
+        layers.append(layer)
+    return dict(scene, layers=layers)
+
+
+def built_in_scene(src, template):
+    """A generated scene as it goes into src/render/scenes: named for its template, and opening on the
+    `start` its meta.json asks for. regenerate.py --check compares with this too."""
+    meta = src.with_name("meta.json")
+    start = json.loads(meta.read_text()).get("start", 0) if meta.exists() else 0
+    return dict(starting_at(json.loads(src.read_text()), start), name=template)
+
+
 def write_scene(src, template):
-    scene = json.loads(src.read_text())
-    scene["name"] = template
+    scene = built_in_scene(src, template)
     (SCENES / f"{template}.json").write_text(json.dumps(scene, separators=(",", ":")) + "\n")
     return scene
 
