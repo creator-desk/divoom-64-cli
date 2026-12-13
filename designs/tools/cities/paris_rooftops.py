@@ -677,5 +677,6 @@ def tower_check():
 
 
 if __name__ == '__main__':
-    ck.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED)
+    _, problems, code = ck.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED)
     tower_check()
+    ck.paint_kit.finish(problems, code)

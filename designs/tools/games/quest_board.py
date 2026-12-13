@@ -25,6 +25,7 @@ art version has the whole board and all six. The lower three notes and the table
 import math
 import os
 import sys
+from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import games_kit as gk  # noqa: E402
@@ -210,9 +211,23 @@ CURL = {'z': ["..zzzzz.",
 
 # ---- the notes: where, how large, how they hang, their paper
 
+@dataclass
 class Note:
-    def __init__(self, name, x, y, w, h, tilt, lean, paper, pin, coins, coin_at, write):
-        self.__dict__.update(locals())
+    """One sheet on the board. tilt and lean: how far it hangs askew, in pixels over its width and its
+    height; coin_at: where its reward's coins start; write: where its writing starts and how
+    wide it is."""
+    name: str
+    x: int
+    y: int
+    w: int
+    h: int
+    tilt: float
+    lean: float
+    paper: str
+    pin: str
+    coins: int
+    coin_at: tuple
+    write: tuple
 
     def spot(self, i, j):
         """The panel pixel of the paper's pixel (i, j): the sheet hangs a little askew."""

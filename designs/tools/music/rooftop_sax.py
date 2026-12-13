@@ -174,7 +174,7 @@ def bricks(a, x0, y0, x1, y1, lit, seed=0):
             row = (y - y0) // 2
             joint = (y - y0) % 2 == 1 and (x + (row % 2) * 3 + 60) % 6 == 0
             t = lit(x, y) * 3.0
-            h = noise((x + (row % 2) * 3) // 6 + 11 * seed, row) if noise else 0
+            h = noise((x + (row % 2) * 3) // 6 + 11 * seed, row)
             t += 0.5 * (h - .5)
             i = max(0, min(4, int(t + .5)))
             c = BRICK[i]

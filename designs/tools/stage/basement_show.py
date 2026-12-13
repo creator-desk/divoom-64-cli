@@ -18,6 +18,7 @@ once a loop.
 
 The face keeps a plain dark ceiling behind the clock; the beam, the band and the crowd lie below it. The art
 version shows the ceiling's boards and pipes, and more of the band."""
+import functools
 import math
 import os
 import sys
@@ -852,11 +853,16 @@ def bulb(x, y):
 KEEP = {INK} | {sk.paint_kit.stops_colour(CEILING, y).upper() for y in range(25)}     # no bands behind the clock
 
 
+@functools.lru_cache(maxsize=None)
+def prepare():
+    """Both versions' frames, with the odd pixel that would flicker held still."""
+    return sk.settle({art: frames(art) for art in (False, True)}, KEEP)
+
+
 def paint(v):
-    sk.press(v, FITTED[v.art])
+    sk.press(v, prepare()[v.art])
 
 
 if __name__ == '__main__':
-    FITTED = sk.settle({art: frames(art) for art in (False, True)}, KEEP)
     _, problems, code = sk.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED, keep=KEEP, skies={'the ceiling': CEILING})
     sk.finish(problems, code)

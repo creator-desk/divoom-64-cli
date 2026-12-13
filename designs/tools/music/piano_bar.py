@@ -763,7 +763,7 @@ def crop(box, frames=tuple(range(FRAMES)), name='zoom-crop.png', scale=12, art=F
 KEEP = sorted({mk.stops_colour(mk.SKY_TOP, y).upper() for y in range(mk.SKY_TOP[-1][0] + 1)})
 
 if __name__ == '__main__':
-    mk.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED, keep=KEEP)
+    _, problems, code = mk.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED, keep=KEEP)
     if '--quick' not in sys.argv:
         print(moments())
         print(moments(name='zoom-moments-art.png', art=True))
@@ -772,3 +772,4 @@ if __name__ == '__main__':
         print(crop((44, 30, 63, 46), frames=tuple(range(FRAMES)), name='zoom-glint.png', scale=8, cols=8))
         print(crop((0, 14, 10, 30), frames=tuple(range(FRAMES)), name='zoom-far.png', scale=8, cols=16))
         print(crop((20, 0, 44, 14), frames=(0, 3, 6, 9, 12), name='zoom-chandelier.png', scale=10, art=True, cols=5))
+    mk.paint_kit.finish(problems, code)

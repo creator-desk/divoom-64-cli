@@ -239,7 +239,7 @@ def near_dune(f, pl):
                 s = 4.2 - 0.2 * d
                 if math.sin((d + 0.16 * x) * 1.55) > 0.72:
                     s += 0.9
-            f[(x, y)] = ot('ot_three_sand' if d < 5 or slope > 0 else 'ot_three_sand', round(max(1.0, s) * 2) / 2)
+            f[(x, y)] = ot('ot_three_sand', round(max(1.0, s) * 2) / 2)
 
 
 @functools.lru_cache(maxsize=None)

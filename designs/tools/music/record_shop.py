@@ -712,7 +712,7 @@ KEEP = sorted({mk.stops_colour(mk.SKY_TOP, y).upper() for y in range(mk.SKY_TOP[
 if __name__ == '__main__':
     if '--unmirrored' in sys.argv:      # the sign as one hung to face the room
         MIRROR_SIGN = False
-    mk.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED, keep=KEEP)
+    _, problems, code = mk.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED, keep=KEEP)
     if '--quick' not in sys.argv:
         print(moments())
         print(moments(name='zoom-moments-art.png', art=True))
@@ -720,3 +720,4 @@ if __name__ == '__main__':
         print(crop((14, 46, 30, 60), frames=(0, 4, 5, 6, 10, 11, 12, 13), name='zoom-sleeve.png', scale=12))
         print(crop((22, 34, 34, 47), frames=(0, 6, 7, 8, 11, 12, 13, 15), name='zoom-tail.png', scale=12))
         print(crop((50, 4, 63, 61), frames=(0,), name='zoom-booth.png', scale=8, cols=1))
+    mk.paint_kit.finish(problems, code)

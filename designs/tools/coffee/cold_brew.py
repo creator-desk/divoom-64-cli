@@ -707,4 +707,7 @@ def paint(v):
 
 
 if __name__ == '__main__':
-    ck.build(SLUG, paint, META, n=N, speed_ms=200, text=TEXT, background={"gradient": ['#A8DCF6', '#F0F8DC']})
+    _, problems, code = ck.build(SLUG, paint, META, n=N, speed_ms=200, text=TEXT,
+                                 background={"gradient": ['#A8DCF6', '#F0F8DC']})
+    if problems or code:
+        sys.exit(f'PROBLEMS: {problems} check exit {code}')
