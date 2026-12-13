@@ -1,8 +1,8 @@
 //! The repository carries no personal data. This walks every tracked file
 //! (`git ls-files`) and looks for shapes, not a list of real values: LAN
 //! addresses, hardware addresses, e-mail addresses, and long digit runs such
-//! as device ids. Documentation addresses (RFC 5737), the fixtures' dummy ids
-//! and `PUBLIC_ADDRESSES` are the only ones allowed.
+//! as device ids. Documentation addresses (RFC 5737), the fixtures' dummy ids,
+//! `PUBLIC_ADDRESSES` and `PUBLIC_TAGS` are the only ones allowed.
 
 use std::process::Command;
 
@@ -121,9 +121,18 @@ fn scan(path: &str, text: &str) -> Vec<String> {
 const PUBLIC_ADDRESSES: [&str; 1] =
     ["https://www.facebook.com/people/Brioche-Pixels/61597429771080/"];
 
+/// Public tags of ours whose value looks like a personal one. The FlexOffers
+/// site verification code is a UUID whose last 12 hex digits read as a bare
+/// hardware address; FlexOffers needs it in the home page head to confirm the
+/// publisher owns the site. Only the whole tag is allowed; its value anywhere
+/// else is still a finding.
+const PUBLIC_TAGS: [&str; 1] =
+    [r#"<meta name="fo-verify" content="c91ddcdd-f216-463e-be5c-c9ecc9ec8952" />"#];
+
 fn without_public_addresses(text: &str) -> String {
     PUBLIC_ADDRESSES
         .iter()
+        .chain(PUBLIC_TAGS.iter())
         .fold(text.to_string(), |t, a| t.replace(a, ""))
 }
 
@@ -136,6 +145,15 @@ fn a_public_address_is_allowed_and_its_number_alone_is_not() {
         assert_eq!(scan("x.md", &without_public_addresses(id)).len(), 1);
         let elsewhere = format!("https://example.com/{id}/");
         assert_eq!(scan("x.md", &without_public_addresses(&elsewhere)).len(), 1);
+    }
+}
+
+#[test]
+fn a_public_tag_is_allowed_and_its_value_alone_is_not() {
+    for tag in PUBLIC_TAGS {
+        assert!(scan("site/index.html", &without_public_addresses(tag)).is_empty());
+        let value = tag.split('"').nth(3).unwrap();
+        assert_eq!(scan("x.md", &without_public_addresses(value)).len(), 1);
     }
 }
 
