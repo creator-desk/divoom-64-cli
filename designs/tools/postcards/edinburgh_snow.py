@@ -20,8 +20,9 @@ windows dim one after another.
 The dusk moves the sky along its own rows (`sky`), so that it never leaves its palette. The smoke (`plume`) is a ribbon
 that widens as it climbs, with slow lumps running up it, in a few flat strengths.
 
-The face. The same town six rows lower, and the castle and its crag flatter, from row 28 down, under the clock. Nothing
-changes in the clock's space, and the smoke is gone before it gets there.
+The face. The same town lower down, with fewer chimneys, and a castle drawn for its size (`far_castle`): a long block, a
+square tower that stands free against the sky and the battery, over five or six broad faces of rock. All of it lies from
+row 28 down, under the clock, and the smoke rises only at the sides. Nothing changes in the clock's space.
 """
 import math
 import os
@@ -53,7 +54,7 @@ DUSK = '#17123C'
 
 ART_SKY = [(0, '#2A1B4E'), (7, '#482B6E'), (13, '#824986'), (19, '#C67294'), (25, '#EC9E98'), (31, '#F8C49A'), (37, '#FBDCA4'),
            (63, '#FBDCA4')]
-FACE_SKY = [(0, '#2A1B4E'), (14, '#3A2462'), (25, '#5A387C'), (29, '#A05E8C'), (33, '#DA8A9A'), (38, '#F4B69A'), (43, '#FBDCA4'),
+FACE_SKY = [(0, '#2A1B4E'), (14, '#3A2462'), (25, '#5A387C'), (28, '#A05E8C'), (32, '#DA8A9A'), (36, '#F4B69A'), (42, '#FBDCA4'),
             (63, '#FBDCA4')]
 
 
@@ -108,12 +109,10 @@ ART = dict(
     gun=(57.5, 16.5))
 FACE = dict(
     sky=FACE_SKY, down=10, ceiling=29,
-    outline=[(37, 13, 56), (40, 11, 60), (44, 8, 62), (48, 8, 63), (63, 4, 63)],
-    course=7.0,
-    ledges=[(13, 41, 21, 42), (31, 41, 40, 43), (48, 43, 57, 46)],
-    castle=dict(low=(12, 17, 35, 38), range=(16, 29, 31, 33, 37), hall=(30, 36, 33, 35, 37), block=(37, 46, 31, 38),
-                turret=(37, 39, 28, 31), battery=(44, 55, 34, 40), gate=(56, 60, 38, 43)),
-    gun=(58.5, 33.5))
+    outline=[(37, 14, 56), (40, 13, 58), (45, 11, 60), (50, 8, 62), (63, 4, 63)],
+    faces=[(14, 43, 5.6), (24, 43, 3.4), (32, 43, 4.8), (42, 43, 2.8), (49, 43, 4.2), (59, 43, 2.2)],
+    ledges=[(15, 40, 25, 42), (30, 45, 38, 44), (46, 41, 57, 44)],
+    gun=(57.5, 33.0))
 
 
 def line_of(points):
@@ -150,14 +149,14 @@ def crag(f, L):
     ys = [o[0] for o in L['outline']]
     left = lambda y: float(np.interp(y, ys, [o[1] for o in L['outline']]))
     right = lambda y: float(np.interp(y, ys, [o[2] for o in L['outline']]))
-    seeds = []
-    for j in range(8):
+    seeds = [(x, y, i, None) for i, (x, y, _) in enumerate(L.get('faces', []))]
+    for j in range(0 if seeds else 8):
         for i in range(-1, 11):
             seeds.append((9.0 * i + 4.5 * (j % 2) + 5.0 * (noise(i, j, 25) - 0.5), ys[0] + L['course'] * (j + 0.1) + 3.4 * (noise(i, j, 26) - 0.5), i, j))
 
     def face_of(x, y):
         u = x + 0.8 * (vnoise(x, y, 2.5, 27) - 0.5)
-        return min(seeds, key=lambda s: 1.5 * abs(u - s[0] - 0.35 * (y - s[1]) * (1 if u > 30 else -0.5)) + 0.85 * abs(y - s[1]))
+        return min(seeds, key=lambda s: 1.5 * abs(u - s[0] - 0.35 * (y - s[1]) * (0.5 if 'faces' in L else 1 if u > 30 else -0.5)) + 0.85 * abs(y - s[1]))
 
     cells, of = set(), {}
     for y in range(ys[0], N):
@@ -168,7 +167,7 @@ def crag(f, L):
             of[(x, y)] = face_of(x, y)
     for (x, y), s in of.items():
         i, j = s[2], s[3]
-        tone = [2.4, 5.2, 3.2, 4.2, 2.8, 5.8][int(6 * noise(i, j, 28)) % 6] - 1.6 * smoothstep((x - 12) / 46.0) + 0.6
+        tone = L['faces'][i][2] if j is None else [2.4, 5.2, 3.2, 4.2, 2.8, 5.8][int(6 * noise(i, j, 28)) % 6] - 1.6 * smoothstep((x - 12) / 46.0) + 0.6
         if of.get((x - 1, y), s) != s:
             tone += 1.5
         elif of.get((x + 1, y), s) != s:
@@ -215,7 +214,36 @@ def merlons(f, x0, x1, y, tone, lit=5.2):
         f[(x, y)] = stone(tone)
 
 
+def far_castle(f):
+    """The castle as the face shows it, drawn for its size: a long block with a level roof, a square tower that stands free
+    against the sky, and the rounded battery, joined by a low wall."""
+    before = dict(f)
+    block(f, 14, 57, 36, 38, 3.2)                                    # the low wall
+    block(f, 14, 31, 33, 38, 4.6)                                    # the long block
+    for x in range(14, 32):
+        f[(x, 32)] = snow(5.8 - 0.1 * (x - 14))
+        f[(x, 33)] = snow(4.0 - 0.1 * (x - 14))
+    for x in (18, 19, 26, 27):
+        f[(x, 31)] = stone(3.4)
+    for x in (17, 23, 26, 29):
+        f[(x, 35)] = stone(0.6)
+    block(f, 35, 41, 29, 38, 5.4)                                    # the tower and its four merlons
+    for x in (35, 37, 39, 41):
+        f[(x, 28)] = stone(5.0 - 0.3 * (x - 35))
+    f[(38, 32)] = f[(38, 33)] = stone(1.0)                           # one slit
+    for x in range(45, 57):                                          # the battery
+        u = (x - 50.5) / 6.0
+        for y in range(34, 40):
+            if y < 39 or abs(u) < 0.6:
+                f[(x, y)] = stone(6.0 - 3.6 * abs(u + 0.45) ** 1.1)
+        if (x - 45) % 3 < 2:
+            f[(x, 33)] = stone(4.2 - 1.2 * max(0, u))
+    return {q for q in f if f[q] != before.get(q)}
+
+
 def castle(f, L, art):
+    if not art:
+        return far_castle(f)
     C = L['castle']
     before = dict(f)
     x0, x1, y0, y1 = C['gate']                                       # the way down, in steps
@@ -226,31 +254,23 @@ def castle(f, L, art):
     x0, x1, r, e, b = C['range']
     roofed(f, x0, x1, r, e, b, 4.6)
     for i, x in enumerate(range(x0 + 2, x1 - 1, 3)):
-        for y in (range(e + 1, b - 1, 3) if art else [e + 1]):
+        for y in range(e + 1, b - 1, 3):
             f[(x, y)] = stone(0.6)
     for x in ((x0 + 3, x0 + 4), (x1 - 4, x1 - 3)):                    # two broad chimneys
         for q in x:
             f[(q, r - 1)] = stone(3.4)
-            if art:
-                f[(q, r - 2)] = snow(5.0)
+            f[(q, r - 2)] = snow(5.0)
     x0, x1, r, e, b = C['hall']
     roofed(f, x0, x1, r, e, b, 3.4, 0)
     for x in range(x0 + 1, x1, 2):
-        for y in range(e + 1, e + (3 if art else 2)):
+        for y in range(e + 1, e + 3):
             f[(x, y)] = stone(0.8)
     x0, x1, y0, y1 = C['block']
     block(f, x0, x1, y0, y1, 5.2)
-    if art:
-        merlons(f, x0, x1, y0, 4.4)
-    else:
-        for x in range(x0, x1 + 1):
-            f[(x, y0)] = stone(4.6)
-            if (x1 - x) % 3 < 2:
-                f[(x, y0 - 1)] = stone(4.2)
-    for dx, dy in [(2, 3), (2, 6), (5, 7), (3, 10)] if art else []:    # never two abreast: they read as eyes
+    merlons(f, x0, x1, y0, 4.4)
+    for dx, dy in [(2, 3), (2, 6), (5, 7), (3, 10)]:                        # never two abreast: they read as eyes
         f[(x0 + dx, y0 + dy)] = stone(0.4)
-        if art:
-            f[(x0 + dx, y0 + dy + 1)] = stone(0.8)
+        f[(x0 + dx, y0 + dy + 1)] = stone(0.8)
     x0, x1, y0, y1 = C['turret']
     block(f, x0, x1, y0 + 1, y1, 5.4)
     for x in range(x0, x1 + 1):
@@ -262,10 +282,10 @@ def castle(f, L, art):
     mid, half = (x0 + x1) / 2.0, (x1 - x0) / 2.0 + 0.5
     for x in range(x0, x1 + 1):
         u = (x - mid) / half
-        sag = int(round(1.6 * math.sqrt(max(0, 1 - u * u)))) if art else int(round(1.1 * math.sqrt(max(0, 1 - u * u))))
+        sag = int(round(1.6 * math.sqrt(max(0, 1 - u * u))))
         for y in range(y0 + sag, y1 + sag - 1):
             s = 6.2 - 3.8 * abs(u + 0.45) ** 1.1 + 0.8 * (vnoise(x, y, 2.4, 53) - 0.5)
-            if (y - y0 - sag) == 3 and art:
+            if y - y0 - sag == 3:
                 s -= 0.9
             f[(x, y)] = stone(s)
         f[(x, y0 + sag)] = snow(6.0 - 2.4 * max(0, u))
@@ -275,10 +295,12 @@ def castle(f, L, art):
     return {q for q in f if f[q] != before.get(q)}
 
 
-def rim(f, cells):
+def rim(f, cells, art):
     """The afterglow's thin edge: the left side of crag and castle, and a paler one on the right, where they meet the sky."""
     edge = []
     for (x, y) in cells:
+        if not art and (x - 1, y) not in cells and (x + 1, y) not in cells:
+            continue                                                 # the far tower's thin merlons stay dark
         if (x - 1, y) not in cells and x > 0:
             edge.append(((x, y), 0.66))
         elif (x + 1, y) not in cells and x < N - 1:
@@ -289,7 +311,7 @@ def rim(f, cells):
         f[q] = mix(f[q], RIM, a)
 
 
-CASTLE_LIGHTS = {True: [(22, 18), (25, 15), (44, 16)], False: [(19, 34), (33, 36), (42, 35)]}
+CASTLE_LIGHTS = {True: [(22, 18), (25, 15), (44, 16)], False: [(20, 35), (51, 37)]}
 
 
 # ---- the town. Rows are the art version's; the face puts everything L['down'] lower.
@@ -428,16 +450,15 @@ def dormer(f, p, x, y):
     f[(x + 5, y + 1)] = snow(6.0)
 
 
-# ---- the dog: k coat, e its lit edge, o eye, r collar
-DOG_C = {'k': '#130E1C', 'e': '#4C466C', 'o': '#F2DCA0', 'r': '#D8485A'}
-DOGS = {'sleep': [".........",
-                  ".........",
-                  "....eee..",
-                  ".k.ekkke.",
-                  "kkkkkkkkk",
-                  "kekrkkkkk",
-                  "kkkkkkkk."],
-        'stand': ["..k......",
+# ---- the dog: k coat, m and e its charcoal edge, o eye, r collar
+DOG_C = {'k': '#130E1C', 'm': '#3C3556', 'e': '#514A6E', 'o': '#F2DCA0', 'r': '#D8485A'}
+DOGS = {'sleep': [".....eeee..",
+                  "..k.ekkkke.",
+                  ".kkkekkkkke",
+                  "kkmkkekkkke",
+                  "kkkkkkeeekk",
+                  ".eekeeeeek."],
+                'stand': ["..k......",
                   ".kek....k",
                   "kkokeeeek",
                   "kkkrkkkkk",
@@ -451,14 +472,15 @@ DOGS = {'sleep': [".........",
                  "..kkkkkk.",
                  "...kkkkk.",
                  "...k...k."],
-        'leap': ["..k......",
-                 ".kek....k",
-                 "kkokeeeek",
-                 "kkkrkkkkk",
-                 "kkkkkkkkk",
-                 ".kk....kk",
-                 "kk......k"],
-        'lie': [".........",
+        'leap': ["...k.k.....",
+                 "...kkk...k.",
+                 "kkokk.eee.k",
+                 "kkkkkkkkkkk",
+                 "kk.rkkkkkk.",
+                 "...kkkkkkk.",
+                 "..kk....kk.",
+                 ".kk......kk"],
+                'lie': [".........",
                 ".........",
                 ".kk......",
                 "kkokeee..",
@@ -466,7 +488,7 @@ DOGS = {'sleep': [".........",
                 "kk.kkkkkk",
                 "..kkkkkkk"]}
 # pose, what, mirrored, how far up
-DOG = [(0, 'sleep', 0, 0), (JUMP, 'leap', 0, 3), (JUMP + 1, 'leap', 0, 5), (JUMP + 2, 'leap', 0, 3), (JUMP + 3, 'stand', 0, 0),
+DOG = [(0, 'sleep', 0, 0), (JUMP, 'leap', 0, 2), (JUMP + 1, 'leap', 0, 4), (JUMP + 2, 'leap', 0, 2), (JUMP + 3, 'stand', 0, 0),
        (JUMP + 4, 'look', 1, 0), (JUMP + 9, 'stand', 0, 0), (JUMP + 10, 'stand', 1, 0), (JUMP + 11, 'stand', 0, 0),
        (JUMP + 12, 'lie', 0, 0), (JUMP + 14, 'sleep', 0, 0)]
 
@@ -474,14 +496,15 @@ DOG = [(0, 'sleep', 0, 0), (JUMP, 'leap', 0, 3), (JUMP + 1, 'leap', 0, 5), (JUMP
 def dog_at(p, D):
     """The dog's rows at pose p, and their top left corner."""
     _, what, turned, up = [s for s in DOG if s[0] <= p][-1]
-    return [r[::-1] if turned else r for r in DOGS[what]], 45, 44 + D - up
+    rows = [r[::-1] if turned else r for r in DOGS[what]]
+    return rows, 45 - (len(rows[0]) > 9), 51 + D - up - len(rows)
 
 
 def dog(f, p, D):
     rows, x0, y0 = dog_at(p, D)
-    up = 44 + D - y0
+    up = y0 + len(rows) < 51 + D
     for i in range(1, 8):                                            # its hollow in the snow, or its shadow under the leap
-        f[(x0 + i, 51 + D)] = snow(3.4 if up and 1 < i < 7 else 4.6)
+        f[(45 + i, 51 + D)] = snow(3.4 if up and 1 < i < 7 else 4.6)
     pk.sprite(f, x0, y0, rows, DOG_C)
 
 
@@ -522,15 +545,16 @@ def slide(f, p, D):
 PLUMES_BACK = [(26.0, 30, 14, 0.42, 0.15, 1.0), (41.5, 33, 15, 0.36, 0.55, 1.0)]
 PLUMES_FRONT = [(9.0, 30, 23, 0.26, 0.0, 1.0), (61.0, 32, 24, 0.06, 0.35, 1.0), (34.0, 39, 13, 0.40, 0.65, 0.85)]
 
+# on the face the smoke stays at both sides of the crag
+PLUMES_FACE = [(3.0, 34, 24, 0.06, 0.5, 1.0), (9.0, 30, 14, 0.10, 0.0, 1.0), (61.0, 32, 22, 0.02, 0.35, 1.0)]
+
 
 def plume(f, p, L, art, plumes):
     """Soft ribbons of smoke, all in one slow wind: each widens and fades as it climbs, curls, and carries slow lumps."""
     D = L['down']
     for x0, y0, tall, lean, ph, strong in plumes:
         top = y0 + D
-        if not art and 10 < x0 < 54:                             # the castle stays clear of it
-            tall *= 0.62
-        tall = min(tall, top - L['ceiling'] + 1)
+        tall = min(tall, top - (L['ceiling'] if art or x0 > 5 and x0 < 58 else 18) + 1)
         for y in range(int(top - tall), top + 1):
             h = top - y
             g = h / float(tall)
@@ -603,22 +627,25 @@ def town(f, p, L, art):
     D = L['down']
     # the long roof behind the terrace
     plane(f, (41, 39 + D, 58, 39 + D), (37, 48 + D, 61, 48 + D), 52 + D, 6.2, 2.0, 3)
-    stack(f, 39, 40 + D, 6, 5, [(1, 2), (3, 1), (4, 2)])
     if art:
+        stack(f, 39, 40 + D, 6, 5, [(1, 2), (3, 1), (4, 2)])
         stack(f, 24, 37 + D, 6, 5, [(1, 1), (2, 2), (4, 2)])
-    plume(f, p, L, art, PLUMES_BACK if art else PLUMES_BACK[1:])
+    plume(f, p, L, art, PLUMES_BACK if art else [])
     # the nearest house: its long slope to the right
-    plane(f, (9, 37 + D, 25, 35 + D), (19, 47 + D, 34, 44 + D), 63, 7.4, 2.4, 1)
+    plane(f, *((9, 37 + D, 25, 35 + D), (19, 47 + D, 34, 44 + D)) if art else ((9, 48, 25, 48), (19, 57, 34, 56)), 63, 7.4, 2.4, 1)
     slide(f, p, D)
-    dormer(f, p, 24, 38 + D)
+    dormer(f, p, 24, 38 + D if art else 51)
     for y in range(37 + D, 46 + D):                                  # the gable's shadow on the snow beside it
         x = 13 + (y - 37 - D) // 2 * 2
         for q, s in (((x, y), 3.8), ((x + 1, y), 5.0)):
-            if q in f:
+            if q in f[('st', 1)]:
                 f[q] = mix(f[q], snow(s), 0.75)
     # the middle house
     gable(f, 35, 44 + D, 6.5, 63, 5.0, 0.06, seed=2, tint='#4A4A78')
-    stack(f, 33, 44 + D, 5, 3, [(1, 2), (3, 1)])
+    if art:
+        stack(f, 33, 44 + D, 5, 3, [(1, 2), (3, 1)])
+    else:
+        stack(f, 0, 48 + D, 5, 13, [(1, 1), (3, 2)], 3.6)                # a neighbour's chimney, beyond the gable
     # the terrace: a flat roof of snow behind a low wall
     for x in range(42, 58):
         for y in range(48 + D, 64):
@@ -651,12 +678,14 @@ def paint_frame(p, art, still):
         f[(x, y)] = '#F2B45C'
     D = L['down']
     for x, y, w, h, on, off in WINDOWS:
+        if not art and x == 25:
+            y = 42                                                   # the dormer's
         if y + h + D > N - 1:
             continue
         window(f, x, y, w, h, warm_at(p, on, off), D)
     attic(f, p, D)
     puff(f, p, L, art)
-    plume(f, p, L, art, PLUMES_FRONT)
+    plume(f, p, L, art, PLUMES_FRONT if art else PLUMES_FACE)
     snowfall(f, p, art, L)
     return {q: c for q, c in f.items() if 0 <= q[0] < N and 0 <= q[1] < N}
 
@@ -665,7 +694,7 @@ def backdrop(L, art):
     f = {}
     cells = crag(f, L)
     cells |= castle(f, L, art)
-    rim(f, cells)
+    rim(f, cells, art)
     return f
 
 
