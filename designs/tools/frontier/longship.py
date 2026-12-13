@@ -4,11 +4,16 @@ band of cold gold dawn lies on the water. Out of the fog slides a long, low ship
 wood, with a tall carved dragon at its prow, a stern that curls up like the dragon's tail, and round shields in red,
 ochre, teal and cream along the rail. Its mast is down and stowed, so the low line of the ship stays clean.
 
-The story, once a loop: fog lies between the walls. It draws off to the left and the ship comes out of it, prow first,
+The story, once a loop, told from the fog: fog lies between the walls. It draws off to the left and the ship comes out of it, prow first,
 six rowers leaning together, a steersman at the stern, a child at the prow with a lantern and one arm round the
 dragon's neck. The child holds the lantern up and points; the oars rest; the large smooth back of something gentle
 slides by beneath the bow and is gone. The rowers turn to one another, and the dragon's carved eye looks down. Then the
-oars dip again, the ship slides into the next bank of fog, and the fog closes as the loop joins.
+oars dip again, the ship slides into the next bank of fog, and the fog closes.
+
+The loop begins part of the way through it, at START, so that its first frame (a thumbnail) shows the whole ship clear
+of the fog and rowing. The code counts the story's own frames; a loop frame is the story's less START. Loop frames: 0-3
+rowing, clear; 4-17 the lantern up, the oars at rest from 6 to 19, the creature from 7 to 18, the rowers turning from 8;
+20-33 rowing on into the next bank as it closes; 34-37 the fog lies over all; 38-47 the ship comes out of it again.
 
 The ship, its crew and its oars take a new place on even frames only, and the odd frames stand half way between, so a
 passing edge cannot flicker; settled() holds the few pixels where the fog's soft edge and the ship would still beat
@@ -31,6 +36,7 @@ META = {"title": "Longship", "category": "creative",
         "description": "A dragon-prowed longship rows out of the fog of a fjord at dawn, and something large and gentle "
                        "slides by beneath its bow. #longship #fjord #pixelart"}
 FRAMES, SPEED = 48, 200
+START = 14              # the story's frame that the loop begins on; even, so that the ship still moves on even frames
 
 # ---- colours
 
@@ -542,7 +548,7 @@ def veil(k, art, t2):
 
 
 def fog(a, k, art, behind=False):
-    """The banks: one lies over the whole water as the loop joins and draws off to the left; the next comes in from the
+    """The banks: one lies over the whole water as the story begins and draws off to the left; the next comes in from the
     right and closes over the ship. Their tops billow; their colour runs from blue-green hollows to gold-lit crowns."""
     sea = SEA[art]
     drift = k / FRAMES
@@ -556,7 +562,7 @@ def fog(a, k, art, behind=False):
     left = ease((back + wob - X) / 17 + .5)
     right = ease((X - come - wob) / 17 + .5)
     body = np.maximum(left, right)
-    shut = ease((6 - k) / 6) if k < 24 else ease((k - 41) / 6)           # it stands higher as the loop joins
+    shut = ease((6 - k) / 6) if k < 24 else ease((k - 41) / 6)           # it stands higher as the story begins
     crown = (20 - 13 * shut if art else 29.5 - 2 * shut) + 5 * vnoise(X / 11, Y * 0, 37) * (1 if art else .5)
     body = body * ease((Y - crown) / (9 if art else 6 - 4 * shut))
     body *= 1 - .22 * ease((Y - 57) / 7)
@@ -571,6 +577,7 @@ def fog(a, k, art, behind=False):
 
 
 def frame(k, art):
+    """The story's frame k, before the palette is fitted."""
     a = still(art)
     a = fog(waterfall(a, k, art), k, art, behind=True)
     b = lay_ship(a.copy(), k, art)
@@ -632,7 +639,8 @@ def fitted():
         keep |= {fk.sky_colour(SKY[art], y) for art in both for y in range(0, 33, 2)}
         fit_palette(both[False] + both[True], 236, keep={c.upper() for c in keep})
         for art, fr in both.items():
-            _FITTED[art] = settled(np.array([[[rgb(f[(x, y)]) for x in range(N)] for y in range(N)] for f in fr]))
+            done = settled(np.array([[[rgb(f[(x, y)]) for x in range(N)] for y in range(N)] for f in fr]))
+            _FITTED[art] = np.roll(done, -START, axis=0)                # from the story's order to the loop's
     return _FITTED
 
 
