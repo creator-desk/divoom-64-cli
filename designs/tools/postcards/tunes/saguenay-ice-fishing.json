@@ -1,0 +1,39 @@
+{"tunes": [
+ {"id": "saguenay-ice-fishing", "title": "Huts on the Ice", "bpm": 106, "swing": 0.1,
+  "voices": {
+   "fiddle": {"wave": "saw", "env": [0.02, 0.18, 0.55, 0.12], "vol": 0.5, "vibrato": 0.18, "echo": 0.15, "pan": -0.15},
+   "harmonica": {"wave": "pulse50", "env": "swell", "vol": 0.26, "vibrato": 0.12, "echo": 0.2, "pan": 0.3},
+   "strum": {"wave": "pulse25", "env": "stab", "vol": 0.42, "arp": 50, "pan": 0.2},
+   "bass": {"wave": "triangle", "env": "bass", "vol": 0.62},
+   "spoons": {"wave": "noise", "vol": 0.5, "pan": -0.1}
+  },
+  "patterns": {
+   "A": {"fiddle": "B4 . E5 . G#5 . B5 . !C#6 . B5 . G#5 . E5 . | A5 . . C#6 B5 . A5 . E5 . . . C#5 . E5 . | G#5 . B5 . E6 . . . D#6 . C#6 . B5 . G#5 . | F#5 . A5 . B5 . A5 . F#5 . D#5 . B4 . - .",
+         "strum": ". . . . !E3:maj . - ?E3:maj - . . . !E3:maj . - ?E3:maj | . . . . !A3:maj . - ?A3:maj - . . . !A3:maj . - ?A3:maj | . . . . !E3:maj . - ?E3:maj - . . . !E3:maj . - ?E3:maj | . . . . !B3:7 . - ?B3:7 - . . . !B3:7 . - ?B3:7",
+         "bass": "E2 . . . . . - . ?B1 . . . E2 . ?D#2 . | A1 . . . . . - . ?E2 . . . A1 . ?G#1 . | E2 . . . . . - . ?B1 . . . E2 . ?D#2 . | B1 . . . . . - . ?F#2 . . . B1 . ?A#1 .",
+         "spoons": "!h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h",
+         "harmonica": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . ."},
+   "A2": {"fiddle": "E5 . G#5 B5 E6 . B5 . G#5 . B5 . G#5 . F#5 . | E5 . C#5 . E5 . A5 . C#6 . . . B5 . A5 . | F#5 . D#5 . F#5 . B5 . A5 . F#5 . D#6 . C#6 . | B5 . . . G#5 . E5 . E5 . . . - . . .",
+         "strum": ". . . . !E3:maj . - ?E3:maj - . . . !E3:maj . - ?E3:maj | . . . . !A3:maj . - ?A3:maj - . . . !A3:maj . - ?A3:maj | . . . . !B3:7 . - ?B3:7 - . . . !B3:7 . - ?B3:7 | . . . . !E3:maj . - ?E3:maj - . . . !E3:maj . - ?E3:maj",
+         "bass": "E2 . . . . . - . ?B1 . . . E2 . ?D#2 . | A1 . . . . . - . ?E2 . . . A1 . ?G#1 . | B1 . . . . . - . ?F#2 . . . B1 . ?A#1 . | E2 . . . . . - . ?B1 . . . E2 . ?D#2 .",
+         "spoons": "!h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h",
+         "harmonica": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . ."},
+   "B": {"fiddle": "C#6 . B5 C#6 E6 . . . C#6 . G#5 . E5 . G#5 . | A5 . G#5 . A5 . C#6 . E6 . . . C#6 . A5 . | B5 . G#5 . B5 . E6 . G#6 . F#6 . E6 . B5 . | D#6 . . . C#6 . B5 . A5 . F#5 . D#5 . F#5 .",
+         "strum": ". . . . !C#3:min . - ?C#3:min - . . . !C#3:min . - ?C#3:min | . . . . !A3:maj . - ?A3:maj - . . . !A3:maj . - ?A3:maj | . . . . !E3:maj . - ?E3:maj - . . . !E3:maj . - ?E3:maj | . . . . !B3:7 . - ?B3:7 - . . . !B3:7 . - ?B3:7",
+         "bass": "C#2 . . . . . - . ?G#1 . . . C#2 . ?B1 . | A1 . . . . . - . ?E2 . . . A1 . ?G#1 . | E2 . . . . . - . ?B1 . . . E2 . ?D#2 . | B1 . . . . . - . ?F#2 . . . B1 . ?A#1 .",
+         "spoons": "!h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h",
+         "harmonica": "E4 . . . . . . . G#4 . . . . . - . | C#5 . . . . . . . E5 . . . . . - . | G#4 . . . . . . . B4 . . . . . - . | D#5 . . . . . . . F#5 . . . . . - ."},
+   "B2": {"fiddle": "E5 . G#5 . C#6 . B5 . G#5 . E5 . G#5 . C#6 . | C#6 . A5 . F#5 . A5 . C#6 . E6 . C#6 . B5 . | A5 . B5 . C#6 . A5 . B5 . D#6 . F#6 . D#6 . | E6 . . . B5 . . . G#5 . B5 . E6 . - .",
+         "strum": ". . . . !C#3:min . - ?C#3:min - . . . !C#3:min . - ?C#3:min | . . . . !F#3:min . - ?F#3:min - . . . !F#3:min . - ?F#3:min | . . . . !A3:maj . - ?A3:maj - . . . !A3:maj . - ?A3:maj | . . . . !E3:maj . - ?E3:maj - . . . !E3:maj . - ?E3:maj",
+         "bass": "C#2 . . . . . - . ?G#1 . . . C#2 . ?B1 . | F#1 . . . . . - . ?C#2 . . . F#1 . ?G#1 . | A1 . . . . . - . ?E2 . . . A1 . ?G#1 . | E2 . . . . . - . ?B1 . . . E2 . ?D#2 .",
+         "spoons": "!h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h",
+         "harmonica": "E4 . . . . . . . G#4 . . . . . - . | A4 . . . . . . . C#5 . . . . . - . | C#5 . . . . . . . E5 . . . . . - . | G#4 . . . . . . . B4 . . . . . - ."},
+   "T": {"fiddle": "C#6 . B5 . A5 . G#5 . A5 . . . C#6 . E6 . | D#6 . . . B5 . . . F#5 . A5 . B5 . - .",
+         "strum": ". . . . !A3:maj . - ?A3:maj - . . . !A3:maj . - ?A3:maj | . . . . !B3:7 . - ?B3:7 - . . . !B3:7 . - ?B3:7",
+         "bass": "A1 . . . . . - . ?E2 . . . A1 . ?G#1 . | B1 . . . . . - . ?F#2 . . . B1 . ?A#1 .",
+         "spoons": "!h . ?h h !x . ?h h !h . ?h h !x . h ?h | !h . ?h h !x . ?h h !h . ?h h !x . h ?h",
+         "harmonica": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . ."}
+  },
+  "intro": [],
+  "order": ["A", "A2", "B", "B2", "A", "T"]}
+]}
