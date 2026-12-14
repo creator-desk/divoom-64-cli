@@ -175,6 +175,11 @@
    "id": "islands",
    "title": "Islands",
    "about": "Famous islands in summer, one picture each, with a boat, a wave or a bird on the move."
+  },
+  {
+   "id": "hawaii",
+   "title": "Hawaii",
+   "about": "Hawaii in winter: whales, big surf, green cliffs and lava in late-afternoon gold."
   }
  ],
  "designs": [
@@ -7759,6 +7764,305 @@
     "title": "Mont-Saint-Michel",
     "description": "The abbey island rises from a shining bay at high tide on a summer evening, walkers cross the causeway and a gull keeps missing the tip of the spire.",
     "gif": "gallery/mont-saint-michel-art.gif"
+   }
+  },
+  {
+   "template": "humpback-maui",
+   "title": "Humpbacks off Maui",
+   "description": "A humpback mother blows a gold-lit cloud of mist beside her calf in the channel off Maui, Lānaʻi's ridge behind them in the late sun.",
+   "tags": [
+    "hawaii",
+    "whale",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/humpback-maui.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "humpback-maui-art",
+    "title": "Humpbacks off Maui",
+    "description": "A humpback mother blows a gold-lit cloud of mist beside her calf in the channel off Maui, Lānaʻi's ridge behind them in the late sun.",
+    "gif": "gallery/humpback-maui-art.gif"
+   }
+  },
+  {
+   "template": "haleakala-sunrise",
+   "title": "Haleakalā Sunrise",
+   "description": "The sun breaks over a sea of cloud below Haleakalā's summit on Maui, lighting the cinder cones in the crater and the silverswords on its rim, as a pair of nēnē walk by.",
+   "tags": [
+    "maui",
+    "hawaii",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/haleakala-sunrise.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "haleakala-sunrise-art",
+    "title": "Haleakalā Sunrise",
+    "description": "The sun breaks over a sea of cloud below Haleakalā's summit on Maui, lighting the cinder cones in the crater and the silverswords on its rim, as a pair of nēnē walk by.",
+    "gif": "gallery/haleakala-sunrise-art.gif"
+   }
+  },
+  {
+   "template": "road-to-hana",
+   "title": "Road to Hāna",
+   "description": "A small stone bridge on the road to Hāna crosses a green pool below a waterfall, between rainbow eucalyptus trunks, as a mongoose darts across.",
+   "tags": [
+    "maui",
+    "hawaii",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/road-to-hana.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "road-to-hana-art",
+    "title": "Road to Hāna",
+    "description": "A small stone bridge on the road to Hāna crosses a green pool below a waterfall, between rainbow eucalyptus trunks, as a mongoose darts across.",
+    "gif": "gallery/road-to-hana-art.gif"
+   }
+  },
+  {
+   "template": "napali-coast",
+   "title": "Nā Pali Coast",
+   "description": "Green fluted sea cliffs on Kauaʻi plunge into a deep blue sea while a white catamaran sails past and a spinner dolphin leaps beside it.",
+   "tags": [
+    "kauai",
+    "hawaii",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/napali-coast.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "napali-coast-art",
+    "title": "Nā Pali Coast",
+    "description": "Green fluted sea cliffs on Kauaʻi plunge into a deep blue sea while a white catamaran sails past and a spinner dolphin leaps beside it.",
+    "gif": "gallery/napali-coast-art.gif"
+   }
+  },
+  {
+   "template": "waimea-canyon",
+   "title": "Waimea Canyon",
+   "description": "A rainbow arches across the red and green walls of Waimea Canyon on Kauaʻi after a shower, as a white-tailed tropicbird glides through.",
+   "tags": [
+    "kauai",
+    "hawaii",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/waimea-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "waimea-canyon-art",
+    "title": "Waimea Canyon",
+    "description": "A rainbow arches across the red and green walls of Waimea Canyon on Kauaʻi after a shower, as a white-tailed tropicbird glides through.",
+    "gif": "gallery/waimea-canyon-art.gif"
+   }
+  },
+  {
+   "template": "hanalei-taro",
+   "title": "Hanalei Taro",
+   "description": "Flooded taro fields in Hanalei Valley on Kauaʻi mirror the green fluted mountains in the late gold light, while two nēnē wade between the big leaves.",
+   "tags": [
+    "kauai",
+    "hawaii",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/hanalei-taro.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "hanalei-taro-art",
+    "title": "Hanalei Taro",
+    "description": "Flooded taro fields in Hanalei Valley on Kauaʻi mirror the green fluted mountains in the late gold light, while two nēnē wade between the big leaves.",
+    "gif": "gallery/hanalei-taro-art.gif"
+   }
+  },
+  {
+   "template": "north-shore-surf",
+   "title": "North Shore Swell",
+   "description": "A giant winter wave glows turquoise and gold with the low sun behind it on Oʻahu's North Shore while a tiny surfer drops down its face.",
+   "tags": [
+    "hawaii",
+    "surf",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/north-shore-surf.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "north-shore-surf-art",
+    "title": "North Shore Swell",
+    "description": "A giant winter wave glows turquoise and gold with the low sun behind it on Oʻahu's North Shore while a tiny surfer drops down its face.",
+    "gif": "gallery/north-shore-surf-art.gif"
+   }
+  },
+  {
+   "template": "diamond-head-sunset",
+   "title": "Diamond Head",
+   "description": "An outrigger canoe rides a small wave in at Waikīkī at sunset, Diamond Head glowing rose behind and coconut palms leaning over the bay.",
+   "tags": [
+    "hawaii",
+    "oahu",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/diamond-head-sunset.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "diamond-head-sunset-art",
+    "title": "Diamond Head",
+    "description": "An outrigger canoe rides a small wave in at Waikīkī at sunset, Diamond Head glowing rose behind and coconut palms leaning over the bay.",
+    "gif": "gallery/diamond-head-sunset-art.gif"
+   }
+  },
+  {
+   "template": "hanauma-bay",
+   "title": "Hanauma Bay",
+   "description": "From the crater's rim, Hanauma Bay's reef shows through clear turquoise water while a sea turtle swims among snorkelers far below.",
+   "tags": [
+    "hawaii",
+    "oahu",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/hanauma-bay.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "hanauma-bay-art",
+    "title": "Hanauma Bay",
+    "description": "From the crater's rim, Hanauma Bay's reef shows through clear turquoise water while a sea turtle swims among snorkelers far below.",
+    "gif": "gallery/hanauma-bay-art.gif"
+   }
+  },
+  {
+   "template": "rainbow-falls",
+   "title": "Rainbow Falls",
+   "description": "Rainbow Falls in Hilo pours a broad white curtain over black lava into its green pool, a rainbow glowing in the morning spray, as ʻapapane flit in the trees.",
+   "tags": [
+    "hilo",
+    "hawaii",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/rainbow-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "rainbow-falls-art",
+    "title": "Rainbow Falls",
+    "description": "Rainbow Falls in Hilo pours a broad white curtain over black lava into its green pool, a rainbow glowing in the morning spray, as ʻapapane flit in the trees.",
+    "gif": "gallery/rainbow-falls-art.gif"
+   }
+  },
+  {
+   "template": "punaluu-turtles",
+   "title": "Black Sand Beach",
+   "description": "Green sea turtles rest on the black sand of Punaluʻu as white surf rolls in under coconut palms in the late-afternoon gold.",
+   "tags": [
+    "hawaii",
+    "bigisland",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/punaluu-turtles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "punaluu-turtles-art",
+    "title": "Black Sand Beach",
+    "description": "Green sea turtles rest on the black sand of Punaluʻu as white surf rolls in under coconut palms in the late-afternoon gold.",
+    "gif": "gallery/punaluu-turtles-art.gif"
+   }
+  },
+  {
+   "template": "manta-night",
+   "title": "Manta Night",
+   "description": "At night off Kona a small boat shines its lamp into the sea, and manta rays loop through the light among glittering plankton.",
+   "tags": [
+    "hawaii",
+    "mantaray",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/manta-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6F0FF",
+   "date": "#FFC2E4",
+   "art": {
+    "template": "manta-night-art",
+    "title": "Manta Night",
+    "description": "At night off Kona a small boat shines its lamp into the sea, and manta rays loop through the light among glittering plankton.",
+    "gif": "gallery/manta-night-art.gif"
+   }
+  },
+  {
+   "template": "kilauea-lava",
+   "title": "Kīlauea",
+   "description": "At dusk the lava lake glows deep in a pit in Kīlauea's wide caldera, lighting a great plume of steam from below, as two nēnē walk the rim path among red ʻōhiʻa blossoms.",
+   "tags": [
+    "kilauea",
+    "hawaii",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/kilauea-lava.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "kilauea-lava-art",
+    "title": "Kīlauea",
+    "description": "At dusk the lava lake glows deep in a pit in Kīlauea's wide caldera, lighting a great plume of steam from below, as two nēnē walk the rim path among red ʻōhiʻa blossoms.",
+    "gif": "gallery/kilauea-lava-art.gif"
    }
   }
  ]

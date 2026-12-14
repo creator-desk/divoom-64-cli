@@ -1,0 +1,33 @@
+{"tunes": [
+ {"id": "hanauma-bay", "title": "Clear Water Crater", "bpm": 100, "swing": 0.08,
+  "voices": {
+   "mallet": {"wave": "sine", "env": [0.002, 0.5, 0.0, 0.35], "vol": 0.55, "echo": 0.25, "pan": 0.15},
+   "uke": {"wave": "pulse25", "env": [0.002, 0.3, 0.0, 0.25], "vol": 0.36, "arp": 36, "echo": 0.1, "pan": -0.3},
+   "bass": {"wave": "triangle", "env": [0.01, 0.35, 0.3, 0.15], "vol": 0.48},
+   "pad": {"wave": "sine", "env": [1.2, 1.0, 0.8, 1.6], "vol": 0.22, "vibrato": 0.05, "echo": 0.35, "pan": -0.1},
+   "drops": {"wave": "sine", "env": [0.001, 0.12, 0.0, 0.1], "vol": 0.3, "echo": 0.5, "pan": 0.45},
+   "water": {"wave": "noise", "vol": 0.45, "pan": 0.3}
+  },
+  "patterns": {
+   "A": {"mallet": "E5 . G5 . A5 . G5 . E5 . . . D5 . C5 . | D5 . E5 . G5 . . . B4 . . . - . . . | A4 . C5 . E5 . F5 . E5 . C5 . A4 . . . | B4 . D5 . G5 . . . F5 . D5 . - . . . | E5 . G5 . C6 . . . B5 . G5 . E5 . . . | G5 . E5 . C5 . . . E5 . D5 . C5 . . . | D5 . F5 . A5 . . . G5 . F5 . D5 . . . | D5 . . . B4 . . . G4 . . . - . . .",
+         "uke": "C4:maj . . ?C4:maj . . C4:maj . . ?C4:maj . C4:maj . ?C4:maj . . | E4:min7 . . ?E4:min7 . . E4:min7 . . ?E4:min7 . E4:min7 . ?E4:min7 . . | F4:maj7 . . ?F4:maj7 . . F4:maj7 . . ?F4:maj7 . F4:maj7 . ?F4:maj7 . . | G3:maj . . ?G3:maj . . G3:maj . . ?G3:maj . G3:maj . ?G3:maj . . | C4:maj . . ?C4:maj . . C4:maj . . ?C4:maj . C4:maj . ?C4:maj . . | A3:min7 . . ?A3:min7 . . A3:min7 . . ?A3:min7 . A3:min7 . ?A3:min7 . . | D4:min7 . . ?D4:min7 . . D4:min7 . . ?D4:min7 . D4:min7 . ?D4:min7 . . | G3:7 . . ?G3:7 . . G3:7 . . ?G3:7 . G3:7 . ?G3:7 . .",
+         "bass": "C2 . C3 . ?G2 . C2 - . . C2 . G2 . C3 - | E2 . E3 . ?B2 . E2 - . . E2 . B2 . E3 - | F2 . F3 . ?C2 . F2 - . . F2 . C2 . F3 - | G2 . G3 . ?D2 . G2 - . . G2 . D2 . G3 - | C2 . C3 . ?G2 . C2 - . . C2 . G2 . C3 - | A2 . A3 . ?E2 . A2 - . . A2 . E2 . A3 - | D2 . D3 . ?A2 . D2 - . . D2 . A2 . D3 - | G2 . G3 . ?D2 . G2 - . . G2 . D2 . G3 -",
+         "pad": "E4 . . . . . . . . . . . . . . . | D4 . . . . . . . . . . . . . . . | E4 . . . . . . . . . . . . . . . | D4 . . . . . . . . . . . . . . . | E4 . . . . . . . . . . . . . . . | C4 . . . . . . . . . . . . . . . | C4 . . . . . . . . . . . . . . . | B3 . . . . . . . . . . . . . . .",
+         "drops": ". . . . . . . . . . G6 . . . . . | . . . . . . . . . . . . . . . . | . . . . . . C7 . . . . . . . A6 . | . . . . . . . . . . . . . . . . | . . . . . . . . E6 . . . . . . . | . . . . . . . . . . . . D7 . . . | . . . . . . . . . . . . . . . . | . . . . . . A6 . . . . . . . . .",
+         "water": "?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h . | ?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h . | ?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h . | ?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h ."},
+   "B": {"mallet": "C6 . . . A5 . . . G5 . A5 . C6 . . . | B5 . . . G5 . . . E5 . . . - . . . | A5 . . . F5 . . . D5 . F5 . A5 . G5 . | E5 . . . . . . . G5 . E5 . C5 . . . | A5 . G5 . A5 . C6 . . . A5 . G5 . . . | B5 . . . D6 . . . B5 . G5 . . . - . | C6 . B5 . A5 . . . E5 . G5 . A5 . . . | G5 . . . . . . . F5 . . . D5 . . .",
+         "uke": "F4:maj7 . . ?F4:maj7 . . F4:maj7 . . ?F4:maj7 . F4:maj7 . ?F4:maj7 . . | E4:min7 . . ?E4:min7 . . E4:min7 . . ?E4:min7 . E4:min7 . ?E4:min7 . . | D4:min7 . . ?D4:min7 . . D4:min7 . . ?D4:min7 . D4:min7 . ?D4:min7 . . | C4:maj7 . . ?C4:maj7 . . C4:maj7 . . ?C4:maj7 . C4:maj7 . ?C4:maj7 . . | F4:maj7 . . ?F4:maj7 . . F4:maj7 . . ?F4:maj7 . F4:maj7 . ?F4:maj7 . . | G3:maj . . ?G3:maj . . G3:maj . . ?G3:maj . G3:maj . ?G3:maj . . | A3:min7 . . ?A3:min7 . . A3:min7 . . ?A3:min7 . A3:min7 . ?A3:min7 . . | G3:sus4 . . ?G3:sus4 . . G3:sus4 . . ?G3:sus4 . G3:sus4 . ?G3:sus4 . .",
+         "bass": "F2 . F3 . ?C2 . F2 - . . F2 . C2 . F3 - | E2 . E3 . ?B2 . E2 - . . E2 . B2 . E3 - | D2 . D3 . ?A2 . D2 - . . D2 . A2 . D3 - | C2 . C3 . ?G2 . C2 - . . C2 . G2 . C3 - | F2 . F3 . ?C2 . F2 - . . F2 . C2 . F3 - | G2 . G3 . ?D2 . G2 - . . G2 . D2 . G3 - | A2 . A3 . ?E2 . A2 - . . A2 . E2 . A3 - | G2 . G3 . ?D2 . G2 - . . G2 . D2 . G3 -",
+         "pad": "A3 . . . . . . . . . . . . . . . | B3 . . . . . . . . . . . . . . . | C4 . . . . . . . . . . . . . . . | B3 . . . . . . . . . . . . . . . | A3 . . . . . . . . . . . . . . . | B3 . . . . . . . . . . . . . . . | C4 . . . . . . . . . . . . . . . | C4 . . . . . . . . . . . . . . .",
+         "drops": ". . . . . . . . . . G6 . . . . . | . . . . . . . . . . . . . . . . | . . . . . . C7 . . . . . . . A6 . | . . . . . . . . . . . . . . . . | . . . . . . . . E6 . . . . . . . | . . . . . . . . . . . . D7 . . . | . . . . . . . . . . . . . . . . | . . . . . . A6 . . . . . . . . .",
+         "water": "?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h . | ?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h . | ?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h . | ?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h ."},
+   "T": {"mallet": "F5 . E5 . D5 . . . A4 . . . C5 . . . | D5 . . . . . . . B4 . D5 . . . . . | E5 . . . G5 . . . . . . . - . . . | . . . . . . . . . . . . . . . .",
+         "uke": "D4:min7 . . ?D4:min7 . . D4:min7 . . ?D4:min7 . D4:min7 . ?D4:min7 . . | G3:maj . . ?G3:maj . . G3:maj . . ?G3:maj . G3:maj . ?G3:maj . . | C4:maj7 . . ?C4:maj7 . . C4:maj7 . . ?C4:maj7 . C4:maj7 . ?C4:maj7 . . | C4:add9 . . ?C4:add9 . . C4:add9 . . ?C4:add9 . C4:add9 . ?C4:add9 . .",
+         "bass": "D2 . D3 . ?A2 . D2 - . . D2 . A2 . D3 - | G2 . G3 . ?D2 . G2 - . . G2 . D2 . G3 - | C2 . C3 . ?G2 . C2 - . . C2 . G2 . C3 - | C2 . C3 . ?G2 . C2 - . . C2 . G2 . C3 -",
+         "pad": "F4 . . . . . . . . . . . . . . . | F4 . . . . . . . . . . . . . . . | E4 . . . . . . . . . . . . . . . | E4 . . . . . . . . . . . . . . .",
+         "drops": ". . . . . . . . . . . . . . . . | . . . . . . . . E6 . . . . . . . | . . . . . . . . . . . . D7 . . . | . . . . . . . . . . . . . . . .",
+         "water": "?h . h . b . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . b . h . | ?h . h . b . h ?h ?h . h . ?h . h . | ?h . . . . . . . . . . . . . . ."}
+  },
+  "intro": [],
+  "order": ["A", "B", "T"]}
+]}
