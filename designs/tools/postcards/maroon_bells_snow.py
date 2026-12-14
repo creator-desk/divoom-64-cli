@@ -1,13 +1,16 @@
 """maroon-bells-snow: Maroon Bells, the first design of the Colorado series.
 
 The picture. A clear late-winter morning high in the Colorado Rockies. At the head of a valley rise the twin Maroon
-Bells: two adjacent pyramids of deep maroon mudstone, the left one (Maroon Peak) a little higher and broader with a
-notched left shoulder, the right one (North Maroon) steeper on its near side, with a long stepped ridge falling away
-on the right. Their faces are striped by the rock's gently tilted sedimentary layers: snow lies thick on a few long,
-broken ledges, fills the couloirs that run down from the saddle and the shoulders, and spreads into a white apron at
-their feet, while the steep maroon bands between show bare. The first sun catches their tops in pink alpenglow; the
-lower faces are still in the cool blue of the morning shade. The sky is the deep saturated blue of high altitude,
-paling only low behind the valley's sides. Forested slopes of snow-laden spruce close the valley on both sides, and a
+Bells: one rugged mass of deep maroon mudstone with two summits, Maroon Peak on the left, higher, its summit broad
+and rounded off, and North Maroon on the right, lower and sharper, joined by a notched saddle ridge. Their ridges are
+jagged and unlike, stepping down through notches and shoulders, a long stepped ridge on the left and a shorter one
+falling to a shoulder on the right, and their lower slopes spread wide into snowy talus aprons behind the trees. The
+low sun comes from the left: the faces toward it are warm maroon-red rock, pink with alpenglow toward the summits;
+the faces turned away, right of each summit's arete, are deep plum and blue, their snow blue-white. Snow lies on the
+rock's gently tilted bedding as broken streaks of unlike length and spacing, more of them in the shade, and in a few
+short, steep couloirs, thin pale gullies kept clear of the ledges, and it deepens down the lower slopes.
+The sky is the deep saturated blue of high altitude, paling only low behind the valley's sides. Forested slopes of
+snow-laden spruce close the valley on both sides, and a
 dark fringe of spruce stands along the far shore of Maroon Lake, which lies frozen and flat under snow, sunlit white
 with long blue shadows of spruce off to the left reaching across it, the right valley side's shade over its far end,
 and a faint wind sheen where the polished ice shows through. A
@@ -43,12 +46,13 @@ deep-blue sky, no box. Frame-0 luma about 85-125. The ramps (11 steps each, shad
     sun_snow(t)   sunlit snow on the ground, t 0..1 from its blue edge to its warmest cream
 
 This picture adds co_bells_jay (the gray jay's greys). The Bells are drawn once in a frame of their own (art-space,
-`bells_at`) and sampled through each version's placement, so the face's smaller pair keeps the same bands and couloirs.
-Each Bells pixel has three colours, in the morning shade, in pink alpenglow and in warm gold light; a pose mixes them by
-how far the light has spread down (a ragged line, 4 px soft) and how warm it has grown, both on the beat.
+`bells_at`) and sampled through each version's placement, so the face's smaller massif keeps the same ledges and
+couloirs.
+Each Bells pixel has two colours, in the first light and in warm gold light; a pose mixes them by how far the gold
+has spread down (a ragged line, 4 px soft) and how warm it has grown, both on the beat.
 
 The face. The clock and the date sit on the still deep-blue sky in the series' warm white and pink pair. On the face
-the Bells' summits stand still at rows 25 and 28, and every change eases to nothing at x 10-54 above row 28 (calm_zone):
+the Bells' summits stand still at rows 25 and 27, and every change eases to nothing at x 10-54 above row 28 (calm_zone):
 the light there is the first pink of frame 0, and the spindrift lifts off North Maroon's lower right ridge and streams
 out into the right side column. The art version raises the Bells high and central, the plume off Maroon Peak's summit.
 """
@@ -185,131 +189,183 @@ def sky(im, art):
 
 # ---- the Maroon Bells, drawn in a frame of their own (art-space) and placed in each version
 
-# Maroon Peak (left, higher, broader) and North Maroon (right, steeper near side): (x, y, left slope, right slope)
-PEAKS = ((22.0, 5.0, 1.12, 0.92), (42.0, 8.5, 1.08, 0.95))
-SADDLE = 34.4
-BASE_A = 40.0
+BASE_A = 42.0
 # each version's placement: art-space (xa, ya) = (CX + (x - CX) / sx, BASE_A - (base - y) / sy)
-PLACE = {True: dict(cx=32.0, sx=1.0, sy=1.0, base=40.0), False: dict(cx=32.5, sx=0.68, sy=0.72, base=50.2)}
+PLACE = {True: dict(cx=32.0, sx=1.0, sy=1.0, base=42.0), False: dict(cx=32.5, sx=0.68, sy=0.72, base=51.6)}
+
+# the massif's skyline, left to right: a long stepped left ridge with a shoulder, Maroon Peak's broad, rounded-off
+# summit, a notched saddle ridge, North Maroon's sharper summit, and a right ridge falling in steps to a shoulder
+CREST = [(-1, 27.0), (3, 25.6), (6, 24.4), (8, 22.6), (10, 21.4), (12, 20.8), (13.5, 19.6),
+         (14.5, 17.4), (16, 15.8), (17, 14.2), (17.8, 12.0), (18.8, 9.4), (19.8, 7.4), (20.8, 6.5), (22.5, 6.1),
+         (24.2, 6.2), (25.4, 7.0),
+         (26.5, 8.6), (28, 10.4), (29, 10.1), (30.5, 12.2), (32, 13.6), (33.2, 15.6), (34, 16.4), (34.8, 15.0),
+         (36, 15.4), (37.5, 13.4), (39, 11.8), (40.2, 10.2), (41, 9.0), (41.8, 10.0), (43, 11.8), (44.5, 13.6),
+         (46, 15.4), (47.2, 15.0), (48.5, 17.2), (50.5, 18.6), (52.5, 19.0), (54, 19.6), (55.5, 21.8),
+         (58, 23.2), (61, 24.6), (65, 26.0)]
+SUMMITS = (22.5, 41.0)
 
 
 def crest(xa):
-    """The Bells' skyline in art-space: two pyramids with a saddle between, a notched shoulder on Maroon Peak's long
-    left ridge, a stepped shoulder on North Maroon's right one, and a ragged edge that is smooth near the summits."""
-    (x1, y1, l1, r1), (x2, y2, l2, r2) = PEAKS
-    a = y1 + (l1 * (x1 - xa) if xa < x1 else r1 * (xa - x1))
-    if xa < x1 - 8:                                   # the notched left shoulder: a step, then a gentler ridge
-        a -= 2.2 * smoothstep((x1 - 8 - xa) / 1.5) + 0.35 * max(0.0, x1 - 10 - xa)
-    if xa < x2:
-        b = y2 + l2 * (x2 - xa)
+    """The skyline's row at art-space column xa: the hand-placed CREST, broken by a little ragged noise away from the
+    summits."""
+    for (x0, y0), (x1, y1) in zip(CREST, CREST[1:]):
+        if x0 <= xa <= x1:
+            top = y0 + (y1 - y0) * (xa - x0) / (x1 - x0)
+            break
     else:
-        d = xa - x2
-        b = y2 + r2 * d - 0.6 * r2 * max(0.0, min(d, 14) - 7)    # flattens to a shoulder 7-14 px out
-    top = min(a, b)
-    rag = min(1.0, min(abs(xa - x1), abs(xa - x2)) / 4.0)
-    return top + rag * (0.9 * (vnoise(xa, 0, 2.3, 11) - 0.5) + 0.5 * (vnoise(xa, 3, 1.1, 12) - 0.5))
+        top = CREST[0][1] if xa < CREST[0][0] else CREST[-1][1]
+    rag = min(1.0, min(abs(xa - s) for s in SUMMITS) / 4.0)
+    return top + rag * 0.6 * (vnoise(xa, 3, 1.3, 12) - 0.5)
 
 
-def arete(i, ya):
-    """Where the near ridge (the arete) of peak i runs at row ya: down and a little left from Maroon Peak's summit,
-    down and a little right from North Maroon's, wandering."""
-    x, y = PEAKS[i][:2]
-    d = max(0.0, ya - y)
-    lean = -0.30 if i == 0 else 0.18
-    return x + lean * d + 1.4 * (vnoise(d, i * 7, 4.0, 21) - 0.5) * min(1.0, d / 6)
+# the faces' edges, each running down from its top point and fanning out: each summit's arete (a spur coming toward
+# us) and the saddle's gully between them. Left of an arete the face turns toward the low sun on the left; right of
+# it, it turns away into shade, until the gully, past which North Maroon's sunward face begins.
+# (kind, top x, top row, bottom x at BASE_A)
+EDGES = [('spur', 22.5, 6.1, 29.0), ('gully', 34.0, 16.4, 33.0), ('spur', 41.0, 9.0, 50.0)]
+# short couloirs: thin pale gullies down the faces, offset from each other, (top x, top row, bottom x, bottom row)
+COULOIRS = [(16.0, 17.0, 14.6, 24.5), (33.9, 17.0, 33.3, 28.0), (46.6, 16.2, 48.2, 22.5)]
+DIP = -0.42         # the bedding rises gently to the left across the whole massif
 
 
-COULOIRS = [  # snow chutes: (top x, top y, bottom x, half-width at top, at bottom, seed)
-    (34.4, 16.0, 33.0, 0.8, 2.2, 31),           # the long couloir from the saddle, straight down between the peaks
-    (16.5, 15.5, 19.5, 0.5, 1.2, 32),           # from Maroon Peak's notched shoulder
-    (47.5, 16.0, 50.0, 0.4, 1.1, 33),           # down North Maroon's right face
-]
-BAND = 4.6          # the strata's spacing in rows
-DIP = -0.17         # the strata rise gently to the left across both peaks
+def edge_x(i, ya):
+    kind, tx, ty, bx = EDGES[i]
+    t = (ya - ty) / (BASE_A - ty)
+    return tx + (bx - tx) * t + 0.9 * (vnoise(ya, i, 4.0, 21 + i) - 0.5) * min(1.0, (ya - ty) / 5)
 
 
-def bells_at(xa, ya):
-    """The Bells at an art-space point: None in the sky, else (snow 0..1, face 0 lit .. 1 shaded, tone noise, crest
-    distance). Snow lies deep on every ledge of the gently tilted strata, which run on across both peaks, and the
-    steep maroon steps between show as broken bands of unlike width that branch and merge, thicker up high and
-    thinning out down the snowy apron. The couloirs are clean snow."""
+def couloir_x(c, ya):
+    tx, ty, bx, by = COULOIRS[c]
+    t = (ya - ty) / (by - ty)
+    return tx + (bx - tx) * t + 0.5 * (vnoise(ya, c, 3.0, 31 + c) - 0.5)
+
+
+def facing(xa, ya):
+    """How lit the face at a point is, 0 (turned from the sun) .. 1 (toward it), and how far it is from the nearest
+    couloir (to keep the ledges off them)."""
+    lit, best = 1.0, None
+    for i, (kind, tx, ty, bx) in enumerate(EDGES):
+        if ya < ty:
+            continue
+        ex = edge_x(i, ya)
+        if ex <= xa and (best is None or ex > best[0]):
+            best = (ex, kind)
+    if best is not None:
+        d = xa - best[0]
+        if best[1] == 'gully':
+            lit = smoothstep((d - 0.2) / 1.5)
+        else:
+            lit = 1 - smoothstep((d + 0.3) / 1.0)
+    near = 99.0
+    for c, (tx, ty, bx, by) in enumerate(COULOIRS):
+        if ty - 1 <= ya <= by + 1:
+            near = min(near, abs(xa - couloir_x(c, ya)))
+    return lit, near
+
+
+def _ledges():
+    rnd = random.Random(424)
+    out, s = [], 5.0
+    while s < BASE_A + 14:
+        out.append((s, rnd.uniform(0.6, 1.6), rnd.uniform(2.5, 7.0), rnd.uniform(0.4, 0.62), rnd.randint(0, 999)))
+        s += rnd.uniform(1.8, 6.4)
+    return out
+
+
+LEDGES = _ledges()     # (stratum, thickness, length of its pieces, how broken, seed)
+
+
+def bells_at(xa, ya, art):
+    """The Bells at an art-space point: None in the sky, else (snow 0..1, lit 0..1, tone, height 0..1 from the
+    summits down, forest 0..1). Maroon rock with snow on the bedding ledges: irregular, broken, gently tilted streaks
+    of unlike length and spacing, more of them on the shaded faces; thin couloirs in the gullies, kept clear of the
+    ledges; snow deepening down the lower slopes into talus aprons, and spruce climbing into them in fingers."""
     top = crest(xa)
     if ya < top:
         return None
-    i = 0 if xa < SADDLE else 1
-    ar = arete(i, ya)
-    face = smoothstep((xa - ar) / 1.2 + 0.5)
-    d = ya - top
-    s = ya + DIP * (xa - 32) + 1.2 * (vnoise(xa, ya, 8.0, 40) - 0.5)       # the bands wander a little
-    k = math.floor(s / BAND)
-    f = s / BAND - k
-    # how much of each band is rock: most of it on the steep upper faces (thin snow ledges between big maroon
-    # steps), little low down (thin maroon steps in deep snow); each band's own width varies along it
-    high = 1 - smoothstep((ya - 7.0) / 27.0)
-    frac = (0.16 + 0.5 * high) * (0.45 + 1.1 * vnoise(xa, k, 5.0, 41 + k % 7))
-    brk = vnoise(xa, k * 3.1, 8.0, 51 + k % 5)
-    frac *= smoothstep((brk - 0.26 + 0.2 * high) / 0.1)        # long breaks in the lower bands
-    rock = smoothstep((frac / 2 - abs(f - 0.45)) / (0.35 / BAND) + 0.5) if frac > 0.02 else 0.0
-    for (tx, ty, bx, w0, w1, sd) in COULOIRS:
-        if ya < ty:
+    lit, gully = facing(xa, ya)     # gully: the distance to the nearest couloir
+    lit *= 0.78 + 0.22 * vnoise(xa, ya, 4.0, 77)          # crags and hollows within each face
+    fat = 1.0 if art else 1.35                   # the face's smaller Bells keep their ledges a pixel thick
+    h = smoothstep((ya - 6.0) / 30.0)
+    s = ya + DIP * (xa - 32)
+    snow = 0.0
+    for sy, th, ln, thr, sd in LEDGES:
+        wob = s + 0.9 * (vnoise(xa, sd, 5.0, sd) - 0.5)
+        if abs(wob - sy) > 2.5:
             continue
-        t = min(1.0, (ya - ty) / (BASE_A - ty))
-        cx = tx + (bx - tx) * t + 0.7 * (vnoise(ya, sd, 3.0, sd) - 0.5)
-        w = (w0 + (w1 - w0) * t) * smoothstep((ya - ty) / 2.0)
-        rock *= 1 - smoothstep((w - abs(xa - cx)) / 0.5 + 0.5)
-    rock *= 1 - smoothstep((ya - 35.0) / 3.0)
-    # a thin cornice of snow along the ridges, none on the summit tips
-    tips = min(abs(xa - PEAKS[0][0]), abs(xa - PEAKS[1][0]))
-    rock *= 1 - smoothstep((0.8 - d) / 0.5) * 0.7 * smoothstep((tips - 2.0) / 2.0)
+        piece = vnoise(xa, sd, ln, sd + 1)
+        on = smoothstep((piece - thr + 0.12 * (1 - lit)) / 0.06)   # pieces of unlike length; more in shade
+        w = th * fat * (0.6 + 0.7 * vnoise(xa, sd, 3.0, sd + 2)) * on * (1 + 0.4 * (1 - lit))
+        snow = max(snow, smoothstep((w / 2 - abs(wob - sy)) / 0.35 + 0.5))
+    snow *= smoothstep((gully - 1.4) / 0.8)       # ledges stop short of the gullies: no crosses with the couloirs
+    for c, (tx, y0, bx, y1) in enumerate(COULOIRS):
+        if y0 <= ya <= y1 + 2:
+            t = min(1.0, (ya - y0) / (y1 - y0))
+            w = (0.4 + 0.5 * t) * fat * smoothstep((ya - y0) / 1.5) * (1 - smoothstep((ya - y1) / 2))
+            snow = max(snow, smoothstep((w - abs(xa - couloir_x(c, ya))) / 0.4 + 0.5))
+    # the lower slopes: the snow deepens into aprons below the couloirs, a few short rock streaks still showing
+    off = min(1.0, min(abs(xa - x) for x in SUMMITS) / 20.0)      # the shoulders' lower slopes lie lower and wider
+    deep = smoothstep((ya - 28.0 + 9.0 * off - 4.0 * vnoise(xa, 0, 6.0, 71)) / 5.0)
+    streak = smoothstep((vnoise(xa * 0.5, s * 1.3, 2.0, 72) - 0.7) / 0.06) * (1 - smoothstep((ya - 36) / 3))
+    snow = max(snow, deep * (1 - 0.8 * streak))
+    # spruce climbing the lowest slopes in fingers
+    forest = smoothstep((ya - 33.5 - 5.0 * vnoise(xa * 0.7, 0, 2.5, 75)) / 1.2)
     tone = vnoise(xa, ya, 5.0, 81) - 0.5 + 0.4 * (vnoise(xa * 1.3, ya, 2.0, 82) - 0.5)
-    return 1 - rock, face, tone, d
+    return snow, lit, tone, h, forest
 
 
 def bells_colours(cell):
-    """One Bells pixel's colour in the morning shade, in pink alpenglow and in warm gold light. The face away from the
-    sun (right of each arete) is darker in every light."""
-    snow, face, tone, d = cell
-    rock_shade = mix(ramp('co_rock', 2.8 + 0.8 * tone - 1.2 * face), ramp('co_snow', 1.4), 0.25)
-    rock_pink = mix(ramp('co_rock', 4.3 + 0.9 * tone - 1.8 * face), ramp('co_alpenglow', 2.2), 0.15)
-    rock_gold = ramp('co_rock', 5.6 + 0.9 * tone - 1.8 * face)
-    snow_shade = ramp('co_snow', 5.8 + 0.5 * tone - 1.8 * face)
-    snow_pink = ramp('co_alpenglow', 6.6 + 0.4 * tone - 2.4 * face)
-    snow_gold = mix(ramp('co_alpenglow', 7.6 + 0.4 * tone - 2.2 * face), '#FFD890', 0.3)
-    return (mix(rock_shade, snow_shade, snow), mix(rock_pink, snow_pink, snow), mix(rock_gold, snow_gold, snow))
+    """One Bells pixel's colour in the first light (frame 0) and in the warm gold light. The faces toward the sun are
+    warm maroon-red rock with pink alpenglow toward the summits, their snow pink up high and warm white below; the
+    faces turned away are deep plum and blue, their snow blue-white. The gold light warms only the sunlit faces."""
+    snow, lit, tone, h, forest = cell
+    up = 1 - h
+    rock_sun = mix(ramp('co_rock', 4.4 + 0.9 * tone + 0.5 * up), ramp('co_alpenglow', 3.2), 0.35 * up)
+    rock_shade = mix(ramp('co_rock', 2.3 + 0.5 * tone), ramp('co_snow', 2.2), 0.45)
+    snow_sun = mix(sun_snow(0.55 + 0.2 * tone), ramp('co_alpenglow', 6.0 + 0.4 * tone), 0.85 * up)
+    snow_shade = ramp('co_snow', 5.2 + 0.5 * tone + 0.8 * h)
+    rock_gold = mix(ramp('co_rock', 5.6 + 0.9 * tone), ramp('co_alpenglow', 3.6), 0.2 * up)
+    snow_gold = mix(ramp('co_alpenglow', 7.4 + 0.4 * tone), '#FFD890', 0.35)
+    base = mix(mix(rock_shade, snow_shade, snow), mix(rock_sun, snow_sun, snow), lit)
+    gold = mix(mix(rock_shade, snow_shade, snow), mix(rock_gold, snow_gold, snow), lit)
+    if forest > 0:
+        tree = ramp('co_spruce', 1.4 + 1.0 * lit + 0.8 * tone)
+        base, gold = mix(base, tree, 0.9 * forest), mix(gold, tree, 0.9 * forest)
+    return base, gold
 
 
 SS = 3
 
 
 def bells_layer(art):
-    """The Bells in one version: three colour images (shade, pink, gold), coverage, each pixel's art-space row and
-    column and how much of it lies on a face away from the sun (for the light's line)."""
+    """The Bells in one version: the first light's and the gold light's images, coverage, each pixel's art-space row
+    and column, and how much of it lies on a face away from the sun (for the light's line)."""
     pl = PLACE[art]
-    shade, pink, gold = (np.zeros((N, N, 3)) for _ in range(3))
+    base, gold = np.zeros((N, N, 3)), np.zeros((N, N, 3))
     cov, ya_img, xa_img, face = (np.zeros((N, N)) for _ in range(4))
     for y in range(N):
         for x in range(N):
-            acc = [np.zeros(3), np.zeros(3), np.zeros(3)]
+            acc = [np.zeros(3), np.zeros(3)]
             hit, fc = 0, 0.0
             for j in range(SS):
                 for i in range(SS):
                     fx, fy = x + (i + 0.5) / SS, y + (j + 0.5) / SS
                     xa = pl['cx'] + (fx - pl['cx']) / pl['sx']
                     ya = BASE_A - (pl['base'] - fy) / pl['sy']
-                    cell = (1.0, 0.0, 0.0, 30.0) if ya > BASE_A + 4 else bells_at(xa, ya)
+                    cell = (1.0, 0.5, 0.0, 1.0, 1.0) if ya > BASE_A + 4 else bells_at(xa, ya, art)
                     if cell is None:
                         continue
                     hit += 1
-                    fc += cell[1]
+                    fc += 1 - cell[1]
                     for m, c in enumerate(bells_colours(cell)):
                         acc[m] += arr(c)
             if hit:
-                shade[y, x], pink[y, x], gold[y, x] = (a / hit for a in acc)
+                base[y, x], gold[y, x] = acc[0] / hit, acc[1] / hit
                 cov[y, x] = hit / SS / SS
                 face[y, x] = fc / hit
             ya_img[y, x] = BASE_A - (pl['base'] - (y + 0.5)) / pl['sy']
             xa_img[y, x] = pl['cx'] + (x + 0.5 - pl['cx']) / pl['sx']
-    return shade, pink, gold, cov, ya_img, xa_img, face
+    return base, gold, cov, ya_img, xa_img, face
 
 
 _BELLS = {}
@@ -323,33 +379,23 @@ def bells(art):
 
 def light_line(p):
     """How far down the Bells the warm gold light has spread (art-space row) and how strong it is, 0..1, at pose p,
-    in eighths. At 0 the Bells hold only the first pink."""
+    in eighths. At 0 the Bells hold only the first light."""
     g = round(env(p, (GLOW_RISE, GLOW_FALL)) * 8) / 8
     return 3.0 + 29.0 * g, g
 
 
 def gold_amount(art, line):
     """How far the gold has come at each Bells pixel when it has spread down to row `line`: a ragged edge, 4 px
-    soft, lower on the left where the low sun comes from, a few rows higher on the faces away from the sun, which
-    take it at two thirds."""
-    _, _, _, _, ya, xa, face = bells(art)
-    edge = line - 4.0 * face + 0.22 * (32 - xa) + 2.4 * (np.vectorize(lambda u: vnoise(u, 0, 4.0, 91))(xa) - 0.5)
+    soft, lower on the left where the low sun comes from."""
+    _, _, _, ya, xa, face = bells(art)
+    edge = line + 0.22 * (32 - xa) + 2.4 * (np.vectorize(lambda u: vnoise(u, 0, 4.0, 91))(xa) - 0.5)
     lit = 1 - np.clip(((ya - edge) / 4.0) + 0.5, 0, 1)
-    return lit * lit * (3 - 2 * lit) * (1 - 0.35 * face)
-
-
-def first_light(art):
-    """The first pink, over the whole of the Bells but fading into the blue morning shade low on their aprons."""
-    _, _, _, _, ya, xa, face = bells(art)
-    edge = 30.0 + 0.2 * (32 - xa) + 3.0 * (np.vectorize(lambda u: vnoise(u, 0, 5.0, 92))(xa) - 0.5)
-    lit = 1 - np.clip((ya - edge) / 8.0 + 0.5, 0, 1)
-    return 0.3 + 0.7 * lit * lit * (3 - 2 * lit)
+    return lit * lit * (3 - 2 * lit)
 
 
 def paint_bells(im, art, p):
-    """The Bells at pose p: the first pink, and the gold spreading down over it and drawing back."""
-    shade, pink, gold, cov, ya, xa, face = bells(art)
-    base = shade + (pink - shade) * first_light(art)[..., None]
+    """The Bells at pose p: the first light, and the gold spreading down the sunlit faces and drawing back."""
+    base, gold, cov, ya, xa, face = bells(art)
     line, g = light_line(p)
     col = base + (gold - base) * (gold_amount(art, line) * min(1.0, 0.4 + g))[..., None]
     if not art:                                        # the face keeps frame 0's light above row 28 at x 10-54
@@ -364,9 +410,9 @@ def wall_top(art, x, side):
     valley floor, its edge serrated a little by the trees."""
     floor = SHORE[art] + 1.0
     if art:
-        width, rise = (24.0, 25.0) if side < 0 else (22.0, 27.0)
+        width, rise = (22.0, 19.0) if side < 0 else (20.0, 21.0)
     else:
-        width, rise = (22.0, 31.0) if side < 0 else (21.0, 32.0)
+        width, rise = (20.0, 25.0) if side < 0 else (19.0, 26.0)
     u = (x if side < 0 else 63.0 - x) / width
     if u >= 1:
         return floor + 1
