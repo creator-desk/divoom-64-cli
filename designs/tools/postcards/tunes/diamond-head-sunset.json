@@ -1,0 +1,29 @@
+{"tunes": [
+ {"id": "diamond-head-sunset", "title": "Canoes at Golden Hour", "bpm": 86, "swing": 0.1,
+  "voices": {
+   "uke": {"wave": "pulse25", "env": [0.002, 0.35, 0.0, 0.3], "vol": 0.45, "arp": 40, "echo": 0.15, "pan": -0.3},
+   "steel": {"wave": "sine", "env": [0.05, 1.4, 0.7, 1.0], "vol": 0.42, "vibrato": 0.22, "echo": 0.35, "pan": 0.2},
+   "bass": {"wave": "triangle", "env": [0.02, 0.9, 0.5, 0.4], "vol": 0.55},
+   "pad": {"wave": "saw", "env": [1.4, 1.2, 0.75, 1.6], "vol": 0.09, "vibrato": 0.04, "echo": 0.4, "pan": -0.1},
+   "shaker": {"wave": "noise", "vol": 0.5, "pan": 0.35}
+  },
+  "patterns": {
+   "A": {"uke": "A4:maj . . . A4:maj . ?A4:maj . . . ?A4:maj . A4:maj . ?A4:maj . | C#4:min . . . C#4:min . ?C#4:min . . . ?C#4:min . C#4:min . ?C#4:min . | D4:maj . . . D4:maj . ?D4:maj . . . ?D4:maj . D4:maj . ?D4:maj . | D4:min . . . D4:min . ?D4:min . . . ?D4:min . D4:min . ?D4:min . | A4:maj7 . . . A4:maj7 . ?A4:maj7 . . . ?A4:maj7 . A4:maj7 . ?A4:maj7 . | F#4:min . . . F#4:min . ?F#4:min . . . ?F#4:min . F#4:min . ?F#4:min . | B3:min7 . . . B3:min7 . ?B3:min7 . . . ?B3:min7 . B3:min7 . ?B3:min7 . | E4:7 . . . E4:7 . ?E4:7 . . . ?E4:7 . E4:7 . ?E4:7 .",
+         "steel": ". . . . . . . . E5 . . . ~F#5 . . . | ~E5 . . . . . . . C#5 . . . B4 . . . | A4 . . . . . . . F#4 . . . A4 . . . | ~B4 . . . . . . . A4 . . . F4 . . . | E4 . . . . . . . - . . . C#5 . E5 . | ~F#5 . . . . . . . E5 . C#5 . . . . . | D5 . . . . . . . C#5 . . . B4 . . . | ~G#4 . . . . . . . . . . . - . . .",
+         "bass": "A1 . . . . . . - ?E2 . . . A1 . . . | C#2 . . . . . . - ?G#2 . . . C#2 . . . | D2 . . . . . . - ?A2 . . . D2 . . . | D2 . . . . . . - ?A2 . . . D2 . . . | A1 . . . . . . - ?E2 . . . A1 . . . | F#1 . . . . . . - ?C#2 . . . F#1 . . . | B1 . . . . . . - ?F#2 . . . B1 . . . | E2 . . . . . . - ?B1 . . . E2 . . .",
+         "pad": "C#4 . . . . . . . . . . . . . . . | E4 . . . . . . . . . . . . . . . | F#4 . . . . . . . . . . . . . . . | F4 . . . . . . . . . . . . . . . | G#3 . . . . . . . . . . . . . . . | A3 . . . . . . . . . . . . . . . | D4 . . . . . . . . . . . . . . . | D4 . . . . . . . . . . . . . . .",
+         "shaker": "?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h ."},
+   "B": {"uke": "D4:maj . . . D4:maj . ?D4:maj . . . ?D4:maj . D4:maj . ?D4:maj . | E4:maj . . . E4:maj . ?E4:maj . . . ?E4:maj . E4:maj . ?E4:maj . | C#4:min7 . . . C#4:min7 . ?C#4:min7 . . . ?C#4:min7 . C#4:min7 . ?C#4:min7 . | F#4:min . . . F#4:min . ?F#4:min . . . ?F#4:min . F#4:min . ?F#4:min . | B3:min7 . . . B3:min7 . ?B3:min7 . . . ?B3:min7 . B3:min7 . ?B3:min7 . | E4:maj . . . E4:maj . ?E4:maj . . . ?E4:maj . E4:maj . ?E4:maj . | A4:maj . . . A4:maj . ?A4:maj . . . ?A4:maj . A4:maj . ?A4:maj . | E4:sus4 . . . E4:sus4 . ?E4:sus4 . . . ?E4:sus4 . E4:sus4 . ?E4:sus4 .",
+         "steel": "F#5 . . . . . . . ~A5 . . . F#5 . . . | ~G#5 . . . . . . . E5 . . . . . . . | E5 . . . . . . . ~C#5 . . . B4 . . . | C#5 . . . . . . . A4 . . . . . . . | B4 . . . . . . . D5 . . . F#5 . . . | ~E5 . . . . . . . . . . . D5 . C#5 . | C#5 . . . . . . . A4 . . . . . . . | B4 . . . . . . . ~A4 . . . - . . .",
+         "bass": "D2 . . . . . . - ?A2 . . . D2 . . . | E2 . . . . . . - ?B1 . . . E2 . . . | C#2 . . . . . . - ?G#2 . . . C#2 . . . | F#1 . . . . . . - ?C#2 . . . F#1 . . . | B1 . . . . . . - ?F#2 . . . B1 . . . | E2 . . . . . . - ?B1 . . . E2 . . . | A1 . . . . . . - ?E2 . . . A1 . . . | E2 . . . . . . - ?B1 . . . E2 . . .",
+         "pad": "F#4 . . . . . . . . . . . . . . . | G#3 . . . . . . . . . . . . . . . | B3 . . . . . . . . . . . . . . . | A3 . . . . . . . . . . . . . . . | D4 . . . . . . . . . . . . . . . | G#3 . . . . . . . . . . . . . . . | C#4 . . . . . . . . . . . . . . . | A3 . . . . . . . . . . . . . . .",
+         "shaker": "?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h ?h ?h . h . ?h . h ."},
+   "T": {"uke": "D4:maj . . . D4:maj . ?D4:maj . . . ?D4:maj . D4:maj . ?D4:maj . | E4:7 . . . ?E4:7 . . . E4:7 . . . . . . .",
+         "steel": ". . . . . . . . F#4 . A4 . . . D5 . | ~E5 . . . . . . . D5 . . . B4 . G#4 .",
+         "bass": "D2 . . . . . . - ?A2 . . . D2 . . . | E2 . . . . . . - ?B1 . . . E2 . . .",
+         "pad": "F#4 . . . . . . . . . . . . . . . | D4 . . . . . . . . . . . . . . .",
+         "shaker": "?h . h . ?h . h ?h ?h . h . ?h . h . | ?h . h . ?h . h . . . . . . . . ."}
+  },
+  "intro": [],
+  "order": ["A", "B", "T"]}
+]}
