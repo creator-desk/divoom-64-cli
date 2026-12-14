@@ -1,17 +1,19 @@
 """montmorency-falls: Montmorency Falls, a design of the Québec series.
 
-The picture. Dusk in deep winter at Montmorency Falls, outside Québec City. A tall, narrow fall drops the height of
-the panel through a gap between dark, snow-streaked rock walls. Its outer curtain is frozen into blue-white columns of
+The picture. Dusk in deep winter at Montmorency Falls, outside Québec City. A tall, narrow fall drops the height of the
+panel through a gap between dark crags of rock, lit mauve-rose on their upper faces by the sky and deep blue-violet in
+shade, darkest beside the fall, with snow lying on a few ledges. Its outer curtain is frozen into blue-white columns of
 ice, bulging and leaning, with ragged icicle fringes along both edges and an uneven lip; down its middle, a little to
 the right, a narrow ribbon of still-moving water streams from the brink and disappears behind a bulge of ice low down,
-where mist smokes up. At its foot stands the sugarloaf: a great cone of frozen spray, lit cream and pink on the left
-by the sky and blue in its shade, mist rising round its top; in front, the frozen basin lies under snow. At the top a
-slender suspension footbridge spans the brink from cliff to cliff, its cable sagging between two short towers and a
-few warm lamps along its deck, against a sky that runs from deep blue overhead through violet and rose to gold. Snowy
-firs stand on the cliff tops; a frozen seep hangs down the right-hand wall.
+where mist smokes up. At its foot stands the sugarloaf: a great cone of frozen spray, lit cream and pink on the left by
+the sky and blue in its shade, mist rising round its top; in front, the frozen basin lies under snow. At the top a
+slender suspension footbridge spans the brink from cliff to cliff, its cable sagging between two short towers and a few
+warm lamps along its deck, against a sky that runs from deep blue overhead through violet and rose to gold. Snowy firs
+stand on the cliff tops.
 
-Something alive. Two ice climbers roped together, tiny, in red jackets and yellow helmets, on the left of the frozen
-curtain; a third in a pink jacket and orange helmet on a frozen seep on the right wall; two walkers on the bridge.
+Something alive. Two ice climbers roped together on the ice left of the ribbon, tiny people seen from behind: a helmet,
+one arm raised with an axe struck into the ice, legs apart, boots on the ice; one in a red jacket, one in teal. Two
+walkers on the bridge.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat: of every three frames two may change and
 the third holds, and a figure moves once a beat, through a half-way blend. Frame 0: the water pours down its ribbon,
@@ -19,15 +21,14 @@ mist rises from the cone, and the leading climber reaches up with her axe. She s
 swings and steps up again; the second follows her up, two steps. A billow of mist swells up off the cone and drifts
 left over the climbers, and they pass behind it; it thins and the leader is reaching up again. All the while the water
 streams down in slow bands (a band every 8 rows, a row a pose: each pixel brightens and dims every 2.4 s), the mist
-round the cone's top breathes, the climber on the right swings her axe, two walkers pass each other on the bridge and
-a few flakes drift down.
+round the cone's top breathes, two walkers pass each other on the bridge and a few flakes drift down.
 
 How it is drawn. The still picture is painted once for each version as colours over a float image: the sky in steps of
-qc_dusk, the far hills, the rock walls (hand-placed faces in qc_montmo_rock, laid in strata that dip toward the gorge,
-snow on the lips of some), the frozen seep and the curtain in qc_montmo_ice (columns stretched down the fall, leaning
-outward, broken by slanting fractures, warmed toward cream and lilac near the lip), the cone with its rills and the
-basin in qc_snow and qc_montmo_ice, the bridge and its lamps. Each pose then lays the ribbon (qc_montmo_water), the
-mist, the figures (fixed hand-drawn sprites two pixels wide in every row, never rotated) and the flakes over it.
+qc_dusk, the far hills, the rock walls (hand-placed crags, each a mass with a lit side in qc_montmo_crag and a shaded
+side in qc_montmo_rock, short thick snow patches on a few ledges), the curtain in qc_montmo_ice (columns stretched down
+the fall, leaning outward, broken by slanting fractures, warmed toward cream and lilac near the lip), the cone with its
+rills and the basin in qc_snow and qc_montmo_ice, the bridge and its lamps. Each pose then lays the ribbon
+(qc_montmo_water), the mist, the figures (fixed hand-drawn sprites, never rotated) and the flakes over it.
 
 The face. The clock and the date sit on the still deep-blue sky in the series' cream and peach. The bridge's deck runs
 at row 31 between towers in the side columns, the falls start under it and everything that moves stays below row 28;
@@ -59,12 +60,14 @@ pk.register_ramps({
     'qc_snow': pk.make_ramp(['#1E2A72', '#3E50A2', '#7480C8', '#B0A8DC', '#E2BCD8', '#FFDCD6', '#FFF6EC']),
     'qc_window': pk.make_ramp(['#4A1E44', '#93364A', '#D8603E', '#FFA048', '#FFD070', '#FFF2BC']),
     'qc_lamp': pk.make_ramp(['#7A3448', '#C8644A', '#F8A050', '#FFD27A', '#FFF4CC']),
-    # this design's own: the blue ice of the frozen curtain, the seeps and the cone
+    # this design's own: the blue ice of the frozen curtain and the cone
     'qc_montmo_ice': pk.make_ramp(['#121C64', '#1C3690', '#2A5CB8', '#4C8CD6', '#86BCEC', '#C4E2F8', '#F2FAFF']),
     # the ribbon of running water: deeper and greener than the ice, white where it streams
     'qc_montmo_water': pk.make_ramp(['#0E2A58', '#16507E', '#2A80A8', '#64B4D0', '#B4E4F0', '#F4FFFF']),
     # the gorge's rock walls at dusk: navy to a dusty violet on the faces the sky lights
     'qc_montmo_rock': pk.make_ramp(['#0E0E38', '#1A1A50', '#2A2864', '#3E3878', '#584C8A', '#7C6A9C', '#A48EAE']),
+    # the crags' upper faces, lit by the dusk sky: violet through mauve to a warm rose
+    'qc_montmo_crag': pk.make_ramp(['#1E1A50', '#3A2C68', '#5E3E7C', '#8A5288', '#B26A90', '#D88E9C']),
     # the fir needles under their snow
     'qc_montmo_fir': pk.make_ramp(['#0A1A30', '#10283C', '#18384A', '#24505A', '#3A6E6C']),
 })
@@ -97,11 +100,9 @@ BEATS = FRAMES // 3                      # 16 beats, a figure's moves
 def layout(art):
     if art:
         return dict(deck=14, brink=15, x0=27.0, x1=37.5, foot_x0=24.5, foot_x1=40.0, apex=46, base=60, cx=32.0,
-                    hw=21.0, horizon=15, lead=(28, 30), second=(27, 38), right=(47, 36), walk=(13, 25),
-                    seepR=(46, 49, 27, 52))
+                    hw=21.0, horizon=15, lead=(27, 30), second=(27, 40), walk=(13, 25))
     return dict(deck=31, brink=32, x0=27.5, x1=37.0, foot_x0=25.5, foot_x1=39.5, apex=50, base=61, cx=32.0,
-                hw=16.0, horizon=31, lead=(28, 37), second=(27, 44), right=(45, 41), walk=(13, 23),
-                seepR=(44, 47, 36, 56))
+                hw=16.0, horizon=31, lead=(28, 35), second=(28, 43), walk=(13, 23))
 
 
 # ---- the sky
@@ -136,7 +137,7 @@ def far_hills(im, L):
             put(im, x, y, mix(ramp('qc_snow', 4.6 + 0.4 * (y - top)), ramp('qc_dusk', 7.0), 0.35), a)
 
 
-# ---- the gorge: two rock walls, their tops, snow ledges and frozen seeps
+# ---- the gorge: two rock walls of crags, their tops and snow on a few ledges
 
 def edges(L, y):
     """The frozen curtain's left and right edges at row y (floats), and its depth t 0 (lip) .. 1 (cone)."""
@@ -159,72 +160,93 @@ def cliff_top(L, art, x):
     return base - rise
 
 
-# The walls' rock faces, placed by hand: (x, row below the brink on the art version, tone). Each pixel belongs to the
-# nearest, measured in tall leaning cells; a face is lit along its left side (the right wall's faces toward the
-# gorge) and carries snow on its upper edge, so the walls are snow-streaked crags rather than a dark void.
-FACES = [(4, 2, 4.4), (15, 3, 3.2), (23, 6, 4.0), (8, 9, 3.0), (19, 12, 4.6), (2, 16, 3.6), (13, 18, 3.0),
-         (22, 21, 4.2), (6, 24, 4.4), (17, 27, 3.2), (1, 31, 3.0), (11, 33, 4.0), (21, 35, 3.4), (6, 39, 3.2),
-         (42, 3, 3.6), (52, 2, 4.4), (61, 5, 3.0), (46, 10, 4.2), (57, 12, 3.0), (41, 17, 3.0), (51, 19, 4.4),
-         (61, 21, 3.4), (45, 26, 4.0), (56, 28, 3.0), (41, 34, 3.4), (51, 35, 4.2), (61, 37, 3.6), (47, 42, 3.0)]
-SNOWY = {0, 4, 5, 9, 11, 15, 17, 20, 23, 25}
-SNOWY_FACE = {0, 5, 11, 15, 20, 25}
-DIP = 0.32          # the strata dip toward the gorge, rows per column
+# The walls' crags, placed by hand: (x, row below the brink on the art version, body tone). Each pixel belongs to the
+# nearest crag, measured in blocky cells warped by noise. A crag is lit along its upper face in warm mauve-rose by the
+# dusk sky, its body in one of three tones of violet, its gorge-side face in deep blue-violet shade, and a dark crack
+# under its foot; the walls darken toward the fall so the ice glows between them.
+FACES = [(4, 4, 3.4), (16, 6, 2.6), (9, 22, 3.0), (21, 26, 2.2), (2, 38, 2.8), (14, 40, 3.2),
+         (47, 5, 2.6), (58, 3, 3.4), (52, 21, 3.0), (63, 25, 2.6), (44, 33, 2.2), (57, 40, 3.2)]
+# snow lying on a few ledges, mostly high: (crag index, first column, width)
+SNOW = [(0, 1, 8), (1, 13, 6), (2, 4, 6), (6, 44, 6), (7, 54, 8), (8, 52, 6), (9, 58, 5)]
 
 
 def face_at(L, art, x, y):
-    """The rock face that (x, y) belongs to: the nearest seed measured in long cells laid along the strata, which dip
-    toward the gorge. Returns (index, distance, the next distance)."""
+    """The crag that (x, y) belongs to."""
     sc = 1.0 if art else 0.62
     br = L['brink'] + (0 if art else 1)
-    best, bi, second = 1e9, 0, 1e9
+    best, bi = 1e9, 0
+    wx = 2.4 * (vnoise(x, y, 4.0, 20) - 0.5)
+    wy = 2.0 * (vnoise(x, y, 4.0, 19) - 0.5)
     for i, (fx, fy, _) in enumerate(FACES):
-        fy = br + fy * sc
-        dx, dy = x - fx, y - fy
-        dip = DIP if fx < 32 else -DIP
-        along = (dx + dip * dy) / math.sqrt(1 + dip * dip)
-        across = (dy - dip * dx) / math.sqrt(1 + dip * dip)
-        across += 0.9 * (vnoise(x, y * 0.5, 3.0, 20) - 0.5)
-        d = (along / 3.6) ** 2 + (across / (1.0 if art else 0.75)) ** 2
+        dx, dy = x + wx - fx, y + wy - (br + fy * sc)
+        dx -= (0.3 if fx < 32 else -0.3) * dy
+        d = (dx / 1.0) ** 2 + (dy / (2.0 if art else 1.3)) ** 2
         if d < best:
-            best, bi, second = d, i, best
-        elif d < second:
-            second = d
-    return bi, best, second
+            best, bi = d, i
+    return bi
 
 
 def walls(im, L, art):
     br = L['brink']
-    cells = {}
-    for y in range(N):
-        for x in range(N):
-            cells[(x, y)] = face_at(L, art, x, y)
+    cell = {(x, y): face_at(L, art, x, y) for y in range(N) for x in range(N)}
+
+    def same(x, y, i):
+        return cell.get((x, y), i) == i
+
+    def crag_top(x, y, i):
+        while same(x, y - 1, i) and y > 0:
+            y -= 1
+        return y
+
     for y in range(N):
         a, b, t = edges(L, y)
         for x in range(N):
             top = cliff_top(L, art, x)
             if y + 0.5 < top or (a - 0.5 <= x <= b + 0.5 and y >= br):
                 continue
-            i, d1, d2 = cells[(x, y)]
-            fx, fy, ft = FACES[i]
+            i = cell[(x, y)]
             left = x < 32
-            # lit on the side facing the sky's glow, shading across the face
-            across = (x - fx) * (1 if left else -1)
-            tone = ft + 0.6 - 0.12 * across + 0.5 * (vnoise(x, y, 2.0, 22) - 0.5)
-            up = cells.get((x, y - 1), (i,))[0]
-            up2 = cells.get((x, y - 2), (i,))[0]
-            if up != i or up2 != i:
-                tone += 0.7                                        # each ledge's lip catches the sky
-            if d2 - d1 < 0.5:                                      # the crack between two faces
-                tone -= 0.9
-            inner = min(abs(x - a), abs(x - b))
-            tone -= 0.8 * smoothstep((4 - inner) / 4) * (1 if y > br else 0)
-            c = ramp('qc_montmo_rock', tone)
-            if y > top + 2 and i in (SNOWY if art else SNOWY_FACE) and up != i and vnoise(x, y, 3.0, 24) > (0.25 if art else 0.42):
-                c = ramp('qc_snow', 6.0 + 1.6 * vnoise(x, y, 2.0, 25) - (0.8 if not left else 0))
-            if y < top + 1.5:                                      # the snowy cliff top, cream on its lip
+            gorge = 1 if left else -1
+            dt = 0                                         # rows below this crag's upper face
+            while dt < 10 and same(x, y - dt - 1, i) and y - dt - 1 >= top:
+                dt += 1
+            fx, fy, body = FACES[i]
+            # each crag a mass: its sky-side half lit mauve-rose, strongest along its upper face and fading down; its
+            # gorge-side half in violet shade, deepest at the far edge
+            fy_abs = L['brink'] + (0 if art else 1) + fy * (1.0 if art else 0.62)
+            side = (x - fx - 0.3 * gorge * (y - fy_abs)) * gorge + 1.6 * (vnoise(x * 0.7, y * 0.3, 2.0, 22) - 0.5)
+            fade = 1 - smoothstep(dt / 11)
+            ty = y - dt
+            flat = abs(crag_top(x - 1, ty + 1, i) - crag_top(x + 1, ty + 1, i)) <= 2 if dt < 10 else False
+            if dt <= 1 and not flat:
+                dt = 2
+            if dt <= 1:
+                c = ramp('qc_montmo_crag', 5.6 + 0.8 * vnoise(x, y, 2.0, 23) - 1.2 * max(0.0, side) / 4)
+            elif side < -0.5:
+                c = ramp('qc_montmo_crag', 2.8 + 2.4 * fade + 0.3 * (body - 2.8))
+            elif side < 2.5:
+                c = ramp('qc_montmo_rock', body + 0.2 * vnoise(x, y, 2.0, 24))
+            else:
+                c = ramp('qc_montmo_rock', body - 1.3)
+            if not same(x, y + 1, i) and dt > 1 and side > -0.5 and vnoise(x, y, 3.0, 27) > 0.5:
+                c = ramp('qc_montmo_rock', 0.6)            # a dark crack under the crag's shaded half
+            inner = min(abs(x + 0.5 - a), abs(x + 0.5 - b)) if y >= br else 99
+            c = mix(c, ramp('qc_montmo_rock', 0.6), 0.55 * smoothstep((7 - inner) / 7))
+            if y < top + 1.5:                              # the snowy cliff top, cream on its lip
                 c = ramp('qc_snow', 7.2 + 1.2 * (top + 1.5 - y) / 1.5 - 0.6 * vnoise(x, y, 3.0, 23))
             put(im, x, y, c, min(1.0, y + 1 - top))
-    seep(im, L, L['seepR'], 37)
+    # snow on a few ledges: short thick patches lying on a crag's upper face
+    for i, x0, w in SNOW:
+        for x in range(x0, x0 + w):
+            ys = [y for y in range(N) if cell[(x, y)] == i and not same(x, y - 1, i) and y > cliff_top(L, art, x) + 2]
+            a, b, _ = edges(L, ys[0]) if ys else (0, 0, 0)
+            if not ys or a - 1 <= x <= b + 1:
+                continue
+            u = (x - x0 + 0.5) / w
+            thick = 3 if 0.25 < u < 0.7 else 2 if 0.1 < u < 0.9 else 1
+            y0 = ys[0] - 1
+            for j in range(thick):
+                put(im, x, y0 + j, ramp('qc_snow', 7.8 - 1.4 * j - 0.8 * (x > 32) + 0.6 * vnoise(x, j, 2.0, 25)))
     talus(im, L)
 
 
@@ -237,24 +259,6 @@ def talus(im, L):
             n = vnoise(x * 0.7, y, 3.0, 29)
             s = 4.4 + 2.4 * n + (1.8 if y < top + 1 else 0) - (1.0 if x > 32 else 0)
             put(im, x, y, ramp('qc_snow', s), min(1.0, y + 1 - top))
-
-
-def seep(im, L, box, seed):
-    """A frozen seep down a wall, where the climbers climb: a flow of ice from a ledge down to the snow at the wall's
-    foot, narrow at the top and bulging wider below, with wavy edges, lit on its left."""
-    x0, x1, y0, y1 = box
-    cx = (x0 + x1 + 1) / 2
-    for y in range(y0, y1 + 6):
-        t = (y - y0) / max(1, y1 - y0)
-        w = 0.8 + (x1 - x0) / 2 * smoothstep(t / 0.8) + 1.1 * (vnoise(seed, y, 3.0, seed) - 0.5) * smoothstep(t / 0.2)
-        c = cx + 1.4 * (vnoise(seed + 1, y, 5.0, seed) - 0.5) + 0.06 * (y - y0) * (1 if x0 < 32 else -1)
-        for x in range(int(c - w) - 1, int(c + w) + 2):
-            cov = max(0.0, min(1.0, x + 1 - (c - w))) * max(0.0, min(1.0, c + w - x))
-            if cov <= 0:
-                continue
-            u = (x + 0.5 - (c - w)) / (2 * w)
-            s = 4.4 + 2.2 * vnoise(x * 1.2, y * 0.2, 1.5, seed) + 1.6 * (0.5 - u) + (1.4 if y == y0 else 0) - 0.03 * (y - y0)
-            put(im, x, y, ramp('qc_montmo_ice', s), cov)
 
 
 # ---- the frozen curtain
@@ -475,22 +479,27 @@ def bridge(im, L, art):
 
 # ---- figures
 
-RED, YELLOW, PANTS, AXE = '#F0303C', '#FFD23C', '#1C1838', '#2C2C48'
-PINK, ORANGE = '#FF4CA8', '#FF9A2A'
+RED, TEAL, PANTS, BOOT, AXE, ROPE = '#D8404C', '#22A89C', '#38386A', '#16142C', '#20203A', '#F0A860'
+HELMETS = {RED: '#FFD040', TEAL: '#FF9A3A'}
 COAT, TOQUE = '#3A2040', '#FF4A5A'
 
+# A climber seen from behind on the ice, seven rows: a 2 px helmet, the right arm up beside it with a 1 px axe struck
+# into the ice above ('reach') or level with the helmet ('plant'), shoulders, a body, legs apart and two 1 px boots.
+CLIMBER = {
+    'reach': ['..a', '..j', 'hhj', 'jj.', 'jj.', 'p.p', 'b.b'],
+    'plant': ['...', '..a', 'hhj', 'jjj', 'jj.', 'p.p', 'b.b'],
+}
 
-def climber_px(x, h, pose, jacket, helmet):
-    """A climber from behind, two pixels wide in every row: helmet at row h, jacket two rows, legs. 'reach': the right
-    arm up with the axe above it; 'plant': the axe struck in just over the helmet."""
-    px = {(x, h): helmet, (x + 1, h): helmet, (x, h + 1): jacket, (x + 1, h + 1): jacket,
-          (x, h + 2): jacket, (x + 1, h + 2): jacket, (x, h + 3): PANTS, (x + 1, h + 3): PANTS}
-    if pose == 'reach':
-        px[(x + 1, h - 1)] = jacket
-        px[(x + 1, h - 2)] = AXE
-    else:
-        px[(x + 1, h - 1)] = AXE
-    return px
+
+def climber_px(x, h, pose, jacket):
+    """The climber with the helmet's left pixel at (x, h)."""
+    legend = {'a': AXE, 'j': jacket, 'h': HELMETS[jacket], 'p': PANTS, 'b': BOOT}
+    out = {}
+    for r, row in enumerate(CLIMBER[pose]):
+        for c, ch in enumerate(row):
+            if ch in legend:
+                out[(x + c, h - 2 + r)] = legend[ch]
+    return out
 
 
 def walker_px(x, h):
@@ -506,9 +515,7 @@ LEADER = [(0, 'reach'), (0, 'reach'), (0, 'plant'), (0, 'plant'), (1, 'reach'), 
 SECOND = [(0, 'plant'), (0, 'plant'), (0, 'plant'), (0, 'plant'), (0, 'plant'), (0, 'reach'), (0, 'plant'),
           (0, 'plant'), (1, 'reach'), (1, 'plant'), (2, 'reach'), (2, 'plant'), (0, 'plant'), (0, 'plant'),
           (0, 'plant'), (0, 'plant')]
-RIGHT = ['plant', 'plant', 'plant', 'reach', 'reach', 'plant', 'plant', 'plant', 'plant', 'reach', 'plant', 'plant',
-         'plant', 'plant', 'plant', 'plant']
-assert len(LEADER) == len(SECOND) == len(RIGHT) == BEATS
+assert len(LEADER) == len(SECOND) == BEATS
 
 
 def figures_at(L, j, art):
@@ -518,15 +525,11 @@ def figures_at(L, j, art):
     up, lp = LEADER[j % BEATS]
     up2, sp = SECOND[j % BEATS]
     out = {}
-    # the rope from the leader's harness down to the second's, faint over the ice
-    hx, hy = lx, ly - up + 3
-    gx, gy = sx + 1, sy - up2
-    for (x, y) in pk.line(hx, hy + 1, gx, gy - 1):
+    # the rope from between the leader's boots down to the second climber, thin over the ice
+    for (x, y) in pk.line(lx + 1, ly - up + 4, sx + 1, sy - up2 - 1):
         out[(x, y)] = ('rope', None)
-    out.update({q: (c, None) for q, c in climber_px(sx, sy - up2, sp, RED, YELLOW).items()})
-    out.update({q: (c, None) for q, c in climber_px(lx, ly - up, lp, RED, YELLOW).items()})
-    rx, ry = L['right']
-    out.update({q: (c, None) for q, c in climber_px(rx, ry, RIGHT[j % BEATS], PINK, ORANGE).items()})
+    out.update({q: (c, None) for q, c in climber_px(sx, sy - up2, sp, TEAL).items()})
+    out.update({q: (c, None) for q, c in climber_px(lx, ly - up, lp, RED).items()})
     # two walkers who pass each other on the bridge: each walks the other's way, so the loop closes on itself
     w0, w1 = L['walk']
     step = (w1 - w0) * (j % BEATS) / BEATS
@@ -550,7 +553,7 @@ def lay_figures(im, L, p, art):
             x, y = q
             if not (0 <= x < N and 0 <= y < N):
                 continue
-            col = mix(hexc(base[y, x]), '#B03060', 0.45) if c == 'rope' else c
+            col = mix(hexc(base[y, x]), ROPE, 0.45) if c == 'rope' else c
             e = acc.setdefault(q, [np.zeros(3), 0.0])
             e[0] += arr(col) * w
             e[1] += w
