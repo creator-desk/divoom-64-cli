@@ -35,7 +35,7 @@ from its designs' tunes.
 | `bpm` | 50-240. A step is a sixteenth note: 4 steps a beat |
 | `swing` | 0-0.5 of a step: every second step comes that much late |
 | `gain` | Set by `site/dev/check-tunes.cjs --write`, so every tune plays as loud as the others. Do not set it by hand |
-| `voices` | 1-6 voices, by name. A soundtrack has up to 96, but no more than 6 with a line in any one pattern |
+| `voices` | 1-6 voices, by name. A soundtrack has up to 192, but no more than 6 with a line in any one pattern |
 | `patterns` | Named patterns: each voice's line of steps. Every line in a pattern has the same number of steps; a voice with no line in a pattern rests |
 | `intro` | Patterns played once, first (optional) |
 | `order` | Patterns played in turn, then again from the first: the loop |
@@ -134,6 +134,22 @@ exits 1 when the file is not what the arrangements make. The tests fail when `so
 arrangements make, so run it after changing a playlist, an arrangement or
 a design's tune.
 
+A place series is a playlist named after the place. To add one, or a
+design to one:
+
+1. `make place-order PLACE=<collection>` prints the place's art versions
+   (its designs in the catalogue's `collection`) in the order that keeps
+   each nearest the next in average colour, starting at the series' first
+   design, with the largest and mean step against the tests' limits. Put
+   it in the playlist's `designs`.
+2. A new place also needs an entry in `arrangements.json`: the
+   soundtrack's title and the `bridges` voice set it uses.
+3. `make soundtracks` (with `PLAYWRIGHT_MODULES` naming a Playwright
+   install's `node_modules`, Chromium included).
+
+A soundtrack may declare up to 192 voices; a place of 30 designs needs
+about 190.
+
 `pixoo video --playlist ID` reads the same `sections` to make a
 playlist's video (`src/video/playlist.rs`), with each design's picture
 timed and dissolved as on the site.
@@ -142,10 +158,10 @@ timed and dissolved as on the site.
 
 ```sh
 npm i playwright --prefix /tmp/pw && npx --prefix /tmp/pw playwright install chromium
-NODE_PATH=/tmp/pw/node_modules node site/dev/check-tunes.cjs           # check every tune
-NODE_PATH=/tmp/pw/node_modules node site/dev/check-tunes.cjs --write   # and set each gain
-NODE_PATH=/tmp/pw/node_modules node site/dev/check-tunes.cjs --wav halloween --wav-dir /tmp/mine halloween
-NODE_PATH=/tmp/pw/node_modules node site/dev/check-tunes.cjs --voices  # each voice's level
+NODE_PATH=~/.local/share/pixoo-dev/pw/node_modules node site/dev/check-tunes.cjs           # check every tune
+NODE_PATH=~/.local/share/pixoo-dev/pw/node_modules node site/dev/check-tunes.cjs --write   # and set each gain
+NODE_PATH=~/.local/share/pixoo-dev/pw/node_modules node site/dev/check-tunes.cjs --wav halloween --wav-dir /tmp/mine halloween
+NODE_PATH=~/.local/share/pixoo-dev/pw/node_modules node site/dev/check-tunes.cjs --voices  # each voice's level
 ```
 
 `--write` rewrites `tunes.json` in its usual layout: a line per voice and per
@@ -172,8 +188,8 @@ decibel in the median:
 
 ```sh
 cargo build --release
-NODE_PATH=/tmp/pw/node_modules node site/dev/compare-chip.cjs             # every tune, 12 s
-NODE_PATH=/tmp/pw/node_modules node site/dev/compare-chip.cjs --seconds 15 --wav-dir /tmp/cmp hearth
+NODE_PATH=~/.local/share/pixoo-dev/pw/node_modules node site/dev/compare-chip.cjs             # every tune, 12 s
+NODE_PATH=~/.local/share/pixoo-dev/pw/node_modules node site/dev/compare-chip.cjs --seconds 15 --wav-dir /tmp/cmp hearth
 ```
 
 `--file` compares the tunes in another file, and `--wav-dir` keeps both

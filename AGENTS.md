@@ -49,7 +49,8 @@ empty test service `PIXOO_KEYCHAIN_SERVICE=piekstra.pixoo.hermetic-tests`.
   playlists' soundtracks (`pixoo tune arrange`, `make soundtracks`) from
   `designs/arrangements.json`; a test fails when `site/soundtracks.json` is
   not what it makes, so run `make soundtracks` after changing a playlist,
-  an arrangement or a design's tune.
+  an arrangement or a design's tune. A place's playlist takes its designs
+  from `make place-order PLACE=<collection>` (`site/TUNES.md`).
 - `site/`: the design library site, plain ES modules with no build step or
   dependencies. `site/build.sh OUT` assembles it with
   `designs/catalogue.json`, `designs/playlists.json` and the gallery, and

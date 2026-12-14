@@ -71,7 +71,7 @@
   var LETTER = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
   // A soundtrack (TUNES.md) draws on many tunes' voices, but no more than
   // MAX_PLAYING have a line in any one pattern.
-  var MAX_VOICES = 96;
+  var MAX_VOICES = 192;
   var MAX_PLAYING = 6;
 
   function volumeToGain(v) {

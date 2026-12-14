@@ -331,3 +331,108 @@ fn the_average_colour_tells_night_from_day() {
     assert!(night[0] < 0.3 && day[0] > 0.6, "{night:?} {day:?}");
     assert!(distance(night, day) > MAX_STEP);
 }
+
+/// The loop through `looks` (cyclic, as a playlist plays) with the
+/// shortest total step, a step over `MAX_STEP` costing ten times its
+/// excess more: nearest neighbour from each start, then 2-opt.
+fn shortest_loop(looks: &[[f64; 3]]) -> Vec<usize> {
+    let n = looks.len();
+    let d = |a: usize, b: usize| {
+        let x = distance(looks[a], looks[b]);
+        x + 10.0 * (x - MAX_STEP * 0.95).max(0.0)
+    };
+    let length = |o: &[usize]| {
+        (0..o.len())
+            .map(|i| d(o[i], o[(i + 1) % o.len()]))
+            .sum::<f64>()
+    };
+    let mut best: Vec<usize> = (0..n).collect();
+    for start in 0..n {
+        let mut order = vec![start];
+        let mut left: Vec<usize> = (0..n).filter(|&k| k != start).collect();
+        while !left.is_empty() {
+            let last = *order.last().unwrap();
+            let (at, _) = left
+                .iter()
+                .enumerate()
+                .min_by(|a, b| d(last, *a.1).total_cmp(&d(last, *b.1)))
+                .unwrap();
+            order.push(left.remove(at));
+        }
+        let mut improved = true;
+        while improved {
+            improved = false;
+            for i in 1..n.saturating_sub(1) {
+                for j in i + 1..n {
+                    let (a, b) = (order[i - 1], order[i]);
+                    let (c, e) = (order[j], order[(j + 1) % n]);
+                    if d(a, c) + d(b, e) + 1e-12 < d(a, b) + d(c, e) {
+                        order[i..=j].reverse();
+                        improved = true;
+                    }
+                }
+            }
+        }
+        if length(&order) < length(&best) {
+            best = order;
+        }
+    }
+    best
+}
+
+/// `make place-order PLACE=<collection>`: a place's art versions, in the
+/// catalogue's collection, in the order this file's checks like best, as
+/// the `designs` of its playlist in designs/playlists.json.
+#[test]
+#[ignore = "a tool: make place-order PLACE=<collection>"]
+fn place_order() {
+    let place = std::env::var("PLACE").expect("PLACE=<collection>, such as alaska");
+    let gifs = catalogue();
+    let names: Vec<String> = read("designs/catalogue.json")["designs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|d| d["collection"] == place.as_str())
+        .filter_map(|d| d["art"]["template"].as_str().map(str::to_string))
+        .collect();
+    assert!(
+        names.len() > 1,
+        "{place}: fewer than two drawn designs with an art version"
+    );
+    let looks: Vec<[f64; 3]> = names
+        .iter()
+        .map(|n| average(&root().join("designs").join(&gifs[n])))
+        .collect();
+    // Started at the series' first design, the loop turned to suit.
+    let mut order = shortest_loop(&looks);
+    let first = order.iter().position(|&k| k == 0).unwrap();
+    order.rotate_left(first);
+    let steps: Vec<f64> = (0..order.len())
+        .map(|i| distance(looks[order[i]], looks[order[(i + 1) % order.len()]]))
+        .collect();
+    let ordered: Vec<&String> = order.iter().map(|&k| &names[k]).collect();
+    println!("{}", serde_json::to_string(&ordered).unwrap());
+    eprintln!(
+        "{} designs; largest step {:.3} (at most {MAX_STEP}), mean {:.3} (at most {MAX_MEAN_STEP})",
+        ordered.len(),
+        steps.iter().cloned().fold(0.0, f64::max),
+        steps.iter().sum::<f64>() / steps.len() as f64
+    );
+}
+
+#[test]
+fn the_shortest_loop_visits_each_once_in_the_order_of_a_line() {
+    // Points on a line, shuffled: the loop runs along it and back.
+    let looks: Vec<[f64; 3]> = [0.3, 0.0, 0.5, 0.1, 0.4, 0.2]
+        .iter()
+        .map(|&x| [x, 0.0, 0.0])
+        .collect();
+    let order = shortest_loop(&looks);
+    let mut seen = order.clone();
+    seen.sort();
+    assert_eq!(seen, (0..6).collect::<Vec<_>>());
+    let total: f64 = (0..6)
+        .map(|i| distance(looks[order[i]], looks[order[(i + 1) % 6]]))
+        .sum();
+    assert!((total - 1.0).abs() < 1e-9, "{total}");
+}

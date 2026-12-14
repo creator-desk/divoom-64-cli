@@ -6,7 +6,9 @@
   "soundtrack-cozy-nights": {"title": "By the Fire, All Night", "bridge": "hearthside"},
   "soundtrack-under-the-water": {"title": "Below the Surface", "bridge": "tide"},
   "soundtrack-golden-hour": {"title": "Long Light", "bridge": "golden"},
-  "soundtrack-after-dark": {"title": "Nocturne", "bridge": "nocturne"}
+  "soundtrack-after-dark": {"title": "Nocturne", "bridge": "nocturne"},
+  "soundtrack-alaska": {"title": "Midnight Sun", "bridge": "postcard"},
+  "soundtrack-hawaii": {"title": "Trade Winds", "bridge": "tide"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

@@ -62,6 +62,12 @@ verify: fmt-check lint test smoke
 # set their gains in Chromium (Playwright, as site/TUNES.md says), then
 # check the file is what the arrangements make.
 PLAYWRIGHT_MODULES ?= /tmp/pw/node_modules
+# A place's art versions, ordered so each is nearest the next in colour, for
+# its playlist's `designs` in designs/playlists.json.
+place-order:
+	@test -n "$(PLACE)" || { echo "make place-order PLACE=<collection>" >&2; exit 2; }
+	@PLACE=$(PLACE) $(CARGO) test --quiet --test design_playlists place_order -- --ignored --nocapture 2>&1 | grep -v '^running\|^test \|^$$\|test result'
+
 soundtracks:
 	$(CARGO) run --quiet -- tune arrange
 	NODE_PATH=$(PLAYWRIGHT_MODULES) node site/dev/check-tunes.cjs --file site/soundtracks.json --write

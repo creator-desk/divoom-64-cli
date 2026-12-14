@@ -67,7 +67,7 @@ fn note(token: &str) -> Result<i32, String> {
 /// A design's, radio or bonus tune has at most 6 voices; a soundtrack draws
 /// on many tunes' voices, at most 6 of them in any one pattern.
 const TUNE_VOICES: usize = 6;
-const SOUNDTRACK_VOICES: usize = 96;
+const SOUNDTRACK_VOICES: usize = 192;
 const PLAYING: usize = 6;
 
 fn check_tune(t: &Value, max_voices: usize) -> Vec<String> {
