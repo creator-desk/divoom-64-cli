@@ -78,36 +78,36 @@ NUT, NUT_LIT = '#3A2A1C', '#7E5A30'
 
 # ---- the layout of each version
 ART = dict(
-    H=26, glow=(66, 23, 30),
-    shore=(12, 50.0, 2.0),                 # where the beach meets the horizon on the left, its row at the right, the curve
-    point=[(-1, 21.0), (3, 21.4), (6, 22.2), (9, 23.0), (12, 24.0), (15, 25.2), (17, 26.4)],
-    back=(18, 37.0, 1.15),                  # the beach's inland edge: from the far point to the left edge's row
-    clouds=[(17.5, 14, 40, 3.0, 1), (12.0, 33, 50, 2.2, 2), (21.0, 40, 60, 2.4, 3)],
-    turtles=[dict(x=36, below=1.5, face=-1, size=10, edge=True),
-             dict(x=18, y=38, face=1, size=8),
-             dict(x=29, y=50, face=-1, size=10)],
+    H=24, glow=(66, 21, 30),
+    shore=(41.0, 25.6, 3.0),               # the shore's row at the near left, at the far right, and its curve
+    point=[(43, 24.6), (47, 22.8), (51, 21.4), (55, 20.5), (59, 20.0), (64, 19.8)],
+    clouds=[(14.5, 2, 26, 2.6, 1), (9.5, 18, 36, 2.0, 2), (19.0, 24, 46, 2.2, 3)],
+    turtles=[dict(x=22, below=4.5, face=-1, edge=True),
+             dict(x=8, below=10.5, face=1),
+             dict(x=40, below=8.5, face=-1)],
     run=7.0,
+    ledges=[(10, 0.72, 4.5), (41, 0.7, 4.0), (55, 0.72, 2.5)],
     palms=[dict(base=(4, 66), ctrl=(1, 40), crown=(9, 15), w=(3.0, 2.0), seed=1,
                 fronds=[(200, 9, 60), (170, 9, 60), (232, 8, 50), (270, 6, 40), (305, 8, 60), (338, 10, 75),
                         (20, 11, 75), (55, 8, 40), (110, 8, 30), (140, 9, 45)]),
            dict(base=(62, 66), ctrl=(64, 34), crown=(51, 7), w=(3.2, 2.0), seed=2,
                 fronds=[(188, 13, 80), (160, 11, 70), (214, 11, 75), (250, 7, 55), (292, 7, 55), (330, 11, 75),
                         (8, 12, 75), (40, 9, 50), (122, 9, 35), (80, 8, 30)])],
-    small_palm=dict(base=(5, 25), top=(6, 19)),
+    small_palm=dict(base=(57, 25), top=(58, 20)),
     leaf=2.6)
 FACE = dict(
-    H=30, glow=(66, 27, 28),
-    shore=(12, 53.0, 2.0),
-    point=[(-1, 26.0), (3, 26.4), (6, 27.0), (9, 27.6), (12, 28.4), (15, 29.4), (17, 30.4)],
-    back=(18, 41.0, 1.15),
-    clouds=[(27.0, -6, 9, 1.8, 1), (25.5, 56, 72, 2.0, 2)],
-    turtles=[dict(x=36, below=2.0, face=-1, size=10, edge=True),
-             dict(x=18, y=43, face=1, size=8),
-             dict(x=29, y=53, face=-1, size=10)],
-    run=6.6,
-    palms=[dict(base=(2, 66), ctrl=(0, 48), crown=(7, 31), w=(2.8, 2.0), seed=1,
-                fronds=[(200, 9, 60), (170, 9, 60), (232, 8, 50), (270, 6, 40), (305, 8, 60), (338, 10, 75),
-                        (20, 10, 75), (55, 8, 40), (110, 7, 30), (140, 8, 45)]),
+    H=29, glow=(66, 26, 28),
+    shore=(46.0, 30.6, 3.0),
+    point=[(45, 29.6), (49, 28.0), (53, 26.9), (57, 26.2), (64, 25.8)],
+    clouds=[(26.5, -6, 9, 1.8, 1), (25.0, 56, 72, 2.0, 2)],
+    turtles=[dict(x=22, below=4.3, face=-1, edge=True),
+             dict(x=8, below=9.0, face=1),
+             dict(x=40, below=7.5, face=-1)],
+    run=6.0,
+    ledges=[(31, 0.7, 3.5), (45, 0.72, 3.0), (55, 0.72, 2.0)],
+    palms=[dict(base=(2, 66), ctrl=(0, 48), crown=(6, 33), w=(2.8, 2.0), seed=1,
+                fronds=[(200, 8, 60), (170, 8, 60), (232, 7, 50), (270, 5, 40), (305, 7, 60), (338, 9, 75),
+                        (20, 9, 75), (55, 7, 40), (110, 6, 30), (140, 7, 45)]),
            dict(base=(61, 66), ctrl=(64, 36), crown=(59, 7), w=(2.8, 1.8), seed=2,
                 fronds=[(300, 5, 40), (335, 6, 60), (8, 7, 70), (40, 8, 50), (80, 9, 30), (115, 9, 35),
                         (150, 6, 50), (250, 4, 30)])],
@@ -130,11 +130,11 @@ def interp(points, x):
 
 
 def shore(L, x):
-    """The row where the black sand begins at column x: at the horizon on the far left, near at the right."""
-    x0, b, p = L['shore']
-    H = L['H']
-    u = max(0.0, (x + 0.5 - x0) / (N - x0))
-    return H + 1.0 + (b - H - 1.0) * u ** p
+    """The row where the black sand begins at column x: near and low at the left, curving away to the far point at
+    the right."""
+    a, b, p = L['shore']
+    u = min(1.0, max(0.0, (x + 0.5) / N))
+    return a - (a - b) * u ** p
 
 
 def wind(P):
@@ -145,14 +145,24 @@ def wind(P):
 # ---- the story's timing, in poses
 
 def D(tau):
-    """A swell's place between the horizon (0) and the shore (1) at age tau loops: it crawls in from far out, breaks
-    over the lava ledge (0.5) at tau 0 and reaches the sand at about tau 0.33."""
-    return 0.5 * math.exp(1.9 * tau) if tau < 0 else 0.5 + 1.5 * tau
+    """A swell's place between the horizon (0) and the shore (1) at age tau loops. Three lines are always in sight:
+    one far out, one rolling in over the outer water (0.25 to 0.6 over a loop), and the one that breaks over the lava
+    ledge (0.6) at tau 0 and reaches the sand at about tau 0.31."""
+    if tau < -1:
+        return 0.25 * math.exp(2.2 * (tau + 1))
+    if tau < 0:
+        return 0.25 + 0.35 * (tau + 1)
+    return 0.6 + 1.3 * tau
 
 
 def breaking(tau):
-    """How white the wave is, 0..1: the lip whitens from just before tau 0 over several poses."""
+    """How white the breaking wave is, 0..1: the lip whitens from just before tau 0 over several poses."""
     return smoothstep((tau + 0.05) / 0.14)
+
+
+def lip(tau):
+    """The thin white crest of a line still rolling in: it whitens as the line comes nearer, under the break."""
+    return 0.62 * smoothstep((D(tau) - 0.12) / 0.3) if tau < 0.05 else 0.0
 
 
 def runup(P):
@@ -208,42 +218,33 @@ def clouds(f, L, art):
 
 
 def back(L, x):
-    """The row where the black sand begins under the grove at column x, or None right of the far point."""
-    xb, y0, p = L['back']
-    if x + 0.5 >= xb:
-        return None
-    return L['H'] + 1.0 + (y0 - L['H'] - 1.0) * ((xb - x - 0.5) / xb) ** p
+    """No grove behind the sand in this layout: the beach runs to the panel's foot."""
+    return None
 
 
 def far_point(f, L):
-    """The low point at the far end of the beach and the grove behind the sand: dark lava at the waterline, shrubs
-    and coconut palms over it, a bright crown edge where the low sun catches them, hazed with distance up the point."""
+    """The low point at the far right end of the beach: a coconut grove hazed by distance on dark lava, down to the
+    beach's far end."""
     H = L['H']
-    for x in range(0, 24):
-        top = interp(L['point'], x + 0.5)
+    pts = L['point']
+    for x in range(int(pts[0][0]), N):
+        top = interp(pts, x + 0.5)
         if top is None:
             continue
-        top += 0.9 * (vnoise(x, 0, 1.6, 12) - 0.5)
-        bot = back(L, x)
-        last = max(bot or 0.0, H + 1.0)
-        for y in range(max(0, int(math.floor(top))), int(math.ceil(last))):
-            if y + 0.5 < top or y + 0.5 > last:
-                continue
-            if y >= H and bot is None and y + 0.5 >= shore(L, x) - 0.3:
+        top += 1.8 * (vnoise(x, 0, 1.4, 12) - 0.5) * smoothstep((x - pts[0][0]) / 4.0)   # ragged crowns
+        bot = min(shore(L, x), H + 1.0)
+        for y in range(max(0, int(math.floor(top))), int(math.ceil(bot))):
+            if y + 0.5 < top:
                 continue
             down = y + 0.5 - top
-            far = smoothstep((H + 2 - y) / 6.0) * smoothstep((x - 4) / 10.0)
-            if bot is None and y >= H:                       # the lava at the point's foot
-                c = shade('hi_punaluu_lava', 2.5 + (1.5 if y == H else 0.0))
+            if y >= H and top < H - 1:                        # the lava at the point's foot, hazed
+                c = mix(shade('hi_punaluu_lava', 3.0), '#4A5070', 0.35)
             else:
-                s = 4.2 - 2.0 * smoothstep(down / 4.0) + 1.6 * (vnoise(x, y, 1.6, 13) - 0.5)
-                s += 1.2 * smoothstep((vnoise(x * 1.3, y * 0.8, 2.2, 14) - 0.55) / 0.2)   # lit shrub crowns
+                s = 4.4 - 1.6 * smoothstep(down / 4.0) + 1.6 * (vnoise(x, y, 1.6, 13) - 0.5)
+                s += 1.2 * smoothstep((vnoise(x * 1.3, y * 0.8, 2.2, 14) - 0.55) / 0.2)
                 if down < 0.9:
                     s += 1.6
-                if bot is not None and bot - (y + 0.5) < 1.0:
-                    s -= 1.8                                  # the shade at the foot of the shrubs
-                c = shade('hi_punaluu_grove', max(0.0, s))
-                c = mix(c, '#B4B4C4', 0.32 * far)
+                c = mix(shade('hi_punaluu_grove', max(0.0, s)), '#B8B6C6', 0.22 * (1 - smoothstep(down / 5.0)))
             if down < 0.5:
                 c = mix(sky_colour(L, x, y), c, 0.55)
             f[(x, y)] = c
@@ -278,19 +279,18 @@ def lace(x, y, seed=0):
 
 
 def ledge(L, x, y):
-    """How much of a lava ledge lies at a water pixel, 0..1, and how lit its top is: shelves along the shore just
-    inside the break, broken by channels."""
-    d = depth(L, x, y)
-    if not 0.6 < d < 0.86:
-        return 0.0, 0.0
-
-    def m(yy):
-        dd = depth(L, x, yy)
-        band = smoothstep((dd - 0.6) / 0.05) * smoothstep((0.86 - dd) / 0.06)
-        return (vnoise(x / 5.0, dd * 5.0, 1.0, 21) + 0.2 * (vnoise(x, yy, 1.5, 22) - 0.5)) * band
-    a = smoothstep((m(y) - 0.56) / 0.06)
-    top = 1.0 if m(y - 1) < 0.56 else 0.0
-    return a, top
+    """How much of a lava ledge lies at a water pixel, 0..1, and whether it is the ledge's lit top: a few low, long
+    shelves of dark lava just inside the break, laid out by hand in the depth coordinate, their edges ragged."""
+    best, top = 0.0, 0.0
+    for cx, cd, hl in L['ledges']:
+        def inside(yy):
+            d = depth(L, x, yy)
+            w = hl * (1.0 - ((d - cd) / 0.1) ** 2) + 2.4 * (vnoise(x / 1.3, yy, 1.0, 21) - 0.5)
+            return abs(x + 0.5 - cx) < w
+        if inside(y):
+            best = 1.0
+            top = 0.0 if inside(y - 1) else 1.0
+    return best, top
 
 
 _GLIT = {}
@@ -332,8 +332,6 @@ def sea(f, L, P):
         S = shore(L, x)
         span = S - H
         for y in range(H, int(math.ceil(S))):
-            if (x, y) in f and f[(x, y)] is None:
-                continue
             d = depth(L, x, y)
             if d >= 1 or y < H or (x, y) in L.get('_land', ()):
                 continue
@@ -353,12 +351,13 @@ def sea(f, L, P):
                 elif -3.0 < delta < 0:
                     s += A * 0.6 * math.sin(math.pi * -delta / 3.0)           # the lit face behind
                 b = breaking(tau)
-                if b > 0:
+                lp = lip(tau)
+                if b > 0 or lp > 0:
                     lx = lace(x, y, 0)
                     head = smoothstep((1.0 - abs(delta + 0.2)) / 0.8)          # the white line at the crest
-                    trail = smoothstep((delta + 1.0 + 4.0 * b) / 2.0) * (delta < -0.4) * 0.75
+                    trail = smoothstep((delta + 1.0 + 5.0 * b) / 2.0) * (delta < -0.4) * 0.8
                     fade = 1.0 - smoothstep((dk - 0.9) / 0.15)
-                    foam = max(foam, b * fade * max(head * (0.75 + 0.25 * lx), trail * lx))
+                    foam = max(foam, fade * max(max(b, lp) * head * (0.75 + 0.25 * lx), b * trail * lx))
             # the lace that always edges the shore
             edge = S - (y + 0.5)
             if edge < 1.0:
@@ -372,8 +371,10 @@ def sea(f, L, P):
                     c = mix(c, shade('hi_punaluu_glitter', 2.0 + 7.0 * g), min(1.0, 0.35 + 0.8 * g))
             la, top = ledge(L, x, y)
             if la > 0.05:
-                rock = shade('hi_punaluu_lava', 2.0 + 4.0 * top * (0.6 + 0.4 * vnoise(x, 0, 1.5, 23)))
+                rock = shade('hi_punaluu_lava', 2.0 + 1.5 * vnoise(x, y, 1.2, 24) + 4.5 * top * (0.6 + 0.4 * vnoise(x, 0, 1.5, 23)))
                 c = mix(c, rock, min(1.0, la * 1.1))
+            elif ledge(L, x, y + 1)[0] > 0.3 or ledge(L, x - 1, y)[0] > 0.3 or ledge(L, x + 1, y)[0] > 0.3:
+                foam = max(foam, 0.6 * lace(x, y, 7))                # water breaking white round a ledge
             if foam > 0.04:
                 c = mix(c, shade('hi_punaluu_foam', 2.5 + 7.0 * foam), min(1.0, 0.15 + 0.85 * foam))
             f[(x, y)] = c
@@ -411,9 +412,15 @@ def sparkles(L):
 
 
 def reach_scale(L, x):
-    """How many rows of sand a full run-up covers at column x: more toward us."""
+    """How many rows of sand a full run-up covers at column x, as a share: more toward us."""
     H = L['H']
-    return 0.35 + 0.65 * (shore(L, x) - H - 1) / (L['shore'][1] - H - 1)
+    a, b, _ = L['shore']
+    return 0.4 + 0.6 * (shore(L, x) - b) / (a - b)
+
+
+def mirror(L, x, below, k=2.4):
+    """What wet black sand mirrors at `below` rows from the waterline: the cream sky low down, bluer higher up."""
+    return mix(sky_colour(L, x, max(0.0, L['H'] - 1 - k * below)), '#8494C0', 0.2)
 
 
 def sand(f, L, P):
@@ -422,32 +429,35 @@ def sand(f, L, P):
     sp = sparkles(L)
     for x in range(N):
         S = shore(L, x)
+        R = L['run'] * reach_scale(L, x) * (0.75 + 0.45 * vnoise(x * 0.7, 0, 3.0, 93))
         for y in range(H + 1, N):
             if y + 0.5 < S or (x, y) in L.get('_land', ()):
                 continue
-            b = back(L, x)
-            if b is not None and y + 0.5 < b:
-                continue
             below = y + 0.5 - S
             near = (y - H) / (N - H)
-            s = 2.4 + 1.0 * near + 0.9 * (vnoise(x, y, 2.5, 91) - 0.5)
-            s += 0.6 * smoothstep((x - 40) / 24.0) * (1 - near)              # warmer toward the glow
-            # the berm: a low ridge along the beach, its seaward face catching the low sun, its back in shade
-            bx = below - (2.2 + 7.5 * reach_scale(L, x)) * (0.85 + 0.3 * vnoise(x * 0.5, 0, 4.0, 94))
-            s += 0.7 * math.exp(-(bx / 1.1) ** 2) * (1 if bx < 0.6 else 0.5)
-            if 0 < below < 1.2 + 4.0 * reach_scale(L, x):
-                s += 0.5                                                      # firm, damp sand in the swash
-            if noise(x, y, 92) > 0.955:
-                s += 0.9                                                      # a still grain catching light
+            # soft swells of sand: their faces toward the gold light take a warm grey-violet sheen, hollows near black
+            u = vnoise(x * 0.3, below * 1.4, 4.0, 91)
+            lit = smoothstep((u - 0.3) / 0.45)
+            s = 2.6 + 0.4 * near + 2.0 * lit + 0.6 * (vnoise(x, y, 1.8, 95) - 0.5)
+            if below < 2.0 * R:
+                s += 1.1 * (1 - below / (2.0 * R))                           # firm damp sand toward the water
+            # fine dark lines the wash leaves, along the shore
+            for r in (0.35, 0.6, 0.85):
+                wob = 0.8 * (vnoise(x * 0.9, r * 10, 3.0, 96) - 0.5)
+                if abs(below - r * R - wob) < 0.5 and vnoise(x * 0.5, r * 7, 2.0, 97) > 0.3:
+                    s -= 1.1
+            if noise(x, y, 92) > 0.96:
+                s += 1.0                                                      # a still grain catching light
             c = shade('hi_punaluu_sand', max(0.0, s))
-            far = 1.0 - smoothstep((y - H) / 12.0)
-            c = mix(c, '#6A6078', 0.55 * far ** 1.3)                                 # the far end hazed by distance
-            if below < 1.2:                                                   # the dark wet line
-                c = shade('hi_punaluu_sand', max(0.0, s - 1.2))
-            R = L['run'] * reach_scale(L, x) * (0.75 + 0.45 * vnoise(x * 0.7, 0, 3.0, 93))
+            c = mix(c, '#7C6672', 0.18 * lit)
+            far = 1.0 - smoothstep((y - H) / 14.0)
+            c = mix(c, '#6A6078', 0.5 * far ** 1.3)                           # the far end hazed by distance
+            wb = 1.0 + 2.0 * reach_scale(L, x)
+            if below < wb:                                                    # the glossy wet band at the waterline
+                c = mix(c, mirror(L, x, below), 0.62 * (1 - below / wb) ** 0.6)
             if wet > 0 and below < R:                                         # glossy where the wash ran back
-                g = wet * (1 - 0.6 * below / R)
-                c = mix(c, mix(sky_colour(L, x, H - 1 - 0.8 * below), '#8494C0', 0.25), 0.55 * g)
+                g = wet * (1 - 0.55 * below / R)
+                c = mix(c, mirror(L, x, below, 1.6), 0.55 * g)
             reach = up * R
             if up > 0.03 and below < reach + 0.6:                             # the wash running up, a lace at its edge
                 edge = reach - below
@@ -470,46 +480,42 @@ def sand(f, L, P):
 # ---- the turtles: fixed sprites, seen from the side and a little above, facing left
 
 TURTLE = {
-    'L': '#8C7440', 'S': '#5E4C2C', 'P': '#A89058', 'M': '#3E3222', 'D': '#241C16',
-    'h': '#5A5A3A', 'H': '#7E7C50', 'j': '#B0A068', 'f': '#4A4A32', 'F': '#6C6A44', 'u': '#040306',
+    'L': '#A07848', 'S': '#7A5634', 'P': '#B8925E', 'M': '#553A24', 'D': '#2C1E16',
+    'o': '#3E4428', 'O': '#5E6438', 'j': '#B8AC7C', 'n': '#353A22', 'f': '#3C4026', 'F': '#646A3E', 'u': '#05040A',
 }
-# ten long, facing left: an olive-brown dome lit from the right, its pale scute marks set apart on a slant (never
-# side by side, or they read as eyes), a dark rim at its foot; the head low and forward on the sand, olive with a
-# pale jaw and no eye; the near front flipper spread under the shell's front, the rear one short; the shadow
-T10 = {
-    'rest': ["....MSSSL.",
-             "..MSPSSSLL",
-             "HHMSSSPSSL",
-             "hjfDDDDDDD",
-             ".fFF...fF.",
-             "..uuuuuu.."],
-    'up':   ["....MSSSL.",
-             "HHMSPSSSLL",
-             "hjhSSSPSSL",
-             "..fDDDDDDD",
-             ".fFF...fF.",
-             "..uuuuuu.."],
+# twelve long, facing left, seen from the side and a little above: a warm brown dome, longer than tall, with four
+# big pale mottled scutes parted by darker seams, lit from the right, a dark rim at its foot; a darker olive head on
+# a short neck poking forward onto the sand, with a pale jaw line and no eye; the near front flipper spread out on
+# the sand as a paddle, a small rear flipper, and the shadow under the shell
+TURTLE_POSES = {
+    'rest': [".....MSSSL..",
+             "...MPPSMPPL.",
+             "..MSPPSSPPSL",
+             "OOnSSSPPSSSL",
+             "jo.DDDDDDDDD",
+             "..FFFf...fF.",
+             ".FFf..uuuu.."],
+    'up':   [".....MSSSL..",
+             "...MPPSMPPL.",
+             "OOMSPPSSPPSL",
+             "jonSSSPPSSSL",
+             "...DDDDDDDDD",
+             "..FFFf...fF.",
+             ".FFf..uuuu.."],
 }
-T8 = {
-    'rest': ["...MSSL.",
-             ".MSPSSLL",
-             "HHSSSPSL",
-             "hjDDDDDD",
-             ".fFF..f.",
-             "..uuuuu."],
-}
+SIZE = 12
 
 
 def placed(L, t):
     """A turtle with its row: given, or set on the sand relative to the shore at its middle."""
     if 'below' in t:
-        return dict(t, y=int(round(shore(L, t['x'] + t['size'] / 2) + t['below'])) - 5)
+        return dict(t, y=int(round(shore(L, t['x'] + SIZE / 2) + t['below'])) - 6)
     return t
 
 
 def turtle(f, t, P, art):
     t = placed(ART if art else FACE, t)
-    rows = (T10 if t['size'] == 10 else T8)['up' if t.get('edge') and head_up(P) else 'rest']
+    rows = TURTLE_POSES['up' if t.get('edge') and head_up(P) else 'rest']
     if t['face'] > 0:
         rows = [r[::-1] for r in rows]
     for j, row in enumerate(rows):
@@ -518,7 +524,7 @@ def turtle(f, t, P, art):
             if ch not in TURTLE or not (0 <= q[0] < N and 0 <= q[1] < N):
                 continue
             if ch == 'u':
-                f[q] = mix(f[q], TURTLE['u'], 0.55)
+                f[q] = mix(f[q], TURTLE['u'], 0.45)
             else:
                 f[q] = TURTLE[ch]
 
@@ -727,16 +733,16 @@ def turtles_view():
     crops = []
     for t in ART['turtles']:
         t = placed(ART, t)
-        box = (t['x'] - 3, t['y'] - 3, t['x'] + t['size'] + 3, t['y'] + 8)
+        box = (t['x'] - 3, t['y'] - 3, t['x'] + SIZE + 3, t['y'] + 9)
         crops.append(box)
     w = sum((b[2] - b[0]) * 8 + 8 for b in crops)
-    sheet = Image.new('RGB', (w, len(picks) * (11 * 8 + 8)), (30, 30, 30))
+    sheet = Image.new('RGB', (w, len(picks) * (12 * 8 + 8)), (30, 30, 30))
     for r, k in enumerate(picks):
         im = Image.fromarray(fr[k].astype('uint8'))
         x = 0
         for b in crops:
             c = im.crop(b)
-            sheet.paste(c.resize((c.width * 8, c.height * 8), Image.NEAREST), (x, r * (11 * 8 + 8)))
+            sheet.paste(c.resize((c.width * 8, c.height * 8), Image.NEAREST), (x, r * (12 * 8 + 8)))
             x += c.width * 8 + 8
     sheet.save(os.path.join(folder, 'zoom-turtles.png'))
 
