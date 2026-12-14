@@ -5,10 +5,11 @@ its peak at the top left, its crest falling steeply from the peak and then more 
 right, so the wall bends in like a ramp and never bulges like a dome. The face curves up towards us: deep blue in
 the trough, brightening up the face to translucent turquoise and, where the low sun is behind the shoulder, gold,
 with lines of water running along it. There is no sun disc: the sun is hidden behind the shoulder, and only its glow
-shows in the sky and through the thin lip. At the peak the lip is thrown forward as a bright band over the barrel, a
-long, narrow, dark crescent lit turquoise through its roof, with a thin bright curtain of falling water under it and
-white spilling where it lands. An offshore wind blows a long veil of
-spray back off the crest, up and to the left across the gold sky. A tiny surfer, dark against the bright top of the
+shows in the sky and through the thin lip. At the peak the crest curls over to the right in a thick, rounded hook
+that rises above the wall and overhangs it: a 2-3 px lip, translucent turquoise and gold with a cream rim, whose tip
+points down with white spilling from it onto the face. Under the hook, the tube is a dark crescent following the
+inside of the lip and opening to the right below the tip. Behind the hook, white water keeps the left edge busy.
+A tiny surfer, dark against the bright top of the
 face, stands at the top of the drop on a white board. Far behind, the next set lines up as dark lines on the
 Pacific; on the right, a low green shore with palms leaning in the wind and two figures watching on the sand. The sky
 is the series' late-afternoon gold over soft blue, with a cream trade-wind cloud.
@@ -24,8 +25,9 @@ foam all the while; the foam flattens, spreads into lace and fades in front of i
 its top, kneels and stands as it reaches the shape of frame 0.
 
 How it is drawn. One wave function (`wave`) draws a wave of a given age: rising (age below 0), standing, then
-pitching and peeling from left to right (`curl_at`), each column first a standing face (`face_colour`), then a tube
-section (`tube_rows`: the lip, the crescent hollow, the curtain), then broken into foam: rounded billows that burst where the lip lands (`foam`), sink, roll
+curling over and peeling from left to right (`hook_at`: an ellipse of lip, crescent hollow and the water inside
+the curl, raised above the wall so that its tip overhangs it), each column first a standing face (`face_colour`),
+then broken into foam: rounded billows that burst where the lip lands (`foam`), sink, roll
 towards us, flatten and dissolve into lace, aged by when the lip landed on them (`broke_at`). Each pose draws the
 next wave rising behind and this one in front. Every column's face is painted by depth on two ramps: the thin top on a glass ramp that
 runs from teal through turquoise to gold where the sun is behind it, the wall below on a deep blue-green ramp, with
@@ -85,14 +87,14 @@ def crest_line(px, py, drop):
 # ---- the layout of each version: the horizon, the wave's crest (column, row) at full height and its foot, the sun
 # behind it, the shore, the clouds, and the scale of lengths
 ART = dict(hz=36, s=1.0,
-           crest=crest_line(4, 7.5, 34.5),
+           crest=crest_line(4, 3.0, 37.0), hook=7.0,
            base=[(-4, 47), (30, 46), (64, 44)],
            sun=(47, 35.0, 3.4), glow=26,
            shore=[(50, 37), (53, 34.5), (57, 32.4), (61, 31.2), (66, 30.6)],
            palms=[(55, 34, -2.5, 9), (59, 32, -1.5, 11), (63, 31, -2.0, 8)], people=[(52, 36), (54, 36)],
            clouds=[(55, 9, 1.0, 1), (6, 30, 0.55, 2)], spray=13.0, drift=1.8)
 FACE = dict(hz=40, s=0.72,
-            crest=crest_line(4, 29.2, 20.0),
+            crest=crest_line(4, 31.0, 21.0), hook=4.5,
             base=[(-4, 57), (30, 56), (64, 54)],
             sun=(47, 46.0, 3.0), glow=20,
             shore=[(50, 43), (53, 41), (56, 39.4), (60, 38.4), (66, 38.0)],
@@ -285,44 +287,74 @@ def backdrop(art):
 # ---- the wave
 
 PEEL = 1.8          # columns a pose the break runs to the right
-START = -9          # the age the lip starts to pitch, at the peak
-X0 = 3.8            # where the break starts
-TUBE = 18.0         # the longest tube section, in columns, at full scale
 RACE = 2.3          # columns a pose once the surfer has kicked out
 RISE = 28           # the poses the next wave takes to stand up
+BACK = 5.0          # the column the hook's back stands on while it grows
+HOOK = 7.0          # the hook's radius at full size, art scale
+FOAM_FROM = -14      # the age white water starts behind the hook
+TIP = math.radians(-55)   # where the lip's tip hangs, below the hook's centre on the right
+LIP_BACK = math.radians(140)   # where the thrown lip begins, on the hook's back
 
 
-def curl_at(age, s, L=None):
-    """Where the break is at a wave's age: (the column the lip is just starting to pitch at, the tube's length), or
-    None before it starts. Once the surfer is out it races along the small shoulder, the tube shortening as the
-    wave gets lower."""
-    if age < START:
+def hook_at(L, age):
+    """The curling lip at a wave's age, as an ellipse (centre column, centre row, half-width, half-height), or None
+    while the wave is too low. As the wave stands up its crest thickens and leans forward into a small hook that
+    grows from its back at BACK; from age 0 the hook runs along the wall to the right, smaller where the wall is
+    lower."""
+    s = L['s']
+    hs = height(age)
+    if hs < 0.08:
         return None
-    xc = X0 + PEEL * (age - START) + (RACE - PEEL) * max(0.0, age - 18)
-    lt = min(TUBE * s, 2.0 + 2.2 * (age - START))
-    if L is not None:
-        h = interp(L['base'], xc) - interp(L['crest'], xc)
-        lt *= max(0.4, min(1.0, h / (20 * s)))
-    return xc, lt
+    rmax = L['hook']
+    x12 = BACK + 1.5 * rmax
+    if age < 0:
+        r = max(0.5 * rmax, rmax * (0.3 + 0.7 * smoothstep((age + 14) / 14.0)) * hs)
+        xh = BACK + 1.5 * r
+    else:
+        xh = x12 + PEEL * min(age, 18.0) + RACE * max(0.0, age - 18.0)
+        h = interp(L['base'], xh) - interp(L['crest'], xh)
+        h12 = interp(L['base'], x12) - interp(L['crest'], x12)
+        r = rmax * max(0.4, min(1.0, (max(0.1, h) / h12) ** 0.6))
+    b = interp(L['base'], xh)
+    c = b - (b - interp(L['crest'], xh)) * hs
+    return xh, c - 0.85 * r, 1.5 * r, r                                # it rises above the wall, thrown forward
+
+
+def land_at(L, age):
+    """Where the white water reaches at a wave's age: the hook's back, from FOAM_FROM on; None before."""
+    if age < FOAM_FROM:
+        return None
+    h = hook_at(L, age)
+    return h[0] - h[2] if h else 99.0
 
 
 _BROKE = {}
 
 
 def broke_at(L, x):
-    """The age at which the lip landed at column x: the break's landing point, followed back."""
+    """The age at which the white water reached column x, followed back. Left of BACK the lip keeps landing while the
+    wave stands up, so the white water there stays fresh until the peel starts (see foam_age)."""
     key = (id(L), round(x * 8))
     if key not in _BROKE:
-        lo, hi = START, 80.0
-        for _ in range(30):
-            mid = (lo + hi) / 2
-            xc, lt = curl_at(mid, L['s'], L)
-            if xc - lt < x:
-                lo = mid
-            else:
-                hi = mid
-        _BROKE[key] = (lo + hi) / 2
+        if x < BACK:
+            _BROKE[key] = float(FOAM_FROM)
+        else:
+            lo, hi = 0.0, 80.0
+            for _ in range(30):
+                mid = (lo + hi) / 2
+                if land_at(L, mid) < x:
+                    lo = mid
+                else:
+                    hi = mid
+            _BROKE[key] = (lo + hi) / 2
     return _BROKE[key]
+
+
+def foam_age(L, x, age):
+    """How long ago the white water at column x broke: left of BACK it is held at a few poses old until age 0."""
+    if x < BACK:
+        return min(age - FOAM_FROM, 3.0) if age < 0 else 3.0 + age
+    return age - broke_at(L, x)
 
 
 def height(age):
@@ -359,19 +391,6 @@ def face_colour(L, x, y, c, b, H0=None):
     return shade('hi_swell_face', round(st * 4) / 4)
 
 
-def tube_rows(L, x, c, H, tau, lt, s):
-    """The barrel in one column of the tube section: (rows of lip, rows of hollow). The lip is thrown forward as a
-    bright band; under it the hollow is a long, narrow crescent, thickest just behind the opening at the right and
-    tapering away to the left where the lip lands."""
-    lip = max(2.0, 0.09 * H)
-    grow = min(1.0, lt / (10.0 * s))
-    if tau < 0.18:
-        shape = smoothstep(tau / 0.18)
-    else:
-        shape = max(0.0, 1 - (tau - 0.18) / 0.82) ** 0.75
-    return lip, 0.2 * H * shape * grow
-
-
 # whitewater billows along the wave, in the wave's own columns: (column, size, rank); rank 1 rolls in front, lower
 def _billows():
     out = []
@@ -386,58 +405,88 @@ BILLOWS_W = _billows()
 
 
 def wave(f, L, age, art, crest_out):
-    """Draw a wave of the given age into f: rising, standing, pitching and peeling, broken into foam that sinks,
-    spreads and fades. crest_out gets {column: (crest row, spray weight)} for the spray."""
+    """Draw a wave of the given age into f: its wall, the hook of its curling lip with the hollow under it, the back
+    behind the hook, and the white water left where it has broken. crest_out gets {column: (top row, spray
+    weight)} for the spray."""
     s = L['s']
     hs = height(age)
-    cu = curl_at(age, s, L)
-    xc, lt = cu if cu else (-99.0, 0.0)
+    hook = hook_at(L, age)
+    if hook is None:
+        return
+    hx, hy, rx, ry = hook
+    land = land_at(L, age)
+    lip = max(1.6, 0.36 * ry)
+    tipx, tipy = hx + rx * math.cos(TIP), hy - ry * math.sin(TIP)
+
+    def back(x):
+        return hy + 0.45 * (hx - rx - x - 0.5)                         # the wave's back, sloping away to the left
     for x in range(N):
-        c0, b = interp(L['crest'], x + 0.5), interp(L['base'], x + 0.5)
-        H0 = b - c0
-        c = b - H0 * hs
-        if H0 * hs < 0.6:
-            continue
-        if x + 0.5 < xc - lt:                                          # broken: the body sinks under the foam
-            bage = age - broke_at(L, x + 0.5)
-            cr = b - H0 * hs * 0.85 * (1 - smoothstep(bage / 10.0)) * (1 - smoothstep((age - 19) / 10.0))
-            if b - cr < 0.6:
+        b = interp(L['base'], x + 0.5)
+        wall = b - (b - interp(L['crest'], x + 0.5)) * hs
+        if x + 0.5 < hx - rx:
+            if land is not None and x + 0.5 < land:                    # broken: churned white water sinking
+                bage = foam_age(L, x + 0.5, age)
+                cr = b - (b - back(x)) * (1 - smoothstep((bage - 2) / 10.0)) * (1 - smoothstep((age - 19) / 10.0))
+                cr = max(cr, back(x))
+                if b - cr < 0.6:
+                    continue
+                for y in range(max(0, int(math.ceil(cr - 0.5))), min(N, int(round(b)) + 1)):
+                    dark = shade('hi_swell_face', round((2.4 + 3.0 * (b - y) / max(1.0, b - cr)) * 4) / 4)
+                    churn = shade('hi_swell_foam', round((3.0 + 3.5 * (b - y) / max(1.0, b - cr)) * 4) / 4)
+                    f[(x, y)] = mix(dark, churn, 0.85 * smoothstep((bage + 0.5) / 3.0))
                 continue
-            for y in range(max(0, int(math.ceil(cr - 0.5))), min(N, int(round(b)) + 1)):
-                dark = shade('hi_swell_face', round((2.4 + 3.0 * (b - y) / max(1.0, b - cr)) * 4) / 4)
-                churn = shade('hi_swell_foam', round((3.0 + 3.5 * (b - y) / max(1.0, b - cr)) * 4) / 4)
-                f[(x, y)] = mix(dark, churn, 0.85 * smoothstep((bage + 0.5) / 3.0))   # churned white
+            top = back(x)
+            if b - top < 0.6:
+                continue
+            crest_out[x] = (top, 0.6)
+            for y in range(max(0, int(math.ceil(top - 0.5))), min(N, int(round(b)) + 1)):
+                f[(x, y)] = face_colour(L, x, y, top, b)
             continue
-        crest_out[x] = (c, smoothstep((x + 0.5 - (xc - lt)) / 8.0) if cu else 1.0)
-        H = b - c
-        tube = cu and x + 0.5 <= xc
-        if tube:
-            tau = (xc - x - 0.5) / lt
-            lip, hollow = tube_rows(L, x, c, H, tau, lt, s)
-        for y in range(max(0, int(math.ceil(c - 0.5))), min(N, int(round(b)) + 1)):
-            col = face_colour(L, x, y, c, b, H0)
-            if tube:
-                j = y + 0.5 - c
+        u = (x + 0.5 - hx) / rx
+        etop = hy - ry * math.sqrt(1 - u * u) if abs(u) < 1 else 99.0
+        eref = etop if abs(u) < 1 else hy + 2.0 * (abs(x + 0.5 - hx) - rx)   # the same, carried on smoothly
+        crest_out[x] = (min(etop, wall), smoothstep((x + 0.5 - (hx - rx)) / 5.0))
+        for y in range(max(0, int(math.ceil(min(etop, wall) - 0.5))), min(N, int(round(b)) + 1)):
+            dx, dy = (x + 0.5 - hx) / rx, (y + 0.5 - hy) / ry
+            rr = math.hypot(dx, dy)
+            ang = math.atan2(-dy, dx)
+            col = None
+            inner = (x + 0.5 - (hx - 0.55 * rx)) / (0.9 * rx), (y + 0.5 - (hy + 0.95 * ry)) / (0.9 * ry)
+            body = math.hypot(*inner) <= 1                             # the water under the hook, its back wall
+            lin = 1 - lip / ry                                         # the lip's inner edge
+            a0 = (ang - TIP) / (LIP_BACK - TIP)                        # 0 at the tip, 1 where the lip meets the back
+            cw = (1.4 + 1.2 * (1 - a0)) * L['s'] / ry * smoothstep((1.0 - a0) / 0.12)   # the hollow, thinning at the back
+            top_col = min(eref, wall)
+            if rr < 1 and ang < TIP and rr > lin - cw and dx > 0.25:
+                col = shade('hi_swell_face', round((1.4 + 0.8 * smoothstep((dy - 0.6) / 0.4)) * 4) / 4)  # the mouth
+            elif rr < 1 and TIP <= ang <= LIP_BACK:
                 g = glow_at(L, x, y)
-                if j < lip:                                            # the lip, thrown forward and lit through
-                    col = shade('hi_swell_glass', round((7.0 + 4.0 * g - 1.2 * j / lip) * 4) / 4)
-                elif j < lip + hollow:                                 # the hollow, its roof lit turquoise
-                    k = (j - lip) / max(1.0, hollow)
-                    if j - lip < 1.0:
-                        col = shade('hi_swell_glass', round((2.2 + 1.5 * g) * 4) / 4)
-                    else:
-                        col = shade('hi_swell_face', round((2.6 - 1.4 * tau - 0.6 * k) * 4) / 4)
-                elif j < lip + hollow + 1.0 and hollow > 0.7:          # the curtain of falling water
-                    col = shade('hi_swell_glass', round((4.6 + 3.0 * g) * 4) / 4)
-                    if tau > 0.72:
-                        col = shade('hi_swell_foam', 8.6)              # white spilling where it lands
-            f[(x, y)] = col
+                if rr >= lin:                                          # the lip, thin and lit through
+                    col = shade('hi_swell_glass', round((5.6 + 4.6 * g) * 4) / 4)
+                    if rr > 1 - 0.9 / ry and math.radians(15) < ang:
+                        col = shade('hi_swell_glass', round((9.0 + 3.0 * g) * 4) / 4)   # its cream rim
+                elif rr >= lin - cw:                                   # the hollow under it, a dark crescent
+                    col = shade('hi_swell_face', round((1.2 + 1.4 * a0) * 4) / 4)
+                    if rr > lin - 0.9 / ry:
+                        col = shade('hi_swell_glass', round((2.0 + 1.4 * g) * 4) / 4)   # its roof, lit through
+                else:
+                    col = face_colour(L, x, y, top_col, b)            # the wave inside the curl
+            elif rr < 1 or y + 0.5 >= wall:
+                col = face_colour(L, x, y, top_col, b)                # the hook's smooth back, and the wall
+            if col is not None:
+                f[(x, y)] = col
         for y in range(int(round(b)) + 1, min(N, int(round(b)) + 5)):  # the trough in front, dark with the wave
             a = 0.55 * (1 - (y - b) / 5.0) * hs
             if (x, y) in f and a > 0:
                 f[(x, y)] = mix(f[(x, y)], shade('hi_swell_face', 3.0), a)
-    if cu:
-        foam(f, L, age, xc, lt, art, crest_out)
+    spill = 0.75 * ry                                                  # white spilling from the lip's tip
+    for i in range(int(spill) + 1):
+        for xx, w in ((math.floor(tipx), 1.0), (math.floor(tipx) - 1, 0.55)):
+            q = (xx, int(math.floor(tipy)) + i)
+            if q in f and i <= spill * w:
+                f[q] = mix(f[q], shade('hi_swell_foam', 9.0 - 3.0 * i / max(1.0, spill)), 0.9 * (1 - 0.4 * i / spill))
+    if land is not None:
+        foam(f, L, age, land, 0.0, art, crest_out)
 
 
 FOAMED = set()       # the pixels the foam covers in the scene being drawn: the spray goes behind them
@@ -459,7 +508,7 @@ def foam(f, L, age, xc, lt, art, crest_out):
         q = (1 - fl) * 2.05 - 0.05
         return a * smoothstep((q - (1 - vnoise(x * 1.1, y * 1.1, 1.6, 37))) / 1.0)
     for bx, size, rank in BILLOWS_W:
-        bage = age - broke_at(L, bx)
+        bage = foam_age(L, bx, age)
         if bage < -0.6:
             continue
         grow = smoothstep((bage + 0.6) / 3.4)
@@ -553,8 +602,8 @@ def spray(f, L, crest, P, art):
     if S <= 0.02 or not crest:
         return
     Hs, dr = L['spray'], L['drift']
-    cu = curl_at(P if P < 26 else P - 32, L['s'])
-    feather = (cu[0] if cu else 0.0) + 10 * L['s']                    # the lip feathers most just ahead of the curl
+    hk = hook_at(L, P if P < 26 else P - 32)
+    feather = (hk[0] if hk else 0.0) + 6 * L['s']                     # the lip feathers most at the hook
 
     def at(xf):
         i = math.floor(xf)
@@ -566,13 +615,16 @@ def spray(f, L, crest, P, art):
         for x in range(N):
             if (x in crest and y >= crest[x][0] - 0.5) or (x, y) in FOAMED:
                 continue
-            u, cw = 0.0, None
-            for _ in range(8):
-                back = dr * u * (0.35 + 0.9 * u / Hs)
-                cw = at(x + back)
-                if cw is None:
+            for u0 in (0.0, 0.5 * Hs, Hs):                          # follow the wind back to the crest
+                u, cw = u0, None
+                for _ in range(8):
+                    back = dr * u * (0.35 + 0.9 * u / Hs)
+                    cw = at(x + back)
+                    if cw is None:
+                        break
+                    u = 0.5 * u + 0.5 * max(0.0, cw[0] - (y + 0.5))
+                if cw is not None:
                     break
-                u = 0.5 * u + 0.5 * max(0.0, cw[0] - (y + 0.5))
             if cw is None or u <= 0.3 or u > Hs * 1.5:
                 continue
             x0 = x + dr * u * (0.35 + 0.9 * u / Hs)
