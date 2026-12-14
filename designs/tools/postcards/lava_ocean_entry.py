@@ -83,11 +83,14 @@ def sky_stops(hz):
 ART = dict(
     art=True, hz=37, glow=(60, 37, 26),
     land=[(8.5, 46.5), (11, 42.0), (14, 38.6), (18, 36.9), (28, 35.6), (40, 34.6), (52, 33.6), (64, 33.0)],
-    edge=[(9, 46.0), (11, 42.4), (14, 40.8), (22, 40.3), (30, 40.6), (40, 40.0), (52, 40.4), (64, 39.9)],
+    edge=[(9, 46.0), (11, 42.4), (14, 40.8), (19, 41.4), (22, 42.3), (24, 41.6), (28, 40.3), (31, 40.8),
+          (34, 41.7), (37, 40.5), (40, 39.5), (43, 39.2), (46, 40.0), (52, 40.4), (64, 39.9)],
     foot=[(8, 47.0), (14, 47.6), (30, 48.0), (50, 47.6), (64, 47.4)], start=8.5,
-    falls=[(28.0, 4.6, 0.0, 0.0, -0.6), (33.5, 1.5, 1.6, 2.2, 0.4), (38.5, 3.4, 3.1, 0.7, 0.9)],
+    falls=[dict(x=23.5, tw=1.4, mw=1.8, ph=1.6, drop=0.6, bend=0.7, split=None, seed=1),
+           dict(x=31.0, tw=3.0, mw=3.8, ph=0.0, drop=0.0, bend=-0.9, split=None, seed=2),
+           dict(x=40.5, tw=4.6, mw=5.6, ph=3.1, drop=0.2, bend=-1.4, split=(0.72, 1.15, 1.7), seed=3)],
     feed=[(3.0, 5), (2.0, 3), (4.0, 6)],
-    entry=(32.5, 10.0),
+    entry=(33.0, 11.0),
     plume=dict(bx=21.5, by=47.5, w0=6.0, grow=0.3, lean=0.4, curve=0.003, top=58.0, count=10),
     birds=[dict(cx=24.0, cy=11.0, rx=4.5, ry=1.3, phase=0.0, turn=1),
            dict(cx=31.0, cy=21.0, rx=3.5, ry=1.0, phase=0.5, turn=-1)],
@@ -95,11 +98,14 @@ ART = dict(
 FACE = dict(
     art=False, hz=41, glow=(61, 41, 22),
     land=[(6, 41.6), (16, 41.0), (28, 40.2), (40, 39.4), (52, 38.6), (64, 38.0)],
-    edge=[(-1, 45.4), (10, 45.0), (20, 45.3), (30, 44.9), (40, 45.2), (52, 44.7), (64, 44.9)],
+    edge=[(-1, 45.4), (4, 45.9), (7, 45.2), (10, 44.5), (13, 45.0), (16, 45.8), (19, 44.9), (22, 44.0),
+          (26, 44.2), (30, 45.0), (40, 45.2), (52, 44.7), (64, 44.9)],
     foot=[(-1, 51.0), (20, 51.2), (40, 50.8), (64, 50.6)], start=-2,
-    falls=[(11.0, 3.8, 0.0, 0.0, -0.5), (15.5, 1.3, 1.7, 1.8, 0.3), (19.5, 3.0, 2.9, 0.6, 0.7)],
+    falls=[dict(x=6.5, tw=1.2, mw=1.6, ph=1.7, drop=0.5, bend=0.5, split=None, seed=4),
+           dict(x=12.0, tw=2.6, mw=3.2, ph=0.0, drop=0.0, bend=0.6, split=None, seed=5),
+           dict(x=21.5, tw=3.4, mw=4.4, ph=2.9, drop=1.6, bend=1.0, split=(0.72, 1.15, 1.4), seed=6)],
     feed=[(2.0, 3), (2.0, 2), (3.0, 4)],
-    entry=(15.5, 8.0),
+    entry=(15.0, 9.0),
     plume=dict(bx=7.0, by=51.0, w0=4.5, grow=0.12, lean=0.22, curve=0.004, top=62.0, count=12),
     birds=[dict(cx=13.0, cy=34.0, rx=3.5, ry=1.0, phase=0.0, turn=1)],
 )
@@ -199,40 +205,66 @@ def geo(L):
     return G
 
 
+def fall_span(F, G):
+    """A fall's first and last row: from its place on the lip (a little below it for a fall from a notch) to the
+    water."""
+    xi = int(F['x'])
+    return G['edge'][xi] - 0.4 + F['drop'], G['foot'][xi] + 0.8
+
+
+def stream(F, G, y):
+    """A fall at row y: its centre column and width. Narrow where it leaves the lip, it swells and wavers as it
+    drops, bends a little, and fans out where it meets the water."""
+    top, bot = fall_span(F, G)
+    u = min(1.0, max(0.0, (y - top) / (bot - top)))
+    sd = F['seed']
+    w = F['tw'] + (F['mw'] - F['tw']) * float(ss(u / 0.5)) + 1.0 * float(ss((u - 0.82) / 0.18))
+    w *= 1.0 + 0.22 * (float(vn(np.array(y * 1.0), np.array(sd * 7.0), 1.6, 91)) - 0.5)
+    cx = F['x'] + F['bend'] * u ** 1.4 + 1.3 * (float(vn(np.array(y * 1.0), np.array(sd * 5.0), 2.0, 92)) - 0.5)
+    return u, cx, w
+
+
 def fall_cover(L, G):
-    """How much of each pixel the falls cover (0..1), the lit step of each, and where in the fall it is (0 top .. 1
-    foot): the falls pour from the edge to the foot, a little wider over the lip and where they splash."""
+    """How much of each pixel the falls cover (0..1), how near its heart (0 edge .. 1 heart), where in the fall it
+    is (0 top .. 1 foot) and which fall it is (-1 none)."""
     cover = np.zeros((N, N))
     core = np.zeros((N, N))
     along = np.zeros((N, N))
-    for fx, w, _, drop, bend in L['falls']:
-        xi = int(fx)
-        top, bot = G['edge'][xi] - 0.6 + drop, G['foot'][xi] + 0.6
-        u = np.clip((YC - top) / (bot - top), 0, 1)
-        inside = (YC >= top) & (YC <= bot + 0.4)
-        wid = w * (1.0 + 0.25 * ss((0.2 - u) / 0.2) + 0.35 * ss((u - 0.75) / 0.25))
-        cx = fx + bend * u ** 1.5 + 0.3 * np.sin(u * 3.0 + fx)
-        d = np.abs(XC - cx) / (wid / 2)
-        c = np.clip((1.0 - d) * (wid / 2) + 0.5, 0, 1) * inside
-        better = c > cover
-        cover = np.where(better, c, cover)
-        core = np.where(better, np.clip(1 - d, 0, 1), core)
-        along = np.where(better, u, along)
-    return cover, core, along
+    which = np.full((N, N), -1)
+    for i, F in enumerate(L['falls']):
+        top, bot = fall_span(F, G)
+        for y in range(int(math.floor(top)), min(N, int(math.ceil(bot)) + 1)):
+            u, cx, w = stream(F, G, y + 0.5)
+            edge_t = min(1.0, max(0.0, y + 1 - top))                   # the first row only partly lava
+            for x in range(max(0, int(cx - w)), min(N, int(cx + w) + 2)):
+                d = abs(x + 0.5 - cx) / (w / 2)
+                c = min(1.0, max(0.0, (1.0 - d) * w / 2 + 0.5)) * edge_t
+                if F['split'] and F['split'][0] < u < F['split'][1]:
+                    gap = abs(x + 0.5 - cx - F['split'][2])           # it parts round a rib of rock that widens down
+                    rib = 0.2 + 0.5 * (u - F['split'][0]) / (1.0 - F['split'][0])
+                    c *= min(1.0, max(0.0, gap - rib + 0.3) / 0.6)
+                if c > cover[y, x]:
+                    cover[y, x], core[y, x], along[y, x], which[y, x] = c, max(0.0, 1 - d), u, i
+    return cover, core, along, which
 
 
 def fall_glow(L, G):
-    """The light the falls and the churn throw on the rock round them, 0..1."""
+    """The light the falls and the churn throw on the rock round them, 0..1, falling off unevenly from each
+    stream's own line."""
     g = np.zeros((N, N))
-    for fx, w, _, drop, bend in L['falls']:
-        xi = int(fx)
-        dy = np.clip(YC - G['edge'][xi] - drop, 0, None) * (YC < G['foot'][xi] + 1) + np.clip(G['edge'][xi] - YC, 0, None) * 3
-        d = np.abs(XC - fx) - w / 2
-        g = np.maximum(g, np.exp(-np.clip(d, 0, None) / 3.0) * np.exp(-dy / 9.0))
+    for F in L['falls']:
+        top, bot = fall_span(F, G)
+        rows = np.arange(N) + 0.5
+        cxs = np.array([stream(F, G, y)[1] for y in rows])[:, None]
+        ws = np.array([stream(F, G, y)[2] for y in rows])[:, None]
+        d = np.clip(np.abs(XC - cxs) - ws / 2, 0, None)
+        dy = np.clip(YC - bot, 0, None) + np.clip(top + 0.5 - YC, 0, None) * 12.0
+        reach = 1.0 + 0.3 * F['mw'] + 1.2 * vn(XX, YY, 2.0, 93 + F['seed'])
+        g = np.maximum(g, np.exp(-d / reach) * np.exp(-dy / 3.0) * (0.55 + 0.45 * min(1.0, F['mw'] / 4.0)))
     ex, ew = L['entry']
     fy = np.array([G['foot'][min(N - 1, max(0, int(v)))] for v in XC[0]])[None, :]
-    g = np.maximum(g, 0.75 * np.exp(-np.clip(np.abs(XC - ex) - ew * 0.6, 0, None) / 4.0)
-                   * np.exp(-np.clip(fy - YC, 0, None) / 2.6))
+    g = np.maximum(g, 0.7 * np.exp(-np.clip(np.abs(XC - ex) - ew * 0.5, 0, None) / 3.5)
+                   * np.exp(-np.clip(fy - YC, 0, None) / 2.2))
     return g
 
 
@@ -283,33 +315,36 @@ def still(L):
     v = np.clip((YC - edge) / np.maximum(1.0, foot - edge), 0, 1)
     rope = np.sin((XX * 0.9 + 2.2 * np.sin(YY * 0.8 + XX * 0.21)) * 1.25)
     fs = 1.6 - 0.8 * v + np.where(rope > 0.7, 1.5, 0) + 0.8 * (vn(XX * 0.6, YY * 1.4, 2.0, 32) - 0.5)
-    fs = np.where(np.abs(YC - edge) < 0.9, 4.2, fs)                   # the glossy lip of the shelf
+    lipn = vn(XX, np.zeros_like(XX), 2.4, 33)
+    lip = (np.abs(YC - edge) < 0.9) & (lipn > 0.42)
+    fs = np.where(lip, 3.2 + 1.6 * lipn, fs)                           # the glossy lip, broken where it crumbles
     rock = np.where(G['face'], fs, rs)
     rc = ramp('hi_lava_rock', q4(rock))
     haze = 0.5 * (1 - depth) ** 1.5 * ~G['face']
     rc = mixa(rc, np.array(rgb('#4A3260')), haze)
-    sheen = np.where(G['shelf'] & (ripple > 0.75), 0.25 * depth, 0) + np.where(np.abs(YC - edge) < 0.9, 0.3, 0)
+    sheen = np.where(G['shelf'] & (ripple > 0.75), 0.25 * depth, 0) + np.where(lip, 0.3, 0)
     warm = np.exp(-np.abs(XC - L['entry'][0]) / 18.0)               # rose near the lava, the sky's lilac far off
-    gloss = mixa(np.array(rgb('#9A6496')) * np.ones((N, N, 1)), np.array(rgb('#E0785A')), 0.35 + 0.65 * warm)
-    rc = mixa(rc, gloss, np.clip(sheen * 1.4, 0, 0.6))
+    gloss = mixa(np.array(rgb('#9A6496')) * np.ones((N, N, 1)), np.array(rgb('#E0785A')),
+                 np.where(lip, 0.15 * warm, 0.35 + 0.65 * warm))         # the lip stays rose, so no orange line forms
+    rc = mixa(rc, gloss, np.clip(np.where(lip, sheen * 0.8, sheen * 1.4), 0, 0.6))
     glow = fall_glow(L, G)
     _STILL[('glow', key)] = glow
-    lipg = np.where(np.abs(YC - edge) < 0.9, 0.35, 1.0)                # the lip keeps its own gloss, so no bar forms
-    rc = mixa(rc, ramp('hi_lava_flow', 2.6 + 3.0 * glow), np.clip(0.8 * glow ** 1.2 * lipg, 0, 0.8))
+    tex = np.clip((rock - 0.5) / 3.5, 0, 1)                           # the rock's own folds show through the glow
+    lit = np.clip(glow * (0.12 + 0.6 * ss((tex - 0.4) / 0.3)), 0, 0.6)   # mostly on the folds that face it
+    lit = np.where(np.abs(YC - edge) < 1.2, 0.25 * lit, lit)
+    rc = mixa(rc, ramp('hi_lava_flow', 2.4 + 3.2 * glow * (0.6 + 0.5 * tex)), lit)
     img = np.where(G['rock'][..., None], rc, img)
 
-    # a thin seam of lava breaking out along the shelf's lip, broken into short lengths, feeding the falls
-    xs = [f[0] for f in L['falls']]
-    for x in range(N):
-        if not G['has'][x] or not (min(xs) - 7 <= x <= max(xs) + 9):
-            continue
-        near = min(abs(x + 0.5 - fx) - w / 2 for fx, w, *_ in L['falls'])
-        n = float(vn(np.array(x * 1.0), np.array(5.0), 2.2, 43))
-        if near > -0.4 and (n < 0.62 or near > 6):
-            continue
-        y = int(G['edge'][x] - 0.5)
-        st = 6.4 if near <= -0.4 else 5.0 - 0.4 * near + 2.0 * (n - 0.62)
-        img[y, x] = mixa(img[y, x], ramp('hi_lava_flow', round(max(2.5, st) * 4) / 4), 0.9)
+    # where each fall begins, a short ragged tongue of lava on the shelf behind the lip, off to one side of it
+    for F in L['falls']:
+        top, _ = fall_span(F, G)
+        y = int(math.floor(top)) - 1
+        side = 1 if F['seed'] % 2 else -1
+        x0 = F['x'] + side * 0.4
+        for x in range(int(x0 - F['tw'] * 0.35), int(x0 + F['tw'] * 0.35) + 1):
+            if 0 <= x < N and 0 <= y < N and G['shelf'][y, x]:
+                st = 7.0 - 1.4 * abs(x + 0.5 - x0) / max(0.8, F['tw'] * 0.35)
+                img[y, x] = mixa(img[y, x], ramp('hi_lava_flow', round(st * 4) / 4), 0.9)
     _STILL[key] = img
     return img
 
@@ -397,15 +432,34 @@ def plume(L, P):
 
 # ---- the moving parts below the plume
 
+# dark crust riding down each fall: (fall, share across from the heart, phase along it)
+CRUST = [(1, 0.3, 0.1), (2, -0.25, 0.35), (2, 0.35, 0.8), (0, 0.0, 0.55)]
+
+
 def lava(L, P, img):
-    """The falls: bright bands sliding down, two band-lengths a loop, each fall at its own phase."""
+    """The falls: bright bands sliding down, two band-lengths a loop, each fall at its own phase, and a few flecks of
+    dark crust carried down twice a loop."""
     G = geo(L)
-    cover, core, along = fall_cover(L, G)
+    if ('falls', id(L)) not in _STILL:
+        _STILL[('falls', id(L))] = fall_cover(L, G)
+    cover, core, along, which = _STILL[('falls', id(L))]
     ph = np.zeros((N, N))
-    for fx, w, p, _, _ in L['falls']:
-        ph = np.where(np.abs(XC - fx) < w, p, ph)
+    for i, F in enumerate(L['falls']):
+        ph = np.where(which == i, F['ph'], ph)
     band = 0.5 + 0.5 * np.cos(2 * np.pi * (YY / 4.0 - 2.0 * P / POSES + ph / 4.0))
-    st = 3.4 + 8.0 * core ** 0.7 + 1.1 * (band - 0.5) * core - 0.8 * along
+    st = 3.8 + 8.4 * core ** 0.5 + 0.7 * (band - 0.5) * core - 0.6 * along
+    for i, off, p0 in CRUST:
+        if i >= len(L['falls']):
+            continue
+        F = L['falls'][i]
+        top, bot = fall_span(F, G)
+        t = (p0 + 2.0 * P / POSES) % 1.0
+        y = top + 0.5 + t * (bot - top - 1.5)
+        _, cx, w = stream(F, G, y)
+        x = cx + off * w / 2
+        env = math.sin(math.pi * t) ** 0.7
+        dk = np.exp(-((XC - x) / 0.6) ** 2 - ((YC - y) / 0.7) ** 2) * env * (which == i)
+        st = st - 3.0 * dk
     col = ramp('hi_lava_flow', q4(st))
     return mixa(img, col, cover)
 
