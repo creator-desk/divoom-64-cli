@@ -1,17 +1,20 @@
 """wood-bison: Wood Bison, a design of the Yukon series.
 
 The picture. Dusk at thirty below in late winter, on the snowy verge of the Alaska Highway. A small herd of wood bison,
-five grown animals and a calf, stands and grazes in a wide snowy meadow between the plowed road and a frozen river. Each
-bison is small and whole, seen side on: a dark brown animal with a high shaggy hump over the shoulders and its big head
-carried low in front, the front half shaggy and a tawny brown lighter than the slim dark hindquarters, thin legs, a short
-tail, one pixel of horn, and frost lying white along the hump and the beard, rimmed pink where the low sun catches it.
-Where they have swept the snow aside with their heads to graze, dark cleared patches of dry sedge show, and each animal
-throws a long blue shadow across the snow away from the sun. Beyond them the river lies frozen, pale blue-lilac ice
-streaked with blown snow and crossed by a crack, its banks broken by drifts. On the far bank stands a dark fringe of
-spruce, and behind it low rounded hills with forest on their flanks, lit pink on their sunward sides. The sun has just
-gone down behind the hills on the left; its rose and gold linger low on that side, and the sky rises through violet to
-the deep blue of the polar twilight. Tall snow-laden spruces frame the meadow at both edges. In the foreground the plowed
-road runs along the bottom behind a low snowbank. No signs, lettering or people.
+five grown animals and a calf, stands and grazes in a wide snowy meadow between the plowed road and a frozen river,
+spread in depth and unevenly: one large near the viewer, one in the middle ground on the left, a cow with her calf
+close by in the middle, and two small ones far off by the river, one standing apart on the right. Each bison is whole
+and seen side on: a high hump right over the front legs, peaking well above the big dark bearded head that hangs low
+and forward; a tawny shaggy cape over the hump and shoulders, against near-black slim hindquarters and rump; thin dark
+legs in two pairs with a gap under the belly; a short tail tuft; one pixel of horn; and frost only along the top of
+the hump, rimmed pink where the low sun catches it. Where they have swept the snow aside with their heads to graze,
+dark cleared patches of dry sedge show, and each animal throws a long blue shadow across the snow away from the sun.
+Beyond them the river lies frozen, blue ice streaked with blown snow and crossed by a crack, its banks broken by drifts.
+On the far bank stands a dark fringe of spruce, and behind it low rolling hills with forest on their flanks, lit pink on
+their sunward sides. The sun has just gone down behind the hills on the left; its rose and gold linger low on that side,
+and the sky rises through violet to the blue of the polar twilight. At both edges stands a narrow, irregular black
+spruce, different left and right: a ragged tip, short drooping boughs of unlike length with snow lying on them. In the
+foreground the plowed road runs along the bottom behind a low snowbank. No signs, lettering or people.
 
 Something alive. One bison swings its head side to side, sweeping snow aside in little spurts, and lowers it again to
 graze; its cleared patch grows as it sweeps and fine snow sifts back into it later. Its breath and its neighbours' rise
@@ -22,10 +25,10 @@ pink light deepens on the snow and the hills and eases back.
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the herd grazing quietly, the last of a breath fading. The
 sweeper lifts its head and sweeps (SWEEP), the calf trots to its mother (TROT), breaths puff in turn (PUFFS), the light
-deepens and eases (GLOW_RISE, GLOW_FALL), the calf wanders back (WANDER) and the snow sifts back into the sweeper's patch
-(REFILL). Then everything is as in frame 0. The animals are fixed hand-drawn sprites (BISON, CALF), mirrored for
-direction and never rotated; each moves only on the beat's two changing frames and holds every sweep pose for two poses.
-No eye is drawn.
+deepens and eases (GLOW_RISE, GLOW_FALL), the calf wanders back (WANDER) and the snow sifts back into the
+sweeper's patch (REFILL). Then everything is as in frame 0. The animals are fixed hand-drawn sprites in three sizes
+for depth (BISON) and a calf (CALF), mirrored for direction and never rotated; each moves only on the beat's two
+changing frames and holds every sweep pose for two poses. No eye is drawn.
 
 How it is drawn. Every material is a ramp: the Yukon series' shared ramps and warm_snow() (copied from aurora_tent.py),
 and this design's yk_bison_hide (the coat, near-black brown to tawny), yk_bison_sedge (dry sedge in the cleared
@@ -139,7 +142,7 @@ TROT = (8, 15)                                # the calf trots to its mother, on
 WANDER = (22, 31)                             # and wanders back grazing, a pixel every few poses
 REFILL = (20, 31)                             # fine snow sifts back into the sweeper's patch
 # breaths: (which bison, the pose it starts); each rises and fades over PUFF_LIFE poses
-PUFFS = [(1, 26), (3, 4), (0, 9), (2, 14), (1, 19)]
+PUFFS = [(1, 26), (3, 4), (2, 9), (0, 14), (1, 19)]
 PUFF_LIFE = 8
 
 
@@ -284,34 +287,44 @@ def far_bank(im, art):
             put(im, x, y, mix(ramp('yk_spruce', 1.4 + 0.6 * noise(x, y, 207)), sky_colour(34), 0.15), 0.85)
 
 
-def tall_spruce(im, cx, foot, height, seed, flip=False):
-    """A near snow-heavy spruce at the panel's edge: a bare-tipped spire and five or six tiers, each a rounded
-    cushion of snow over two ragged rows of dark needles, the snow lit pink on the sunward side."""
+def tall_spruce(im, cx, foot, height, seed, reach=3.2, lean=0.0):
+    """A near boreal black spruce at the panel's edge: narrow and irregular, a 1 px trunk with short boughs of unlike
+    length on each side that start at their own rows and droop at their tips, snow lying in clumps on the boughs'
+    tops (pink where the low sun reaches the left side), and a ragged tip with a small club of cones near the top."""
+    rnd = random.Random(seed)
     top = foot - height
-    tiers = 6
-    for y in range(int(top), int(foot) + 1):
-        t = max(0.0, (y - top) / height)
-        tier = min(tiers - 1, int(t * tiers))
-        tt = t * tiers - tier                                       # 0 at a tier's top, 1 at its foot
-        w = (0.5 + 5.2 * t ** 0.9) * (0.45 + 0.55 * tt) * (0.8 + 0.4 * noise(tier, seed, 61))
-        for x in range(int(cx - w - 1), int(cx + w + 2)):
-            a = max(0.0, min(1.0, w + 0.5 - abs(x + 0.5 - cx)))
-            if a <= 0.05:
-                continue
-            u = (x + 0.5 - cx) / max(0.6, w)                        # -1 left edge .. 1 right edge
-            c = ramp('yk_spruce', 1.6 + 0.8 * (noise(x, y, seed) - 0.5) + 0.6 * tt)
-            cushion = tt < 0.32 + 0.2 * (1 - abs(u)) - 0.25 * noise(x, tier, seed + 5)
-            if cushion and t > 0.06:
-                lit = smoothstep((-u + 0.2) / 1.2)
-                c = mix(ramp('yk_snow', 3.3 + 0.9 * (1 - tt)), warm_snow(0.4 + 0.2 * lit), 0.7 * lit)
-            put(im, x, y, c, a)
-    for y in range(int(top) - 1, int(top) + 2):                     # the bare tip
-        put(im, int(cx), y, ramp('yk_spruce', 2.2), 0.9)
+    for y in range(int(top), int(foot) + 1):                        # the trunk
+        put(im, int(round(cx + lean * (foot - y) / height)), y, ramp('yk_spruce', 1.2), 1.0)
+    boughs = []
+    y = top + 2.5
+    while y < foot - 1:
+        t = (y - top) / height
+        for side in (-1, 1):
+            length = (0.6 + reach * t ** 0.8) * rnd.uniform(0.45, 1.15)
+            if rnd.random() < 0.18:
+                length *= 0.4                                        # a broken or short bough
+            boughs.append((y + rnd.uniform(-0.6, 0.6), side, length))
+        y += rnd.uniform(1.1, 2.1)
+    for by, side, length in boughs:
+        x0 = cx + lean * (foot - by) / height
+        steps = max(1, int(round(length)))
+        for i in range(1, steps + 1):
+            x = int(round(x0 + side * i))
+            yy = int(round(by + 0.35 * i * i / max(1.0, length)))     # the tip droops
+            put(im, x, yy, ramp('yk_spruce', 1.4 + 0.8 * rnd.random()), 1.0)
+            put(im, x, yy + 1, ramp('yk_spruce', 1.0 + 0.6 * rnd.random()), 0.7 if i < steps else 0.0)
+            if rnd.random() < 0.62:                                  # snow lying on the bough
+                lit = 1.0 if side < 0 else 0.25
+                c = mix(ramp('yk_snow', 3.4 + 1.2 * rnd.random()), warm_snow(0.35 + 0.25 * lit), 0.75 * lit)
+                put(im, x, yy - 1, c, 0.9)
+    tx = int(round(cx + lean))                                       # the ragged tip and its little club
+    for dy, dx in ((0, 0), (1, 0), (2, 0), (2, -1 if seed % 2 else 1), (3, 0), (4, 1 if seed % 2 else -1)):
+        put(im, tx + dx, int(top) - 2 + dy, ramp('yk_spruce', 1.6), 1.0)
 
 
 def side_trees(im, art):
-    tall_spruce(im, 2.5, 42.5, 37 if art else 36, 301)
-    tall_spruce(im, 61.5, 43.0, 38 if art else 37, 303)
+    tall_spruce(im, 3.0, 42.5, 37 if art else 36, 301, reach=4.6, lean=-0.6)
+    tall_spruce(im, 60.5, 43.0, 34 if art else 33, 306, reach=3.8, lean=0.5)
 
 
 # ---- the frozen river
@@ -351,7 +364,7 @@ def river(im, art, g):
 
 # ---- the meadow, the snowbank and the road
 
-ROAD = 59.6
+ROAD = 60.8
 
 
 def road_top(x):
@@ -404,42 +417,85 @@ def road(im, art, g):
 
 # ---- the bison: small, whole, side on; facing left here, mirrored for the others
 
-# K head (near black), S the shaggy cape over hump and shoulders, s its shade, D the slim dark hindquarters, B beard,
-# h horn, L near leg, l far leg, T tail. Each pose is 13 columns wide (the first only for the head's reach) and 8
-# rows, hooves on the last row. Frost is laid by rule along the whole top line, so the hump stays one smooth arc.
+# K head (near black), S the tawny shaggy cape over hump and shoulders, s its shade, D the slim dark hindquarters,
+# B beard, h horn, L near leg, l far leg, T tail and its tuft. Three sizes for depth: 'near' (15 columns, 10 rows),
+# 'mid' (13 x 8) and 'far' (9 x 6), hooves on the last row. The hump peaks right over the front legs, well above the
+# head; the legs stand in two pairs with a gap under the belly. Frost is laid by rule along the hump's top only.
 BISON = {
-    'graze': [".....SSS.....",
-              "....SSSSSD...",
-              "....SSSSSDDD.",
-              "..hSSSSSSDDDD",
-              "..KKSSSSSDDDD",
-              ".KKKsSSsDDDDT",
-              ".KKBsLl..DLl.",
-              ".K...Ll...Ll."],
-    'up':    [".....SSS.....",
-              "....SSSSSD...",
-              "..h.SSSSSDDD.",
-              ".KKKSSSSSDDDD",
-              ".KKKSSSSSDDDD",
-              "..BBsSSsDDDDT",
-              "..B.sLl..DLl.",
-              ".....Ll...Ll."],
-    'left':  [".....SSS.....",
-              "....SSSSSD...",
-              "....SSSSSDDD.",
-              "....SSSSSDDDD",
-              "..h.SSSSSDDDD",
-              "..KKsSSsDDDDT",
-              ".KKBsLl..DLl.",
-              "KKK..Ll...Ll."],
-    'back':  [".....SSS.....",
-              "....SSSSSD...",
-              "....SSSSSDDD.",
-              "....SSSSSDDDD",
-              "....SSSSSDDDD",
-              "...hsSSsDDDDT",
-              "...KKLl..DLl.",
-              "...KKLl...Ll."],
+    'near': {
+        'graze': [".....SSS.......",
+                  "....SSSSSS.....",
+                  "...SSSSSSSDD...",
+                  "..hSSSSSSSDDDD.",
+                  "..KKSSSSSSDDDDD",
+                  ".KKKKSSSsDDDDDT",
+                  ".KKKKsSss.Ll..T",
+                  ".KKKBss.s.Ll...",
+                  ".KKBB.Ll..Ll...",
+                  ".KK...Ll..Ll..."],
+        'up':    [".....SSS.......",
+                  "....SSSSSS.....",
+                  "...SSSSSSSDD...",
+                  ".hKSSSSSSSDDDD.",
+                  "KKKKSSSSSSDDDDD",
+                  "KKKKKSSSsDDDDDT",
+                  ".KKBBsSss.Ll..T",
+                  "..BB.ss.s.Ll...",
+                  "......Ll..Ll...",
+                  "......Ll..Ll..."],
+        'left':  [".....SSS.......",
+                  "....SSSSSS.....",
+                  "...SSSSSSSDD...",
+                  "...SSSSSSSDDDD.",
+                  "..hSSSSSSSDDDDD",
+                  "..KKKSSSsDDDDDT",
+                  ".KKKKsSss.Ll..T",
+                  "KKKKBss.s.Ll...",
+                  "KKKB..Ll..Ll...",
+                  "KK....Ll..Ll..."],
+        'back':  [".....SSS.......",
+                  "....SSSSSS.....",
+                  "...SSSSSSSDD...",
+                  "...SSSSSSSDDDD.",
+                  "...SSSSSSSDDDDD",
+                  "...hSSSSsDDDDDT",
+                  "...KKsSss.Ll..T",
+                  "...KKKs.s.Ll...",
+                  "...KKBLl..Ll...",
+                  "....KBLl..Ll..."],
+    },
+    'mid': {
+        'graze': ["....SSS......",
+                  "...SSSSSS....",
+                  "..hSSSSSSDDD.",
+                  "..KKSSSSDDDDD",
+                  ".KKKKsSsDDDDT",
+                  ".KKKBss..Ll.T",
+                  ".KKB.Ll..Ll..",
+                  ".K...Ll..Ll.."],
+        'up':    ["....SSS......",
+                  "...SSSSSS....",
+                  ".hKSSSSSSDDD.",
+                  "KKKKSSSSDDDDD",
+                  "KKKBsSsSDDDDT",
+                  ".BB.ss...Ll.T",
+                  ".....Ll..Ll..",
+                  ".....Ll..Ll.."],
+    },
+    'far': {
+        'graze': ["..SS.....",
+                  ".SSSSD...",
+                  "hSSSSDDD.",
+                  "KKSSsDDDT",
+                  "KK.Ll.Ll.",
+                  "K..Ll.Ll."],
+        'up':    ["..SS.....",
+                  "hSSSSD...",
+                  "KKSSSDDD.",
+                  "KBSSsDDDT",
+                  ".B.Ll.Ll.",
+                  "...Ll.Ll."],
+    },
 }
 # the calf: smaller, a low hump, a lighter tawny coat; graze, stand and two trot phases
 CALF = {
@@ -468,8 +524,8 @@ CALF = {
               "...lL.lL",
               "...l.L.L"],
 }
-HIDE = {'K': 0.7, 'S': 5.0, 's': 3.7, 'D': 1.5, 'B': 1.0, 'L': 0.6, 'l': 1.4, 'T': 0.9,
-        'C': 5.4, 'c': 4.2, 'k': 2.6}
+HIDE = {'K': 0.4, 'S': 7.7, 's': 6.0, 'D': 1.6, 'B': 1.4, 'L': 0.4, 'l': 1.2, 'T': 0.9,
+        'C': 8.2, 'c': 6.6, 'k': 4.4}
 HORN = '#4E4458'
 
 
@@ -498,13 +554,9 @@ def sprite_pixels(rows, x0, foot, flip, g):
             open_up = (i, j - 1) not in cells
             open_left = (i - 1, j) not in cells
             if ch in 'SC' and open_up:
-                c = mix(ramp('yk_bison_hide', s + 0.8), frost, 0.9)            # frost along the back
-            elif ch == 'D' and open_up:
-                c = mix(ramp('yk_bison_hide', s + 1.6), frost, 0.45)           # frost on the rump
-            elif ch == 'B':
-                c = mix(ramp('yk_bison_hide', s), frost, 0.55)                 # frost in the beard
-            elif ch in 'SsCcDKk' and open_left:
-                c = ramp('yk_bison_hide', s + 1.0 + 0.3 * g)                    # the low sun's edge
+                c = mix(ramp('yk_bison_hide', s), frost, 0.8)                  # frost along the hump's top
+            elif ch in 'SsCc' and open_left:
+                c = ramp('yk_bison_hide', min(10.0, s + 0.9 + 0.3 * g))         # the low sun's edge
             else:
                 c = ramp('yk_bison_hide', s)
         out[(x, y)] = c
@@ -512,10 +564,14 @@ def sprite_pixels(rows, x0, foot, flip, g):
 
 
 # the herd: (left column, the row its hooves stand on, mirrored to face right)
-HERD = [(10, 45, True), (27, 43, False), (42, 46, True), (15, 54, False), (33, 55, False)]
+# A herd in depth: two small ones far off by the river (one apart on the right), one in the middle ground on the
+# left, the mother in the middle with her calf, and the sweeper near and largest. (left column, hoof row, faces right,
+# size, its head when not sweeping)
+HERD = [(47, 44, False, 'far', 'graze'), (25, 42, True, 'far', 'up'), (5, 48, True, 'mid', 'graze'),
+        (16, 57, False, 'near', 'graze'), (33, 51, False, 'mid', 'graze')]
 SWEEPER, MOTHER = 3, 4
-CALF_START = (54, 56)                          # the calf's left column and hoof row at frame 0, grazing apart
-CALF_END_X = 47                                # beside its mother
+CALF_START = (54, 52)                          # the calf's left column and hoof row at frame 0, grazing apart
+CALF_END_X = 46                                # close beside its mother
 
 
 def calf_state(p):
@@ -540,14 +596,22 @@ def calf_state(p):
 def head_pose(j, p):
     if j == SWEEPER:
         return SWEEP.get(p, 'graze')
-    return ('graze', 'up', 'graze', 'graze', 'graze')[j]
+    return HERD[j][4]
+
+
+def rows_of(j, p):
+    return BISON[HERD[j][3]][head_pose(j, p)]
+
+
+def bison_pixels(j, p, g):
+    x0, foot, flip = HERD[j][:3]
+    return sprite_pixels(rows_of(j, p), x0, foot, flip, g)
 
 
 def nose(j, p):
     """Where bison j's muzzle is at pose p: (x, y)."""
-    x0, foot, flip = HERD[j]
-    pose = head_pose(j, p)
-    rows = BISON[pose]
+    x0, foot, flip = HERD[j][:3]
+    rows = rows_of(j, p)
     best = None
     for jj, row in enumerate(rows):
         for i, ch in enumerate(row):
@@ -632,7 +696,7 @@ def breath(im, p, g):
         if age >= PUFF_LIFE:
             continue
         nx, ny = nose(j, start % BEATS)
-        _, _, flip = HERD[j]
+        flip = HERD[j][2]
         dirx = 1 if flip else -1
         cx = nx + dirx * (0.4 + 0.3 * age)
         cy = ny - 0.8 - 0.75 * age
@@ -663,8 +727,8 @@ def busy():
     if not _BUSY:
         for p in range(BEATS):
             pix = set()
-            for j, (x0, foot, flip) in enumerate(HERD):
-                pix |= set(sprite_pixels(BISON[head_pose(j, p)], x0, foot, flip, 0.0))
+            for j in range(len(HERD)):
+                pix |= set(bison_pixels(j, p, 0.0))
             cx, cpose = calf_state(p)
             pix |= set(sprite_pixels(CALF[cpose], cx, CALF_START[1], False, 0.0))
             im = np.zeros((N, N, 3))
@@ -716,7 +780,7 @@ def backdrop(art):
         side_trees(im, art)
         for j, sd in ((0, 951), (2, 952), (4, 953)):     # old feeding craters at the grazers' muzzles
             nx, ny = nose(j, 0)
-            patch(im, nx, ny, 1.4, sd)
+            patch(im, nx, ny, 1.0 if HERD[j][3] == 'mid' else 0.7, sd)
         pair.append(im)
     w = np.ones((N, N))
     if not art:
@@ -738,8 +802,8 @@ def frame_at(p, art):
     nx, ny = nose(SWEEPER, 0)
     patch(im, nx, ny, sweeper_patch(p), 954)
     animals = []
-    for j, (x0, foot, flip) in enumerate(HERD):
-        animals.append(sprite_pixels(BISON[head_pose(j, p)], x0, foot, flip, g))
+    for j in range(len(HERD)):
+        animals.append(bison_pixels(j, p, g))
     cx, cpose = calf_state(p)
     animals.append(sprite_pixels(CALF[cpose], cx, CALF_START[1], False, g))
     for pix in animals:
