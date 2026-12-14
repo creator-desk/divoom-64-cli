@@ -3,14 +3,16 @@
 The picture. Late winter at Miles Canyon on the Yukon River, near Whitehorse, at the low sun of a short day. We
 look up the canyon from three quarters of the way up its walls: a deep, narrow gash of dark columnar basalt runs
 away from us and bends right to a far end wall, where the rock and the sky behind it glow pink with the low sun.
-Each wall is a run of crag masses of upright hexagonal columns, broken and stepped, in rust-brown, purple-grey and
-charcoal: the left wall catches the low sun on its upper crags, the right one stands in blue shade. Snow lies on
-the crags' tops, on the ledges and along each rim's edge, with a few icicles under it. At the foot the river runs
-fast and open, a vivid jade-green ribbon with paler riffles and darker pools, between shelves of snowy white and
-blue ice along both banks. Spruce and a bare birch stand on the near rims at the panel's sides, small spruce along
-the far rims. High across the canyon a slender suspension footbridge hangs between two plain posts against the
-walls: a snowy timber deck that sags gently, and one cable that rests on the posts' tops and sags further. No
-crossbar and no hangers, so nothing on it makes a cross.
+Each wall is a heap of big irregular crag masses of basalt in three or four tones, lit faces warm rust and rose
+from the low sun, shaded faces deep violet-grey, dark cracks between them and a few vertical fractures of unlike
+length inside each: the left wall faces the low sun, the right one stands in shade. Thick caps of snow lie on the
+level crag tops at different heights and along each rim's edge, with icicles under it in two places. At the foot
+the river runs fast and open, jade-green and deepest in its middle, paler toward the banks, with pale riffles and
+thin white water lines, the lit wall's rust wavering in it, between thick white and blue ice shelves that overhang
+the water; it narrows and bends into the distance. Dark spruce line the rims, with a bare birch on each near rim.
+High across the canyon a light suspension footbridge hangs between two plain posts: a thin dark deck, two cables
+sagging above it from the posts' tops, and short hanger ticks below the cables. No crossbar, and no hanger crosses
+a cable.
 
 Something alive. The river's riffles run toward us; ice pans drift down it from the far bend, growing as they come
 and turning slowly; frost smoke rises off the open water in the cold and drifts; a tiny walker in a red parka
@@ -28,10 +30,10 @@ same shape a third of the way apart, so the pans at the loop's end stand where t
 
 How it is drawn. The canyon is a corridor in perspective, in units of the eye's height above the water: each
 pixel's ray is walked up the canyon from near to far (`geometry`) until it meets a wall, the water or the far end
-wall, so each wall pixel knows its depth, its height and whether it is a wall's side, a ledge's top or a crag's end
-facing us. The walls are made of crag masses along their depth (each its own jut, rim height, material and tone);
-their columns lie at steady steps of the log of depth (wide near, narrow far, a smooth tone where they would be
-under a pixel), grouped in staggered blocky crags. The water is a riffle pattern in the river's own depth and
+wall, so each wall pixel knows its depth and height. The walls' outlines come from masses along their depth (each
+its own jut and rim height); inside them the crags (after montmorency_falls.py) are cells around seeds laid along
+each wall's depth and height, large near and small far, each pixel belonging to its nearest seed in a noise-warped
+panel space, with snow only on a crag's level top. The water is a riffle pattern in the river's own depth and
 width, moving toward us; the ice pans are small broken sheets laid flat on that plane, drawn as polygons, white on
 top with a blue edge toward us. The frost smoke is the kit's veil, each pixel thickening and thinning once a loop.
 The walker and the raven are fixed hand-drawn sprites, never rotated.
@@ -164,7 +166,7 @@ SETBACK = 0.02       # how far the upper colonnade stands back from the lower
 
 def ctr(c):
     """The canyon's middle across, at depth c: straight near us, bending right toward the far end."""
-    return 0.035 * max(0.0, c - 0.8) ** 2
+    return 0.05 * max(0.0, c - 0.6) ** 2 - 0.05 * max(0.0, 1.6 - c) ** 2
 
 
 def layout(art):
@@ -294,9 +296,9 @@ def geometry(L):
 def sky_stops(art):
     t = lambda s: ramp('yk_twilight', s)
     if art:
-        return [(0, t(4.3)), (8, t(4.8)), (16, t(5.3)), (21, t(5.7)), (25, t(6.1)), (28, t(6.8)), (30, t(7.4)),
+        return [(0, t(5.3)), (8, t(5.7)), (16, t(6.0)), (21, t(6.3)), (25, t(6.1)), (28, t(6.8)), (30, t(7.4)),
                 (63, t(7.4))]
-    return [(0, t(4.2)), (8, t(4.6)), (16, t(4.9)), (22, t(5.2)), (25, t(5.45)), (28, t(6.0)), (31, t(6.6)),
+    return [(0, t(5.1)), (8, t(5.35)), (16, t(5.55)), (22, t(5.7)), (25, t(5.85)), (28, t(6.0)), (31, t(6.6)),
             (34, t(7.2)), (36, t(7.8)), (63, t(7.8))]
 
 
@@ -410,13 +412,13 @@ def trees(im, L):
     stands = []
     for side in (-1, 1):
         d = DFAR + 1.0
-        while d < 44:
+        while d < 60:
             foot, w = rim_row(L, side, d)
-            X = w + 0.06 + 0.25 * rnd.random()
+            X = w + 0.02 + 0.14 * rnd.random()
             x = VX + side * X * d
             h = (0.16 + 0.12 * rnd.random()) * d * (0.5 + vnoise(d, side, 3.0, 91))
             stands.append((d, x, foot + 0.04 * d, h, rnd.randint(0, 999)))
-            d *= 1.05 + 0.08 * rnd.random()
+            d *= 1.025 + 0.04 * rnd.random()
     for d, x, foot, h, sd in sorted(stands, key=lambda t: t[0]):
         if not (-3 <= x <= 66):
             continue
@@ -438,95 +440,155 @@ def trees(im, L):
     tall_spruce(im, 61.5, rf + 3, rf + 1, 4.0, 3, lit_side=-1)
 
 
-# ---- the walls of columnar basalt
+# ---- the walls: crag masses of basalt (after montmorency_falls.py)
 
-def wall_colour(L, x, y, side, d, X, Y, face, glow):
-    """A pixel of a canyon wall: blocky crags of upright columns, snow on many crags' tops and on the ledges. The low
-    sun up the canyon lights the left wall's upper parts rust and rose; the right wall stands in blue shade with its
-    upper part faintly lilac; the far end is hazed pink."""
-    w, t, y1, m = wall_at(L, side, d)
-    q0, q1, jut, rise, ledge, mat, tone, seed = m
-    h = max(0.0, min(1.0, (t - Y) / t))                     # 0 at the rim, 1 at the water
-    far = 1 - smoothstep((d - DFAR) / 24.0)
-    sun = smoothstep((0.85 - h) / 0.6) if side < 0 else 0.5 * smoothstep((0.55 - h) / 0.5)
-    haze = lambda c: mix(c, ramp('yk_miles_haze', 3.2 + 1.2 * sun + glow * sun), 0.5 * far)
-    snow = lambda k: warm_snow(0.3 + 0.4 * sun + 0.1 * k) if side < 0 else ramp('yk_snow', 4.6 + 0.6 * k)
-    if face == 1:                                           # the top of a ledge: snow in drifts, dark rock between
-        if vnoise(x * 0.8, y, 2.0, seed + 11) < 0.3:
-            return haze(ramp('yk_miles_basalt', 1.2))
-        return haze(snow(noise(x, y, 3)))
-    q = QK * math.log(d)
-    if face == 2:                                           # an end facing us
-        qq = abs(X) * d * 0.45
+_CRAGS = {}
+
+
+def crags(L):
+    """The crag masses of both walls: seeds laid along each wall's depth and height, so they are large near and small
+    far, and each wall pixel belongs to its nearest seed (measured in a noise-warped panel space). Returns the cell
+    map (N x N, -1 off the walls) and the seeds: (x, y, side, d, material, tone, snowy, seed, fractures)."""
+    if L['art'] in _CRAGS:
+        return _CRAGS[L['art']]
+    kind, D = geometry(L)[:2]
+    hz = L['hz']
+    rnd = random.Random(700)
+    seeds = []
+    mats = {-1: ['rust', 'rose', 'rust', 'violet', 'rust', 'rose', 'charcoal'],
+            1: ['violet', 'charcoal', 'violet', 'rose', 'charcoal', 'violet']}
+    for side in (-1, 1):
+        q = QK * math.log(DFAR) + 0.5
+        k = 0
+        while q < 30:
+            d = math.exp(q / QK)
+            w, t, _, _ = wall_at(L, side, d)
+            tiers = 3 if d < 14 else 4
+            off = rnd.random()
+            for j in range(tiers):
+                h = (j + 0.25 + 0.5 * off + 0.3 * (rnd.random() - 0.5)) / tiers
+                Y = t * (1 - min(0.97, h))
+                x = VX + side * (w + ctr(FZ / d)) * d
+                y = hz + (1 - Y) * d
+                if -8 <= x <= N + 8 and y < N + 6:
+                    ms = mats[side]
+                    nf = rnd.randint(1, 2)
+                    fr = [(rnd.uniform(-0.45, 0.45), rnd.uniform(0.1, 0.5), rnd.uniform(0.55, 1.0))
+                          for _ in range(nf)]
+                    seeds.append((x, y, side, d, ms[(k + j) % len(ms)], rnd.uniform(-0.5, 0.5),
+                                  rnd.random() < 0.62, rnd.randint(0, 999), fr))
+                k += 1
+            q += rnd.uniform(1.6, 2.5)
+    cell = -np.ones((N, N), int)
+    sx = np.array([s[0] for s in seeds])
+    sy = np.array([s[1] for s in seeds])
+    sside = np.array([s[2] for s in seeds])
+    for y in range(N):
+        for x in range(N):
+            kk = kind[y, x]
+            if kk not in (1, 2):
+                continue
+            side = -1 if kk == 1 else 1
+            sc = max(1.0, D[y, x] / 22.0)
+            wx = 2.6 * sc * (vnoise(x, y, 4.0 * sc, 720) - 0.5)
+            wy = 2.0 * sc * (vnoise(x, y, 4.0 * sc, 721) - 0.5)
+            dd = ((x + wx - sx) / 1.0) ** 2 + ((y + wy - sy) / 1.25) ** 2
+            dd = np.where(sside == side, dd, 1e9)
+            cell[y, x] = int(np.argmin(dd))
+    _CRAGS[L['art']] = (cell, seeds)
+    return _CRAGS[L['art']]
+
+
+def wall_colour(L, x, y, glow):
+    """A wall pixel in its crag: a lit face of warm rust or rose from the low sun, a shaded face of deep violet-grey,
+    a thick cap of snow on most crags' tops, a dark crack under each crag and between some, and a few vertical
+    fractures of unlike length inside it. The left wall faces the low sun; the right one stands in shade."""
+    cell, seeds = crags(L)
+    kind, D = geometry(L)[:2]
+    i = cell[y, x]
+    sx, sy, side, sd, mat, tone, snowy, seed, fr = seeds[i]
+    d = D[y, x]
+
+    def same(xx, yy):
+        return 0 <= xx < N and 0 <= yy < N and cell[yy, xx] == i
+    dt = 0
+    while dt < 30 and same(x, y - dt - 1):
+        dt += 1
+    db = 0
+    while db < 30 and same(x, y + db + 1):
+        db += 1
+    height = dt + db + 1
+    open_above = y - dt - 1 < 0 or kind[y - dt - 1, x] == 0 or cell[y - dt - 1, x] != i
+    far = 1 - smoothstep((d - DFAR) / 26.0)
+    deep = 0.7 * smoothstep((y - L['hz'] - 2) / 24.0)              # lower in the canyon, further from the sun
+    cap = 1 if d < 16 else (2 if d < 32 else 3)
+    if side < 0:
+        snow_c = warm_snow(0.55 + 0.25 * noise(x, i, 3) - 0.2 * deep)
     else:
-        qq = q + 0.45 * (vnoise(q * 1.3, 0, 1.0, seed) - 0.5)
-    colw = w * d / QK if face == 0 else 2.2
-    crisp = smoothstep((colw - 0.8) / 1.4)
-    # the wall broken into blocky crags (cells about three columns wide and a fifth of the wall high, staggered),
-    # each crag a stack of upright columns with a lit facet, a shaded facet and a dark joint; snow lies on most crags'
-    # tops, a dark crack under them
-    QW, HW = 5.0, 0.3
-    cq = math.floor(qq / QW + 0.35 * vnoise(h * 6.0, 0, 1.0, seed + 20))
-    hh = h / HW + 0.8 * noise(cq, 21, seed)
-    ch = math.floor(hh)
-    within = hh - ch                                        # 0 at the crag's top .. 1 at its foot
-    rows_h = 1.0 / (t * d * HW)                             # one row, in crag heights
-    lean = 0.6 * (noise(cq, 9, seed) - 0.5) * (within - 0.5)
-    qc = qq + lean + 0.5 * noise(cq, ch, seed + 22)
-    ci = math.floor(qc)
-    u = qc - ci
-    if side > 0 and face == 0:
-        u = 1 - u
-    joint = u >= 0.8 and noise(ci, ch, seed + 5) > 0.3
-    crisp *= 1 - 0.4 * smoothstep((h - 0.6) / 0.4)
-    facet = (1.3 if u < 0.42 else (0.0 if u < 0.8 else (-2.0 if joint else -0.4))) * crisp * (1.5 if side > 0 else 1.0)
-    f = (q - q0) / max(1.0, q1 - q0)
-    s = tone + facet + 1.2 * (noise(cq, ch, seed + 6) - 0.5) + 0.5 * (noise(ci, ch, seed + 2) - 0.5)
-    s += 0.6 * (0.5 - f) - 0.6 * within
-    s -= 0.8 * smoothstep((h - 0.5) / 0.5)                  # darker toward the water
-    if face == 0 and 0.05 < h < 0.62 and within < 2.2 * rows_h and noise(cq, ch, seed + 23) > 0.5 \
-            and vnoise(qq * 1.5, 0, 1.0, seed + 24) > 0.3:
-        return haze(snow(noise(ci, ch, seed + 8)))             # snow on the crag's top
-    if within > 1 - 0.9 * rows_h and crisp > 0.3 and noise(cq, ch, seed + 25) > 0.5 and h < 0.6:
-        s -= 1.2                                            # the crack under it
-    if face == 2:
-        s -= 0.6
-        sun *= 0.4
+        snow_c = ramp('yk_snow', 5.6 + 0.6 * noise(x, i, 3) - 0.8 * deep)
+    haze = lambda c: mix(c, ramp('yk_miles_haze', 4.4 + 0.8 * glow), 0.55 * far)
+    def top_of(xx):
+        if not same(xx, y):
+            return None
+        yy = y
+        while same(xx, yy - 1):
+            yy -= 1
+        return yy
+    ty = y - dt
+    tl, tr = top_of(x - 1), top_of(x + 1)
+    flat = all(v is None or v == ty for v in (tl, tr))     # snow lies only where the top is level
+    if open_above and dt < cap and snowy and height > cap + 1 and flat:
+        return haze(snow_c)
+    # the crag's lit flank faces the canyon's middle and the low sun up it; its other flank is in shade
+    rel = (x + 0.5 - sx) * (-side) + 1.6 * (vnoise(x * 0.7, y * 0.3, 2.0, seed) - 0.5)
+    lit_side = rel > -0.5
+    top = dt <= (cap if snowy else 0)
+    s = 4.7 + tone - 1.0 * smoothstep(dt / max(3.0, height))
     if mat == 'rust':
-        lit = ramp('yk_miles_rust', s + 2.2 * sun)
-    elif mat == 'purple':                                   # purple-grey
-        lit = mix(ramp('yk_miles_basalt', s + 1.6 * sun), ramp('yk_miles_haze', s + 0.4 * sun), 0.35 * sun)
-    else:                                                   # charcoal
-        lit = ramp('yk_miles_basalt', s - 0.4 + 0.9 * sun)
-    shade_c = ramp('yk_miles_basalt', s - 0.3)
-    c = mix(shade_c, lit, 0.25 + 0.75 * sun) if side < 0 else mix(shade_c, ramp('yk_miles_haze', s + 0.4), sun)
-    c = mix(c, ramp('yk_twilight', 3.0), 0.3 * smoothstep((h - 0.6) / 0.4))
+        lit = ramp('yk_miles_rust', s + 2.4 - 1.4 * deep)
+    elif mat == 'rose':
+        lit = mix(ramp('yk_miles_rust', s + 2.6 - 1.4 * deep), ramp('yk_miles_haze', s + 1.6), 0.45)
+    elif mat == 'violet':
+        lit = ramp('yk_miles_haze', s + 0.6 - 1.2 * deep)
+    else:
+        lit = ramp('yk_miles_basalt', s + 1.4 - 1.0 * deep)
+    shade_c = mix(ramp('yk_miles_basalt', s + 0.2 - 0.8 * deep), ramp('yk_snow', 3.0), 0.25)
     if side > 0:
-        c = mix(c, ramp('yk_snow', 3.0 + 0.6 * facet), 0.35)    # the shaded wall lit by the sky
+        lit = mix(lit, shade_c, 0.35)
+    c = lit if lit_side else shade_c
+    if dt == 0 and open_above and not top:
+        c = mix(c, warm_snow(0.8) if side < 0 else ramp('yk_snow', 5.0), 0.45)   # a lit edge on its top
+    for off, a, b in fr:                                      # a few vertical fractures, of unlike length
+        fx = int(round(sx + off * max(3.0, d / 5.0)))
+        if x == fx and a * height <= dt <= b * height:
+            c = mix(c, ramp('yk_miles_basalt', 0.8), 0.6)
+    below = y + 1 < N and kind[y + 1, x] in (1, 2) and cell[y + 1, x] != i
+    beside = any(0 <= x + dx < N and kind[y, x + dx] in (1, 2) and cell[y, x + dx] != i for dx in (-1, 1))
+    if below or (beside and vnoise(i, y * 0.3, 1.0, 7) > 0.65):
+        c = ramp('yk_miles_basalt', 0.4)                        # the crack under or beside the crag
     return haze(c)
 
 
 def far_colour(L, x, y, X, Y, glow):
-    """The far bend's end wall, facing us: narrow columns hazed pink, its upper part lit by the low sun."""
+    """The far bend's end wall, facing us and lit pink-gold by the low sun: a few crags, snow on its top."""
     t = far_top(L)
     h = (t - Y) / t
-    q = (x + 0.5 - VX) * 0.8
-    ci = math.floor(q + 0.4 * vnoise(q, 0, 1.0, 300))
-    u = q - ci
-    s = 2.6 + (0.7 if u < 0.5 else -0.3) + 0.5 * noise(ci, 0, 301)
-    lit = smoothstep((0.85 - h) / 0.6)
-    c = mix(ramp('yk_miles_basalt', s), ramp('yk_miles_rust', s + 1.8), 0.7 * lit)
-    c = mix(c, ramp('yk_miles_haze', 3.0 + 1.4 * lit + 1.0 * glow * lit), 0.5 + 0.08 * glow)
-    if h < 0.1:
-        c = warm_snow(0.65 + 0.3 * glow)
+    n = vnoise(x * 0.6, y * 0.5, 2.0, 300)
+    lit = smoothstep((0.95 - h) / 0.7)
+    c = mix(ramp('yk_miles_haze', 3.4 + 1.2 * n), ramp('yk_window', 4.6 + 0.6 * n), 0.25 * lit)
+    c = mix(c, ramp('yk_miles_haze', 5.4 + 0.6 * glow), 0.45 * lit + 0.15 * glow)
+    if n < 0.25:
+        c = mix(c, ramp('yk_miles_basalt', 3.0), 0.4)
+    if h < 0.12:
+        c = warm_snow(0.75 + 0.25 * glow)
     return c
 
 
 def shelf_w(c, side):
     """The width of the ice shelf along a bank at depth c (eye heights), broken along its edge."""
     seed = 31 if side < 0 else 37
-    w = 0.1 + 0.09 * vnoise(c * 3.0, 0, 1.0, seed) + 0.05 * vnoise(c * 9.0, 1, 1.0, seed + 1)
-    return w * (1.15 if side < 0 else 1.0)
+    w = 0.13 + 0.12 * vnoise(c * 3.0, 0, 1.0, seed) + 0.06 * vnoise(c * 9.0, 1, 1.0, seed + 1)
+    return w * (1.1 if side < 0 else 1.0)
 
 
 def bank(L, d, side):
@@ -534,7 +596,8 @@ def bank(L, d, side):
 
 
 def floor_static(L, x, y, d, X):
-    """The canyon floor's still parts, the ice shelves along both banks: a colour, or None for open water."""
+    """The ice shelves along both banks, thick and overhanging the water: snow on top, white and blue ice along the
+    edge. A colour, or None for open water."""
     c = FZ / d
     wl, wr = bank(L, d, -1) - shelf_w(c, -1), bank(L, d, 1) - shelf_w(c, 1)
     if -wl <= X <= wr:
@@ -543,30 +606,31 @@ def floor_static(L, x, y, d, X):
     edge = (abs(X) - (wl if side < 0 else wr)) * d
     foot = (bank(L, d, side) - abs(X)) * d
     if side < 0:
-        top = warm_snow(0.25 + 0.35 * vnoise(x, y, 2.0, 80))
+        top = warm_snow(0.45 + 0.35 * vnoise(x, y, 2.0, 80))
     else:
-        top = ramp('yk_snow', 5.0 + 1.0 * vnoise(x, y, 2.0, 81))
-    if 1.5 < edge and vnoise(c * 14.0, X * 30.0, 1.0, 82) > 0.72:
-        top = mix(top, ramp('yk_ice', 4.2), 0.6)                # clear blue ice showing through the snow
+        top = ramp('yk_snow', 5.6 + 1.0 * vnoise(x, y, 2.0, 81))
+    if 2.5 < edge and vnoise(c * 14.0, X * 30.0, 1.0, 82) > 0.7:
+        top = mix(top, ramp('yk_ice', 4.4), 0.55)               # clear blue ice showing through the snow
     if foot < 1.3:
-        top = mix(top, ramp('yk_snow', 2.8), 0.65)               # blue shade at the wall's foot
-    if edge < 1.0:
-        top = mix(ramp('yk_ice', 3.4 + (0.6 if side < 0 else 0)), top, 0.3 * edge)
+        top = mix(top, ramp('yk_snow', 3.2), 0.6)               # blue shade at the wall's foot
+    thick = 1.0 + 1.2 * smoothstep((d - 12) / 16)
+    if edge < thick:
+        top = ramp('yk_ice', 4.9) if edge > thick - 0.8 else ramp('yk_ice', 3.6)   # the white lip, its blue face
     far = 1 - smoothstep((d - DFAR) / 26.0)
-    return mix(top, ramp('yk_miles_haze', 4.2), 0.45 * far)
+    return mix(top, ramp('yk_miles_haze', 4.6), 0.45 * far)
 
 
 def cornice(im, L, kind):
-    """A lip of snow along each rim's edge where the rock meets the sky, with a few short icicles under it."""
+    """A lip of snow along each rim's edge where the rock meets the sky, with icicles under it in two places."""
     for x in range(N):
         for y in range(1, N):
             if kind[y, x] in (1, 2, 4) and kind[y - 1, x] == 0:
                 side = -1 if x < VX else 1
-                put(im, x, y, warm_snow(0.75) if side < 0 else ramp('yk_snow', 5.8), 0.95)
-                if kind[min(N - 1, y + 1), x] in (1, 2) and noise(x, 0, 77) > 0.45:
-                    put(im, x, y + 1, warm_snow(0.5) if side < 0 else ramp('yk_snow', 4.6), 0.7)
+                put(im, x, y, warm_snow(0.8) if side < 0 else ramp('yk_snow', 6.0), 0.95)
+                if kind[min(N - 1, y + 1), x] in (1, 2) and noise(x, 0, 77) > 0.4:
+                    put(im, x, y + 1, warm_snow(0.6) if side < 0 else ramp('yk_snow', 5.0), 0.75)
                 break
-    for x, ln in ((4, 3), (7, 2), (13, 2), (50, 2), (57, 3), (60, 2)):
+    for x, ln in ((4, 3), (5, 2), (59, 3)):
         for y in range(1, N):
             if kind[y, x] in (1, 2) and kind[y - 1, x] == 0:
                 for j in range(ln):
@@ -578,9 +642,9 @@ def cornice(im, L, kind):
 
 def bridge_geom(L):
     if L['art']:
-        B = dict(x0=7, x1=56, top=15.0, cable_sag=6.0, deck=24.0, deck_sag=2.5)
+        B = dict(x0=7, x1=56, top=15.0, sag1=7.0, sag2=5.0, deck=25.0, deck_sag=2.0)
     else:
-        B = dict(x0=7, x1=56, top=25.0, cable_sag=5.0, deck=33.0, deck_sag=2.5)
+        B = dict(x0=7, x1=56, top=25.0, sag1=6.0, sag2=4.5, deck=34.0, deck_sag=2.0)
     # the bridge's depth: just nearer than the walls its posts stand against, so that rock nearer still hides its ends
     kind, D = geometry(L)[:2]
     row = int(B['deck']) - 2
@@ -592,48 +656,50 @@ def arch(u):
     return 1 - (2 * u - 1) ** 2
 
 
+def _sag(B, x, base, sag):
+    u = (x - B['x0']) / (B['x1'] - B['x0'])
+    return base + sag * arch(max(0.0, min(1.0, u)))
+
+
 def deck_row(B, x):
-    u = (x - B['x0']) / (B['x1'] - B['x0'])
-    return B['deck'] + B['deck_sag'] * arch(max(0.0, min(1.0, u)))
-
-
-def cable_row(B, x):
-    u = (x - B['x0']) / (B['x1'] - B['x0'])
-    return B['top'] + B['cable_sag'] * arch(max(0.0, min(1.0, u)))
+    return _sag(B, x, B['deck'], B['deck_sag'])
 
 
 def bridge_layer(L):
-    """The footbridge as colour and cover: a dark timber deck under a line of snow, sagging gently between two plain
-    posts, and one cable resting on the posts' tops and sagging further. No crossbar and no hangers, so nothing
-    crosses. Rock nearer than the bridge hides its ends."""
+    """A light suspension footbridge, seen from below and in front: a thin dark deck, two cables sagging above it from
+    the tops of two plain posts (the near cable deeper), and short hanger ticks below the cables that touch
+    neither cable. No crossbar, so nothing crosses. Rock nearer than the bridge hides its ends."""
     B = bridge_geom(L)
     kind, D, _, _, _ = geometry(L)
     out = []
+
+    def aa_line(im, yfun, colour, strength, xs):
+        for x in xs:
+            yy = yfun(x + 0.5)
+            y = int(math.floor(yy))
+            f = yy - y
+            put(im, x, y, colour, strength * (1 - f) + 0.1)
+            if f > 0.25:
+                put(im, x, y + 1, colour, strength * f)
     for ground in (0.0, 255.0):
         im = np.full((N, N, 3), ground)
         x0, x1 = B['x0'], B['x1']
-        for x in range(x0 - 4, x1 + 5):
-            yy = deck_row(B, x + 0.5)
-            y = int(math.floor(yy))
-            f = yy - y
-            snow = mix(warm_snow(0.5), ramp('yk_snow', 6.0), 0.5 * vnoise(x, 0, 2.0, 120))
-            beam = ramp('yk_wood', 1.0)
-            put(im, x, y, snow, 1 - 0.6 * f)
-            put(im, x, y + 1, mix(beam, snow, 0.0 if f > 0.4 else 0.0), 1.0)
-            if f > 0.4:
-                put(im, x, y + 2, beam, f)
-        for tx, lit in ((x0, 0.8), (x1, 2.6)):
+        dark = ramp('yk_wood', 0.6)
+        aa_line(im, lambda x: deck_row(B, x), dark, 0.95, range(x0 - 4, x1 + 5))
+        aa_line(im, lambda x: _sag(B, x, B['top'], B['sag1']), dark, 0.85, range(x0 + 1, x1 + 1))
+        aa_line(im, lambda x: _sag(B, x, B['top'], B['sag2']), ramp('yk_wood', 1.2), 0.6, range(x0 + 1, x1 + 1))
+        for x in range(x0 + 6, x1 - 4, 9):                    # hangers: short ticks hung below the lower cable
+            c2 = _sag(B, x + 0.5, B['top'], B['sag1'])
+            dk = deck_row(B, x + 0.5)
+            y = int(math.floor(c2)) + 2
+            while y < dk - 1.2 and y < c2 + 4:
+                put(im, x, y, dark, 0.4)
+                y += 1
+        for tx in (x0, x1):
             foot = int(deck_row(B, tx + 0.5)) + 1
             for y in range(int(B['top']), foot + 1):
-                put(im, tx, y, ramp('yk_wood', lit))
-            put(im, tx, int(B['top']) - 1, warm_snow(0.6))
-        for x in range(x0 + 1, x1):
-            yy = cable_row(B, x + 0.5)
-            y = int(math.floor(yy))
-            f = yy - y
-            put(im, x, y, ramp('yk_wood', 0.6), 0.85 * (1 - f) + 0.15)
-            if f > 0.3:
-                put(im, x, y + 1, ramp('yk_wood', 0.6), 0.7 * f)
+                put(im, tx, y, ramp('yk_wood', 1.0))
+            put(im, tx, int(B['top']) - 1, warm_snow(0.7))
         out.append(im)
     black, white = out
     cov = np.clip(1 - (white - black).mean(axis=2, keepdims=True) / 255.0, 0, 1)
@@ -662,8 +728,7 @@ def still(art, glow):
             for x in range(N):
                 k = kind[y, x]
                 if k in (1, 2):
-                    put(im, x, y, wall_colour(L, x, y, -1 if k == 1 else 1, D[y, x], HX[y, x], HY[y, x],
-                                              FACE[y, x], glow))
+                    put(im, x, y, wall_colour(L, x, y, glow))
                 elif k == 4:
                     put(im, x, y, far_colour(L, x, y, HX[y, x], HY[y, x], glow))
                 elif k == 3:
@@ -680,29 +745,37 @@ def still(art, glow):
 # ---- the river
 
 def water_colour(L, x, y, d, X, p, glow):
-    """Open water at depth scale d and across-place X, pose p: jade, darker in pools, paler in riffles that run toward
-    us, three of their periods a loop, with white on their crests and the far end's pink in its sheen."""
+    """Open water at depth scale d and across-place X, pose p: jade, darkest and deepest in the middle, paler toward the
+    banks; pale riffles and thin white water lines running toward us (three of their periods a loop); the lit left
+    wall's rust wavering in it along that bank; a dark line where the ice shelves overhang; the far end's pink in its
+    sheen."""
     c = FZ / d
     t = p / POSES
     wl, wr = bank(L, d, -1) - shelf_w(c, -1), bank(L, d, 1) - shelf_w(c, 1)
-    v = (X + wl) / (wl + wr)
-    rows_per = d * d / FZ                                   # rows per eye height of depth here
+    v = (X + wl) / (wl + wr)                                # 0 at the left shelf .. 1 at the right
+    el, er = (X + wl) * d, (wr - X) * d                     # pixels from each shelf's edge
+    rows_per = d * d / FZ
     detail = smoothstep((rows_per * 0.3 - 1.0) / 2.5)
     ph1 = 1.2 * vnoise(X * 14.0, 0, 1.0, 140)
     ph2 = 1.0 * vnoise(X * 26.0, 1, 1.0, 141)
     r1 = math.cos(2 * math.pi * (c / 0.32 + 3 * t + ph1))
     r2 = math.cos(2 * math.pi * (c / 0.16 + 6 * t + ph2))
     strand = vnoise(X * 24.0, 2, 1.0, 142)
-    pool = vnoise(X * 5.0, c * 2.0, 1.0, 143)
-    s = 4.8 + 1.2 * (pool - 0.5) + 0.8 * (strand - 0.5)
-    s -= 1.2 * smoothstep((0.14 - min(v, 1 - v)) / 0.14)    # shade under the shelves' edges
-    s += detail * (0.6 * r1 + 0.35 * r2) * (0.4 + 0.8 * strand)
+    mid = 1 - abs(2 * v - 1)                                # 1 in the channel's middle
+    s = 6.2 - 2.0 * mid ** 0.8 + 0.6 * (vnoise(X * 5.0, c * 2.0, 1.0, 143) - 0.5)
+    s += detail * (0.3 * r1 + 0.12 * r2) * (0.3 + 0.9 * strand)
     far = 1 - smoothstep((d - DFAR) / 16.0)
     s += 0.6 * far
     col = ramp('yk_miles_river', s)
-    if detail > 0.5 and r1 > 0.6 and strand > 0.7:
-        col = mix(col, ramp('yk_miles_river', 6.0), 0.45 * detail * smoothstep((r1 - 0.6) / 0.3))
-    return mix(col, ramp('yk_miles_haze', 4.0 + glow), (0.3 + 0.12 * glow) * far)
+    line = smoothstep((vnoise(X * 40.0, 3, 1.0, 144) - 0.72) / 0.1)       # thin white water lines along the flow
+    run = 0.5 + 0.5 * math.cos(2 * math.pi * (c / 0.9 + 3 * t + 2.0 * vnoise(X * 40.0, 4, 1.0, 145)))
+    if detail > 0.2 and line > 0 and run > 0.35:
+        col = mix(col, ramp('yk_miles_river', 6.8), 0.6 * line * detail * smoothstep((run - 0.35) / 0.3))
+    refl = smoothstep((0.38 - v) / 0.3) * (0.6 + 0.2 * r1)   # the lit left wall, wavering along its bank
+    col = mix(col, ramp('yk_miles_rust', 4.6), 0.45 * refl)
+    if min(el, er) < 1.0:
+        col = mix(col, ramp('yk_miles_river', 0.6), 0.7)        # the shadow under the overhanging ice
+    return mix(col, ramp('yk_miles_haze', 4.2 + glow), (0.3 + 0.12 * glow) * far)
 
 
 # ---- ice pans
@@ -786,14 +859,14 @@ def smoke_alphas(L):
         tops[x] = min(tops.get(x, N), y)
     cells, alpha = [], {}
     for x, top in tops.items():
-        for y in range(top - 3, N):
+        for y in range(top - 6, N):
             d = y - L['hz']
             if d < DFAR + 2:
                 continue
             over = (x, y) in water
             above = max(0, top - y)
-            a = (0.7 if over else 0.45) * (1 - above / 4.0)
-            a *= 0.35 + 0.65 * vnoise(x * 0.7, y * 1.4, 3.0, 150)
+            a = (0.75 if over else 0.6) * (1 - above / 7.0)
+            a *= 0.2 + 0.8 * vnoise(x * 1.3, y * 0.45, 2.0, 150) ** 1.5
             a *= 0.6 + 0.4 * smoothstep((d - DFAR - 2) / 6)
             if a > 0.03:
                 cells.append((x, y))
@@ -807,7 +880,7 @@ def smoke_alphas(L):
 
 def smoke(im, L, p):
     for (x, y), a in smoke_alphas(L)[p].items():
-        c = mix(ramp('yk_smoke', 5.0), warm_snow(0.6), 0.4)
+        c = mix('#F6F4FC', warm_snow(0.6), 0.25)
         put(im, x, y, c, round(min(0.65, a) * 12) / 12)
 
 
@@ -817,8 +890,8 @@ RAVEN = {   # coming toward us, three-quarters from above: an uneven V of wings 
     'small_up': ['K...K',
                  '.K.K.',
                  '..K..'],
-    'small_down': ['KK.KK',
-                   '..K..'],
+    'small_down': ['.KKKK',
+                   'KK...'],
     'up': ['K........',
            '.KK.....K',
            '..KK..KK.',
@@ -849,7 +922,7 @@ def raven(im, L, p):
 
 # ---- the walker on the bridge: a red parka, from the side, two pixels wide
 
-WALKER = {0: ['RR', 'PP', 'Pp', 'LL', 'L.'], 1: ['RR', 'PP', 'Pp', 'LL', '.L']}
+WALKER = {0: ['RR', 'Pp', 'LL', 'L.'], 1: ['RR', 'Pp', 'LL', '.L']}
 WALKER_COL = {'R': '#E8DCE8', 'P': '#D8343C', 'p': '#8E1E34', 'L': '#1C1A34'}
 WALK = (1, 15)          # the beats the walk takes, from behind the left wall's edge to behind the right
 
