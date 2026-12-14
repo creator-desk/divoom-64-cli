@@ -114,10 +114,10 @@ ART = dict(
     near=[(-2, 49), (4, 50.5), (10, 51.5), (18, 51.6), (28, 51.8), (38, 52), (46, 52), (54, 51.5), (60, 50.5),
           (66, 49)],
     path=[(-2, 62), (8, 61.4), (18, 61.2), (30, 61.2), (42, 61), (52, 59.6), (60, 57.4), (66, 56.5)],
-    geese=(21, 62), stars=[(6, 3), (19, 7), (47, 4), (58, 10), (36, 2), (27, 12)],
+    geese=(20, 62), stars=[(6, 3), (19, 7), (47, 4), (58, 10), (36, 2), (27, 12)],
     swords=[dict(x=8, base=59, size='big', stalk=19, seed=1),
             dict(x=55, base=60, size='mid', stalk=0, seed=2),
-            dict(x=46, base=56, size='small', stalk=0, seed=3)],
+            dict(x=17, base=54, size='small', stalk=0, seed=3)],
     wisp=True)
 
 FACE = dict(
@@ -131,10 +131,10 @@ FACE = dict(
     cones=[(51, 49.5, 3.6, 2.0, 0), (19, 52, 6.0, 3.4, 1), (41, 54.5, 8.5, 4.8, 2)],
     near=[(-2, 53), (4, 54), (10, 55.6), (18, 56.8), (28, 57.4), (38, 57.6), (46, 57), (54, 55.6), (60, 54), (66, 53)],
     path=[(-2, 62), (8, 61.4), (18, 61), (30, 61), (42, 60.6), (52, 59.6), (60, 58.4), (66, 57.5)],
-    geese=(22, 62), stars=[(4, 4), (59, 6), (7, 15)],
+    geese=(20, 62), stars=[(4, 4), (59, 6), (7, 15)],
     swords=[dict(x=6, base=61, size='big', stalk=17, seed=1),
             dict(x=58, base=62, size='mid', stalk=0, seed=2),
-            dict(x=50, base=57, size='small', stalk=0, seed=3)],
+            dict(x=17, base=58, size='small', stalk=0, seed=3)],
     wisp=False)
 
 
@@ -388,83 +388,84 @@ def near_slope(f, L, P, art):
 
 # ---- the silverswords
 
-# silversword rosettes, drawn by hand: e the leaves' points, d their lit sides, c the leaves, b the leaves of the back
-# ring, a the heart between them, r old dry leaves at the foot
+# silversword rosettes, drawn by hand as leaves: each leaf a list of (column, row) from the heart to its tip, the heart
+# at (0, 0) on the ground row. The inner leaves rise straight, the outer ones curve out and droop at their tips, and the
+# red ground shows between them.
 ROSETTE = {
-    'big': [".....e.e.....",
-            "..e.bdbdb.e..",
-            ".edbcdcdcbde.",
-            ".dcbcdcdcbcd.",
-            "edcbcbcbcbcde",
-            "dcbcbcbcbcbcd",
-            ".dcbcbcbcbcd.",
-            "..dcbabacbd..",
-            "...cbaaabc...",
-            "....rrrrr...."],
-    'mid': ["...e.e...",
-            ".e.dbd.e.",
-            "edbcdcbde",
-            "dcbcbcbcd",
-            "dcbcbcbcd",
-            ".dcbabcd.",
-            "..cbabc..",
-            "...rrr..."],
-    'small': ["..e.e..",
-              "e.dbd.e",
-              "dcbcbcd",
-              ".cbabc.",
-              "..rrr.."],
+    'big': [[(0, -1), (0, -2), (0, -3), (0, -4), (0, -5), (0, -6), (0, -7), (0, -8)],
+            [(-1, -1), (-1, -2), (-2, -3), (-2, -4), (-2, -5), (-3, -6), (-3, -7)],
+            [(1, -1), (1, -2), (2, -3), (2, -4), (2, -5), (3, -6), (3, -7)],
+            [(-2, -1), (-3, -2), (-4, -3), (-5, -4), (-6, -3)],
+            [(2, -1), (3, -2), (4, -3), (5, -4), (6, -3)]],
+    'mid': [[(0, -1), (0, -2), (0, -3), (0, -4), (0, -5), (0, -6)],
+            [(-1, -1), (-1, -2), (-2, -3), (-2, -4), (-3, -5)],
+            [(1, -1), (1, -2), (2, -3), (2, -4), (3, -5)],
+            [(-2, -1), (-3, -2), (-4, -3), (-5, -2)],
+            [(2, -1), (3, -2), (4, -3), (5, -2)]],
+    'small': [[(0, -1), (0, -2), (0, -3), (0, -4)],
+              [(-1, -1), (-2, -2), (-2, -3)],
+              [(1, -1), (2, -2), (2, -3)],
+              [(-2, -1), (-3, -1)],
+              [(2, -1), (3, -1)]],
 }
-LEAF_STEP = {'e': 6.6, 'd': 5.6, 'c': 4.4, 'b': 3.2, 'a': 2.0}
 
 
 def rosette(f, sw, P, art):
-    """A silversword rosette: a round clump of narrow silver leaves curving up from its heart to a crown of points,
-    the back ring darker between the front leaves. The light runs down the leaves from their tips: a row is lit once
-    the light has come that far down."""
-    rows = ROSETTE[sw['size']]
-    lit = 0.3 + 0.7 * late(P, 0.0, 9.0)
-    h, w = len(rows), len(rows[0])
-    x0, y0 = sw['x'] - w // 2, sw['base'] - h + 1
-    for j, row in enumerate(rows):
-        down = j / (h - 2)                                         # 0 at the crown
-        on = smoothstep((lit - down) / 0.25)
-        for i, ch in enumerate(row):
-            if ch == '.':
-                continue
-            if ch == 'r':
-                c = shade('hi_haleakala_cinder', 2.4 + 0.6 * noise(i, j, sw['seed']))
+    """A silversword rosette: narrow silver leaves fanning from a low heart, each one pixel wide, lit silver on the
+    side towards the light with a blue-grey shaded side at its foot, the red ground between them. When the dawn
+    reaches it, the light runs down each leaf from its tip, warm silver-pink."""
+    lit = 0.25 + 0.6 * late(P, 0.0, 9.0)
+    hx, hy = sw['x'], sw['base']
+    leaves = ROSETTE[sw['size']]
+    for leaf in leaves:
+        n = len(leaf)
+        out = -1 if leaf[-1][0] < 0 else 1
+        for i, (dx, dy) in enumerate(leaf):
+            t = (i + 1) / n                                         # 1 at the tip
+            if t > 1 - lit:
+                c = mix(shade('hi_haleakala_silver', 7.4 + 1.2 * t), '#F8C4BC', 0.4)
             else:
-                st = LEAF_STEP[ch] + on * (2.4 if ch in 'ed' else 1.2 if ch == 'c' else 0.5)
-                c = shade('hi_haleakala_silver', round(min(10.0, st) * 2) / 2)
-            f[(x0 + i, y0 + j)] = c
+                c = shade('hi_haleakala_silver', round((4.8 + 1.6 * t) * 2) / 2)
+            f[(hx + dx, hy + dy)] = c
+            if i < 2 and dx != 0:                                   # the shaded side of the leaf's broad foot
+                q = (hx + dx + out, hy + dy)
+                if q not in [(hx + a, hy + b) for lf in leaves for a, b in lf]:
+                    f[q] = shade('hi_haleakala_silver', 2.6)
+    for dx in (-1, 0, 1):                                          # the heart, low and dark
+        f[(hx + dx, hy)] = shade('hi_haleakala_silver', 2.2 if dx else 3.0)
 
 
 def stalk(f, sw, P, art):
-    """The flowering stalk: a spike of wine-red and rose flower heads with silver bracts between them, rising from the
-    rosette's heart. It is three pixels wide, two at its top, with a head standing out on one side or the other every
-    few rows, so its edge is ragged like a plume and never a tower. Its sun side lights from the top down."""
+    """The flowering stalk: a tall spike, three pixels wide at its foot, two in the middle and one at the tip, leaning
+    a little as it rises. Small wine-red flower heads stand out on alternate sides every two or three rows, so its
+    outline is knobbly; a few silver bracts stand at its foot. Its sun side lights from the top down."""
     if not sw['stalk']:
         return
     cx, base, seed = sw['x'], sw['base'], sw['seed']
-    bottom = base - len(ROSETTE[sw['size']]) + 2
+    bottom = base - 3
     top = bottom - sw['stalk']
     lit = late(P, 0.0, 9.0)
+    heads, side, y = set(), 1, top + 2
+    while y < bottom - 2:
+        heads.add((y, side))
+        side = -side
+        y += 2 if (y - top) % 5 else 3
     for y in range(top, bottom + 1):
         u = (y - top) / (bottom - top)                             # 0 at the tip
-        cols = [cx] if u < 0.08 else [cx, cx + 1] if u < 0.3 else [cx - 1, cx, cx + 1]
-        k = (y - top) % 5
-        if 0.15 < u < 0.92 and k in (1, 3):              # a flower head standing out, left and right by turns
-            cols.append(cols[0] - 1 if (y // 5 + seed) % 2 else cols[-1] + 1)
+        mid = cx + int(round(1.4 * (1 - u) ** 2))                  # leaning a little to the right as it rises
+        cols = [mid] if u < 0.3 else [mid, mid + 1] if u < 0.65 else [mid - 1, mid, mid + 1]
         on = smoothstep(((0.15 + 0.85 * lit) - u) / 0.2)
         for x in cols:
-            side = (x - cx) / 1.5
-            st = 3.4 + 1.6 * side + 1.6 * (noise(x, y, seed + 61) - 0.5) + 0.8 * (1 - u)
-            st += on * (1.4 + 0.8 * max(0.0, side))
-            if noise(x, y, seed + 62) > 0.78 and x in (cx - 1, cx, cx + 1):
-                f[(x, y)] = shade('hi_haleakala_silver', round((3.6 + 0.8 * st) * 2) / 2)    # a silver bract
-            else:
-                f[(x, y)] = shade('hi_haleakala_bloom', round(min(10.0, st + 1.0) * 2) / 2)
+            st = 3.6 + 1.2 * (x - mid) + 0.8 * (noise(x, y, seed + 61) - 0.5) + 0.6 * (1 - u) + on * 1.4
+            f[(x, y)] = shade('hi_haleakala_bloom', round(st * 2) / 2)
+        for (hy, sd) in heads:
+            if hy == y:
+                x = (cols[-1] + 1) if sd > 0 else (cols[0] - 1)
+                f[(x, y)] = shade('hi_haleakala_bloom', round((5.2 + 1.6 * on) * 2) / 2)
+        if y >= bottom - 2:                                        # silver bracts at its foot, turned up and out
+            k = y - (bottom - 2)
+            for x in (cols[0] - 1 - k, cols[-1] + 1 + k):
+                f[(x, y)] = shade('hi_haleakala_silver', 5.6 - 0.6 * k)
 
 
 # ---- the nēnē
@@ -473,36 +474,32 @@ def stalk(f, sw, P, art):
 # W pale edges, P pale belly, T black tail, L legs, k bill
 _HEAD = ["........KK..",
          "........CKk.",
-         "........nN..",
-         "........nN..",
+         ".......nN...",
          "........nN..",
          "........nN.."]
-_BODY = ["...BBBBBnN..",
-         ".TBWBBWBBNN.",
-         "TTBBDBBDBGG.",
-         "..GGPPPPGG.."]
+_BODY = ["..TBBBBBBnN.",
+         ".TBDBBDBBBN.",
+         "WWBBDBBDBGG.",
+         ".WGGPPPPGG.."]
 GOOSE = {
-    'stand': _HEAD + _BODY + ["....L..L....", "....L..L...."],
-    'step': _HEAD + _BODY + ["...L....L...", "..L......L.."],
-    'call': ["..........k.",
+    'stand': _HEAD + _BODY + ["....L...L..."],
+    'step': _HEAD + _BODY + ["...L.....L.."],
+    'call': ["...........k",
              ".........KK.",
-             "........CK..",
+             ".........CKk",
              "........nN..",
              "........nN..",
-             "........nN..",
-             "........nN.."] + _BODY + ["....L..L....", "....L..L...."],
+             "........nN.."] + _BODY + ["....L...L..."],
     'turn': [".....KK...",
-             ".....KK...",
              ".....CK...",
+             "....nN....",
              ".....nN...",
              ".....nN...",
-             ".....nN...",
-             "...BBnNB..",
-             ".TBWBBBBN.",
-             "TTBDBDBGG.",
-             "..GPPPGG..",
-             "....LL....",
-             "....LL...."],
+             "..TBBnNB..",
+             ".TBDBBDBN.",
+             "WWBBDBDGG.",
+             ".WGPPPPG..",
+             "....L.L..."],
 }
 GCOL = {'K': '#16121C', 'C': '#E8C48C', 'N': '#DCC294', 'n': '#7E6252', 'B': '#7A6A62', 'D': '#3E323A',
         'W': '#C4B09A', 'G': '#A89888', 'P': '#DCD0BE', 'T': '#1E1824', 'L': '#241C24', 'k': '#16121C'}
@@ -533,7 +530,7 @@ def goose_plan(P, who):
 
 def geese(f, L, P):
     gx, gy = L['geese']
-    for who, dx0 in ((1, 0), (0, 11)):
+    for who, dx0 in ((1, 0), (0, 14)):
         dx, right, kind = goose_plan(P, who)
         rows = GOOSE[kind]
         if not right:
