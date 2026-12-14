@@ -90,6 +90,8 @@ COLLECTIONS = [
     ("hawaii", "Hawaii", "Hawaii in winter: whales, big surf, green cliffs and lava in late-afternoon gold."),
     ("quebec", "Québec",
      "Québec in deep winter: carnival, river ice and frozen falls in blue-white snow, pink-gold dusk and warm window light."),
+    ("louisiana", "Louisiana",
+     "Louisiana in carnival season: the French Quarter, the bayous and the river in warm gold fading to purple dusk."),
 ]
 
 MEMBERS = {
@@ -178,7 +180,10 @@ MEMBERS = {
                "hanalei-taro", "north-shore-surf", "diamond-head-sunset", "hanauma-bay", "rainbow-falls",
                "punaluu-turtles", "manta-night", "kilauea-lava", "lava-ocean-entry"],
     "quebec": ["dufferin-slide", "petit-champlain", "carnaval-ice-palace", "ice-canoe-race", "levis-ferry",
-               "montmorency-falls", "ile-dorleans", "ice-hotel", "saguenay-ice-fishing", "laurentian-cabin"],
+               "montmorency-falls", "ile-dorleans", "ice-hotel", "saguenay-ice-fishing", "laurentian-cabin",
+               "charlevoix-train", "beaver-lake-skate", "old-montreal-snow", "harp-seal-ice"],
+    "louisiana": ["french-quarter-rain", "king-cake", "jackson-square", "beignets", "st-charles-streetcar",
+                  "shotgun-houses"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
