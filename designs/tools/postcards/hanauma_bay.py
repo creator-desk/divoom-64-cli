@@ -3,10 +3,10 @@
 The picture. Afternoon on Oʻahu's south-east shore, seen from high on the crater's rim above the beach. Below lies
 Hanauma Bay, a sunken volcanic crater the sea broke into: a round bay held by steep green walls that curve round on
 both sides and open, on the far side, to the deep blue Pacific. Its water is a clear mosaic: pale turquoise over
-the sand along the beach and in a sandy pool among the reef, the reef's dark brown and olive patches showing
-through, blue-green deepening toward the mouth, and deep blue beyond the reef's edge, where white surf breaks across
-the mouth on the outer reef. A crescent of pale sand lines the near curve, with a strip of lawn and a few palms
-behind it, and the near slope of the crater falls away under us at the bottom of the panel. The walls are tuff,
+the sand along the beach and in the channels, the reef's rounded clusters of ochre, rust and olive rock showing
+through a step darker, mottled with lighter coral heads, then blue-green deepening without a break into the ocean's
+deep blue across the mouth, where three short lengths of white surf break on the outer reef. A crescent of pale sand
+lines the near curve, with a strip of lawn and three small coconut palms behind it, and the near slope of the crater falls away under us at the bottom of the panel. The walls are tuff,
 layered tan and ochre where cliffs show, green with scrub above; the afternoon sun, behind us and to the right,
 lights the left wall's inner face and the right wall's outer flank warm gold-green and leaves the right wall's inner
 face in blue-green shade. The sky is a clean afternoon blue paling to cream at the horizon, with a few trade-wind
@@ -14,8 +14,8 @@ clouds, white with gold undersides.
 
 Far below, in the clear water, a green sea turtle (a fixed sprite, seen from above: an oval shell, four flippers,
 a head) swims over a sand channel in the reef, its shadow on the sand beside it; a few parrotfish show as flecks of
-turquoise and pink; and a handful of snorkelers lie flat on the water over the reef, each a dot with a pale
-snorkel fleck.
+turquoise and pink; and a handful of snorkelers lie flat on the water in the channels, each a 2 px pale body
+with a 1 px bright cap. Fish and snorkelers are placed by rule on open sand, clear of every reef patch.
 
 The loop, 48 frames at 200 ms (9.6 s), is told in 32 poses on the shared three-frame beat (`pose`): of every three
 frames two may change and the third holds. Frame 0: the bay in full sun, the turtle over the reef's middle. The
@@ -60,8 +60,8 @@ pk.register_ramps({
     'hi_hanauma_lagoon': pk.make_ramp(['#0A3C70', '#0E5C8E', '#1286A6', '#20AEB8', '#4CCEC4', '#8AE6D2',
                                        '#CCF6E4', '#F6FFF2'], 13),
     # the reef through clear water: deep violet-brown, umber, olive, a pale coral crown
-    'hi_hanauma_reef': pk.make_ramp(['#102A3C', '#1E3A40', '#34423A', '#544630', '#765230', '#966C34',
-                                     '#B48C44', '#D0B068'], 11),
+    'hi_hanauma_reef': pk.make_ramp(['#2E2230', '#4A2E2C', '#6A3C2A', '#8A522C', '#A66A32', '#BC8640',
+                                     '#D2A458', '#EAC888'], 11),
     # the crater's scrub and grass in the afternoon sun: blue-green shade to warm gold-green
     'hi_hanauma_green': pk.make_ramp(['#08202E', '#0E3440', '#164C40', '#286636', '#4A8232', '#7C9C34',
                                       '#B4B24A', '#E2C872', '#FFE2A8'], 13),
@@ -84,17 +84,15 @@ TURTLE = {'S': '#A68E46', 'o': '#6A5A30', 't': '#5E7258', 'f': '#A2BCA0', 'h': '
 # ---- the layout of each version: the ground is laid out in ground pixels, X across (0 under the panel's middle) and
 # Z forward from the panel's foot; the bay is a circle of radius R about Z = Zc. A ground point at Z is drawn at row
 # Ybot - k Z (beyond Zm the sea is pressed toward the horizon at row Yh), and a height h lifts it hk h rows.
-ART = dict(Yh=12, Ybot=64.0, k=0.62, hk=0.8, Zc=37.0, R=24.0, persp=0.10, Hr=11.0,
+ART = dict(Yh=12, Ybot=64.0, k=0.62, zn=0.75, hk=0.8, Zc=37.0, R=24.0, persp=0.10, Hr=11.0,
            clouds=[(5.5, 1, 17, 3.6, 1), (9.5, 35, 57, 4.4, 2), (3.5, 54, 70, 2.8, 3)],
-           turtle=(25, 35), turtle_run=6, snork=[(36, 41, 1), (22, 43, -1), (41, 33, 1), (17, 33, 1)],
-           fish=[(31, 29, 'p'), (24, 32, 't'), (40, 39, 'p'), (35, 26, 't'), (18, 38, 't')],
-           palms=[(-140, 7.5, 6), (-158, 8.5, 7), (174, 8.0, 5), (155, 8.5, 7), (136, 7.5, 6)],
+           turtle=(25, 35), turtle_run=6, n_snork=4, n_fish=5,
+           palms=[(-150, 8.0, 2), (166, 8.5, 2), (140, 7.5, 2)],
            shadow=(-18, 82, 37.0, 1.0))
-FACE = dict(Yh=27, Ybot=64.0, k=0.5, hk=0.62, Zc=37.0, R=22.0, persp=0.10, Hr=10.0,
+FACE = dict(Yh=27, Ybot=64.0, k=0.5, zn=0.85, hk=0.62, Zc=37.0, R=22.0, persp=0.10, Hr=10.0,
             clouds=[(22.5, -6, 9, 3.4, 1), (24.5, 55, 72, 3.6, 2)],
-            turtle=(25, 45), turtle_run=6, snork=[(37, 49, 1), (21, 50, -1), (42, 43, 1)],
-            fish=[(31, 41, 'p'), (24, 43, 't'), (40, 47, 'p'), (35, 38, 't')],
-            palms=[(-145, 8.0, 6), (-165, 8.5, 5), (160, 8.5, 6), (140, 8.0, 5)],
+            turtle=(25, 45), turtle_run=6, n_snork=3, n_fish=4,
+            palms=[(-150, 8.5, 1), (165, 9.0, 1), (142, 8.0, 1)],
             shadow=(-18, 82, 46.5, 0.75))
 for _L in (ART, FACE):
     _L['H'] = _L['Yh']
@@ -212,7 +210,39 @@ def statics(art):
     for q, g in gp.items():
         if not g['land']:
             water[q] = water_info(L, q[0], q[1], g)
-    # drop reef specks smaller than a few pixels: lone dark dots on the sand read as eyes
+    # open the patches: drop arms one or two pixels wide, so no patch tapers into a fin, a tail or a limb
+    reefs = {q for q, w in water.items() if w[2] is not None}
+    core = {q for q in reefs if sum((q[0] + dx, q[1] + dy) in reefs
+                                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 4}
+    for _ in range(1):
+        core = {q for q in reefs if q in core or any((q[0] + dx, q[1] + dy) in core
+                                                    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    for q in reefs - core:
+        w = water[q]
+        water[q] = (w[0], w[1] + 0.7, None, 0.0, w[4], w[5])
+    # fill sand holes of under five pixels inside a patch: a pale dot in dark reef reads as an eye
+    sand = {q for q, w in water.items() if w[0] == 'hi_hanauma_lagoon' and w[2] is None}
+    seen = set()
+    for q in sorted(sand):
+        if q in seen:
+            continue
+        comp, todo, edge = [], [q], set()
+        seen.add(q)
+        while todo:
+            c = todo.pop()
+            comp.append(c)
+            for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nb = (c[0] + d[0], c[1] + d[1])
+                if nb in sand and nb not in seen:
+                    seen.add(nb)
+                    todo.append(nb)
+                elif nb not in sand:
+                    edge.add(nb)
+        if len(comp) < 5 and all(e in water and water[e][2] is not None for e in edge):
+            for c in comp:
+                w, nbw = water[c], water[next(iter(sorted(edge)))]
+                water[c] = (w[0], w[1], list(nbw[2]), nbw[3], w[4], w[5])
+    # drop reef bits under 14 pixels: lone dark dots read as eyes, and a row of them as a dotted line
     reefs = {q for q, w in water.items() if w[2] is not None}
     seen = set()
     for q in sorted(reefs):
@@ -228,11 +258,19 @@ def statics(art):
                 if nb in reefs and nb not in seen:
                     seen.add(nb)
                     todo.append(nb)
-        if len(comp) < 6:
+        if len(comp) < 14:
             for c in comp:
                 w = water[c]
-                water[c] = (w[0], w[1] + 0.8, None, 0.0, w[4], w[5])
+                water[c] = (w[0], w[1] + 0.7, None, 0.0, w[4], w[5])
+    # coral heads: a few lighter single pixels inside the patches, never on their edges
+    for q in sorted(water):
+        w = water[q]
+        if w[2] is not None and noise(q[0], q[1], 77) > 0.78 and all(
+                (q[0] + dx, q[1] + dy) in water and water[(q[0] + dx, q[1] + dy)][2] is not None
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            w[2][2] = True
     st = dict(land=land, water=water, gp=gp)
+    place_life(L, st)
     st['land_col'] = {q: land_colour(L, g) for q, g in land.items()}
     # a lace of white where the water meets the land: at the walls' foot and the beach, on the open sea a thin line
     st['lace'] = {}
@@ -246,39 +284,39 @@ def statics(art):
 
 
 def water_info(L, x, y, g):
-    """(ramp, step, reef step or None, reef visibility) of a water pixel, before light and shadow."""
+    """(ramp, step, reef or None, reef visibility, mouth, sea step) of a water pixel, before light and shadow. The
+    bay's turquoise deepens through blue-green into the ocean's blue in one gradient across the mouth."""
     u, v, rb = g['X'] / L['R'], -(g['Z'] - L['Zc']) / L['R'], g['rb']
     if rb >= 1.0:
-        # the open ocean: deep blue, paler toward the horizon and on the shelf just outside the mouth
         far = smoothstep((g['Z'] - L['Zm']) / 120.0)
-        s = 3.2 + 1.6 * far ** 1.5 + 0.7 * (vnoise(x * 0.35, y * 2.0, 2.0, 29) - 0.5)
-        shelf = max(0.0, 1.0 - (rb - 1.0) / 0.3) * (1 - g['A'])
-        s += 1.6 * shelf
+        s = 3.3 + 1.6 * far ** 1.5 + 0.7 * (vnoise(x * 0.35, y * 2.0, 2.0, 29) - 0.5) * smoothstep((rb - 1.0) / 0.3)
         return ('hi_hanauma_sea', s, None, 0.0, 0.0, 0.0)
     depth = smoothstep((0.55 - v) / 1.5)
-    s = 9.4 - 6.2 * depth
+    s = 9.4 - 6.4 * depth
     edge = 1.0 - rb
-    mouth = (1 - g['A']) * smoothstep((-v - 0.35) / 0.6)    # the bay opens to the sea: its water deepens to blue
+    mouth = (1 - g['A']) * smoothstep((-v - 0.15) / 0.85)  # toward the mouth the water turns to the sea's blue
     if edge < 0.10:
-        s += 1.8 * (1 - edge / 0.10) * (1 - mouth)
+        s += 1.8 * (1 - edge / 0.10) * (1 - smoothstep((-v - 0.3) / 0.3)) * g['A']
     reef, vis = None, 0.0
-    zone = smoothstep((0.93 - rb) / 0.1) * smoothstep((v + 0.8) / 0.15) * smoothstep((0.42 - v + 0.3 * (vnoise(g['X'], 0, 3.0, 28) - 0.5)) / 0.12)
     X, Z = g['X'], g['Z']
-    n = 0.62 * vnoise(X, Z, 5.0, 321) + 0.38 * vnoise(X, Z, 2.4, 322)
+    zone = smoothstep((0.93 - rb) / 0.1) * smoothstep((v + 0.7) / 0.15) \
+        * smoothstep((0.42 - v + 0.3 * (vnoise(X, 0, 3.0, 28) - 0.5)) / 0.12)
+    Zn = Z * L['k'] / L['zn']                                 # patches stretched along the view, so they look round
+    n = 0.56 * vnoise(X, Zn, 5.0, 321) + 0.32 * vnoise(X, Zn, 2.4, 322) + 0.12 * vnoise(X, Zn, 1.2, 323)
     pool = math.hypot((u - 0.10) / 0.26, (v - 0.32) / 0.22) + 0.25 * (vnoise(X, Z, 2.5, 25) - 0.5)
-    chan = abs(u + 0.22 - 0.2 * v + 0.12 * (vnoise(0, Z, 3.0, 26) - 0.5))
-    thresh = 0.42 + 0.12 * smoothstep((v - 0.1) / 0.5) + 0.3 * smoothstep((0.9 - pool) / 0.3) \
-        + 0.22 * smoothstep((0.07 - chan) / 0.05)
+    thresh = 0.37 + 0.12 * smoothstep((v - 0.1) / 0.5) + 0.3 * smoothstep((0.9 - pool) / 0.3)
+    ch1 = abs(vnoise(X * 0.8, Zn * 1.1, 7.0, 330) - 0.5)
+    thresh += 0.35 * smoothstep((0.07 - ch1) / 0.03)                    # sand channels between the clusters
     tx, ty = L['turtle']
     tp = math.hypot((x - tx - 6.5) / 9.5, (y - ty - 2.5) / 4.2) + 0.35 * (vnoise(x, y, 2.0, 27) - 0.5)
     thresh += 0.5 * smoothstep((1.0 - tp) / 0.25)          # the sand channel the turtle swims along
     if zone > 0.05 and n > thresh:
-        m = vnoise(X, Z, 3.0, 23)
-        reef = (5.4 + 1.6 * (m - 0.5) - 9.0 * min(0.25, n - thresh), vnoise(X, Z, 4.0, 24))
-        vis = zone * (0.9 - 0.3 * depth)
-    elif zone > 0.05 and n > thresh - 0.035:
-        s += 0.8                                            # a pale sand rim round each patch
-    return ('hi_hanauma_lagoon', s, reef, vis, mouth, 4.6 + 0.8 * smoothstep((rb - 0.6) / 0.4))
+        m = vnoise(X, Z, 2.2, 23)
+        reef = [5.0 + 2.2 * (m - 0.5) - 5.0 * min(0.2, n - thresh), vnoise(X, Z, 3.5, 24), False]
+        vis = zone * (0.95 - 0.25 * depth)
+    elif zone > 0.05 and n > thresh - 0.03:
+        s += 0.7                                            # a pale sand rim round each patch
+    return ('hi_hanauma_lagoon', s, reef, vis, mouth, 3.3 + 0.9 * smoothstep((0.95 - rb) / 0.5))
 
 
 def land_colour(L, g):
@@ -297,8 +335,8 @@ def land_colour(L, g):
     steep = math.hypot(hx, hz)
     if Nf > 0.5 and e < 10.5:
         s = 7.6 + 0.8 * (vnoise(X, Z, 2.0, 32) - 0.5)
-        if vnoise(X, Z, 2.2, 39) > 0.66 and e > 4.5:
-            s -= 2.6                                        # clumps of low trees in the park
+        if vnoise(X, Z, 2.2, 39) > 0.7 and e > 9.0:
+            s -= 2.0                                        # clumps of low trees at the park's back
         return shade('hi_hanauma_green', s)
     s = 2.8 + 6.0 * lit + 0.5 * (vnoise(X, Z, 2.6, 37) - 0.5)
     rim = abs(e - g['wc']) < 0.8 and g['A'] > 0.6 and Nf < 0.6
@@ -369,35 +407,38 @@ def swell_light(x, y, t):
     return 0.45 * math.sin(2 * math.pi * (t - 0.035 * x - 0.06 * y))
 
 
-def surf(L, x, y, P, st):
-    """White surf on the outer reef across the mouth, in broken lengths: a set rolls in over poses 3-6, holds and
-    fades by 14; a smaller one at 18, faded by 28. A pixel whitens as the crest reaches it, stays white behind it,
-    and fades with the rest, so none flickers."""
-    g = st['gp'].get((x, y))
-    if g is None or g['land']:
-        return 0.0
-    rb, phi = g['rb'], g['phi']
-    if abs(phi) > 44 or rb < 0.97 or rb > 1.2:
-        return 0.0
-    out = 0.0
-    for start, amp, seed in ((3, 1.0, 63), (18, 0.75, 64)):
-        if vnoise(phi * 0.12, 0, 1.0, seed) < 0.36:
-            continue                                        # gaps between the lengths of surf
-        reef = 1.04 + 0.09 * (vnoise(phi * 0.18, 1, 1.0, 65) - 0.5)
-        tex = 0.7 + 0.3 * vnoise(g['X'], g['Z'], 1.6, seed + 5)
-        back = 0.02 + 0.05 * vnoise(phi * 0.4, 2, 1.0, 66)
+SURF = [(-0.62, 1.26, 0.34), (0.02, 1.34, 0.30), (0.50, 1.28, 0.26)]   # (u, -v, half length) of each length
 
-        def white(q):
-            if q < 0:
-                return 0.0
-            crest = reef + 0.09 * (1 - smoothstep(q / 3.0))
-            if rb < crest - 0.025 or rb > reef + 0.1:
-                return 0.0
-            a = smoothstep((rb - (crest - 0.025)) / 0.03)
-            a *= 1.0 - 0.6 * smoothstep((rb - crest - back) / 0.04)        # thinner foam behind the crest
-            return a * amp * smoothstep((q + 1) / 3.0) * (1.0 - smoothstep((q - 4) / 6.0)) * tex
-        q = P - start
-        out = max(out, 0.55 * white(q) + 0.45 * white(q - 1))          # each pixel whitens over two poses
+
+def surf(L, x, y, P, st):
+    """Surf on the outer reef across the mouth: three short, separate, straight lengths of soft white, set off
+    the bay's edge, so they never trace its outline. A set rolls in over poses 3-6, holds and fades by 14; a smaller
+    one at 18, faded by 28. A pixel whitens over two poses and fades with the rest, so none flickers."""
+    g = st['gp'].get((x, y))
+    if g is None or g['land'] or g['rb'] < 1.0:
+        return 0.0
+    u, w = g['X'] / L['R'], (g['Z'] - L['Zc']) / L['R']
+    out = 0.0
+    for i, (su, sw, half) in enumerate(SURF):
+        along = (u - su) / half
+        if abs(along) > 1.15:
+            continue
+        ends = smoothstep((1.1 - abs(along)) / 0.35)
+        bend = 0.03 * (vnoise(g['X'], i, 2.0, 67) - 0.5)
+        tex = 0.75 + 0.25 * vnoise(g['X'], g['Z'], 1.4, 68 + i)
+        for start, amp in ((3, 0.85), (18, 0.6)):
+            if start == 18 and i == 0:
+                continue
+
+            def white(q):
+                if q < 0:
+                    return 0.0
+                crest = sw + bend + 0.07 * (1 - smoothstep(q / 3.0))        # rolls in toward the bay
+                d = (w - crest) * L['R']                                       # ground px seaward of the crest
+                a = smoothstep((d + 0.8) / 0.6) * (1.0 - smoothstep((d - 0.6) / 1.0))
+                return a * amp * smoothstep((q + 1) / 3.0) * (1.0 - smoothstep((q - 4) / 6.0))
+            q = P - start
+            out = max(out, ends * tex * (0.55 * white(q) + 0.45 * white(q - 1)))
     return out
 
 
@@ -463,50 +504,101 @@ def turtle(f, L, P, st):
                     f[q] = mix(TURTLE[ch], f[q], 0.06 + 0.24 * dip)
 
 
-FISH = {'p': ('#E878A4', '#FFC8DA'), 't': ('#30C8C0', '#C8FFF4')}
+FISH = {'p': ('#F07CAA', '#FFD0E0'), 't': ('#2CE8D4', '#D8FFF8')}
+CAPS = ['#FFD23A', '#FF8CC0', '#B8F25A', '#FFFFFF']
+BODY = '#F2E4D2'
+
+
+def clear_sand(st, x0, y0, x1, y1, margin=0):
+    """True when every pixel of the box (and `margin` round it) is the bay's water with no reef."""
+    for y in range(y0 - margin, y1 + margin + 1):
+        for x in range(x0 - margin, x1 + margin + 1):
+            w = st['water'].get((x, y))
+            if w is None or w[0] != 'hi_hanauma_lagoon' or w[2] is not None or w[4] > 0.3:
+                return False
+    return True
+
+
+def place_life(L, st):
+    """Find places for the snorkelers and the fish on open sand or in a channel's middle, clear of every reef patch
+    by a pixel or more and of the turtle's path, spread apart. Chosen once, by rule, so both versions agree."""
+    tx, ty = L['turtle']
+    taken = [(tx + 6, ty + 2)]
+
+    def near_reef(x, y, r):
+        return any((x + i, y + j) in st['water'] and st['water'][(x + i, y + j)][2] is not None
+                   for i in range(-r, r + 1) for j in range(-r, r + 1))
+
+    def free(x, y, gap):
+        return all(abs(x - a) + abs(y - b) * 1.5 >= gap for a, b in taken)
+
+    cands = sorted(st['water'], key=lambda q: noise(q[0], q[1], 88))
+    seen_once = set()                                       # a second pass over the candidates asks a little less
+    snork = []
+    for (x, y) in cands * 2:
+        if len(snork) >= L['n_snork']:
+            break
+        d = 1 if noise(x, y, 89) < 0.5 else -1
+        xa, xb = min(x - 3, x + 2 * d + 3), max(x - 3, x + 2 * d + 3)
+        strict = len(snork) < L['n_snork'] and (x, y) in seen_once
+        seen_once.add((x, y))
+        if not clear_sand(st, xa, y - 1, xb, y + 1, 0 if strict else 1) or not near_reef(x, y, 5 if strict else 4):
+            continue
+        if not (tx - 4 <= x <= tx + 16 and ty - 3 <= y <= ty + 8) and free(x, y, 9):
+            snork.append((x, y, d))
+            taken.append((x, y))
+    fish = []
+    seen_once = set()
+    for (x, y) in cands * 2:
+        if len(fish) >= L['n_fish']:
+            break
+        second = (x, y) in seen_once
+        seen_once.add((x, y))
+        if not clear_sand(st, x - 1, y, x + 3, y, 0 if second else 1) or not near_reef(x, y, 4 if second else 3):
+            continue
+        if not (tx - 3 <= x <= tx + 14 and ty - 3 <= y <= ty + 8) and free(x, y, 6):
+            kind = 'pt'[len(fish) % 2]
+            fish.append((x, y, kind))
+            taken.append((x, y))
+    st['snork'], st['fish'] = snork, fish
 
 
 def fish(f, L, P, st):
-    """Parrotfish: two-pixel flecks of pink or turquoise, each glinting once at its own pose and drifting a pixel."""
-    for n, (x, y, kind) in enumerate(L['fish']):
+    """Parrotfish: two-pixel flecks, pink over the pale sand and turquoise over the deeper water, each glinting once
+    at its own pose and drifting a pixel."""
+    for n, (x, y, kind) in enumerate(st['fish']):
         base, hi = FISH[kind]
         g = pk.bump((P - 4 - 6 * n) / POSES, 0.22)
         dx = 1 if 8 + 3 * n <= P < 22 + 2 * n else 0
-        for i, a in ((0, 0.72), (1, 0.5)):
+        for i, a in ((0, 0.8), (1, 0.5)):
             q = (x + dx + i, y)
             if q in st['water'] and q in f:
-                c = mix(base, hi, g)
-                f[q] = mix(f[q], c, min(1.0, a + 0.3 * g))
-
-
-SNORKEL = {'k': '#5A3A30', 'b': None, 'w': '#F4F8F0'}
-SUITS = ['#F05A4A', '#FFC848', '#3A4AA8', '#F08AB4']
+                f[q] = mix(f[q], mix(base, hi, g), min(1.0, a + 0.3 * g))
 
 
 def snorkelers(f, L, P, st):
-    """Snorkelers lying flat: a head, a body in a bright suit, a pale snorkel fleck above the head. Each drifts a
-    pixel or two and back at its own time."""
-    for n, (x, y, d) in enumerate(L['snork']):
+    """Snorkelers lying flat on the water: a bright 1 px cap and a 2 px pale body, a faint shade under the body.
+    Each drifts a pixel or two and back at its own time."""
+    for n, (x, y, d) in enumerate(st['snork']):
         drift = int(round(2 * min(smoothstep((P - 3 - 2 * n) / 6.0), 1 - smoothstep((P - 18 - n) / 8.0))))
         x1 = x + d * drift
-        head, body = (x1, y), (x1 + d, y)
-        put = [(head, '#5A3428'), (body, SUITS[n % len(SUITS)]), ((x1, y - 1), '#F4F8EE'),
-               ((x1 + 2 * d, y), '#24485C')]
-        for q, c in put:
+        put = [((x1 + d, y + 1), '#0E5470', 0.3), ((x1 + 2 * d, y + 1), '#0E5470', 0.3),
+               ((x1, y), CAPS[n % len(CAPS)], 1.0), ((x1 + d, y), BODY, 1.0), ((x1 + 2 * d, y), BODY, 0.85)]
+        for q, c, a in put:
             if q in st['water'] and q in f:
-                f[q] = mix(f[q], c, 0.55 if q == (x1 + 2 * d, y) else 1.0)
+                f[q] = mix(f[q], c, a)
 
 
 # ---- palms
 
-PALM = [".g.....g.",
-        "..gG.Gg..",
-        "gGGGdGGGg",
-        "g.GdtdG.g",
-        "...gtg...",
-        "....t....",
-        "....t...."]
-PALM_LEG = {'g': '#1C4A36', 'G': '#3E7A3A', 'd': '#10302A', 't': '#9A7656'}
+# a small coconut palm: a fan of five drooping fronds (up, out to each side, and their tips hanging), a dark knot,
+# a thin trunk; trunk rows are added for its height
+PALM = ["...G.G...",
+        ".gGGdGGg.",
+        "gG..t..Gg",
+        "g...t...g"]
+TRUNK = "....t...."
+PALM_LEG = {'g': '#1C5432', 'G': '#5E9C40', 'd': '#123A28', 't': '#A88460'}
 
 
 def palm_spots(L):
@@ -525,15 +617,14 @@ def palm_spots(L):
 
 def palms(f, L):
     for (x, y, h) in palm_spots(L):
-        rows = PALM[:h]
+        rows = PALM + [TRUNK] * h
         top = y - len(rows) + 1
-        # the crown's shadow on the lawn, down and to the left
-        for j in range(3):
-            for i, ch in enumerate(rows[j]):
-                if ch in 'gG':
-                    q = (x - 4 + i - 2, top + j + len(rows) - 1)
-                    if q in f:
-                        f[q] = mix(f[q], '#10303A', 0.3)
+        # the crown's shadow on the lawn, down and to the left of the trunk's foot
+        for i, ch in enumerate(PALM[1]):
+            if ch in 'gGd':
+                q = (x - 4 + i - 2, y + 1)
+                if q in f:
+                    f[q] = mix(f[q], '#183C2A', 0.35)
         pk.sprite(f, x - 4, top, rows, PALM_LEG)
 
 
@@ -564,12 +655,12 @@ def water_colour(L, x, y, info, t, sh):
     if mouth > 0:
         c = mix(c, shade('hi_hanauma_sea', max(0.0, round((sea_s + 0.6 * sw - 1.6 * sh) * 3) / 3)), mouth)
     if reef is not None:
-        rs, hue = reef
-        rc = shade('hi_hanauma_reef', max(0.0, rs - 1.4 * sh))
-        if hue > 0.62:
-            rc = mix(rc, '#4A7A5A', 0.45 * smoothstep((hue - 0.62) / 0.15))     # olive-green coral heads
-        elif hue < 0.3:
-            rc = mix(rc, '#2A3A6A', 0.4 * smoothstep((0.3 - hue) / 0.15))       # deeper, bluer patches
+        rs, hue, head = reef
+        rc = shade('hi_hanauma_reef', max(0.0, rs + (2.4 if head else 0.0) - 1.4 * sh))
+        if hue > 0.6:
+            rc = mix(rc, '#6E7C3A', 0.55 * smoothstep((hue - 0.6) / 0.15))      # olive
+        elif hue < 0.38:
+            rc = mix(rc, '#94442E', 0.45 * smoothstep((0.38 - hue) / 0.15))     # rust
         c = mix(c, rc, vis)
     if sh > 0:
         c = mix(c, '#0A3A8C', 0.18 * sh)                    # deeper, bluer under the shadow
