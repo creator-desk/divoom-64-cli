@@ -2,6 +2,8 @@
 
 ## 0.2.0 (unreleased)
 
+- The repository is now `creator-desk/divoom-64-cli`: `self-update` reads its releases there, and the
+  other links to it name it. GitHub redirects the old name.
 - **Profiles, and `--profile <NAME>` is required on every command that acts
   on a Divoom account.** There is no default profile and no environment
   variable for one; a lone profile is never picked. Without the flag such a

@@ -25,7 +25,7 @@ use crate::render::pixelate::{Dither, Fit, PixelOpts, Style};
 use crate::render::preview::{self, PreviewOpts};
 use crate::render::{color, effects, scene, templates};
 
-const REPO: &str = "piekstra/divoom-64-cli";
+const REPO: &str = "creator-desk/divoom-64-cli";
 
 /// Unofficial CLI for the Divoom Pixoo 64: pictures, GIFs and video as pixel
 /// art, a scene designer, live feeds, notifications and now-playing music.

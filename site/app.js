@@ -2,7 +2,7 @@ import { setupRadio } from './player.js';
 import { setupEggs } from './eggs.js';
 import { fetchPlaylists, setupPlaylists } from './playlists.js';
 
-const REPO = 'https://github.com/piekstra/divoom-64-cli';
+const REPO = 'https://github.com/creator-desk/divoom-64-cli';
 const SCENES = `${REPO}/blob/main/src/render/scenes/`;
 // Designs built into the CLI's code rather than kept as a scene file.
 const SOURCE_OVERRIDE = { fireplace: `${REPO}/blob/main/src/render/templates.rs` };
