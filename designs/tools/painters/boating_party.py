@@ -5,20 +5,21 @@ painting's composition: never copied, traced or sampled.
 
 The picture. Friends at lunch on a balcony over the Seine, under a red-and-white striped awning
 whose scalloped edge runs across the top. Through the gaps between them the river and the trees
-on the far bank shine green and silver, with a sail going by. At the front left a young woman in
-a hat heaped with red flowers holds up a small dog on the table; the table's white cloth, its
-bottles, glasses and bowl of fruit catch the light in the lower left. Behind her a man in a white
-sleeveless vest and a straw boater leans back against the railing, and a woman in a dark hat
-leans over it beside him. In the middle a man in a bowler sits with his back to us, and a woman
-behind him drinks from a glass. At the right a man in a white vest and boater sits astride a
-chair, turned to a young woman who leans on the table with her chin in her hand, a man in a
-brown hat bent over her. Everything is soft, feathery strokes of warm and close tones, the
-shadows blue and violet, the faces a few warm touches, with no outlines.
+on the far bank shine green and silver, with a sail going by. Seven people, each a clear shape
+with river light between the groups. At the front left a young woman in profile, in a dark blue
+dress and a broad straw hat with red flowers on its crown, holds a small dark dog on the table;
+the table's white cloth catches the light, its bottles and glasses grouped at the back edge and a
+bowl of fruit in front. At the back left a man in a white sleeveless vest and a straw boater leans
+back with his elbow on the railing. In the middle a woman in a dark hat drinks from a glass, and a
+man in a straw hat bends to talk to a young woman who leans on the table with her chin in her
+hand, a man in a top hat beside them. At the front right a man in a white vest and boater, seen a
+little from behind, sits astride a plain wooden chair. Everything is soft, feathery strokes of
+warm and close tones, the shadows blue and violet, the faces a few warm touches, with no outlines.
 
 Face and art. The art version has the composition in its true place. On the face the awning is a
 band across the top, deeper at the side columns, and the far bank and the river light behind the
-clock are pale, calm and still; the party stands lower and closer, the man at the rail in the
-left column.
+clock are pale, calm and still; the party stands lower, the man at the rail in the left column,
+the woman with the dog and the man on the chair clear at the bottom left and right.
 
 The loop, 48 frames at 200 ms, on the shared three-frame beat. Frame 0 is the painting. The
 sail glides along the river behind the friends, in and out of the gaps between them. A breeze
@@ -125,12 +126,10 @@ def tone(ramp, step, x, y, amp=0.9):
 
 class Place:
     """Anchors are each figure's top left. The face is the art version lowered, with a few moved."""
-    ART = {'rail_man': (0, 9), 'louise': (13, 16), 'back': (52, 11), 'back2': (58, 15), 'maggiolo': (44, 14),
-           'ellen': (30, 17), 'barbier': (21, 24), 'angele': (37, 32), 'caille': (49, 33), 'aline': (1, 28),
-           'dog': (15, 41), 'jeanne': (57, 24)}
-    FACE = {'rail_man': (-2, 18), 'louise': (13, 25), 'back': (55, 18), 'back2': (59, 23), 'maggiolo': (44, 25),
-            'ellen': (30, 27), 'barbier': (21, 33), 'angele': (37, 39), 'caille': (49, 40), 'aline': (1, 35),
-            'dog': (15, 47), 'jeanne': (57, 32)}
+    ART = {'rail_man': (0, 9), 'ellen': (21, 20), 'maggiolo': (40, 15), 'tophat': (55, 14),
+           'angele': (33, 30), 'caille': (45, 30), 'aline': (0, 25), 'dog': (19, 42)}
+    FACE = {'rail_man': (-2, 18), 'ellen': (21, 28), 'maggiolo': (40, 25), 'tophat': (56, 22),
+            'angele': (33, 39), 'caille': (45, 38), 'aline': (0, 34), 'dog': (19, 51)}
 
     def __init__(self, art):
         self.art = art
@@ -139,14 +138,14 @@ class Place:
             self.edge = lambda x: 7.4 + 2.2 * ((x - 31.5) / 31.5) ** 2   # the awning's lowest row
             self.trees = lambda x: 10.5 + 1.8 * math.sin(x / 5.3 + 1) + 1.2 * math.sin(x / 2.7)
             self.water = 20
-            self.rail = ((-1, 31), (44, 25))
+            self.rail = ((-1, 31), (64, 22))
             self.sail_y = 25
-            self.table = 46
+            self.table = 44
         else:
             self.edge = lambda x: 2.3 + 7.0 * max(0.0, (abs(x - 31.5) - 18) / 13.5) ** 1.3
             self.trees = lambda x: 10.0 + 1.4 * math.sin(x / 5.3 + 1) + 0.9 * math.sin(x / 2.7)
             self.water = 22
-            self.rail = ((-1, 40), (44, 34))
+            self.rail = ((-1, 40), (64, 32))
             self.sail_y = 32
             self.table = 53
 
@@ -276,52 +275,53 @@ COMMON = {'s': (SKIN, 7.8, 0.3), 'S': (SKIN, 6.0, 0.3), 'c': mix('#F4BC94', '#E8
           'r': (RED, 5.4, 0.6), 'R': (RED, 3.4, 0.4), 'f': (STRAW, 9.4, 0.3), 'a': (SKIN, 6.4, 0.4),
           'A': (SKIN, 4.6, 0.4), 'l': (CLOTH, 9.0, 0.4), 'g': (LEAF, 5.0, 0.4)}
 
-# The man at the rail: straw boater, white sleeveless vest, brown arms back along the rail.
+# The man at the rail: straw boater, white sleeveless vest, leaning back with his near elbow on the
+# rail and his other arm down at his side.
 RAIL_MAN = ['....yyyyy....',
-            '...yyYYyyy...',
+            '...yyyyyyy...',
             '...bbbbbbb...',
-            '.YYyyyyyyyyY.',
-            '....hHsssh...',
-            '....hssssS...',
-            '....hscssS...',
-            '.....sqqS....',
-            '.....SsSS....',
-            '......AA.....',
-            '...aaWwwAa...',
-            '..aawwwwwWAa.',
-            '.aaAwwwwwWWAa',
-            '.aA.wwwwwWW.A',
-            'aa..wwwwwWW.A',
-            'a...WwwwwWW.A',
-            'a...WwwwwWW.A',
-            'a...WwwwwWWAA',
-            'aA..WwwwwWW..',
-            'A...BBBBBBB..',
+            '.YyyyyyyyyyY.',
+            '...HhsssHh...',
+            '...Hsscssh...',
+            '...hssssSh...',
+            '....sqqsS....',
+            '.....sSS.....',
+            '.....AAA.....',
+            '...aaWwwaa...',
+            '..aawwwwwWa..',
+            '.aaAwwwwwWAa.',
+            '.aA.wwwwwWWa.',
+            'aA..wwwwwWWAa',
+            'aA..WwwwwWW.A',
+            'aa..WwwwwWW.a',
+            '.a..WwwwwWW.A',
+            '....WwwwwWW..',
+            '....BBBBBBB..',
             '....BBBBBBB..',
             '....BBBBBBB..',
             '....BBBBBBB..',
             '....BBBBBBB..']
 # His head turned to the party, then laughing.
 RAIL_TURN = ['.....yyyyy...',
-             '....yyYYyyy..',
+             '....yyyyyyy..',
              '....bbbbbbb..',
-             '..YYyyyyyyyY.',
-             '.....hhsssc..',
-             '.....hsssss..',
-             '.....hsscss..',
-             '......SsqqS..',
-             '......SsSS...',
-             '......AA.....']
+             '..YyyyyyyyyY.',
+             '....HHhsssc..',
+             '....Hhsssss..',
+             '....hhsssSs..',
+             '.....SsqqS...',
+             '......sSS....',
+             '.....AAA.....']
 RAIL_LAUGH = ['.....yyyyy...',
-              '....yyYYyyy..',
+              '....yyyyyyy..',
               '....bbbbbbb..',
-              '..YYyyyyyyyY.',
-              '.....hhsssc..',
-              '.....hsssss..',
-              '.....hsscss..',
-              '......SoooS..',
-              '......SsSS...',
-              '......AA.....']
+              '..YyyyyyyyyY.',
+              '....HHhsssc..',
+              '....Hhsssss..',
+              '....hhsSSSs..',
+              '.....SoooS...',
+              '......sSS....',
+              '.....AAA.....']
 RAIL_L = {'B': (NAVY, 3.0, 0.6)}
 
 
@@ -338,66 +338,26 @@ def rail_man(pl, t):
     return f
 
 
-# The woman leaning on the rail, half turned away: a dark hat with a red flower, a dark dress.
-LOUISE = ['...kkkk...',
-          '..kkkrRk..',
-          '.kkkkkkkkk',
-          '..hhhhsS..',
-          '..hhhhss..',
-          '..HhhhSs..',
-          '...HhSS...',
-          '..ddddd...',
-          '.dddDddddd',
-          'dddDDdddAa',
-          'ddDDdddddA',
-          'dddDdddddd',
-          'ddDDdddddd',
-          'dddDdddddd',
-          'ddDddddddd',
-          'dddDdddddd']
-LOUISE_L = {'k': (WINE, 2.0, 0.4), 'd': (BROWN, 3.4, 0.8), 'D': (BROWN, 2.2, 0.5)}
-
-# The man in the bowler, seen from behind.
-BARBIER = ['...kkkk...',
-           '..kkKkkk..',
-           '.kkkkkkkkk',
-           '..hhhhhh..',
-           '..hhhhhS..',
-           '...HSSS...',
-           '..ddddddd.',
-           '.dddddDddd',
-           'ddDdddDddd',
-           'dDDdddDddd',
-           'ddDddDDddd',
-           'dDDddDdddd',
-           'ddDdddDddd',
-           'dDDdddDddd',
-           'ddDdddDddd',
-           'ddDdddDddd',
-           'ddDdddDddd',
-           'ddDdddDddd',
-           'ddDdddDddd']
-BARBIER_L = {'k': (BROWN, 1.6, 0.4), 'K': (BROWN, 3.0, 0.3), 'h': (BROWN, 2.8, 0.5),
-             'd': (BROWN, 4.8, 0.9), 'D': (BROWN, 3.4, 0.6)}
-
-# The woman drinking, her glass at her lips; the glass and her hand are drawn apart.
-ELLEN = ['...kkkk....',
-         '..kkkrRkk..',
-         '.kkkkkkkkk.',
-         '..hhsssS...',
-         '..hssssS...',
-         '..hscsSS...',
-         '...sSSq....',
-         '....SS.....',
-         '...dllld...',
-         '..dddlldd..',
-         '.ddddldddd.',
-         '.dddDddddd.',
-         'ddddDdddddd',
-         'dddDDdddddd',
-         'ddddDdddddd',
-         'dddDDdddddd']
-ELLEN_L = {'k': (NAVY, 2.0, 0.4), 'd': (NAVY, 4.8, 0.8), 'D': (NAVY, 3.4, 0.5)}
+# The woman with the glass, in the middle, facing right: a dark hat with a red flower, auburn hair.
+ELLEN = ['...kkkk...',
+         '..kkkrRk..',
+         '.kkkkkkkkk',
+         '..Hhsssss.',
+         '..Hhsscs..',
+         '..HhssqS..',
+         '...HsSS...',
+         '....SS....',
+         '...dllld..',
+         '..ddddddd.',
+         '.dddddddd.',
+         '.ddDdddddd',
+         'ddddDddddd',
+         'dddDDddddd',
+         'ddddDddddd',
+         'dddDDddddd',
+         'ddddDddddd']
+ELLEN_L = {'k': (NAVY, 1.8, 0.4), 'h': (BROWN, 3.8, 0.4), 'H': (BROWN, 2.6, 0.3), 'd': (NAVY, 5.0, 0.8),
+           'D': (NAVY, 3.6, 0.5)}
 
 
 def ellen(pl, t):
@@ -406,7 +366,7 @@ def ellen(pl, t):
     up = toast(t)
     lift = round(3 * up)
     # the glass: at her lips in the painting, raised in a toast, where it catches the light
-    gx, gy = x0 + 7, y0 + 4 - lift
+    gx, gy = x0 + 8, y0 + 4 - lift
     f[(gx, gy)] = mix(pt(CLOTH, 9.0), '#FFFFFF', up)
     f[(gx + 1, gy)] = mix(pt(CLOTH, 6.6), '#FFF6D8', up)
     f[(gx, gy + 1)] = mix('#D8A050', '#FFE48C', up)
@@ -421,13 +381,13 @@ def ellen(pl, t):
     return f
 
 
-# The man in a straw hat who bends over the young woman, facing left, in a pale shirt.
+# The man in a straw hat who bends over the young woman, facing left, in a pale blue shirt.
 MAGGIOLO = ['...yyyy..',
-            '..yyYYyy.',
+            '..yyyyyy.',
             '..bbbbbb.',
             'YyyyyyyyY',
-            '..cssshh.',
-            '..sssshh.',
+            '..ssssHh.',
+            '.csssshH.',
             '.qsssSh..',
             '..sSSS...',
             '...SSS...',
@@ -437,137 +397,126 @@ MAGGIOLO = ['...yyyy..',
             'wwwWwwwwW',
             'wwwWwwwwW',
             'wwWwwwwWW',
-            'wwwWwwwwW',
             'wwwWwwwwW']
-MAGGIOLO_L = {'w': (RIVER, 8.2, 0.6), 'W': (RIVER, 5.8, 0.5)}
+MAGGIOLO_L = {'w': (RIVER, 8.0, 0.6), 'W': (RIVER, 5.6, 0.5)}
 
-# Heads at the back right: a man in a top hat, a man in a dark hat.
-TOPHAT = ['.kkk.',
-          '.kkk.',
-          '.kkk.',
-          'kkkkk',
-          '.sssh',
-          '.ssSh',
-          '.qSS.',
-          '.SSS.',
-          'ddddd',
-          'ddddd',
-          'ddddd',
-          'ddddd']
-HAT2 = ['.kkkk.',
-        'kkkkkk',
-        '.hsss.',
-        '.hssS.',
-        '..sqS.',
-        '..SS..',
-        'dddddd',
-        'dddddd',
-        'dddddd',
-        'dddddd',
-        'dddddd']
-# A woman at the back right in a straw hat and a pale dress.
-JEANNE = ['.yyyy.',
-          'yyrRyy',
-          '.hssh.',
-          '.sscS.',
-          '..qS..',
-          '.llll.',
-          'llllWl',
-          'lWllWl',
-          'llWllW',
-          'lllWll']
-BACK_L = {'k': (NAVY, 1.4, 0.3), 'd': (NAVY, 3.4, 0.7)}
+# A man in a top hat at the back right, facing left into the talk.
+TOPHAT = ['..kkk..',
+          '..kkk..',
+          '..kKk..',
+          '.kkkkk.',
+          '..sshH.',
+          '.csshH.',
+          '.qsSH..',
+          '..SS...',
+          '.ddddd.',
+          'ddddddd',
+          'ddDdddd',
+          'dddDddd',
+          'ddDdddd',
+          'dddDddd',
+          'ddDdddd',
+          'dddDddd',
+          'ddDdddd',
+          'dddDddd']
+TOPHAT_L = {'k': (NAVY, 1.2, 0.3), 'K': (NAVY, 3.0, 0.2), 'd': (BROWN, 3.6, 0.7), 'D': (BROWN, 2.4, 0.4)}
 
-# The young woman leaning on the table, her chin in her hand: a straw hat with red flowers.
+# The young woman leaning on the table, chin in her hand, looking up at him: a straw hat with red
+# flowers, a wine-dark jacket.
 ANGELE = ['....rRr....',
           '..yyrRryy..',
           '.yyyyyyyyyy',
-          '...hsssh...',
-          '...hcssSh..',
-          '...hssSS...',
-          '....qSaa...',
-          '....SSaa...',
-          '..ddlldad..',
-          '.dddlldadd.',
-          'ddddlladddd',
-          'dddDlaaddd.',
-          'ddDDaaDddd.',
-          'ddDaadDdddd',
-          'dddaaDddddd',
-          'ddddDdddddd',
-          'dddDDdddddd',
-          'ddddDdddddd',
-          'dddDDdddddd',
-          'ddddDdddddd']
-ANGELE_L = {'d': (WINE, 3.4, 0.8), 'D': (WINE, 2.2, 0.5)}
+          '...Hhsss...',
+          '...Hhscs...',
+          '...HhssS...',
+          '....HqSa...',
+          '.....Saa...',
+          '..ddddaad..',
+          '.dddddaddd.',
+          'ddddddaddd.',
+          'dddddaaddd.',
+          'ddddaadddd.',
+          'dddDDddddd.',
+          'ddddDdddd..',
+          'dddDDdddd..']
+ANGELE_L = {'d': (WINE, 3.6, 0.8), 'D': (WINE, 2.4, 0.5)}
 
-# The man astride the chair at the front right, facing left: boater, white vest, arms folded on
-# the chair's back.
-CAILLE = ['.....yyyyy...',
-          '....yyYYyyy..',
-          '....bbbbbbb..',
-          '..YyyyyyyyyYY',
-          '....csssshh..',
-          '....ssssshh..',
-          '....qsssShh..',
-          '.....sSSS....',
-          '......AAA....',
-          '....aaWwwAa..',
-          '...aawwwwwWAa',
-          '..aAwwwwwwwWA',
-          '..aAwwwwwwwWA',
-          '..aawwwwwwwWA',
-          '.aaaaaawwwwWA',
-          '.AAAAAAAAwwWA',
-          'KKKKKKKKKKKKK',
-          'kkkkkkkkkkkkk',
-          'BB.k.kWk.k.BB',
-          'BBBk.kWk.kBBB',
-          'BBBk.kWk.kBBB',
-          'BBBkkkkkkkBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB',
-          'BBBBk...kBBBB']
-CAILLE_L = {'k': (BROWN, 3.0, 0.4), 'K': (BROWN, 4.6, 0.4), 'B': (NAVY, 3.4, 0.7)}
+# The man astride the chair at the front right, seen a little from behind, facing left: boater,
+# the back of his head and an ear, white vest, bare arms, his forearms on the chair's top rail.
+CAILLE = ['......yyyyyy......',
+          '.....yyyyyyyy.....',
+          '.....bbbbbbbb.....',
+          '..YyyyyyyyyyyyY...',
+          '....ssHHHHHHH.....',
+          '...csHHHHHHHs.....',
+          '....SsHHHHHH......',
+          '.....SSHHHH.......',
+          '.......SAAA.......',
+          '....aaaWwwwaaa....',
+          '...aaawwwwwwWaaa..',
+          '..aaAwwwwwwwwWAaa.',
+          '..aaAwwwwwwwwWAaa.',
+          '.aaA.wwwwwwwwW.Aa.',
+          'aaaaaAwwwwwwwW..A.',
+          'kkkkkkkWwwwwwW..a.',
+          'k...k.WWwwwwWW..A.',
+          'k...k.BBBBBBBBBB..',
+          'k...kBBBBBBBBBBB..',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.',
+          'k...kBBBBBBBBBBBB.']
+CAILLE_L = {'k': (STRAW, 3.4, 0.4), 'B': (NAVY, 3.4, 0.7)}
 
-# The young woman at the front left, in profile to the right: a hat heaped with flowers, a dark
-# blue dress with a white frill, her hand out to the dog.
-ALINE = ['.......rRr.....',
-         '....rrRrfrRr...',
-         '...frRrrgrRrf..',
-         '..yyyyyyyyyyyy.',
-         'YYYYyyyyyyyyyyy',
-         '...hhhhssss....',
-         '...hhhsssssS...',
-         '...hhhsscsss...',
-         '....hhssssqS...',
-         '.....HsSSS.....',
-         '......SSS......',
-         '....ddllldd....',
-         '...dddllldddd..',
-         '..ddddlllddddd.',
-         '..dddddllddddaa',
-         '.ddddDdddddddaa',
-         '.dddDDdddddd...',
-         '.ddddDddddddd..',
-         'dddddDDdddddd..',
-         'ddddDDDdddddd..']
-ALINE_L = {'d': (NAVY, 3.6, 0.8), 'D': (NAVY, 2.2, 0.4)}
+# The young woman at the front left, in profile to the right: a broad straw hat with red flowers
+# heaped on its crown, sitting on her dark hair, a dark blue dress with a white frill, her hands
+# out to the dog.
+ALINE = ['.......rRrr.......',
+         '.....rRrgrRr......',
+         '....rryyyyyRr.....',
+         '.yyyyyyyyyyyyyy...',
+         'YYyyyyyyyyyyyyyY..',
+         '...HHhhhsssss.....',
+         '...HhhhsssssS.....',
+         '..HHhhhsscssss....',
+         '..HH.hhsssssS.....',
+         '......hssqsS......',
+         '.......SssS.......',
+         '........SS........',
+         '.....ddllldd......',
+         '....dddllldddd....',
+         '...ddddlllddddd...',
+         '..dddddlldddddda..',
+         '..ddddddddddddaaa.',
+         '.dddddDdddddddddaa',
+         '.ddddDDdddddddddaa',
+         '.dddddDddddddddd..',
+         'ddddddDdddddddd...',
+         'dddddDDddddddd....']
+ALINE_L = {'d': (NAVY, 3.8, 0.8), 'D': (NAVY, 2.4, 0.4), 'h': (BROWN, 2.4, 0.4), 'H': (BROWN, 1.4, 0.3)}
+ALINE += ['dddddDdddddddd....' if i % 2 else 'ddddddDddddddd....' for i in range(20)]
 
-# The little dog on the table, its face to her; its front paw is drawn apart.
-DOG = ['.ee....',
-       'dddd...',
-       'dKddddd',
-       '.dddddd',
-       '.dd..dd']
-DOG_L = {'d': (BROWN, 2.0, 0.4), 'e': (BROWN, 3.0, 0.3), 'K': '#2C1C18'}
+# The little dog on the table, facing her: pricked ears, a pale muzzle, a dark coat, a tail up.
+DOG = ['.e.e.....',
+       '.eee.....',
+       'mmmdd....',
+       '.mddd....',
+       '..dddddd.',
+       '..ddddddt',
+       '..dD..dD.']
+DOG_L = {'d': (BROWN, 2.6, 0.3), 'D': (BROWN, 1.4, 0.2), 'e': (BROWN, 1.0, 0.2), 'm': (BROWN, 5.6, 0.2),
+         't': (BROWN, 3.4, 0.2)}
 
 
 def aline_and_dog(pl, t):
@@ -576,14 +525,14 @@ def aline_and_dog(pl, t):
     dx, dy = pl.at['dog']
     g = figure(DOG, DOG_L, dx, dy)
     up = paw(t)
-    # the paw: on the cloth, then lifted in her fingers as if to wave
-    if up < 0.25:
-        g[(dx, dy + 5)] = tone(BROWN, 2.0, dx, dy + 5, 0.3)
-    elif up < 0.75:
-        g[(dx - 1, dy + 4)] = tone(BROWN, 2.4, dx - 1, dy + 4, 0.3)
-    else:
-        g[(dx - 1, dy + 3)] = tone(BROWN, 2.4, dx - 1, dy + 3, 0.3)
+    # the near front paw: on the cloth, then lifted in her fingers as if to wave
+    paw_at = [(dx + 2, dy + 6), (dx + 1, dy + 5), (dx, dy + 4)][0 if up < 0.25 else 1 if up < 0.75 else 2]
+    g[paw_at] = tone(BROWN, 2.6, *paw_at, 0.3)
+    # her hands at the dog's side and under the paw
+    for q in ((dx + 1, dy + 4), (paw_at[0] - 1, paw_at[1])):
+        g[q] = tone(SKIN, 7.0, *q, 0.3)
     f.update(g)
+    CRISP.update(g)
     return f
 
 
@@ -610,11 +559,6 @@ def balcony(pl):
             else:
                 c = mix(tone(BROWN, 4.4 + 0.06 * (row - top), x, row, 0.9), '#C88C5C', 0.2)
             f[(x, row)] = c
-    # the crowd at the back right, in shade behind the faces
-    for x in range(46, N):
-        for y in range(round(22 - 0.4 * (x - 46)) if pl.art else 30, N):
-            if (x, y) not in f or y < 46:
-                f[(x, y)] = mix(tone(NAVY, 3.6, x, y, 0.9), '#6C4C4C', 0.3)
     return f
 
 
@@ -642,32 +586,25 @@ def table(pl):
         if 0 <= x < N and 0 <= y < N:
             f[(x, y)] = c
             CRISP.add((x, y))
-    # bottles at the back of the table, each with a lit edge
-    for bx, h, ramp in ((21, 9, LEAF), (24, 11, WINE), (29, 7, NAVY), (33, 9, LEAF)):
+    # bottles grouped at the back edge of the table, each with a lit edge and a blue shadow
+    for bx, h, ramp in ((28, 9, LEAF), (31, 11, WINE), (35, 8, LEAF)):
         for j in range(h):
-            y = top + 2 - j
+            y = top + 1 - j
             w = 2 if j < h - 3 else 1
             for i in range(w):
                 put(bx + i, y, tone(ramp, 1.8 + (3.4 if i == 0 and 1 < j < h - 3 else 0), bx + i, y, 0.2))
-        put(bx + 2, top + 2, mix(f.get((bx + 2, top + 2), shade), shade, 0.6))
-        put(bx + 2, top + 3, mix(f.get((bx + 2, top + 3), shade), shade, 0.4))
-    # glasses: a bright rim, wine or gold in the bowl, a blue shadow beside
-    for gx, gy, wine in ((18, top + 1, '#C8505C'), (27, top + 2, '#E8C070'), (37, top + 1, '#C8505C'),
-                         (13, top + 7, '#E8C070'), (25, top + 8, '#C8505C'), (34, top + 6, '#E8C070'),
-                         (19, top + 12, '#C8505C')):
+        put(bx + 2, top + 1, mix(f.get((bx + 2, top + 1), shade), shade, 0.6))
+    # glasses beside them: a bright rim, wine or gold in the bowl
+    for gx, gy, wine in ((25, top, '#C8505C'), (38, top, '#E8C070'), (41, top + 1, '#C8505C'),
+                         (33, top + 3, '#E8C070')):
         put(gx, gy, '#FFFFFF')
         put(gx + 1, gy, tone(CLOTH, 7.0, gx + 1, gy, 0.2))
         put(gx, gy + 1, wine)
         put(gx + 1, gy + 1, mix(wine, '#5C2C40', 0.4))
         put(gx, gy + 2, tone(CLOTH, 7.6, gx, gy + 2, 0.2))
         put(gx + 2, gy + 2, mix(f.get((gx + 2, gy + 2), shade), shade, 0.5))
-    # plates
-    for px_, py_ in ((29, top + 5), (8, top + 3), (30, top + 12)):
-        for i in range(5):
-            put(px_ + i, py_, tone(CLOTH, 9.6 if 0 < i < 4 else 7.4, px_ + i, py_, 0.2))
-            put(px_ + i, py_ + 1, tone(CLOTH, 6.8, px_ + i, py_ + 1, 0.2))
-    # the bowl of fruit: grapes, peaches and a pear, heaped
-    bx, by = 3, min(top + 9, N - 6)
+    # the bowl of fruit, in front: grapes, peaches and a pear heaped on a white dish
+    bx, by = 30, min(top + 7, N - 6)
     fruit = ['...gg.....',
              '..pPpRr...',
              '.pPpPrRrY.',
@@ -675,7 +612,7 @@ def table(pl):
              'bbbbbbbbbb',
              '.BBBBBBBB.']
     legend = {'p': (WINE, 4.6), 'P': (WINE, 3.0), 'R': (RED, 4.6), 'r': (RED, 6.4), 'Y': (STRAW, 7.2),
-              'y': (STRAW, 8.4), 'g': (LEAF, 5.0), 'b': (CLOTH, 8.4), 'B': (CLOTH, 6.0)}
+              'y': (STRAW, 8.4), 'g': (LEAF, 5.0), 'b': (CLOTH, 8.8), 'B': (CLOTH, 5.6)}
     for j, row in enumerate(fruit):
         for i, ch in enumerate(row):
             if ch in legend:
@@ -689,12 +626,9 @@ def picture(k, art):
     CRISP.clear()
     f = bank(pl, t, 24 + pose(k))
     pk.lay(f, balcony(pl))
-    pk.lay(f, figure(TOPHAT, COMMON | BACK_L, *pl.at['back']), figure(HAT2, COMMON | BACK_L, *pl.at['back2']),
-           figure(JEANNE, COMMON | BACK_L, *pl.at['jeanne']))
+    pk.lay(f, figure(TOPHAT, COMMON | TOPHAT_L, *pl.at['tophat']))
     pk.lay(f, figure(MAGGIOLO, COMMON | MAGGIOLO_L, *pl.at['maggiolo']))
-    pk.lay(f, figure(LOUISE, COMMON | LOUISE_L, *pl.at['louise']))
     pk.lay(f, ellen(pl, t))
-    pk.lay(f, figure(BARBIER, COMMON | BARBIER_L, *pl.at['barbier']))
     pk.lay(f, rail_man(pl, t))
     pk.lay(f, figure(ANGELE, COMMON | ANGELE_L, *pl.at['angele']))
     pk.lay(f, table(pl))
