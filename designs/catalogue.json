@@ -185,6 +185,11 @@
    "id": "quebec",
    "title": "Québec",
    "about": "Québec in deep winter: carnival, river ice and frozen falls in blue-white snow, pink-gold dusk and warm window light."
+  },
+  {
+   "id": "louisiana",
+   "title": "Louisiana",
+   "about": "Louisiana in carnival season: the French Quarter, the bayous and the river in warm gold fading to purple dusk."
   }
  ],
  "designs": [
@@ -8321,6 +8326,236 @@
     "title": "Laurentian Cabin",
     "description": "A snowshoe trail winds through snowy spruces to a lit log cabin by a frozen lake in the Laurentians at dusk, and a snowshoe hare hops across it.",
     "gif": "gallery/laurentian-cabin-art.gif"
+   }
+  },
+  {
+   "template": "charlevoix-train",
+   "title": "Charlevoix Shore",
+   "description": "A little lit train runs along the snowy shore of the St. Lawrence at dusk, between rounded hills and a river of ice, crows lifting from the beach.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/charlevoix-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "charlevoix-train-art",
+    "title": "Charlevoix Shore",
+    "description": "A little lit train runs along the snowy shore of the St. Lawrence at dusk, between rounded hills and a river of ice, crows lifting from the beach.",
+    "gif": "gallery/charlevoix-train-art.gif"
+   }
+  },
+  {
+   "template": "beaver-lake-skate",
+   "title": "Skating on Mount Royal",
+   "description": "Skaters circle a small lamp-lit frozen lake in a snowy hilltop park at dusk, the city's lights spread out far below under a pink-gold sky.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/beaver-lake-skate.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "beaver-lake-skate-art",
+    "title": "Skating on Mount Royal",
+    "description": "Skaters circle a small lamp-lit frozen lake in a snowy hilltop park at dusk, the city's lights spread out far below under a pink-gold sky.",
+    "gif": "gallery/beaver-lake-skate-art.gif"
+   }
+  },
+  {
+   "template": "old-montreal-snow",
+   "title": "Old Montréal",
+   "description": "A dark horse pulls an open sleigh past grand grey-stone fronts in Old Montréal on a snowy evening, lamps glowing and snow falling.",
+   "tags": [
+    "montreal",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/old-montreal-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "old-montreal-snow-art",
+    "title": "Old Montréal",
+    "description": "A dark horse pulls an open sleigh past grand grey-stone fronts in Old Montréal on a snowy evening, lamps glowing and snow falling.",
+    "gif": "gallery/old-montreal-snow-art.gif"
+   }
+  },
+  {
+   "template": "harp-seal-ice",
+   "title": "Seals on the Ice",
+   "description": "Harp seals and their white pups rest on the pack ice by the Magdalen Islands at dusk; one slides into a channel and pops up for a look round.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "nature",
+   "face_gif": "gallery/harp-seal-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "harp-seal-ice-art",
+    "title": "Seals on the Ice",
+    "description": "Harp seals and their white pups rest on the pack ice by the Magdalen Islands at dusk; one slides into a channel and pops up for a look round.",
+    "gif": "gallery/harp-seal-ice-art.gif"
+   }
+  },
+  {
+   "template": "french-quarter-rain",
+   "title": "French Quarter Rain",
+   "description": "A morning shower drips from iron-lace balconies and hanging ferns on pastel townhouses in the French Quarter while a trumpeter plays under an awning.",
+   "tags": [
+    "neworleans",
+    "rain",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "creative",
+   "face_gif": "gallery/french-quarter-rain.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "french-quarter-rain-art",
+    "title": "French Quarter Rain",
+    "description": "A morning shower drips from iron-lace balconies and hanging ferns on pastel townhouses in the French Quarter while a trumpeter plays under an awning.",
+    "gif": "gallery/french-quarter-rain-art.gif"
+   }
+  },
+  {
+   "template": "king-cake",
+   "title": "King Cake",
+   "description": "A braided king cake sugared purple, green and gold waits on a sunny kitchen table with one slice cut, and the cat on the windowsill can hardly bear it.",
+   "tags": [
+    "louisiana",
+    "kingcake",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "everyday",
+   "face_gif": "gallery/king-cake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "king-cake-art",
+    "title": "King Cake",
+    "description": "A braided king cake sugared purple, green and gold waits on a sunny kitchen table with one slice cut, and the cat on the windowsill can hardly bear it.",
+    "gif": "gallery/king-cake-art.gif"
+   }
+  },
+  {
+   "template": "jackson-square",
+   "title": "Jackson Square",
+   "description": "The white three-spired cathedral rises over Jackson Square in late-afternoon gold, painters' easels stand along the iron fence and a flock of pigeons lifts off the flagstones.",
+   "tags": [
+    "neworleans",
+    "jacksonsquare",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "creative",
+   "face_gif": "gallery/jackson-square.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "jackson-square-art",
+    "title": "Jackson Square",
+    "description": "The white three-spired cathedral rises over Jackson Square in late-afternoon gold, painters' easels stand along the iron fence and a flock of pigeons lifts off the flagstones.",
+    "gif": "gallery/jackson-square-art.gif"
+   }
+  },
+  {
+   "template": "beignets",
+   "title": "Beignets",
+   "description": "Three beignets under drifts of powdered sugar and a café au lait on a marble sidewalk table in the French Quarter, while a sparrow hops up for crumbs.",
+   "tags": [
+    "neworleans",
+    "beignets",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "everyday",
+   "face_gif": "gallery/beignets.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "beignets-art",
+    "title": "Beignets",
+    "description": "Three beignets under drifts of powdered sugar and a café au lait on a marble sidewalk table in the French Quarter, while a sparrow hops up for crumbs.",
+    "gif": "gallery/beignets-art.gif"
+   }
+  },
+  {
+   "template": "st-charles-streetcar",
+   "title": "Streetcar under the Oaks",
+   "description": "An old streetcar glides along a grassy avenue under a tunnel of huge live oaks, carnival beads still caught in the branches and gold light falling through.",
+   "tags": [
+    "neworleans",
+    "streetcar",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "creative",
+   "face_gif": "gallery/st-charles-streetcar.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "st-charles-streetcar-art",
+    "title": "Streetcar under the Oaks",
+    "description": "An old streetcar glides along a grassy avenue under a tunnel of huge live oaks, carnival beads still caught in the branches and gold light falling through.",
+    "gif": "gallery/st-charles-streetcar-art.gif"
+   }
+  },
+  {
+   "template": "shotgun-houses",
+   "title": "Shotgun Houses",
+   "description": "A row of brightly painted shotgun houses on a wet street in New Orleans as the rain clears, a cat stretching on a stoop.",
+   "tags": [
+    "neworleans",
+    "rain",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "creative",
+   "face_gif": "gallery/shotgun-houses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "shotgun-houses-art",
+    "title": "Shotgun Houses",
+    "description": "A row of brightly painted shotgun houses on a wet street in New Orleans as the rain clears, a cat stretching on a stoop.",
+    "gif": "gallery/shotgun-houses-art.gif"
    }
   }
  ]
