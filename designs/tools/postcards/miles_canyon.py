@@ -6,11 +6,12 @@ tall, continuous cliff of columnar basalt lit pink-gold by the low sun up the ca
 of unlike width and tone with a few long, uneven shadow lines fading downward, deep violet at its foot, snow along
 its top edge and on a few ledges, dark spruce along its rim. Below it the river runs fast and open, jade-green,
 deepest in its middle and paler toward the banks, the sunlit cliff's rose wavering in it, between thick white and
-blue ice shelves that overhang the water; it curves away up the canyon to the right, a narrowing ribbon between the
-far wall and the canyon's near wall beyond the bend, and turns out of sight. Our own rim shows only as a dark, snowy
-edge in the bottom-left corner with two spruce. Up the canyon, small against the pink sky of the bend, a slender
-suspension footbridge spans it: a thin dark deck with a gentle sag between two tiny plain posts and one cable just
-above it, sagging with it. The sky above the far rim is open and wide, blue overhead, pink low over the bend.
+blue ice shelves that overhang the water; it is one continuous ribbon, curving from the lower left up and away to
+the right and narrowing as it goes behind the far wall's end, where a soft violet shadow closes the view. Its near
+bank is a gently curving snowy shore along the panel's foot; our own rim shows only as a dark, snowy edge in the
+bottom-left corner with two spruce. High across the canyon's turn, against the pink sky, a slender suspension
+footbridge spans from the far rim to a short stretch of rim at the right edge: a dark deck two pixels deep with a
+gentle sag between two tiny plain posts, and one cable above it, sagging with it. The sky above the far rim is open and wide, blue overhead, pink low over the bend.
 
 Something alive. The riffles and thin white water lines run down the river toward the lower left; ice pans drift
 down it from the bend, growing as they come and turning slowly; frost smoke rises off the open water in soft white
@@ -27,7 +28,7 @@ their periods a loop; each pan travels the river in three loops, with three pans
 way apart, so the pans at the loop's end stand where the pans at its start stood.
 
 How it is drawn. The scene is laid out on the panel: the far wall between its rim and its foot, the river's middle
-as a path from the bend to past the panel's foot (each river pixel knows how far along and across it lies, so the
+as a path from the bend to past the panel's foot, between the cliff's foot and the near shore (each river pixel knows how far along and across it lies, so the
 water's pattern flows along the river and widens as it comes near), the ice shelves along both banks, and the
 near rim's corner. The cliff is shaded column by column in bands, never in outlined cells. The ice pans are small
 broken sheets drawn as polygons on the river's path; the frost smoke is the kit's veil, each pixel thickening and
@@ -246,17 +247,15 @@ def foot_row(L, x):
     return 54.0 - 10.0 * (x / 55.0) + 1.2 * (vnoise(x, 2, 5.0, 803) - 0.5)
 
 
-def near_top(L, x):
-    """The top edge of the canyon's near wall beyond the bend: along the ribbon's near bank, rising at the panel's
-    right edge to hide the ribbon where the river turns out of sight."""
-    c, hw = ribbon(L, x)
-    return c + hw - (c + hw - (L['rim'] + 3.0)) * smoothstep((x - 55) / 7.0)
+def shore_row(L, x):
+    """The river's near bank: a gently curving snowy shore along the panel's foot, rising to the right with the river
+    as it narrows up the canyon."""
+    c, hw = ribbon(L, max(x, BEND_X))
+    near = c + hw + 0.6
+    return N + 1.0 - (N + 1.0 - near) * smoothstep((x - 14) / (64 - 14)) ** 0.8
 
 
-def main_top(L, x):
-    """Right of the bend, the row where the near water begins again below the canyon's near wall beyond the bend."""
-    c, hw = ribbon(L, x)
-    return c + hw + 3.0 + 0.75 * max(0.0, x - BEND_X)
+RIGHT_RIM = 4.0       # rows below the far rim where the canyon's near rim shows at the right edge, beyond the turn
 
 
 # the river's middle, from the far bend (upper right) to past the panel's foot (lower left), and its half-width
@@ -338,10 +337,9 @@ def scene_map(L):
             if py < foot_row(L, x):
                 kind[y, x] = 1
                 continue
-            if x >= BEND_X:
-                if near_top(L, x) <= py < main_top(L, x):
-                    kind[y, x] = 2                          # the canyon's near wall beyond the bend
-                    continue
+            if py >= shore_row(L, x):
+                kind[y, x] = 2                              # the near shore
+                continue
             kind[y, x] = 3
             riv[(x, y)] = (s, ph, max(-1.0, min(1.0, across)), hw)
     _MAP[L['art']] = (kind, riv)
@@ -444,17 +442,17 @@ def cliff_colour(L, x, y, glow):
     return mix(c, ramp('yk_miles_haze', 4.6 + glow), 0.3 * far)
 
 
-def distant_colour(L, x, y, glow):
-    """The canyon's near wall beyond the bend, seen across the ribbon: shaded violet rock, faint upright bands, snow
-    along its top edge, hazed pink by the distance."""
-    top = near_top(L, x)
-    h = smoothstep((y + 0.5 - top) / 10.0)
-    c = mix(ramp('yk_miles_basalt', 3.6 - 1.2 * h), ramp('yk_miles_haze', 3.4 + 0.5 * glow), 0.45)
-    if (x * 7) % 5 == 0:
-        c = mix(c, ramp('yk_miles_basalt', 1.6), 0.35 * (1 - h))
-    if y + 0.5 - top < 1.0:
-        c = ramp('yk_snow', 5.4)
-    return c
+def shore_colour(L, x, y):
+    """The near shore along the panel's foot: snow in soft drifts, lilac in the canyon's shade, bluer along the edge
+    where it meets the water."""
+    e = y + 0.5 - shore_row(L, x)
+    n = vnoise(x * 0.7, y * 0.9, 3.0, 880)
+    c = ramp('yk_snow', 5.2 + 1.2 * n - 0.3 * smoothstep((x - 40) / 20))
+    if e < 1.0:
+        c = ramp('yk_ice', 4.2)
+    elif e < 3.0:
+        c = mix(c, ramp('yk_snow', 3.8), 0.5 * (1 - (e - 1.0) / 2.0))   # blue shade along the bank's edge
+    return mix(c, ramp('yk_miles_haze', 4.6), 0.3 * smoothstep((x - 44) / 18))
 
 
 def near_rim_colour(x, y):
@@ -482,13 +480,11 @@ def shelf(L, x, y, s, across, hw):
     e_far = py - foot_row(L, x)                                  # pixels below the far wall's foot
     _, de = near_rim(x + 0.5, py)
     e_near = min(N - py, -de)
+    e_near = min(e_near, shore_row(L, x) - py)
+    near_w = min(near_w, 1.0 + 0.1 * (shore_row(L, x) - foot_row(L, x)))
     if x >= BEND_X:
-        c0, rw = ribbon(L, x)
         k = smoothstep((x - BEND_X) / 6.0)
         far_w = far_w * (1 - k) + 1.0 * k
-        if py >= near_top(L, x):
-            e_far = py - main_top(L, x)
-            far_w = 1.6
     if e_far < far_w:
         lip = far_w - e_far
         c = ramp('yk_snow', 5.6 + 0.8 * vnoise(x, y, 2.0, 842)) if e_far < far_w - 1.2 else ramp('yk_ice', 4.9)
@@ -527,17 +523,32 @@ def rim_spruce(im, L):
             far_spruce(im, x, foot, foot - top, 0.35 + 0.18 * (foot - top), rnd.randint(0, 999),
                        haze=0.35 * smoothstep((x - 30) / 30.0))
         x += rnd.uniform(1.2, 2.6)
-    x = 56.0                                         # small spruce on the near wall's rim beyond the bend
-    while x < 59:
-        foot = near_top(L, int(min(N - 1, x))) + 0.6
-        h = 1.6 + 1.6 * rnd.random()
-        far_spruce(im, x, foot, h, 0.4 + 0.18 * h, rnd.randint(0, 999), haze=0.3)
-        x += rnd.uniform(1.6, 3.0)
 
 
 def near_trees(im, L):
     tall_spruce(im, 3.0, 50.0, 30.0 if L['art'] else 24.0, 4.2, 7, lit_side=1)
     tall_spruce(im, 13.5, 57.0, 15.0, 3.0, 3, lit_side=1)
+
+
+def turn(im, L, glow):
+    """Where the canyon turns out of sight: the soft violet shadow of the far wall's end closing the view over the
+    river's last narrow stretch, and above it a short stretch of the canyon's near rim at the panel's right edge, snow
+    on its top, where the bridge lands."""
+    R = L['rim']
+    for y in range(int(R) - 2, N):
+        for x in range(54, N):
+            a = 0.7 * smoothstep((x - 55) / 7.0) * smoothstep((shore_row(L, x) - y - 0.5) / 3.0)
+            a *= smoothstep((y + 0.5 - (rim_row(L, x) + 1.0)) / 3.0)
+            if a > 0.02:
+                put(im, x, y, mix(ramp('yk_miles_basalt', 2.6), ramp('yk_miles_haze', 2.8 + 0.6 * glow), 0.5),
+                    round(a * 10) / 10)
+    top = R + RIGHT_RIM
+    for x in range(59, N):
+        t = top - 0.6 * (x - 59) / 4.0
+        for y in range(int(t), int(t) + 6):
+            a = max(0.0, min(1.0, y + 1 - t)) * (1 - smoothstep((y - t - 2) / 4.0))
+            c = warm_snow(0.65) if y < t + 1.2 else mix(ramp('yk_miles_basalt', 2.0), ramp('yk_miles_haze', 2.6), 0.4)
+            put(im, x, y, c, a)
 
 
 # ---- still pictures
@@ -559,7 +570,7 @@ def still(art, glow):
                 if k == 1:
                     put(im, x, y, cliff_colour(L, x, y, glow))
                 elif k == 2:
-                    put(im, x, y, distant_colour(L, x, y, glow))
+                    put(im, x, y, shore_colour(L, x, y))
                 elif k == 4:
                     put(im, x, y, near_rim_colour(x, y))
                 elif k == 3:
@@ -570,6 +581,7 @@ def still(art, glow):
                     else:
                         put(im, x, y, c)
         rim_spruce(im, L)
+        turn(im, L, glow)
         _STILL[key] = (im, water)
     return _STILL[key]
 
@@ -701,8 +713,8 @@ def smoke(im, L, p):
 
 def bridge_geom(L):
     rx = 63
-    return dict(x0=48, x1=rx, y0=rim_row(L, 48) + 0.6, y1=near_top(L, rx) - 0.4, sag=1.5,
-                cable=1.4)
+    return dict(x0=45, x1=rx, y0=rim_row(L, 45) + 0.4, y1=L['rim'] + RIGHT_RIM - 0.8, sag=2.0,
+                cable=3.4)
 
 
 def deck_row(B, x):
@@ -711,17 +723,19 @@ def deck_row(B, x):
 
 
 def bridge(im, L):
-    """A slender arc across the canyon: a thin dark deck line with a gentle sag between two tiny plain posts on the
-    rims, and one cable just above it, sagging with it, resting on the posts' tops. Nothing crosses."""
+    """A slender arc high across the canyon's turn: a dark deck two pixels deep with a gentle sag between two tiny
+    plain posts on the rims, and one cable above it, sagging with it, resting on the posts' tops, high enough that the
+    walker passes under it. Nothing crosses."""
     B = bridge_geom(L)
     dark = ramp('yk_wood', 0.6)
     for x in range(B['x0'], B['x1'] + 1):
         yy = deck_row(B, x + 0.5)
         y = int(math.floor(yy))
         f = yy - y
-        put(im, x, y, dark, 1.0 * (1 - f) + 0.1)
+        put(im, x, y, dark, 0.85 * (1 - f) + 0.15)            # a deck two pixels deep
+        put(im, x, y + 1, dark, 1.0)
         if f > 0.25:
-            put(im, x, y + 1, dark, 1.0 * f)
+            put(im, x, y + 2, dark, 0.85 * f)
         cy = yy - B['cable']
         if B['x0'] < x < B['x1']:
             yc = int(math.floor(cy))
