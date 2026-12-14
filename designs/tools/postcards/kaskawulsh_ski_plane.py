@@ -1,21 +1,23 @@
 """kaskawulsh-ski-plane: Over the Icefield, a design of the Yukon series.
 
-The picture. Late winter in Kluane, seen from the air. A huge glacier sweeps through the mountains below: its surface
-is lilac snow and blue ice, striped along its length by long dark bands of moraine, the rubble the ice carries down
-from the ridges. Two rivers of ice meet in the middle distance: a broad one from the far icefield to the right and a
-narrower one from the left, round the toe of the ridge between them. Where they join, the rubble along their touching
-edges becomes one dark stripe down the middle of the merged glacier, and the stripes of both run on side by side,
-curving, of unequal widths, some faint, some bold, toward the viewer. Blue crevasse fields break the ice near its
-edges and below the junction. Snowy, jagged mountains wall the glacier on both sides: the low sun from the left
-lights their west faces pink and leaves the rest in blue shade, and a range of peaks closes the far distance under a
-sky that runs from pale gold and rose at the horizon to deep twilight blue overhead.
+The picture. Late winter in Kluane, seen from the air. A huge glacier sweeps through a valley below: its surface is
+white ice, a cool blue on white where the mountains' shadow lies, with faint paler and bluer flow-bands, striped along
+its length by long dark grey-brown bands of moraine, the rock debris the ice carries down from the ridges, ragged at
+their edges and speckled with stones. Two rivers of ice meet in the middle distance: a broad one from the far
+icefield to the right and a narrower one from the left, round the toe of the ridge between them. Where they join,
+the debris along their touching edges becomes one dark stripe down the merged glacier, and the stripes of both run
+on side by side, curving, of unequal widths, toward the viewer. Short, curved dark blue crevasses break the ice in
+clusters near its edges, where it bends and below the junction, and it breaks into seracs where the arms meet. Dark
+rock walls with snow in patches rise on both sides; the low sun from the left leaves pink only on the high snow, and
+a range of jagged peaks closes the far distance under a sky that runs from pale gold and rose at the horizon to deep
+twilight blue overhead.
 
 Something alive. A small ski plane, in colours of our own (a cream fuselage with a deep teal stripe, a red tail, a
-short windscreen, skis on short struts, its propeller only a faint pale blur), flies in from the left and banks
-gently away across the glacier, its small soft shadow sliding over the ice below it at an offset. It is seen from
-the side and a little above and behind, so its high wing is a plank slanting from the far tip above the cabin down
-to the near tip at the belly and never past it: the wing never crosses the body as a plus. Wisps of cloud
-drift past a peak, and the pink light on the peaks deepens a little and fades back.
+small dark windscreen behind a rounded nose, skis on short struts, its propeller only a faint pale blur), flies in
+from the left and banks gently away across the glacier, its small soft shadow sliding over the ice below it at an
+offset. Its high wing is a thin plank lying along the top of the cabin at a gentle slant, with a darker underside;
+nothing crosses the body, so no pose makes a plus. A soft dark-blue edge keeps the cream plane clear on white ice.
+Wisps of cloud drift past a peak, and the pink light on the peaks deepens a little and fades back.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the glacier quiet, the plane's nose just in at the left
@@ -27,11 +29,11 @@ How it is drawn. The glacier is three ruled bands (the merged trunk, the main ar
 edge curves; every point across a band has a flow line (psi) that is the same in the trunk and in the arm it came
 from, so the moraines (dark rubble at fixed psi, with widths that wander along the flow) run unbroken through the
 junction. Bands are rasterised forward at 4x4 samples a pixel. The mountain sides are spurs: each a tent whose two
-flanks fall away from its ridge line, the ground taking the highest tent, lit by how squarely it faces the low sun,
-with the pink only on the high ground and the valley in twilight blue. The far range's summits each have a lit face
-and a shaded one parted by a wandering ridge, with a warm rim of the last sun along their lit crests. The Yukon
-series' shared ramps and warm_snow() come from aurora_tent.py; this picture adds yk_kaskawulsh_moraine,
-yk_kaskawulsh_cream, yk_kaskawulsh_teal and yk_kaskawulsh_red.
+flanks fall away from its ridge line, the ground taking the highest tent, lit by how squarely it faces the low sun:
+dark rock with snow in patches, the pink only on the high snow and the valley in twilight blue. The far range's
+summits each have a lit face and a shaded one parted by a wandering ridge, with a warm rim of the last sun along
+their lit crests. The Yukon series' shared ramps and warm_snow() come from aurora_tent.py; this picture adds
+yk_kaskawulsh_ice, yk_kaskawulsh_moraine, yk_kaskawulsh_cream, yk_kaskawulsh_teal and yk_kaskawulsh_red.
 
 The face. The clock and the date sit on the still twilight sky in the series' cream and pale gold pair. The tall
 peaks stand only in the side columns above row 28; the plane flies below row 28, and nothing at x 10-54 above it
@@ -74,8 +76,11 @@ pk.register_ramps({
 # ---- this picture's materials
 
 pk.register_ramps({
-    # the moraines' rubble on the ice: dark slate-brown, warm where the low sun catches it
-    'yk_kaskawulsh_moraine': pk.make_ramp(['#120E22', '#221A32', '#362A42', '#4E3C52', '#6C5462', '#8E7076']),
+    # the moraines' rock debris on the ice: dark grey-brown, a little warmer where the low sun catches it
+    'yk_kaskawulsh_moraine': pk.make_ramp(['#141418', '#26241F', '#3A3630', '#524B42', '#6E6558', '#8C8272']),
+    # glacier ice: cool blue-grey in shadow to white in the light, never lilac
+    'yk_kaskawulsh_ice': pk.make_ramp(['#2A3A66', '#4A5E8C', '#7288B2', '#9EB2CE', '#C8D6E6', '#E8EFF5',
+                                       '#FAFCFD']),
     # the plane's cream fuselage and wing, from its shaded belly to its sunlit top
     'yk_kaskawulsh_cream': pk.make_ramp(['#3A3450', '#6E6276', '#A89AA4', '#DCCCC4', '#F6EAD8', '#FFF8EC']),
     # the deep teal stripe along the fuselage
@@ -116,7 +121,7 @@ def warm_snow(level):
 # ---- layout: the horizon's row, and the glacier drawn in (x, v) with v 0 at the horizon and 1 at the bottom
 
 def horizon(art):
-    return 17.0 if art else 31.0
+    return 19.0 if art else 31.0
 
 
 def to_y(v, art):
@@ -187,10 +192,13 @@ def moraine_cover(psi, s, sc):
         wob = _wob(s / 9.0, seed)
         ww = w * (0.6 + 0.8 * wob)
         drift = (_wob(s / 22.0 + 3.0, seed + 20) - 0.5) * 0.03
-        rag = (_wob(s / 1.7, seed + 60) - 0.5) * 0.008          # the rubble's ragged edge
+        rag = (_wob(s / 0.9, seed + 60) - 0.5) * 0.4 * ww + (_wob(s / 0.45, seed + 70) - 0.5) * 0.2 * ww
+        side = np.sign(psi - m0 - drift)
+        rag = rag * (0.6 + 0.8 * (_wob(s / 0.7 + side * 4.0, seed + 80)))    # each edge ragged on its own
         d = np.abs(psi - m0 - drift)
-        cov = np.clip((ww / 2 + rag - d) / 0.004 + 0.5, 0, 1)
-        fade = 0.6 + 0.4 * _wob(s / 14.0 + 9.0, seed + 40)
+        cov = np.clip((ww / 2 + rag - d) / 0.003 + 0.5, 0, 1)
+        brk = _wob(s / 5.0 + 2.0, seed + 90)                                 # here and there it breaks up
+        fade = (0.7 + 0.3 * _wob(s / 14.0 + 9.0, seed + 40)) * np.where(brk > 0.93, 0.6, 1.0)
         out = np.maximum(out, cov * dark * fade)
     return out
 
@@ -206,37 +214,54 @@ def _wob(s, seed):
     return h0 + (h1 - h0) * f
 
 
+def _hash(x, y, seed):
+    """Per-cell noise in 0..1 for integer arrays x, y."""
+    return (np.sin(x * 12.9898 + y * 78.233 + seed * 37.719) * 43758.5453) % 1.0
+
+
 def ice_colour(psi, s, sc, xs, ys, art):
-    """The glacier's own surface: lilac snow, pink where the low sun reaches, blue in the mountains' shadows."""
-    out = np.zeros(psi.shape + (3,))
-    snow_shade = arr(ramp('yk_snow', 3.7))
-    snow_mid = arr(ramp('yk_snow', 4.8))
-    snow_sun = arr(mix(ramp('yk_snow', 6.0), ramp('yk_pink_sun', 6.5), 0.4))
-    # the low sun from the left: the far ice and the trunk's right half catch it; a long shadow lies across the
-    # trunk's near left from the ridge beside it
+    """The glacier's own surface: white in the light, a cool blue on white in the mountains' shadow, with a faint
+    flow-banding of paler and bluer streaks along its length."""
     vs = (ys - horizon(art)) / (N - horizon(art))
-    light = np.clip(0.55 + 0.2 * psi + 0.35 * (1 - vs), 0, 1)
+    light = np.clip((0.42 if art else 0.6) + 0.15 * psi + 0.3 * (1 - vs), 0, 1)
     # the long shadow of the left wall's ridges across the near ice, its edge ragged with their spurs
-    edge = (0.26 if art else 0.34) + 0.30 * xs / N + 0.07 * (_wob(xs / 5.0, 31) - 0.5)
+    edge = (0.22 if art else 0.36) + 0.30 * xs / N + 0.07 * (_wob(xs / 5.0, 31) - 0.5)
     shadow = np.clip((vs - edge) / 0.06 + 0.5, 0, 1)
-    light = light * (1 - 0.85 * shadow) * (0.88 if art else 1.0)
-    streak = _wob(psi * 22.0 + 0.3 * np.sin(s / 6.0), 77)            # faint flow banding in the ice itself
-    lv = np.clip(light + 0.10 * (streak - 0.5), 0, 1)
-    lo = np.clip(lv * 2, 0, 1)[..., None]
-    hi = np.clip(lv * 2 - 1, 0, 1)[..., None]
-    out = snow_shade * (1 - lo) + snow_mid * lo
-    out = out * (1 - hi) + snow_sun * hi
+    light = light * (1 - 0.72 * shadow)
+    streak = _wob(psi * 26.0 + 0.4 * np.sin(s / 7.0), 77)          # flow-banding: paler and bluer streaks
+    lv = np.clip(light + 0.16 * (streak - 0.5), 0, 1)
+    step = 2.6 + 6.6 * lv                                            # shadow ~ step 4-5, light ~ step 8-9
+    keys = np.array([rgb(c) for c in pk.paint_kit.RAMPS['yk_kaskawulsh_ice']], float)
+    i = np.clip(np.floor(step).astype(int), 0, len(keys) - 2)
+    f = (step - i)[..., None]
+    out = keys[i] * (1 - f) + keys[i + 1] * f
     return out, lv
 
 
-def crevasses(psi, s, sc):
-    """Blue crevasses: short cracks across the flow, in fields near the banks and below the junction."""
-    edge = np.maximum(np.clip((0.14 - psi) / 0.08, 0, 1), np.clip((psi - 0.86) / 0.08, 0, 1))
-    below = np.clip(1 - np.abs(s + 8.0) / 8.0, 0, 1) * np.clip(np.abs(psi - A) / 0.12, 0, 1)
-    field = np.maximum(edge, below) * 0.8
-    wav = (s / 3.4 + 0.6 * np.sin(psi * 9.0) + 0.3 * _wob(psi * 12, 9)) % 1.0
-    cut = _wob(psi * 26.0 + np.floor(s / 3.4) * 5.3, 11)
-    return field * (wav < 0.26) * (cut > 0.45)
+def crevasses(psi, s, sc, xs, ys):
+    """Crevasses: short, slightly curved dark blue cracks across the flow, in clusters near the banks, where the ice
+    bends and below the junction. Returns how dark each sample is, 0..1."""
+    edge = np.maximum(np.clip((0.16 - psi) / 0.08, 0, 1), np.clip((psi - 0.84) / 0.08, 0, 1))
+    below = np.clip(1 - np.abs(s + 7.0) / 7.0, 0, 1) * np.clip(np.abs(psi - A) / 0.08, 0, 1)
+    bend = np.clip(1 - np.abs(s + 22.0) / 6.0, 0, 1) * np.clip((psi - 0.55) / 0.2, 0, 1)
+    field = np.maximum(np.maximum(edge, below), bend)
+    clump = _wob(psi * 9.0 + np.floor(s / 6.0) * 3.1, 19)          # clusters, not an even pattern
+    t = np.clip((clump - 0.3) / 0.3, 0, 1)
+    field = field * t * t * (3 - 2 * t)
+    spacing = 2.2 / np.maximum(sc, 0.3)                              # about 2 px apart on screen
+    wav = (s / spacing + 0.9 * np.sin(psi * 14.0) ** 2 + 0.4 * _wob(psi * 18, 9)) % 1.0
+    crack = np.clip(1 - np.abs(wav - 0.5) / (0.18 / np.maximum(sc, 0.5) + 0.08), 0, 1)
+    cut = _wob(psi * 30.0 + np.floor(s / spacing) * 5.3, 11)      # each crack short
+    return field * crack * (cut > 0.4)
+
+
+def seracs(psi, s, xs, ys):
+    """Broken ice where the arms meet: blocks of unlike brightness with blue gaps. Returns (amount, block tone)."""
+    zone = np.clip(1 - np.abs(s + 2.0) / 5.0, 0, 1) * np.clip(1 - np.abs(psi - A) / 0.16, 0, 1)
+    bx, by = np.floor(xs / 1.6), np.floor(ys / 1.3)
+    tone = _hash(bx, by, 5)
+    gap = ((xs / 1.6) % 1 < 0.28) | ((ys / 1.3) % 1 < 0.3)
+    return zone * (_hash(bx, by, 9) < 0.75), tone, gap
 
 
 _GLACIER = {}
@@ -253,11 +278,23 @@ def glacier(art):
     for name in ORDER:
         xs, ys, psi, s, sc = band_samples(name, art)
         col, lv = ice_colour(psi, s, sc, xs, ys, art)
-        cr = crevasses(psi, s, sc)[..., None]
-        col = col * (1 - 0.7 * cr) + arr(ramp('yk_ice', 3.6)) * 0.7 * cr
+        sr, tone, gap = seracs(psi, s, xs, ys)
+        block = arr(ramp('yk_kaskawulsh_ice', 5.0))[None, None] * (1 - tone[..., None]) + \
+            arr(ramp('yk_kaskawulsh_ice', 9.2))[None, None] * tone[..., None]
+        block = np.where(gap[..., None], arr(ramp('yk_ice', 3.0))[None, None], block)
+        col = col * (1 - sr[..., None]) + block * sr[..., None]
+        cr = np.clip(crevasses(psi, s, sc, xs, ys), 0, 1)[..., None]
+        col = col * (1 - 0.85 * cr) + arr(ramp('yk_ice', 2.2)) * 0.85 * cr
         mo = moraine_cover(psi, s, sc)
-        rub = arr(ramp('yk_kaskawulsh_moraine', 2.8))[None, None] * (1 - lv[..., None]) + \
-            arr(ramp('yk_kaskawulsh_moraine', 5.0))[None, None] * lv[..., None]
+        speck = _hash(np.floor(xs), np.floor(ys), 3)                        # loose stones in the debris
+        rub_t = 2.6 + 2.6 * lv + np.where(speck > 0.8, 1.6, 0) - np.where(speck < 0.15, 1.0, 0)
+        mk = np.array([rgb(c) for c in pk.paint_kit.RAMPS['yk_kaskawulsh_moraine']], float)
+        ri = np.clip(np.floor(rub_t).astype(int), 0, len(mk) - 2)
+        rf = (rub_t - ri)[..., None]
+        rub = mk[ri] * (1 - rf) + mk[ri + 1] * rf
+        # a few stones scattered just beside each band
+        stray = (speck > 0.93) & (moraine_cover(psi * 0.985 + 0.0075, s, sc) > 0.3) & (mo < 0.3)
+        mo = np.where(stray, 0.8, mo)
         col = col * (1 - mo[..., None]) + rub * mo[..., None]
         ix = np.floor(xs * SS).astype(int)
         iy = np.floor(ys * SS).astype(int)
@@ -281,9 +318,9 @@ def sky_stops(art):
     """Deep twilight blue overhead, paling through blue and violet to rose and pale gold at the horizon."""
     h = horizon(art)
     if art:
-        return [(0, ramp('yk_twilight', 2.9)), (6, ramp('yk_twilight', 3.8)), (11, ramp('yk_twilight', 5.0)),
+        return [(0, ramp('yk_twilight', 2.2)), (6, ramp('yk_twilight', 3.3)), (11, ramp('yk_twilight', 4.8)),
                 (14, ramp('yk_twilight', 6.6)), (h, ramp('yk_twilight', 8.4)), (63, ramp('yk_twilight', 8.4))]
-    return [(0, ramp('yk_twilight', 2.8)), (12, ramp('yk_twilight', 3.5)), (22, ramp('yk_twilight', 4.3)),
+    return [(0, ramp('yk_twilight', 2.2)), (12, ramp('yk_twilight', 3.2)), (22, ramp('yk_twilight', 4.2)),
             (26, ramp('yk_twilight', 5.2)), (29, ramp('yk_twilight', 6.8)), (h, ramp('yk_twilight', 8.4)),
             (63, ramp('yk_twilight', 8.4))]
 
@@ -343,13 +380,13 @@ def peak_colour(x, y, top, summit, pink):
     lit = x <= ridge
     rib = vnoise(x + 0.75 * down * (1 if lit else -1), y * 0.25, 2.1, 15)
     bare = vnoise(x + 0.75 * down * (1 if lit else -1), y * 0.4, 1.9, 19)
-    if bare > 0.78 and y > top + 1:
-        return mix(ramp('yk_rock', 7.5 if lit else 6.0), ramp('yk_pink_sun', 2.6), 0.4 if lit else 0.0)
+    if bare > 0.66 and y > top + 1:
+        return mix(ramp('yk_rock', 6.0 if lit else 4.2), ramp('yk_pink_sun', 2.4), 0.35 if lit else 0.0)
     if lit:
-        c = mix(ramp('yk_snow', 5.0), ramp('yk_pink_sun', 5.6 + 1.6 * rib), 0.55 + 0.35 * pink)
+        c = mix(ramp('yk_snow', 4.2), ramp('yk_pink_sun', 5.4 + 1.6 * rib), 0.55 + 0.35 * pink)
         # the last sun along the crest: a warm rim, never olive
         return mix(c, warm_snow(0.72), (0.3 + 0.25 * pink) * (1 - smoothstep(y - top - 0.5)))
-    return ramp('yk_snow', 3.0 + 1.5 * rib)
+    return ramp('yk_snow', 2.2 + 1.2 * rib)
 
 
 # the ridges beside and between the ice: (x, v, height) from crest to toe. Each is a tent whose two flanks fall away
@@ -415,21 +452,19 @@ def terrain_field(art):
     return _TERRAIN[art]
 
 
-def slope_colour(lam, crest, rib, pink, high):
-    """A pixel of snowy mountainside by how squarely it faces the low sun (lam -1..1); only the high ground
-    (high 0..1) still has the sun's pink, the valley below lies in the blue of the twilight."""
-    if crest < 0.6 and lam < 0.1:
-        return ramp('yk_rock', 6.0)
-    lam = lam + 0.7 * (rib - 0.5)
-    if lam > 0.45:
-        return mix(ramp('yk_snow', 3.9), ramp('yk_pink_sun', 6.0 + 0.6 * rib), (0.6 + 0.3 * pink) * high)
-    if lam > 0.05:
-        return mix(ramp('yk_snow', 3.3), ramp('yk_pink_sun', 5.0 + 0.6 * rib), (0.4 + 0.25 * pink) * high)
+def slope_colour(lam, crest, rib, pink, high, bare):
+    """A pixel of the valley walls by how squarely it faces the low sun (lam -1..1): dark rock with snow lying in
+    patches and gullies, the high snow still pink in the sun (high 0..1), the valley in the twilight's blue."""
+    lam = lam + 0.6 * (rib - 0.5)
+    if (crest < 0.7 and lam < 0.2) or bare > 0.5 - 0.25 * high:
+        return mix(ramp('yk_rock', 3.6 + 2.6 * max(0.0, lam)), ramp('yk_pink_sun', 2.0), 0.25 * high * max(0, lam))
+    if lam > 0.4:
+        return mix(ramp('yk_snow', 4.2), ramp('yk_pink_sun', 6.0 + 0.6 * rib), (0.65 + 0.3 * pink) * high)
+    if lam > 0.0:
+        return mix(ramp('yk_snow', 3.5), ramp('yk_pink_sun', 5.0 + 0.6 * rib), (0.4 + 0.25 * pink) * high)
     if lam > -0.4:
         return ramp('yk_snow', 2.7)
-    if rib < 0.3:
-        return ramp('yk_rock', 5.5)
-    return ramp('yk_snow', 2.1)
+    return ramp('yk_snow', 2.0)
 
 
 def terrain(im, art, pink):
@@ -445,7 +480,8 @@ def terrain(im, art, pink):
             x, y = i / SS, j / SS
             rib = vnoise(along[j, i] * 1.0, perp[j, i] * 0.25, 2.2, 23)
             high = smoothstep((h[j, i] - 3.0) / 5.0)
-            acc[j, i] = arr(slope_colour(lam[j, i], perp[j, i], rib, pink, high))
+            bare = vnoise(along[j, i] * 0.8 + 11, perp[j, i] * 0.7, 1.8, 29)
+            acc[j, i] = arr(slope_colour(lam[j, i], perp[j, i], rib, pink, high, bare))
     px = acc.reshape(N, SS, N, SS, 3).mean(axis=(1, 3))
     for y in range(int(hz) - 1, N):
         for x in range(N):
@@ -459,7 +495,8 @@ def far_range(im, art, pink):
         # the range's foot: the icefield reaches up into the valleys between the summits
         foot = h + 2.5 - 4.0 * smoothstep(abs(x - summit[0]) / 7.0) - 1.5 * vnoise(x * 1.0, 3.0, 2.5, 71)
         if not art:
-            foot = max(foot, h + 0.5)
+            # on the face the low range's spurs run down over the icefield's far edge, so it has no straight line
+            foot = h + 0.5 + 3.2 * (1 - smoothstep(abs(x - summit[0]) / 5.0)) + 1.4 * vnoise(x * 1.0, 7.0, 2.0, 73)
         for y in range(max(0, int(math.floor(top))), int(round(foot)) + 1):
             a = min(1.0, (y + 1) - top)
             c = peak_colour(x, y, top, summit, pink)
@@ -474,39 +511,38 @@ def far_range(im, art, pink):
 # underside, T teal stripe, G the single band of cabin glass, S skis, s struts, P the propeller's faint blur
 LEGEND = {
     'R': ('yk_kaskawulsh_red', 6.8), 'r': ('yk_kaskawulsh_red', 4.2),
-    'C': ('yk_kaskawulsh_cream', 7.4), 'c': ('yk_kaskawulsh_cream', 5.0), 'o': ('yk_kaskawulsh_cream', 2.4),
-    'W': ('yk_kaskawulsh_cream', 9.6), 'w': ('yk_kaskawulsh_cream', 4.0),
-    'T': ('yk_kaskawulsh_teal', 5.4), 'G': ('yk_ice', 6.4),
+    'C': ('yk_kaskawulsh_cream', 7.0), 'c': ('yk_kaskawulsh_cream', 4.6),
+    'W': ('yk_kaskawulsh_cream', 9.8), 'u': ('yk_kaskawulsh_cream', 3.4),
+    'T': ('yk_kaskawulsh_teal', 5.4), 'G': ('yk_ice', 1.4),
     'S': ('yk_rock', 7.0), 's': ('yk_rock', 9.0),
 }
-PROP = ('yk_smoke', 9.0, 0.45)
+PROP = ('yk_smoke', 9.4, 0.55)
 
-# two bank poses, nose to the right, seen from the side and a little above and behind. The high wing is a plank
-# slanting from its far tip above the cabin down to its near tip at the belly, never past it, so it never crosses
-# the body as a plus; as the plane banks away the plank flattens toward the cabin's top.
+# two bank poses, nose to the right, seen from the side and a little above. The high wing is a thin plank, 2 px
+# with a dark underside line, lying along the top of the cabin at a gentle slant; as the plane banks away it settles
+# flat along the cabin's top. Nothing crosses the body, so no pose makes a plus. The nose is rounded, with a small
+# dark windscreen behind it and the propeller's blur just in front.
 POSES = {
-    'level': ['.......wWWW...........',
-              'R......wwWWWW.........',
-              'RR........wWWWW.......',
-              'RRR........wWWWW......',
-              'RRRR....CCCCwWWWWGGC..',
-              'rRRRCCCCCCCCCwWWWWCCC.',
-              'rcTTTTTTTTTTTTwWWWWTC.',
-              '.rcccccccccccccwwwwc..',
-              '..............s...s.S.',
-              '............SSSSSSSSS.'],
-    'bank': ['.......wWWWW..........',
-             'R......wwWWWWW........',
-             'RR........wWWWWWW.....',
-             'RRR........wwWWWWWW...',
-             'RRRR....CCCCCCwWWWWW..',
-             'rRRRCCCCCCCCCCCwwGGCC.',
-             'rcTTTTTTTTTTTTTTTTTTC.',
-             '.rcccccccccccccccccc..',
-             '..............s...s.S.',
-             '............SSSSSSSSS.'],
+    'level': ['R.....................',
+              'RR.....WWWWW..........',
+              'RRR....uuWWWWWW.......',
+              'RRR......uuCCCCCC.....',
+              'RRRRCCCCCCCCCCCCCGGC..',
+              'rrTTTTTTTTTTTTTTTTTCC.',
+              '..cccccccccccccccccc..',
+              '.............s...s....',
+              '...........SSSSSSSS.S.'],
+    'bank': ['R.....................',
+             'RR....................',
+             'RRR....WWWWWW.........',
+             'RRR....uuuuWWWWWWC....',
+             'RRRRCCCCCCCCCCCCCGGC..',
+             'rrTTTTTTTTTTTTTTTTTCC.',
+             '..cccccccccccccccccc..',
+             '.............s...s....',
+             '...........SSSSSSSS.S.'],
 }
-PROP_ROWS = (3, 8)                        # the propeller disc's faint blur, taller than the cowling
+PROP_ROWS = (3, 7)                        # the propeller disc's faint blur, taller than the cowling
 
 # the flight, by pose: the sprite's top-left corner moves 4 px a pose from just in at the left edge to gone at the
 # right, rising as the plane banks away up the glacier; then the glacier is quiet
@@ -537,13 +573,18 @@ def draw_plane(im, p, art):
         return
     name, x0, y0 = at
     rows = POSES[name]
+    # a soft dark-blue edge round the plane, so cream reads on white ice
+    body = {(i, j) for j, row in enumerate(rows) for i, ch in enumerate(row) if ch in LEGEND}
+    ring = {(i + di, j + dj) for i, j in body for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1))} - body
+    for i, j in ring:
+        put(im, x0 + i, y0 + j, ramp('yk_ice', 1.2), 0.45)
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch in LEGEND:
                 put(im, x0 + i, y0 + j, ramp(*LEGEND[ch]))
     # the propeller: a faint pale disc seen edge-on at the nose, densest at the hub
     px = x0 + len(rows[0]) - 1
-    hub = 5.5
+    hub = 5.0
     for j in range(PROP_ROWS[0], PROP_ROWS[1] + 1):
         a = PROP[2] * (1.0 if abs(j - hub) < 1.6 else 0.55)
         put(im, px, y0 + j, ramp(PROP[0], PROP[1]), a)
@@ -558,7 +599,7 @@ def draw_shadow(im, p, art):
     if at is None:
         return
     _, x0, y0 = at
-    cx, cy = x0 + 11 + SHADOW_OFF[art][0], y0 + 6 + SHADOW_OFF[art][1]
+    cx, cy = x0 + 11 + SHADOW_OFF[art][0], y0 + 5 + SHADOW_OFF[art][1]
     for y in range(cy - 3, cy + 4):
         for x in range(cx - 9, cx + 10):
             if not (0 <= x < N and 0 <= y < N):
