@@ -4,11 +4,15 @@ The picture. Late afternoon off the north-west shore of Kauaʻi, seen from the s
 green ridges stand one behind the other and plunge into a deep blue Pacific: a hazy far spur at the left, a tall
 middle ridge, the head wall of a deep valley between it and the nearest ridge, and the nearest ridge itself, which
 towers out of the top of the panel at the right. Every ridge is pleated into narrow vertical flutes that fan out
-from its crest, each with a knife-sharp edge: the low sun from the left lights one side of every flute a warm
-emerald and leaves the other and the groove beside it a deep blue-green, so the cliffs look like folded velvet. Red
-earth shows on a few lower crests. A thin white thread of waterfall falls down the valley's head wall, and a small
-golden beach lies in the cove at the valley's mouth. White surf breaks at the foot of every ridge. The sky is clear
-with a few trade-wind clouds catching on the crests.
+from its crest, of uneven widths, merging in pairs partway down. The low gold sun, behind us and to the left,
+rakes across them: the faces turned to it go warm yellow-green and gold-olive, the grooves deep blue-green, and on
+about one flute in three the knife edge catches apricot. The contrast is strongest near the crests and softens lower
+down, where the forest takes over, and the farther ridges darken and blue with distance, so the cliffs look like
+folded velvet. Red earth shows in a few places. A thin white thread of waterfall falls down the valley's head wall,
+and a small golden beach lies in the cove at the valley's mouth. Warm white surf breaks at the foot of every ridge.
+The sky deepens from warm pale gold at the horizon through a faint rose to soft blue above, and a few trade-wind
+clouds, cream with gold undersides and lilac-grey shade, catch on the crests. The sea is deep Pacific blue, with a
+broad path of gold glitter off to the left.
 
 The loop, 48 frames at 200 ms (9.6 s), is told in 32 poses on the shared three-frame beat (`pose`): of every three
 frames two may change and the third holds. Frame 0: the cliffs in full light, the waterfall threading down and a
@@ -25,7 +29,8 @@ first ones, so the loop joins.
 How it is drawn. Each ridge is a silhouette with a peak; its flutes are lines that fan down from a point above the
 peak (`across`), each flute (`flute`) cut, from left to right, into a lit face, one bright edge column, a shaded face and a dark
 groove, and the flutes gather into great folds (`fold`) that are lit by turns. The land is painted once as ramp steps (`land`); the cloud's shadow takes steps off it as it passes. The sea
-is one ramp: slow bands, still glints that swell and fade, the wake's dashes and the dolphins' rings add to it.
+is one ramp: slow bands, still glints that swell and fade, the wake's dashes and the dolphins' rings add to it;
+the sun's path is still level dashes of gold, each brightening and fading once a loop.
 
 The face. The sky behind the clock and the date is still. The middle ridges stay below row 28 there; the nearest
 ridge rises in the right-hand column and the far spur in the left-hand one, and the clouds move only in those columns
@@ -49,16 +54,22 @@ META = {"title": "Nā Pali Coast", "category": "nature",
                        "past and a spinner dolphin leaps beside it. #kauai #hawaii #pixelart"}
 
 pk.register_ramps({
-    # the cliffs' green: deep blue-green grooves, emerald faces, warm yellow-green where the low sun strikes an edge
-    'hw_napali_green': pk.make_ramp(['#051A2C', '#0A3440', '#105A44', '#2C8638', '#78B634', '#C8E05A', '#F2F4A0'], 13),
+    # the cliffs' green in the evening sun: deep blue-green grooves, moss, warm yellow-green and gold-olive faces,
+    # apricot where the low sun catches a knife edge
+    'hi_napali_green': pk.make_ramp(['#071A30', '#0C2E46', '#11494C', '#24663E', '#4E8634', '#8AA032', '#C8B048',
+                                     '#F0C27A', '#FFD8A8'], 13),
     # red earth on the lower crests
-    'hw_napali_earth': pk.make_ramp(['#1E1028', '#4A1E2C', '#84342E', '#B85A36', '#E08C52', '#F8C482', '#FFE8B8'], 13),
+    'hi_napali_earth': pk.make_ramp(['#1E1028', '#4A1E2C', '#84342E', '#B85A36', '#E08C52', '#F8C482', '#FFE8B8'], 13),
     # the deep Pacific: navy, cobalt, a lit blue, foam
-    'hw_napali_sea': pk.make_ramp(['#04143E', '#0A2C72', '#1448A0', '#2A6CC4', '#5C9ADC', '#A8D2F2', '#F4FCFF'], 13),
+    'hi_napali_sea': pk.make_ramp(['#04143E', '#0A2C72', '#1448A0', '#2A6CC4', '#5C9ADC', '#A8D2F2', '#F4FCFF'], 13),
 })
 
-SKY = [(0, '#4C96E6'), (12, '#62A6EA'), (26, '#86BCEE'), (40, '#B2D4F0'), (52, '#D6E6EE'), (63, '#E4ECEC')]
-HAZE = '#A4CAEC'
+# soft blue above, through a faint rose, to warm pale gold at the horizon
+SKY = [(0, '#70A2DA'), (10, '#8CB2DC'), (20, '#B8C2D6'), (28, '#DCCAC4'), (36, '#F2D2B0'), (46, '#FADAA2'),
+       (63, '#FCE0AA')]
+HAZE = '#5A78AE'                                                   # distance darkens and blues the farther ridges
+GOLD = '#FFD27A'
+FOAM = '#FFF4E2'
 
 
 def pose(k):
@@ -91,7 +102,7 @@ ART = dict(
                                        (30, 38), (31, 47)], peak=18, apex=16, foot=48, haze=0.12, sun=0.9, seed=13,
                  spacing=0.15),
             dict(name='near', crest=[(37, 52), (40, 42), (44, 30), (47, 18), (51, 8), (55, 0), (60, -8), (70, -14)],
-                 peak=62, apex=18, foot=52, haze=0.0, sun=1.0, seed=14, spacing=0.13)],
+                 peak=62, apex=18, foot=52, haze=0.0, sun=1.0, seed=14, spacing=0.105)],
     floor=(28, 40, 44), beach=[(29, 47), (33, 47), (37, 47), (40, 47)], fall=dict(x=33, top=24, bottom=43),
     cloud=dict(rows=(3, 10)), boat=(14, 45), dolphins=[(61, 63, 15, 6), (13, 63, 11, 17)], sea=46)
 
@@ -104,7 +115,7 @@ FACE = dict(
                                        (36, 50)], peak=19, apex=12, foot=49, haze=0.12, sun=0.9, seed=13,
                  spacing=0.17),
             dict(name='near', crest=[(37, 52), (40, 46), (45, 38), (50, 31), (53, 28), (55, 18), (57, 8), (60, -2),
-                                     (66, -10)], peak=63, apex=18, foot=52, haze=0.0, sun=1.0, seed=14, spacing=0.13)],
+                                     (66, -10)], peak=63, apex=18, foot=52, haze=0.0, sun=1.0, seed=14, spacing=0.105)],
     floor=(28, 40, 46), beach=[(31, 48), (34, 49), (38, 49), (41, 48)], fall=dict(x=33, top=35, bottom=45),
     cloud=dict(rows=(29, 35)), boat=(14, 46), dolphins=[(61, 63, 15, 6), (13, 63, 11, 17)], sea=47)
 
@@ -119,21 +130,22 @@ def across(R, x, y):
     """How far across the ridge (x, y) lies, counted in flutes: lines that fan down from a point above the peak, and
     meander a little on the way."""
     ay = crest_at(R, R['peak']) - R['apex']
-    u = (x - R['peak']) / max(4.0, y - ay) / R['spacing']
+    u = (x - R['peak']) / max(4.0, y - ay) / R['spacing'] * 1.25
     return u + 0.35 * (vnoise(x * 0.25, y * 0.1, 3.0, R['seed']) - 0.5)
 
 
-def flute(R, u):
+def flute(R, u, scale=1.0, seed=0):
     """Which flute u lies in and where across it, 0..1 from groove to groove: flutes of uneven widths, each boundary
-    moved by its own amount."""
-    sd = R['seed']
+    moved by its own amount. scale 2: the broader flutes the narrow ones merge into lower down."""
+    sd = R['seed'] + seed
+    u = u / scale
 
     def edge(j):
-        return j + 0.36 * (noise(j, 1, sd) - 0.5)
+        return j + 0.6 * (noise(j, 1, sd) - 0.5)
     j = math.floor(u)
-    if u < edge(j):
+    while u < edge(j):
         j -= 1
-    elif u >= edge(j + 1):
+    while u >= edge(j + 1):
         j += 1
     return j, (u - edge(j)) / max(1e-6, edge(j + 1) - edge(j))
 
@@ -144,10 +156,21 @@ def fold(R, j):
     return 0.5 + 0.5 * math.sin(2 * math.pi * j / 2.7 + R['seed']) * (0.6 + 0.4 * noise(j, 3, R['seed']))
 
 
+def which(R, x, y, depth):
+    """The flute at (x, y): a narrow one near the crest, or, below the depth where each pair of them merges (its own
+    depth for each pair), the broader one they run into. Returns (id, 0..1 across it)."""
+    u = across(R, x, y)
+    J, F = flute(R, u, 2.0, 50)
+    if depth > 0.22 + 0.6 * noise(J, 5, R['seed']):
+        return 1000 + J, F
+    return flute(R, u)
+
+
 def ridge(land, R, art):
     """Paint one ridge into land {(x, y): (ramp, step, haze, name)}: its fluted face from the serrated crest down to
-    its foot. Across each flute, left to right with the sun from the left: the face turned to the sun, one bright
-    column on the knife edge, the shaded face, the dark groove."""
+    its foot. Across each flute, left to right with the sun low and behind us to the left: the face turned to the sun,
+    on one flute in three a bright knife edge, the shaded face, the dark groove. The contrast is strongest near the
+    crest and softens lower down, where the forest takes over."""
     for x in range(N):
         top = crest_at(R, x)
         if top >= R['foot']:
@@ -155,25 +178,29 @@ def ridge(land, R, art):
         j, f = flute(R, across(R, x + 0.5, max(top, -30)))
         top = top + 2.8 * (1 - min(1, 2 * min(f, 1 - f) / 0.9)) ** 1.2 * (1.0 - 0.5 * fold(R, j))
         for y in range(max(0, int(math.ceil(top))), min(N, R['foot'] + 1)):
-            j, f = flute(R, across(R, x + 0.5, y + 0.5))
+            depth = (y - top) / max(1.0, R['foot'] - top)
+            j, f = which(R, x + 0.5, y + 0.5, depth)
             left = x < R['peak']
             sun = R['sun'] * (1.0 if left else 0.55)
-            c = 0.6 if left else 0.45                              # where the knife edge lies across the flute
+            c = (0.6 if left else 0.45) + 0.12 * (noise(j, 9, R['seed']) - 0.5)   # where the edge lies across it
             fo = fold(R, j)
             if f < c:
-                s = 5.4 + 1.6 * sun + 1.0 * f / c + 1.0 * fo
-                if f > c - 0.22:
-                    s += 1.1 + 0.6 * sun                           # the knife edge catches the sun
+                s = 5.2 + 1.8 * sun + 0.9 * f / c + 1.0 * fo
+                if f > c - 0.22 and noise(j, 7, R['seed']) < 0.36:
+                    s += 1.3 + 0.6 * sun                           # the knife edge catches the sun
             else:
                 g = (f - c) / (1 - c)
-                s = 3.4 - 1.6 * g + 0.6 * sun + 0.8 * fo
-            depth = (y - top) / max(1.0, R['foot'] - top)
-            s += 0.7 * (1 - depth) - 1.0 * smoothstep((depth - 0.78) / 0.22)   # the late sun on the heights
-            s += 0.6 * (vnoise(x, y, 2.0, R['seed'] + 5) - 0.5)
-            ramp = 'hw_napali_green'
+                s = 2.9 - 1.6 * g + 0.6 * sun + 0.7 * fo
+                if j >= 1000:
+                    s += 0.9 * g                               # a broad lower groove is filled with forest
+            soft = 1 - 0.35 * smoothstep((depth - 0.25) / 0.6)      # lower down, forest blurs the folds
+            s = 4.8 + (s - 4.8) * soft
+            s += 0.8 * (1 - depth) - 1.0 * smoothstep((depth - 0.78) / 0.22)   # the evening sun on the heights
+            s += (0.5 + 0.5 * depth) * (vnoise(x, y, 1.6, R['seed'] + 5) - 0.5)
+            ramp = 'hi_napali_green'
             red = vnoise(x * 1.1, y * 0.22, 2.5, R['seed'] + 7)
-            if 0.3 < depth < 0.97 and red > 0.8 and f < c:
-                ramp = 'hw_napali_earth'
+            if 0.3 < depth < 0.85 and red > 0.84 and f < c and y - top > 4:
+                ramp = 'hi_napali_earth'
                 s -= 0.3
             land[(x, y)] = (ramp, s, R['haze'], R['name'])
 
@@ -186,7 +213,7 @@ def valley_floor(land, L):
         for y in range(y0, wall['foot'] + 2):
             if 0 <= x < N and (x, y) not in land or (0 <= x < N and land[(x, y)][3] == 'wall' and y >= y0):
                 s = 4.6 + 1.6 * vnoise(x, y, 1.6, 31) - 0.25 * (y - y0)
-                land[(x, y)] = ('hw_napali_green', s, 0.22, 'floor')
+                land[(x, y)] = ('hi_napali_green', s, 0.22, 'floor')
 
 
 def beach(land, L):
@@ -217,7 +244,7 @@ def build_land(art):
 
 def land_colour(v, shadow=0.0):
     ramp, s, haze, _ = v
-    s = s - 2.4 * shadow
+    s = s - 1.6 * shadow
     s = round(s * 2) / 2
     c = shade(ramp, s)
     if shadow > 0:
@@ -255,14 +282,16 @@ def cloud_alpha(L, art, x, y, t):
 
 
 def shadow_alpha(L, art, x, y, t):
-    """The cloud's shadow on the flutes: the cloud moved down and right and spread, softer."""
-    dx, dy = (5, 12) if art else (4, 8)
+    """The cloud's shadow on the flutes: the cloud's own heaped shape, moved down and right, stretched down the slope
+    and softened over its neighbours, so it is a cloud's shadow and not a box."""
+    dx, dy = (5, 12) if art else (4, 9)
     r0, r1 = L['cloud']['rows']
-    v = 1 - abs((y - dy) - (r0 + r1) / 2) / ((r1 - r0) / 2 + 5)
-    if v <= 0:
-        return 0.0
-    c = (x - dx - 36 * t - 18) % 36 - 18
-    return 0.9 * smoothstep(v / 0.4) * smoothstep((11 - abs(c)) / 5)
+    acc = 0.0
+    for ox in (-1, 0, 1):
+        for oy in (-1, 0, 1):
+            yy = r1 - (r1 - (y + oy - dy)) / 1.6
+            acc += cloud_body(x + ox - dx, yy, r0, r1, t)
+    return 0.75 * acc / 9
 
 
 # ---- the sea
@@ -294,6 +323,25 @@ def glint_step(x, y, t):
         return 0.0
     ph = noise(x // 3, y, 52)
     return 2.2 * pk.bump(t - ph, 0.35)
+
+
+def glitter(x, y, t, L):
+    """The low sun's broad path of gold on the water, off to the left: still dashes, each brightening and fading once
+    a loop at its own time, thickest along the path's middle."""
+    d = y - L['sea']
+    if d < 0:
+        return 0.0
+    xc, half = 6 + 0.35 * d, 7 + 0.7 * d
+    w = smoothstep(1 - abs(x - xc) / half)
+    if w <= 0:
+        return 0.0
+    if d % 2:
+        return 0.0                                                 # level dashes on every other row
+    sh = int(4 * noise(y, 1, 55))
+    cell = (x + sh) // 4
+    if noise(cell, y, 53) > 0.35 + 0.5 * w or (x + sh) % 4 == 3:
+        return 0.0
+    return w * pk.bump(t - noise(cell, y, 54), 0.45)
 
 
 def wake(L, t):
@@ -475,7 +523,7 @@ def waterfall(f, L, t):
     for y in range(W['top'], W['bottom'] + 1):
         x = W['x'] + (1 if y > (W['top'] + W['bottom']) // 2 else 0)
         sh = 0.5 + 0.5 * math.cos(2 * math.pi * (y / 6.0 - 4 * t))
-        c = mix('#C4E2EE', '#FFFFFF', 0.4 + 0.6 * sh)
+        c = mix('#D6D8E0', '#FFF8EE', 0.4 + 0.6 * sh)
         f[(x, y)] = c
         if y == W['bottom']:
             f[(x - 1, y)] = mix(f.get((x - 1, y), c), '#E8F4F8', 0.6)
@@ -517,19 +565,24 @@ def frame(k, art):
     for p in water:
         s = sea_step(p[0], p[1], t, L) + glint_step(p[0], p[1], t) + rings.get(p, 0)
         s += 1.2 * wk.get(p, 0)
-        c = shade('hw_napali_sea', round(s * 2) / 2)
+        c = shade('hi_napali_sea', round(s * 2) / 2)
+        g = glitter(p[0], p[1], t, L)
+        if g > 0.05:
+            c = mix(c, GOLD, 0.9 * round(min(1, 1.4 * g) * 4) / 4)
         a = max(sf.get(p, 0), 0.62 * min(1.0, wk.get(p, 0)) ** 1.3)
         if a > 0:
-            c = mix(c, '#F6FCFF', round(min(1, a) * 4) / 4)
+            c = mix(c, FOAM, round(min(1, a) * 4) / 4)
         f[p] = c
     for p, a in sf.items():
         if p in land:
-            f[p] = mix(f[p], '#F6FCFF', round(min(1, a) * 4) / 4)
+            f[p] = mix(f[p], FOAM, round(min(1, a) * 4) / 4)
     for y in range(N):
         for x in range(N):
             a = cloud_alpha(L, art, x, y, t)
             if a > 0.05:
-                lit = mix('#B8C2E0', '#FFFDF6', smoothstep((L['cloud']['rows'][1] - y) / 4))
+                up = L['cloud']['rows'][1] + 0.5 - y
+                lit = (mix('#F2C27A', '#C4AEC0', smoothstep(up - 0.6)) if up < 1.8
+                       else mix('#C4AEC0', '#FFF2D8', smoothstep((up - 1.8) / 2.0)))
                 f[(x, y)] = mix(f[(x, y)], lit, round(min(1, a) * 4) / 4)
     boat(f, L, looking(P))
     for p, c in sprites.items():
