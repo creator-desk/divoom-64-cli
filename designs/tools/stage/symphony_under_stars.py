@@ -1,12 +1,15 @@
 """symphony-under-stars: Symphony under the Stars, the third of Music III: Summer Festival. A summer concert in a
-park on a deep-blue night with many quiet stars. Across the lawn stands a band shell of our own: a great half-dome
-of white ribs, each a step deeper and smaller than the one before, glowing warm from inside, with a shaded side
-and a lit inner edge. In the opening sits an orchestra in neat rows, small and known by its instruments: violins
-at the front on the left, their bows slanting together, cellos and a double bass on the right, a horn and a
-trombone behind on a riser, two copper timpani at the back. On a little podium at the front stands the conductor, seen from behind
-in a black coat, baton up. Black park trees stand at the sides, and the lawn before the shell is covered with
-picnic blankets in soft colours, people sitting and lying on them, a hamper, a bottle and a few paper cups. Near
-us on the left a small child on a rose blanket holds a breadstick.
+park on a deep-blue night with many quiet stars. Across the lawn stands a bandstand of our own: one deep arch,
+wider than it is tall, in a thick cream-painted frame with a keystone, lit on its inner edge and shaded on its
+outer edge and its right side, with a reveal that shows its depth and a plain back wall inside, lit warm from the
+footlights and crossed by two slats of panelling. A low stage with footlights and two steps runs across its foot,
+and a park lamp post stands at each side. On risers that step up to the back sits an orchestra, few and clear:
+violins with their music stands on the left, their bows slanting together, a cello and a double bass on the
+right, a horn behind, and two round copper timpani at the back. On a little podium at the front stands the
+conductor, seen from behind: a round head of short hair, a black tailcoat with tails, white cuffs, the dark baton
+with its lit tip, and wall all round his raised arms. Black park trees stand at the sides, and the lawn before the
+stage is covered with picnic blankets in soft colours, people sitting and lying on them, a hamper, bottles and
+paper cups. Near us on the right a small child on a rose blanket holds a breadstick.
 
 The story, once a loop: frame 0 shows the baton high and the shell at its brightest. The music swells: the bows
 move together in slow, even sweeps, the conductor's arms rise and fall, and a highlight runs along the baton each
@@ -17,9 +20,10 @@ and copies it. The baton lifts again to where the loop began.
 
 How it keeps calm: everything steps on the shared beat of three frames (two that may change, one that holds),
 the light and the fireflies included; fireflies glide by fractions of a pixel and swell and fade slowly, so none
-blinks. The face keeps the still starry sky behind the clock: the shell and the lawn lie below row 28, and
-fireflies rise above it only in the side columns. The art version raises a larger shell into the sky, with a
-harp, a flute, a clarinet and trumpets on a second riser, and lets the fireflies rise among the stars."""
+blinks. The face keeps the still starry sky behind the clock: the bandstand and the lawn lie below row 28, and
+fireflies rise above it only in the side columns. The art version raises a larger arch with a low pediment into the
+sky, adds a harp, a flute, a clarinet, a trumpet and a trombone on a second riser, and lets the fireflies rise
+among the stars."""
 import functools
 import math
 import os
@@ -211,26 +215,30 @@ def tree(im, cx, top, bottom, width, lean, light_side, art, clip=None):
 
 # ---- the band shell
 
-GEOM = {  # centre, the stage's floor row, outer radii, ribs, a rib's depth in rows at the crown and in columns at the
-          # feet, the inner centre's shift a rib (seen a little from the left), the players' head row
-    False: dict(cx=31.5, yb=48.0, ax=24.5, ay=19.4, ribs=3, th=(2.7, 2.2, 1.8), tw=(3.0, 2.4, 2.0), off=1.0),
-    True: dict(cx=31.5, yb=47.0, ax=30.5, ay=32.4, ribs=4, th=(3.6, 3.0, 2.6, 2.2), tw=(3.6, 3.0, 2.6, 2.2), off=1.0),
+GEOM = {  # the arch's centre, the stage's floor row, its outer half-width and height, the frame's thickness across
+          # and at the crown, the depth of its inner reveal, the squareness of its shoulders, and a pediment
+    False: dict(cx=32.0, yb=48.0, ax=23.5, ay=19.0, fw=3.0, fh=2.4, rv=1.4, sq=2.6, pediment=False, lamps=(5, 58)),
+    True: dict(cx=32.0, yb=46.0, ax=29.0, ay=26.5, fw=4.2, fh=3.4, rv=2.4, sq=2.6, pediment=True, lamps=(3, 60)),
 }
 
 
-def rib_radius(g, i):
-    """Rib i's front ellipse: centre x, radius across, radius up. Each rib lies a step deeper and smaller; seen a
-    little from the left, its centre moves right, so the left side of every step shows more of its depth."""
-    return g['cx'] + g['off'] * i, g['ax'] - sum(g['tw'][:i]), g['ay'] - sum(g['th'][:i])
+def arch_dims(g, k):
+    """The arch's outline k: 0 the frame's outer edge, 1 its inner edge, 2 where the reveal meets the back wall
+    (seen a little from the left, so the back wall sits a little to the right)."""
+    if k == 0:
+        return g['cx'], g['ax'], g['ay']
+    if k == 1:
+        return g['cx'], g['ax'] - g['fw'], g['ay'] - g['fh']
+    return g['cx'] + .9, g['ax'] - g['fw'] - g['rv'] * 1.2, g['ay'] - g['fh'] - g['rv']
 
 
-def rib_r(g, i):
-    cx, ax, ay = rib_radius(g, i)
-    return np.hypot((CX - cx) / ax, np.minimum(0, CY - g['yb']) / ay)
+def arch_r(g, k):
+    cx, ax, ay = arch_dims(g, k)
+    return (np.abs(CX - cx) / ax) ** g['sq'] + (np.minimum(0, CY - g['yb']) / ay) ** 2
 
 
-def within(g, i):
-    return (rib_r(g, i) <= 1) & (CY <= g['yb'] + .5)
+def arch(g, k):
+    return (arch_r(g, k) <= 1) & (CY <= g['yb'] + .5)
 
 
 def ring(m):
@@ -241,67 +249,129 @@ def ring(m):
     return m & ~inner
 
 
-SHADOW, MID, BRIGHT = col('#5E5878'), col('#D8C6AE'), col('#FFF2D4')
+def grow(m, r=1):
+    out = m.copy()
+    for _ in range(r):
+        nb = out.copy()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb |= np.roll(np.roll(out, dy, 0), dx, 1)
+        out = nb
+    return out
+
+
+def pediment(g):
+    """A low pediment over the crown of the art version's arch: a shallow triangle and a small ball on top."""
+    if not g['pediment']:
+        return np.zeros((N, N), bool)
+    top = g['yb'] - g['ay']
+    return poly([(g['cx'] - 9.5, top + 1.6), (g['cx'] + 9.5, top + 1.6), (g['cx'], top - 2.6)])
+
+
+@functools.lru_cache(maxsize=None)
+def structure(art):
+    """Where the bandstand stands, with room round it: fireflies keep out."""
+    g = GEOM[art]
+    m = arch(g, 0) | pediment(g) | ((CY > g['yb'] - 1) & (CY <= g['yb'] + 4) & (np.abs(CX - g['cx']) <= g['ax'] + 1))
+    return grow(m, 3)
+
+
+PAINT, PAINT_LIT, PAINT_SHADE = col('#EEDFC2'), col('#FFF6E0'), col('#7C7290')
 
 
 def shell(im, t, art):
     g = GEOM[art]
     L = level(t)
-    yb = g['yb']
-    R = g['ribs']
-    # a soft warm glow on the night round the shell (on the face only below row 28)
-    cx, ax, ay = rib_radius(g, 0)
-    d = (np.hypot((CX - cx) / ax, np.minimum(0, CY - yb) / ay) - 1) * min(ax, ay)
-    halo = np.clip(1 - d / 5.0, 0, 1) ** 2 * (.1 + .12 * L) * (CY <= yb + 1)
+    yb, cx = g['yb'], g['cx']
+    # a soft warm glow on the night round the bandstand (on the face only below row 28)
+    _, ax, ay = arch_dims(g, 0)
+    d = (np.sqrt(arch_r(g, 0)) - 1) * min(ax, ay)
+    halo = np.clip(1 - d / 5.0, 0, 1) ** 2 * (.08 + .1 * L) * (CY <= yb + 1)
     if not art:
         halo = halo * np.clip(CY - 28, 0, 1)
     im = screen(im, col('#FFB878'), halo)
-    # the back wall: lit warm to the players' heads, fading above to a dusky rose and blue
-    inside = within(g, R)
-    cxi, axi, ayi = rib_radius(g, R)
-    u = np.clip((yb - CY) / ayi, 0, 1)                  # 0 at the floor, 1 at the inner crown
-    head = .52 if art else .62
+    # the back wall: lit warm from the footlights to the players' heads, fading above to a dusky rose and blue
+    wall_m = arch(g, 2)
+    wcx, wax, way = arch_dims(g, 2)
+    u = np.clip((yb - CY) / way, 0, 1)
+    head = .55 if art else .62
     a = np.clip(u / head, 0, 1)[..., None]
     b = np.clip((u - head) / (1 - head), 0, 1)[..., None]
-    warm = col('#FFE6A8') * (1 - a) + col('#F4B47A') * a
-    cool = col('#E8A486') * (1 - b) + col('#7A5E8C') * b
-    wall = np.where((u <= head)[..., None], warm, cool)
-    wall = wall * (.6 + .4 * L) * (1 - .12 * (np.abs(CX - cxi) / axi) ** 2)[..., None]
-    im = np.where(inside[..., None], wall, im)
-    # the ribs, outer first. The band between a rib's lip and the next rib in is the inside of that rib: shaded
-    # where it curves away at the top and on the right, lit warm from the stage near the floor and towards its
-    # inner edge. Each rib's front lip is a pale line.
-    for i in range(R):
-        cx, ax, ay = rib_radius(g, i)
-        band = within(g, i) & ~within(g, i + 1)
-        ro, ri = rib_r(g, i), rib_r(g, i + 1)
-        f = np.clip((1 - ro) / np.maximum(1e-6, (1 - ro) + (ri - 1)), 0, 1)     # 0 at the lip, 1 at the inner edge
-        ang = np.arctan2(np.maximum(0, yb - CY) / ay, (CX - cx) / ax)
-        side = np.cos(ang)                                                    # 1 at the right, -1 at the left
-        low = np.clip((CY - (yb - ay * .55)) / (ay * .55), 0, 1)              # 1 near the floor
-        v = (.16 + .62 * f ** .8 + .16 * low + .06 * i / max(1, R - 1)) * (1 - .5 * np.clip(side, 0, 1) ** 1.0)
-        v = v * (1 - .12 * np.clip(-side - .4, 0, 1))
-        v = np.clip(v * (.8 + .2 * L), 0, 1)[..., None]
-        c = np.where(v < .5, SHADOW * (1 - v / .5) + MID * (v / .5), MID * (1 - (v - .5) / .5) + BRIGHT * ((v - .5) / .5))
-        c = c + col('#FFB060') * (.12 * low * L)[..., None]
-        im = np.where(band[..., None], c, im)
-        if i == 0:
-            # the outer lip: cool starlight on the crown, warm lower down
-            lip = ring(within(g, i)) & band
-            topw = np.clip((yb - CY) / ay, 0, 1)[..., None]
-            im = over(im, lip, (col('#B8C2E0') * topw + BRIGHT * (1 - topw)) * (.72 + .1 * L))
-    # the shell's back edge against the night, seen past its right side
-    cx, ax, ay = rib_radius(g, 0)
-    r0 = np.hypot((CX - cx + 1.2) / (ax + 1.2), np.minimum(0, CY - yb) / (ay + .7))
-    back = (r0 <= 1) & ~within(g, 0) & (CY <= yb + .5) & (CX > cx - ax * .6)
-    im = over(im, back, col('#30304C'))
-    # the stage: a lit floor inside, a front edge and a dark skirt
-    floor = (CY > yb - 1) & (CY <= yb + 1) & (np.abs(CX - g['cx'] - .5) <= ax + .5)
-    im = over(im, floor & (CY <= yb), col('#B88458') * (.7 + .3 * L))
-    im = over(im, floor & (CY > yb), col('#F0D29A') * (.7 + .3 * L))
-    skirt = (CY > yb + 1) & (CY <= yb + 3) & (np.abs(CX - g['cx'] - .5) <= ax + .5)
+    warm = col('#FFE4A4') * (1 - a) + col('#F0AE78') * a
+    cool = col('#DC9C84') * (1 - b) + col('#6C5A88') * b
+    wall = np.where((u <= head)[..., None], warm, cool) * (.6 + .4 * L)
+    wall = wall * (1 - .14 * (np.abs(CX - wcx) / wax) ** 2)[..., None]
+    im = np.where(wall_m[..., None], wall, im)
+    # two slats of wooden panelling, a shallow fan from below the stage
+    for ang in (-34, 34):
+        r = math.radians(ang)
+        dist = np.abs((CX - cx) * math.cos(r) + (CY - (yb + 10)) * math.sin(r))
+        slat = wall_m & (dist < .5) & (CY < yb - 1)
+        im = over(im, slat, col('#9A6440') * (.6 + .4 * L), .35)
+    # the reveal: the arch's depth, lit on the left, in shadow on the right, darker at the top
+    rev = arch(g, 1) & ~wall_m
+    side = np.clip((CX - cx) / ax, -1, 1)
+    up = np.clip((yb - CY) / ay, 0, 1)
+    t_ = ((side + 1) / 2)[..., None]
+    rc = col('#F4D6A6') * (1 - t_) + col('#5E4A62') * t_
+    rc = rc * (1 - .3 * up)[..., None] * (.75 + .25 * L)
+    im = np.where(rev[..., None], rc, im)
+    # the frame: cream paint, a lit inner edge, a shaded outer edge, the right side in shadow
+    frame_m = arch(g, 0) & ~arch(g, 1)
+    tone = (.9 - .22 * np.clip(side, 0, 1))[..., None]
+    fc = PAINT * tone * (.82 + .18 * L)
+    im = np.where(frame_m[..., None], fc, im)
+    inner_edge = frame_m & grow(arch(g, 1)) 
+    im = over(im, inner_edge, PAINT_LIT * (.85 + .15 * L) * (1 - .12 * np.clip(side, 0, 1))[..., None])
+    outer_edge = ring(arch(g, 0)) & frame_m
+    im = over(im, outer_edge, PAINT_SHADE)
+    im = over(im, outer_edge & (CX > cx + 2), col('#4E4866'))
+    # a keystone at the crown
+    top = yb - ay
+    ks = (np.abs(CX - cx) <= 1.6) & (CY > top) & (CY <= top + g['fh'] + .6)
+    im = over(im, ks, PAINT_LIT * (.9 + .1 * L))
+    im = over(im, ks & (CX > cx + .5), PAINT * .8)
+    # the pediment and its ball (art version)
+    pm = pediment(g)
+    if pm.any():
+        im = over(im, pm, PAINT * .86)
+        im = over(im, pm & (CX > cx), PAINT * .7)
+        im = over(im, pm & edge(pm, 0, -1) & (CX <= cx + .5), PAINT_LIT)
+        im = over(im, ring(pm) & (CY > top + 1), PAINT_SHADE)
+        put(im, cx - .5, top - 3.4, PAINT_LIT)
+    # the stage: a lit floor inside, a lit front edge with footlights, a dark skirt and steps down at the middle
+    half = ax + .5
+    floor = (CY > yb - 1) & (CY <= yb) & (np.abs(CX - cx) <= half)
+    im = over(im, floor, col('#C08A5A') * (.7 + .3 * L))
+    lip = (CY > yb) & (CY <= yb + 1) & (np.abs(CX - cx) <= half)
+    im = over(im, lip, col('#EAC890') * (.7 + .3 * L))
+    skirt = (CY > yb + 1) & (CY <= yb + 3) & (np.abs(CX - cx) <= half)
     im = over(im, skirt, col('#16182A'))
-    im = over(im, skirt & (CY <= yb + 2), col('#2A2A40'))
+    im = over(im, skirt & (CY <= yb + 2), col('#262840'))
+    for x in np.arange(cx - half + 3, cx + half - 2, 4.0):
+        if abs(x - cx) > 5:
+            put(im, x, yb + 1, col('#FFF0B8') * (.85 + .15 * L))
+    for j, w in ((2, 5.5), (3, 6.5)):                # two steps down to the lawn
+        st = (CY > yb + j - 1) & (CY <= yb + j) & (np.abs(CX - cx) <= w)
+        im = over(im, st, col('#4A3A40'))
+        im = over(im, st & ((np.abs(CX - cx) > w - 1)), col('#2A2232'))
+    im = over(im, (CY > yb + 1) & (CY <= yb + 2) & (np.abs(CX - cx) <= 5.5), col('#8A7070') * (.7 + .3 * L))
+    im = over(im, (CY > yb + 2) & (CY <= yb + 3) & (np.abs(CX - cx) <= 6.5), col('#6A5660') * (.7 + .3 * L))
+    return im
+
+
+def lamp_posts(im, art):
+    """Two park lamp posts before the bandstand, their lanterns lit warm and steady."""
+    g = GEOM[art]
+    top = 33 if art else 36
+    for x in g['lamps']:
+        im = over(im, (np.abs(CX - (x + .5)) <= .5) & (CY > top + 2) & (CY <= 53), col('#121A20'))
+        im = over(im, (np.abs(CX - (x + .5)) <= 1.5) & (CY > 52) & (CY <= 53), col('#121A20'))
+        im = screen(im, col('#FFC880'), np.clip(1 - np.hypot(CX - x - .5, CY - top - 1.5) / 4.5, 0, 1) ** 1.5 * .35)
+        for p, c in (((x - 1, top - 1), '#1A2228'), ((x, top - 1), '#1A2228'), ((x + 1, top - 1), '#1A2228'),
+                     ((x, top - 2), '#2A3238'), ((x - 1, top), '#FFE2A0'), ((x, top), '#FFF4D0'),
+                     ((x + 1, top), '#FFD890'), ((x - 1, top + 1), '#F0C070'), ((x, top + 1), '#FFE6A8'),
+                     ((x + 1, top + 1), '#E0A860'), ((x, top + 2), '#1A2228')):
+            put(im, *p, col(c))
     return im
 
 
@@ -309,23 +379,20 @@ def shell(im, t, art):
 
 SKIN = ['#F0BC96', '#C88A60', '#8C5434', '#E0A47A', '#5E3422', '#D49A70', '#A86A44']
 HAIR = ['#2A1C18', '#5A3420', '#141014', '#8A8484', '#B07A3A', '#3A2418', '#D8D0C4']
-SUIT = col('#141220')
-SUIT_LIT = col('#2E2A40')
-
 
 SPRITES = {  # facing us, the top of the head at the top left's second column
-    'violin': ['.HH..', '.FF..', 'kkkVv', 'KKKvV', 'KKK..', '.L.L.'],
-    'cello': ['.HH..', '.FF..', 'kkWkk', 'KVVvK', '.VVv.', '.VVv.', '..v..'],
-    'bass': ['.HH...', '.FF.v.', 'kWkkV.', 'KKKVVv', 'KKKVVv', '.L.VVv', '.L..v.'],
-    'trumpet': ['.HH...g', '.FFGGGY', 'kWkk..g', 'KKKK...', 'KKKK...'],
-    'horn': ['.HH..', '.FF..', 'kWkk.', 'YGGKK', 'gGGKK'],
+    'violin': ['.HH...', '.FF...', 'kkkVvn', 'KKKvV.', 'KKK...', '.L.L..'],
+    'cello': ['.HH.n', '.FF.n', 'kkkVv', 'KKVVv', '.KVVv', '..VVv', '...v.'],
+    'bass': ['.HH..n', '.FF..n', 'kkkkVv', 'KKKVVv', 'KKKVVv', '.L.VVv', '.L..v.'],
+    'trumpet': ['.HH...g', '.FFGGGY', 'kkkk..g', 'KKKK...', 'KKKK...'],
+    'horn': ['.HH..', '.FF..', 'kkkk.', 'YGGKK', 'YgGKK'],
     'trombone': ['.HH.', '.FF.', 'kGkk', 'KGKK', 'KGKK', '.Y..'],
-    'flute': ['.HH....', '.FFSSSS', 'kWkk...', 'KKKK...', 'KKKK...'],
+    'flute': ['.HH....', '.FFSSSS', 'kkkk...', 'KKKK...', 'KKKK...'],
     'clarinet': ['.HH.', '.FF.', 'kDkk', 'KDKK', 'KSKK'],
-    'plain': ['.HH.', '.FF.', 'kWkk', 'KKKK', 'KKKK'],
+    'plain': ['.HH.', '.FF.', 'kkkk', 'KKKK', 'KKKK'],
 }
-WOOD = {'V': '#C06A2C', 'v': '#7A3A1A', 'G': '#F0B838', 'g': '#B07820', 'Y': '#FFEC9A', 'S': '#E8ECF4',
-        'D': '#2A2028', 'W': '#F0E8DC', 'K': '#15131F', 'k': '#3A3448', 'L': '#0E0C16'}
+WOOD = {'V': '#C06A2C', 'v': '#7A3A1A', 'n': '#3A2014', 'G': '#F0B838', 'g': '#B07820', 'Y': '#FFEC9A',
+        'S': '#E8ECF4', 'D': '#2A2028', 'K': '#15131F', 'k': '#3A3448', 'L': '#0E0C16'}
 
 
 def player(im, x, y, i, L, kind, bow=1):
@@ -348,39 +415,50 @@ def player(im, x, y, i, L, kind, bow=1):
             elif ch == 'F':
                 c = skin * lit * (1.0 if q == 1 else .88)
             else:
-                c = col(WOOD[ch]) * (lit if ch not in 'KLk' else 1)
+                c = col(WOOD[ch]) * (lit if ch not in 'KLkn' else 1)
             put(im, x - 1 + q, y + j, c)
     pale = col('#F6ECD4') * lit
     if kind == 'violin':        # the bow, dark on the wall, rises from the strings and slides along its length
         a = (-1.0, 0.0, 1.0)[bow]
         for s in range(4):
             u = a + s
-            if u >= 0:
-                put(im, x + 3.4 + .75 * u, y + 2.2 - u, col('#3A261C'))
-            else:
-                put(im, x + 3.4 + .75 * u, y + 2.2 - u, pale)
+            put(im, x + 3.4 + .75 * u, y + 2.2 - u, col('#3A261C') if u >= 0 else pale)
     elif kind == 'cello':
-        for s in range(4):
-            put(im, x - 3 + bow + s, y + 4, pale)
+        for s in range(3):
+            put(im, x - 1 + bow + s, y + 4, pale)
     elif kind == 'bass':
         for s in range(3):
             put(im, x + 1 + bow + s, y + 4, pale)
     return im
 
 
+def stand(im, x, y, L):
+    """A music stand, its page lit by the stage light: a pale desk three wide on a thin stem."""
+    for q in range(3):
+        put(im, x + q, y, col('#FFF4D8') * (.8 + .2 * L))
+    put(im, x, y + 1, col('#2A2430'))
+    put(im, x + 1, y + 1, col('#2A2430'))
+    put(im, x + 2, y + 1, col('#2A2430'))
+    put(im, x + 1, y + 2, col('#2A2430'))
+    put(im, x + 1, y + 3, col('#2A2430'))
+    return im
+
+
 def timpani(im, x, y, L, t, roll):
-    """Two copper kettles with pale heads and their player behind, the mallets taking turns on the roll."""
+    """Two round copper drums with pale heads and their player behind, the mallets taking turns on the roll."""
     lit = .8 + .2 * L
-    im = player(im, x + 5, y - 4, 1, L, 'plain')
-    for kx, w in ((x, 5), (x + 6, 4)):
+    im = player(im, x + 4, y - 4, 1, L, 'plain')
+    for kx, w in ((x, 5), (x + 5, 5)):
         for q in range(w):
-            put(im, kx + q, y, col('#F4E8D0') * lit * (1.08 if roll else 1))
-            put(im, kx + q, y + 1, (col('#E08840') if q < w - 1 else col('#9A4C22')) * lit)
+            put(im, kx + q, y, col('#F6ECD8') * lit * (1.08 if roll else 1))
+            put(im, kx + q, y + 1, (col('#E89048') if q < 2 else col('#C06A30') if q < 4 else col('#8A4420')) * lit)
             if 0 < q < w - 1:
-                put(im, kx + q, y + 2, col('#A85428') * lit)
+                put(im, kx + q, y + 2, (col('#B85E2A') if q < 3 else col('#7A3A1A')) * lit)
+            if q == 2:
+                put(im, kx + q, y + 3, col('#3A2418'))
     up_l = roll and t % 2 == 0
     up_r = roll and t % 2 == 1
-    for mx, up in ((x + 3, up_l), (x + 7, up_r)):
+    for mx, up in ((x + 3, up_l), (x + 6, up_r)):
         put(im, mx, y - (2 if up else 1), col('#F4ECDC') * lit)
         put(im, mx, y - (1 if up else 0), col('#8A7060') * lit)
     return im
@@ -411,16 +489,16 @@ def bow_at(t):
     return 1
 
 
-LAYOUT = {  # risers (top row, x from, x to), timpani, harp, rows of players (head row, [(x, instrument)]), back first;
-            # the middle stays clear behind the conductor
-    False: dict(risers=[(41, 19, 50)], timpani=(39, 39),
-                rows=[(36, [(22, 'horn'), (26, 'trombone')]),
-                      (41, [(17, 'violin'), (23, 'violin'), (39, 'cello'), (44, 'cello'), (48, 'bass')])]),
-    True: dict(risers=[(33, 19, 52), (39, 16, 55)], timpani=(40, 32), harp=(16, 26),
-               rows=[(28, [(23, 'horn'), (27, 'trombone')]),
-                     (34, [(21, 'flute'), (41, 'clarinet'), (45, 'trumpet'), (50, 'trumpet')]),
-                     (40, [(15, 'violin'), (21, 'violin'), (27, 'violin'), (39, 'cello'), (44, 'cello'),
-                           (49, 'cello'), (53, 'bass')])]),
+LAYOUT = {  # risers (top row, x from, x to), timpani, harp, music stands, rows of players (head row, [(x, what)]),
+            # back first; the middle stays clear round and above the conductor
+    False: dict(risers=[(40, 18, 47)], timpani=(37, 39), stands=[(19, 45), (43, 45)],
+                rows=[(36, [(22, 'horn')]),
+                      (42, [(17, 'violin'), (23, 'violin'), (41, 'cello'), (46, 'bass')])]),
+    True: dict(risers=[(32, 21, 45), (38, 15, 51)], timpani=(37, 30), harp=(14, 33), stands=[(21, 43), (25, 43),
+                                                                                              (42, 43)],
+               rows=[(27, [(24, 'trombone')]),
+                     (33, [(21, 'flute'), (39, 'clarinet'), (43, 'trumpet')]),
+                     (40, [(20, 'violin'), (25, 'violin'), (40, 'cello'), (45, 'cello'), (50, 'bass')])]),
 }
 
 
@@ -429,11 +507,12 @@ def orchestra(im, t, art):
     roll = CLIMAX[0] <= t <= CLIMAX[2]
     b = bow_at(t)
     lay = LAYOUT[art]
-    inside = within(GEOM[art], GEOM[art]['ribs'])
-    for y0, x0, x1 in lay['risers']:
-        m = (CY > y0) & (CY <= y0 + 2) & (CX > x0) & (CX <= x1 + 1) & inside
-        im = over(im, m, col('#8A5E3C') * (.7 + .3 * L))
-        im = over(im, m & (CY <= y0 + 1), col('#E0BC88') * (.7 + .3 * L))
+    inside = arch(GEOM[art], 2)
+    for y0, x0, x1 in lay['risers']:                 # risers that step up to the back
+        m = (CY > y0) & (CY <= GEOM[art]['yb']) & (CX > x0) & (CX <= x1 + 1) & inside
+        im = np.where(m[..., None], im * .8 + col('#5A3424') * .08, im)       # the riser's front, a step in shade
+        im = over(im, m & (CY <= y0 + 1), col('#E8C48E') * (.7 + .3 * L))
+        im = over(im, m & (CY > y0 + 1) & (CY <= y0 + 2), col('#8A5A3A') * (.7 + .3 * L), .6)
     im = timpani(im, *lay['timpani'], L, t, roll)
     if 'harp' in lay:
         im = harp(im, *lay['harp'], L)
@@ -442,6 +521,8 @@ def orchestra(im, t, art):
         for x, kind in players:
             im = player(im, x, y, n, L, kind, b)
             n += 1
+    for x, y in lay['stands']:
+        im = stand(im, x, y, L)
     return im
 
 
@@ -459,7 +540,7 @@ POSES = {  # (left hand, right hand, baton tip) from the shoulders' middle; the 
 RANK = {'low': 0, 'soft': 0, 'soft2': 1, 'cut': 1, 'mid': 1, 'high': 2, 'wide': 3}
 TIMELINE = [(0, 'high'), (3, 'mid'), (5, 'low'), (7, 'mid'), (9, 'high'), (11, 'mid'), (12, 'wide'), (15, 'cut'),
             (17, 'soft'), (20, 'soft2'), (23, 'soft'), (26, 'soft2'), (28, 'mid'), (30, 'high'), (STEPS, None)]
-MAESTRO = {False: (32.0, 39.4, 1.0), True: (32.0, 36.0, 1.2)}    # the shoulders' middle and the size
+MAESTRO = {False: (32.0, 41.6, .82), True: (32.0, 39.4, .9)}    # the shoulders' middle and the size
 
 
 def pose(t):
@@ -471,43 +552,43 @@ def conductor(im, t, art):
     L = level(t)
     sx, sy, s = MAESTRO[art]
     name, into, _ = pose(t)
-    # the podium
-    pod = (np.abs(CX - sx) <= 4.5) & (CY > g['yb'] - 1) & (CY <= g['yb'] + 3)
-    im = over(im, pod, col('#2E1C14'))
-    im = over(im, pod & (CY <= g['yb']), col('#8A5A34') * (.7 + .3 * L))
-    foot = g['yb'] - .4
-    legs = seg(sx - 1.1 * s, sy + 5 * s, sx - 1.2 * s, foot, 1.7 * s) | seg(sx + 1.1 * s, sy + 5 * s, sx + 1.2 * s, foot, 1.7 * s)
-    coat = poly([(sx - 3.3 * s, sy + .7), (sx - 1.5 * s, sy - .5), (sx + 1.5 * s, sy - .5), (sx + 3.3 * s, sy + .7), (sx + 2.8 * s, sy + 5.6 * s), (sx + 1.4 * s, sy + 6.6 * s),
-                 (sx, sy + 5.4 * s), (sx - 1.4 * s, sy + 6.6 * s), (sx - 2.8 * s, sy + 5.6 * s)])
-    head = disc(sx, sy - 2.8 * s, 1.85 * s)
-    neck = seg(sx, sy - 1.2 * s, sx, sy, 1.6 * s)
+    pod = (np.abs(CX - sx) <= 3.5) & (CY > g['yb'] - 1.6) & (CY <= g['yb'] + .5)
+    im = over(im, pod, col('#3A2418'))
+    im = over(im, pod & tops(pod), col('#9A6A40') * (.7 + .3 * L))
+    foot = g['yb'] - 1.8
+    legs = seg(sx - 1.0 * s, sy + 5 * s, sx - 1.1 * s, foot, 1.5 * s) | seg(sx + 1.0 * s, sy + 5 * s, sx + 1.1 * s, foot, 1.5 * s)
+    coat = poly([(sx - 3.1 * s, sy + .8), (sx - 1.5 * s, sy - .4), (sx + 1.5 * s, sy - .4), (sx + 3.1 * s, sy + .8),
+                 (sx + 2.6 * s, sy + 5.0 * s), (sx + 1.5 * s, sy + 7.2 * s), (sx + .3, sy + 5.0 * s),
+                 (sx - .3, sy + 5.0 * s), (sx - 1.5 * s, sy + 7.2 * s), (sx - 2.6 * s, sy + 5.0 * s)])
+    head = disc(sx, sy - 2.9 * s, 1.7 * s)
     lh, rh, tip = POSES[name]
     hl = (sx + lh[0] * s, sy + lh[1] * s)
     hr = (sx + rh[0] * s, sy + rh[1] * s)
     tp = (sx + tip[0] * s, sy + tip[1] * s)
-    sl, sr = (sx - 2.6 * s, sy + .4), (sx + 2.6 * s, sy + .4)
+    sl, sr = (sx - 2.4 * s, sy + .5), (sx + 2.4 * s, sy + .5)
 
     def arm(sh, hand):
-        el = (sh[0] + (hand[0] - sh[0]) * .5 + (1.0 if hand[0] > sh[0] else -1.0) * .6, sh[1] + (hand[1] - sh[1]) * .5 + .6)
-        return seg(*sh, *el, 1.8 * s) | seg(*el, *hand, 1.6 * s), el
-    al, el_l = arm(sl, hl)
-    ar, el_r = arm(sr, hr)
-    cuffs = disc(sl[0] + (hl[0] - sl[0]) * .82, sl[1] + (hl[1] - sl[1]) * .82, .7 * s) | \
-        disc(sr[0] + (hr[0] - sr[0]) * .82, sr[1] + (hr[1] - sr[1]) * .82, .7 * s)
-    body = legs | coat | neck | al | ar
+        el = (sh[0] + (hand[0] - sh[0]) * .5 + (1.0 if hand[0] > sh[0] else -1.0) * .5, sh[1] + (hand[1] - sh[1]) * .5 + .5)
+        return seg(*sh, *el, 1.6 * s) | seg(*el, *hand, 1.4 * s)
+    al, ar = arm(sl, hl), arm(sr, hr)
+    cuffs = disc(sl[0] + (hl[0] - sl[0]) * .84, sl[1] + (hl[1] - sl[1]) * .84, .65) | \
+        disc(sr[0] + (hr[0] - sr[0]) * .84, sr[1] + (hr[1] - sr[1]) * .84, .65)
+    body = legs | coat | al | ar
     im = over(im, body, col('#100E18'))
-    im = over(im, (tops(body) | edge(body, -1, 0) | edge(body, 1, 0)) & ~legs, col('#3E3648'))
-    im = over(im, cuffs & (al | ar), col('#E8E2D8') * (.8 + .2 * L))
-    hands = disc(*hl, .75 * s) | disc(*hr, .75 * s)
-    im = over(im, hands, col('#E8B490') * (.8 + .2 * L))
-    im = over(im, disc(sx - 1.95 * s, sy - 2.5 * s, .55) | disc(sx + 1.95 * s, sy - 2.5 * s, .55), col('#C88A6A') * (.8 + .2 * L))
-    im = over(im, head, col('#1E1820'))
-    im = over(im, tops(head) | (edge(head, -1, 0) & (CY < sy - 2.9 * s)) | (edge(head, 1, 0) & (CY < sy - 2.9 * s)),
-              col('#9A9098') * (.85 + .15 * L))
-    # the baton, pale; a highlight runs along it as it lifts
+    im = over(im, (tops(coat) | edge(body, -1, 0) | edge(body, 1, 0)) & ~legs, col('#34303E'))
+    im = over(im, cuffs & (al | ar), col('#F2ECE2') * (.85 + .15 * L))
+    im = over(im, disc(*hl, .7) | disc(*hr, .7), col('#EAB894') * (.85 + .15 * L))
+    # a bare round head of short dark hair, the ears and the nape showing, a white collar under it
+    put(im, sx - .5, sy - .8, col('#F2ECE2') * (.85 + .15 * L))
+    put(im, sx + .5, sy - .8, col('#F2ECE2') * (.85 + .15 * L))
+    im = over(im, head, col('#3A2A24'))
+    im = over(im, seg(sx, sy - 2.9 * s + 1.2 * s, sx, sy - .6, 1.2) & ~head, col('#C88A6A') * (.8 + .2 * L))
+    im = over(im, head & tops(head), col('#7A5A48') * (.85 + .15 * L))
+    im = over(im, disc(sx - 1.8 * s, sy - 2.6 * s, .5) | disc(sx + 1.8 * s, sy - 2.6 * s, .5), col('#C88A6A') * (.8 + .2 * L))
+    # the baton, dark on the lit wall, its tip catching the light; a highlight runs along it as it lifts
     bat = seg(*hr, *tp, .95) & ~disc(*hr, .6)
-    im = over(im, bat, col('#2E2834'))              # dark against the lit shell
-    put(im, *tp, col('#E8E2DA') * (.85 + .15 * L))   # its tip catches the light
+    im = over(im, bat, col('#2E2834'))
+    put(im, *tp, col('#E8E2DA') * (.85 + .15 * L))
     prev = pose(t - 1)[0]
     before = pose(t - 2)[0]
     if RANK[name] > RANK[prev]:
@@ -759,8 +840,8 @@ def fireflies(art):
             y, rise = 40 + rng.rand() * 18, 1.2 + rng.rand() * .9
         else:                    # from the trees behind the shell, up into the sky
             x = 10 + rng.rand() * 44
-            cx, ax, ay = rib_radius(g, 0)
-            y = g['yb'] - ay * math.sqrt(max(0.0, 1 - ((x - cx) / ax) ** 2)) - 3.5
+            cx, ax, ay = arch_dims(g, 0)
+            y = g['yb'] - ay * math.sqrt(max(0.0, 1 - (abs(x - cx) / ax) ** g['sq'])) - (8.0 if g['pediment'] and abs(x - cx) < 10 else 4.5)
             rise = .8 + rng.rand() * .6
         drift = (rng.rand() - .5) * .4
         p = (x, y, t0, life, rise, drift, rng.rand() * 6.28)
@@ -773,10 +854,9 @@ def fireflies(art):
 
 
 def dark(art, x, y):
-    """May a firefly's glow be here? Not over the shell or the stage, nor on the face beside the clock."""
-    g = GEOM[art]
-    cx, ax, ay = rib_radius(g, 0)
-    if math.hypot((x - cx) / (ax + 2.5), min(0, y - g['yb'] - 4.5) / (ay + 2.5)) <= 1 and y <= g['yb'] + 5:
+    """May a firefly's glow be here? Not over the bandstand, nor on the face beside the clock."""
+    xi, yi = int(round(x - .5)), int(round(y - .5))
+    if 0 <= xi < N and 0 <= yi < N and structure(art)[yi, xi]:
         return False
     return art or clear(x, y)
 
@@ -836,6 +916,7 @@ def frame(k, art):
     im = orchestra(im, t, art)
     im = conductor(im, t, art)
     im = lawn(im, t, art)
+    im = lamp_posts(im, art)
     im = picnic(im, t, art)
     im = flies(im, t, art)
     im = child(im, t, art)
