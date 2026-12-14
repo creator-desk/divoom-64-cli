@@ -1,0 +1,31 @@
+{"tunes": [
+ {"id": "folk-festival", "title": "Meadow at Five", "bpm": 102, "swing": 0,
+  "voices": {
+   "lead": {"wave": "pulse50", "env": [0.03, 0.18, 0.62, 0.12], "vol": 0.34, "vibrato": 0.16, "echo": 0.18, "pan": 0.05},
+   "harp": {"wave": "pulse12", "env": [0.025, 0.08, 0.78, 0.07], "vol": 0.3, "vibrato": 0.28, "echo": 0.12, "pan": -0.15},
+   "strum": {"wave": "pulse25", "env": [0.003, 0.22, 0.18, 0.1], "vol": 0.26, "pan": -0.3, "arp": 42},
+   "bass": {"wave": "triangle", "env": [0.006, 0.2, 0.55, 0.08], "vol": 0.62},
+   "tamb": {"wave": "noise", "vol": 0.42, "pan": 0.3},
+   "baa": {"wave": "pulse25", "env": [0.02, 0.06, 0.7, 0.08], "vol": 0.24, "pan": -0.45}
+  },
+  "patterns": {
+   "I": {"strum": "A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | E3:maj . . . ?E3:maj . E3:maj . . . ?E3:maj .",
+         "bass": "A2 . . . . - E2 . . . . - | E2 . . . . - B2 . . . . -",
+         "tamb": "- . . . . . . . . . . . | - . . . . . ?h . h . h ."},
+   "A": {"lead": "A4 . . . C#5 . E5 . . . C#5 . | D5 . . . B4 . A4 . . . F#4 . | E4 . . . A4 . C#5 . . . B4 . | B4 . . . . . . . . . - . | A4 . . . C#5 . E5 . . . F#5 . | F#5 . . . . . E5 . D5 . . . | C#5 . . . A4 . B4 . . . G#4 . | A4 . . . . . . . . . - .",
+         "strum": "!A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !D4:maj . . . ?D4:maj . D4:maj . . . ?D4:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !E3:maj . . . ?E3:maj . E3:maj . . . ?E3:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !D4:maj . . . ?D4:maj . D4:maj . . . ?D4:maj . | !F#3:min . . . ?F#3:min . E3:maj . . . ?E3:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj .",
+         "bass": "A2 . . . . - E2 . . . . - | D2 . . . . - A2 . . . . - | A2 . . . . - E2 . . . . - | E2 . . . . - B2 . . . . - | A2 . . . . - E2 . . . . - | D2 . . . . - A2 . . . . - | F#2 . . . . - E2 . . . . - | A2 . . . . - E2 . . . . -",
+         "tamb": "?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h ."},
+   "B": {"lead": "F#5 . . . . . E5 . D5 . . . | E5 . . . . . C#5 . . . . . | B4 . . . C#5 . D5 . . . E5 . | C#5 . . . . . . . . . - . | D5 . . . F#5 . A5 . . . . . | E5 . . . C#5 . A4 . . . C#5 . | B4 . . . E5 . G#4 . . . B4 . | A4 . . . . . . . . . - .",
+         "strum": "!D4:maj . . . ?D4:maj . D4:maj . . . ?D4:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !E3:maj . . . ?E3:maj . E3:maj . . . ?E3:maj . | !F#3:min . . . ?F#3:min . F#3:min . . . ?F#3:min . | !D4:maj . . . ?D4:maj . D4:maj . . . ?D4:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !E3:maj . . . ?E3:maj . E3:maj . . . ?E3:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj .",
+         "bass": "D2 . . . . - A2 . . . . - | A2 . . . . - E2 . . . . - | E2 . . . . - B2 . . . . - | F#2 . . . . - C#3 . . . . - | D2 . . . . - A2 . . . . - | A2 . . . . - E2 . . . . - | E2 . . . . - B2 . . . . - | A2 . . . . - E2 . . . . -",
+         "tamb": "?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . h h h ."},
+   "H": {"harp": "A4 . C#5 . E5 . ~F#5 . E5 . . . | D5 . F#5 . A5 . . . F#5 . D5 . | E5 . . . . . C#5 . B4 . A4 . | G#4 . B4 . E5 . . . ~D5 . B4 . | C#5 . E5 . A5 . . . . . G#5 . | F#5 . . . E5 . D5 . . . F#5 . | E5 . C#5 . A4 . B4 . . . G#4 . | A4 . . . . . - . . . . .",
+         "strum": "!A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !D4:maj . . . ?D4:maj . D4:maj . . . ?D4:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !E3:maj . . . ?E3:maj . E3:maj . . . ?E3:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj . | !D4:maj . . . ?D4:maj . D4:maj . . . ?D4:maj . | !F#3:min . . . ?F#3:min . E3:maj . . . ?E3:maj . | !A3:maj . . . ?A3:maj . A3:maj . . . ?A3:maj .",
+         "bass": "A2 . . . . - E2 . . . . - | D2 . . . . - A2 . . . . - | A2 . . . . - E2 . . . . - | E2 . . . . - B2 . . . . - | A2 . . . . - E2 . . . . - | D2 . . . . - A2 . . . . - | F#2 . . . . - E2 . . . . - | A2 . . . . - E2 . . . . -",
+         "tamb": "?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h . | ?h . ?h . h . o . ?h . h .",
+         "baa": "- . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . !E5 ~F5 ~E5 ~D#5 -"}
+  },
+  "intro": ["I"],
+  "order": ["A", "B", "H", "B"]}
+]}
