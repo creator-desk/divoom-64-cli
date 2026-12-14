@@ -142,6 +142,11 @@
    "about": "Summer towns and shores, one picture each, like the card you would send home."
   },
   {
+   "id": "winter-postcards",
+   "title": "Winter Postcards",
+   "about": "Mountains, cities and wild country under snow, one picture each, like the card you would send home."
+  },
+  {
    "id": "games-summer",
    "title": "Games III: Summer Games",
    "about": "Outdoor and arcade games in summer light, each a game of our own."
@@ -2290,6 +2295,29 @@
    }
   },
   {
+   "template": "chai-latte",
+   "title": "Chai Latte",
+   "description": "A cinnamon-dusted chai latte steams on a knitted mat by a rainy window, and a small tabby comes up to sniff it.",
+   "tags": [
+    "chai",
+    "cozy",
+    "pixelart"
+   ],
+   "collection": "coffee-bar",
+   "category": "everyday",
+   "face_gif": "gallery/chai-latte.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFE8C8",
+   "date": "#E8B27C",
+   "art": {
+    "template": "chai-latte-art",
+    "title": "Chai Latte",
+    "description": "A cinnamon-dusted chai latte steams on a knitted mat by a rainy window, and a small tabby comes up to sniff it.",
+    "gif": "gallery/chai-latte-art.gif"
+   }
+  },
+  {
    "template": "noir-office",
    "title": "The Detective's Office",
    "description": "Neon through the blinds lays red bars across a detective at his desk at night.",
@@ -3760,6 +3788,29 @@
     "title": "Moon Pine",
     "description": "After Utagawa Hiroshige, Moon Pine, Ueno (1857). Through the looped pine, cherry petals drift down by the far shore, ripples shift on the pond and a small boat rocks.",
     "gif": "gallery/moon-pine-art.gif"
+   }
+  },
+  {
+   "template": "kirifuri-falls",
+   "title": "Kirifuri Falls",
+   "description": "After Katsushika Hokusai, Kirifuri Waterfall at Kurokami Mountain (c. 1832). Bright water pours down the falls' long fingers over the dark cliff while the spray churns and ripples spread across the pool, and three pilgrims look up.",
+   "tags": [
+    "ukiyoe",
+    "hokusai",
+    "pixelart"
+   ],
+   "collection": "artists-floating-world",
+   "category": "creative",
+   "face_gif": "gallery/kirifuri-falls.gif",
+   "frames": 32,
+   "speed_ms": 160,
+   "clock": "#F7EEDA",
+   "date": "#F4A27C",
+   "art": {
+    "template": "kirifuri-falls-art",
+    "title": "Kirifuri Falls",
+    "description": "After Katsushika Hokusai, Kirifuri Waterfall at Kurokami Mountain (c. 1832). Bright water pours down the falls' long fingers over the dark cliff while the spray churns and ripples spread across the pool, and three pilgrims look up.",
+    "gif": "gallery/kirifuri-falls-art.gif"
    }
   },
   {
@@ -6244,6 +6295,259 @@
     "title": "Midnight Sun",
     "description": "The sun rolls along the mouth of a fjord at midnight, almost touches the sea and climbs again, as two friends watch from a cabin's jetty.",
     "gif": "gallery/midnight-sun-art.gif"
+   }
+  },
+  {
+   "template": "alpine-viaduct",
+   "title": "Mountain Railway",
+   "description": "A red train crosses a curved stone viaduct through the snowy Alps and slips into its tunnel, while an ibex looks on.",
+   "tags": [
+    "alps",
+    "train",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "nature",
+   "face_gif": "gallery/alpine-viaduct.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFFFF",
+   "date": "#FFF0B4",
+   "art": {
+    "template": "alpine-viaduct-art",
+    "title": "Mountain Railway",
+    "description": "A red train crosses a curved stone viaduct through the snowy Alps and slips into its tunnel, while an ibex looks on.",
+    "gif": "gallery/alpine-viaduct-art.gif"
+   }
+  },
+  {
+   "template": "frozen-falls",
+   "title": "Frozen Falls",
+   "description": "A climber in an orange jacket steps up a giant frozen waterfall while a friend holds the rope and a little bird takes an icy dip.",
+   "tags": [
+    "winter",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "nature",
+   "face_gif": "gallery/frozen-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "frozen-falls-art",
+    "title": "Frozen Falls",
+    "description": "A climber in an orange jacket steps up a giant frozen waterfall while a friend holds the rope and a little bird takes an icy dip.",
+    "gif": "gallery/frozen-falls-art.gif"
+   }
+  },
+  {
+   "template": "kyoto-snow",
+   "title": "Golden Pavilion in Snow",
+   "description": "A golden pavilion and its reflection in a still winter pond, where a heron waits out the snow until the roof lets go of its own.",
+   "tags": [
+    "japan",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "creative",
+   "face_gif": "gallery/kyoto-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "kyoto-snow-art",
+    "title": "Golden Pavilion in Snow",
+    "description": "A golden pavilion and its reflection in a still winter pond, where a heron waits out the snow until the roof lets go of its own.",
+    "gif": "gallery/kyoto-snow-art.gif"
+   }
+  },
+  {
+   "template": "prague-snow",
+   "title": "Prague Bridge",
+   "description": "Gas lamps lead across an old stone bridge in falling snow, below a castle on its hill, and the lamplighter comes back for the one that went out.",
+   "tags": [
+    "prague",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "creative",
+   "face_gif": "gallery/prague-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6DC",
+   "date": "#FFCF8A",
+   "art": {
+    "template": "prague-snow-art",
+    "title": "Prague Bridge",
+    "description": "Gas lamps lead across an old stone bridge in falling snow, below a castle on its hill, and the lamplighter comes back for the one that went out.",
+    "gif": "gallery/prague-snow-art.gif"
+   }
+  },
+  {
+   "template": "edinburgh-snow",
+   "title": "Edinburgh",
+   "description": "A castle on its great rock above snowy roofs and smoking chimneys at winter dusk, where a small black dog does not care for the gun.",
+   "tags": [
+    "edinburgh",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "creative",
+   "face_gif": "gallery/edinburgh-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#FFCDB4",
+   "art": {
+    "template": "edinburgh-snow-art",
+    "title": "Edinburgh",
+    "description": "A castle on its great rock above snowy roofs and smoking chimneys at winter dusk, where a small black dog does not care for the gun.",
+    "gif": "gallery/edinburgh-snow-art.gif"
+   }
+  },
+  {
+   "template": "park-in-snow",
+   "title": "Snow in the Park",
+   "description": "Sledges race through long blue shadows on a golden hill in a city park, and the last rider comes down on a tea tray.",
+   "tags": [
+    "sledding",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "creative",
+   "face_gif": "gallery/park-in-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "park-in-snow-art",
+    "title": "Snow in the Park",
+    "description": "Sledges race through long blue shadows on a golden hill in a city park, and the last rider comes down on a tea tray.",
+    "gif": "gallery/park-in-snow-art.gif"
+   }
+  },
+  {
+   "template": "lapland-reindeer",
+   "title": "Lapland",
+   "description": "A red cabin glows under the northern lights while three reindeer have their supper, and the youngest meets a lump of snow with ears.",
+   "tags": [
+    "lapland",
+    "reindeer",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "nature",
+   "face_gif": "gallery/lapland-reindeer.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2FFF0",
+   "date": "#FFE08C",
+   "art": {
+    "template": "lapland-reindeer-art",
+    "title": "Lapland",
+    "description": "A red cabin glows under the northern lights while three reindeer have their supper, and the youngest meets a lump of snow with ears.",
+    "gif": "gallery/lapland-reindeer-art.gif"
+   }
+  },
+  {
+   "template": "pines-at-dawn",
+   "title": "Pines at Dawn",
+   "description": "The first rose light slides down the snowy pines while a fox hunts for breakfast, and a tiny bird has the last word.",
+   "tags": [
+    "winter",
+    "fox",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "nature",
+   "face_gif": "gallery/pines-at-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101B4A",
+   "date": "#4A0E3C",
+   "art": {
+    "template": "pines-at-dawn-art",
+    "title": "Pines at Dawn",
+    "description": "The first rose light slides down the snowy pines while a fox hunts for breakfast, and a tiny bird has the last word.",
+    "gif": "gallery/pines-at-dawn-art.gif"
+   }
+  },
+  {
+   "template": "dancing-cranes",
+   "title": "Dancing Cranes",
+   "description": "Two red-crowned cranes bow and leap before a huge pale sun on a snowy field in Hokkaido, and a young one tries it too.",
+   "tags": [
+    "cranes",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "nature",
+   "face_gif": "gallery/dancing-cranes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "dancing-cranes-art",
+    "title": "Dancing Cranes",
+    "description": "Two red-crowned cranes bow and leap before a huge pale sun on a snowy field in Hokkaido, and a young one tries it too.",
+    "gif": "gallery/dancing-cranes-art.gif"
+   }
+  },
+  {
+   "template": "ice-lantern-city",
+   "title": "Ice Lantern City",
+   "description": "A palace of glowing ice slowly changes colour while a child swoops down its slide and meets a carver's little ice duck.",
+   "tags": [
+    "winter",
+    "icepalace",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "creative",
+   "face_gif": "gallery/ice-lantern-city.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6F0FF",
+   "date": "#FFC2E4",
+   "art": {
+    "template": "ice-lantern-city-art",
+    "title": "Ice Lantern City",
+    "description": "A palace of glowing ice slowly changes colour while a child swoops down its slide and meets a carver's little ice duck.",
+    "gif": "gallery/ice-lantern-city-art.gif"
+   }
+  },
+  {
+   "template": "granite-valley-winter",
+   "title": "Valley in Winter",
+   "description": "Storm cloud lifts off a snowy granite valley and late sun sets the great wall alight, just as a photographer turns to go.",
+   "tags": [
+    "mountains",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "winter-postcards",
+   "category": "nature",
+   "face_gif": "gallery/granite-valley-winter.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFFFF",
+   "date": "#FFE0B0",
+   "art": {
+    "template": "granite-valley-winter-art",
+    "title": "Valley in Winter",
+    "description": "Storm cloud lifts off a snowy granite valley and late sun sets the great wall alight, just as a photographer turns to go.",
+    "gif": "gallery/granite-valley-winter-art.gif"
    }
   },
   {
