@@ -85,24 +85,23 @@ ART = dict(
     land=[(8.5, 46.5), (11, 42.0), (14, 38.6), (18, 36.9), (28, 35.6), (40, 34.6), (52, 33.6), (64, 33.0)],
     edge=[(9, 46.0), (11, 42.4), (14, 40.8), (22, 40.3), (30, 40.6), (40, 40.0), (52, 40.4), (64, 39.9)],
     foot=[(8, 47.0), (14, 47.6), (30, 48.0), (50, 47.6), (64, 47.4)], start=8.5,
-    falls=[(25.0, 3.2, 0.0, 0.0, -0.8), (31.0, 1.6, 1.6, 2.2, 0.5), (36.5, 2.5, 3.1, 0.6, 1.0)],
+    falls=[(28.0, 4.6, 0.0, 0.0, -0.6), (33.5, 1.5, 1.6, 2.2, 0.4), (38.5, 3.4, 3.1, 0.7, 0.9)],
     feed=[(3.0, 5), (2.0, 3), (4.0, 6)],
-    entry=(31.0, 10.0),
-    plume=dict(bx=26.0, by=47.5, w0=6.0, grow=0.3, lean=0.4, curve=0.003, top=58.0, count=10),
-    birds=[dict(cx=44.0, cy=11.0, rx=6.5, ry=1.8, phase=0.0, turn=1),
-           dict(cx=51.0, cy=26.0, rx=5.0, ry=1.4, phase=0.5, turn=-1)],
+    entry=(32.5, 10.0),
+    plume=dict(bx=21.5, by=47.5, w0=6.0, grow=0.3, lean=0.4, curve=0.003, top=58.0, count=10),
+    birds=[dict(cx=24.0, cy=11.0, rx=4.5, ry=1.3, phase=0.0, turn=1),
+           dict(cx=31.0, cy=21.0, rx=3.5, ry=1.0, phase=0.5, turn=-1)],
 )
 FACE = dict(
     art=False, hz=41, glow=(61, 41, 22),
     land=[(6, 41.6), (16, 41.0), (28, 40.2), (40, 39.4), (52, 38.6), (64, 38.0)],
     edge=[(-1, 45.4), (10, 45.0), (20, 45.3), (30, 44.9), (40, 45.2), (52, 44.7), (64, 44.9)],
     foot=[(-1, 51.0), (20, 51.2), (40, 50.8), (64, 50.6)], start=-2,
-    falls=[(7.5, 2.8, 0.0, 0.0, -0.6), (13.0, 1.5, 1.7, 1.8, 0.4), (17.5, 2.2, 2.9, 0.5, 0.8)],
+    falls=[(11.0, 3.8, 0.0, 0.0, -0.5), (15.5, 1.3, 1.7, 1.8, 0.3), (19.5, 3.0, 2.9, 0.6, 0.7)],
     feed=[(2.0, 3), (2.0, 2), (3.0, 4)],
-    entry=(13.0, 8.0),
-    plume=dict(bx=11.0, by=51.0, w0=4.5, grow=0.12, lean=0.3, curve=0.004, top=62.0, count=12),
-    birds=[dict(cx=24.0, cy=33.5, rx=5.5, ry=1.2, phase=0.0, turn=1),
-           dict(cx=43.0, cy=36.0, rx=4.5, ry=0.9, phase=0.5, turn=-1)],
+    entry=(15.5, 8.0),
+    plume=dict(bx=7.0, by=51.0, w0=4.5, grow=0.12, lean=0.22, curve=0.004, top=62.0, count=12),
+    birds=[dict(cx=13.0, cy=34.0, rx=3.5, ry=1.0, phase=0.0, turn=1)],
 )
 
 
@@ -229,7 +228,7 @@ def fall_glow(L, G):
         xi = int(fx)
         dy = np.clip(YC - G['edge'][xi] - drop, 0, None) * (YC < G['foot'][xi] + 1) + np.clip(G['edge'][xi] - YC, 0, None) * 3
         d = np.abs(XC - fx) - w / 2
-        g = np.maximum(g, np.exp(-np.clip(d, 0, None) / 2.8) * np.exp(-dy / 7.0))
+        g = np.maximum(g, np.exp(-np.clip(d, 0, None) / 3.0) * np.exp(-dy / 9.0))
     ex, ew = L['entry']
     fy = np.array([G['foot'][min(N - 1, max(0, int(v)))] for v in XC[0]])[None, :]
     g = np.maximum(g, 0.75 * np.exp(-np.clip(np.abs(XC - ex) - ew * 0.6, 0, None) / 4.0)
@@ -290,12 +289,27 @@ def still(L):
     haze = 0.5 * (1 - depth) ** 1.5 * ~G['face']
     rc = mixa(rc, np.array(rgb('#4A3260')), haze)
     sheen = np.where(G['shelf'] & (ripple > 0.75), 0.25 * depth, 0) + np.where(np.abs(YC - edge) < 0.9, 0.3, 0)
-    rc = mixa(rc, np.array(rgb('#9A6496')), sheen)                    # the sky's rose in the gloss
+    warm = np.exp(-np.abs(XC - L['entry'][0]) / 18.0)               # rose near the lava, the sky's lilac far off
+    gloss = mixa(np.array(rgb('#9A6496')) * np.ones((N, N, 1)), np.array(rgb('#E0785A')), 0.35 + 0.65 * warm)
+    rc = mixa(rc, gloss, np.clip(sheen * 1.4, 0, 0.6))
     glow = fall_glow(L, G)
     _STILL[('glow', key)] = glow
-    rc = mixa(rc, ramp('hi_lava_flow', 2.6 + 2.6 * glow), 0.72 * glow ** 1.2)
+    lipg = np.where(np.abs(YC - edge) < 0.9, 0.35, 1.0)                # the lip keeps its own gloss, so no bar forms
+    rc = mixa(rc, ramp('hi_lava_flow', 2.6 + 3.0 * glow), np.clip(0.8 * glow ** 1.2 * lipg, 0, 0.8))
     img = np.where(G['rock'][..., None], rc, img)
 
+    # a thin seam of lava breaking out along the shelf's lip, broken into short lengths, feeding the falls
+    xs = [f[0] for f in L['falls']]
+    for x in range(N):
+        if not G['has'][x] or not (min(xs) - 7 <= x <= max(xs) + 9):
+            continue
+        near = min(abs(x + 0.5 - fx) - w / 2 for fx, w, *_ in L['falls'])
+        n = float(vn(np.array(x * 1.0), np.array(5.0), 2.2, 43))
+        if near > -0.4 and (n < 0.62 or near > 6):
+            continue
+        y = int(G['edge'][x] - 0.5)
+        st = 6.4 if near <= -0.4 else 5.0 - 0.4 * near + 2.0 * (n - 0.62)
+        img[y, x] = mixa(img[y, x], ramp('hi_lava_flow', round(max(2.5, st) * 4) / 4), 0.9)
     _STILL[key] = img
     return img
 
@@ -512,24 +526,33 @@ def sparks(L, P, f):
                 f[q] = pk.mix(f[q], c, a * (0.4 + 0.6 * life))
 
 
-# waimea_canyon.py's tropicbird: wings level in a shallow M, tilted in a bank, raised in a soft V; flying right
-SPRITES = {'level': [".KWW.WWK.",
-                     "K...W...K",
-                     "....WWY.."],
-           'bank': [".KWW.....",
-                    "K...W.WK.",
-                    "....WWY.K"],
-           'raised': ["K.......K",
-                      ".KW...WK.",
-                      "...W.W...",
-                      "....WWY.."]}
-BIRD_COL = {'W': '#FFFFFF', 'K': '#1C1A30', 'Y': '#FFA830', 'S': '#EEF0FA'}
+# A distant tropicbird, after waimea_canyon.py's: wings level in a shallow M, tilted in a bank, raised in a soft V;
+# flying right, mirrored for flying left, never rotated. 'W' the lit side in the dusk's warm off-white, 'L' the shaded
+# side lilac-grey, 'K' the black wing bars, 'Y' the bill. Seven pixels of wing in the art version, five on the face.
+SPRITES = {True: {'level': [".KW.LK.",
+                            "K..W..K",
+                            "...WWY."],
+                  'bank': [".KW....",
+                           "K..W.L.",
+                           "...WWYK"],
+                  'raised': ["K.....K",
+                             ".W...L.",
+                             "..WWY.."]},
+           False: {'level': ["KW.LK",
+                             "..WY."],
+                   'bank': ["KW...",
+                            "..WYL",
+                            "....K"],
+                   'raised': ["K...K",
+                              ".W.L.",
+                              "..WY."]}}
+BIRD_COL = {'W': '#F6E4D2', 'L': '#B8A8C8', 'K': '#2A2240', 'Y': '#F0A040', 'S': '#E4D4D4'}
 
 
 def bird(B, P, art):
     """A tropicbird circling slowly at pose P: {(x, y): colour}. Seen from the side its circle is a flat ellipse:
-    level glide along it, a bank at each end, now and then its wings raised; mirrored for flying left, never rotated.
-    Its two streamers trail nearly level behind it, parting and sagging toward their ends."""
+    level glide along it, a bank at each end, now and then its wings raised. Its streamer trails nearly level behind
+    it, 3-4 px, parting at its end."""
     ph = 2 * math.pi * (B['phase'] + B['turn'] * P / POSES)
     x = int(round(B['cx'] + B['rx'] * math.sin(ph)))
     y = int(round(B['cy'] + B['ry'] * math.cos(ph)))
@@ -538,32 +561,26 @@ def bird(B, P, art):
     turning = abs(vx) < 0.38
     raised = int(round(P + 8 * B['phase'])) % 11 in (3, 4)
     kind = 'bank' if turning else 'raised' if raised else 'level'
-    rows = SPRITES[kind]
+    rows = SPRITES[art][kind]
     if not right:
         rows = [r[::-1] for r in rows]
     by, bx = next((r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == 'Y')
-    ax, ay = x + (1 if right else -1) - bx, y - by
+    ax, ay = x - bx, y - by
     out = {}
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
             if ch != '.':
                 out[(ax + c, ay + r)] = BIRD_COL[ch]
     back = -1 if right else 1
-    tx = x + back * 2
-    length = 6 if art else 5
-    lean = 0.0
-    if turning:
-        lean = (-1.2 if math.sin(ph) * B['turn'] > 0 else 1.2) * (1 - abs(vx) / 0.38)
+    length = 4 if art else 3
     for d in range(length):
-        u = d / max(1, length - 1)
-        yy = y + 0.2 * d + 0.9 * u * u + lean * u * u
-        q = (tx + back * d, int(round(yy)))
+        q = (x + back * (2 + d), y + (1 if d >= length - 2 else 0))
         if q not in out:
             out[q] = BIRD_COL['S']
-        if u > 0.45:
-            q2 = (tx + back * d, int(round(yy)) + 1 + (1 if u > 0.8 else 0))
-            if q2 not in out:
-                out[q2] = BIRD_COL['S']
+    if art:
+        q = (x + back * (1 + length), y)
+        if q not in out:
+            out[q] = BIRD_COL['S']
     return out
 
 
