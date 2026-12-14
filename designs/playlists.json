@@ -8,28 +8,22 @@
    "soundtrack": "soundtrack-the-year-around",
    "designs": [
     "valentines-art",
-    "valentines",
-    "st-patricks",
-    "easter",
+    "st-patricks-art",
+    "seder-table-art",
     "easter-art",
     "dutch-tulip-fields-art",
-    "spring",
     "spring-art",
-    "summer",
+    "campfire-night-art",
     "summer-art",
-    "fourth-of-july",
+    "eid-moon-art",
     "fourth-of-july-art",
     "autumn-art",
-    "autumn",
-    "halloween",
     "halloween-art",
     "thanksgiving-art",
-    "thanksgiving",
     "hearth-christmas-art",
-    "winter",
     "winter-art",
-    "new-year",
-    "new-year-art"
+    "new-year-art",
+    "firecracker-gate-art"
    ]
   },
   {
@@ -86,7 +80,6 @@
     "thanksgiving-art",
     "fireplace",
     "lake-cabin-art",
-    "winter",
     "winter-art",
     "hearth-christmas-art"
    ]
@@ -123,7 +116,6 @@
     "sonoran-desert-art",
     "pier-sunset-art",
     "summer-art",
-    "summer",
     "lavender-fields-art"
    ]
   },
