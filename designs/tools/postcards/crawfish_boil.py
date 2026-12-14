@@ -21,12 +21,14 @@ frames of three and holds on the third. Frame 0: the heap just poured and steami
 
 How it is drawn. The table top is laid out in its own plane (across, along) and projected toward a vanishing point
 above the far end; the newspaper's columns are sampled at 4x4 a pixel in that plane and averaged, so they come out
-as soft grey bands that narrow with distance. The heap is a low dome on the table: a dark red-brown under-colour
-fills its outline, then small hand-drawn crawfish in five poses (brick-red shells with a glossy highlight, pale lines
-between the tail's segments, a pale underside and a dark row beneath each) are laid from the back to the front where
-they stand clear of each other, and short cobs of corn, round potatoes and lemon halves with white rinds are placed
-among them by hand. It is lit from the sky like everything else, a little lighter on top and darker at its foot,
-with a soft shadow on the paper, so nothing in it seems to glow. The dog, the crawfish and
+as soft grey bands that narrow with distance. The heap is a low dome on the table: a red-orange under-colour fills
+its outline, then small boiled crawfish (red-orange shells with a glossy highlight and banded tails, each with a dark
+outline so it reads as shell) are laid from the back to the front where they stand clear of each other, short cobs of
+corn, round potatoes and lemon halves with white rinds are placed among them by hand, and five whole crawfish lie
+across the heap's front and on the paper before it, seen from above: a fan tail, four banded segments, the body,
+two pincers held forward opening in little Vs and two thin antennae. A few brown specks of seasoning lie on the
+paper. The heap is lit from the sky like everything else, lighter on top and darker at its foot, with a soft shadow
+on the paper. The dog, the crawfish and
 the flame are hand-drawn sprites at whole pixels, never rotated, moved on the beat.
 
 The face. The clock and the date sit on the still sky between the oak's limbs. The heap, the table and the dog lie
@@ -65,8 +67,7 @@ pk.register_ramps({
     'la_carnival_purple': pk.make_ramp(['#1E0C34', '#3C1460', '#62228E', '#8A44B4', '#B880D8', '#E4C4F0']),
     'la_iron': pk.make_ramp(['#08080E', '#10141C', '#1A2028', '#283038', '#3E4648', '#5C6260']),
     # this picture's own
-    'la_boil_craw': pk.make_ramp(['#22080E', '#521214', '#8A2018', '#B03C26', '#CE6448', '#EEB09C']),
-    'la_boil_shell': pk.make_ramp(['#5A3C3C', '#8E6A64', '#BC988C', '#DCBCAC', '#F6E2D4']),
+    'la_boil_craw': pk.make_ramp(['#3A0E0C', '#7A1E14', '#D0462A', '#F08A5A', '#FFC8A0']),
     'la_boil_corn': pk.make_ramp(['#4E4020', '#8C7428', '#D0B040', '#EED468', '#FAEAA0', '#FFF8DA']),
     'la_boil_potato': pk.make_ramp(['#3A2622', '#6E4E3A', '#A2805C', '#C8AA82', '#E4CCA4', '#F8EAD0']),
     'la_boil_lemon': pk.make_ramp(['#4E4A1C', '#8E8A34', '#CCC45A', '#E8E284', '#F8F4BC', '#FFFFEE']),
@@ -474,7 +475,7 @@ def paper_at(u, d, sheets):
 
 # ---- the heap
 
-HEAP = (32.0, 50.0, 14.6, 8.6)     # the heap on the panel: centre x, y, half-width, half-height
+HEAP = (32.0, 47.0, 14.6, 7.6)     # the heap on the panel: centre x, y, half-width, half-height
 LIGHT = np.array([-0.62, -0.55, 0.56])   # the low sun from the left, a little above and behind us
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
 
@@ -508,24 +509,37 @@ def heap_light(x, y):
     return float(heap_normal(x, y) @ LIGHT) * 1.6 - 0.6
 
 
-# The crawfish, hand drawn lying on their sides, facing right, mirrored for the other way: 'h' a glossy highlight,
-# 'R' the brick-red shell, 'p' the pale lines between a curled tail's segments, 'u' the pale underside, 'c' a claw,
-# 'o' a dark edge. A dark row is laid under each, so every one stands apart from the next.
+# The crawfish, boiled red-orange, each with a dark outline laid round it so it reads as shell: 'R' shell, 'h' and
+# 'H' gloss, 'd' the dark line between two tail segments, 't' the tail fan, 'c' a claw, 'A' a thin pale antenna.
+# The small ones fill the heap, facing right and mirrored for the other way.
 CRAW = [
-    ['.hRRRc.', 'RpRRRRc', 'RuuRoo.'],
-    ['..hRR..', 'RpRpRRc', 'RRuuoo.'],
-    ['.hR..', 'pRRc.', 'RpRRc', 'Ruoo.'],
-    ['.hRRRR.', 'RRpRpRc', '.RuuRo.'],
-    ['.hRRc', 'pRRRc', 'Ruuo.'],
+    ['RhRRc', 'dRdRR'],
+    ['hRRR', 'RdRc'],
+    ['.hRc', 'RdRR', 'tR..'],
+    ['RhRR', 'tdRc'],
+    ['tRhRRc', 'tdRdRR'],
 ]
+# The whole crawfish at the heap's front and on the paper, seen from above, facing right: a fan tail, a banded tail
+# of four segments, the body, two pincers held forward each opening in a little V, and two thin antennae between.
+HERO = ['.........R.R',
+        '.......RRRR.',
+        't.....R.....',
+        'tRdRdhHRRAAA',
+        'tRdRdRRRRR..',
+        'tRdRdRRRRAAA',
+        't.....R.....',
+        '.......RRRR.',
+        '.........R.R']
+HEROES = [(12, 54, False), (26, 55, True), (40, 54, True), (15, 45, False), (37, 46, True)]
+CRAW_INK = {'R': 5.0, 'h': 7.4, 'H': 9.0, 'd': 3.0, 't': 6.2, 'c': 4.4, 'A': 8.2}
+OUTLINE = 2.2
 # short cobs of corn (kernel rows 'Y'/'y', a pale cut end 'e', a darker stub 'k'), round potatoes, and lemon halves
 # with a white rind ring round pale flesh
 CORN = [['eYyYyYk', 'eyYyYyk'], ['eYyYyk', 'eyYyYk'], ['ee', 'YY', 'yy', 'YY', 'kk']]
 POTATO = [['.pP.', 'pPPp', 'qppq', '.qq.'], ['.pP.', 'pPpq', '.qq.']]
 LEMON = [['.ww.', 'wLlw', '.yy.'], ['ww.', 'wLw', '.y.']]
 KINDS = {
-    'craw': {'h': ('la_boil_craw', 8.6), 'R': ('la_boil_craw', 6.4), 'p': ('la_boil_shell', 5.4),
-             'u': ('la_boil_shell', 3.4), 'c': ('la_boil_craw', 4.8), 'o': ('la_boil_craw', 2.4)},
+    'craw': {ch: ('la_boil_craw', st) for ch, st in CRAW_INK.items()},
     'corn': {'Y': ('la_boil_corn', 7.4), 'y': ('la_boil_corn', 5.6), 'e': ('la_boil_corn', 9.2),
              'k': ('la_boil_corn', 3.0)},
     'potato': {'P': ('la_boil_potato', 8.0), 'p': ('la_boil_potato', 6.6), 'q': ('la_boil_potato', 4.6)},
@@ -535,14 +549,13 @@ KINDS = {
 
 
 # the food mixed through the heap, placed by hand on the panel: kind, sprite, mirrored, centre x, y
-FOOD = [('corn', 0, False, 24, 46), ('corn', 1, True, 39, 49), ('corn', 2, False, 31, 52), ('corn', 0, True, 35, 56),
-        ('corn', 1, False, 21, 54),
-        ('potato', 0, False, 30, 44), ('potato', 1, False, 43, 45), ('potato', 0, False, 19, 49),
-        ('potato', 1, False, 27, 57), ('potato', 0, False, 44, 54), ('potato', 1, False, 34, 48),
-        ('lemon', 0, False, 37, 42), ('lemon', 1, False, 25, 50), ('lemon', 0, False, 40, 57)]
+FOOD = [('corn', 0, False, 24, 42), ('corn', 1, True, 41, 45), ('corn', 2, False, 31, 47), ('corn', 0, True, 46, 50),
+        ('corn', 1, False, 21, 50),
+        ('potato', 0, False, 30, 41), ('potato', 1, False, 43, 41), ('potato', 0, False, 16, 50),
+        ('potato', 1, False, 27, 45), ('potato', 0, False, 36, 50), ('potato', 1, False, 35, 39),
+        ('lemon', 0, False, 38, 36), ('lemon', 1, False, 27, 50), ('lemon', 0, False, 19, 44)]
 # on the paper beside the heap, where it spilled: a cob, a potato and two crawfish by them
-SPILL = [('corn', 0, False, 19, 61), ('potato', 0, False, 26, 62), ('craw', 1, False, 14, 59),
-         ('craw', 4, True, 49, 60), ('potato', 1, False, 44, 62)]
+SPILL = [('potato', 0, False, 13, 61), ('corn', 1, False, 50, 62)]
 
 
 def heap_items(seed=7):
@@ -558,7 +571,7 @@ def heap_items(seed=7):
     rnd.shuffle(cands)
     chosen, items = [(fx, fy) for (_, _, _, fx, fy) in FOOD], []
     for (x, y) in cands:
-        if any(abs(x - qx) < 3.6 and abs(y - qy) < 2.0 for qx, qy in chosen):
+        if any(abs(x - qx) < 4.3 and abs(y - qy) < 2.3 for qx, qy in chosen):
             continue
         chosen.append((x, y))
         rows = rnd.choice(CRAW)
@@ -582,21 +595,43 @@ def food_items(spec):
     return out
 
 
-def lay_item(im, x0, y0, kind, rows, lit, shadow=True):
+def lay_item(im, x0, y0, kind, rows, lit, shadow=True, outline=OUTLINE):
     """One item of the heap at whole pixels, in its own colours, a little lighter on the heap's top and darker at its
-    foot; a dark row under it parts it from the next."""
+    foot. A crawfish gets a dark outline all round (never round its antennae); the food a dark row beneath it."""
     legend = KINDS[kind]
     h, w = im.shape[:2]
-    if shadow:
+    hh, ww = len(rows), max(len(r) for r in rows)
+
+    def get(i, j):
+        return rows[j][i] if 0 <= j < hh and 0 <= i < len(rows[j]) else '.'
+    if kind == 'craw':
+        for j in range(-1, hh + 1):
+            for i in range(-1, ww + 1):
+                if get(i, j) == '.' and any(get(i + a, j + b) not in '.A' for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                    if 0 <= x0 + i < w and 0 <= y0 + j < h:
+                        im[y0 + j, x0 + i] = ramp('la_boil_craw', outline)
+    elif shadow:
         for i in range(len(rows[-1])):
-            q = (x0 + i, y0 + len(rows))
+            q = (x0 + i, y0 + hh)
             if 0 <= q[0] < w and 0 <= q[1] < h and rows[-1][i] != '.':
                 im[q[1], q[0]] = im[q[1], q[0]] * 0.5 + ramp('la_boil_craw', 1.4) * 0.5
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch in legend and 0 <= x0 + i < w and 0 <= y0 + j < h:
                 rmp, st = legend[ch]
-                im[y0 + j, x0 + i] = ramp(rmp, st + 0.7 * lit)
+                im[y0 + j, x0 + i] = ramp(rmp, st + 0.5 * lit)
+
+
+def seasoning(im, mask):
+    """A few brown specks of boil seasoning on the paper round the heap, scattered unevenly."""
+    rnd = random.Random(23)
+    n = 0
+    while n < 26:
+        x, y = rnd.randint(12, 52), rnd.randint(40, 63)
+        if not on_table(x, y) or mask[y, x] or heap_edge(x + 0.5, y + 0.5) > -0.25:
+            continue
+        im[y, x] = im[y, x] * 0.45 + col('#8A4A2C') * 0.55
+        n += 1
 
 
 def heap(im):
@@ -617,14 +652,19 @@ def heap(im):
         for x in range(N):
             if heap_edge(x + 0.5, y + 0.5) > 0:
                 mask[y, x] = True
-                st = 2.8 + 0.6 * heap_light(x + 0.5, y + 0.5) + 0.5 * (pk.vnoise(x, y, 1.5, 113) - 0.5)
+                st = 3.6 + 0.6 * heap_light(x + 0.5, y + 0.5) + 0.5 * (pk.vnoise(x, y, 1.5, 113) - 0.5)
                 im[y, x] = ramp('la_boil_craw', st)
     items = heap_items()
     food = food_items(FOOD)
-    for it in sorted(items + food, key=lambda it: (it[0], it[3] != 'craw')):
+    for it in items:
+        lay_item(im, *it[1:])
+    for it in food:
         lay_item(im, *it[1:])
     for (_, x0, y0, kind, rows, lit) in food_items(SPILL):
         lay_item(im, x0, y0, kind, rows, 0.2)
+    seasoning(im, mask)
+    for (x0, y0, flip) in sorted(HEROES, key=lambda h: h[1]):
+        lay_item(im, x0, y0, 'craw', [r[::-1] for r in HERO] if flip else HERO, 0.4, outline=0.6)
     return items, mask
 
 
@@ -792,9 +832,9 @@ def dusk(im, s, art):
 # ---- the sliding crawfish
 
 SLIDERS = [  # sprite, mirrored, x, y at frame 0, and where it has slid to (dx, dy) from each beat step on
-    (3, False, 41, 48, {0: (0, 0), 9: (0, 1), 10: (1, 2), 12: (1, 3), 13: (1, 4),
+    (3, False, 41, 40, {0: (0, 0), 9: (0, 1), 10: (1, 2), 12: (1, 3), 13: (2, 4),
                         27: (1, 3), 28: (1, 2), 29: (0, 1), 30: (0, 0)}),
-    (0, True, 15, 47, {0: (0, 0), 16: (0, 1), 17: (0, 2), 19: (0, 3), 26: (0, 2), 28: (0, 1), 29: (0, 0)}),
+    (0, True, 18, 40, {0: (0, 0), 16: (0, 1), 17: (-1, 2), 19: (-1, 3), 26: (-1, 2), 28: (0, 1), 29: (0, 0)}),
 ]
 
 
