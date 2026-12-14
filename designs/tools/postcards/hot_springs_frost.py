@@ -1,16 +1,20 @@
 """hot-springs-frost: Hot Springs, a design of the Yukon series.
 
 The picture. A wild hot spring in the boreal forest of the Yukon at minus thirty, in the late-winter twilight. A
-natural pool lies in the snow in the foreground and middle, its water a warm turquoise-green, palest over the shallow
-stones at its edges and deepest along its middle. Dark wet rocks ring it, capped with white ice rims where the steam
-freezes on them. A little wooden boardwalk, seen from the side, comes in from the right on short posts and ends in two
-steps that go down into the water; it has no railing. Thick steam rises off the whole pool in soft billows, lilac in
-their shade and touched with pink on the side toward the low sun, spreading and thinning as they climb. Every spruce
-around the pool wears heavy white hoarfrost: two tall spruce with drooping white-laden tiers stand at the sides, and a
-forest of slender frosted spires lines the far bank. The sun has just gone below the trees to the right; its pink
-light rakes across the frost and the far bank's snow, crossed by long level blue shadows, and the near shore lies in
-blue shade with two soft drifts. The sky runs from deep blue overhead through violet to rose low over the far forest,
-and a pale moon hangs low on the left in the art version. No people, signs or lettering.
+natural pond with a wandering shore lies in the snow in the foreground and middle, its water a warm turquoise-green,
+palest over the shallow stones at its edges and deepest along its middle. Dark wet rocks of unlike sizes sit round it
+in loose clusters, with stretches of low snowy bank and pale shallows between them; the rocks on the far shore and on
+the right, where the steam drifts, wear white ice rims, and the near ones only a little snow. A little wooden
+boardwalk, seen from the side, comes in from the right on short posts and ends in two steps that go down into the
+water; it has no railing. Thick steam rises off the pool in a few large soft billows, pale lilac in their shade and
+touched with pink on the side toward the low sun, spreading and thinning as they climb, clear against the dark forest
+behind. Two tall boreal spruce stand at the sides under heavy white hoarfrost: narrow, leaning a touch, their short
+boughs drooping at unlike heights on each side, loaded with clumps of frost over dark needles, with dark gaps between,
+and thin ragged tops. The far bank is a soft dark blue-grey band of forest with only a gentle pale edge of frost along
+its tops and a few bigger spruce standing out of it with frost on their boughs. The sun has just gone below the trees
+to the right; its pink light rakes across the frost and the far bank's snow, crossed by long level blue shadows, and
+the near shore lies in a paler lilac shade with two soft drifts. The sky runs from deep blue overhead through violet to
+rose low over the far forest, and a pale moon hangs low on the left in the art version. No people, signs or lettering.
 
 Something alive. The steam rises in slow soft billows; frost sparkles twinkle slowly on the trees and the rocks' ice,
 each one once a loop; a breeze comes from the left, leans the steam over to the right, clears the low veil off the
@@ -35,7 +39,7 @@ far forest), yk_springs_water (the pool), yk_springs_steam (the steam), yk_sprin
 and yk_springs_rock (the dark wet rocks).
 
 The face. The clock and the date sit on the still deep-blue sky in the series' cream and pale gold pair. The tall
-frosted spruce stand in the side columns; across the middle the far forest stays below row 28, and the steam rises
+frosted spruce stand in the side columns; across the middle the far forest is a low band of rounded crowns below row 29, and the steam rises
 only a little way, lying low under the cold air and fading out before row 28 there, so nothing at x 10-54 above row 28
 changes; its crystals fall from a lower bough. The art version lets the steam climb high into the sky and raises the
 far forest and the moon.
@@ -184,7 +188,7 @@ def sky(im, art):
             # the glow where the sun went down, behind the trees to the right: broad, soft, no disc
             g = math.exp(-((x - 70) / 26.0) ** 2) * smoothstep((y - (16 if art else 24)) / 14.0)
             put(im, x, y, raw('yk_springs_dusk', 5.6 + 1.4 * smoothstep((y - 26) / 9)), 0.8 * g)
-    for sx, sy, a in ((3, 4, .5), (14, 2, .35), (27, 5, .3), (38, 2, .4), (47, 7, .3), (60, 3, .45), (33, 12, .25)):
+    for sx, sy, a in ((14, 2, .35), (27, 5, .3), (38, 2, .4), (47, 7, .3), (33, 12, .25)):    # none over a tree's tip
         if art or not (10 <= sx <= 54):
             put(im, sx, sy, '#E8EAFF', a)
     if art:
@@ -199,81 +203,131 @@ def sky(im, art):
                     put(im, x, y, mix('#DCDCF2', '#FFF2EC', shade), a)
 
 
-# ---- the far forest: slender frosted spires on the far bank
+# ---- the far forest: a soft dark band of spruce on the far bank
 
-def spire(im, cx, foot, h, w, seed, haze=0.0):
-    """A far frosted spruce: a slender spire of small drooping tiers, each a row of white hoarfrost (pink on its right
-    in the low sun) over a row of dark blue needles, the tiers of unlike widths, a pink-white tip."""
-    rnd = random.Random(seed)
-    top = foot - h
-    y = top
-    while y <= foot:
-        t = (y + 0.5 - top) / h
-        half = w * (0.15 + 0.85 * t) * (0.75 + 0.5 * rnd.random())
-        off = 0.6 * (rnd.random() - 0.5)
-        for row, kind in ((int(y), 'frost'), (int(y) + 1, 'dark')):
-            if row > foot:
-                break
-            hw = half * (1.0 if kind == 'frost' else 0.7)
-            for x in range(int(cx + off - hw - 1), int(cx + off + hw + 2)):
-                u = (x + 0.5 - cx - off) / max(hw, 0.3)
-                a = max(0.0, min(1.0, hw + 0.5 - abs(x + 0.5 - cx - off)))
-                if a <= 0:
-                    continue
-                if kind == 'frost':
-                    c = ramp('yk_springs_frost', 4.1 + 0.8 * u - 0.7 * t)
-                    if u > 0.15:
-                        c = mix(c, ramp('yk_pink_sun', 4.3 - 0.6 * t), 0.6 * smoothstep((u - 0.15) / 0.5))
-                else:
-                    c = mix(ramp('yk_springs_frost', 1.6 + 0.6 * u), ramp('yk_spruce', 3.0), 0.4)
-                if haze:
-                    c = mix(c, raw('yk_springs_dusk', 3.2), haze)
-                put(im, x, row, c, a)
-        y += 2 + (1 if t > 0.5 and rnd.random() < 0.4 else 0)
-    put(im, int(cx), int(top) - 1, mix(ramp('yk_pink_sun', 4.6), raw('yk_springs_dusk', 3.2), haze), 0.7)
+def _crowns(art):
+    """The far spruce's crowns: (x, foot, height, half-width at the foot, rank, seed). The back rank is hazed and
+    shorter; the front rank is darker, taller toward the sides, in clumps of unlike height. A few big frosted spruce
+    stand out of it (BIG_FAR)."""
+    out = []
+    for rank, seed in ((0, 712), (1, 710)):
+        rnd = random.Random(seed)
+        x = -2.0 + rank * 1.3
+        while x < 66:
+            side = max(smoothstep((16 - x) / 14.0), smoothstep((x - 48) / 14.0))
+            clump = vnoise(x, rank, 9, seed + 1)
+            h = 3.0 + 6.0 * clump + 5.0 * side + rnd.uniform(0, 1.5) + (4.0 if art else 0.0) * clump
+            h *= 0.85 if rank == 0 else 1.0
+            foot = HORIZON + 0.5 - (1.5 if rank == 0 else 0.0)
+            if not art and 9 <= x <= 55:
+                h = min(h, foot - 29.5)
+            mid = not art and 9 <= x <= 55               # on the face, low rounded crowns under the date
+            if mid and rank == 0:
+                x += rnd.uniform(1.8, 3.2)
+                continue
+            out.append((x, foot, h, (2.6 + 0.25 * h) if mid else (1.1 + 0.16 * h), rank, rnd.randint(0, 999),
+                        1.8 if mid else 0.8))
+            x += rnd.uniform(3.0, 4.6) if mid else rnd.uniform(1.8, 3.2)
+    return out
+
+
+BIG_FAR = {True: [(15.5, 36.5, 15.0, 3.4, 741), (40.5, 36.5, 11.0, 2.8, 742), (49.0, 36.5, 17.0, 3.6, 743)],
+           False: [(15.0, 36.5, 7.0, 2.6, 741), (40.5, 36.5, 6.5, 2.4, 742), (48.5, 36.5, 7.0, 2.6, 743)]}
+
+
+def _crown_top(cx, h, w, x, seed, shape):
+    """How far a far crown reaches up over column x: a narrow pointed top widening below (shape below 1), or a low
+    rounded clump (shape above 1), its edge a little ragged."""
+    u = abs(x + 0.5 - cx) / max(w, 0.5)
+    if u >= 1:
+        return 0.0
+    return h * (1 - u ** shape) * (0.92 + 0.16 * noise(int(x), int(cx * 7), seed))
 
 
 def far_forest(im, art):
-    """Two ranks of frosted spires on the far bank: a hazed rank behind, shorter, and a clearer rank in front, in
-    clumps of unlike height, taller toward the sides, on a band of blue shade at their feet."""
-    for rank, (seed, haze, lift) in enumerate(((712, 0.5, 1.5), (710, 0.0, 0.0))):
-        rnd = random.Random(seed)
-        trees = []
-        x = -1.5 + rank * 1.7
-        while x < 66:
-            side = max(smoothstep((16 - x) / 14.0), smoothstep((x - 48) / 14.0))
-            clump = vnoise(x, rank, 8, seed + 1)
-            h = 4.0 + 7.0 * clump * clump + 5.0 * side + rnd.uniform(0, 2.0) + (5.0 if art else 0.0) * clump
-            h *= 0.8 if rank == 0 else 1.0
-            trees.append((x, HORIZON + 0.5 - lift + rnd.uniform(-0.6, 0.4), h, rnd.randint(0, 999)))
-            x += rnd.uniform(2.6, 4.4)
-        for x, f, h, sd in sorted(trees, key=lambda t: t[1]):
-            if not art and 9 <= x <= 55:
-                h = (f - 29.0) * (0.5 + 0.5 * min(1.0, h / 12.0))
-            if h < 2:
+    """The far bank's forest as a soft silhouette: a hazed blue-grey rank behind and a darker rank in front, with
+    only a gentle pale edge of frost along their tops, pinker toward the low sun on the right, and a few big spruce
+    standing out of it whose boughs carry clumps of frost. Dark and quiet, so the steam shows pale against it."""
+    crowns = _crowns(art)
+    for rank in (0, 1):
+        top = np.zeros(N)
+        for (cx, foot, h, w, rk, sd, shape) in crowns:
+            if rk != rank:
                 continue
-            spire(im, x, f, h, 0.9 + 0.13 * h, sd, haze=haze)
-    for y in range(HORIZON - 2, HORIZON + 1):
-        for xx in range(N):
-            put(im, xx, y, mix(ramp('yk_springs_frost', 2.0), ramp('yk_spruce', 3.0), 0.3), 0.55 if y < HORIZON else 0.3)
+            for x in range(int(cx - w - 1), int(cx + w + 2)):
+                if 0 <= x < N:
+                    top[x] = max(top[x], _crown_top(cx, h, w, x, sd, shape))
+        foot = HORIZON + 0.5 - (1.5 if rank == 0 else 0.0)
+        body = mix(raw('yk_springs_frost', 1.2), raw('yk_twilight', 3.2), 0.5) if rank == 1 else \
+            mix(raw('yk_springs_frost', 2.4), raw('yk_springs_dusk', 2.0), 0.45)
+        for x in range(N):
+            tline = foot - top[x]
+            sun = smoothstep((x - 20) / 40.0)
+            for y in range(int(tline) - 1, HORIZON + 1):
+                a = max(0.0, min(1.0, y + 1 - tline))
+                if a <= 0:
+                    continue
+                low = smoothstep((y - (HORIZON - 4)) / 4.0)
+                c = mix(body, raw('yk_springs_dusk', 2.6), 0.25 * low)
+                edge = 1 - min(1.0, (y + 0.5 - tline) / 1.5)
+                if edge > 0:
+                    fr = mix(raw('yk_springs_frost', 5.6 if rank else 5.0), raw('yk_pink_sun', 6.6), 0.5 * sun)
+                    c = mix(c, fr, (0.5 if rank else 0.3) * edge)
+                put(im, x, y, c, a)
+    for (cx, foot, h, w, sd) in BIG_FAR[art]:
+        far_spruce(im, cx, foot, h, w, sd)
+
+
+def far_spruce(im, cx, foot, h, w, seed):
+    """A big spruce standing out of the far forest: a dark narrow crown whose boughs carry uneven clumps of frost,
+    pale on their tops, pink on the side toward the low sun, with dark gaps between them."""
+    rnd = random.Random(seed)
+    top = foot - h
+    body = mix(raw('yk_springs_frost', 1.0), raw('yk_twilight', 3.0), 0.5)
+    for y in range(int(top), int(foot) + 1):
+        t = (y + 0.5 - top) / h
+        for side in (-1, 1):
+            half = w * t ** 0.85 * (0.7 + 0.5 * noise(y, side, seed))
+            for x in range(int(cx - 1), int(cx + half + 2)) if side > 0 else range(int(cx - half - 1), int(cx) + 1):
+                if (x + 0.5 - cx) * side < 0:
+                    continue
+                a = max(0.0, min(1.0, half + 0.5 - abs(x + 0.5 - cx)))
+                put(im, x, y, body, a)
+    y = top + 1.0
+    while y < foot - 1:
+        t = (y - top) / h
+        for side in (-1, 1):
+            if rnd.random() < 0.4:
+                continue
+            reach = w * t ** 0.85 * rnd.uniform(0.5, 1.0)
+            i0 = rnd.randint(0, 1)
+            for i in range(i0, int(round(reach)) + 1):
+                x = int(cx + side * (i + 0.5) - 0.5)
+                u = i / max(reach, 1.0)
+                yy = int(y + 0.9 * u * u)
+                lit = 0.5 if side > 0 else 0.0
+                c = mix(raw('yk_springs_frost', 6.4 - 2.0 * u), raw('yk_pink_sun', 6.4), lit)
+                put(im, x, yy, c, 0.6 - 0.25 * u)
+        y += rnd.uniform(2.2, 3.6)
+    put(im, int(cx), int(top), raw('yk_springs_frost', 3.6), 0.5)
 
 
 # ---- the snow round the pool
 
 def snow(im):
     """The far bank and the near shore under deep snow. The far bank faces the low sun and glows rose, crossed by long
-    blue shadows that stream level to the left from the trees; the near shore lies in blue shade, deepest under the
-    boardwalk."""
+    blue shadows that stream level to the left from the trees; the near shore lies in a pale lilac shade, deepest under
+    the boardwalk."""
     for y in range(HORIZON, N):
         for x in range(N):
             t = (y - HORIZON) / (N - HORIZON)
-            s = 3.2 + 0.3 * (vnoise(x, y * 2, 8, 721) - 0.5) - 1.2 * smoothstep((t - 0.3) / 0.7)
+            s = 3.7 + 0.3 * (vnoise(x, y * 2, 8, 721) - 0.5) - 0.4 * smoothstep((t - 0.3) / 0.7)
             c = ramp('yk_snow', s)
             far = 1 - smoothstep((y - 40.5) / 2.0)
             sun = smoothstep((x + 4) / 40.0) * far
             streak = vnoise(x * 0.25, y * 0.8, 1.6, 722)
             lit = (1 - smoothstep((streak - 0.42) / 0.12)) * sun
-            c = mix(c, warm_snow(0.3 + 0.2 * far), 0.75 * lit)
+            c = mix(c, warm_snow(0.2 + 0.15 * far), 0.5 * lit)
             if BOARD[1] + 3 <= y:
                 under = smoothstep((x - 50.5) / 2.0) * (1 - smoothstep((y - BOARD[1] - 6) / 3.0))
                 c = mix(c, ramp('yk_snow', 1.3), 0.6 * under)
@@ -289,7 +343,8 @@ def pool_d(x, y):
     """The pool's normalised distance from its middle: below 1 is water. Its shore wanders a little."""
     u, v = (x - PCX) / PA, (y - PCY) / PB
     ang = math.atan2(v, u)
-    wob = 0.06 * math.sin(3 * ang + 0.7) + 0.04 * math.sin(5 * ang + 2.1)
+    wob = 0.07 * math.sin(2 * ang + 0.4) + 0.06 * math.sin(3 * ang + 0.7) + 0.04 * math.sin(5 * ang + 2.1) \
+        + 0.025 * math.sin(7 * ang + 4.0)
     return math.hypot(u, v) * (1 - wob)
 
 
@@ -332,46 +387,57 @@ def pool(im, p, art):
 
 # ---- the rocks round the pool
 
+# The rocks round the shore, placed by hand: (angle round the pool in degrees, 0 to the right, 90 toward us; size;
+# how far out of the water). Clusters of unlike sizes with stretches of low snowy bank and pale shallows between.
+ROCK_PLAN = [(-170, 2.2, 1.00), (-157, 1.2, 1.06), (-146, 1.7, 1.02), (-118, 1.3, 1.04), (-106, 0.9, 1.08),
+             (-74, 1.5, 1.04), (-64, 1.0, 1.08), (-40, 1.2, 1.05), (-30, 2.0, 1.03), (176, 1.6, 1.03),
+             (150, 1.2, 1.05), (128, 2.4, 1.02), (112, 1.0, 1.08), (86, 1.0, 1.07), (64, 1.3, 1.04)]
+
+
 def _rocks():
     rnd = random.Random(740)
     out = []
-    ang = -math.pi
-    while ang < math.pi:
+    for deg, size, out_k in ROCK_PLAN:
+        ang = math.radians(deg)
         u, v = math.cos(ang), math.sin(ang)
-        size = 1.6 + 1.8 * (0.5 + 0.5 * v) + rnd.uniform(0, 1.0)      # nearer rocks are larger
-        x = PCX + PA * (1.02 + 0.04 * rnd.random()) * u
-        y = PCY + PB * (1.05 + 0.08 * rnd.random()) * v
-        if not (STEPS_BOX[0] <= x <= STEPS_BOX[2] and STEPS_BOX[1] <= y <= STEPS_BOX[3]):
-            out.append((x, y, size * (1.2 + 0.2 * rnd.random()), size * 0.8, rnd.randint(0, 999)))
-        circ = math.hypot(PA * v, PB * u)
-        ang += (size * (1.7 + 0.8 * rnd.random())) / circ
+        x = PCX + PA * out_k * u
+        y = PCY + PB * out_k * v
+        size *= 1 + 0.25 * max(0.0, v)                     # nearer rocks look larger
+        # the ice rim grows where the steam reaches: the far shore, and the right, where the breeze leans it
+        rim = max(0.5, min(1.0, 0.35 - 0.9 * v + 0.35 * u))
+        if STEPS_BOX[0] <= x <= STEPS_BOX[2] and STEPS_BOX[1] <= y <= STEPS_BOX[3]:
+            continue
+        out.append((x, y, size * (1.25 + 0.2 * rnd.random()), size * (0.75 + 0.1 * rnd.random()), rim,
+                    rnd.randint(0, 999)))
     return out
 
 
 def rocks(im, near):
-    """Dark wet rocks round the shore: glossy near-black where the water wets them, a lilac top, and a white rim of
-    ice capping them where the steam freezes. near: the rocks on our side of the pool (drawn over the water)."""
-    for (cx, cy, rx, ry, sd) in ROCKS:
+    """Dark wet rocks round the shore: glossy near-black where the water wets them and a lilac top, with a rim of
+    white ice only where the steam drifts over them and freezes (rim). near: the rocks on our side of the pool
+    (drawn over the water)."""
+    for (cx, cy, rx, ry, rim, sd) in ROCKS:
         if (cy > PCY + 1) != near:
             continue
         for y in range(int(cy - ry - 2), int(cy + ry + 2)):
             for x in range(int(cx - rx - 2), int(cx + rx + 2)):
                 u, v = (x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry
-                if v > 0.55:
-                    v = 0.55 + (v - 0.55) * 2.2                      # a flatter foot
-                rough = 1 + 0.22 * (vnoise(x, y, 1.6, sd) - 0.5)
+                if v > 0.4:
+                    v = 0.4 + (v - 0.4) * 2.4                      # a flat foot sunk in the water or snow
+                rough = 1 + 0.3 * (vnoise(x, y, 1.6, sd) - 0.5)
                 d = math.hypot(u, v) / rough
                 a = max(0.0, min(1.0, (1 - d) * min(rx, ry) + 0.5))
                 if a <= 0:
                     continue
                 top = -v                                     # 1 at its top edge
-                c = ramp('yk_springs_rock', 1.4 + 1.4 * smoothstep(top + 0.3) + 0.5 * u)
-                ice = smoothstep((top - 0.05) / 0.4) * (0.65 + 0.35 * vnoise(x, 0, 2, sd + 1))
+                c = ramp('yk_springs_rock', 1.1 + 2.6 * smoothstep(top + 0.3) + 0.6 * u)
+                patch = vnoise(x, 0, 1.6, sd + 1)
+                ice = smoothstep((top - 0.25) / 0.35) * rim * smoothstep((patch - 0.3) / 0.3)
                 if ice > 0.05:
-                    ic = ramp('yk_springs_frost', 4.6 + 1.4 * ice)
+                    ic = ramp('yk_springs_frost', 4.4 + 1.4 * ice)
                     if u > 0.0:
-                        ic = mix(ic, ramp('yk_pink_sun', 4.3), 0.55 * smoothstep(u + 0.2))
-                    c = mix(c, ic, min(1.0, ice * 1.2))
+                        ic = mix(ic, ramp('yk_pink_sun', 4.3), 0.5 * smoothstep(u + 0.2))
+                    c = mix(c, ic, min(1.0, ice * 1.1))
                 put(im, x, y, c, a)
 
 
@@ -420,53 +486,72 @@ def boardwalk(im):
 
 # ---- the tall frosted spruce at the sides
 
-def big_spruce(im, cx, foot, height, width, seed, sunward=1):
-    """A tall spruce heavy with hoarfrost: a dark body under 8-10 drooping tiers, each side of each tier a thick white
-    cushion of its own length that sags toward its tip, lit pink on the side toward the sun and lilac in shade, with
-    ragged dark needles showing in the gaps under each tier and a bowed, frosted top."""
+def big_spruce(im, cx, foot, height, width, seed, lean=0.0, droop=1.0):
+    """A tall boreal spruce under heavy hoarfrost: a narrow dark spire, leaning a touch (lean, px per row), whose
+    short boughs droop on each side at their own heights and lengths, so its two sides never mirror. Each bough is
+    loaded with uneven clumps of white frost, pink on the side toward the low sun and lilac below, over a fringe of
+    dark needles, with dark gaps between the boughs. The top is a thin ragged leader with small clumps of frost and
+    no bright point."""
     rnd = random.Random(seed)
     top = foot - height
-    for y in range(int(top), int(foot) + 1):          # the dark body first, with a little trunk at the foot
+
+    def axis(y):
+        return cx + lean * (foot - y)
+
+    # the dark spire under the frost, and a short trunk at the foot
+    for y in range(int(top) + 2, int(foot) + 1):
         t = (y - top) / height
-        half = width * (0.08 + 0.7 * t) if y < foot - 2 else 0.9
-        for x in range(int(cx - half - 1), int(cx + half + 2)):
-            a = max(0.0, min(1.0, half + 0.5 - abs(x + 0.5 - cx)))
-            put(im, x, y, ramp('yk_spruce', 2.2 + 1.4 * noise(x, y, seed)), a)
-    y = top + 0.5
-    i = 0
-    while y < foot - 3:
-        t = (y - top) / height
-        for side in (-1, 1):
-            reach = width * (0.14 + 0.92 * t) * (0.75 + 0.45 * rnd.random())
-            sag = (0.8 + 2.6 * t) * (0.8 + 0.4 * rnd.random())
-            th = 1.6 + 2.2 * t
-            for x in range(int(cx - 1), int(cx + side * (reach + 2)) + side, side):
-                u = (x + 0.5 - cx) * side / reach
-                if u < -0.15 or u > 1.05:
-                    continue
-                uu = max(0.0, u)
-                mid = y + sag * uu ** 1.6
-                lo = mid + th * (1 - 0.55 * uu) * (0.8 + 0.4 * vnoise(x, i, 1.4, seed + 3))
-                edge = max(0.0, min(1.0, (1.05 - u) * reach * 0.8))
-                for yy in range(int(mid - 1), int(lo + 2)):
-                    a = max(0.0, min(1.0, yy + 1 - mid)) * max(0.0, min(1.0, lo - yy)) * edge
-                    if a <= 0.05:
+        half = 0.6 + width * 0.32 * t if y < foot - 2 else 0.8
+        ax = axis(y)
+        for x in range(int(ax - half - 1), int(ax + half + 2)):
+            a = max(0.0, min(1.0, half + 0.5 - abs(x + 0.5 - ax)))
+            put(im, x, y, ramp('yk_spruce', 1.4 + 1.2 * noise(x, y, seed)), a)
+    # the boughs, each side on its own heights
+    for side in (-1, 1):
+        y = top + 3.0 + rnd.uniform(0.0, 1.6)
+        n = 0
+        while y < foot - 4:
+            t = (y - top) / height
+            env_w = width * (0.22 + 0.78 * t ** 0.9)
+            reach = env_w * rnd.uniform(0.5, 1.15) * (0.75 if n % 3 == 1 else 1.0)
+            sag = droop * (0.8 + 2.4 * t) * rnd.uniform(0.7, 1.3)
+            ax = axis(y)
+            sun = side > 0
+            for i in range(int(reach) + 2):
+                u = (i + 0.5) / max(reach, 1.0)
+                if u > 1.1:
+                    break
+                x = int(math.floor(ax + side * (i + 0.5)))
+                mid = y + sag * u ** 1.7
+                # the frost clump: thick and white near the middle of the bough, thinning at its drooping tip,
+                # broken into clumps
+                clump = vnoise(x * 1.3, y * 0.7 + side * 11, 1.5, seed + 3)
+                th = (1.6 + 1.6 * t) * (1.15 - 0.55 * u) * (0.6 + 0.8 * clump)
+                tip = max(0.0, min(1.0, (1.1 - u) * reach * 0.7))
+                for yy in range(int(mid - 1), int(mid + th + 2)):
+                    a = max(0.0, min(1.0, yy + 1 - mid)) * max(0.0, min(1.0, mid + th - yy)) * tip
+                    if a < 0.08:
                         continue
-                    k = (yy + 0.5 - mid) / max(0.5, lo - mid)       # 0 at its top, 1 at its underside
-                    k = min(1.0, max(0.0, k))
-                    s = 5.8 - 2.8 * k ** 1.2 + 0.4 * (noise(x, yy, seed) - 0.5)
+                    k = min(1.0, max(0.0, (yy + 0.5 - mid) / max(0.6, th)))     # 0 on its top, 1 underneath
+                    s = 6.1 - 2.6 * k ** 1.1 + 0.5 * (noise(x, yy, seed) - 0.5) - 0.6 * u
                     c = ramp('yk_springs_frost', s)
-                    if side * sunward > 0 and k < 0.6:
-                        c = mix(c, ramp('yk_pink_sun', 4.2 + 0.9 * (1 - k)), 0.75 * smoothstep((u + 0.2) / 0.5))
+                    if sun and k < 0.55:
+                        c = mix(c, ramp('yk_pink_sun', 4.1 + 0.8 * (1 - k)), 0.7 * smoothstep((u + 0.1) / 0.5))
                     put(im, x, yy, c, a)
-                # ragged dark needles under the tip
-                if u > 0.3 and noise(x, i, seed + 5) > 0.45:
-                    put(im, x, int(lo + 1), ramp('yk_spruce', 3.0), 0.8)
-        y += 3.4 + 1.6 * t + 0.6 * rnd.random()
-        i += 1
-    # the bowed frosted top
-    for yy, w in ((top - 1, 0.6), (top, 1.0)):
-        put(im, int(cx), int(yy), ramp('yk_springs_frost', 5.8), w)
+                # dark needles hanging under the bough
+                lo = int(mid + th + 0.5)
+                if noise(x, lo, seed + 5) > 0.35:
+                    put(im, x, lo, ramp('yk_spruce', 1.8), 0.85)
+                    if u > 0.4 and noise(x, lo + 1, seed + 6) > 0.6:
+                        put(im, x, lo + 1, ramp('yk_spruce', 2.2), 0.6)
+            y += (2.8 + 2.0 * t) * rnd.uniform(0.75, 1.45)
+            n += 1
+    # the ragged leader: dark, with two small offset clumps of frost and a dim tip
+    ax = axis(top)
+    for j, (dx, s, a) in enumerate(((0, 1.4, 0.6), (0, 1.6, 0.9), (-1 if seed % 2 else 1, 4.6, 0.75),
+                                    (0, 1.8, 0.95), (1 if seed % 2 else -1, 5.2, 0.85))):
+        c = ramp('yk_springs_frost', s) if s > 2.5 else ramp('yk_spruce', s)
+        put(im, int(math.floor(ax + dx + lean * -j)), int(top) + j, c, a)
 
 
 def sparkles(im, p, art, veil):
@@ -524,7 +609,7 @@ def drifts(im):
                 if a <= 0:
                     continue
                 d = y + 0.5 - crest
-                c = ramp('yk_snow', 4.0 - 0.5 * d)
+                c = ramp('yk_snow', 4.7 - 0.35 * d)
                 if d < 1.2:
                     c = mix(c, warm_snow(0.55), 0.7 * (1 - d / 1.2) * smoothstep(u * 3))
                 put(im, x, y, c, a)
@@ -566,7 +651,7 @@ def _puffs(art):
     ones lie low on the water and drift."""
     rnd = random.Random(820 + art)
     out = []
-    n = 58 if art else 64
+    n = 24 if art else 26
     slots = list(range(n))
     rnd.shuffle(slots)
     for i in range(n):
@@ -576,9 +661,9 @@ def _puffs(art):
         d = math.sqrt(max(0.0, 1 - (u * 0.72) ** 2))
         y = PCY + rnd.uniform(-0.7, 0.2) * PB * d
         rise = rnd.uniform(24, 38) if art else rnd.uniform(13, 18)
-        out.append((x, y, (i * 0.618034) % 1.0, rnd.uniform(2.2, 3.0), rnd.uniform(3.0, 4.6) if art else
-                    rnd.uniform(3.0, 4.2), rise, 1.0, rnd.randint(0, 999)))
-    for i in range(10):
+        out.append((x, y, (i * 0.618034) % 1.0, rnd.uniform(3.0, 3.8), rnd.uniform(4.2, 6.0) if art else
+                    rnd.uniform(3.6, 4.8), rise, 1.0, rnd.randint(0, 999)))
+    for i in range(6):
         u = rnd.uniform(-0.9, 0.9)
         x = PCX + u * PA * 0.8
         d = math.sqrt(max(0.0, 1 - (u * 0.8) ** 2))
@@ -611,7 +696,7 @@ def steam_field(p, art):
         rx = r * (1.0 if flat == 1 else 2.2) * (1.25 - 0.25 * smoothstep(age / 0.3) + 0.5 * smoothstep((age - 0.4) / 0.5))
         ry = r * flat * (1 - 0.15 * br * (flat == 1)) * (0.5 + 0.5 * smoothstep(age / 0.3)
                                                          - 0.3 * smoothstep((age - 0.4) / 0.5))
-        strength = smoothstep(age / 0.1) * (1 - smoothstep((age - 0.3) / 0.6)) * (0.66 if flat == 1 else 0.32)
+        strength = smoothstep(age / 0.1) * (1 - smoothstep((age - 0.3) / 0.6)) * (0.95 if flat == 1 else 0.32)
         if flat < 1:
             strength *= 1 - 0.7 * br                  # the breeze clears the low veil off the water
         if not art and flat == 1:
@@ -625,8 +710,8 @@ def steam_field(p, art):
         X, Y = XS[ya:yb, xa:xb], YS[ya:yb, xa:xb]
         dx, dy = (X - x) / rx, (Y - y) / ry
         dist = np.hypot(dx, dy)
-        rough = 1 + (0.4 + 0.5 * age) * (tile_noise(X - x + sd % 37, Y - y + sd % 23, 2.5, 16, 8, G2) - 0.5)
-        cov = smoothstep_a((1 - dist * rough) / (1.3 / max(rx, 1.0) + 0.25)) * strength
+        rough = 1 + (0.6 + 0.5 * age) * (tile_noise(X - x + sd % 37, Y - y + sd % 23, 2.5, 16, 8, G2) - 0.5)
+        cov = smoothstep_a((1 - dist * rough) / (1.3 / max(rx, 1.0) + 0.45)) * strength
         light = np.clip(0.45 + 0.55 * (0.62 * dx - 0.78 * dy), 0, 1)
         keep[ya:yb, xa:xb] *= 1 - cov
         lit_sum[ya:yb, xa:xb] += cov * cov * light
@@ -646,7 +731,7 @@ def steam(im, art, a, lit):
         for x in range(N):
             if a[y, x] < 0.04:
                 continue
-            c = ramp('yk_springs_steam', 2.3 + 1.1 * a[y, x] + 2.6 * lit[y, x])
+            c = ramp('yk_springs_steam', 2.9 + 1.4 * a[y, x] + 2.2 * lit[y, x])
             if lit[y, x] > 0.5:
                 c = mix(c, ramp('yk_pink_sun', 4.4), 0.55 * sun[y, x] * smoothstep((lit[y, x] - 0.5) / 0.3))
             put(im, x, y, c, round(a[y, x] * 12) / 12)
@@ -697,8 +782,8 @@ def still(art):
 
 
 def trees(im, art):
-    big_spruce(im, 3.5, 47, 47 if art else 45, 9.5, 791, sunward=1)
-    big_spruce(im, 60.5, 45, 41 if art else 39, 8.5, 792, sunward=1)
+    big_spruce(im, 4.5, 47, 46 if art else 44, 8.8, 791, lean=-0.035, droop=1.1)
+    big_spruce(im, 59.5, 45, 40 if art else 38, 7.8, 794, lean=0.045, droop=0.85)
 
 
 def ground(im, p, art):
