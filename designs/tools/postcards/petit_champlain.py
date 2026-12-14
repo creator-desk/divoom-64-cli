@@ -1,44 +1,49 @@
 """petit-champlain: Petit-Champlain, a design of the Québec series.
 
-The picture. Dusk in Rue du Petit-Champlain, a narrow stone lane of our own in old Québec, seen down its length from a
-stair's landing at its upper end. Old stone houses in grey and honey stone close in on both sides, with steep roofs,
-snow hanging over their eaves, dormers and firewall gables; small-paned windows glow amber between painted shutters in
-deep red, green and blue, with snow on every sill, a wrought-iron balcony or two and iron lanterns by the doors. The lane
-falls away from us, snow banked against the walls and trodden to the cobbles down its middle, warm under the shop
-windows. A house closes its far end, lit; above it rises a snowy cliff with a lamplit rampart along its top, and on
-the cliff a great château of our own, floodlit brick under steep green copper roofs, a tall central tower and pointed
-turrets (no name, no lettering). The sky is a strip of deep blue over rose and gold low behind the château. Strings of
-small warm bulbs zigzag across the lane: three on the face, and on the art version a fourth swoops high across the top.
+The picture. Dusk in Rue du Petit-Champlain, a narrow stone lane of our own in old Québec, seen at eye level from the
+lane itself, looking along it as it rises gently to its end. Old stone houses in grey and honey stone stand close on
+both sides: the nearest, cropped by the panel's edges, show a lit shop window, an upper window with painted shutters, a
+snowy sill and a wrought-iron balcony, a blank sign on a scrolled iron bracket and an iron lantern; farther down the
+lane the windows shrink to warm dots under snowy eaves and firewall gables. Snow lies on the lane, trodden down its
+middle and banked against the walls, warm under the shop windows. A lit house closes the far end; above it a band of
+dark rock and snow with thin broken strata and a lamplit rampart, and on top a great château of our own, floodlit
+brick under steep green copper roofs, against the dusk (no name, no lettering). Three garlands of small warm bulbs sag
+across the lane between the houses' upper floors, the bulbs smaller with distance.
 
-Something alive. A small cat sits in a lit upper window on the right, a dark shape against the amber, never a portrait.
-Two people in modern winter coats and toques step out of a door and walk up the lane past us. Snow falls.
+Something alive. A small cat sits in the lit upper window of the near house on the left, a dark shape against the
+amber, never a portrait. Two people in modern winter coats and toques come out of a side passage and walk up the lane
+towards us. Snow falls.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`). Frame 0: the lane at dusk, the
-snow falling, the cat in its window. A door on the right opens (frames 4-10) and its light spreads in a warm fan across
-the snow, with the two standing in it; they step out (10), and the door closes behind them (17-25), its light fading
-over eight frames, so nothing flashes. They walk up the lane towards us, leaving footprints, and pass out of the picture
-below us (by 39). The cat turns its head to watch them (13), flicks its tail (20-23) and turns back (30). The strings
+snow falling, the cat in its window. The two step out of the passage on the left (frame 3) and walk side by side up the
+lane, leaving footprints, to a door on the near house on the right. They wait at it while it opens (31-37) and its
+light spreads in a warm fan over the snow; they go in (37), and it closes behind them over seven frames (39-46), so
+nothing flashes. The cat turns its head to watch them (12), flicks its tail (19-22) and turns back (30). The garlands
 sway a little in a breath of wind, each once a loop at its own time, their bulbs steady. The footprints fill with snow
 again, and the lane is as it was at frame 0.
 
-How it is drawn. The lane is modelled in metres and seen through one camera: every subsample of the panel (3 x 3 a
-pixel) casts a ray and finds what it meets first (`geometry`): the lane's floor, the two rows of house fronts, their
-roofs, dormers and gable ends, the house at the end and the cliff, so the perspective, the foreshortened windows and the
-stepped roofline all come from one place. Each surface is shaded along a ramp from the dusk's blue through rose to
-amber by the warmth of the windows near it (`lights`), so lamplight on snow and stone never goes grey. The château is
-a sprite on the sky, drawn twice, for the face's size and the art version's. The moving things are drawn over the still
-lane each frame: the strings with their wire soft and their bulbs keeping their place, moving only by whole pixels
+How it is drawn. The lane is modelled in metres and seen through one camera at head height: every subsample of the
+panel (3 x 3 a pixel) casts a ray and finds what it meets first (`geometry`): the lane's floor, the two rows of house
+fronts with a passage between two of them, their roofs, dormers and gable ends, the end house and the cliff, so the
+perspective and the falling skyline come from one place. Each surface is shaded along a ramp from the dusk's blue
+through rose to amber by the warmth of the windows near it (`lights`), so lamplight on snow and stone never goes grey.
+The château is a sprite on the sky, drawn twice, for the face's size and the art version's. Moving things are drawn over
+the still lane each frame: the garlands with their wire soft and their bulbs moving only by whole pixels
 (`lay_strings`); the door's light as a step added to what it falls on, tinted gold; the footprints as dents in the snow;
-the cat, the walkers and the flakes as sprites. `calm_blinks` holds the few pixels whose light would peak twice within
-0.8 s (two flakes through one pixel, a coat passing the lit doorway), so nothing blinks after the colour fit.
+the walkers (hidden by any nearer wall, so they come from behind the passage's corner), the cat and the flakes as
+sprites. `calm_blinks` holds the few pixels whose light would peak twice within 0.8 s, so nothing blinks after the
+colour fit.
 
-The face. The clock and the date sit on the still dusk sky. Its houses are a storey lower than the art version's and the
-far ones have no chimneys, so that no roof, dormer or gable enters x 12-52 above row 26; the near houses rise only in
-the side columns. The strings cross below row 28, the snow falls only outside x 10-54 above row 28, and the cat's window
-is in the right-hand column. The art version raises the houses and the château, and it snows everywhere.
+The face. The face looks a little higher than the art version (its eye row is 45, the art's 41), and the clock and the
+date sit on the still dusk sky. Its near houses, two and a half storeys, rise only in the side columns; the houses whose
+fronts fall beside the clock are single-storey shops, and the far ones two storeys without chimneys, so no roof,
+dormer or gable enters x 12-52 above row 26. The garlands hang below row 28, the snow falls only outside x 10-54 above
+row 28, and the cat's window is in the left-hand column. The art version raises the houses and the château, and it
+snows everywhere.
 
 The qc_pc_ ramps are this picture's share of the Québec series' light: blue-white snow, pink-gold dusk, warm amber
-windows (qc_pc_snow, qc_pc_window), and the grey and honey stone, painted wood, iron, copper, brick and rock of the lane.
+windows (qc_pc_snow, qc_pc_dusk, qc_pc_window), and the grey and honey stone, painted wood, iron, copper, brick and rock
+of the lane.
 """
 import math
 import os
@@ -108,13 +113,16 @@ def beat(k):
 
 F = 44.0            # pixels a metre at one metre away
 CX = 32.0
-CY = 44.0           # the row of our eye's level
-E = 4.2             # our eye above the lane where we stand (on the stair's landing), in metres
-SLOPE = -0.06       # the lane falls 6 cm a metre away from us
+CYS = {False: 45.0, True: 41.0}   # the row of our eye's level: the face looks a little higher, to keep its sky clear
+CY = CYS[False]
+E = 1.6             # our eye above the lane, standing in it
+SLOPE = 0.02        # the lane rises 2 cm a metre towards its end
 W2 = 2.6            # half the lane's width
-ZEND = 34.0         # the house that closes the lane's end
-ZCLIFF = 40.0       # the cliff's foot behind it
-END_H = 8.6         # that house's eave above the lane
+ZEND = 30.0         # the house that closes the lane's end
+ZCLIFF = 36.0       # the cliff's foot behind it
+END_H = 5.6         # that house's eave above the lane
+CLIFF_ROW = {False: 34, True: 24}  # the cliff's top, as a panel row
+GAPS = {-1: [(12.5, 13.5)], 1: []}  # a passage between two houses
 SS = 3              # subsamples a pixel, each way
 ROOF_T = 1.25       # the roofs' pitch (rise over run)
 ROOF_D = 3.2        # eave to ridge, across
@@ -133,35 +141,34 @@ def project(X, Y, Z):
 # ground: 's' a lit shop window, 'd' a door, 'w' a plain window, '.' stone; upper storeys: 'L' lit, 'D' dark, 'B' lit
 # with a balcony, '.' none. Dormers: z of each.
 def houses(art):
-    """The houses along each side of the lane, nearest first. The face's are a storey lower than the art version's, so
-    that their roofs stay out of the clock's sky."""
+    """The houses along each side of the lane, nearest first. The face's are a storey lower than the art version's
+    beside the clock, so that their roofs stay out of its sky; the nearest rise in the side columns."""
     def h(face, full):
         return full if art else face
+    more = (lambda row: [row] if art else [])
     left = [
-        dict(z0=0.0, z1=5.2, h=11.6, stone=HONEY, paint=RED, bays=[1.4, 3.8], floors=['s.', 'LB', 'LD', 'DL'], dormers=[]),
-        dict(z0=5.2, z1=10.2, h=h(6.1, 9.0), stone=GREY, paint=GREEN, bays=[6.6, 8.8],
-             floors=['sd', 'LL'] + (['DL'] if art else []), dormers=[6.9] if not art else [6.9, 9.0]),
-        dict(z0=10.2, z1=15.0, h=h(6.0, 9.0), stone=HONEY, paint=BLUE, bays=[11.4, 13.6],
-             floors=['ds', 'LD'] + (['LL'] if art else []), dormers=[12.5]),
-        dict(z0=15.0, z1=21.0, h=h(6.8, 9.6), chimney=art, stone=GREY, paint=RED, bays=[16.2, 18.0, 19.8], floors=['sds', 'LLD'] + (['LDL'] if art else []),
-             dormers=[17.1, 19.5]),
-        dict(z0=21.0, z1=27.0, h=h(7.1, 10.0), chimney=art, stone=HONEY, paint=GREEN, bays=[22.5, 24.5], floors=['ss', 'LL'] + (['DL'] if art else []),
-             dormers=[24.0]),
-        dict(z0=27.0, z1=ZEND, h=h(7.5, 10.4), chimney=art, stone=GREY, paint=BLUE, bays=[28.6, 31.0], floors=['sd', 'LL'] + (['LL'] if art else []),
-             dormers=[30.0]),
+        dict(z0=0.0, z1=5.5, h=h(7.4, 9.8), stone=HONEY, paint=RED, bays=[4.5], floors=['s', 'C'] + more('L'),
+             dormers=[]),
+        dict(z0=5.5, z1=9.6, h=h(3.4, 7.0), stone=GREY, paint=GREEN, bays=[7.0, 8.6], floors=['ds'] + more('LL'),
+             dormers=[] if not art else [7.8]),
+        dict(z0=9.6, z1=12.5, h=h(2.9, 8.4), stone=HONEY, paint=BLUE, bays=[10.4, 11.7], floors=['sw'] + more('LL'),
+             dormers=[11.0] if art else []),
+        dict(z0=13.5, z1=21.0, h=h(2.8, 9.2), chimney=art, stone=GREY, paint=RED, bays=[14.8, 16.8, 18.8],
+             floors=['sds'] + more('LDL'), dormers=[15.8, 18.0] if art else []),
+        dict(z0=21.0, z1=ZEND, h=h(5.9, 9.4), chimney=art, stone=HONEY, paint=GREEN, bays=[22.6, 24.8, 27.4],
+             floors=['ssd', 'LLD'] + more('DLL'), dormers=[24.0, 27.0]),
     ]
     right = [
-        dict(z0=0.0, z1=5.4, h=11.2, stone=GREY, paint=BLUE, bays=[1.4, 4.4], floors=['d.', 'LC', 'DL', 'LD'], dormers=[]),
-        dict(z0=5.4, z1=9.8, h=h(5.9, 8.8), stone=HONEY, paint=RED, bays=[6.4, 8.6],
-             floors=['ds', 'LL'] + (['LD'] if art else []), dormers=[6.3] if not art else [7.0, 9.0]),
-        dict(z0=9.8, z1=14.4, h=h(5.7, 9.0), stone=GREY, paint=GREEN, bays=[11.0, 13.2],
-             floors=['wd', 'BL'] + (['L.'] if art else []), dormers=[12.1]),
-        dict(z0=14.4, z1=20.5, h=h(6.7, 9.8), chimney=art, stone=HONEY, paint=BLUE, bays=[15.8, 17.6, 19.4], floors=['dss', 'LLL'] + (['DLD'] if art else []),
-             dormers=[16.7, 18.8]),
-        dict(z0=20.5, z1=26.5, h=h(7.1, 10.0), chimney=art, stone=GREY, paint=RED, bays=[22.0, 24.6], floors=['sd', 'LL'] + (['LD'] if art else []),
-             dormers=[23.3]),
-        dict(z0=26.5, z1=ZEND, h=h(7.5, 10.6), chimney=art, stone=HONEY, paint=GREEN, bays=[28.0, 30.6], floors=['ss', 'LL'] + (['LL'] if art else []),
-             dormers=[29.3]),
+        dict(z0=0.0, z1=5.4, h=h(7.0, 9.4), stone=GREY, paint=BLUE, bays=[4.4], floors=['w', 'B'] + more('L'),
+             dormers=[]),
+        dict(z0=5.4, z1=9.4, h=h(3.1, 7.2), stone=HONEY, paint=RED, bays=[7.2, 8.6], floors=['ds'] + more('LL'),
+             dormers=[] if not art else [8.0]),
+        dict(z0=9.4, z1=14.6, h=h(2.6, 8.6), stone=GREY, paint=GREEN, bays=[10.6, 12.6], floors=['sw'] + more('BL'),
+             dormers=[11.6, 13.6] if art else []),
+        dict(z0=14.6, z1=21.4, h=h(3.3, 9.4), chimney=art, stone=HONEY, paint=BLUE, bays=[16.0, 18.0, 20.0],
+             floors=['dss'] + more('LLL'), dormers=[17.0, 19.4] if art else []),
+        dict(z0=21.4, z1=ZEND, h=h(6.1, 9.8), chimney=art, stone=GREY, paint=RED, bays=[22.8, 25.0, 27.6],
+             floors=['sds', 'LDL'] + more('LLD'), dormers=[24.0, 26.6]),
     ]
     return {-1: left, 1: right}
 
@@ -169,8 +176,15 @@ def houses(art):
 STOREY0, STOREY = 3.2, 2.7      # the ground floor's height, an upper storey's
 
 
+def set_view(art):
+    """Look at the lane as the face or as the art version (their eye rows differ)."""
+    global CY
+    CY = CYS[art]
+
+
 def rays(art):
     """The direction of every subsample's ray: dx, dy (per metre of depth)."""
+    set_view(art)
     s = (np.arange(N * SS) + 0.5) / SS
     PX, PY = np.meshgrid(s, s)
     return (PX - CX) / F, (CY - PY) / F, PX, PY
@@ -213,7 +227,11 @@ def geometry(art):
         den = SLOPE - dy
         Z = np.where(den > 1e-6, E / den, np.inf)
         X = dx * Z
-        take(Z, (np.abs(X) <= W2) & (Z <= ZEND), 'floor', a=X, b=Z)
+        inlane = np.abs(X) <= W2
+        for sd, gaps in GAPS.items():
+            for (g0, g1) in gaps:
+                inlane |= (np.sign(X) == sd) & (Z >= g0) & (Z <= g1 + 3) & (np.abs(X) <= W2 + 6)
+        take(Z, inlane & (Z <= ZEND), 'floor', a=X, b=Z)
         # the house that closes the lane's end, facing us, with two chimneys and a dormer on its roof
         Z = np.full(shape, ZEND)
         Y = E + dy * Z
@@ -275,14 +293,14 @@ def geometry(art):
 
 def cliff_top(X, art):
     """The cliff's top at the lane's end, in metres: nearly level, a little higher to the left."""
-    base = 13.3 if not art else 20.6
-    return base + 0.35 * np.sin(X * 0.7 + 0.4) - 0.05 * X
+    base = E + (CYS[art] - CLIFF_ROW[art]) * ZCLIFF / F
+    return base + 0.3 * np.sin(X * 0.7 + 0.4) - 0.04 * X
 
 
 def cliff_row(x, art):
     """The panel row of the cliff's top at column x."""
     X = (x + 0.5 - CX) * ZCLIFF / F
-    return CY - F * (cliff_top(X, art) - E) / ZCLIFF
+    return CYS[art] - F * (cliff_top(X, art) - E) / ZCLIFF
 
 
 # ---- light
@@ -337,9 +355,9 @@ def shade_static(g, art):
     bank = np.clip((np.abs(X) - (W2 - 0.55 - 0.3 * noise2(Zf * 0.9, 1.0, 3))) / 0.25, 0, 1)
     st = 2.9 + 0.5 * n1 - 0.6 * path + 1.4 * bank
     r = np.full(X.shape, SNOW)
-    cob = (path > 0.35) & (cobbles(X, Zf) > 0.62 - 0.2 * path)
+    cob = np.zeros(X.shape, bool)                       # trodden snow, no stones showing: they read as a ladder
     r[cob] = GREY
-    st[cob] = 2.2 + 0.6 * n1[cob]
+    st[cob] = 3.0 + 0.5 * n1[cob]
     ramp[m] = r
     step[m] = st + np.where(cob, 2.4, 3.4) * warm[m]
     for sd in (-1, 1):
@@ -631,9 +649,11 @@ def down(im):
 # ---- the strings of lights across the lane
 
 # (side, z, height above the lane there) of each fixing, in order: the strings zigzag from wall to wall
-LOW = [((-1, 6.3, 6.5), (1, 9.4, 6.4)), ((1, 9.4, 6.4), (-1, 13.4, 6.3)), ((-1, 13.4, 6.3), (1, 19.0, 6.2))]
-FIXINGS = {False: LOW, True: [((-1, 4.6, 10.0), (1, 6.6, 10.2))] + LOW}
-SAG = 0.55
+# three garlands across the lane between the houses' upper floors, below the clock's sky on the face; the art
+# version's hang a little higher and nearer
+FIXINGS = {False: [((-1, 10.8, 4.6), (1, 11.6, 4.6)), ((-1, 14.6, 4.6), (1, 15.4, 4.6)), ((-1, 19.6, 4.6), (1, 20.4, 4.6))],
+           True: [((-1, 6.4, 6.2), (1, 7.2, 6.2)), ((-1, 10.8, 5.6), (1, 11.6, 5.6)), ((-1, 15.6, 5.2), (1, 16.4, 5.2))]}
+SAG = 0.75
 BULB_GAP = 0.72
 
 
@@ -649,9 +669,8 @@ def strings(k, art):
             t = j / n
             bow = 4 * t * (1 - t)
             x = s0 * W2 + (s1 - s0) * W2 * t
-            z = z0 + (z1 - z0) * t + 0.35 * sw * bow
-            sag = SAG * (1.6 if h0 > 8 else 1.0)
-            y = floor_y(z0) + h0 + (floor_y(z1) + h1 - floor_y(z0) - h0) * t - sag * bow - 0.06 * sw * sw * bow
+            z = z0 + (z1 - z0) * t + 0.3 * sw * bow
+            y = floor_y(z0) + h0 + (floor_y(z1) + h1 - floor_y(z0) - h0) * t - SAG * bow - 0.06 * sw * sw * bow
             pts.append((x, y, z))
         out.append(pts)
     return out
@@ -694,7 +713,7 @@ def lay_strings(im, k, art):
             bx0, by0 = project(*p0)
             bx, by = project(*p)
             sx, sy = bx0 + round(bx - bx0), by0 + round(by - by0)
-            rad = min(1.2, max(0.62, 0.11 * F / p[2]))
+            rad = min(1.15, max(0.45, 0.14 * F / p[2]))      # smaller with distance
             halo_r = rad * 2.6
             for yy in range(int((sy - halo_r) * S), int((sy + halo_r) * S) + 1):
                 for xx in range(int((sx - halo_r) * S), int((sx + halo_r) * S) + 1):
@@ -717,23 +736,25 @@ def static(art):
     return _STATIC[art]
 
 
-# ---- the story: a door opens, two people step out into the snow and walk up the lane past us; the cat watches
+# ---- the story: two people come out of a side passage, walk up the lane towards us and go in at a door on a near
+# house, which opens with a wash of warm light and closes behind them; the cat watches
 
-DOOR_SIDE, DOOR_HOUSE, DOOR_Z = 1, 2, 13.2
+DOOR_SIDE, DOOR_HOUSE, DOOR_Z = 1, 1, 7.2
+IN_AT = 37         # the frame they step in through the door
 
 
 def door_level(k):
-    """The door: 0 shut, 1 wide open. It opens over six frames and closes over eight, so its light never flashes."""
-    return pk.hold(k, FRAMES, (4, 10), (17, 25))
+    """The door: 0 shut, 1 wide open. It opens over six frames while the two wait in front of it, and closes over seven
+    once they are in, so its light never flashes."""
+    return pk.hold(k, FRAMES, (31, 37), (39, 46))
 
 
-# the two walkers: (frame they step out, path as (x, z) points from the doorway to past us)
+# the two walkers: (frame they come out of the passage, path as (x, z) points from it to the door)
 WALKERS = [
-    dict(start=10, path=[(2.2, 13.2), (1.3, 12.4), (0.2, 9.8), (-0.7, 5.6)], coat='red', hat='gold'),
-    dict(start=10, path=[(2.3, 13.9), (1.9, 13.2), (1.2, 10.4), (0.75, 5.8)], coat='teal', hat='cream'),
+    dict(start=3, path=[(-3.4, 13.0), (-1.9, 12.4), (0.8, 8.6), (2.1, 7.4)], coat='red', hat='gold'),
+    dict(start=3, path=[(-3.4, 13.9), (-0.4, 13.2), (2.2, 9.6), (2.45, 8.5)], coat='teal', hat='cream'),
 ]
-STEP = 0.42        # metres a step: one step each changing frame of the beat
-APPEAR = 4         # the frame the door begins to open, and the two are seen standing in it
+STEP = 0.4         # metres a step: one step each changing frame of the beat
 
 
 def along_path(path, d):
@@ -747,32 +768,29 @@ def along_path(path, d):
 
 
 def walker_at(w, k):
-    """(x, z, pose) of a walker at frame k, or None while it is indoors or past us. It moves on the beat: one step on
-    each of the two frames that change, none on the third."""
-    if k < APPEAR:
+    """(x, z, pose) of a walker at frame k, or None while it is out of sight. It moves on the beat: one step on each of
+    the two frames that change, none on the third; at the door it waits, standing, until it goes in."""
+    if k < w['start'] or k >= IN_AT:
         return None
-    if k < w['start']:                                  # in the doorway as it opens, against the light
-        return w['path'][0][0], w['path'][0][1], 'b'
     n = beat(k) - beat(w['start'])
     p = along_path(w['path'], n * STEP)
     if p is None:
-        return None
-    return p[0], p[1], 'b' if n < 3 else 'ab'[n // 2 % 2]   # a stride lasts two steps; out of the doorway in one pose
+        return w['path'][-1][0], w['path'][-1][1], 'b'
+    return p[0], p[1], 'ab'[n // 2 % 2]                  # a stride lasts two steps
 
 
 def prints(art):
     """Every footprint the walkers leave: (x, z, frame made)."""
     out = []
     for w in WALKERS:
-        for k in range(w['start'], FRAMES):
+        for k in range(w['start'], IN_AT):
             if k % 3 == 2:
                 continue
-            p = walker_at(w, k)
+            n = beat(k) - beat(w['start'])
+            p = along_path(w['path'], n * STEP)
             if p is None:
                 break
-            x, z, pose = p
-            n = beat(k) - beat(w['start'])
-            out.append((x + (0.1 if n % 2 else -0.1), z, k))
+            out.append((p[0] + (0.1 if n % 2 else -0.1), p[1], k))
     return out
 
 
@@ -780,7 +798,7 @@ def print_strength(made, k):
     """A footprint is sharp when made and fills with snow again before the loop ends."""
     if k < made:
         return 0.0
-    a, b = made + 10, min(FRAMES - 2, made + 22)
+    a, b = made + 8, min(FRAMES - 2, made + 20)
     return 1.0 - smoothstep((k - a) / max(1, b - a))
 
 
@@ -802,7 +820,9 @@ PEOPLE = {
 
 
 def lay_walkers(im, k, art):
-    """Draw the walkers, the farther first, each standing on the snow where its feet are."""
+    """Draw the walkers, the farther first, each standing on the snow where its feet are, hidden by any wall nearer
+    than it (so they come out from behind the corner of the passage)."""
+    depth = static(art)[0].Z[SS // 2::SS, SS // 2::SS]
     found = []
     for w in WALKERS:
         p = walker_at(w, k)
@@ -817,15 +837,15 @@ def lay_walkers(im, k, art):
         legend = {'T': HATS[w['hat']], 'f': SKIN, 'h': HAIR, 'C': coat, 'c': shade, 'L': DENIM, 's': BOOT}
         x0 = int(round(fx - len(rows[0]) / 2))
         y0 = int(round(fy)) - len(rows)
-        lit = 0.35 * door_level(k) * max(0.0, 1 - math.hypot(x - 2.4, z - DOOR_Z) / 4)
+        lit = 0.35 * door_level(k) * max(0.0, 1 - math.hypot(x - W2, z - DOOR_Z) / 3)
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
-                if ch in legend and 0 <= x0 + i < N and 0 <= y0 + j < N:
+                if ch in legend and 0 <= x0 + i < N and 0 <= y0 + j < N and depth[y0 + j, x0 + i] > z - 0.4:
                     im[y0 + j, x0 + i] = np.array(rgb(mix(legend[ch], '#FFC070', lit)), float)
         # a soft shadow on the snow at its feet
         for i in range(len(rows[0]) + 1):
             q = (x0 + i, y0 + len(rows))
-            if 0 <= q[0] < N and 0 <= q[1] < N:
+            if 0 <= q[0] < N and 0 <= q[1] < N and depth[q[1], q[0]] > z - 0.4:
                 im[q[1], q[0]] = im[q[1], q[0]] * 0.86
 
 
@@ -833,23 +853,55 @@ def lay_walkers(im, k, art):
 CAT = {'side': ['.k...', 'kkk..', 'kkk..', '.kk..', '.kkk.', 'kkkkk'],
        'turn': ['k.k..', 'kkk..', 'kkk..', '.kk..', '.kkk.', 'kkkkk'],
        'flick': ['.k...', 'kkk..', 'kkk..', '.kk.k', '.kkkk', 'kkkk.']}
-CAT_Z = 4.4
+CAT_Z = 4.5        # in the left-hand near house's upper window, facing into the lane
 
 
 def cat_pose(k):
-    if 13 <= k < 30:
-        return 'flick' if 20 <= k < 24 else 'turn'
+    if 12 <= k < 30:
+        return 'flick' if 19 <= k < 23 else 'turn'
     return 'side'
 
 
 def lay_cat(im, k):
-    x, y = project(W2, floor_y(0) + STOREY0 + 0.75, CAT_Z)
-    rows = CAT[cat_pose(k)]
+    x, y = project(-W2, floor_y(0) + STOREY0 + 0.75, CAT_Z)
+    rows = [r[::-1] for r in CAT[cat_pose(k)]]
     x0, y0 = int(round(x)) - 2, int(round(y)) - len(rows)
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch == 'k':
                 im[y0 + j, x0 + i] = np.array(rgb('#3A1A3A'), float)
+
+
+# ---- iron on the near walls: a blank hanging sign on its bracket, and a lantern
+
+def lay_iron(im):
+    """A blank board hanging from a scrolled iron bracket on the right-hand near house, snow on its top edge, and an
+    iron lantern on the left-hand one, its light warm on the stone round it."""
+    iron, board, edge, snow = (np.array(rgb(c), float) for c in ('#1C1630', '#5A2A3C', '#3A1A30', '#D8D0F0'))
+    z, y_arm = 5.0, 3.15
+    xa, ya = project(W2, y_arm, z)
+    xb, _ = project(W2 - 0.8, y_arm, z)
+    for x in range(int(round(xb)), int(round(xa)) + 1):
+        im[int(round(ya)), x] = iron
+    im[int(round(ya)) + 1, int(round(xa)) - 1] = iron                   # the scroll under the arm
+    x0, top = project(W2 - 0.72, y_arm - 0.12, z)
+    x1, bot = project(W2 - 0.2, y_arm - 0.7, z)
+    t, b, l, r = (int(round(v)) for v in (top, bot, x0, x1))
+    for y in range(t, b + 1):
+        for x in range(l, r + 1):
+            if y in (t, b) and x in (l, r):
+                continue
+            im[y, x] = snow if y == t else (edge if x in (l, r) else board)
+    lx, ly = project(-W2 + 0.25, 2.75, 5.3)
+    lx, ly = int(round(lx)), int(round(ly))
+    for y in range(ly - 4, ly + 5):
+        for x in range(lx - 3, lx + 5):
+            d = math.hypot(x - lx - 0.5, (y - ly + 0.5) * 0.8)
+            if 1.6 < d < 4.5 and 0 <= x < N:
+                im[y, x] += (np.array(rgb('#FFB060'), float) - im[y, x]) * 0.18 * (1 - (d - 1.6) / 2.9)
+    for (dx_, dy_), c in (((0, -2), '#1C1630'), ((1, -2), '#1C1630'), ((0, -1), '#FFE6A0'), ((1, -1), '#FFC060'),
+                          ((0, 0), '#FFB050'), ((1, 0), '#F09040'), ((0, 1), '#1C1630'), ((1, 1), '#1C1630')):
+        im[ly + dy_, lx + dx_] = np.array(rgb(c), float)
 
 
 # ---- snow falling: slow, sparse flakes at two depths, never over the clock's sky on the face
@@ -908,12 +960,16 @@ def door_fields(art):
     d = np.hypot(dxl, dzl)
     fan = np.clip(1 - np.abs(dzl) / (0.9 + 0.8 * np.abs(dxl)), 0, 1) ** 0.7
     wash = 6.0 * fan / (1 + (d / 3.0) ** 2) ** 1.2
-    wash = np.where(g.kind == KIND['floor'], wash, 0.35 * wash * (g.kind == KIND['wall']))
+    wash = np.where(g.kind == KIND['floor'], wash, 0.35 * wash * (g.kind == KIND['wall'])) * (d < 6)
+    if not art:                                         # nothing changes beside the clock
+        px, py = np.floor(g.PX).astype(int), np.floor(g.PY).astype(int)
+        wash = np.where((px >= 10) & (px <= 54) & (py <= 27), 0.0, wash)
     _DOOR[art] = (opening, across, wash)
     return _DOOR[art]
 
 
 def frame(k, art):
+    set_view(art)
     g, ramp, step, emit, warm = static(art)
     opening, across, wash = door_fields(art)
     lv = door_level(k)
@@ -935,6 +991,7 @@ def frame(k, art):
         im[inside] = glow
     lay_strings(im, k, art)
     im = down(im)
+    lay_iron(im)
     lay_cat(im, k)
     lay_snow(im, k, 0, art)
     lay_walkers(im, k, art)
