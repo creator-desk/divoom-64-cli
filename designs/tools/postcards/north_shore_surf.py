@@ -1,9 +1,13 @@
 """north-shore-surf: North Shore Swell, a design of the Hawaii series.
 
 The picture. A winter afternoon on Oʻahu's North Shore. A giant wave stands across the panel, seen from the channel:
-its peak at the left, its crest sloping down to an open shoulder at the right. The low sun sits behind the wave,
-half hidden by the shoulder, and shines through the wave's thin top, so the lip glows translucent turquoise and gold
-while the face below is a deep blue-green wall streaked with water drawn up it. An offshore wind blows a long veil of
+its peak at the top left, its crest falling steeply from the peak and then more gently to an open shoulder at the
+right, so the wall bends in like a ramp and never bulges like a dome. The face curves up towards us: deep blue in
+the trough, brightening up the face to translucent turquoise and, where the low sun is behind the shoulder, gold,
+with lines of water running along it. There is no sun disc: the sun is hidden behind the shoulder, and only its glow
+shows in the sky and through the thin lip. At the peak the lip is thrown forward as a bright band over the barrel, a
+long, narrow, dark crescent lit turquoise through its roof, with a thin bright curtain of falling water under it and
+white spilling where it lands. An offshore wind blows a long veil of
 spray back off the crest, up and to the left across the gold sky. A tiny surfer, dark against the bright top of the
 face, stands at the top of the drop on a white board. Far behind, the next set lines up as dark lines on the
 Pacific; on the right, a low green shore with palms leaning in the wind and two figures watching on the sand. The sky
@@ -20,8 +24,8 @@ foam all the while; the foam flattens, spreads into lace and fades in front of i
 its top, kneels and stands as it reaches the shape of frame 0.
 
 How it is drawn. One wave function (`wave`) draws a wave of a given age: rising (age below 0), standing, then
-pitching and peeling from left to right (`curl_at`), each column first a standing face, then a tube section (the lip
-thrown over a hollow), then broken into foam: rounded billows that burst where the lip lands (`foam`), sink, roll
+pitching and peeling from left to right (`curl_at`), each column first a standing face (`face_colour`), then a tube
+section (`tube_rows`: the lip, the crescent hollow, the curtain), then broken into foam: rounded billows that burst where the lip lands (`foam`), sink, roll
 towards us, flatten and dissolve into lace, aged by when the lip landed on them (`broke_at`). Each pose draws the
 next wave rising behind and this one in front. Every column's face is painted by depth on two ramps: the thin top on a glass ramp that
 runs from teal through turquoise to gold where the sun is behind it, the wall below on a deep blue-green ramp, with
@@ -69,21 +73,28 @@ SKY = [(0, '#5C9AE0'), (8, '#78ACE2'), (15, '#A2C0DC'), (21, '#D2CCC8'), (26, '#
        (35, '#FFCC8C'), (63, '#FFCC8C')]
 SUN_CORE, SUN_RIM, SUN_GLOW = '#FFFCE6', '#FFEFB4', '#FFEFC4'
 
+def crest_line(px, py, drop):
+    """A wave's crest as (column, row) corners: highest at the peak, falling steeply at first and then more gently
+    to the shoulder, so it bends in like a ramp and never bulges like a dome; just left of the peak, the lip's tip."""
+    pts = [(px - 8, py + 1.5), (px, py)]
+    for x in range(px + 3, 72, 3):
+        pts.append((x, py + drop * ((x - px) / 55.0) ** 0.6))
+    return pts
+
+
 # ---- the layout of each version: the horizon, the wave's crest (column, row) at full height and its foot, the sun
 # behind it, the shore, the clouds, and the scale of lengths
 ART = dict(hz=36, s=1.0,
-           crest=[(-4, 9.6), (0, 8.8), (6, 8.0), (12, 7.8), (18, 8.6), (24, 10.6), (30, 13.6), (36, 17.4),
-                  (42, 21.8), (48, 26.8), (54, 32.4), (60, 38.0), (66, 42.0)],
+           crest=crest_line(4, 7.5, 34.5),
            base=[(-4, 47), (30, 46), (64, 44)],
-           sun=(44, 19.5, 3.4), glow=24,
+           sun=(47, 35.0, 3.4), glow=26,
            shore=[(50, 37), (53, 34.5), (57, 32.4), (61, 31.2), (66, 30.6)],
            palms=[(55, 34, -2.5, 9), (59, 32, -1.5, 11), (63, 31, -2.0, 8)], people=[(52, 36), (54, 36)],
            clouds=[(55, 9, 1.0, 1), (6, 30, 0.55, 2)], spray=13.0, drift=1.8)
 FACE = dict(hz=40, s=0.72,
-            crest=[(-4, 30.8), (0, 30.2), (6, 29.6), (12, 29.5), (18, 30.0), (24, 31.3), (30, 33.2), (36, 35.6),
-                   (42, 38.4), (48, 41.6), (54, 45.2), (60, 48.8), (66, 51.5)],
+            crest=crest_line(4, 29.2, 20.0),
             base=[(-4, 57), (30, 56), (64, 54)],
-            sun=(44, 38.5, 3.0), glow=18,
+            sun=(47, 46.0, 3.0), glow=20,
             shore=[(50, 43), (53, 41), (56, 39.4), (60, 38.4), (66, 38.0)],
             palms=[(56, 40, -2.0, 8), (60, 39, -1.5, 14), (63, 38, -2.0, 9)], people=[(51, 42), (53, 42)],
             clouds=[(60, 19, 0.8, 1), (4, 34, 0.5, 2)], spray=8.0, drift=2.0)
@@ -118,6 +129,8 @@ def sky_colour(L, x, y):
     d = math.hypot(x + 0.5 - sx, (y + 0.5 - sy) * 1.25)
     if d < L['glow']:
         c = mix(c, SUN_GLOW, 0.8 * (1 - d / L['glow']) ** 1.5)
+    if d < 10 * L['s']:
+        c = mix(c, '#FFF2CC', 0.75 * (1 - d / (10 * L['s'])) ** 2)   # the light round the hidden sun, no disc
     return c
 
 
@@ -257,7 +270,6 @@ def backdrop(art):
     if art not in _STILL:
         L = ART if art else FACE
         f = {(x, y): sky_colour(L, x, y) for y in range(N) for x in range(N)}
-        sun(f, L)
         clouds(f, L, art)
         for y in range(L['hz'] + 1, N):
             for x in range(N):
@@ -273,9 +285,9 @@ def backdrop(art):
 # ---- the wave
 
 PEEL = 1.8          # columns a pose the break runs to the right
-START = -5          # the age the lip starts to pitch, at the peak
-X0 = 3.0            # where the break starts
-TUBE = 12.0         # the longest tube section, in columns, at full scale
+START = -9          # the age the lip starts to pitch, at the peak
+X0 = 3.8            # where the break starts
+TUBE = 18.0         # the longest tube section, in columns, at full scale
 RACE = 2.3          # columns a pose once the surfer has kicked out
 RISE = 28           # the poses the next wave takes to stand up
 
@@ -287,7 +299,7 @@ def curl_at(age, s, L=None):
     if age < START:
         return None
     xc = X0 + PEEL * (age - START) + (RACE - PEEL) * max(0.0, age - 18)
-    lt = min(TUBE * s, 3.0 + 2.2 * (age - START))
+    lt = min(TUBE * s, 2.0 + 2.2 * (age - START))
     if L is not None:
         h = interp(L['base'], xc) - interp(L['crest'], xc)
         lt *= max(0.4, min(1.0, h / (20 * s)))
@@ -326,48 +338,38 @@ def glow_at(L, x, y):
     return 0.3 + 0.7 * math.exp(-(d / (16 * L['s'])) ** 2)
 
 
-def face_colour(L, x, y, c, b, pitch=0.0, steep=1.0, H0=None):
-    """A standing face at (x, y): the thin top lit through on the glass ramp, the wall below on the face ramp,
-    steep and dark under the lip and paler where it flattens into the trough. pitch darkens the shadow under a lip
-    that is starting to throw."""
+def face_colour(L, x, y, c, b, H0=None):
+    """A standing face at (x, y), curving up towards us: deep blue in the trough, brightening steadily up the face,
+    turquoise where the water thins near the top and gold where the sun is behind it, with a cream rim. Streaks of
+    water drawn up the face bend forward near the top."""
     H = b - c
     j = y - c
-    T = max(2.5, 0.2 * (H0 or H))
     g = glow_at(L, x, y)
     if j < 1:
-        return shade('hi_swell_glass', round((7.6 + 4.2 * g) * 4) / 4)
-    if j < T:
-        t = (j - 1) / max(1.0, T - 1)
-        s = 1.8 + (1 - t) ** 1.3 * (3.8 + 5.0 * g)
-        s += 0.9 * (vnoise(x * 1.0 + 0.3 * j, j / 4.0, 2.0, 8) - 0.5)
-        return shade('hi_swell_glass', round(s * 4) / 4)
-    v = (j - T) / max(1.0, H - T)
-    s = 7.8 - 7.0 * v ** 0.5
-    s -= (1.2 + 2.0 * pitch) * steep * smoothstep((T + 2.5 - j) / 2.5)   # the shadow under the lip
-    s += 1.2 * (vnoise(x * 1.0 + 0.3 * j, j / 5.0, 2.0, 7) - 0.5) * (1 - 0.5 * v)
-    s += 1.2 * g * (1 - v) ** 2
-    s += 2.2 * smoothstep((v - 0.84) / 0.16)                          # the trough catches the sky
-    return shade('hi_swell_face', round(s * 4) / 4)
+        return shade('hi_swell_glass', round((8.4 + 3.6 * g) * 4) / 4)
+    Hb = max(H, 0.7 * (H0 or H))
+    band = 0.42 * Hb                                                   # the thin, lit-through top
+    streak = vnoise(x * 0.16 + 0.6 * math.sin(j * 0.45), j / 1.7, 1.5, 7) - 0.5   # lines along the wave
+    if j < band:
+        t = j / band
+        st = 1.6 + (1 - t) ** 1.15 * (4.4 + 4.6 * g) + 1.3 * streak
+        return shade('hi_swell_glass', round(st * 4) / 4)
+    v = (j - band) / max(1.0, H - band)
+    st = 8.6 - 8.0 * v ** 0.85 + 1.4 * streak * (1 - 0.5 * v)
+    return shade('hi_swell_face', round(st * 4) / 4)
 
 
-def tube_colour(L, x, y, c, b, ox, oy, rx, ry):
-    """Inside the barrel: its roof lit turquoise through the lip, darker rings going in, the deepest part off
-    centre towards the back of the tube on the left. None outside it."""
-    e = ((x + 0.5 - ox) / max(0.8, rx)) ** 2 + ((y + 0.5 - oy) / max(0.8, ry)) ** 2
-    if e >= 1:
-        return None
-    dy = (y + 0.5 - (oy - ry)) / (2 * ry)
-    dx = (x + 0.5 - (ox - rx)) / (2 * rx)
-    deep = 1 - min(1.0, math.hypot((dx - 0.42) / 0.75, (dy - 0.56) / 0.6))
-    deep = round(deep * 3) / 3
-    curtain = smoothstep((0.36 - dx) / 0.2)                           # the falling lip hides the back of the tube
-    if curtain > 0.5:
-        g = glow_at(L, x, y)
-        return shade('hi_swell_glass', round((2.2 + 2.2 * g + 1.2 * (1 - dy)) * 4) / 4)
-    if dy < 0.3:
-        g = glow_at(L, x, y)
-        return shade('hi_swell_glass', round((1.6 + (0.3 - dy) / 0.3 * (2.0 + 2.5 * g)) * 4) / 4)
-    return shade('hi_swell_face', 4.6 - 3.0 * deep)
+def tube_rows(L, x, c, H, tau, lt, s):
+    """The barrel in one column of the tube section: (rows of lip, rows of hollow). The lip is thrown forward as a
+    bright band; under it the hollow is a long, narrow crescent, thickest just behind the opening at the right and
+    tapering away to the left where the lip lands."""
+    lip = max(2.0, 0.09 * H)
+    grow = min(1.0, lt / (10.0 * s))
+    if tau < 0.18:
+        shape = smoothstep(tau / 0.18)
+    else:
+        shape = max(0.0, 1 - (tau - 0.18) / 0.82) ** 0.75
+    return lip, 0.2 * H * shape * grow
 
 
 # whitewater billows along the wave, in the wave's own columns: (column, size, rank); rank 1 rolls in front, lower
@@ -390,12 +392,6 @@ def wave(f, L, age, art, crest_out):
     hs = height(age)
     cu = curl_at(age, s, L)
     xc, lt = cu if cu else (-99.0, 0.0)
-    ox, rx = xc - 0.5 * lt, 0.5 * lt
-    if cu:
-        cb = interp(L['base'], ox + 0.5)
-        cc = cb - (cb - interp(L['crest'], ox + 0.5)) * hs
-        ry = max(1.0, 0.21 * (cb - cc) * min(1.0, lt / (TUBE * s)))
-        oy = cc + 1.6 + ry
     for x in range(N):
         c0, b = interp(L['crest'], x + 0.5), interp(L['base'], x + 0.5)
         H0 = b - c0
@@ -404,26 +400,37 @@ def wave(f, L, age, art, crest_out):
             continue
         if x + 0.5 < xc - lt:                                          # broken: the body sinks under the foam
             bage = age - broke_at(L, x + 0.5)
-            cr = b - H0 * hs * 0.85 * (1 - smoothstep(bage / 6.0)) * (1 - smoothstep((age - 19) / 10.0))
+            cr = b - H0 * hs * 0.85 * (1 - smoothstep(bage / 10.0)) * (1 - smoothstep((age - 19) / 10.0))
             if b - cr < 0.6:
                 continue
             for y in range(max(0, int(math.ceil(cr - 0.5))), min(N, int(round(b)) + 1)):
                 dark = shade('hi_swell_face', round((2.4 + 3.0 * (b - y) / max(1.0, b - cr)) * 4) / 4)
-                f[(x, y)] = mix(dark, shade('hi_swell_foam', 3.0), 0.8 * smoothstep(bage / 3.0))   # churned up
+                churn = shade('hi_swell_foam', round((3.0 + 3.5 * (b - y) / max(1.0, b - cr)) * 4) / 4)
+                f[(x, y)] = mix(dark, churn, 0.85 * smoothstep((bage + 0.5) / 3.0))   # churned white
             continue
         crest_out[x] = (c, smoothstep((x + 0.5 - (xc - lt)) / 8.0) if cu else 1.0)
-        pitch = math.exp(-((x + 0.5 - xc) / (5 * s)) ** 2) if cu else 0.0
+        H = b - c
+        tube = cu and x + 0.5 <= xc
+        if tube:
+            tau = (xc - x - 0.5) / lt
+            lip, hollow = tube_rows(L, x, c, H, tau, lt, s)
         for y in range(max(0, int(math.ceil(c - 0.5))), min(N, int(round(b)) + 1)):
-            col = None
-            if cu and x + 0.5 <= xc + 0.5:
-                col = tube_colour(L, x, y, c, b, ox, oy, rx, ry)
-                e2 = ((x + 0.5 - ox) / (rx + 1.6)) ** 2 + ((y + 0.5 - oy) / (ry + 1.8)) ** 2
-                if col is None and y + 0.5 < oy and e2 < 1:
-                    g = glow_at(L, x, y)                               # the lip arching over the hollow, lit through
-                    col = mix(face_colour(L, x, y, c, b, pitch, hs ** 6, H0),
-                              shade('hi_swell_glass', round((4.4 + 5.0 * g) * 4) / 4), smoothstep((1 - e2) / 0.35))
-            if col is None:
-                col = face_colour(L, x, y, c, b, pitch, hs ** 6, H0)
+            col = face_colour(L, x, y, c, b, H0)
+            if tube:
+                j = y + 0.5 - c
+                g = glow_at(L, x, y)
+                if j < lip:                                            # the lip, thrown forward and lit through
+                    col = shade('hi_swell_glass', round((7.0 + 4.0 * g - 1.2 * j / lip) * 4) / 4)
+                elif j < lip + hollow:                                 # the hollow, its roof lit turquoise
+                    k = (j - lip) / max(1.0, hollow)
+                    if j - lip < 1.0:
+                        col = shade('hi_swell_glass', round((2.2 + 1.5 * g) * 4) / 4)
+                    else:
+                        col = shade('hi_swell_face', round((2.6 - 1.4 * tau - 0.6 * k) * 4) / 4)
+                elif j < lip + hollow + 1.0 and hollow > 0.7:          # the curtain of falling water
+                    col = shade('hi_swell_glass', round((4.6 + 3.0 * g) * 4) / 4)
+                    if tau > 0.72:
+                        col = shade('hi_swell_foam', 8.6)              # white spilling where it lands
             f[(x, y)] = col
         for y in range(int(round(b)) + 1, min(N, int(round(b)) + 5)):  # the trough in front, dark with the wave
             a = 0.55 * (1 - (y - b) / 5.0) * hs
@@ -533,9 +540,10 @@ def spray_strength(P):
         return 0.5 + 0.5 * smoothstep(P / 6.0)
     if P <= 17:
         return 1.0
+    new = 0.5 * smoothstep((P - 18) / 14.0)                            # the next wave's crest feathering
     if P <= 25:
-        return 1.0 - smoothstep((P - 17) / 8.0)
-    return 0.5 * smoothstep((P - 25) / 7.0)
+        return max(new, 1.0 - smoothstep((P - 17) / 8.0))
+    return new
 
 
 def spray(f, L, crest, P, art):
@@ -628,14 +636,14 @@ SURFER = {
 SCOL = {'d': '#141826', 'w': '#FBF8EE', 'q': '#C8D6E2'}
 
 # the ride, pose by pose: (column, share of the way down the face, sprite)
-RIDE = {0: (18, 0.13, 'top'), 1: (18, 0.13, 'top'), 2: (20, 0.20, 'drop'), 3: (22, 0.38, 'drop'),
-        4: (24, 0.55, 'drop'), 5: (26, 0.70, 'drop'), 6: (29, 0.80, 'carve'), 7: (32, 0.80, 'carve'),
-        8: (35, 0.70, 'up'), 9: (37, 0.60, 'trim'), 10: (39, 0.54, 'trim'), 11: (41, 0.50, 'trim'),
-        12: (43, 0.47, 'trim'), 13: (45, 0.45, 'trim'), 14: (47, 0.43, 'trim'), 15: (49, 0.40, 'trim'),
-        16: (51, 0.36, 'trim'), 17: (53, 0.28, 'up'), 18: (55, 0.14, 'up'), 19: (57, 0.0, 'up'),
-        20: (58, -0.25, 'up'),
-        27: (18, 0.12, 'prone'), 28: (18, 0.12, 'prone'), 29: (18, 0.12, 'prone'), 30: (18, 0.13, 'kneel'),
-        31: (18, 0.13, 'kneel')}
+RIDE = {0: (24, 0.13, 'top'), 1: (24, 0.13, 'top'), 2: (25, 0.22, 'drop'), 3: (27, 0.38, 'drop'),
+        4: (29, 0.55, 'drop'), 5: (31, 0.70, 'drop'), 6: (33, 0.80, 'carve'), 7: (35, 0.80, 'carve'),
+        8: (37, 0.70, 'up'), 9: (39, 0.60, 'trim'), 10: (41, 0.54, 'trim'), 11: (43, 0.50, 'trim'),
+        12: (45, 0.47, 'trim'), 13: (47, 0.45, 'trim'), 14: (49, 0.43, 'trim'), 15: (51, 0.40, 'trim'),
+        16: (53, 0.36, 'trim'), 17: (55, 0.28, 'up'), 18: (57, 0.14, 'up'), 19: (58, 0.0, 'up'),
+        20: (59, -0.25, 'up'),
+        27: (24, 0.12, 'prone'), 28: (24, 0.12, 'prone'), 29: (24, 0.12, 'prone'), 30: (24, 0.13, 'kneel'),
+        31: (24, 0.13, 'kneel')}
 
 
 def ride_at(L, P):
