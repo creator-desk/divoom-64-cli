@@ -2,8 +2,9 @@
 
 The picture. Late afternoon on Kauaʻi, just after a shower, from the canyon's western rim. We look down and across
 a deep, wide canyon. Its far wall runs right across the panel under a level green rim: rust-red, orange and maroon
-cliffs in horizontal layers, cut by gullies into narrow fluted spurs of uneven width, every crest and ledge furred
-with bright green. A middle spur reaches in from the right and another from the left, and the canyon's floor lies
+cliffs in level lava layers that carry across every face, cut by gullies into spurs of uneven width and height, some
+merging, with bright green in irregular patches on the crests' tops and broken ledges and dark forest pooled in the
+gullies. A middle spur reaches in from the right and another from the left, and the canyon's floor lies
 far below between them, dark green, with a thin silver stream winding down it. The low gold sun, behind us and to
 the left, lights the far wall and the right-hand spurs warm orange and gold; the near wall on the left stands in
 blue-violet shade with only its crest catching the light, and its shadow lies across the foot of the far wall. A
@@ -12,22 +13,24 @@ rim, a few cream trade-wind clouds with gold undersides, a soft cloud drifting i
 arching right across the canyon from wall to wall, red outermost, soft, and faint where it crosses the bright wall.
 
 The loop, 48 frames at 200 ms (9.6 s), is told in 32 poses on the shared three-frame beat (`pose`): of every three
-frames two may change and the third holds. Frame 0: the rainbow at its brightest and a white-tailed tropicbird
-gliding right across the near side of the canyon, its two long streamers trailing. It glides on, banks into a slow
+frames two may change and the third holds. Frame 0: the rainbow at its brightest and a white-tailed tropicbird,
+small and far out in the canyon, gliding right across its near side, its two thin streamers trailing. It glides on, banks into a slow
 turn away from us, crosses back along the far wall, banks again and comes round to where it began, its streamers
 following the curve. A small cloud gathers at the left, drifts along the canyon, its shadow sliding across the red wall, and thins away
 before it reaches the waterfall. Midway
 through, the light softens from left to right as the sun dims behind thin cloud, and the rainbow fades with it, then
 strengthens again as the light returns. The waterfall's thread shimmers slowly down.
 
-How it is drawn. Each wall is a silhouette (`crest`) whose face is pleated into flutes that fan down from a point
-high above (`across`, `flute`), each flute cut into a lit face, on one in three a bright edge, a shaded face and a
-groove. Over that lie the canyon's lava layers (`stratum`): bands of red, maroon and ochre earth of uneven depth,
-some of them green ledges, and green fur on the crests and on the forest below. The land is painted once as ramp
-steps; the light, the cloud's shadow and the cast shadow take steps off it. The rainbow is a soft band of hue laid
-over everything with a strength that falls on bright ground. The tropicbird is drawn from its pose in three
-dimensions (`bird`): body, swept wings with black tips and bars, a yellow bill, and streamers laid along its own
-past path.
+How it is drawn. Each wall is a silhouette (`crest`) with spurs running down it (`spurs`, `tents`): tents of
+uneven width and height that stand out of the wall, lean and broaden as they fall and merge where they meet. The face
+of each turned to the sun is lit, the other shaded, and the wall set back between them forms the gullies. Over that
+lie the canyon's lava layers (`stratum`): level bands of red, maroon and ochre earth of uneven depth that bend a
+little over each spur, and the green: patches on the far wall's crests and ledges, forest in its gullies and toward
+every wall's foot. The land is painted once as ramp steps; the light, the cloud's shadow and the cast shadow take
+steps off it. The rainbow is a soft band of hue laid
+over everything with a strength that falls on bright ground. The tropicbird (`bird`) is a small sprite, slim
+wings in a shallow M with a black bar at each tip and a tiny bill, banked into each turn by shifting its columns;
+its streamers are two 1 px lines laid back along its own past path.
 
 The face. The clock and the date sit on the still sky. The canyon's far rim lies at row 29, the rainbow arcs over
 the canyon below it, and the near walls rise only in the side columns; the bird, the cloud and the light all move
@@ -104,7 +107,8 @@ def interp(points, x):
 ART = dict(
     walls=[dict(name='far', crest=[(-4, 22), (5, 21.6), (13, 22.3), (21, 21.5), (29, 22.1), (37, 21.3), (45, 22.3),
                                    (53, 21.7), (67, 22.2)], foot=54, spurs=(-6, 70, 8.0), start=1.2, lean=0.0,
-                w0=1.8, grow=0.7, steep=0.9, haze=0.14, sun=0.9, seed=21, layer=2.6, bend=0.8, cap=1.5),
+                w0=1.8, grow=0.7, steep=0.9, haze=0.14, sun=0.9, seed=21, layer=2.6, bend=0.35, cap=1.5,
+                patchy=True, ledgy=0.24, ripple=0.3),
            dict(name='rspur', crest=[(70, 27), (64, 28), (58, 31), (53, 35), (48, 40), (44, 46), (41, 52), (39, 58)],
                 foot=60, spurs=(40, 70, 7.0), start=1.0, lean=-0.45, w0=1.5, grow=0.5, steep=0.9, haze=0.12, sun=1.0,
                 seed=23, layer=2.4, bend=0.8, cap=1.0, turn=0.6),
@@ -114,16 +118,16 @@ ART = dict(
            dict(name='nright', crest=[(70, 36), (63, 38), (58, 42), (53, 48), (49, 55), (46, 62), (45, 70)],
                 foot=70, spurs=(40, 72, 9.5), start=1.0, lean=-0.5, w0=2.0, grow=0.75, steep=0.9, haze=0.0,
                 sun=1.0, seed=25, layer=2.8, bend=0.2, cap=1.0, fur=0.4, ripple=0.4, turn=0.9, lip=0.7, forest=0.8)],
-    floor=(50, 64), stream=[(35, 51), (34, 53), (34, 55), (35, 57), (34, 60), (32, 62), (31, 64)],
-    cast=(0, 31, 1.2), fall=dict(x=47, top=26, bottom=38),
+    floor=(50, 64), stream=(34, 51, 1.6),
+    cast=(0, 31, 1.2), fall=dict(x=50, top=26, bottom=36),
     bow=(35, 54, 45.0, 6.0), clouds=[(9, 6, 1.0, 1), (56, 4, 0.8, 2)], drift=dict(row=29, size=1.1, x0=-4, x1=40),
-    path=dict(cx=31, cy=41, rx=15, ry=5.5), sky=SKY_ART)
+    path=dict(cx=29, cy=41, rx=14, ry=5.5), sky=SKY_ART)
 
 FACE = dict(
     walls=[dict(name='far', crest=[(-4, 29.4), (5, 29.0), (13, 29.6), (21, 28.8), (29, 29.4), (37, 28.7),
                                    (45, 29.6), (53, 29.0), (67, 29.4)], foot=56, spurs=(-6, 70, 8.0), start=1.0,
-                lean=0.0, w0=1.8, grow=0.75, steep=0.9, haze=0.14, sun=0.9, seed=21, layer=2.3, bend=0.8, cap=1.0,
-                fur=0.3),
+                lean=0.0, w0=1.8, grow=0.75, steep=0.9, haze=0.14, sun=0.9, seed=21, layer=2.3, bend=0.35, cap=1.0,
+                patchy=True, ledgy=0.24, ripple=0.3),
            dict(name='rspur', crest=[(70, 33), (64, 34), (59, 37), (54, 41), (50, 45), (46, 50), (42, 55), (40, 60)],
                 foot=62, spurs=(40, 70, 7.0), start=1.0, lean=-0.45, w0=1.5, grow=0.5, steep=0.9, haze=0.12, sun=1.0,
                 seed=23, layer=2.2, bend=0.8, cap=1.0, turn=0.6),
@@ -133,10 +137,10 @@ FACE = dict(
            dict(name='nright', crest=[(70, 15), (64, 17), (60, 20), (57, 24), (55, 28.5), (53, 36), (51, 44),
                                       (48, 52), (46, 60), (45, 70)], foot=70, spurs=(42, 72, 9.0), start=1.0,
                 lean=-0.4, w0=2.0, grow=0.7, steep=0.9, haze=0.0, sun=1.0, seed=25, layer=2.6, bend=0.2, cap=1.0, fur=0.4, ripple=0.4, turn=0.9, lip=0.7, forest=0.8)],
-    floor=(54, 64), stream=[(34, 55), (33, 57), (34, 59), (33, 61), (32, 64)],
-    cast=(0, 37, 1.2), fall=dict(x=45, top=38, bottom=47),
+    floor=(54, 64), stream=(33, 55, 1.4),
+    cast=(0, 37, 1.2), fall=dict(x=48, top=39, bottom=46),
     bow=(32, 70.5, 42.0, 5.0), clouds=[(3, 9, 0.7, 1), (61, 6, 0.6, 2)], drift=dict(row=35, size=0.85, x0=-2, x1=38),
-    path=dict(cx=32, cy=47, rx=13, ry=4.5, big=False), sky=SKY_FACE)
+    path=dict(cx=30, cy=47, rx=12, ry=4.5, big=False), sky=SKY_FACE)
 
 
 # ---- the walls
@@ -150,9 +154,14 @@ def spurs(W):
     if '_spurs' not in W:
         a, b, gap = W['spurs']
         out, x, i = [], a, 0
+        vary = W.get('patchy', False)
         while x < b:
-            out.append((x, crest_at(W, x) + W['start'], W['seed'] * 100 + i))
-            x += gap * (0.65 + 0.7 * noise(i, 2, W['seed']))
+            sd = W['seed'] * 100 + i
+            drop = 7.0 * noise(i, 4, W['seed']) ** 2 if vary else 0.0          # some spurs begin lower down
+            wide = 0.45 + 1.2 * noise(i, 5, W['seed']) if vary else 1.0        # broad buttresses and thin ribs
+            tall = 0.6 + 0.7 * noise(i, 6, W['seed']) if vary else 1.0         # how far each stands out
+            out.append((x, crest_at(W, x) + W['start'] + drop, sd, wide, tall))
+            x += gap * ((0.45 + 1.1 * noise(i, 2, W['seed'])) if vary else (0.65 + 0.7 * noise(i, 2, W['seed'])))
             i += 1
         W['_spurs'] = out
     return W['_spurs']
@@ -163,16 +172,16 @@ def tents(W, x, y):
     crest line, which spur), or None in a gully between them. Each spur runs down from the crest, leaning and
     wandering, and broadens as it falls; its two faces meet in a sharp crest."""
     best = None
-    for x0, y0, sd in spurs(W):
+    for x0, y0, sd, wide, tall in spurs(W):
         if y < y0:
             continue
         dy = y - y0
         cx = x0 + W['lean'] * dy + 2.2 * (vnoise(dy * 0.18, 0, 1.0, sd) - 0.5) * min(1.0, dy / 8)
-        w = W['w0'] + W['grow'] * dy ** 0.9 * (0.6 + 0.8 * noise(sd, 3, 7))
+        w = (W['w0'] + W['grow'] * dy ** 0.9 * (0.6 + 0.8 * noise(sd, 3, 7))) * wide
         d = (x + 0.5 - cx) / w
         if abs(d) >= 1:
             continue
-        h = W['steep'] * w * (1 - abs(d))
+        h = W['steep'] * tall * w * (1 - abs(d)) * min(1.0, 0.4 + dy / 4)
         if best is None or h > best[0]:
             best = (h, -1.0 if d > 0 else 1.0, abs(d), sd)
     return best
@@ -184,7 +193,7 @@ def stratum(W, x, y, h):
     yy = y - W['bend'] * h + 1.4 * (vnoise(x * 0.5, 3, 6.0, W['seed'] + 3) - 0.5)
     j = math.floor(yy / W['layer'])
     k = noise(j, 77, W['seed'])
-    kind = 'ledge' if k < 0.16 else 'earth' if k < 0.6 else 'maroon' if k < 0.8 else 'ochre'
+    kind = 'ledge' if k < W.get('ledgy', 0.16) else 'earth' if k < 0.6 else 'maroon' if k < 0.8 else 'ochre'
     return j, kind
 
 
@@ -193,9 +202,10 @@ def wall(land, W):
     the left is lit warm, the other in shade, and the crest between them catches the light; gullies are deep and
     green. Over that the lava layers in red, maroon and ochre, green ledges, green fur along each crest, a cap of
     forest on the rim and forest thickening toward the foot."""
+    xs = [c[0] for c in W['crest']]
     for x in range(N):
         top = crest_at(W, x)
-        if top >= W['foot']:
+        if top >= W['foot'] or not min(xs) <= x <= max(xs):
             continue
         for y in range(max(0, int(math.ceil(top))), min(N, W['foot'] + 1)):
             depth = (y - top) / max(1.0, W['foot'] - top)
@@ -209,11 +219,11 @@ def wall(land, W):
             ripple = W.get('ripple', 1.0) * math.sin(2 * math.pi * ((x + 0.5) / 2.7 + 0.6 * vnoise(x, y, 4.0, W['seed'] + 8)))
             gully = t is None or h < 0.6
             if gully:                                                 # the wall set back between spurs
-                s = 4.0 + 0.5 * sun
+                s = 4.0 + 0.5 * sun + (0.8 if W.get('patchy') else 0.0)
             elif face > 0:                                            # the face turned to the sun
                 s = 6.4 + 1.6 * sun + 0.3 * ripple
                 if near < 0.2:
-                    s += 0.8 + 0.5 * sun                              # the crest catches the light
+                    s += (0.35 if W.get('patchy') else 0.8 + 0.5 * sun)   # the crest catches the light
             else:
                 s = 4.2 + 0.4 * sun + 0.25 * ripple - 0.7 * (1 - near)
             s += W.get('turn', 0.0)                                   # the whole wall turned to the sun, or away
@@ -224,6 +234,12 @@ def wall(land, W):
             low = depth > W.get('forest', 0.7) + 0.2 * vnoise(x, y, 5.0, W['seed'] + 9)
             dark = gully and depth > 0.35 + 0.3 * vnoise(x, y, 3.0, W['seed'] + 13)
             capped = y - top < W['cap']
+            if W.get('patchy'):
+                # green in irregular patches: on the crests' tops, on broken ledges, dark forest pooled in gullies
+                blot = vnoise(x * 0.8, y * 0.8, 2.6, W['seed'] + 19)
+                fur = not gully and near < 0.45 and depth < 0.22 and blot > 0.5
+                ledge = kind == 'ledge' and vnoise(x * 0.6, y * 1.6, 3.0, W['seed'] + 23) > 0.42
+                dark = gully and depth > 0.3 + 0.3 * vnoise(x, y, 3.0, W['seed'] + 13)
             if fur or ledge or low or capped or dark:
                 ramp = 'hi_waimea_green'
                 s -= 0.3
@@ -234,6 +250,10 @@ def wall(land, W):
                         'ochre': 'hi_waimea_ochre'}.get(kind, 'hi_waimea_earth')
                 if stratum(W, x, y + 1, h)[0] != lj:
                     s -= W.get('lip', 1.0)                            # each layer's foot darker under its lip
+                if W.get('patchy') and face < 0 and not gully:
+                    s = max(s + 0.5, 3.0)                             # shaded faces stay clear red, never mud
+                    if ramp == 'hi_waimea_ochre':
+                        ramp = 'hi_waimea_maroon'
             land[(x, y)] = (ramp, s, W['haze'], sun, W['name'])
 
 
@@ -260,16 +280,19 @@ def build_land(L, art):
 
 
 def stream(L, land):
-    """The thin silver stream far below, winding down the floor where it shows between the spurs, hidden here and
-    there by the forest."""
+    """The thin silver stream far below: one continuous line winding down the floor between the spurs' feet."""
     out = {}
-    pts = L['stream']
-    for y in range(pts[0][1], N):
-        x = interp([(p[1], p[0]) for p in pts], y)
-        q = (int(round(x)), y)
-        if q in land and land[q][4] == 'floor':
-            out[q] = mix('#7E98C6', '#CCDCEE', 0.3 + 0.5 * vnoise(0, y, 2.0, 42))
-    return out
+    x0, y0, amp = L['stream']
+    prev = None
+    for y in range(y0, N):
+        x = int(round(x0 + amp * math.sin((y - y0) * 0.42) - 0.12 * (y - y0)))
+        if prev is not None and abs(x - prev) > 1:                  # keep the line joined
+            for xx in range(min(x, prev) + 1, max(x, prev)):
+                out[(xx, y)] = '#9AB0D6'
+        if (x, y) in land and land[(x, y)][4] == 'floor':
+            out[(x, y)] = mix('#8EA6D0', '#D8E4F2', 0.35 + 0.5 * vnoise(0, y, 2.0, 42))
+        prev = x
+    return {q: c for q, c in out.items() if q in land and land[q][4] == 'floor'}
 
 
 def cast_shadow(L, x, y):
@@ -444,63 +467,62 @@ def heading(L, P):
     return dx / n, dy / n
 
 
-BIRD = ["...WWW.....WWW...",
-        ".KWWWWW...WWWWWK.",
-        "KK...GWWWWWG...KK",
-        ".......GWG......."]
-BIRD_SMALL = ["..WWW...WWW..",
-              "KWWWWW.WWWWWK",
-              "K...GWWWG...K",
-              ".....GWG....."]
-BIRD_COL = {'W': '#FFFFFF', 'G': '#B0B8DA', 'K': '#1C1A30', 'Y': '#FFC83C', 'S': '#F0F0F8'}
+BIRD = [".KWW.WWK.",
+        "K...W...K",
+        "....W...."]
+BIRD_SMALL = [".KW.WK.",
+              "K..W..K",
+              "...W..."]
+BIRD_COL = {'W': '#FFFFFF', 'K': '#1C1A30', 'Y': '#FFA830', 'S': '#EEF0FA'}
 
 
 def bird(L, P):
-    """The tropicbird at pose P: {(x, y): colour}. Seen from behind or before as it glides, its long wings spread in a
-    shallow M, white with a black bar on each inner wing and black tips, its shaded underside blue-grey; a yellow bill
-    toward where it is going; two long white streamers laid back along the path it has just flown, together at first
-    and then a pixel apart. Into each turn it banks: the inner wing dips and the outer one rises."""
+    """The tropicbird at pose P: {(x, y): colour}. A small white bird far out in the canyon, seen from behind or before
+    as it glides: slim pointed wings in a shallow M, white with one black bar at each tip, a small white body and a
+    tiny yellow-orange bill toward where it is going; two very thin streamers, a pixel wide and longer than its
+    wings are wide, laid back along the path it has just flown, so they curve with each turn. Into each turn it banks:
+    the inner wing dips and the outer one rises."""
     x, y, th = path(L, P)
     x, y = int(round(x)), int(round(y))
     hx, hy = heading(L, P)
-    rows = BIRD if L['path'].get('big', True) else BIRD_SMALL
-    w = len(rows[0])
-    c0 = w // 2
+    big = L['path'].get('big', True)
+    rows = BIRD if big else BIRD_SMALL
+    c0 = len(rows[0]) // 2
     bank = 1.1 * math.cos(th)                                         # + : the left wing dips
     out = {}
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
-            if ch == '.':
-                continue
-            dy = int(round(bank * (c0 - c) / c0 * 1.6))
-            out[(x + c - c0, y + r - 2 + dy)] = BIRD_COL[ch]
-    # the head and the bill, toward where it is going
+            if ch != '.':
+                dy = int(round(bank * (c0 - c) / c0 * 1.2))
+                out[(x + c - c0, y + r - 1 + dy)] = BIRD_COL[ch]
+    # the bill, toward where it is going
     if abs(hx) > 0.4:
-        sgn = 1 if hx > 0 else -1
-        out[(x + sgn, y)] = BIRD_COL['W']
-        out[(x + 2 * sgn, y)] = BIRD_COL['Y']
+        out[(x + (1 if hx > 0 else -1), y + 1)] = BIRD_COL['Y']
     elif hy > 0:
         out[(x, y + 2)] = BIRD_COL['Y']
-    # the streamers: back along the path just flown, one line that parts into two
+    # the streamers: from under the body back along the path just flown, one line that parts into two
+    length = 8.0 if big else 6.5
     X0, Y0, _ = path(L, P)
-    pts, d = [], 0.0
-    prev = (X0, Y0)
-    i = 1
-    while d < 9.0 and i < 200:
-        px, py, _ = path(L, P - i * 0.05)
+    nx, ny = -hy, hx
+    d, prev, i, want = 0.0, (X0, Y0), 1, 1.0
+    while want <= length and i < 400:
+        px, py, _ = path(L, P - i * 0.02)
         d += math.hypot(px - prev[0], py - prev[1])
         prev = (px, py)
-        pts.append((px - X0, py - Y0, d))
         i += 1
-    nx, ny = -hy, hx
-    for dx, dy, dd in pts:
-        if dd < 1.5:
+        if d < want:
             continue
-        spread = max(0.0, (dd - 4.0) * 0.16)
-        for sgn in ((0,) if spread < 0.45 else (-1, 1)):
-            q = (int(round(x + dx + sgn * spread * nx)), int(round(y + 1 + min(1.0, dd / 3) + dy + sgn * spread * ny)))
+        spread = min(1.0, max(0.0, (want - 2.0) / (length - 2.0) * 1.2))
+        for sgn in ((0,) if spread < 0.5 else (-1, 1)):
+            # seen from above the streamers hang a little below the bird whichever way it flies, so they never
+            # rise over its wings: the path's sideways curve is kept, its height folded downward
+            ddy = 0.35 * abs(py - Y0) + 0.3 * want
+            lean = -0.6 * want * (1 - abs(hx)) * (1 if math.cos(th) > 0 else -1)   # in a turn they sweep out
+            q = (int(round(x + px - X0 + lean + sgn * spread * nx)),
+                 int(round(y + 1.5 + ddy + sgn * spread * abs(ny))))
             if q not in out:
                 out[q] = BIRD_COL['S']
+        want += 1.0
     return out
 
 
