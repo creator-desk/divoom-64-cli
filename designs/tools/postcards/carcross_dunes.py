@@ -263,67 +263,89 @@ def far_shore(im):
 
 
 def lake(im, warm):
-    """The long frozen lake under snow: pale lilac, pink toward the sun, long thin streaks of clear blue ice scoured
-    by the wind, and a far rim broken by drifts."""
+    """The long frozen lake under snow: a calm pale surface, lilac paling to pink toward the sun, with two long faint
+    streaks of clear ice."""
     for y in range(LAKE[0], N):
         t = min(1.0, (y - LAKE[0]) / (LAKE[1] - LAKE[0]))
         for x in range(N):
-            sun = max(0.0, 1 - x / 54.0) ** 1.3
-            c = mix(ramp('yk_snow', 4.8 + 0.8 * t), warm_snow(0.40 + 0.14 * warm), 0.7 * sun)
+            sun = max(0.0, 1 - x / 58.0) ** 1.3
+            c = mix(ramp('yk_snow', 4.5 + 0.5 * t), warm_snow(0.36 + 0.14 * warm), 0.55 * sun)
             put(im, x, y, c)
-    for y, x0, x1 in ((36, 28, 39), (37, 7, 18), (36, 47, 55), (38, 22, 34), (39, 3, 10), (38, 44, 60)):
+    for y, x0, x1 in ((36, 18, 44), (38, 30, 61)):              # two long faint streaks, soft at their ends
         for x in range(x0, x1 + 1):
-            put(im, x, y, ramp('yk_ice', 3.4), 0.5 if x in (x0, x1) else 0.8)
-    for x in range(N):
-        if noise(x, 0, 64) < 0.5:
-            put(im, x, LAKE[0], ramp('yk_snow', 6.4), 0.55)
+            u = (x + 0.5 - x0) / (x1 + 1 - x0)
+            put(im, x, y, ramp('yk_ice', 3.8), 0.32 * math.sin(math.pi * u) ** 0.7)
 
 
 # ---- the dunes
 
-# Each dune, back to front: its peak (x, row), the run and drop of its long windward side to the left and of its
-# steeper side to the right (the profile y = peak + drop * (run from the peak / run) ** power), and its crest line,
-# which runs from the peak down toward the viewer and parts the lit windward face (left) from the slip face (right).
-# (peak x, peak row, left run, left drop, right run, right drop, crest: [(row offset below the peak, x offset)])
+# Each dune, back to front: its peak (x, row); the run and drop of its long rounded windward back to the left and of
+# its steeper concave slip face to the right; and its crest, a smooth curve from the peak down toward the viewer
+# (a cubic from the peak to peak + end, bent by `bend`), which parts the sunlit back (left) from the slip face.
+# (peak x, peak row, left run, left drop, right run, right drop, crest end (dx, dy), bend)
 DUNES = [
-    (13.0, 37.4, 18.0, 3.2, 12.0, 3.0, [(0, 0), (2, 1.6), (4, 4.6)]),
-    (45.0, 37.8, 14.0, 3.0, 16.0, 3.4, [(0, 0), (2, 1.8), (4, 4.8)]),
-    (27.0, 39.6, 22.0, 8.0, 8.0, 8.0, [(0, 0), (3, 0.8), (6, 2.2), (9, 4.4), (12, 7.4), (15, 11.0)]),
-    (50.0, 44.4, 22.0, 9.5, 8.0, 6.0, [(0, 0), (3, 0.6), (6, 1.8), (10, 4.4), (14, 8.2), (18, 13.0)]),
-    (13.0, 49.4, 24.0, 8.0, 12.0, 14.0, [(0, 0), (3, 0.9), (6, 2.6), (10, 6.2), (15, 12.0)]),
+    (13.0, 38.6, 20.0, 2.4, 14.0, 2.2, (3.0, 3.0), 0.3),
+    (46.0, 39.0, 16.0, 2.2, 18.0, 2.6, (3.0, 3.0), 0.3),
+    (26.0, 41.0, 24.0, 8.5, 13.0, 8.0, (6.0, 10.0), 0.9),
+    (49.0, 45.0, 22.0, 9.5, 13.0, 8.0, (6.0, 12.0), 0.9),
+    (14.0, 50.0, 26.0, 10.0, 22.0, 13.0, (9.0, 14.0), 1.0),
 ]
 FAR = 2                                  # the first two are the low far dunes along the shore
+PLAIN = 39.6                             # the snow between the dunes runs from the lake's near shore here
 
 
 def dune_top(i, x):
-    px, py, lr, ld, rr, rd, _ = DUNES[i]
+    """The dune's skyline: a rounded crown on the windward side, a steeper concave fall beyond the brink."""
+    px, py, lr, ld, rr, rd, _, _ = DUNES[i]
     u = x - px
-    t = abs(u) / (lr if u < 0 else rr)
-    d = ld if u < 0 else rd
-    # the windward side a rounded crown, the slip face dropping at once from a sharp brink
-    t = math.sqrt(t * t + 0.004) - math.sqrt(0.004)
-    return py + d * t ** (1.4 if u < 0 else 0.85) + 0.45 * (vnoise(x, i, 3.0, 17 + i) - 0.5)
+    if u < 0:
+        t = min(-u / lr, 1.6)
+        return py + ld * (t * t / (0.45 + t)) * 1.45           # rounded at the top, straighter lower down
+    t = min(u / rr, 1.6)
+    return py + rd * (1 - (1 - min(t, 1.0)) ** 1.7) + rd * max(0.0, t - 1.0) * 0.3
+
+
+_CREST = {}
 
 
 def crest_x(i, y):
-    """Where the crest line of dune i is at row y; None above the peak."""
-    px, py, *_, pts = DUNES[i]
-    dy = y - py
-    if dy < 0:
+    """Where the crest of dune i is at row y: a smooth gentle S from the peak toward the viewer. None above the
+    peak."""
+    if i not in _CREST:
+        px, py, *_, (ex, ey), bend = DUNES[i]
+        pts = []
+        for k in range(201):
+            t = k / 200.0
+            p0, p1 = (0.0, 0.0), (ex * 0.05, ey * 0.4)
+            p2, p3 = (ex * (0.55 + 0.25 * bend), ey * 0.7), (ex, ey)
+            bx = ((1 - t) ** 3 * p0[0] + 3 * (1 - t) ** 2 * t * p1[0] + 3 * (1 - t) * t * t * p2[0] + t ** 3 * p3[0])
+            by = ((1 - t) ** 3 * p0[1] + 3 * (1 - t) ** 2 * t * p1[1] + 3 * (1 - t) * t * t * p2[1] + t ** 3 * p3[1])
+            pts.append((py + by, px + bx))
+        _CREST[i] = pts
+    pts = _CREST[i]
+    if y < pts[0][0]:
         return None
-    for (a, ax), (b, bx) in zip(pts, pts[1:]):
-        if dy <= b:
-            return px + ax + (bx - ax) * (dy - a) / (b - a) + 0.8 * (vnoise(dy, i, 3.0, 19) - 0.5) * min(1.0, dy / 3)
-    (a, ax), (b, bx) = pts[-2], pts[-1]
-    return px + bx + (bx - ax) / (b - a) * (dy - b)
+    for (ya, xa), (yb, xb) in zip(pts, pts[1:]):
+        if y <= yb:
+            return xa + (xb - xa) * (y - ya) / max(1e-6, yb - ya)
+    (ya, xa), (yb, xb) = pts[-2], pts[-1]
+    return xb + (xb - xa) / max(1e-6, yb - ya) * (y - yb)
+
+
+def across(i, x, y):
+    """Signed distance from dune i's crest at row y, negative on the sunlit back."""
+    cx = crest_x(i, y)
+    if cx is None:
+        return (x - DUNES[i][0]) * 3.0
+    return x - cx
 
 
 _MAP = {}
 
 
 def dune_map():
-    """For each pixel the dunes cover: (dune, depth below its top, signed distance from its crest line, negative on
-    the lit side), the frontmost dune winning."""
+    """For each pixel a dune covers more than half: (dune, depth below its skyline, signed distance from its crest,
+    its skyline row), the frontmost dune winning."""
     if _MAP:
         return _MAP
     for y in range(N):
@@ -331,67 +353,124 @@ def dune_map():
             for i in range(len(DUNES) - 1, -1, -1):
                 top = dune_top(i, x + 0.5)
                 if y + 0.5 >= top:
-                    cx = crest_x(i, y + 0.5)
-                    s = (x + 0.5 - cx) if cx is not None else (-1.0 if x + 0.5 < DUNES[i][0] else 1.0) * 9
-                    _MAP[(x, y)] = (i, y + 0.5 - top, s, top)
+                    _MAP[(x, y)] = (i, y + 0.5 - top, across(i, x + 0.5, y + 0.5), top)
                     break
     return _MAP
 
 
-def sand_or_snow(i, x, y, d, s):
-    """Above 0 bare sand, below it snow. The wind scours the windward faces and the crests; snow lies in the hollows
-    at each dune's foot, in curving drifts across the windward face, and over the slip face."""
-    px, py, lr, ld, rr, rd, _ = DUNES[i]
+def light_on(i, x, y, d, s):
+    """How much of the low sun a point of dune i takes, 0..1, varying smoothly over its rounded form: the back
+    facing the sun brightest, deepening toward the crest and over it into the slip face's shade, the change sharp
+    only at the brink near the top and ever softer lower down, and darker again in the hollow at the dune's foot."""
+    px, py, lr, ld, rr, rd, _, _ = DUNES[i]
+    soft = 1.2 + 0.55 * d
+    lit = 0.5 - 0.42 * math.tanh(s / soft)
+    lit += 0.18 * smoothstep(-s / (lr * 0.5)) - 0.12 * smoothstep(-s / lr - 0.7)
+    lit += 0.08 * (1 - smoothstep(d / 2.5))                 # the rounded crown catches a little more
+    foot = d / max(3.0, 0.6 * ld + 0.3 * rd + 2.0)
+    lit *= 1 - 0.3 * smoothstep((foot - 0.6) / 0.8)
+    return max(0.0, min(1.0, lit))
+
+
+def snow_on(i, x, y, d, s):
+    """0 bare sand .. 1 snow. The wind scours the back and the crown; snow fills the lower slopes in drifts whose
+    edges are scalloped curves, lies thicker on the shaded side, and gathers in the hollows."""
+    px, py, lr, ld, rr, rd, _, _ = DUNES[i]
     if i < FAR:
-        return (1.0 - d - abs(x - px) / 7.0 + 0.6 * vnoise(x * 0.3, 0, 1.0, 31 + i)) if s < 0 else -1
-    depth = d / (5.0 + 0.35 * (y - 36))                       # 0 at the top, ~1 well down the face
-    drift = vnoise(x * 0.06 + 0.18 * d, d * 0.34, 1.0, 30 + i)
-    if s < 0:                                                 # the windward face
-        v = 1.0 - 2.0 * smoothstep((depth - 0.72) / 0.5) + 2.0 * (drift - 0.42) * smoothstep(depth * 2.2)
-        v += 0.5 * smoothstep(1 - abs(s) / 3.0)               # the crest itself is bare
-        return v
-    v = -0.7 + 0.9 * smoothstep(1 - s / 1.6) * (1 - depth) + 0.6 * (drift - 0.6)   # scoured just over the crest
-    return v
+        bare = (1.3 - d) - abs(x - px) / 9.0 if s < 0 else -1.0
+        return 1 - smoothstep((bare + 0.2) / 0.4)
+    depth = d / (5.0 + 0.4 * (y - 36))
+    blob = vnoise(x * 0.26 + 0.25 * d, d * 0.5, 1.0, 30 + i)
+    sweep = 0.3 * (vnoise(x * 0.09, i, 1.0, 60 + i) - 0.5)   # the drifts' edge rises and falls along the dune
+    v = depth - 0.68 + sweep + 0.75 * (blob - 0.5) * smoothstep((depth - 0.4) * 3.0) + 0.55 * smoothstep((s - 1.0) / 5.0)
+    v -= 0.25 * (1 - smoothstep(d / 1.5))                    # the crest itself stays bare
+    return smoothstep((v + 0.07) / 0.14)
+
+
+def sand_colour(lit, warm):
+    """Warm gold where the sun strikes, deepening through amber to plum toward the shade."""
+    return ramp('yk_carcross_sand', 1.4 + 5.9 * lit + 0.9 * warm * lit)
+
+
+def snow_colour(lit, warm):
+    """Blue in the shade, lilac between, pale pink-white where the low sun reaches."""
+    c = ramp('yk_snow', 3.0 + 3.3 * lit)
+    return mix(c, warm_snow(0.18 + 0.3 * warm), 0.45 * smoothstep((lit - 0.6) / 0.35))
+
+
+def plain(x, y, warm):
+    """The snow between the dunes: a soft gradient from the lake's shore toward the viewer, with gentle undulations
+    shaded by the low sun on the left."""
+    h0 = vnoise(x * 0.14, y * 0.5, 1.0, 71)
+    hl, hr = vnoise((x - 1) * 0.14, y * 0.5, 1.0, 71), vnoise((x + 1) * 0.14, y * 0.5, 1.0, 71)
+    lit = 0.40 + 1.6 * (hr - hl) + 0.1 * (h0 - 0.5) - 0.1 * smoothstep((y - 40) / 24.0)
+    lit = max(0.2, min(0.6, lit))
+    sun = max(0.0, 1 - x / 50.0) * (1 - smoothstep((y - 40) / 10.0))
+    return mix(ramp('yk_snow', 3.2 + 2.0 * lit), warm_snow(0.2 + 0.3 * warm), 0.25 * sun), lit
 
 
 def dune_colours(art):
-    """Each dune pixel's colour in the quiet light and in the warm light, and its kind: {(x, y): (quiet, warm,
-    kind)}."""
+    """The snow plain and the dunes over it, in the quiet and in the warm light: {(x, y): (quiet, warm, cover)}. Each
+    dune's skyline is soft: its top pixel takes the dune by the share it covers."""
     out = {}
-    for (x, y), (i, d, s, top) in dune_map().items():
-        v = sand_or_snow(i, x, y, d, s)
-        kind = 'sand' if v > 0.12 else ('snow' if v < -0.12 else 'edge')
-        span = 10.0 + 0.4 * (y - 36)
-        if s < 0:
-            # the windward face: brightest just left of the crest, facing the low sun, falling off to the left and
-            # down toward the hollow
-            lit = 1.0 - 0.4 * smoothstep(-s / span) - 0.45 * smoothstep(d / 11.0)
-        else:
-            lit = 0.15 + 0.25 * smoothstep(s / 6.0)               # the slip face, in shade, lifting by skylight
-        if i < FAR:
-            lit = 0.55 if s < 0 else 0.3
-        pair = []
-        for warm in (0.0, 1.0):
-            if kind == 'sand':
-                st = 2.6 + 6.6 * lit + 0.7 * warm * lit
-                if s >= 0:
-                    st = 3.2 + 1.6 * lit
-                c = ramp('yk_carcross_sand', st)
-                ripple = ((d - 0.12 * (x - DUNES[i][0])) * 1.2 + 1.4 * vnoise(x, y, 3.0, 41 + i)) % 2.8
-                if i >= FAR + 1 and s < -2.5 and 1.5 < d < 7 and ripple < 0.6 and vnoise(x, y, 2.5, 43) > 0.55:
-                    c = ramp('yk_carcross_sand', st - 1.3)          # a wind ripple
-            elif kind == 'snow':
-                if s < 0:
-                    c = mix(ramp('yk_snow', 4.9 + 2.0 * lit), warm_snow(0.30 + 0.3 * warm), smoothstep((lit - 0.45) / 0.5))
-                else:
-                    c = ramp('yk_snow', 3.6 + 2.6 * lit)
-            else:
-                c = mix(ramp('yk_snow', 4.8 + 1.2 * lit), ramp('yk_pink_sun', 2.8 + 1.4 * lit), 0.45)
-            if d < 1.0 and i >= FAR:                              # the dune's skyline: a fine bright rim where lit
-                c = mix(c, ramp('yk_carcross_sand', 8.8 + warm) if kind == 'sand' and s < 0
-                        else ramp('yk_snow', 6.2 if s < 0 else 4.6), 0.55 * (1 - d))
-            pair.append(c)
-        out[(x, y)] = (pair[0], pair[1], kind)
+    for y in range(int(PLAIN) - 1, N):
+        for x in range(N):
+            pair = []
+            for warm in (0.0, 1.0):
+                c, _ = plain(x, y, warm)
+                a = max(0.0, min(1.0, y + 1 - PLAIN))
+                cur = None if a < 1 else c
+                for i in range(len(DUNES)):
+                    top = dune_top(i, x + 0.5)
+                    cov = max(0.0, min(1.0, y + 1 - top))
+                    if cov <= 0:
+                        continue
+                    yc = max(y + 0.5, top + 0.3)
+                    d = yc - top
+                    s = across(i, x + 0.5, yc)
+                    lit = light_on(i, x, yc, d, s)
+                    sn = snow_on(i, x, yc, d, s)
+                    sand = sand_colour(lit, warm)
+                    if i >= FAR + 1 and s < -2 and 1.5 < d and lit > 0.45:
+                        r = (d * 0.8 + 1.2 * vnoise(x, 0, 14.0, 41 + i)) % 3.2
+                        if r < 0.8 and vnoise(x, d, 6.0, 43) > 0.4:   # a faint wind ripple along the contour
+                            sand = mix(sand, sand_colour(lit - 0.15, warm), 0.4)
+                    snow = snow_colour(lit, warm)
+                    edge = 4 * sn * (1 - sn)                 # where drift meets sand: a pink-lilac seam
+                    dc = mix(mix(sand, snow, sn), mix(ramp('yk_pink_sun', 3.2), ramp('yk_snow', 5.0), 0.5),
+                             0.35 * edge)
+                    if cur is None:
+                        cur, a = dc, cov
+                    else:
+                        cur = mix(cur, dc, cov)
+                        a = max(a, cov)
+                if cur is None:
+                    cur = c
+                pair.append(cur)
+            if a > 0:
+                out[(x, y)] = (pair[0], pair[1], a)
+    # the far dunes above the plain's edge
+    for y in range(30, int(PLAIN) - 1):
+        for x in range(N):
+            pair = []
+            a = 0.0
+            for warm in (0.0, 1.0):
+                cur = None
+                for i in range(FAR):
+                    top = dune_top(i, x + 0.5)
+                    cov = max(0.0, min(1.0, y + 1 - top))
+                    if cov <= 0:
+                        continue
+                    yc = max(y + 0.5, top + 0.3)
+                    d, s = yc - top, across(i, x + 0.5, yc)
+                    lit = light_on(i, x, yc, d, s)
+                    dc = mix(sand_colour(lit, warm), snow_colour(lit, warm), snow_on(i, x, yc, d, s))
+                    cur = dc if cur is None else mix(cur, dc, cov)
+                    a = max(a, cov)
+                if cur is not None:
+                    pair.append(cur)
+            if pair:
+                out[(x, y)] = (pair[0], pair[1], a)
     return out
 
 
@@ -405,29 +484,32 @@ PINES = {
 
 
 def pine_shadows(im, art):
-    """The pines' long blue shadows, laid across the dunes away from the low sun: nearly level bands that dip a
-    little toward the viewer, a thin line for the trunk and a wider soft patch where the crown's shadow lies. They
-    show on the sunlit faces only (the slip faces are in shade already) and fade with length."""
+    """The pines' long blue shadows, laid across the dunes away from the low sun. A shadow lies on the ground, so it
+    follows the rounded form it crosses: it climbs and falls with each dune's contour, a thin line for the trunk and
+    a wider soft patch where the crown's shadow lies. It shows on the sunlit backs only and fades with length."""
     dm = dune_map()
     for (px, foot, top, crown, seed) in PINES[art]:
         if px > 32 or px < 4:
             continue                                         # the right-hand pines' shadows fall off the panel; the
                                                              # far-left one's lies under its neighbour's
         h = foot - top
-        for j in range(int(h * 1.6 * 2)):
-            t = j / 2.0                                       # along the shadow, in pixels from the foot
+        y = foot + 0.5
+        for j in range(int(h * 1.6)):
+            t = float(j)
             x = px + 0.5 + t
             if x >= N:
                 break
-            y = foot + 0.5 + 0.13 * t + 0.6 * math.sin(t * 0.19)
+            at = dm.get((int(x), int(y)))
+            if at:
+                i = at[0]
+                y += 0.8 * (dune_top(i, x + 0.5) - dune_top(i, x - 0.5)) + 0.08
             in_crown = t / 1.6 > h - crown
-            half = 0.45 + (1.1 * math.sin(math.pi * (t / 1.6 - (h - crown)) / crown) if in_crown else 0.0)
-            a = 0.8 * max(0.0, 1 - t / (h * 1.9))
+            half = 0.45 + (1.0 * math.sin(math.pi * (t / 1.6 - (h - crown)) / crown) if in_crown else 0.0)
+            a = 0.6 * max(0.0, 1 - t / (h * 1.9))
             for yy in range(int(y - 3), int(y + 4)):
                 cov = max(0.0, min(1.0, half + 0.5 - abs(yy + 0.5 - y)))
-                cov = 1.0 if cov > 0.45 else 0.0
-                at = dm.get((int(x), yy))
-                if cov > 0 and at and at[2] < 0:
+                at2 = dm.get((int(x), yy))
+                if cov > 0 and at2 and at2[2] < 0:
                     under = im[yy, int(x)]
                     blue = under[2] > under[0] * 0.9
                     tone = ramp('yk_snow', 3.0) if blue else mix(ramp('yk_carcross_sand', 2.0), ramp('yk_snow', 3.2), 0.68)
@@ -670,8 +752,8 @@ def base(art):
             put(im, x, y, c1 if warm else c0, cov)
         far_shore(im)
         lake(im, warm)
-        for (x, y), (c0, c1, kind) in dc.items():
-            put(im, x, y, c1 if warm else c0)
+        for (x, y), (c0, c1, cov) in dc.items():
+            put(im, x, y, c1 if warm else c0, cov)
         pine_shadows(im, art)
         old_tracks(im)
         ims.append(im)
