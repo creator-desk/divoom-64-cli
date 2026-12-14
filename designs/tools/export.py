@@ -88,6 +88,8 @@ COLLECTIONS = [
      "Paintings of summer light from Monet to Matisse, reinterpreted at 64 pixels, each with a little motion of its own."),
     ("islands", "Islands", "Famous islands in summer, one picture each, with a boat, a wave or a bird on the move."),
     ("hawaii", "Hawaii", "Hawaii in winter: whales, big surf, green cliffs and lava in late-afternoon gold."),
+    ("quebec", "Québec",
+     "Québec in deep winter: carnival, river ice and frozen falls in blue-white snow, pink-gold dusk and warm window light."),
 ]
 
 MEMBERS = {
@@ -174,7 +176,8 @@ MEMBERS = {
     "islands": ["blue-grotto", "mont-saint-michel"],
     "hawaii": ["humpback-maui", "haleakala-sunrise", "road-to-hana", "napali-coast", "waimea-canyon",
                "hanalei-taro", "north-shore-surf", "diamond-head-sunset", "hanauma-bay", "rainbow-falls",
-               "punaluu-turtles", "manta-night", "kilauea-lava"],
+               "punaluu-turtles", "manta-night", "kilauea-lava", "lava-ocean-entry"],
+    "quebec": ["dufferin-slide", "petit-champlain", "carnaval-ice-palace", "ice-canoe-race", "montmorency-falls"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

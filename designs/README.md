@@ -1,6 +1,6 @@
 # Designs
 
-343 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+349 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -54,6 +54,7 @@ draws them and says how to change one or make your own.
 - [Artists III: Summer Light](#artists-summer-light)
 - [Islands](#islands)
 - [Hawaii](#hawaii)
+- [Québec](#quebec)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -504,7 +505,18 @@ Hawaii in winter: whales, big surf, green cliffs and lava in late-afternoon gold
 <tr><td align="center" valign="top"><img src="gallery/napali-coast.gif" width="120" alt="Nā Pali Coast, clock face"> <img src="gallery/napali-coast-art.gif" width="120" alt="Nā Pali Coast, art version"><br><b>Nā Pali Coast</b><br><code>@napali-coast</code><br><code>@napali-coast-art</code></td><td align="center" valign="top"><img src="gallery/waimea-canyon.gif" width="120" alt="Waimea Canyon, clock face"> <img src="gallery/waimea-canyon-art.gif" width="120" alt="Waimea Canyon, art version"><br><b>Waimea Canyon</b><br><code>@waimea-canyon</code><br><code>@waimea-canyon-art</code></td><td align="center" valign="top"><img src="gallery/hanalei-taro.gif" width="120" alt="Hanalei Taro, clock face"> <img src="gallery/hanalei-taro-art.gif" width="120" alt="Hanalei Taro, art version"><br><b>Hanalei Taro</b><br><code>@hanalei-taro</code><br><code>@hanalei-taro-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/north-shore-surf.gif" width="120" alt="North Shore Swell, clock face"> <img src="gallery/north-shore-surf-art.gif" width="120" alt="North Shore Swell, art version"><br><b>North Shore Swell</b><br><code>@north-shore-surf</code><br><code>@north-shore-surf-art</code></td><td align="center" valign="top"><img src="gallery/diamond-head-sunset.gif" width="120" alt="Diamond Head, clock face"> <img src="gallery/diamond-head-sunset-art.gif" width="120" alt="Diamond Head, art version"><br><b>Diamond Head</b><br><code>@diamond-head-sunset</code><br><code>@diamond-head-sunset-art</code></td><td align="center" valign="top"><img src="gallery/hanauma-bay.gif" width="120" alt="Hanauma Bay, clock face"> <img src="gallery/hanauma-bay-art.gif" width="120" alt="Hanauma Bay, art version"><br><b>Hanauma Bay</b><br><code>@hanauma-bay</code><br><code>@hanauma-bay-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/rainbow-falls.gif" width="120" alt="Rainbow Falls, clock face"> <img src="gallery/rainbow-falls-art.gif" width="120" alt="Rainbow Falls, art version"><br><b>Rainbow Falls</b><br><code>@rainbow-falls</code><br><code>@rainbow-falls-art</code></td><td align="center" valign="top"><img src="gallery/punaluu-turtles.gif" width="120" alt="Black Sand Beach, clock face"> <img src="gallery/punaluu-turtles-art.gif" width="120" alt="Black Sand Beach, art version"><br><b>Black Sand Beach</b><br><code>@punaluu-turtles</code><br><code>@punaluu-turtles-art</code></td><td align="center" valign="top"><img src="gallery/manta-night.gif" width="120" alt="Manta Night, clock face"> <img src="gallery/manta-night-art.gif" width="120" alt="Manta Night, art version"><br><b>Manta Night</b><br><code>@manta-night</code><br><code>@manta-night-art</code></td></tr>
-<tr><td align="center" valign="top"><img src="gallery/kilauea-lava.gif" width="120" alt="Kīlauea, clock face"> <img src="gallery/kilauea-lava-art.gif" width="120" alt="Kīlauea, art version"><br><b>Kīlauea</b><br><code>@kilauea-lava</code><br><code>@kilauea-lava-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/kilauea-lava.gif" width="120" alt="Kīlauea, clock face"> <img src="gallery/kilauea-lava-art.gif" width="120" alt="Kīlauea, art version"><br><b>Kīlauea</b><br><code>@kilauea-lava</code><br><code>@kilauea-lava-art</code></td><td align="center" valign="top"><img src="gallery/lava-ocean-entry.gif" width="120" alt="Lava Meets the Sea, clock face"> <img src="gallery/lava-ocean-entry-art.gif" width="120" alt="Lava Meets the Sea, art version"><br><b>Lava Meets the Sea</b><br><code>@lava-ocean-entry</code><br><code>@lava-ocean-entry-art</code></td></tr>
+</table>
+
+<a id="quebec"></a>
+
+## Québec
+
+Québec in deep winter: carnival, river ice and frozen falls in blue-white snow, pink-gold dusk and warm window light.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/dufferin-slide.gif" width="120" alt="Toboggan Run, clock face"> <img src="gallery/dufferin-slide-art.gif" width="120" alt="Toboggan Run, art version"><br><b>Toboggan Run</b><br><code>@dufferin-slide</code><br><code>@dufferin-slide-art</code></td><td align="center" valign="top"><img src="gallery/petit-champlain.gif" width="120" alt="Petit-Champlain, clock face"> <img src="gallery/petit-champlain-art.gif" width="120" alt="Petit-Champlain, art version"><br><b>Petit-Champlain</b><br><code>@petit-champlain</code><br><code>@petit-champlain-art</code></td><td align="center" valign="top"><img src="gallery/carnaval-ice-palace.gif" width="120" alt="Ice Palace, clock face"> <img src="gallery/carnaval-ice-palace-art.gif" width="120" alt="Ice Palace, art version"><br><b>Ice Palace</b><br><code>@carnaval-ice-palace</code><br><code>@carnaval-ice-palace-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/ice-canoe-race.gif" width="120" alt="Ice Canoe Race, clock face"> <img src="gallery/ice-canoe-race-art.gif" width="120" alt="Ice Canoe Race, art version"><br><b>Ice Canoe Race</b><br><code>@ice-canoe-race</code><br><code>@ice-canoe-race-art</code></td><td align="center" valign="top"><img src="gallery/montmorency-falls.gif" width="120" alt="Montmorency Falls, clock face"> <img src="gallery/montmorency-falls-art.gif" width="120" alt="Montmorency Falls, art version"><br><b>Montmorency Falls</b><br><code>@montmorency-falls</code><br><code>@montmorency-falls-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>

@@ -180,6 +180,11 @@
    "id": "hawaii",
    "title": "Hawaii",
    "about": "Hawaii in winter: whales, big surf, green cliffs and lava in late-afternoon gold."
+  },
+  {
+   "id": "quebec",
+   "title": "Québec",
+   "about": "Québec in deep winter: carnival, river ice and frozen falls in blue-white snow, pink-gold dusk and warm window light."
   }
  ],
  "designs": [
@@ -8063,6 +8068,144 @@
     "title": "Kīlauea",
     "description": "At dusk the lava lake glows deep in a pit in Kīlauea's wide caldera, lighting a great plume of steam from below, as two nēnē walk the rim path among red ʻōhiʻa blossoms.",
     "gif": "gallery/kilauea-lava-art.gif"
+   }
+  },
+  {
+   "template": "lava-ocean-entry",
+   "title": "Lava Meets the Sea",
+   "description": "At dusk on the Big Island, glowing lava pours off a black sea cliff into the surf and a great plume of steam, lit orange from below, billows up as tropicbirds circle.",
+   "tags": [
+    "hawaii",
+    "lava",
+    "pixelart"
+   ],
+   "collection": "hawaii",
+   "category": "nature",
+   "face_gif": "gallery/lava-ocean-entry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "lava-ocean-entry-art",
+    "title": "Lava Meets the Sea",
+    "description": "At dusk on the Big Island, glowing lava pours off a black sea cliff into the surf and a great plume of steam, lit orange from below, billows up as tropicbirds circle.",
+    "gif": "gallery/lava-ocean-entry-art.gif"
+   }
+  },
+  {
+   "template": "dufferin-slide",
+   "title": "Toboggan Run",
+   "description": "A toboggan rushes down a long lit ice chute beside a château at dusk, snow spraying, the frozen river glowing pink and gold below.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/dufferin-slide.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "dufferin-slide-art",
+    "title": "Toboggan Run",
+    "description": "A toboggan rushes down a long lit ice chute beside a château at dusk, snow spraying, the frozen river glowing pink and gold below.",
+    "gif": "gallery/dufferin-slide-art.gif"
+   }
+  },
+  {
+   "template": "petit-champlain",
+   "title": "Petit-Champlain",
+   "description": "A narrow stone lane in old Québec at dusk, warm lights strung overhead and snow falling, the château's green roofs high above at its end and a cat in a lit window.",
+   "tags": [
+    "quebec",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/petit-champlain.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "petit-champlain-art",
+    "title": "Petit-Champlain",
+    "description": "A narrow stone lane in old Québec at dusk, warm lights strung overhead and snow falling, the château's green roofs high above at its end and a cat in a lit window.",
+    "gif": "gallery/petit-champlain-art.gif"
+   }
+  },
+  {
+   "template": "carnaval-ice-palace",
+   "title": "Ice Palace",
+   "description": "A palace of ice blocks glows blue, violet and teal on a snowy plain at nightfall, with snow sculptures around it and skaters gliding by under warm lamps.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/carnaval-ice-palace.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "carnaval-ice-palace-art",
+    "title": "Ice Palace",
+    "description": "A palace of ice blocks glows blue, violet and teal on a snowy plain at nightfall, with snow sculptures around it and skaters gliding by under warm lamps.",
+    "gif": "gallery/carnaval-ice-palace-art.gif"
+   }
+  },
+  {
+   "template": "ice-canoe-race",
+   "title": "Ice Canoe Race",
+   "description": "Two crews race their canoes across the ice floes of the St. Lawrence at dusk, pushing over the ice and paddling the channels, the old city glowing on its cliff behind.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/ice-canoe-race.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "ice-canoe-race-art",
+    "title": "Ice Canoe Race",
+    "description": "Two crews race their canoes across the ice floes of the St. Lawrence at dusk, pushing over the ice and paddling the channels, the old city glowing on its cliff behind.",
+    "gif": "gallery/ice-canoe-race-art.gif"
+   }
+  },
+  {
+   "template": "montmorency-falls",
+   "title": "Montmorency Falls",
+   "description": "A tall frozen waterfall pours into a great cone of ice at dusk, a footbridge across its top and tiny ice climbers on the blue ice.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "nature",
+   "face_gif": "gallery/montmorency-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "montmorency-falls-art",
+    "title": "Montmorency Falls",
+    "description": "A tall frozen waterfall pours into a great cone of ice at dusk, a footbridge across its top and tiny ice climbers on the blue ice.",
+    "gif": "gallery/montmorency-falls-art.gif"
    }
   }
  ]

@@ -153,7 +153,7 @@ Templates: `fireplace`, `clock`, `snowfall`, `now-playing`,
 their parameters; `pixoo scene template fireplace` prints one as JSON to
 start your own from.
 
-**Built-in designs:** animated scenes in thirty-six collections: by the fire,
+**Built-in designs:** animated scenes in thirty-seven collections: by the fire,
 the seasons, holidays, coasts, mountains, countryside, forests, water,
 deserts and famous places, night, Winter Nights, the coffee bar,
 film genres at night, arcade games, Brioche, the February
@@ -163,7 +163,7 @@ films, wild places, spring arriving, games of quests, music on
 stages and streets, modern paintings, science-fiction films,
 summer postcards, winter postcards, summer games, the first week of summer,
 Alaska, music at summer festivals, paintings of summer light, famous
-islands, and Hawaii. See them in [designs/](designs/README.md) or on the [design library](https://piekstra.github.io/divoom-64-cli/). Each
+islands, Hawaii, and Québec. See them in [designs/](designs/README.md) or on the [design library](https://piekstra.github.io/divoom-64-cli/). Each
 puts the panel's clock and date where the fireplace does, so the same
 clock-face settings fit every one of them. Each also has an art version,
 `<name>-art`, with no clock and the space filled in:
