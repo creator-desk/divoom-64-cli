@@ -26,9 +26,11 @@ depth known, and everything is mixed toward the fog by its depth (`fog_alpha`), 
 The farther span sits below the nearer, seen between its pilings, paler for its distance. The pilings stand only
 under the solid deck: no upright crosses a rail, and nothing stands above the deck. The water mirrors the spans and
 the old posts, each about its own waterline, softened and mixed toward the lake's own ramp, with faint level
-ripples. The pelicans are fixed hand-drawn sprites (`PELICAN`), never rotated, at whole pixels. The headlights are a
+ripples. The pelicans are fixed hand-drawn profile sprites (`PELICAN`), never rotated, at whole pixels: a long low
+body, a short neck, a small pale head and a very long bill; their stretch opens both wings in a wide V, never level. The headlights are a
 soft warm bar whose width grows with nearness, amber far off and warm white near, shining through the far pilings
-where those are lost in the fog. Everything is drawn with the near end on the right and shown mirrored.
+where those are lost in the fog. The scene is drawn with the near end on the right and shown mirrored; the
+pelicans are laid on the mirrored picture, facing left.
 
 The face. The clock and the date sit on the still lilac-pearl fog in the series' ink navy and deep plum. The bridge
 stays below row 26 between x 10 and 54 (its near end rises a little higher in the left-hand column), and everything
@@ -283,11 +285,9 @@ def span(X, thick, art, car=None):
 
 # each post: its centre column, its top row, its foot row (the waterline), its width, and a seed for its weathering
 POSTS = [
-    (5.6, 53.0, 66.0, 3.6, 1),
-    (22.4, 47.4, 59.4, 2.8, 2),
-    (38.6, 50.2, 63.0, 3.2, 3),
-    (49.5, 44.2, 50.6, 1.5, 4),
-    (30.6, 43.0, 47.4, 1.1, 5),
+    (11.0, 53.0, 66.0, 3.6, 1),
+    (29.0, 47.4, 59.4, 2.8, 2),
+    (46.6, 50.2, 63.0, 3.2, 3),
 ]
 
 
@@ -322,90 +322,83 @@ def post_wl(x):
     return None
 
 
-# A perched brown pelican seen from the side, facing left as drawn (right once mirrored): a cream head with a yellow
-# crown, a long horn-grey bill resting on the chest over the dark pouch, a chestnut hindneck, a round grey-brown body
-# silver on the back, dark flight feathers and tail, dark feet gripping the post. Poses: rest; tuck (the bill laid
-# back along the back); lift (the bill held forward and down); turned (the head turned toward us in a shake, the bill
-# seen short); half (one wing lifted off the back); up (the wing stretched up and back, its dark trailing edge
-# below). Each is rows of letters; '.' leaves what is behind. No wing ever spreads level to both sides (a cross).
+# A perched brown pelican in profile, facing left as shown: a long, low, boat-shaped grey-brown body with the wings
+# folded along it and paler streaks on the back; a short thick neck rising from the front of the body with a chestnut
+# stripe down its back; a small cream head with a faint yellow crown; and a very long straight bill held forward and a
+# little down, pale grey-yellow, with the dark pouch a thin line under it. Each pose is rows of letters, the body
+# always at columns 7-17 with its middle (column 12) over the post; '.' leaves what is behind. Poses: rest; tuck (the
+# bill laid back along the body); lift and turned (a head-shake: the bill raised level, then the head turned toward
+# us with the bill seen short); half and open (the stretch: both wings opening outward and up from the body's sides,
+# broad, with dark trailing edges, a wide V over the post, never level, so wings and post never make a cross).
 PELICAN = {
     'rest': [
-        '....YY......',
-        '...gWWn.....',
-        '..gpWnSS....',
-        '..gpWSSSSS..',
-        '.gpBSSSSSSS.',
-        '.rBBSSSSSDD.',
-        '..BBBBSSDDD.',
-        '...BBBBDDD..',
-        '....BB..D...',
-        '....f.f.....',
+        '......YY..........',
+        '..ggggWWn.........',
+        'ggpppp.Wn.........',
+        '.......WWnSsSSs...',
+        '.......WnSSsSSsSD.',
+        '.......BSSSSsSSDDD',
+        '........BBSSSSDDDD',
+        '.........BBBBBDD..',
+        '...........f..f...',
     ],
     'tuck': [
-        '............',
-        '............',
-        '....YWggg...',
-        '...WWnSSggr.',
-        '...WSSSSSSS.',
-        '..BBSSSSSDD.',
-        '..BBBBSSDDD.',
-        '...BBBBDDD..',
-        '....BB..D...',
-        '....f.f.....',
+        '..................',
+        '..................',
+        '......YYgggg......',
+        '......WWnSSsgggg..',
+        '.......WnSSsSSsSD.',
+        '.......BSSSSsSSDDD',
+        '........BBSSSSDDDD',
+        '.........BBBBBDD..',
+        '...........f..f...',
     ],
     'lift': [
-        '...YY.......',
-        '..gWWn......',
-        '.gpWnSS.....',
-        'gp.WSSSSS...',
-        'r..BSSSSSS..',
-        '..BBSSSSSDD.',
-        '..BBBBSSDDD.',
-        '...BBBBDDD..',
-        '....BB..D...',
-        '....f.f.....',
+        '.....YY...........',
+        'gggggWWn..........',
+        '.pppp.Wn..........',
+        '.......WnSsSSs....',
+        '.......WnSSsSSsSD.',
+        '.......BSSSSsSSDDD',
+        '........BBSSSSDDDD',
+        '.........BBBBBDD..',
+        '...........f..f...',
     ],
     'turned': [
-        '....YY......',
-        '....WWn.....',
-        '....gnSS....',
-        '....gSSSSS..',
-        '...BgSSSSSS.',
-        '..BBrSSSSDD.',
-        '..BBBBSSDDD.',
-        '...BBBBDDD..',
-        '....BB..D...',
-        '....f.f.....',
+        '......YY..........',
+        '......WWn.........',
+        '......gWn.........',
+        '......gWWnSsSSs...',
+        '.......WnSSsSSsSD.',
+        '.......BSSSSsSSDDD',
+        '........BBSSSSDDDD',
+        '.........BBBBBDD..',
+        '...........f..f...',
     ],
     'half': [
-        '.........SSDD',
-        '....YY.SSSSD.',
-        '...gWWnSSSD..',
-        '..gpWnSSSSS..',
-        '..gpWSSSSS...',
-        '.gpBSSSSSSS..',
-        '.rBBSSSSSDD..',
-        '..BBBBSSDDD..',
-        '...BBBBDDD...',
-        '....BB..D....',
-        '....f.f......',
+        '.....DSs........sSD....',
+        '......DSSs....sSSD.....',
+        '......YDDSSssSSDD......',
+        '..ggggWWn.SSSSs........',
+        'ggpppp.WnSSsSSsSD......',
+        '.......WBSSSSsSSDDD....',
+        '.......BBBSSSSSDDDD....',
+        '.........BBBBBDD.......',
+        '...........f..f........',
     ],
-    'up': [
-        '...........DD',
-        '..........SSD',
-        '.........SSSD',
-        '........SSSD.',
-        '.......SSSD..',
-        '....YY.SSD...',
-        '...gWWnSSSS..',
-        '..gpWnSSSSS..',
-        '..gpWSSSSS...',
-        '.gpBSSSSSSS..',
-        '.rBBSSSSSDD..',
-        '..BBBBSSDDD..',
-        '...BBBBDDD...',
-        '....BB..D....',
-        '....f.f......',
+    'open': [
+        '..DD...............DD..',
+        '..DSSs...........sSSD..',
+        '...DSSSs.......sSSSD...',
+        '....DSSSSs...sSSSSD....',
+        '.....DDSSSSsSSSSDD.....',
+        '.......DSSSSSSSD.......',
+        '......YY.SSSSSs........',
+        '..ggggWWnSSsSSsSD......',
+        'ggpppp.WnSSSSsSSDDD....',
+        '.......BBBSSSSSDDDD....',
+        '.........BBBBBDD.......',
+        '...........f..f........',
     ],
 }
 PEL_H = {k: len(v) for k, v in PELICAN.items()}
@@ -415,21 +408,21 @@ def pelican_legend():
     return {'Y': ramp('la_causeway_head', 2.6) * 0.5 + ramp('la_gold', 7.6) * 0.5,
             'W': ramp('la_causeway_head', 4.0),
             'g': ramp('la_causeway_head', 1.6), 'r': ramp('la_river', 5.0), 'p': ramp('la_causeway_pelican', 0.8),
-            'n': ramp('la_river', 2.0), 'S': ramp('la_causeway_pelican', 5.6), 'B': ramp('la_causeway_pelican', 3.0),
+            'n': ramp('la_river', 2.0), 'S': ramp('la_causeway_pelican', 5.0), 's': ramp('la_causeway_pelican', 7.6),
+            'B': ramp('la_causeway_pelican', 3.0),
             'D': ramp('la_causeway_pelican', 1.4), 'f': ramp('la_causeway_pelican', 0.6)}
 
 
-def pelican(L, pose, x0, foot_row, flip=False):
-    """Lay a pelican with its feet on foot_row (the post's top row - 1), its sprite's left column at x0."""
+def pelican(L, pose, x0, foot_row):
+    """Lay a pelican, in the shown (mirrored) picture, with its feet on foot_row (the post's top row - 1) and its
+    sprite's left column at x0."""
     rows = PELICAN[pose]
     leg = pelican_legend()
     y0 = foot_row - len(rows) + 1
-    w = len(rows[0])
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch in leg:
-                xi = x0 + (w - 1 - i if flip else i)
-                L.put(xi, y0 + j, leg[ch])
+                L.put(x0 + i, y0 + j, leg[ch])
 
 
 # ---- the story
@@ -437,7 +430,8 @@ def pelican(L, pose, x0, foot_row, flip=False):
 def near_pose(b):
     """The nearest pelican (on the right once mirrored): rests, half opens its wings (7), stretches them up (8-10), lowers them half (11-12) in its one
     flap, lifts them again (13-14), half (15) and settles (16 on)."""
-    return {7: 'half', 8: 'up', 9: 'up', 10: 'up', 11: 'half', 12: 'half', 13: 'up', 14: 'up', 15: 'half'}.get(b, 'rest')
+    return {7: 'half', 8: 'open', 9: 'open', 10: 'open', 11: 'half', 12: 'half', 13: 'open', 14: 'open',
+            15: 'half'}.get(b, 'rest')
 
 
 def mid_pose(b):
@@ -558,11 +552,12 @@ def frame_at(b, art):
     fish_ring(im, b)
     mirror(im, S['posts'], post_wl, 0.55, 10.0)
     S['posts'].over(im)
+    im = im[:, ::-1].copy()          # drawn with the near end on the right, shown with it on the left
     birds = Layer()
     for (pose, (cxp, top, foot, w, seed)) in zip((near_pose(b), mid_pose(b), far_pose(b)), POSTS):
-        pelican(birds, pose, int(round(cxp)) - 6, int(top) - 1)
+        pelican(birds, pose, int(round(N - cxp)) - 12, int(top) - 1)    # the post's column once mirrored
     birds.over(im)
-    return im[:, ::-1].copy()          # drawn with the near end on the right, shown with it on the left
+    return im
 
 
 _CACHE = {}
