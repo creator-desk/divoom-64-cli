@@ -8186,6 +8186,29 @@
    }
   },
   {
+   "template": "levis-ferry",
+   "title": "River Crossing",
+   "description": "A lit ferry ploughs through the ice floes of the St. Lawrence at dusk, its bow cracking a floe, gulls following, the old city's lights on the cliff behind.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/levis-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "levis-ferry-art",
+    "title": "River Crossing",
+    "description": "A lit ferry ploughs through the ice floes of the St. Lawrence at dusk, its bow cracking a floe, gulls following, the old city's lights on the cliff behind.",
+    "gif": "gallery/levis-ferry-art.gif"
+   }
+  },
+  {
    "template": "montmorency-falls",
    "title": "Montmorency Falls",
    "description": "A tall frozen waterfall pours into a great cone of ice at dusk, a footbridge across its top and tiny ice climbers on the blue ice.",
@@ -8206,6 +8229,98 @@
     "title": "Montmorency Falls",
     "description": "A tall frozen waterfall pours into a great cone of ice at dusk, a footbridge across its top and tiny ice climbers on the blue ice.",
     "gif": "gallery/montmorency-falls-art.gif"
+   }
+  },
+  {
+   "template": "ile-dorleans",
+   "title": "Île d'Orléans",
+   "description": "Old stone farmhouses in deep snow at dusk on Île d'Orléans, smoke rising from their chimneys, the frozen river beyond and a snowy owl on a fence post.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "nature",
+   "face_gif": "gallery/ile-dorleans.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "ile-dorleans-art",
+    "title": "Île d'Orléans",
+    "description": "Old stone farmhouses in deep snow at dusk on Île d'Orléans, smoke rising from their chimneys, the frozen river beyond and a snowy owl on a fence post.",
+    "gif": "gallery/ile-dorleans-art.gif"
+   }
+  },
+  {
+   "template": "ice-hotel",
+   "title": "Ice Hotel",
+   "description": "Inside a room carved from ice and snow: blue light glows in the vaulted walls, an ice chandelier sparkles over a bed of ice under soft furs, and two candles flicker.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/ice-hotel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "ice-hotel-art",
+    "title": "Ice Hotel",
+    "description": "Inside a room carved from ice and snow: blue light glows in the vaulted walls, an ice chandelier sparkles over a bed of ice under soft furs, and two candles flicker.",
+    "gif": "gallery/ice-hotel-art.gif"
+   }
+  },
+  {
+   "template": "saguenay-ice-fishing",
+   "title": "Fishing Village on the Fjord",
+   "description": "A village of brightly painted ice-fishing huts on the frozen Saguenay fjord at dusk, chimneys smoking between steep dark cliffs, a dog trotting down the snowy street.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "creative",
+   "face_gif": "gallery/saguenay-ice-fishing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "saguenay-ice-fishing-art",
+    "title": "Fishing Village on the Fjord",
+    "description": "A village of brightly painted ice-fishing huts on the frozen Saguenay fjord at dusk, chimneys smoking between steep dark cliffs, a dog trotting down the snowy street.",
+    "gif": "gallery/saguenay-ice-fishing-art.gif"
+   }
+  },
+  {
+   "template": "laurentian-cabin",
+   "title": "Laurentian Cabin",
+   "description": "A snowshoe trail winds through snowy spruces to a lit log cabin by a frozen lake in the Laurentians at dusk, and a snowshoe hare hops across it.",
+   "tags": [
+    "quebec",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "quebec",
+   "category": "nature",
+   "face_gif": "gallery/laurentian-cabin.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "laurentian-cabin-art",
+    "title": "Laurentian Cabin",
+    "description": "A snowshoe trail winds through snowy spruces to a lit log cabin by a frozen lake in the Laurentians at dusk, and a snowshoe hare hops across it.",
+    "gif": "gallery/laurentian-cabin-art.gif"
    }
   }
  ]

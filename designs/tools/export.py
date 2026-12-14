@@ -177,7 +177,8 @@ MEMBERS = {
     "hawaii": ["humpback-maui", "haleakala-sunrise", "road-to-hana", "napali-coast", "waimea-canyon",
                "hanalei-taro", "north-shore-surf", "diamond-head-sunset", "hanauma-bay", "rainbow-falls",
                "punaluu-turtles", "manta-night", "kilauea-lava", "lava-ocean-entry"],
-    "quebec": ["dufferin-slide", "petit-champlain", "carnaval-ice-palace", "ice-canoe-race", "montmorency-falls"],
+    "quebec": ["dufferin-slide", "petit-champlain", "carnaval-ice-palace", "ice-canoe-race", "levis-ferry",
+               "montmorency-falls", "ile-dorleans", "ice-hotel", "saguenay-ice-fishing", "laurentian-cabin"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

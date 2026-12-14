@@ -1,0 +1,27 @@
+{"tunes": [
+ {"id": "levis-ferry", "title": "Crossing in the Ice", "bpm": 92, "swing": 0,
+  "voices": {
+   "brass": {"wave": "saw", "env": [0.05, 0.25, 0.7, 0.2], "vol": 0.42, "vibrato": 0.18, "echo": 0.18, "pan": -0.1},
+   "squeeze": {"wave": "pulse50", "env": [0.06, 0.2, 0.55, 0.12], "vol": 0.22, "pan": 0.25, "arp": 48},
+   "engine": {"wave": "triangle", "env": "bass", "vol": 0.62},
+   "ice": {"wave": "noise", "vol": 0.42, "pan": 0.15},
+   "horn": {"wave": "square", "env": [0.12, 0.3, 0.6, 0.35], "vol": 0.2, "vibrato": 0.04, "pan": -0.05}
+  },
+  "patterns": {
+   "A": {"brass": "D5 . . . . . . . F5 . . . Eb5 . . . | C5 . . . . . . . . . . . D5 . . . | Bb4 . . . . . . . D5 . . . G5 . . . | G5 . . . . . . . . . . . F5 . . . | F5 . . . . . . . D5 . . . Bb4 . . . | C5 . . . Eb5 . . . G5 . . . . . . . | F5 . . . Eb5 . . . D5 . . . C5 . . . | C5 . . . . . . . . . . . - . . .",
+         "squeeze": "Bb3:maj . . . . . ?Bb3:maj . Bb3:maj . . . . . - . | F3:maj . . . . . ?F3:maj . F3:maj . . . . . - . | G3:min . . . . . ?G3:min . G3:min . . . . . - . | Eb4:maj . . . . . ?Eb4:maj . Eb4:maj . . . . . - . | Bb3:maj . . . . . ?Bb3:maj . Bb3:maj . . . . . - . | Eb4:maj . . . . . ?Eb4:maj . Eb4:maj . . . . . - . | F3:maj . . . . . ?F3:maj . F3:maj . . . . . - . | F3:7 . . . . . ?F3:7 . F3:7 . . . . . - .",
+         "engine": "Bb1 . ?Bb2 . F2 . ?Bb2 . Bb1 . ?Bb2 . F2 . ?F2 . | A1 . ?F2 . C2 . ?F2 . A1 . ?F2 . C2 . ?C2 . | G1 . ?G2 . D2 . ?G2 . G1 . ?G2 . D2 . ?D2 . | Eb2 . ?Eb3 . Bb2 . ?Eb3 . Eb2 . ?Eb3 . Bb2 . ?Bb2 . | Bb1 . ?Bb2 . F2 . ?Bb2 . Bb1 . ?Bb2 . F2 . ?F2 . | Eb2 . ?Eb3 . Bb2 . ?Eb3 . Eb2 . ?Eb3 . Bb2 . ?Bb2 . | F1 . ?F2 . C2 . ?F2 . F1 . ?F2 . C2 . ?C2 . | F1 . ?Eb2 . C2 . ?Eb2 . F1 . ?Eb2 . C2 . ?C2 .",
+         "ice": "x ?T . . . . ?h . . . h . . . ?h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . . . ?h . . . h ?b | x ?T . . . . ?h . . . h . . . ?h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . ?T . . . ?t . . ."},
+   "B": {"brass": "G5 . . . . . . . Bb5 . . . G5 . . . | F5 . . . . . . . . . . . D5 . . . | Eb5 . . . . . . . G5 . . . C6 . . . | A5 . . . . . . . . . . . F5 . . . | Bb5 . . . . . . . A5 . . . G5 . . . | G5 . . . F5 . . . Eb5 . . . . . . . | E5 . . . G5 . . . Bb5 . . . A5 . . . | F5 . . . . . . . . . . . - . . .",
+         "squeeze": "Eb4:maj . . . . . ?Eb4:maj . Eb4:maj . . . . . - . | Bb3:maj . . . . . ?Bb3:maj . Bb3:maj . . . . . - . | C4:min . . . . . ?C4:min . C4:min . . . . . - . | F3:maj . . . . . ?F3:maj . F3:maj . . . . . - . | G3:min . . . . . ?G3:min . G3:min . . . . . - . | Eb4:maj . . . . . ?Eb4:maj . Eb4:maj . . . . . - . | C4:7 . . . . . ?C4:7 . C4:7 . . . . . - . | F3:maj . . . . . ?F3:maj . F3:maj . . . . . - .",
+         "engine": "Eb2 . ?Eb3 . Bb2 . ?Eb3 . Eb2 . ?Eb3 . Bb2 . ?Bb2 . | Bb1 . ?Bb2 . F2 . ?Bb2 . Bb1 . ?Bb2 . F2 . ?F2 . | C2 . ?C3 . G2 . ?C3 . C2 . ?C3 . G2 . ?G2 . | F1 . ?F2 . C2 . ?F2 . F1 . ?F2 . C2 . ?C2 . | G1 . ?G2 . D2 . ?G2 . G1 . ?G2 . D2 . ?D2 . | Eb2 . ?Eb3 . Bb2 . ?Eb3 . Eb2 . ?Eb3 . Bb2 . ?Bb2 . | C2 . ?Bb2 . G2 . ?Bb2 . C2 . ?Bb2 . G2 . ?G2 . | F1 . ?F2 . C2 . ?F2 . F1 . ?F2 . C2 . ?C2 .",
+         "ice": "x ?T . . . . ?h . . . h . . . ?h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . . . ?h . . . h ?b | x ?T . . . . ?h . . . h . . . ?h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . ?T . ?T . t . . ."},
+   "C": {"brass": "D5 . . . . . . . F5 . . . . . . . | G5 . . . . . . . Eb5 . . . C5 . . . | D5 . . . C5 . . . A4 . . . . . . . | Bb4 . . . . . . . . . . . - . . .",
+         "squeeze": "Bb3:maj . . . . . ?Bb3:maj . Bb3:maj . . . . . - . | Eb4:maj . . . . . ?Eb4:maj . Eb4:maj . . . . . - . | F3:7 . . . . . ?F3:7 . F3:7 . . . . . - . | Bb3:maj . . . . . ?Bb3:maj . Bb3:maj . . . . . - .",
+         "engine": "Bb1 . ?Bb2 . F2 . ?Bb2 . Bb1 . ?Bb2 . F2 . ?F2 . | Eb2 . ?Eb3 . Bb2 . ?Eb3 . Eb2 . ?Eb3 . Bb2 . ?Bb2 . | F1 . ?Eb2 . C2 . ?Eb2 . F1 . ?Eb2 . C2 . ?C2 . | Bb1 . ?Bb2 . F2 . ?Bb2 . Bb1 . ?Bb2 . F2 . ?F2 .",
+         "ice": "x ?T . . . . ?h . . . h . . . ?h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . h . . . ?h . . . h . | . . ?h . . . ?h . . . . . . . . .",
+         "horn": "F2 . . . . . . - . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . ."}
+  },
+  "intro": [],
+  "order": ["A", "B", "C"]}
+]}
