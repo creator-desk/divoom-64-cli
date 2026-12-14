@@ -183,7 +183,8 @@ MEMBERS = {
                "montmorency-falls", "ile-dorleans", "ice-hotel", "saguenay-ice-fishing", "laurentian-cabin",
                "charlevoix-train", "beaver-lake-skate", "old-montreal-snow", "harp-seal-ice"],
     "louisiana": ["french-quarter-rain", "king-cake", "jackson-square", "beignets", "st-charles-streetcar",
-                  "shotgun-houses"],
+                  "shotgun-houses", "riverboat-dusk", "crawfish-boil", "cajun-dance-hall", "atchafalaya-houseboat",
+                  "evangeline-oak", "spoonbills", "grand-isle-pelicans", "causeway-fog"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

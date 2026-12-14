@@ -8557,6 +8557,190 @@
     "description": "A row of brightly painted shotgun houses on a wet street in New Orleans as the rain clears, a cat stretching on a stoop.",
     "gif": "gallery/shotgun-houses-art.gif"
    }
+  },
+  {
+   "template": "riverboat-dusk",
+   "title": "Riverboat",
+   "description": "A white sternwheel riverboat with lit windows and a turning red paddlewheel glides along the Mississippi at dusk, steam from its stacks, the New Orleans riverfront lights behind.",
+   "tags": [
+    "neworleans",
+    "riverboat",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "creative",
+   "face_gif": "gallery/riverboat-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "riverboat-dusk-art",
+    "title": "Riverboat",
+    "description": "A white sternwheel riverboat with lit windows and a turning red paddlewheel glides along the Mississippi at dusk, steam from its stacks, the New Orleans riverfront lights behind.",
+    "gif": "gallery/riverboat-dusk-art.gif"
+   }
+  },
+  {
+   "template": "crawfish-boil",
+   "title": "Crawfish Boil",
+   "description": "A heap of boiled crawfish with corn and potatoes poured out on a newspaper-covered table in a Louisiana backyard, the pot steaming behind and a dog waiting hopefully.",
+   "tags": [
+    "louisiana",
+    "crawfish",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "everyday",
+   "face_gif": "gallery/crawfish-boil.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "crawfish-boil-art",
+    "title": "Crawfish Boil",
+    "description": "A heap of boiled crawfish with corn and potatoes poured out on a newspaper-covered table in a Louisiana backyard, the pot steaming behind and a dog waiting hopefully.",
+    "gif": "gallery/crawfish-boil-art.gif"
+   }
+  },
+  {
+   "template": "cajun-dance-hall",
+   "title": "Cajun Dance Hall",
+   "description": "Couples two-step round the polished floor of an old wooden dance hall at night, lamplight glowing on the plank walls, while an accordion, a fiddle, a guitar and a triangle play on a small stage.",
+   "tags": [
+    "louisiana",
+    "cajun",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "creative",
+   "face_gif": "gallery/cajun-dance-hall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFC88C",
+   "art": {
+    "template": "cajun-dance-hall-art",
+    "title": "Cajun Dance Hall",
+    "description": "Couples two-step round the polished floor of an old wooden dance hall at night, lamplight glowing on the plank walls, while an accordion, a fiddle, a guitar and a triangle play on a small stage.",
+    "gif": "gallery/cajun-dance-hall-art.gif"
+   }
+  },
+  {
+   "template": "atchafalaya-houseboat",
+   "title": "Atchafalaya",
+   "description": "A weathered houseboat moored among bald cypress and Spanish moss in the Atchafalaya Basin at sunset, a great blue heron lifting off its porch rail over the still water.",
+   "tags": [
+    "louisiana",
+    "swamp",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "nature",
+   "face_gif": "gallery/atchafalaya-houseboat.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "atchafalaya-houseboat-art",
+    "title": "Atchafalaya",
+    "description": "A weathered houseboat moored among bald cypress and Spanish moss in the Atchafalaya Basin at sunset, a great blue heron lifting off its porch rail over the still water.",
+    "gif": "gallery/atchafalaya-houseboat-art.gif"
+   }
+  },
+  {
+   "template": "evangeline-oak",
+   "title": "Evangeline Oak",
+   "description": "A vast live oak hung with Spanish moss spreads its limbs over a misty bayou at sunrise, a small pirogue sliding beneath and an egret in the shallows.",
+   "tags": [
+    "louisiana",
+    "bayou",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "nature",
+   "face_gif": "gallery/evangeline-oak.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "evangeline-oak-art",
+    "title": "Evangeline Oak",
+    "description": "A vast live oak hung with Spanish moss spreads its limbs over a misty bayou at sunrise, a small pirogue sliding beneath and an egret in the shallows.",
+    "gif": "gallery/evangeline-oak-art.gif"
+   }
+  },
+  {
+   "template": "spoonbills",
+   "title": "Roseate Spoonbills",
+   "description": "Roseate spoonbills sweep their bills through a coastal Louisiana marsh at sunrise, pink against the gold water, as another flies in to join them.",
+   "tags": [
+    "louisiana",
+    "spoonbills",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "nature",
+   "face_gif": "gallery/spoonbills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "spoonbills-art",
+    "title": "Roseate Spoonbills",
+    "description": "Roseate spoonbills sweep their bills through a coastal Louisiana marsh at sunrise, pink against the gold water, as another flies in to join them.",
+    "gif": "gallery/spoonbills-art.gif"
+   }
+  },
+  {
+   "template": "grand-isle-pelicans",
+   "title": "Grand Isle",
+   "description": "Brown pelicans glide in a line over the surf at Grand Isle, a long wooden fishing pier reaching out into the green-gold Gulf in the late-afternoon light.",
+   "tags": [
+    "louisiana",
+    "pelicans",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "nature",
+   "face_gif": "gallery/grand-isle-pelicans.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "grand-isle-pelicans-art",
+    "title": "Grand Isle",
+    "description": "Brown pelicans glide in a line over the surf at Grand Isle, a long wooden fishing pier reaching out into the green-gold Gulf in the late-afternoon light.",
+    "gif": "gallery/grand-isle-pelicans-art.gif"
+   }
+  },
+  {
+   "template": "causeway-fog",
+   "title": "The Causeway",
+   "description": "The long causeway runs out across Lake Pontchartrain and disappears into the morning fog, brown pelicans resting on old pilings in front of it.",
+   "tags": [
+    "louisiana",
+    "fog",
+    "pixelart"
+   ],
+   "collection": "louisiana",
+   "category": "nature",
+   "face_gif": "gallery/causeway-fog.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "causeway-fog-art",
+    "title": "The Causeway",
+    "description": "The long causeway runs out across Lake Pontchartrain and disappears into the morning fog, brown pelicans resting on old pilings in front of it.",
+    "gif": "gallery/causeway-fog-art.gif"
+   }
   }
  ]
 }
