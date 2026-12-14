@@ -124,7 +124,7 @@ ART = dict(
     wall_foot=[(-2, 43.0), (5, 40.5), (12, 37.0), (20, 35.0), (30, 34.2), (42, 34.2), (52, 35.0), (60, 37.0),
                (66, 38.5)],
     pit=(32.0, 41.0, 13.0, 4.8),                                   # centre column, centre row, half width, half height
-    lake=(32.5, 43.2, 9.8, 2.3), crack=-1.5,
+    lake=(32.5, 43.4, 10.0, 3.0), crack=-1.5,
     plume=dict(base=(32.5, 42.0), top=(46.0, -6.0), w0=6.0, w1=14.5, power=1.35),
     rim=[(-2, 51.0), (6, 51.4), (14, 52.0), (24, 52.4), (34, 52.6), (44, 52.2), (52, 51.6), (60, 51.0), (66, 50.6)],
     path_w=6.0,
@@ -141,7 +141,7 @@ FACE = dict(
     wall=[(-2, 32.6), (8, 33.0), (18, 33.8), (28, 34.0), (38, 34.4), (48, 34.2), (58, 34.0), (66, 33.6)],
     wall_foot=[(-2, 44.0), (6, 42.0), (14, 39.6), (26, 38.4), (40, 38.2), (52, 38.8), (66, 40.4)],
     pit=(42.0, 44.6, 11.0, 4.0),
-    lake=(42.5, 46.6, 8.2, 1.9), crack=-1.0,
+    lake=(42.5, 46.8, 8.6, 2.5), crack=-1.0,
     plume=dict(base=(42.5, 45.6), top=(70.0, -6.0), w0=3.8, w1=9.0, power=0.7),
     clear=52.0,                                                    # above row 27 the plume keeps right of this column
     rim=[(-2, 53.0), (6, 53.2), (14, 53.6), (24, 54.0), (34, 54.2), (44, 54.0), (52, 53.6), (60, 53.2), (66, 53.0)],
@@ -257,67 +257,63 @@ def in_ellipse(cx, cy, hw, hh, x, y):
     return ((x + 0.5 - cx) / hw) ** 2 + ((y + 0.5 - cy) / hh) ** 2
 
 
-SEEDS = [(-0.80, -0.30), (-0.52, 0.45), (-0.30, -0.55), (-0.08, 0.20), (0.16, -0.45), (0.34, 0.50), (0.56, -0.10),
-         (0.80, 0.35), (-0.95, 0.30), (0.95, -0.40), (0.02, -0.95), (-0.62, -0.95)]
-OPEN = (3, 4)                                                   # the crack between these two plates opens
-
-
-def lake_seeds(L, P):
-    """The crust's plates, as seeds in the lake: they drift a little apart as the crack opens, and back."""
-    cx, cy, hw, hh = L['lake']
-    o = crack_open(P)
-    out = []
-    for i, (u, v) in enumerate(SEEDS):
-        dx = (-0.9 if i <= OPEN[0] else 0.9) * o if i in (0, 1, 2, 3, 4, 5, 6, 7) else 0.0
-        out.append((cx + u * hw * 1.05 + dx, cy + v * hh * 1.6))
-    return out
-
-
-def crust_rows(L):
-    """The lake's crust, row by row: flat plates of unlike length (seen low, from far off) parted by thin seams, each
-    row's plates set at their own places so no joints line up. Returns {row: [(x0, x1, crust?)]}, in columns."""
+def crust_seeds(L):
+    """The crust's plates, as seeds scattered over the lake on a jittered grid, two or three plates deep: each plate is
+    the cells nearest its seed, 4-8 px across, flattened by the low view. Returns [(column, row)]."""
     lx, ly, lw, lh = L['lake']
-    out = {}
-    for y in range(int(ly - lh - 1), int(ly + lh + 2)):
-        rnd = __import__('random').Random(7 * y + 3)
-        x = int(lx - lw) - rnd.randint(0, 4)
-        segs = []
-        while x < lx + lw + 2:
-            ln = rnd.choice((2, 3, 3, 4, 5, 6))
-            segs.append((x, x + ln - 1, rnd.random() < 0.78))
-            x += ln + 1
-        out[y] = segs
+    rnd = __import__('random').Random(11)
+    out = []
+    for j, yy in enumerate((ly - lh * 0.5, ly + lh * 0.6)):
+        x = lx - lw - 3.0 + 3.8 * j
+        while x < lx + lw + 5:
+            out.append((x + rnd.uniform(-1.5, 1.5), yy + rnd.uniform(-0.6, 0.6)))
+            x += rnd.uniform(6.4, 9.4)
     return out
 
 
 _CRUST = {}
 
 
-def lake_px(L, x, y, el, P):
-    """A pixel of the lake: molten orange in the seams between dark-red plates of crust; the plates either side of one
-    seam drift apart as it opens and glows white-gold; the margin incandescent against the wall."""
-    lx, ly, lw, lh = L['lake']
+def lake_seeds(L, P):
+    """The plates as they drift: those left of the story's seam move left, those right of it right, as it opens."""
     key = id(L)
     if key not in _CRUST:
-        _CRUST[key] = crust_rows(L)
+        _CRUST[key] = crust_seeds(L)
+    lx, ly = L['lake'][0], L['lake'][1]
+    ccx = lx + L['crack']
+    co = crack_open(P)
+    return [(sx + (-1.0 if sx < ccx else 1.0) * co * smoothstep(1 - abs(sx - ccx) / 9.0), sy)
+            for sx, sy in _CRUST[key]]
+
+
+def lake_px(L, x, y, el, P):
+    """A pixel of the lake: mostly dark crust, black and dark red-brown plates with ragged edges, parted by a connected
+    network of thin glowing seams, brightest where three meet; the seam between the two plates either side of the
+    story's crack widens and glows white-gold as they drift apart; an incandescent rim where it meets the wall."""
+    lx, ly, lw, lh = L['lake']
     sg, co = surge(P), crack_open(P)
-    ccx = int(round(lx + L['crack'] + 0.6 * (y + 0.5 - ly)))         # the seam that opens, leaning a little
-    shift = int(round(1.0 * co))
-    u = x - shift if x > ccx else x + shift if x < ccx else None   # where this pixel's crust was before it moved
-    s = 7.4 + 0.5 * sg
-    if u is not None:
-        for (a, b, crust) in _CRUST[key].get(y, []):
-            if a <= u <= b and crust and not (u == ccx):
-                edge = u in (a, b)
-                s = 1.3 + (1.4 if edge else 0.0) + 1.0 * vnoise(u, y, 1.5, 35) + 0.4 * sg
-                break
+    seeds = lake_seeds(L, P)
+    ccx = lx + L['crack']
+    px, py = x + 0.5, y + 0.5
+    # ragged plate edges: the distance is taken from a point nudged by fine noise
+    qx = px + 0.9 * (vnoise(x, y, 1.3, 36) - 0.5)
+    ds = sorted((math.hypot(qx - sx, (py - sy) * 2.0), sx) for sx, sy in seeds)
+    gap = ds[1][0] - ds[0][0]
+    tri = ds[2][0] - ds[0][0]
+    story = (ds[0][1] - ccx) * (ds[1][1] - ccx) < 0 and abs(px - ccx) < 4.0     # the seam across the crack line
+    width = 0.75 + (1.5 * co if story else 0.0)
+    if gap < width:
+        t = 1 - gap / width
+        w = 0.35 + 0.65 * smoothstep((vnoise(x * 0.8, y * 1.5, 2.2, 37) - 0.3) / 0.4)   # seams glow unevenly
+        s = 4.0 + (2.6 + 1.6 * t) * w + 1.6 * smoothstep((1.8 - tri) / 1.2) + 0.5 * sg
+        if story:
+            s += 2.2 * co
     else:
-        s = 7.6 + 1.0 * sg
-    if abs(x + 0.5 - (ccx + 0.5)) <= shift + 0.5 and u is None or (u is not None and abs(x - ccx) <= shift):
-        s = max(s, 7.6 + 2.0 * co + 0.5 * sg)                     # the open seam
+        n = vnoise(x, y * 2, 1.4, 35)
+        s = 0.6 + 1.6 * n + 0.8 * smoothstep((width + 0.9 - gap) / 0.9) + 0.3 * sg   # dark plates, warmer at edges
     c = shade('hi_kilauea_lava', max(0.0, min(10.0, round(s * 2) / 2)))
-    if el > 0.72:
-        c = mix(c, shade('hi_kilauea_lava', 8.4 + 0.8 * sg), 0.85 * smoothstep((el - 0.72) / 0.22))
+    if el > 0.8:                                                 # the incandescent rim, 1-2 px
+        c = mix(c, shade('hi_kilauea_lava', 8.0 + 0.8 * sg), 0.9 * smoothstep((el - 0.8) / 0.12))
     return c
 
 
@@ -342,17 +338,20 @@ def pit(f, L, P, art):
                 # the far inner wall, facing us, lit from the lake below it
                 below = min(1.0, (math.sqrt(el) - 1.0) / max(0.3, math.sqrt(e and el / e) - 1.0))   # 0 at the lake, 1 at the rim
                 streak = vnoise(x * 1.0, y * 0.3, 1.3, 33) - 0.5
-                s = 9.4 - 7.6 * below ** 0.7 + 1.4 * streak + 0.8 * sg * (1 - below)
-                f[(x, y)] = shade('hi_kilauea_lava', round(max(0.5, min(9.0, s)) * 2) / 2)
+                s = 7.0 - 7.0 * below ** 0.55 + 1.2 * streak + 0.8 * sg * (1 - below)
+                c = shade('hi_kilauea_lava', round(max(1.6, min(8.0, s)) * 2) / 2)
+                if below > 0.55 and (x, y) in f:                  # the wall's top melts into the floor at the rim
+                    c = mix(c, f[(x, y)], round(0.6 * smoothstep((below - 0.55) / 0.45) * 4) / 4)
+                f[(x, y)] = c
             else:
                 # the near lip, seen edge-on: dark, warmer where it meets the lake
-                f[(x, y)] = shade('hi_kilauea_wall', 1.0)
+                f[(x, y)] = mix(f.get((x, y), shade('hi_kilauea_wall', 2.4)), shade('hi_kilauea_wall', 1.6), 0.6)
         # the far rim's edge, a thin rose line where the floor breaks off
     for x in range(int(cx - hw), int(cx + hw) + 1):
         u = (x + 0.5 - cx) / hw
         if abs(u) < 1:
             y = int(round(cy - hh * math.sqrt(1 - u * u) - 0.2))
-            f[(x, y)] = mix(f.get((x, y), '#000000'), shade('hi_kilauea_wall', 0.5), 0.6)
+            f[(x, y)] = mix(f.get((x, y), '#000000'), shade('hi_kilauea_wall', 1.8), 0.35)
 
 
 # ---- spatter at the lake's edge
