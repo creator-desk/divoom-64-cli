@@ -14,9 +14,9 @@ arching right across the canyon from wall to wall, red outermost, soft, and fain
 
 The loop, 48 frames at 200 ms (9.6 s), is told in 32 poses on the shared three-frame beat (`pose`): of every three
 frames two may change and the third holds. Frame 0: the rainbow at its brightest and a white-tailed tropicbird,
-small and far out in the canyon, gliding right across its near side, its two thin streamers trailing. It glides on, banks into a slow
-turn away from us, crosses back along the far wall, banks again and comes round to where it began, its streamers
-following the curve. A small cloud gathers at the left, drifts along the canyon, its shadow sliding across the red wall, and thins away
+small and far out in the canyon, gliding right, its two thin streamers trailing. It glides on along a long, flat
+line, now and then lifting its wings into a soft V, banks at the right end, turns and glides back left a few rows
+higher, banks again at the left end and comes round to where it began. A small cloud gathers at the left, drifts along the canyon, its shadow sliding across the red wall, and thins away
 before it reaches the waterfall. Midway
 through, the light softens from left to right as the sun dims behind thin cloud, and the rainbow fades with it, then
 strengthens again as the light returns. The waterfall's thread shimmers slowly down.
@@ -28,9 +28,10 @@ lie the canyon's lava layers (`stratum`): level bands of red, maroon and ochre e
 little over each spur, and the green: patches on the far wall's crests and ledges, forest in its gullies and toward
 every wall's foot. The land is painted once as ramp steps; the light, the cloud's shadow and the cast shadow take
 steps off it. The rainbow is a soft band of hue laid
-over everything with a strength that falls on bright ground. The tropicbird (`bird`) is a small sprite, slim
-wings in a shallow M with a black bar at each tip and a tiny bill, banked into each turn by shifting its columns;
-its streamers are two 1 px lines laid back along its own past path.
+over everything with a strength that falls on bright ground. The tropicbird (`bird`) is one of three hand-drawn
+sprites seen from slightly below and the side (wings level in a shallow M, tilted in a bank, raised in a soft V),
+mirrored for flying left and never rotated; its streamers are two 1 px lines trailing nearly level behind it,
+parting toward their ends and sagging gently.
 
 The face. The clock and the date sit on the still sky. The canyon's far rim lies at row 29, the rainbow arcs over
 the canyon below it, and the near walls rise only in the side columns; the bird, the cloud and the light all move
@@ -121,7 +122,7 @@ ART = dict(
     floor=(50, 64), stream=(34, 51, 1.6),
     cast=(0, 31, 1.2), fall=dict(x=50, top=26, bottom=36),
     bow=(35, 54, 45.0, 6.0), clouds=[(9, 6, 1.0, 1), (56, 4, 0.8, 2)], drift=dict(row=29, size=1.1, x0=-4, x1=40),
-    path=dict(cx=29, cy=41, rx=14, ry=5.5), sky=SKY_ART)
+    path=dict(cx=27, cy=40, rx=14, ry=1.8), sky=SKY_ART)
 
 FACE = dict(
     walls=[dict(name='far', crest=[(-4, 29.4), (5, 29.0), (13, 29.6), (21, 28.8), (29, 29.4), (37, 28.7),
@@ -140,7 +141,7 @@ FACE = dict(
     floor=(54, 64), stream=(33, 55, 1.4),
     cast=(0, 37, 1.2), fall=dict(x=48, top=39, bottom=46),
     bow=(32, 70.5, 42.0, 5.0), clouds=[(3, 9, 0.7, 1), (61, 6, 0.6, 2)], drift=dict(row=35, size=0.85, x0=-2, x1=38),
-    path=dict(cx=30, cy=47, rx=12, ry=4.5, big=False), sky=SKY_FACE)
+    path=dict(cx=30, cy=47, rx=12, ry=1.6, big=False), sky=SKY_FACE)
 
 
 # ---- the walls
@@ -452,77 +453,83 @@ def waterfall(f, L, t):
 # ---- the tropicbird
 
 def path(L, P):
-    """The bird's place on its slow oval through the canyon at pose P (fractional): right along the near side, a
-    banked turn away from us, left along the far side, a banked turn back toward us."""
+    """The bird's place at pose P (fractional) on a long, flat, slow loop across the canyon: right along a lower line,
+    a turn at the right end, left along a line a few rows higher, a turn at the left end. Returns (x, y, phase)."""
     O = L['path']
-    th = math.radians(-115 + 360 * P / POSES)
-    return O['cx'] + O['rx'] * math.cos(th), O['cy'] - O['ry'] * math.sin(th), th
+    ph = 2 * math.pi * P / POSES
+    return O['cx'] + O['rx'] * math.sin(ph), O['cy'] + O['ry'] * math.cos(ph), ph
 
 
-def heading(L, P):
-    O = L['path']
-    _, _, th = path(L, P)
-    dx, dy = -O['rx'] * math.sin(th), -O['ry'] * math.cos(th)
-    n = math.hypot(dx, dy)
-    return dx / n, dy / n
-
-
-BIRD = [".KWW.WWK.",
-        "K...W...K",
-        "....W...."]
-BIRD_SMALL = [".KW.WK.",
-              "K..W..K",
-              "...W..."]
+# Three fixed poses of a small tropicbird seen from slightly below and the side, flying right: wings level in a
+# shallow M, wings tilted as it banks, wings raised in a soft V. White, a black bar at each wingtip, a 2 px white
+# body hanging under the wings and a yellow-orange bill at its front. Mirrored for flying left; never rotated.
+SPRITES = {
+    True: {'level': [".KWW.WWK.",
+                     "K...W...K",
+                     "....WWY.."],
+           'bank': [".KWW.....",
+                    "K...W.WK.",
+                    "....WWY.K"],
+           'raised': ["K.......K",
+                      ".KW...WK.",
+                      "...W.W...",
+                      "....WWY.."]},
+    False: {'level': [".KW.WK.",
+                      "K..W..K",
+                      "...WWY."],
+            'bank': ["KKW....",
+                     "...W.WK",
+                     "...WWY."],
+            'raised': ["K.....K",
+                       ".W...W.",
+                       "..W.W..",
+                       "...WWY."]}}
 BIRD_COL = {'W': '#FFFFFF', 'K': '#1C1A30', 'Y': '#FFA830', 'S': '#EEF0FA'}
+RAISED = {2, 3, 4, 18, 19, 20}                                       # poses gliding with wings in a soft V
 
 
 def bird(L, P):
-    """The tropicbird at pose P: {(x, y): colour}. A small white bird far out in the canyon, seen from behind or before
-    as it glides: slim pointed wings in a shallow M, white with one black bar at each tip, a small white body and a
-    tiny yellow-orange bill toward where it is going; two very thin streamers, a pixel wide and longer than its
-    wings are wide, laid back along the path it has just flown, so they curve with each turn. Into each turn it banks:
-    the inner wing dips and the outer one rises."""
-    x, y, th = path(L, P)
+    """The tropicbird at pose P: {(x, y): colour}. It flies right along the lower line and left along the upper one,
+    in level glide with now and then its wings raised, and banks for a few poses at each end before it turns. Its two
+    streamers, a pixel wide, trail level behind the body, part by a pixel toward their ends and sag gently; in a turn
+    they lean up to 2 px toward it."""
+    x, y, ph = path(L, P)
     x, y = int(round(x)), int(round(y))
-    hx, hy = heading(L, P)
     big = L['path'].get('big', True)
-    rows = BIRD if big else BIRD_SMALL
-    c0 = len(rows[0]) // 2
-    bank = 1.1 * math.cos(th)                                         # + : the left wing dips
+    right = math.cos(ph) > 0
+    turning = abs(math.cos(ph)) < 0.4
+    kind = 'bank' if turning else 'raised' if int(round(P)) % POSES in RAISED else 'level'
+    rows = SPRITES[big][kind]
+    if not right:
+        rows = [r[::-1] for r in rows]
+    # the bill sits at (x + 1, y) when flying right, (x - 1, y) when flying left
+    by, bx = next((r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == 'Y')
+    ax, ay = x + (1 if right else -1) - bx, y - by
     out = {}
     for r, row in enumerate(rows):
         for c, ch in enumerate(row):
             if ch != '.':
-                dy = int(round(bank * (c0 - c) / c0 * 1.2))
-                out[(x + c - c0, y + r - 1 + dy)] = BIRD_COL[ch]
-    # the bill, toward where it is going
-    if abs(hx) > 0.4:
-        out[(x + (1 if hx > 0 else -1), y + 1)] = BIRD_COL['Y']
-    elif hy > 0:
-        out[(x, y + 2)] = BIRD_COL['Y']
-    # the streamers: from under the body back along the path just flown, one line that parts into two
-    length = 8.0 if big else 6.5
-    X0, Y0, _ = path(L, P)
-    nx, ny = -hy, hx
-    d, prev, i, want = 0.0, (X0, Y0), 1, 1.0
-    while want <= length and i < 400:
-        px, py, _ = path(L, P - i * 0.02)
-        d += math.hypot(px - prev[0], py - prev[1])
-        prev = (px, py)
-        i += 1
-        if d < want:
-            continue
-        spread = min(1.0, max(0.0, (want - 2.0) / (length - 2.0) * 1.2))
-        for sgn in ((0,) if spread < 0.5 else (-1, 1)):
-            # seen from above the streamers hang a little below the bird whichever way it flies, so they never
-            # rise over its wings: the path's sideways curve is kept, its height folded downward
-            ddy = 0.35 * abs(py - Y0) + 0.3 * want
-            lean = -0.6 * want * (1 - abs(hx)) * (1 if math.cos(th) > 0 else -1)   # in a turn they sweep out
-            q = (int(round(x + px - X0 + lean + sgn * spread * nx)),
-                 int(round(y + 1.5 + ddy + sgn * spread * abs(ny))))
-            if q not in out:
-                out[q] = BIRD_COL['S']
-        want += 1.0
+                out[(ax + c, ay + r)] = BIRD_COL[ch]
+    # the streamers, from just behind the body's tail
+    back = -1 if right else 1
+    tx = x + back * 2
+    length = 8 if big else 6
+    # in a turn, toward the line it is turning onto: up at the right end, down at the left end
+    lean = 0.0
+    if turning:
+        lean = -1.3 if math.sin(ph) > 0 else 1.3
+        lean *= 1 - abs(math.cos(ph)) / 0.4
+    for d in range(length):
+        u = d / max(1, length - 1)
+        sag = 0.2 * d + 0.9 * u * u
+        yy = y + sag + lean * u * u
+        q = (tx + back * d, int(round(yy)))
+        if q not in out:
+            out[q] = BIRD_COL['S']
+        if u > 0.45:                                                  # the second streamer parts below the first
+            q2 = (tx + back * d, int(round(yy)) + 1 + (1 if u > 0.8 else 0))
+            if q2 not in out:
+                out[q2] = BIRD_COL['S']
     return out
 
 
