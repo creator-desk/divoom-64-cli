@@ -219,7 +219,7 @@ def poly_mask(pts):
 def spacing(y):
     """The pack's sheets' usual width and depth in pixels at row y: small and flat far off, broad near us."""
     d = max(0.0, (y - HORIZON) / (N - HORIZON))
-    return 6.0 + 22.0 * d, 1.2 + 7.0 * d ** 1.1
+    return 11.0 + 18.0 * d, 1.5 + 7.0 * d ** 1.1
 
 
 # the sheets the seals lie on, hand-placed: name, polygon (level near edge, ends broken off at a slant, a far edge of
@@ -256,13 +256,15 @@ def _field():
             x += wx * rnd.uniform(0.75, 1.3)
         y += wy * 0.9
     S = np.array(seeds)
-    wet = [any(x0 <= sx <= x1 and y0 <= sy <= y1 for x0, y0, x1, y1 in OPEN) or rnd.random() < 0.04
+    wet = [any(x0 <= sx <= x1 and y0 <= sy <= y1 for x0, y0, x1, y1 in OPEN) or (sy > CALM_ROW and rnd.random() < 0.04)
            for sx, sy in seeds]
 
     def lead(i, j):
+        # far off the sheets mostly touch, so the far field stays calm; near us more of them part
         i, j = int(min(i, j)), int(max(i, j))
         r = random.Random(i * 7919 + j * 104729)
-        return 0.0 if r.random() < 0.55 else r.uniform(0.06, 0.28)
+        far = max(S[i, 1], S[j, 1]) < CALM_ROW
+        return 0.0 if r.random() < (0.92 if far else 0.55) else r.uniform(0.06, 0.28)
 
     cell = -np.ones((N, N), int)
     water = np.zeros((N, N), bool)
@@ -278,6 +280,12 @@ def _field():
             w = 0.12 if wet[j] else lead(i, j)
             cell[y, x] = i
             water[y, x] = wet[i] or gap < w * 0.5
+    for pts in LEADS:                    # a few long dark leads across the far field
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            for x in range(int(ax), int(bx) + 1):
+                y = int(round(ay + (by - ay) * (x - ax) / max(1, bx - ax)))
+                if 0 <= x < N and HORIZON < y < N:
+                    water[y, x] = True
     for x0, y0, x1, y1 in DRY:            # stray leads closed up: each pixel joins the sheet beside it
         for y in range(y0, y1 + 1):
             for x in range(x0, x1 + 1):
@@ -301,10 +309,14 @@ def _field():
                 if q not in m and 0 <= q[0] < N and HORIZON < q[1] < N:
                     water[q[1], q[0]] = True
     cell[water] = -1
-    return cell, water
+    return cell, water, len(seeds)
 
 
-CELL, WATER = _field()
+CALM_ROW = 47          # above this row (beyond the near floes) the field is kept calm: few leads, no seams
+# long leads across the far field, as polylines (x, y), left to right
+LEADS = [[(-1, 33.0), (14, 33.6), (30, 34.6)], [(36, 33.4), (52, 32.8), (64, 33.2)],
+         [(-1, 37.4), (9, 36.8), (20, 37.6)], [(40, 36.6), (56, 37.4), (64, 36.8)]]
+CELL, WATER, NSEEDS = _field()
 
 
 def ice_colour(x, y):
@@ -314,13 +326,19 @@ def ice_colour(x, y):
     depth = (y - HORIZON) / (N - HORIZON)
     thick = 1 if y < 46 else 2
     below = [y + t < N and WATER[y + t, x] for t in range(1, thick + 1)]
-    far = y - 1 <= HORIZON or CELL[y - 1, x] != i
-    seam = y + 1 < N and not WATER[y + 1, x] and CELL[y + 1, x] != i
-    tone = random.Random(int(i)).uniform(-0.8, 0.8)
+    calm = i < NSEEDS and y < CALM_ROW            # the far field: no edge where two sheets touch, a softer tone
+    if calm:
+        far = y - 1 <= HORIZON or WATER[y - 1, x]
+        seam = False
+        tone = random.Random(int(i)).uniform(-0.35, 0.35)
+    else:
+        far = y - 1 <= HORIZON or CELL[y - 1, x] != i
+        seam = y + 1 < N and not WATER[y + 1, x] and CELL[y + 1, x] != i
+        tone = random.Random(int(i)).uniform(-0.8, 0.8)
     if below[0] or (thick == 2 and below[1] and not far):
         c = ramp('qc_harp_ice', 2.0 if below[0] else 2.8)
     elif far:
-        c = mix(ramp('qc_harp_ice', 8.8 + 0.3 * tone), ramp('qc_river', 9.4), 0.3)
+        c = mix(ramp('qc_harp_ice', (7.8 if calm else 8.8) + 0.3 * tone), ramp('qc_river', 9.4), 0.3)
     else:
         st = 6.3 + 0.5 * tone + 0.8 * vnoise(x * 0.5, y * 1.8, 3.0, 31) - 0.6 * depth
         c = ramp('qc_harp_ice', st - (0.5 if seam else 0.0))
@@ -402,54 +420,56 @@ DRIFTERS = [
 
 # ---- the seals: fixed hand-drawn sprites, mirrored for direction
 
-# adults, facing left: K the dark head, k the muzzle's tip, H the harp mark running back and down the flank, G the
-# silver coat, g its shade low on the body, L the dusk light along the back, F the hind flippers. The head is raised a
-# little off the ice and the body tapers to the tail, so it reads as a seal and not a log. Each pose its own drawing.
+# adults, facing left: K the dark head, k the short muzzle, H the harp mark running back and down the flank, G the
+# silver coat, g its shade low on the body, L the dusk light along the back, f the fore flipper under the chest, F the
+# hind flippers in a small fork at the tail. A teardrop, thickest at the shoulders, the head lifted a row. Each
+# pose its own drawing.
 ADULT = {
     'rest': [
         '.KK.........',
-        'KKKGL.......',
-        'kKKGGHLLL...',
-        '..gGGGHHGLLF',
-        '...gggggHgFF',
+        'kKKGLL......',
+        '..GGGHLLL...',
+        '..GGGGHHGgF.',
+        '..gfggggg.FF',
     ],
     'hump': [                          # hitching forward: the middle of the back humped up a row, the belly
-        '.KK...LLL...',                # still on the ice
-        'KKKGLLGGHL..',
-        'kKKGGGGGGHLF',
-        '..gggggggHFF',
+        '.KK...LL....',                # still on the ice
+        'kKKGLLGGL...',
+        '..GGGGHHGL..',
+        '..GGGGGGHgF.',
+        '..gfggggg.FF',
     ],
     'raise': [                         # the head lifted high to look round
         'KK..........',
-        'KKK.........',
-        'kKGL........',
-        '..GGHLLL....',
-        '..gGGGHHGLLF',
-        '...gggggHgFF',
+        'kKG.........',
+        '..GGLL......',
+        '..GGGHLLL...',
+        '..GGGGHHGgF.',
+        '..gfggggg.FF',
     ],
 }
 ADULT_SMALL = {
     'rest': [
         '.KK.......',
-        'KKKGL.....',
-        'kKGGHLLL..',
-        '..gGGHHGLF',
-        '...ggggHFF',
+        'kKKGLL....',
+        '..GGHLL...',
+        '..GGGHHgF.',
+        '..gfggg.FF',
     ],
 }
-# pups, facing left: P the white coat, p its lilac shade, q a flipper, n a dim nose. No eye.
+# pups, facing left: a plump white teardrop, P its white coat, C the creamy back, p the lilac shade, n a tiny dark
+# nose at the head's tip (no eyes), q the hind flippers in a small V.
 PUP = {
-    'curl': [                          # lying with its chin on the ice, plump back humped behind the head,
-        '...PPP.',                     # a fold of shade behind the head
-        '.PPPPPP',
-        'nPPpPPq',
-        '.ppppp.',
+    'curl': [                          # lying side-on, the head end rounded and a little raised
+        '.PCC..q',
+        'nPPCCP.',
+        '.ppppPq',
     ],
     'roll': [                          # rolling over: rounder, a fore flipper up
-        '...q...',
-        '.PPPP..',
-        'nPPPPPq',
-        '.ppppp.',
+        '..q....',
+        '.PCCC.q',
+        'nPPPPP.',
+        '.ppppPq',
     ],
     'back': [                          # rolled onto its back and stretched long, a fore flipper raised
         '...q....',
@@ -459,8 +479,8 @@ PUP = {
 }
 PUP_SMALL = {
     'curl': [
-        '..PP.',
-        'nPpPP',
+        '.PC.q',
+        'nPPC.',
         '.pppq',
     ],
 }
@@ -468,15 +488,15 @@ PUP_SMALL = {
 
 def seal_legend(lit=0.0):
     return {
-        'K': ramp('qc_harp_seal', 0.9), 'k': ramp('qc_harp_seal', 2.2), 'H': ramp('qc_harp_seal', 0.6),
-        'G': ramp('qc_harp_seal', 6.4 + lit), 'g': ramp('qc_harp_seal', 5.0 + lit),
-        'L': ramp('qc_harp_seal', 8.8 + lit), 'B': ramp('qc_harp_seal', 4.4 + lit), 'F': ramp('qc_harp_seal', 3.8),
+        'K': ramp('qc_harp_seal', 0.5), 'k': ramp('qc_harp_seal', 1.6), 'H': ramp('qc_harp_seal', 1.0),
+        'G': ramp('qc_harp_seal', 7.6 + lit), 'g': ramp('qc_harp_seal', 6.0 + lit),
+        'L': ramp('qc_harp_seal', 9.4 + lit), 'f': ramp('qc_harp_seal', 1.8), 'F': ramp('qc_harp_seal', 3.0),
     }
 
 
 def pup_legend():
-    return {'P': ramp('qc_harp_pup', 9.2), 'p': ramp('qc_harp_pup', 6.0), 'q': ramp('qc_harp_pup', 6.8),
-            'n': ramp('qc_harp_pup', 3.6)}
+    return {'P': ramp('qc_harp_pup', 9.4), 'C': mix(ramp('qc_harp_pup', 9.6), '#FFE6C4', 0.45),
+            'p': ramp('qc_harp_pup', 6.0), 'q': ramp('qc_harp_pup', 4.4), 'n': ramp('qc_harp_seal', 1.0)}
 
 
 def mirror(rows):
@@ -656,7 +676,7 @@ def frame(k, art):
     drifters(im, b)
     # the middle sheets' seals
     lay(im, ADULT_SMALL['rest'], 2, 40, seal_legend(), flip=True)
-    lay(im, PUP[pup2_pose(b)], 13, 41 if pup2_pose(b) == 'back' else 40, pup_legend())
+    lay(im, PUP[pup2_pose(b)], 13, 40 if pup2_pose(b) == 'roll' else 41, pup_legend())
     lay(im, ADULT_SMALL['rest'], 46, 40, seal_legend())
     lay(im, PUP_SMALL['curl'], 57, 42, pup_legend())
     # the diver
@@ -682,7 +702,7 @@ def frame(k, art):
         lay(im, ADULT['raise'], 41, 49, seal_legend(0.3))
     else:
         lay(im, ADULT['rest'], 41, 50, seal_legend(0.3))
-    lay(im, PUP['curl'], 54, 51, pup_legend())
+    lay(im, PUP['curl'], 55, 52, pup_legend())
     splash(im, b)
     gulls(im, b, art)
     return im
