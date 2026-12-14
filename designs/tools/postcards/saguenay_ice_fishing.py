@@ -414,16 +414,16 @@ HUTS = [
     dict(x=36, foot=35, w=3, h=2, roof=1, kind='long', colour='blue', window=1, door=None, pipe=2),
     dict(x=26, foot=37, w=4, h=2, roof=2, kind='gable', colour='yellow', window='s', door=None, pipe=0),
     dict(x=40, foot=38, w=4, h=3, roof=1, kind='long', colour='red', window=2, door=None, pipe=0),
-    dict(x=21, foot=40, w=5, h=3, roof=2, kind='long', colour='turq', window=1, door=None, pipe=3),
+    dict(x=21, foot=40, w=5, h=3, roof=2, kind='long', colour='turq', window=2, door=None, pipe=3),
     dict(x=45, foot=42, w=5, h=3, roof=2, kind='gable', colour='lime', window='s', door=None, pipe=1),
     # middle
-    dict(x=14, foot=46, w=7, h=4, roof=2, kind='long', colour='orange', window=4, door=1, pipe=5),
+    dict(x=14, foot=46, w=7, h=4, roof=2, kind='long', colour='orange', window=3, door=1, pipe=5),
     dict(x=39, foot=47, w=6, h=4, roof=3, kind='gable', colour='yellow', window='s', door=2, pipe=1),
-    dict(x=50, foot=51, w=7, h=4, roof=2, kind='long', colour='blue', window=1, door=4, pipe=1),
+    dict(x=50, foot=51, w=7, h=4, roof=2, kind='long', colour='blue', window=3, door=5, pipe=1),
     # near
     dict(x=3, foot=57, w=10, h=6, roof=4, kind='gable', colour='red', window='s', door=6, pipe=2),
     dict(x=24, foot=56, w=8, h=6, roof=3, kind='gable', colour='turq', window='s', door=1, pipe=5),
-    dict(x=46, foot=61, w=11, h=5, roof=3, kind='long', colour='lime', window=2, door=6, pipe=9),
+    dict(x=46, foot=61, w=11, h=5, roof=3, kind='long', colour='lime', window=5, door=8, pipe=9),
 ]
 HUT_A, HUT_B = 9, 10     # the dog's home, and the hut it visits
 
@@ -445,12 +445,11 @@ def hut_cells(spec):
     for y in range(top, foot + 1):
         for x in range(x0, x0 + w):
             out[(x, y)] = 'front'
-    # the side wall: n columns beyond the front's edge, its top and foot closing in one row each 3 columns
+    # the side wall: n columns beyond the front's edge, a plain rectangle (a wall that narrows reads as a fish's tail)
     ex = x0 + w if side > 0 else x0 - 1
     for i in range(n):
         x = ex + side * i
-        shrink = (i + 1) // 3
-        for y in range(top + shrink, foot + 1 - (1 if i >= 1 else 0)):
+        for y in range(top, foot + 1):
             out[(x, y)] = 'side'
     if spec['kind'] == 'gable':
         # the gable: a triangle on the front; the roof's snow along its rakes, thick on the lit side
@@ -469,12 +468,10 @@ def hut_cells(spec):
                         out[(x, y)] = 'roof'
         for x in (x0 - 1, x0 + w):
             out[(x, top)] = 'eave'
-        # the roof over the side, a band of snow from the rake receding
+        # the roof over the side: the snowy slope from the ridge back to the eave, square, with no notch
         for i in range(n):
             x = ex + side * i
-            shrink = (i + 1) // 3
-            ry = top - rf + int(round((rf) * (i + 1) / (n + 1))) + shrink
-            for y in range(max(top - rf, ry - 1), top + shrink):
+            for y in range(top - rf, top):
                 out[(x, y)] = 'roofside'
     else:
         # a long side under a roof slope: the slope's snow above the wall, a dark eave line under it
@@ -484,13 +481,15 @@ def hut_cells(spec):
                 out[(x, y)] = 'roof'
         for x in range(x0 - 1, x0 + w + 1):
             out[(x, top - 1)] = 'eave'
-        # the end wall on the side, under the roof's snowy end: square-shouldered, never a point
+        # the end wall on the side: the rectangle of the side wall with a small gable on top, peaked in its middle,
+        # under the roof's snowy end; square shoulders, never a wedge narrowing to a point
+        m = (n - 1) / 2
         for i in range(n):
             x = ex + side * i
-            cap = top - rf + (i + 1) // 2
-            out[(x, cap)] = 'roof'
-            for y in range(cap + 1, top):
+            g = max(0, rf - 1 - int(round(abs(i - m))))
+            for y in range(top - g, top):
                 out[(x, y)] = 'gable'
+            out[(x, top - g - 1)] = 'roof'
     # the stovepipe
     px = x0 + spec['pipe']
     roof_top = min(y for (x, y), p in out.items() if x == px) if any(x == px for (x, y) in out) else top
