@@ -1,39 +1,44 @@
 """ice-canoe-race: Ice Canoe Race, a design of the Québec series.
 
 The picture. Dusk on the St. Lawrence below the old city of Québec. The river fills the lower part of the panel: a
-patchwork of flat ice floes of many sizes, cream and pink where the sky lights them and lilac where they lie in shade,
-each showing a blue edge of thickness above the water, with channels and leads of open water between them, deep blue
-near us with level streaks of rose, and a strip of gold under the far shore where it mirrors the sky. Behind, the old
-city stands on its cliff: old stone houses with steep snowy roofs, chimneys and warm windows, a grand château of our
-own with steep green copper roofs and a tall tower (no spires, no crosses, no name), the long wall along the cliff's
-edge, the dusky cliff itself, and the lower town's small houses and lamps along its foot. The sky runs from deep blue
-overhead through violet and rose to gold behind the roofs.
+patchwork of broken sheet ice in floes of many sizes, angular with straight broken edges, white to pale blue on top
+with only a light glaze of rose from the sky, lilac in shade, a bright rim where the dusk catches the far edge, and a
+dark blue side face above the water, with channels and leads of open water between them, deep blue near us with level
+streaks of rose, and a strip of gold under the far shore where it mirrors the sky. Behind, the old city stands on its
+cliff: old stone houses with steep snowy roofs, chimneys and warm windows, a grand château of our own with steep green
+copper roofs and a tall tower (no spires, no crosses, no name), the long wall along the cliff's edge, the dusky cliff
+itself, and the lower town's small houses and lamps along its foot. The sky runs from deep blue overhead through
+violet and rose to gold behind the roofs.
 
-Something alive. Two racing canoes, long and slim, one orange-red and one teal, each with a crew of five tiny figures
-in bright modern race suits and helmets. Two gulls circle over the cliff.
+Something alive. Two racing canoes, long and slim, each with one team of five tiny figures in grey helmets: a
+red-orange crew in a cobalt canoe near us, a teal crew in an orange-red canoe further out. Two gulls circle over the
+cliff.
 
 The story, once a loop (48 frames at 200 ms), told in 32 poses on the shared three-frame beat (`beat`): of every three
 frames two may change and the third holds, so every figure moves in clean sprite steps and no pixel can go on, off and
-on again in under 0.6 s. Frame 0: the near crew, out of their red canoe, haul its bow up onto a big floe, its stern
-still in the water, while the teal canoe is paddled along a channel further out. The near crew run the canoe across
-the floe until its bow juts out over the water at the far edge; the whole canoe drops into the water with a splash
-that grows, holds and sinks ahead of the bow; they jump in and paddle off to the right, three paddles on our side
-stroking together. The teal crew reach the far floe, climb out and run their canoe over it. Both crews race out of the
-picture, the river lies quiet for a moment, and both canoes are paddled in again from the left (the next heat), the
-red one up to the big floe as the loop joins. The far floes drift slowly downstream, the windows glow steadily and the
-gulls circle.
+on again in under 0.6 s. Frame 0: the near crew, out of their cobalt canoe, haul its bow up onto a big floe, its stern
+still in the water, while the far canoe is paddled along a channel further out. The near crew run the canoe across the
+floe until its bow juts out over the water at the far edge; the whole canoe drops into the water with a splash that
+grows, holds and sinks ahead of the bow; they jump in and paddle off to the right, three paddles on our side stroking
+together. The teal crew reach the far floe, climb out and run their canoe over it. Both crews race out of the picture,
+the river lies quiet for a moment, and both canoes are paddled in again from the left (the next heat), the cobalt one
+up to the big floe as the loop joins. The far floes drift slowly downstream, the windows glow steadily and the gulls
+circle.
 
-How it is drawn. The floes are sampled four by four in each pixel: the still ones are cells of a flattened Voronoi
-pattern with gaps of water between them and a third of the cells left open, the far ones flat angular slivers that
-drift by fractions of a pixel without popping, and the big and far floes are drawn by hand. Each floe has a lit rim
-along its far edge and a blue side one or two rows deep above the water. A canoe is drawn column by column: each
-column sits on the ice or in the water, so the bow rides up onto the floe in two steps and the canoe drops into the
-water whole, never rotated. Every figure is a fixed hand-drawn sprite two pixels wide in every row; the crews have no
-legs showing, so they never read as one many-legged creature.
+How it is drawn. The still floes are cells of a flattened Voronoi pattern with gaps of water between them and a third
+of the cells left open, snapped to whole pixels so their broken edges stay crisp; the far ones are flat angular
+slivers sampled four by four a pixel, so they drift by fractions of a pixel without popping; the big and far floes are
+drawn by hand, the big one with pressure ridges and cracks across it. Each floe has a lit rim along its far edge and a
+blue side one or two rows deep above the water. A canoe is drawn column by column: each column sits on the ice or in
+the water, so the bow rides up onto the floe in two steps and the canoe drops into the water whole, never rotated.
+Every figure is a fixed hand-drawn sprite. Paddlers sit with a helmet, a face, shoulders and a torso leaning forward,
+three of them stroking on our side. Out on the ice the crew run just beyond the hull, bent forward, an arm reaching to
+the gunwale and their legs striding on the ice, each with the white ice between them, so they read as five people
+running rather than one many-legged creature.
 
-The face. The clock and the date sit on the still deep-blue sky. The château's tower rises in the right-hand column,
-a tall house on the high cliff in the left; between them the roofs stop below row 26, and everything that moves
-stays below row 28 there.
+The face. The clock and the date sit on the still deep-blue sky. The château's tower rises in the right-hand column, a
+tall house on the high cliff in the left; between them the roofs stop below row 26, and everything that moves stays
+below row 28 there.
 
 Ramps: the series' qc_dusk, qc_snow, qc_window, qc_lamp and qc_river (from dufferin_slide.py), and this design's
 qc_canoe_*.
@@ -67,9 +72,12 @@ pk.register_ramps({
     'qc_river': pk.make_ramp(['#2A2C78', '#54469A', '#9A64AA', '#E08CA4', '#FFB894', '#FFDCA8']),
     # open water at dusk: deep blue near us, violet, then rose and gold where it mirrors the sky
     'qc_canoe_water': pk.make_ramp(['#0C1240', '#16205E', '#28307A', '#463E92', '#7C52A0', '#C46E9C', '#FFA88E']),
-    # the red canoe's hull and the teal one's
+    # the canoes' hulls: orange-red, and cobalt
     'qc_canoe_red': pk.make_ramp(['#4A1030', '#901C34', '#D8382E', '#FF6A3C', '#FFB07A']),
-    'qc_canoe_teal': pk.make_ramp(['#082C40', '#0C5866', '#14948E', '#3CCCB4', '#A8F4DC']),
+    'qc_canoe_cobalt': pk.make_ramp(['#0E0E3A', '#182A7A', '#2450C8', '#4C8CF4', '#B4D8FF']),
+    # broken river ice: deep blue sides, pale blue to white tops; and the same in lilac shade
+    'qc_canoe_ice': pk.make_ramp(['#141E5C', '#26388C', '#4C66B4', '#86A0DA', '#BCD0F0', '#E4EEFC', '#FFFFFF']),
+    'qc_canoe_lilac': pk.make_ramp(['#1E1E5E', '#3A3888', '#6662B0', '#9A92D2', '#C6BEE8', '#E6E0F6', '#FFFCFF']),
     # the old city's stone in the dusk, and the cliff under it
     'qc_canoe_stone': pk.make_ramp(['#1A1440', '#2E2252', '#4A3462', '#6E4E74', '#9A7086', '#CCA0A0']),
     'qc_canoe_cliff': pk.make_ramp(['#0C0E36', '#1E1A4C', '#3A2C64', '#5C3E78', '#86568A', '#B87A96', '#E0A4A4']),
@@ -177,9 +185,25 @@ def inside(poly, xs, ys):
 GY, GX = np.meshgrid((np.arange(N * S) + 0.5) / S, (np.arange(N * S) + 0.5) / S, indexing='ij')
 
 # The near floe the red crew run over, drawn by hand, and the far floe the teal crew push over.
-BIG = [(19.5, 47.2), (25.0, 46.0), (33.0, 45.5), (41.0, 46.0), (46.5, 47.2), (48.6, 49.6), (48.0, 53.6),
-       (45.0, 55.8), (37.0, 56.7), (28.0, 56.6), (22.0, 56.0), (18.4, 53.8), (18.0, 50.0)]
-BIG_LEFT, BIG_RIGHT = 18.3, 47.6      # its edges along the red canoe's track
+BIG = [(18.6, 47.8), (23.4, 46.5), (25.8, 47.0), (31.6, 45.4), (37.6, 45.9), (40.2, 45.1), (45.6, 46.6),
+       (48.9, 49.3), (47.7, 51.4), (48.6, 53.4), (46.0, 55.5), (41.2, 56.1), (38.6, 57.0), (30.4, 56.5),
+       (26.8, 57.1), (21.6, 56.1), (17.9, 54.3), (18.7, 52.3), (17.6, 50.5)]
+
+
+def _span(poly, y):
+    """The polygon's left and right edges along row y."""
+    xs = []
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > y) != (y1 > y):
+            xs.append(x0 + (y - y0) * (x1 - x0) / (y1 - y0))
+    return min(xs), max(xs)
+
+
+BIG_LEFT, BIG_RIGHT = _span(BIG, 53.5)   # its edges along the red canoe's track
+# broken sheet ice on the big floe: pressure ridges (a bright crest over a lilac shadow) and cracks (thin blue)
+RIDGES = [[(19.5, 49.6), (22.0, 48.6), (24.5, 48.9), (27.5, 47.6)], [(39.5, 55.6), (42.5, 54.6), (45.5, 54.2)]]
+CRACKS = [[(23.0, 56.0), (26.0, 55.0), (28.0, 55.4), (31.0, 54.6)], [(33.0, 47.0), (35.0, 47.9), (38.0, 47.4)],
+          [(43.0, 47.6), (45.0, 48.8)]]
 FAR_FLOE = [(47.2, 39.8), (52.0, 38.9), (58.0, 39.4), (64.5, 39.0), (64.5, 44.8), (57.0, 45.4), (49.5, 45.0),
             (46.4, 43.0)]
 # open water where the canoes need it: either side of the big floe
@@ -290,7 +314,7 @@ def static_labels(art):
             lab[m] = idx
         tones = {i: (7.3 + 0.9 * random.Random(i).random() if random.Random(i + 500).random() < 0.62
                      else 5.0 + 0.9 * random.Random(i).random()) for i in range(len(seeds))}
-        tones[900], tones[901] = 7.9, 7.2
+        tones[900], tones[901] = 8.0, 7.6
         _STATIC[art] = (lab, tones, dilate(inside(FAR_FLOE, GX, GY), 3))
     return _STATIC[art]
 
@@ -342,9 +366,12 @@ def labels(art, b):
     far = GY < top[col]
     chan = (GY >= top[col]) & (GY < bot[col])
     out = lab.copy()
+    out[chan & (lab != 901)] = -1
+    # the still ice is snapped to whole pixels (each takes its centre sample), so its broken edges stay crisp and
+    # straight; only the drifting far slivers keep sub-pixel edges, so that they glide without popping
+    out = np.repeat(np.repeat(out[S // 2::S, S // 2::S], S, 0), S, 1)
     far &= ~hand
     out[far] = drift_labels(art, b)[far]
-    out[chan & (lab != 901)] = -1
     out[GY < RIVER[art]] = -2
     return out, tones
 
@@ -364,7 +391,10 @@ def river(im, art, b):
     near_edge = floe & (np.roll(lab, -S, 0) == -1)
     snow = np.repeat(np.repeat(np.array([[vnoise(x * 0.45, y * 1.6, 3.0, 31) for x in range(N)] for y in range(N)]),
                                S, 0), S, 1)
-    st = tone + 0.7 * (snow - 0.5) + 1.1 * rim - 0.5 * near_edge
+    st = tone + 0.6 * (snow - 0.5) + 1.6 * rim - 0.6 * near_edge
+    # broken sheet ice: pale blue to white on top, lilac where it lies in shade (lilac floes, and patches of shade)
+    lil = np.clip((7.0 - tone) / 1.2, 0, 1)
+    lil = np.maximum(lil, 0.7 * np.clip((0.45 - snow) / 0.25, 0, 1))
     # the sides: a floe's edge standing above the water, one or two rows deep, blue under lilac
     depth = np.where(GY > 50, 2 * S, S)
     side = np.zeros(lab.shape, bool)
@@ -375,15 +405,28 @@ def river(im, art, b):
         side |= above
     # just under a side, the water mirrors it a little
     glow = ~floe & ~side & (lab == -1) & (np.roll(side, S, 0) | np.roll(side, S // 2, 0))
-    col[glow] = col[glow] * 0.8 + ramp_np('qc_snow', np.full(glow.sum(), 3.0)) * 0.2
-    col[side] = ramp_np('qc_snow', 3.8 - 1.6 * side_k[side])
-    col[floe] = ramp_np('qc_snow', st[floe])
+    col[glow] = col[glow] * 0.8 + ramp_np('qc_canoe_ice', np.full(glow.sum(), 3.0)) * 0.2
+    col[side] = ramp_np('qc_canoe_ice', 3.0 - 1.6 * side_k[side])
+    ice = ramp_np('qc_canoe_ice', st[floe] + 0.3)
+    shade = ramp_np('qc_canoe_lilac', st[floe] + 1.4)
+    top = ice * (1 - lil[floe][:, None]) + shade * lil[floe][:, None]
+    glaze = (0.13 * np.clip((st[floe] - 6.0) / 3.0, 0, 1))[:, None]     # only a light glaze of rose from the sky
+    col[floe] = top * (1 - glaze) + np.array(rgb('#FFC2C6'), float) * glaze
     px = col.reshape(N, S, N, S, 3).mean(axis=(1, 3))
     m = lab.reshape(N, S, N, S).max(axis=(1, 3)) > -2
     for y in range(r0, N):
         for x in range(N):
             if m[y, x]:
                 im[y, x] = px[y, x]
+    for line in RIDGES:
+        for (xa, ya), (xb, yb) in zip(line, line[1:]):
+            for x, y in pk.line(xa, ya, xb, yb):
+                put(im, x, y, ramp('qc_canoe_ice', 10.0))
+                put(im, x, y + 1, ramp('qc_canoe_lilac', 5.2), 0.8)
+    for line in CRACKS:
+        for (xa, ya), (xb, yb) in zip(line, line[1:]):
+            for x, y in pk.line(xa, ya, xb, yb):
+                put(im, x, y, ramp('qc_canoe_ice', 4.6), 0.75)
 
 
 def on_ice(x):
@@ -557,28 +600,31 @@ def city(im, art):
 
 # ---- the canoes and their crews
 
-RED_CREW = [  # helmet, suit, skin
-    ('#FF3C78', '#FFD23C', '#F0BC94'),
-    ('#FFD23C', '#18B4C8', '#A87048'),
-    ('#3CE0C0', '#A048F0', '#E8B08C'),
-    ('#FF8A2C', '#3CC850', '#C8946C'),
-    ('#A048F0', '#FF4C8C', '#F0BC94'),
-]
-TEAL_CREW = [
-    ('#FFD23C', '#FF7A2C', '#E8B08C'),
-    ('#3CE0C0', '#FF3C78', '#A87048'),
-    ('#FF3C78', '#FFE04C', '#F0BC94'),
-    ('#FFD23C', '#8C5CFF', '#C8946C'),
-    ('#A048F0', '#FF5A3C', '#E8B08C'),
-]
+# One team colour a crew (red-orange in the cobalt canoe, teal in the red one), white and grey helmets, skin varied.
+RED_SUIT, RED_DARK = '#FF5A2C', '#A8282C'
+TEAL_SUIT, TEAL_DARK = '#22C8B4', '#0C6E78'
+SKINS = ['#F0BC94', '#A87048', '#E8B08C', '#C8946C', '#8C5A3C']
+HELMET = {'H': '#565E82', 'h': '#A4AACA'}          # grey helmets lit along the top, dark enough for the ice
 PADDLE = '#F2CC92'
+LEGS = '#2A2250'                                    # dark tights, so legs show on the ice and the hull
 
-# Sprites facing right, two pixels wide in every row, the last row just above the gunwale. H helmet, s skin, S suit.
-STAND = [['HH', 'Hs', 'SS', 'SS', 'SS'],               # running beside it, upright
-         ['.HH', '.Hs', 'SS.', 'SS.', 'SS.']]          # shoving, leaning in
-SIT = ['HH', 'Hs', 'SS', 'SS']
-FAR_STAND = [['HH', 'Hs', 'SS', 'SS'], ['.HH', '.Hs', 'SS.', 'SS.']]
-FAR_SIT = ['HH', 'Hs', 'SS']
+# Sprites facing right: (rows, the row index that sits on the gunwale's row g, the column of the figure's x).
+# H, h the helmet, s skin, S suit, a an arm in the suit's shade, L a leg.
+SIT = (['.Hh', '.Ss', 'SSa', 'SS.'], 4, 0)            # paddling: helmet, face, shoulders, a torso leaning forward
+# running on the ice just beyond the hull, bent forward, an arm reaching to the gunwale; legs striding, then passing
+PUSH = [(['..Hh', '..Ss', '.SS.', '.SSa', '.L.a', 'L..L'], 6, 0),
+        (['..Hh', '..Ss', '.SS.', '.SSa', '..La', '..L.'], 6, 0)]
+FAR_SIT = (['Hh', 'SS', 'S.'], 3, 0)
+FAR_PUSH = [(['.Hh', '.Sa', 'L.L'], 3, 0), (['.Hh', '.Sa', '.L.'], 3, 0)]
+
+
+def figure(im, x, g, sprite, suit, dark, skin):
+    rows, at, ox = sprite
+    legend = dict(HELMET, s=skin, S=suit, a=dark, L=LEGS)
+    for j, row in enumerate(rows):
+        for i, ch in enumerate(row):
+            if ch in legend:
+                put(im, x + i - ox, g - at + j, legend[ch])
 
 
 def hull(im, x0, length, deck, ramp_name, on_ice_at, in_water=None):
@@ -614,26 +660,13 @@ def hull(im, x0, length, deck, ramp_name, on_ice_at, in_water=None):
             put(im, x, g + 2, ramp('qc_snow', 3.6), 0.6)
 
 
-def figure(im, x, g, rows, crew_i, crew):
-    helmet, suit, skin = crew[crew_i]
-    legend = {'H': helmet, 's': skin, 'S': suit}
-    h = len(rows)
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            if ch in legend:
-                c = legend[ch]
-                if ch == 'S' and j >= h - 2:
-                    c = mix(c, '#2A2060', 0.2 * (j - h + 3))
-                put(im, x + i, g - h + j, c)
-
-
 def paddle(im, x, g, pose, wet):
     """A paddle on our side of the hull, one clean diagonal from the paddler's hands into the water: reaching
     forward, or swept back at the end of the stroke. The blade stirs a pale ripple where it goes in."""
     if pose == 0:
-        pts, ripple = [(x + 2, g - 2), (x + 2, g - 1), (x + 3, g), (x + 3, g + 1)], (x + 4, wet)
+        pts, ripple = [(x + 3, g - 1), (x + 3, g), (x + 4, g + 1)], (x + 5, wet)
     else:
-        pts, ripple = [(x - 1, g - 2), (x - 1, g - 1), (x - 2, g), (x - 2, g + 1)], (x - 3, wet)
+        pts, ripple = [(x + 2, g - 1), (x + 1, g), (x, g + 1)], (x - 1, wet)
     for p in pts:
         put(im, *p, PADDLE)
     put(im, ripple[0] - 1, wet, ramp('qc_snow', 7.0), 0.55)
@@ -684,20 +717,18 @@ def red_canoe(im, b, art):
     wet = lambda x: deck(x) == 54  # noqa: E731
     if do == 'paddle':
         wake(im, x0, 54, 56, RED_LEN)
-    hull(im, x0, RED_LEN, deck, 'qc_canoe_red', lambda x: not wet(x) and on_ice(x), lambda x: wet(x))
+    hull(im, x0, RED_LEN, deck, 'qc_canoe_cobalt', lambda x: not wet(x) and on_ice(x), lambda x: wet(x))
     stroke = b // 2 % 2          # a paddle stroke a beat, all together
     for i in range(5):
         fx = x0 + 1 + 4 * i
         g = deck(fx + 1)
-        if do == 'paddle':
-            figure(im, fx, g, SIT, i, RED_CREW)
-            if i % 2 == 0:               # they paddle on alternate sides: ours are the first, middle and last
-                paddle(im, fx, g, stroke, 56)
-        elif do == 'jump':
-            figure(im, fx, g, SIT if i % 2 == 0 else STAND[0][2:], i, RED_CREW)
+        out = do in ('push', 'run') and not wet(fx + 1)
+        if out:                      # out on the ice, running bent over beside it
+            figure(im, fx, g, PUSH[(b // 2 + i) % 2], RED_SUIT, RED_DARK, SKINS[i])
         else:
-            pose = STAND[(b // 2 + i) % 2] if do == 'run' else STAND[1]
-            figure(im, fx, g, pose, i, RED_CREW)
+            figure(im, fx, g, SIT, RED_SUIT, RED_DARK, SKINS[i])
+            if do in ('paddle', 'push') and i % 2 == 0:   # alternate sides: ours are the first, middle and last
+                paddle(im, fx, g, stroke, 56)
 
 
 def teal_deck(x):
@@ -711,18 +742,20 @@ def teal_canoe(im, b, art):
     pushing = 10 <= b <= 22
     if not pushing:
         wake(im, x0, teal_deck(x0), CHANNEL, TEAL_LEN)
-    hull(im, x0, TEAL_LEN, teal_deck, 'qc_canoe_teal', far_on_ice)
+    hull(im, x0, TEAL_LEN, teal_deck, 'qc_canoe_red', far_on_ice)
     stroke = (b + 1) // 2 % 2
     for i in range(5):
         fx = x0 + 1 + 3 * i
         g = teal_deck(fx + 1)
         if pushing:
-            figure(im, fx, g, FAR_STAND[(b // 2 + i) % 2], i, TEAL_CREW)
+            figure(im, fx, g, FAR_PUSH[(b // 2 + i) % 2], TEAL_SUIT, TEAL_DARK, SKINS[i])
         else:
-            figure(im, fx, g, FAR_SIT, i, TEAL_CREW)
-            px = fx + 2 if stroke == 0 else fx - 1
-            put(im, px, g, PADDLE)
-            put(im, px, CHANNEL, ramp('qc_snow', 6.0), 0.35)
+            figure(im, fx, g, FAR_SIT, TEAL_SUIT, TEAL_DARK, SKINS[i])
+            if i % 2 == 0:
+                px = fx + 2 if stroke == 0 else fx - 1
+                put(im, px, g, PADDLE)
+                put(im, px + (1 if stroke == 0 else -1), g + 1, PADDLE)
+                put(im, px + (1 if stroke == 0 else -1), CHANNEL, ramp('qc_snow', 6.0), 0.35)
 
 
 # ---- the gulls
