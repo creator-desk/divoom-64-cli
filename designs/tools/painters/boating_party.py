@@ -127,9 +127,9 @@ def tone(ramp, step, x, y, amp=0.9):
 class Place:
     """Anchors are each figure's top left. The face is the art version lowered, with a few moved."""
     ART = {'rail_man': (0, 9), 'ellen': (21, 20), 'maggiolo': (40, 15), 'tophat': (55, 14),
-           'angele': (33, 30), 'caille': (45, 30), 'aline': (0, 25), 'dog': (19, 42)}
-    FACE = {'rail_man': (-2, 18), 'ellen': (21, 28), 'maggiolo': (40, 25), 'tophat': (56, 22),
-            'angele': (33, 39), 'caille': (45, 38), 'aline': (0, 34), 'dog': (19, 51)}
+           'angele': (33, 30), 'caille': (45, 30), 'aline': (0, 32), 'dog': (19, 42)}
+    FACE = {'rail_man': (-2, 15), 'ellen': (21, 28), 'maggiolo': (40, 25), 'tophat': (56, 22),
+            'angele': (33, 39), 'caille': (45, 38), 'aline': (0, 40), 'dog': (19, 51)}
 
     def __init__(self, art):
         self.art = art
@@ -382,23 +382,44 @@ def ellen(pl, t):
 
 
 # The man in a straw hat who bends over the young woman, facing left, in a pale blue shirt.
-MAGGIOLO = ['...yyyy..',
-            '..yyyyyy.',
-            '..bbbbbb.',
-            'YyyyyyyyY',
-            '..ssssHh.',
-            '.csssshH.',
-            '.qsssSh..',
-            '..sSSS...',
-            '...SSS...',
-            '.wwwwwww.',
-            'wwwWwwwwW',
-            'wwWWwwwWW',
-            'wwwWwwwwW',
-            'wwwWwwwwW',
-            'wwWwwwwWW',
-            'wwwWwwwwW']
-MAGGIOLO_L = {'w': (RIVER, 8.0, 0.6), 'W': (RIVER, 5.6, 0.5)}
+MAGGIOLO = ['...yyyy....',
+            '..yyyyyy...',
+            '..bbbbbb...',
+            'YyyyyyyyY..',
+            '..ssssHh...',
+            '.csssshH...',
+            '.qsssSh....',
+            '..sSSS.....',
+            '..lllll....',
+            '.jjlllljj..',
+            'jjjjlljjjjj',
+            'jjjJljjjjJj',
+            'jjjJjjjjjJj',
+            'jjJjjjjjjJj',
+            'jjjJjjjjjJj',
+            'jjjJjjjjjJj']
+MAGGIOLO_L = {'j': (NAVY, 4.6, 0.6), 'J': (NAVY, 3.2, 0.4), 'l': (CLOTH, 9.2, 0.3)}
+
+
+def maggiolo(pl):
+    """The man in the straw hat, bent towards the young woman, his arm down on the back of her chair."""
+    x0, y0 = pl.at['maggiolo']
+    f = figure(MAGGIOLO, COMMON | MAGGIOLO_L, x0, y0)
+    ax, ay = pl.at['angele']
+    hx, hy = ax + 11, ay + 7
+    # the chair's top rail beside her shoulder, and its upright
+    for x in range(ax + 10, ax + 13):
+        f[(x, hy + 1)] = tone(STRAW, 3.4, x, hy + 1, 0.3)
+    for y in range(hy + 2, hy + 7):
+        f[(ax + 12, y)] = tone(STRAW, 2.8, ax + 12, y, 0.3)
+    # his sleeve from the shoulder down to the hand on the rail
+    for x, y in pk.line(x0 + 9, y0 + 11, hx, hy - 1):
+        f[(x, y)] = tone(NAVY, 4.0, x, y, 0.3)
+        f[(x + 1, y)] = tone(NAVY, 3.0, x + 1, y, 0.3)
+    f[(hx, hy)] = tone(SKIN, 7.0, hx, hy, 0.2)
+    f[(hx + 1, hy)] = tone(SKIN, 5.6, hx + 1, hy, 0.2)
+    return f
+
 
 # A man in a top hat at the back right, facing left into the talk.
 TOPHAT = ['..kkk..',
@@ -625,11 +646,11 @@ def picture(k, art):
     t = beat(k)
     CRISP.clear()
     f = bank(pl, t, 24 + pose(k))
-    pk.lay(f, balcony(pl))
-    pk.lay(f, figure(TOPHAT, COMMON | TOPHAT_L, *pl.at['tophat']))
-    pk.lay(f, figure(MAGGIOLO, COMMON | MAGGIOLO_L, *pl.at['maggiolo']))
-    pk.lay(f, ellen(pl, t))
     pk.lay(f, rail_man(pl, t))
+    pk.lay(f, balcony(pl))      # he stands behind the balustrade: it hides him below the rail
+    pk.lay(f, figure(TOPHAT, COMMON | TOPHAT_L, *pl.at['tophat']))
+    pk.lay(f, maggiolo(pl))
+    pk.lay(f, ellen(pl, t))
     pk.lay(f, figure(ANGELE, COMMON | ANGELE_L, *pl.at['angele']))
     pk.lay(f, table(pl))
     pk.lay(f, aline_and_dog(pl, t))
