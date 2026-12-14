@@ -1,8 +1,8 @@
 """tagish-ice-fishing: Ice Fishing, a design of the Yukon series.
 
 The picture. A late-winter evening on Tagish Lake in the southern Yukon. The frozen lake lies vast, flat and open under
-its snow, wind-carved into long low ripples that the low sun lights pink on their windward sides while the hollows
-between fill with blue. Low dark mountains with a ragged fringe of spruce stand round the far shore, their sunward
+its snow, a smooth blue-lilac crossed by a few long soft wind ripples, the low sun catching pink on their lips only
+toward the sunset. Low dark mountains with a ragged fringe of spruce stand round the far shore, their sunward
 slopes touched with rose. Above them a wide evening sky runs from deep blue overhead through violet to a band of pink
 and gold low over the far shore, brightest to the right where the sun has just gone down, and one bright star shows high
 on the left. In the foreground lies a single round hole drilled in the ice: dark blue-black water inside a ring of grey
@@ -335,29 +335,17 @@ def shoreline(im, art):
 
 # ---- the lake
 
-def sastrugi():
-    """The wind's ripples on the lake's snow: long low ridges lying across the view, scattered, short and thin far
-    off and longer and thicker near, each (x, y, half-length, rows)."""
-    rnd = random.Random(530)
-    out = []
-    y = HORIZON + 1.6
-    while y < N + 1:
-        near = (y - HORIZON) / (N - HORIZON)
-        x = rnd.uniform(-8, 4)
-        while x < N + 6:
-            half = (2.5 + 9.0 * near) * rnd.uniform(0.6, 1.4)
-            out.append((x + half, y + rnd.uniform(-0.5, 0.5), half, 1 + (near > 0.45)))
-            x += 2 * half + rnd.uniform(6, 14 + 14 * near)
-        y += 2.2 + 3.6 * near * rnd.uniform(0.8, 1.2)
-    return out
-
-
-SASTRUGI = sastrugi()
+# The wind's ripples on the lake's snow, placed by hand: few, long and soft, closer and fainter toward the far shore,
+# with wide calm snow round the hole and the gear. Each is (middle x, row, half-length, slope, strength).
+RIPPLES = [(14.0, 38.4, 7.0, 0.02, 0.35), (45.0, 38.1, 9.0, -0.02, 0.35), (29.0, 40.1, 8.0, 0.03, 0.4),
+           (57.0, 40.7, 7.0, -0.03, 0.4), (8.0, 42.3, 8.0, 0.04, 0.45), (47.0, 43.0, 10.0, 0.03, 0.45),
+           (25.0, 45.3, 8.0, -0.03, 0.5), (56.0, 47.0, 8.0, 0.04, 0.55), (12.0, 62.0, 10.0, -0.03, 0.55),
+           (50.0, 62.4, 10.0, 0.03, 0.6)]
 
 
 def lake(im, p):
     """The frozen lake under snow: smooth lilac-blue, catching the sky's pink far off and toward the sunset on the
-    right, and the wind's long low ripples on it, each lit pink on its top toward the sunset, a blue lee under it."""
+    right, and a few long soft wind ripples on it, pink on their lips only toward the sunset, a blue lee under each."""
     deep = env(p, DEEPEN)
     for y in range(HORIZON + 1, N):
         t = (y - HORIZON) / (N - HORIZON)
@@ -368,21 +356,22 @@ def lake(im, p):
             far = 1 - smoothstep(t / 0.45)
             c = mix(c, ramp('yk_tagish_dusk', 3.6 + 1.6 * sun), 0.5 * far + 0.18 * sun * (1 - far))
             im[y, x] = arr(c)
-    for cx, cy, half, rows in SASTRUGI:
-        t = (cy - HORIZON) / (N - HORIZON)
+    for cx, cy, half, slope, k in RIPPLES:
         for x in range(int(cx - half - 1), int(cx + half + 2)):
             u = (x + 0.5 - cx) / half
             if abs(u) >= 1:
                 continue
-            a = smoothstep((1 - abs(u)) / 0.35)
-            sun = math.exp(-((x - 66) / 38.0) ** 2)
-            yy = int(cy + 0.4 * u * u * rows)
-            lit = warm_snow(0.3 + 0.35 * sun + 0.15 * max(0.0, u))
-            put(im, x, yy, lit, a * (0.35 + 0.3 * t))
-            if deep > 0:
-                put(im, x, yy, ramp('yk_pink_sun', 3.2), round(a * deep * 0.25 * 6) / 6)
-            for r in range(1, rows + 1):
-                put(im, x, yy + r, ramp('yk_snow', 3.3 - 0.3 * r), a * (0.2 + 0.2 * t) / r)
+            a = smoothstep((1 - abs(u)) / 0.45) * k
+            sun = math.exp(-((x - 66) / 30.0) ** 2) * smoothstep((cx - 30) / 10.0)
+            yf = cy + slope * (x - cx) + 0.35 * u * u
+            y0 = int(yf)
+            fr = yf - y0
+            lip = mix(ramp('yk_snow', 4.9), warm_snow(0.45), sun)        # pink only toward the sunset
+            for yy, w in ((y0, 1 - fr), (y0 + 1, fr)):
+                put(im, x, yy, lip, a * w)
+                put(im, x, yy + 1, ramp('yk_snow', 3.4), 0.5 * a * w)    # its soft blue lee
+            if deep > 0 and sun > 0.2:
+                put(im, x, y0, ramp('yk_pink_sun', 3.2), round(a * sun * deep * 0.4 * 10) / 10)
 
 
 def boot_prints(im):
