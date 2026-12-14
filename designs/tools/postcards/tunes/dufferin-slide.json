@@ -1,0 +1,34 @@
+{"tunes": [
+ {"id": "dufferin-slide", "title": "Down the Chute", "bpm": 138, "swing": 0.06,
+  "voices": {
+   "fiddle": {"wave": "saw", "env": [0.012, 0.12, 0.62, 0.06], "vol": 0.4, "vibrato": 0.14, "pan": -0.15},
+   "bell": {"wave": "sine", "env": "bell", "vol": 0.42, "echo": 0.32, "pan": 0.35},
+   "bass": {"wave": "triangle", "env": "bass", "vol": 0.5},
+   "chords": {"wave": "pulse25", "env": [0.004, 0.09, 0.15, 0.05], "vol": 0.3, "pan": 0.25, "arp": 40},
+   "bells": {"wave": "noise", "vol": 0.42, "pan": 0.1}
+  },
+  "patterns": {
+   "A": {"fiddle": "D5 . E5 . F#5 . A5 . B5 . A5 . F#5 . D5 . | E5 . F#5 . E5 . D5 . B4 . D5 . A4 . D5 . | G5 . F#5 . G5 . B5 . D6 . B5 . G5 . B5 . | A5 . G5 . F#5 . E5 . C#5 . E5 . A5 . G5 . | F#5 . D5 . B4 . D5 . F#5 . B5 . A5 . F#5 . | G5 . B5 . D6 . B5 . A5 . G5 . F#5 . G5 . | E5 . G5 . B5 . G5 . A5 . C#6 . E6 . C#6 . | D6 . . . A5 . F#5 . D5 . . . . . - .",
+         "bell": "F#6 . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | D6 . . . . . . . . . B6 . . . . . | ?C#7 . . . . . . . . . . . . . . . | F#6 . . . . . . . . . . . . . . . | D7 . . . . . . . . . B6 . . . . . | ?E7 . . . . . . . . . . . . . . . | D7 . . . . . . . A6 . . . . . . .",
+         "bass": "D2 . . . A2 . ?A2 . D3 . . . A2 . - . | D2 . . . A2 . ?A2 . D3 . . . A2 . - . | G2 . . . D3 . ?D3 . G2 . . . D3 . - . | A1 . . . E2 . ?E2 . A2 . . . E2 . - . | B1 . . . F#2 . ?F#2 . B2 . . . F#2 . - . | G2 . . . D3 . ?D3 . G2 . . . D3 . - . | E2 . . . B2 . . . A1 . . . E2 . - . | D2 . . . A2 . ?A2 . D3 . . . A2 . - .",
+         "chords": ". . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj - | . . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj - | . . G3:maj - . . ?G3:maj - . . G3:maj - . . ?G3:maj - | . . A3:maj - . . ?A3:maj - . . A3:maj - . . ?A3:maj - | . . B3:min - . . ?B3:min - . . B3:min - . . ?B3:min - | . . G3:maj - . . ?G3:maj - . . G3:maj - . . ?G3:maj - | . . E4:min - . . ?E4:min - . . A3:maj - . . ?A3:maj - | . . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj -",
+         "bells": "k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . . . x h h h"},
+   "B": {"fiddle": "B5 . C#6 . D6 . B5 . F#5 . B5 . D6 . C#6 . | C#6 . A5 . F#5 . A5 . C#6 . E6 . C#6 . A5 . | B5 . A5 . G5 . B5 . D6 . G6 . D6 . B5 . | A5 . F#5 . D5 . F#5 . A5 . D6 . F#6 . D6 . | E6 . D6 . B5 . G5 . B5 . D6 . G6 . F#6 . | E6 . C#6 . A5 . C#6 . E6 . A6 . G6 . E6 . | F#6 . E6 . C#6 . A5 . B5 . D6 . F#6 . D6 . | E6 . . . B5 . G5 . A5 . C#6 . E6 . - .",
+         "bell": "B6 . . . . . . . . . . . . . . . | ?C#7 . . . . . . . . . . . . . . . | G6 . . . . . . . . . D7 . . . . . | F#6 . . . . . . . . . . . . . . . | B6 . . . . . . . . . . . . . . . | E7 . . . . . . . . . C#7 . . . . . | F#6 . . . . . . . . . . . . . . . | . . . . . . . . A6 . . . ?C#7 . . .",
+         "bass": "B1 . . . F#2 . ?F#2 . B2 . . . F#2 . - . | F#2 . . . C#3 . ?C#3 . F#3 . . . C#3 . - . | G2 . . . D3 . ?D3 . G2 . . . D3 . - . | D2 . . . A2 . ?A2 . D3 . . . A2 . - . | G2 . . . D3 . ?D3 . G2 . . . D3 . - . | A1 . . . E2 . ?E2 . A2 . . . E2 . - . | F#2 . . . C#3 . . . B1 . . . F#2 . - . | E2 . . . B2 . . . A1 . . . E2 . - .",
+         "chords": ". . B3:min - . . ?B3:min - . . B3:min - . . ?B3:min - | . . F#3:min - . . ?F#3:min - . . F#3:min - . . ?F#3:min - | . . G3:maj - . . ?G3:maj - . . G3:maj - . . ?G3:maj - | . . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj - | . . G3:maj - . . ?G3:maj - . . G3:maj - . . ?G3:maj - | . . A3:maj - . . ?A3:maj - . . A3:maj - . . ?A3:maj - | . . F#3:min - . . ?F#3:min - . . B3:min - . . ?B3:min - | . . E4:min - . . ?E4:min - . . A3:maj - . . ?A3:maj -",
+         "bells": "k h h . x . h . k h h . x . o . | k h h . x . h . k h h . x . o . | k h h . x . h . k h h . x . o . | k h h . x . h . k h h . x . o . | k h h . x . h . k h h . x . o . | k h h . x . h . k h h . x . o . | k h h . x . h . k h h . x . o . | k . . . x . . . k . T . T . t ."},
+   "C": {"fiddle": "D6 . B5 . G5 . B5 . D6 . G6 . F#6 . E6 . | C#6 . A5 . E5 . A5 . C#6 . E6 . D6 . C#6 . | A5 . F#5 . C#5 . F#5 . A5 . C#6 . B5 . A5 . | B5 . F#5 . D5 . F#5 . B5 . D6 . C#6 . B5 . | G6 F#6 E6 D6 B5 A5 G5 F#5 E5 D5 B4 A4 G4 B4 D5 G5 | A5 . C#6 . E6 . A6 . G6 . E6 . C#6 . A5 . | F#6 . . . D6 . . . A5 . . . F#5 . A5 . | G5 . F#5 . E5 . C#5 . A4 . C#5 . E5 . G5 .",
+         "bell": "G6 . . . B6 . . . D7 . . . . . . . | A6 . . . C#7 . . . E7 . . . . . . . | F#6 . . . . . . . A6 . . . . . . . | ?B6 . . . . . . . . . . . . . . . | D7 . B6 . G6 . D6 . . . . . . . . . | E7 . . . . . . . C#7 . . . . . . . | F#6 . . . A6 . . . D7 . . . . . . . | ?E7 . . . . . . . . . . . . . . .",
+         "bass": "G2 . . . D3 . ?D3 . G2 . . . D3 . - . | A1 . . . E2 . ?E2 . A2 . . . E2 . - . | F#2 . . . C#3 . ?C#3 . F#3 . . . C#3 . - . | B1 . . . F#2 . ?F#2 . B2 . . . F#2 . - . | G2 . . . D3 . ?D3 . G2 . . . D3 . - . | A1 . . . E2 . ?E2 . A2 . . . E2 . - . | D2 . . . A2 . ?A2 . D3 . . . A2 . - . | A1 . . . E2 . ?E2 . G2 . . . E2 . - .",
+         "chords": ". . G3:maj - . . ?G3:maj - . . G3:maj - . . ?G3:maj - | . . A3:maj - . . ?A3:maj - . . A3:maj - . . ?A3:maj - | . . F#3:min - . . ?F#3:min - . . F#3:min - . . ?F#3:min - | . . B3:min - . . ?B3:min - . . B3:min - . . ?B3:min - | . . G3:maj - . . ?G3:maj - . . G3:maj - . . ?G3:maj - | . . A3:maj - . . ?A3:maj - . . A3:maj - . . ?A3:maj - | . . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj - | . . A3:7 - . . ?A3:7 - . . A3:7 - . . ?A3:7 -",
+         "bells": "C . . . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x h h h | O . . . x . . . k . . . x . . . | k . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . . . x . . . k . T . T T t t"},
+   "D": {"fiddle": "F#5 . A5 . D6 . A5 . F#5 . A5 . D6 . F#6 . | G6 . . . E6 . . . A6 . . . E6 . C#6 . | D6 . . . . . . . A5 . . . F#5 . . . | D5 . . . . . . . . . . . . . - .",
+         "bell": "A6 . . . . . . . D7 . . . . . . . | B6 . . . . . . . C#7 . . . . . . . | D7 . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . .",
+         "bass": "D2 . . . A2 . ?A2 . D3 . . . A2 . - . | G2 . . . D3 . . . A1 . . . E2 . - . | D2 . . . A2 . ?A2 . D3 . . . A2 . - . | D2 . . . A2 . ?A2 . D3 . . . A2 . - .",
+         "chords": ". . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj - | . . G3:maj - . . ?G3:maj - . . A3:maj - . . ?A3:maj - | . . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj - | . . D4:maj - . . ?D4:maj - . . D4:maj - . . ?D4:maj -",
+         "bells": "c . h . x . h . k . h . x . o . | k . h . x . h . k . h . x . o . | k . . . x . . . h . . . . . . . | . . . . . . . . . . . . . . . ."}
+  },
+  "intro": [],
+  "order": ["A", "B", "C", "D"]}
+]}
