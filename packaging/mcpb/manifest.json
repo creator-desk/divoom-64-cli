@@ -11,11 +11,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/piekstra/divoom-64-cli"
+    "url": "https://github.com/creator-desk/divoom-64-cli"
   },
-  "homepage": "https://github.com/piekstra/divoom-64-cli",
-  "documentation": "https://github.com/piekstra/divoom-64-cli#use-with-claude",
-  "support": "https://github.com/piekstra/divoom-64-cli/issues",
+  "homepage": "https://github.com/creator-desk/divoom-64-cli",
+  "documentation": "https://github.com/creator-desk/divoom-64-cli#use-with-claude",
+  "support": "https://github.com/creator-desk/divoom-64-cli/issues",
   "license": "AGPL-3.0-only",
   "keywords": [
     "divoom",

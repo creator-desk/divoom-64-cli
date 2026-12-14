@@ -18,7 +18,7 @@ Unofficial; not affiliated with or endorsed by Divoom.
 ## Install
 
 ```sh
-git clone https://github.com/piekstra/divoom-64-cli && cd divoom-64-cli
+git clone https://github.com/creator-desk/divoom-64-cli && cd divoom-64-cli
 make install            # cargo install --locked, into ~/.cargo/bin/pixoo
 ```
 
