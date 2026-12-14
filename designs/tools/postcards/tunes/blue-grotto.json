@@ -1,0 +1,43 @@
+{"tunes": [
+ {"id": "blue-grotto", "title": "Light Beneath the Oars", "bpm": 80, "swing": 0,
+  "voices": {
+   "lead": {"wave": "pulse50", "env": [0.004, 0.16, 0.35, 0.18], "vol": 0.42, "vibrato": 0.08, "echo": 0.42, "pan": 0.12},
+   "guitar": {"wave": "triangle", "env": [0.004, 0.55, 0.0, 0.5], "vol": 0.55, "echo": 0.3, "pan": -0.3},
+   "pad": {"wave": "saw", "env": [1.2, 1.0, 0.8, 2.0], "vol": 0.1, "vibrato": 0.05, "echo": 0.5, "pan": 0.0},
+   "drops": {"wave": "sine", "env": [0.002, 0.45, 0.0, 0.5], "vol": 0.34, "echo": 0.6, "pan": 0.45},
+   "bass": {"wave": "triangle", "env": [0.08, 1.8, 0.55, 1.0], "vol": 0.48}
+  },
+  "patterns": {
+   "A1": {"lead": "!G4 ?G4 G4 ?G4 G4 ?G4 !Bb4 ?Bb4 Bb4 ?Bb4 Eb5 . !Eb5 ?Eb5 Eb5 ?Eb5 Eb5 ?Eb5 D5 . !C5 ?C5 C5 ?C5 !C5 ?C5 C5 ?C5 Bb4 . !Ab4 ?Ab4 Ab4 ?Ab4 C5 . !Bb4 ?Bb4 Bb4 ?Bb4 Bb4 ?Bb4 Bb4 ?Bb4 Bb4 ?Bb4 Bb4 ?Bb4",
+         "guitar": "Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 . C3 . ?G3 . Eb4 . ?G4 . Eb4 . ?G3 . Ab2 . ?Eb3 . C4 . ?Eb4 . C4 . ?Eb3 . Bb2 . ?F3 . D4 . ?F4 . D4 . ?F3 .",
+         "bass": "Eb2 . . . . . ?Bb2 . . . . . C2 . . . . . ?G2 . . . . . Ab1 . . . . . ?Eb2 . . . . . Bb1 . . . . . ?F2 . . . . .",
+         "pad": "G3 . . . . . . . . . . . Eb3 . . . . . . . . . . . C4 . . . . . . . . . . . D4 . . . . . . . . . . .",
+         "drops": ". . . . . . . Bb5 . - G5 . - . . . . . . . . . . . . . . . Eb6 . - . . . . . . . F5 . - . . . Bb5 . - ."},
+   "A2": {"lead": "!G4 ?G4 G4 ?G4 G4 ?G4 !Bb4 ?Bb4 Bb4 ?Bb4 Eb5 . !D5 ?D5 D5 ?D5 D5 ?D5 Bb4 . !G4 ?G4 G4 ?G4 !Ab4 ?Ab4 Ab4 ?Ab4 C5 . !Eb5 ?Eb5 Eb5 ?Eb5 C5 . !Bb4 ?Bb4 Bb4 ?Bb4 Bb4 ?Bb4 !Ab4 ?Ab4 Ab4 ?Ab4 F4 .",
+         "guitar": "Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 . G2 . ?D3 . Bb3 . ?D4 . Bb3 . ?D3 . F3 . ?C4 . Ab4 . ?C5 . Ab4 . ?C4 . Bb2 . ?Ab3 . D4 . ?Ab4 . D4 . ?Ab3 .",
+         "bass": "Eb2 . . . . . ?Bb2 . . . . . G1 . . . . . ?D2 . . . . . F2 . . . . . ?C3 . . . . . Bb1 . . . . . ?F2 . . . . .",
+         "pad": "G3 . . . . . . . . . . . Bb3 . . . . . . . . . . . Ab3 . . . . . . . . . . . D4 . . . . . . . . . . .",
+         "drops": ". . . . . . . . . . . . . . . . . . D6 . - Bb5 . - . . . . . . . . . . . . . . . . Ab5 . - . . . F5 ."},
+   "B1": {"lead": "!C5 ?C5 C5 ?C5 C5 ?C5 !Eb5 ?Eb5 Eb5 ?Eb5 Ab5 . !Ab5 ?Ab5 Ab5 ?Ab5 Eb5 . !B4 ?B4 B4 ?B4 B4 ?B4 !Bb4 ?Bb4 Bb4 ?Bb4 Bb4 ?Bb4 !G4 ?G4 G4 ?G4 Bb4 . !C5 ?C5 C5 ?C5 C5 ?C5 C5 ?C5 !Eb5 ?Eb5 Eb5 ?Eb5",
+         "guitar": "Ab2 . ?Eb3 . C4 . ?Eb4 . C4 . ?Eb3 . Ab2 . ?Eb3 . B3 . ?Eb4 . B3 . ?Eb3 . Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 . C3 . ?G3 . Eb4 . ?G4 . Eb4 . ?G3 .",
+         "bass": "Ab1 . . . . . ?Eb2 . . . . . Ab1 . . . . . ?Eb2 . . . . . Eb2 . . . . . ?Bb2 . . . . . C2 . . . . . ?G2 . . . . .",
+         "pad": "C4 . . . . . . . . . . . B3 . . . . . . . . . . . G3 . . . . . . . . . . . Eb3 . . . . . . . . . . .",
+         "drops": ". . . . . . . . Ab5 . - . . . . B5 . - . . . Ab5 . - . . . . . . . . . . . . . . . . . . G5 . - Eb5 . -"},
+   "B2": {"lead": "!F5 ?F5 F5 ?F5 F5 ?F5 Eb5 . !C5 ?C5 C5 ?C5 !B4 ?B4 B4 ?B4 B4 ?B4 Bb4 . !Ab4 ?Ab4 Ab4 ?Ab4 !G4 ?G4 G4 ?G4 Bb4 . !Eb4 ?Eb4 Eb4 ?Eb4 Eb4 ?Eb4 !F4 ?F4 F4 ?F4 F4 ?F4 F4 ?F4 F4 ?F4 F4 ?F4",
+         "guitar": "F3 . ?C4 . Ab4 . ?C5 . Ab4 . ?C4 . Ab2 . ?Eb3 . B3 . ?Eb4 . B3 . ?Eb3 . Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 . Bb2 . ?F3 . Eb4 . ?F4 . Eb4 . ?F3 .",
+         "bass": "F2 . . . . . ?C3 . . . . . Ab1 . . . . . ?Eb2 . . . . . Bb1 . . . . . ?F2 . . . . . Bb1 . . . . . ?F2 . . . . .",
+         "pad": "Ab3 . . . . . . . . . . . B3 . . . . . . . . . . . G3 . . . . . . . . . . . Eb3 . . . . . . . . . . .",
+         "drops": ". . . . . . . . . . . . . . . . . . . B5 . - . . . . . . Bb5 . - . . . G5 . - . . F5 . - . . . Bb5 . -"},
+   "A3": {"lead": "!G4 ?G4 G4 ?G4 G4 ?G4 !Bb4 ?Bb4 Bb4 ?Bb4 Eb5 . !D5 ?D5 D5 ?D5 D5 ?D5 Bb4 . !G4 ?G4 G4 ?G4 !Ab4 ?Ab4 Ab4 ?Ab4 C5 . !Eb5 ?Eb5 Eb5 ?Eb5 G5 . !F5 ?F5 F5 ?F5 F5 ?F5 !D5 ?D5 D5 ?D5 Bb4 . !Eb5 ?Eb5 Eb5 ?Eb5 Eb5 ?Eb5 Eb5 ?Eb5 Eb5 ?Eb5 Eb5 ?Eb5 - . . . . . . . . . . .",
+         "guitar": "Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 . G2 . ?D3 . Bb3 . ?D4 . Bb3 . ?D3 . F3 . ?C4 . Ab4 . ?C5 . Ab4 . ?C4 . Bb2 . ?Ab3 . D4 . ?Ab4 . D4 . ?Ab3 . Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 . Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 .",
+         "bass": "Eb2 . . . . . ?Bb2 . . . . . G1 . . . . . ?D2 . . . . . F2 . . . . . ?C3 . . . . . Bb1 . . . . . ?F2 . . . . . Eb2 . . . . . ?Bb2 . . . . . Eb2 . . . . . ?Bb2 . . . . .",
+         "pad": "G3 . . . . . . . . . . . Bb3 . . . . . . . . . . . Ab3 . . . . . . . . . . . D4 . . . . . . . . . . . G3 . . . . . . . . . . . G3 . . . . . . . . . . .",
+         "drops": ". . . . . . . . . . . . . . . . . . D6 . - . . . . . . . . . . . . . . . . . . . . . . . F5 . - . . . . . Bb5 . - . . G5 . - . . Eb5 . - . . Bb5 . - Eb6 ."},
+   "IN": {"guitar": "Eb3 . ?Bb3 . G4 . ?Bb4 . G4 . ?Bb3 . Bb2 . ?F3 . Eb4 . ?F4 . Eb4 . ?F3 .",
+         "bass": "Eb2 . . . . . ?Bb2 . . . . . Bb1 . . . . . ?F2 . . . . .",
+         "pad": "G3 . . . . . . . . . . . Eb3 . . . . . . . . . . .",
+         "drops": ". . . . Bb5 . - . . G5 . - . . . F5 . - . . Bb5 . - ."}
+  },
+  "intro": ["IN"],
+  "order": ["A1", "A2", "B1", "B2", "A1", "A3"]}
+]}
