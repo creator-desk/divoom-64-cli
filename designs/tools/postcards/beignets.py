@@ -550,26 +550,26 @@ SPARROW = {
     'stand': ['....ggg.',
               't..cgwwy',
               'tbbBbwp.',
-              '.bbBppp.',
-              '..PPPP..',
+              '..bBppp.',
+              '...PPPp.',
               '...l.l..'],
     'look':  ['...ggg..',
               't.ywwgc.',
               'tbbBbpp.',
-              '.bbBppp.',
-              '..PPPP..',
+              '..bBppp.',
+              '...PPPp.',
               '...l.l..'],
     'peck':  ['........',
               't.......',
               'tbbBbbg.',
-              '.bbBbcgg',
-              '..PPPpwy',
+              '..bBbcgg',
+              '...PPPwy',
               '...l.l..'],
     'hop':   ['....ggg.',
               't..cgwwy',
               'tbbBbwp.',
-              '.bbBppp.',
-              '..PPPP..',
+              '..bBppp.',
+              '...PPPp.',
               '........'],
     'up':    ['..BB....',
               '...bb.gg',
@@ -609,10 +609,10 @@ def lay_sparrow(im, s):
                 body[(x0 + i, foot - h + 1 + j)] = ch
     # its soft shadow on the marble, under it and a little to the right, while it stands
     if pose in ('stand', 'look', 'peck'):
-        for dx in range(1, 9):
-            for dy in (0, 1):
+        for dx in range(2, 8):
+            for dy in (1,):
                 q = (x0 + dx + (1 if right else -1), foot + dy)
-                if q not in body and 0 <= q[0] < N and 0 <= q[1] < N and not (dy == 1 and dx in (1, 8)):
+                if q not in body and 0 <= q[0] < N and 0 <= q[1] < N:
                     im[q[1], q[0]] = im[q[1], q[0]] * 0.8 + col('#8A7C90') * 0.2
     for (x, y), ch in body.items():
         if 0 <= x < N and 0 <= y < N:
