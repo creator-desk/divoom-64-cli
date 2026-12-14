@@ -10,7 +10,7 @@ it a peach stucco house with a tall door behind green louvred shutters, an iron-
 fern hanging under it, a banana plant in a pot behind the cup, and passers-by as soft shapes. No café's name, colours or
 awning, no lettering.
 
-Something alive. A house sparrow, 6 px long, brown with a grey cap, flutters in from the left on to the table's
+Something alive. A house sparrow, 8 px long, a warm brown back with a dark wing bar, a pale buff breast and a grey cap, flutters in from the left on to the table's
 edge, looks round, hops nearer, pecks twice at a few grains of sugar, hops along, looks up as a breath of breeze
 lifts a faint puff of sugar off the top beignet, and flutters off to the left. The puff drifts right and settles on
 the marble. Steam curls off the cup all the while, and leafy sun-dapples slide slowly over the table.
@@ -233,8 +233,8 @@ def backdrop(art):
 
 # ---- the table, the plate, the beignets, the cup
 
-TABLE = (32.0, 49.5, 37.0, 10.6)     # centre x, centre y, half-width, half-height of the marble top
-PLATE = (25.0, 46.5, 22.5, 7.8)
+TABLE = (32.0, 51.5, 37.0, 10.6)     # centre x, centre y, half-width, half-height of the marble top
+PLATE = (25.0, 44.5, 22.5, 7.8)
 CUP = (55.0, 36.0)                  # the centre of the cup's rim
 LIGHT = np.array([-0.55, 0.35, 0.76])   # from the upper left, a little in front
 LIGHT = LIGHT / np.linalg.norm(LIGHT)
@@ -547,45 +547,52 @@ def static(art):
 # ---- the sparrow: hand-drawn sprites, facing right, mirrored to face left
 
 SPARROW = {
-    'stand': ['...gg.',
-              '.bcgwk',
-              'tbBBK.',
-              '.tppp.',
-              '..l.l.'],
-    'look':  ['..gg..',
-              '.kwgc.',
-              'tbBBb.',
-              '.tppp.',
-              '..l.l.'],
-    'peck':  ['......',
-              '.bcg..',
-              'tbBBgw',
-              '.tppKk',
-              '..l.l.'],
-    'hop':   ['...gg.',
-              '.bcgwk',
-              'tbBBK.',
-              '.tppp.',
-              '......'],
-    'up':    ['.W....',
-              '..W.gg',
-              'tbWbwk',
-              '.tpp..',
-              '......'],
-    'down':  ['......',
-              '....gg',
-              'WWBbwk',
-              '.tpp..',
-              '......'],
+    'stand': ['....ggg.',
+              't..cgwwy',
+              'tbbBbwp.',
+              '.bbBppp.',
+              '..PPPP..',
+              '...l.l..'],
+    'look':  ['...ggg..',
+              't.ywwgc.',
+              'tbbBbpp.',
+              '.bbBppp.',
+              '..PPPP..',
+              '...l.l..'],
+    'peck':  ['........',
+              't.......',
+              'tbbBbbg.',
+              '.bbBbcgg',
+              '..PPPpwy',
+              '...l.l..'],
+    'hop':   ['....ggg.',
+              't..cgwwy',
+              'tbbBbwp.',
+              '.bbBppp.',
+              '..PPPP..',
+              '........'],
+    'up':    ['..BB....',
+              '...bb.gg',
+              'tt.bbcwy',
+              '.tbbppp.',
+              '...PPP..',
+              '........'],
+    'down':  ['........',
+              '.....ggg',
+              'tt.bbcwy',
+              'BBBbbpp.',
+              '..bPPP..',
+              '........'],
 }
-SPARROW_COL = {'g': '#8E8A96', 'c': '#9A5432', 'w': '#E4DACA', 'k': '#4A3A36', 'b': '#86583A', 'B': '#5A3A28',
-               't': '#5E4232', 'p': '#C8BCAE', 'l': '#6A4A3A', 'W': '#6E4A32'}
-# the sparrow's visit, a pose a beat step: (pose, x, foot row, facing right)
-VISIT = {5: ('up', -5, 54, True), 6: ('down', -1, 56, True), 7: ('stand', 2, 57, True), 8: ('look', 2, 57, True),
-         9: ('stand', 2, 57, True), 10: ('hop', 5, 56, True), 11: ('stand', 7, 57, True), 12: ('peck', 7, 57, True),
-         13: ('stand', 7, 57, True), 14: ('peck', 7, 57, True), 15: ('stand', 7, 57, True),
-         16: ('hop', 10, 56, True), 17: ('stand', 12, 57, True), 18: ('look', 12, 57, True),
-         19: ('up', 10, 55, False), 20: ('down', 6, 54, False), 21: ('up', 1, 53, False), 22: ('down', -4, 52, False)}
+SPARROW_COL = {'g': '#7E7E8E', 'c': '#9C5A34', 'w': '#F2ECE0', 'y': '#E0CCA0', 'b': '#9C6C40', 'B': '#5C3C24',
+               't': '#7A5634', 'p': '#CBBCA6', 'P': '#B2A28E', 'l': '#8A6E5C'}
+# the sparrow's visit, a pose a beat step: (pose, x, foot row, facing right). It keeps to the bare marble at the
+# table's front left, clear of the plate's rim
+VISIT = {5: ('up', -7, 54, True), 6: ('down', -4, 56, True), 7: ('stand', -1, 57, True), 8: ('look', -1, 57, True),
+         9: ('stand', -1, 57, True), 10: ('hop', 1, 56, True), 11: ('stand', 3, 57, True), 12: ('peck', 3, 57, True),
+         13: ('stand', 3, 57, True), 14: ('peck', 3, 57, True), 15: ('stand', 3, 57, True),
+         16: ('hop', 4, 56, True), 17: ('stand', 5, 57, True), 18: ('look', 5, 57, True),
+         19: ('up', 3, 55, False), 20: ('down', -1, 54, False), 21: ('up', -5, 53, False), 22: ('down', -9, 52, False)}
 
 
 def lay_sparrow(im, s):
@@ -594,13 +601,22 @@ def lay_sparrow(im, s):
     pose, x0, foot, right = VISIT[s]
     rows = SPARROW[pose]
     h = len(rows)
+    body = {}
     for j, row in enumerate(rows):
         r = row if right else row[::-1]
         for i, ch in enumerate(r):
             if ch in SPARROW_COL:
-                x, y = x0 + i, foot - h + 1 + j
-                if 0 <= x < N and 0 <= y < N:
-                    im[y, x] = col(SPARROW_COL[ch])
+                body[(x0 + i, foot - h + 1 + j)] = ch
+    # its soft shadow on the marble, under it and a little to the right, while it stands
+    if pose in ('stand', 'look', 'peck'):
+        for dx in range(1, 9):
+            for dy in (0, 1):
+                q = (x0 + dx + (1 if right else -1), foot + dy)
+                if q not in body and 0 <= q[0] < N and 0 <= q[1] < N and not (dy == 1 and dx in (1, 8)):
+                    im[q[1], q[0]] = im[q[1], q[0]] * 0.8 + col('#8A7C90') * 0.2
+    for (x, y), ch in body.items():
+        if 0 <= x < N and 0 <= y < N:
+            im[y, x] = col(SPARROW_COL[ch])
 
 
 # ---- slow light and soft things
