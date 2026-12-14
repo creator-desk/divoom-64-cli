@@ -82,6 +82,11 @@ COLLECTIONS = [
     ("games-summer", "Games III: Summer Games", "Outdoor and arcade games in summer light, each a game of our own."),
     ("summer-begins", "Summer Begins", "The first week of summer, one small happy moment in each picture."),
     ("alaska", "Alaska", "Alaska, mostly in midsummer: water, mountains, forest and wildlife in long, low light."),
+    ("music-summer-festival", "Music III: Summer Festival",
+     "Music genres at summer festivals and street parties, from golden hour to a starry night."),
+    ("artists-summer-light", "Artists III: Summer Light",
+     "Paintings of summer light from Monet to Matisse, reinterpreted at 64 pixels, each with a little motion of its own."),
+    ("islands", "Islands", "Famous islands in summer, one picture each, with a boat, a wave or a bird on the move."),
 ]
 
 MEMBERS = {
@@ -127,7 +132,8 @@ MEMBERS = {
     "artists-floating-world": ["great-wave", "red-fuji", "plum-garden", "sudden-shower", "evening-snow",
                                "ryogoku-fireworks", "moon-pine", "kirifuri-falls", "ejiri-gust", "sailing-boats"],
     "days-to-mark": ["sled-dogs", "eid-moon", "pi-day", "glitch", "seder-table", "earth-day", "carp-streamers", "flowers-for-mom",
-                     "sea-turtle", "poppy-field", "pride-parade", "juneteenth", "fathers-day"],
+                     "sea-turtle", "poppy-field", "pride-parade", "juneteenth", "fathers-day",
+                     "moon-landing", "eclipse-luxor"],
     "film-frontier": ["high-noon-street", "cattle-drive", "broadside", "jungle-ruins", "samurai-duel",
                       "mountain-temple", "caravan", "open-road", "castle-siege", "longship", "treasure-map"],
     "wild-places": ["patagonia-towers", "floating-pillars", "superbloom", "slot-canyon", "lofoten-village",
@@ -160,6 +166,11 @@ MEMBERS = {
     "alaska": ["salmon-falls", "floatplane", "moose-fireweed", "bald-eagle", "puffins", "humpback-breach",
                "ice-cave", "caribou-crossing", "inlet-train", "stilt-town", "fishing-fleet", "great-peak",
                "orca-pod", "braided-river", "musk-oxen", "gold-rush-street", "glacier-calving"],
+    "music-summer-festival": ["festival-main-stage", "symphony-under-stars", "salsa-street", "taiko-drums",
+                              "flamenco-courtyard", "seaside-bandstand", "rooftop-dj", "folk-festival"],
+    "artists-summer-light": ["woman-with-parasol", "sorolla-seashore", "boating-party", "breezing-up",
+                             "wheatfield-cypresses", "open-window-collioure"],
+    "islands": ["blue-grotto", "mont-saint-michel"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

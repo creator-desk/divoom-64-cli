@@ -160,6 +160,21 @@
    "id": "alaska",
    "title": "Alaska",
    "about": "Alaska, mostly in midsummer: water, mountains, forest and wildlife in long, low light."
+  },
+  {
+   "id": "music-summer-festival",
+   "title": "Music III: Summer Festival",
+   "about": "Music genres at summer festivals and street parties, from golden hour to a starry night."
+  },
+  {
+   "id": "artists-summer-light",
+   "title": "Artists III: Summer Light",
+   "about": "Paintings of summer light from Monet to Matisse, reinterpreted at 64 pixels, each with a little motion of its own."
+  },
+  {
+   "id": "islands",
+   "title": "Islands",
+   "about": "Famous islands in summer, one picture each, with a boat, a wave or a bird on the move."
   }
  ],
  "designs": [
@@ -4159,6 +4174,52 @@
    }
   },
   {
+   "template": "moon-landing",
+   "title": "One Small Step",
+   "description": "An astronaut walks a line of bootprints in the grey dust beside a lunar lander, and stops to look up at the small blue Earth over the horizon.",
+   "tags": [
+    "moonlanding",
+    "space",
+    "pixelart"
+   ],
+   "collection": "days-to-mark",
+   "category": "holiday",
+   "face_gif": "gallery/moon-landing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2F7FF",
+   "date": "#FFD88A",
+   "art": {
+    "template": "moon-landing-art",
+    "title": "One Small Step",
+    "description": "An astronaut walks a line of bootprints in the grey dust beside a lunar lander, and stops to look up at the small blue Earth over the horizon.",
+    "gif": "gallery/moon-landing-art.gif"
+   }
+  },
+  {
+   "template": "eclipse-luxor",
+   "title": "Eclipse over Luxor",
+   "description": "The Moon covers the Sun above great sandstone columns by the Nile at Luxor: the corona flares, stars come out at midday, and a donkey decides it is night.",
+   "tags": [
+    "eclipse",
+    "luxor",
+    "pixelart"
+   ],
+   "collection": "days-to-mark",
+   "category": "holiday",
+   "face_gif": "gallery/eclipse-luxor.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2F7FF",
+   "date": "#FFD88A",
+   "art": {
+    "template": "eclipse-luxor-art",
+    "title": "Eclipse over Luxor",
+    "description": "The Moon covers the Sun above great sandstone columns by the Nile at Luxor: the corona flares, stars come out at midday, and a donkey decides it is night.",
+    "gif": "gallery/eclipse-luxor-art.gif"
+   }
+  },
+  {
    "template": "high-noon-street",
    "title": "High Noon",
    "description": "Two figures face each other down a dusty frontier main street at noon, their long shadows stretching toward each other, as a tumbleweed rolls past the saloon.",
@@ -7330,6 +7391,374 @@
     "title": "Calving Glacier",
     "description": "A slab of blue ice breaks from a towering glacier and plunges into the bay, and its wave rocks a floe of harbour seals.",
     "gif": "gallery/glacier-calving-art.gif"
+   }
+  },
+  {
+   "template": "festival-main-stage",
+   "title": "Main Stage",
+   "description": "A field festival at dusk: a big stage under coloured beams, flags over a sea of raised hands, and confetti cannons on the last chorus.",
+   "tags": [
+    "music",
+    "festival",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/festival-main-stage.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "festival-main-stage-art",
+    "title": "Main Stage",
+    "description": "A field festival at dusk: a big stage under coloured beams, flags over a sea of raised hands, and confetti cannons on the last chorus.",
+    "gif": "gallery/festival-main-stage-art.gif"
+   }
+  },
+  {
+   "template": "symphony-under-stars",
+   "title": "Symphony under the Stars",
+   "description": "An orchestra plays in a glowing park band shell on a summer night, picnic blankets on the lawn and fireflies rising.",
+   "tags": [
+    "music",
+    "orchestra",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/symphony-under-stars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "symphony-under-stars-art",
+    "title": "Symphony under the Stars",
+    "description": "An orchestra plays in a glowing park band shell on a summer night, picnic blankets on the lawn and fireflies rising.",
+    "gif": "gallery/symphony-under-stars-art.gif"
+   }
+  },
+  {
+   "template": "salsa-street",
+   "title": "Salsa Night",
+   "description": "A salsa street party on a hot night: a small band on a corner stage, couples spinning under strings of warm bulbs, and an old man's dog on a balcony.",
+   "tags": [
+    "music",
+    "salsa",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/salsa-street.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "salsa-street-art",
+    "title": "Salsa Night",
+    "description": "A salsa street party on a hot night: a small band on a corner stage, couples spinning under strings of warm bulbs, and an old man's dog on a balcony.",
+    "gif": "gallery/salsa-street-art.gif"
+   }
+  },
+  {
+   "template": "taiko-drums",
+   "title": "Taiko",
+   "description": "A taiko drummer raises both sticks over a great drum in a summer festival courtyard at dusk, paper lanterns swaying with each beat.",
+   "tags": [
+    "taiko",
+    "festival",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/taiko-drums.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "taiko-drums-art",
+    "title": "Taiko",
+    "description": "A taiko drummer raises both sticks over a great drum in a summer festival courtyard at dusk, paper lanterns swaying with each beat.",
+    "gif": "gallery/taiko-drums-art.gif"
+   }
+  },
+  {
+   "template": "flamenco-courtyard",
+   "title": "Flamenco",
+   "description": "A flamenco dancer in a red dress turns in the lamplight of a tiled courtyard at night, with a guitarist, two people clapping, an orange tree and a fountain.",
+   "tags": [
+    "music",
+    "flamenco",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/flamenco-courtyard.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "flamenco-courtyard-art",
+    "title": "Flamenco",
+    "description": "A flamenco dancer in a red dress turns in the lamplight of a tiled courtyard at night, with a guitarist, two people clapping, an orange tree and a fountain.",
+    "gif": "gallery/flamenco-courtyard-art.gif"
+   }
+  },
+  {
+   "template": "seaside-bandstand",
+   "title": "Bandstand",
+   "description": "A brass band plays in a white and mint bandstand on a sunny promenade, deckchairs round it, while a gull eyes a listener's ice cream.",
+   "tags": [
+    "music",
+    "seaside",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/seaside-bandstand.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "seaside-bandstand-art",
+    "title": "Bandstand",
+    "description": "A brass band plays in a white and mint bandstand on a sunny promenade, deckchairs round it, while a gull eyes a listener's ice cream.",
+    "gif": "gallery/seaside-bandstand-art.gif"
+   }
+  },
+  {
+   "template": "rooftop-dj",
+   "title": "Rooftop DJ",
+   "description": "A DJ on a rooftop at sunset raises a hand against a huge low sun between glass towers, a small crowd dancing in silhouette.",
+   "tags": [
+    "house",
+    "rooftop",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/rooftop-dj.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "rooftop-dj-art",
+    "title": "Rooftop DJ",
+    "description": "A DJ on a rooftop at sunset raises a hand against a huge low sun between glass towers, a small crowd dancing in silhouette.",
+    "gif": "gallery/rooftop-dj-art.gif"
+   }
+  },
+  {
+   "template": "folk-festival",
+   "title": "Folk Festival",
+   "description": "A singer with a guitar and a harmonica on a little bunting-covered stage in a field, families listening on blankets in the golden afternoon, and a sheep joining in.",
+   "tags": [
+    "music",
+    "folk",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/folk-festival.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "folk-festival-art",
+    "title": "Folk Festival",
+    "description": "A singer with a guitar and a harmonica on a little bunting-covered stage in a field, families listening on blankets in the golden afternoon, and a sheep joining in.",
+    "gif": "gallery/folk-festival-art.gif"
+   }
+  },
+  {
+   "template": "woman-with-parasol",
+   "title": "Woman with a Parasol",
+   "description": "After Claude Monet, Woman with a Parasol (1875). A gust comes over the hill: the grass bends in a wave, her veil and skirt lift, and the sun comes out on her dress.",
+   "tags": [
+    "monet",
+    "art",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/woman-with-parasol.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#16204C",
+   "date": "#74202A",
+   "art": {
+    "template": "woman-with-parasol-art",
+    "title": "Woman with a Parasol",
+    "description": "After Claude Monet, Woman with a Parasol (1875). A gust comes over the hill: the grass bends in a wave, her veil and skirt lift, and the sun comes out on her dress.",
+    "gif": "gallery/woman-with-parasol-art.gif"
+   }
+  },
+  {
+   "template": "sorolla-seashore",
+   "title": "Strolling along the Seashore",
+   "description": "After Joaquín Sorolla, Strolling along the Seashore (1909). Two women in white walk along a sunlit beach; a sea breeze lifts the veil, the parasol tips, and light glitters on the water.",
+   "tags": [
+    "sorolla",
+    "art",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/sorolla-seashore.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "sorolla-seashore-art",
+    "title": "Strolling along the Seashore",
+    "description": "After Joaquín Sorolla, Strolling along the Seashore (1909). Two women in white walk along a sunlit beach; a sea breeze lifts the veil, the parasol tips, and light glitters on the water.",
+    "gif": "gallery/sorolla-seashore-art.gif"
+   }
+  },
+  {
+   "template": "boating-party",
+   "title": "Luncheon of the Boating Party",
+   "description": "After Pierre-Auguste Renoir, Luncheon of the Boating Party (1880-81). Under the striped awning the friends laugh and raise a glass, the little dog waves a paw, and a sail glides by on the river.",
+   "tags": [
+    "renoir",
+    "art",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/boating-party.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#16204C",
+   "date": "#74202A",
+   "art": {
+    "template": "boating-party-art",
+    "title": "Luncheon of the Boating Party",
+    "description": "After Pierre-Auguste Renoir, Luncheon of the Boating Party (1880-81). Under the striped awning the friends laugh and raise a glass, the little dog waves a paw, and a sail glides by on the river.",
+    "gif": "gallery/boating-party-art.gif"
+   }
+  },
+  {
+   "template": "breezing-up",
+   "title": "Breezing Up",
+   "description": "After Winslow Homer, Breezing Up (A Fair Wind) (1873-76). A catboat heels in a fresh breeze with a man at the tiller and three boys aboard; she rises on a swell, the sail fills and the bow throws up a burst of spray as the chop rolls by.",
+   "tags": [
+    "winslowhomer",
+    "sailing",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/breezing-up.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#16204C",
+   "date": "#74202A",
+   "art": {
+    "template": "breezing-up-art",
+    "title": "Breezing Up",
+    "description": "After Winslow Homer, Breezing Up (A Fair Wind) (1873-76). A catboat heels in a fresh breeze with a man at the tiller and three boys aboard; she rises on a swell, the sail fills and the bow throws up a burst of spray as the chop rolls by.",
+    "gif": "gallery/breezing-up-art.gif"
+   }
+  },
+  {
+   "template": "wheatfield-cypresses",
+   "title": "Wheat Field with Cypresses",
+   "description": "After Vincent van Gogh, Wheat Field with Cypresses (1889). A gust runs across the wheat in a wave, the cypress sways like a flame, and the clouds' coils turn.",
+   "tags": [
+    "vangogh",
+    "art",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/wheatfield-cypresses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#16204C",
+   "date": "#74202A",
+   "art": {
+    "template": "wheatfield-cypresses-art",
+    "title": "Wheat Field with Cypresses",
+    "description": "After Vincent van Gogh, Wheat Field with Cypresses (1889). A gust runs across the wheat in a wave, the cypress sways like a flame, and the clouds' coils turn.",
+    "gif": "gallery/wheatfield-cypresses-art.gif"
+   }
+  },
+  {
+   "template": "open-window-collioure",
+   "title": "Open Window, Collioure",
+   "description": "After Henri Matisse, Open Window, Collioure (1905). A warm sea breeze rocks the boats in the harbour, ripples the dabs of colour on the water, swings the open doors and lifts the curtain.",
+   "tags": [
+    "matisse",
+    "fauvism",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/open-window-collioure.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#16204C",
+   "date": "#74202A",
+   "art": {
+    "template": "open-window-collioure-art",
+    "title": "Open Window, Collioure",
+    "description": "After Henri Matisse, Open Window, Collioure (1905). A warm sea breeze rocks the boats in the harbour, ripples the dabs of colour on the water, swings the open doors and lifts the curtain.",
+    "gif": "gallery/open-window-collioure-art.gif"
+   }
+  },
+  {
+   "template": "blue-grotto",
+   "title": "Blue Grotto",
+   "description": "Little rowboats glide over glowing electric-blue water inside a sea cave on Capri, and a rower lies flat to pull his boat in under the low entrance.",
+   "tags": [
+    "capri",
+    "seacave",
+    "pixelart"
+   ],
+   "collection": "islands",
+   "category": "nature",
+   "face_gif": "gallery/blue-grotto.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#EEF6FF",
+   "date": "#94DCFF",
+   "art": {
+    "template": "blue-grotto-art",
+    "title": "Blue Grotto",
+    "description": "Little rowboats glide over glowing electric-blue water inside a sea cave on Capri, and a rower lies flat to pull his boat in under the low entrance.",
+    "gif": "gallery/blue-grotto-art.gif"
+   }
+  },
+  {
+   "template": "mont-saint-michel",
+   "title": "Mont-Saint-Michel",
+   "description": "The abbey island rises from a shining bay at high tide on a summer evening, walkers cross the causeway and a gull keeps missing the tip of the spire.",
+   "tags": [
+    "montsaintmichel",
+    "normandy",
+    "pixelart"
+   ],
+   "collection": "islands",
+   "category": "nature",
+   "face_gif": "gallery/mont-saint-michel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1238",
+   "date": "#34082E",
+   "art": {
+    "template": "mont-saint-michel-art",
+    "title": "Mont-Saint-Michel",
+    "description": "The abbey island rises from a shining bay at high tide on a summer evening, walkers cross the causeway and a gull keeps missing the tip of the spire.",
+    "gif": "gallery/mont-saint-michel-art.gif"
    }
   }
  ]

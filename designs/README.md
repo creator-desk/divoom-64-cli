@@ -1,6 +1,6 @@
 # Designs
 
-312 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+330 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -50,6 +50,9 @@ draws them and says how to change one or make your own.
 - [Games III: Summer Games](#games-summer)
 - [Summer Begins](#summer-begins)
 - [Alaska](#alaska)
+- [Music III: Summer Festival](#music-summer-festival)
+- [Artists III: Summer Light](#artists-summer-light)
+- [Islands](#islands)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -296,7 +299,7 @@ Days worth marking through the year, each with a scene of its own.
 <tr><td align="center" valign="top"><img src="gallery/glitch.gif" width="120" alt="Glitch, clock face"> <img src="gallery/glitch-art.gif" width="120" alt="Glitch, art version"><br><b>Glitch</b><br><code>@glitch</code><br><code>@glitch-art</code></td><td align="center" valign="top"><img src="gallery/seder-table.gif" width="120" alt="Seder Table, clock face"> <img src="gallery/seder-table-art.gif" width="120" alt="Seder Table, art version"><br><b>Seder Table</b><br><code>@seder-table</code><br><code>@seder-table-art</code></td><td align="center" valign="top"><img src="gallery/earth-day.gif" width="120" alt="Earth Day, clock face"> <img src="gallery/earth-day-art.gif" width="120" alt="Earth Day, art version"><br><b>Earth Day</b><br><code>@earth-day</code><br><code>@earth-day-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/carp-streamers.gif" width="120" alt="Carp Streamers, clock face"> <img src="gallery/carp-streamers-art.gif" width="120" alt="Carp Streamers, art version"><br><b>Carp Streamers</b><br><code>@carp-streamers</code><br><code>@carp-streamers-art</code></td><td align="center" valign="top"><img src="gallery/flowers-for-mom.gif" width="120" alt="Flowers for Mom, clock face"> <img src="gallery/flowers-for-mom-art.gif" width="120" alt="Flowers for Mom, art version"><br><b>Flowers for Mom</b><br><code>@flowers-for-mom</code><br><code>@flowers-for-mom-art</code></td><td align="center" valign="top"><img src="gallery/sea-turtle.gif" width="120" alt="Sea Turtle, clock face"> <img src="gallery/sea-turtle-art.gif" width="120" alt="Sea Turtle, art version"><br><b>Sea Turtle</b><br><code>@sea-turtle</code><br><code>@sea-turtle-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/poppy-field.gif" width="120" alt="Poppy Field, clock face"> <img src="gallery/poppy-field-art.gif" width="120" alt="Poppy Field, art version"><br><b>Poppy Field</b><br><code>@poppy-field</code><br><code>@poppy-field-art</code></td><td align="center" valign="top"><img src="gallery/pride-parade.gif" width="120" alt="Pride Parade, clock face"> <img src="gallery/pride-parade-art.gif" width="120" alt="Pride Parade, art version"><br><b>Pride Parade</b><br><code>@pride-parade</code><br><code>@pride-parade-art</code></td><td align="center" valign="top"><img src="gallery/juneteenth.gif" width="120" alt="Juneteenth, clock face"> <img src="gallery/juneteenth-art.gif" width="120" alt="Juneteenth, art version"><br><b>Juneteenth</b><br><code>@juneteenth</code><br><code>@juneteenth-art</code></td></tr>
-<tr><td align="center" valign="top"><img src="gallery/fathers-day.gif" width="120" alt="Father's Day, clock face"> <img src="gallery/fathers-day-art.gif" width="120" alt="Father's Day, art version"><br><b>Father's Day</b><br><code>@fathers-day</code><br><code>@fathers-day-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/fathers-day.gif" width="120" alt="Father's Day, clock face"> <img src="gallery/fathers-day-art.gif" width="120" alt="Father's Day, art version"><br><b>Father's Day</b><br><code>@fathers-day</code><br><code>@fathers-day-art</code></td><td align="center" valign="top"><img src="gallery/moon-landing.gif" width="120" alt="One Small Step, clock face"> <img src="gallery/moon-landing-art.gif" width="120" alt="One Small Step, art version"><br><b>One Small Step</b><br><code>@moon-landing</code><br><code>@moon-landing-art</code></td><td align="center" valign="top"><img src="gallery/eclipse-luxor.gif" width="120" alt="Eclipse over Luxor, clock face"> <img src="gallery/eclipse-luxor-art.gif" width="120" alt="Eclipse over Luxor, art version"><br><b>Eclipse over Luxor</b><br><code>@eclipse-luxor</code><br><code>@eclipse-luxor-art</code></td></tr>
 </table>
 
 <a id="film-frontier"></a>
@@ -454,6 +457,39 @@ Alaska, mostly in midsummer: water, mountains, forest and wildlife in long, low 
 <tr><td align="center" valign="top"><img src="gallery/stilt-town.gif" width="120" alt="Town on Stilts, clock face"> <img src="gallery/stilt-town-art.gif" width="120" alt="Town on Stilts, art version"><br><b>Town on Stilts</b><br><code>@stilt-town</code><br><code>@stilt-town-art</code></td><td align="center" valign="top"><img src="gallery/fishing-fleet.gif" width="120" alt="Fishing Fleet, clock face"> <img src="gallery/fishing-fleet-art.gif" width="120" alt="Fishing Fleet, art version"><br><b>Fishing Fleet</b><br><code>@fishing-fleet</code><br><code>@fishing-fleet-art</code></td><td align="center" valign="top"><img src="gallery/great-peak.gif" width="120" alt="Midnight Alpenglow, clock face"> <img src="gallery/great-peak-art.gif" width="120" alt="Midnight Alpenglow, art version"><br><b>Midnight Alpenglow</b><br><code>@great-peak</code><br><code>@great-peak-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/orca-pod.gif" width="120" alt="Orca Pod, clock face"> <img src="gallery/orca-pod-art.gif" width="120" alt="Orca Pod, art version"><br><b>Orca Pod</b><br><code>@orca-pod</code><br><code>@orca-pod-art</code></td><td align="center" valign="top"><img src="gallery/braided-river.gif" width="120" alt="Braided River, clock face"> <img src="gallery/braided-river-art.gif" width="120" alt="Braided River, art version"><br><b>Braided River</b><br><code>@braided-river</code><br><code>@braided-river-art</code></td><td align="center" valign="top"><img src="gallery/musk-oxen.gif" width="120" alt="Musk Oxen, clock face"> <img src="gallery/musk-oxen-art.gif" width="120" alt="Musk Oxen, art version"><br><b>Musk Oxen</b><br><code>@musk-oxen</code><br><code>@musk-oxen-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/gold-rush-street.gif" width="120" alt="Gold Rush Street, clock face"> <img src="gallery/gold-rush-street-art.gif" width="120" alt="Gold Rush Street, art version"><br><b>Gold Rush Street</b><br><code>@gold-rush-street</code><br><code>@gold-rush-street-art</code></td><td align="center" valign="top"><img src="gallery/glacier-calving.gif" width="120" alt="Calving Glacier, clock face"> <img src="gallery/glacier-calving-art.gif" width="120" alt="Calving Glacier, art version"><br><b>Calving Glacier</b><br><code>@glacier-calving</code><br><code>@glacier-calving-art</code></td></tr>
+</table>
+
+<a id="music-summer-festival"></a>
+
+## Music III: Summer Festival
+
+Music genres at summer festivals and street parties, from golden hour to a starry night.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/festival-main-stage.gif" width="120" alt="Main Stage, clock face"> <img src="gallery/festival-main-stage-art.gif" width="120" alt="Main Stage, art version"><br><b>Main Stage</b><br><code>@festival-main-stage</code><br><code>@festival-main-stage-art</code></td><td align="center" valign="top"><img src="gallery/symphony-under-stars.gif" width="120" alt="Symphony under the Stars, clock face"> <img src="gallery/symphony-under-stars-art.gif" width="120" alt="Symphony under the Stars, art version"><br><b>Symphony under the Stars</b><br><code>@symphony-under-stars</code><br><code>@symphony-under-stars-art</code></td><td align="center" valign="top"><img src="gallery/salsa-street.gif" width="120" alt="Salsa Night, clock face"> <img src="gallery/salsa-street-art.gif" width="120" alt="Salsa Night, art version"><br><b>Salsa Night</b><br><code>@salsa-street</code><br><code>@salsa-street-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/taiko-drums.gif" width="120" alt="Taiko, clock face"> <img src="gallery/taiko-drums-art.gif" width="120" alt="Taiko, art version"><br><b>Taiko</b><br><code>@taiko-drums</code><br><code>@taiko-drums-art</code></td><td align="center" valign="top"><img src="gallery/flamenco-courtyard.gif" width="120" alt="Flamenco, clock face"> <img src="gallery/flamenco-courtyard-art.gif" width="120" alt="Flamenco, art version"><br><b>Flamenco</b><br><code>@flamenco-courtyard</code><br><code>@flamenco-courtyard-art</code></td><td align="center" valign="top"><img src="gallery/seaside-bandstand.gif" width="120" alt="Bandstand, clock face"> <img src="gallery/seaside-bandstand-art.gif" width="120" alt="Bandstand, art version"><br><b>Bandstand</b><br><code>@seaside-bandstand</code><br><code>@seaside-bandstand-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/rooftop-dj.gif" width="120" alt="Rooftop DJ, clock face"> <img src="gallery/rooftop-dj-art.gif" width="120" alt="Rooftop DJ, art version"><br><b>Rooftop DJ</b><br><code>@rooftop-dj</code><br><code>@rooftop-dj-art</code></td><td align="center" valign="top"><img src="gallery/folk-festival.gif" width="120" alt="Folk Festival, clock face"> <img src="gallery/folk-festival-art.gif" width="120" alt="Folk Festival, art version"><br><b>Folk Festival</b><br><code>@folk-festival</code><br><code>@folk-festival-art</code></td></tr>
+</table>
+
+<a id="artists-summer-light"></a>
+
+## Artists III: Summer Light
+
+Paintings of summer light from Monet to Matisse, reinterpreted at 64 pixels, each with a little motion of its own.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/woman-with-parasol.gif" width="120" alt="Woman with a Parasol, clock face"> <img src="gallery/woman-with-parasol-art.gif" width="120" alt="Woman with a Parasol, art version"><br><b>Woman with a Parasol</b><br><code>@woman-with-parasol</code><br><code>@woman-with-parasol-art</code></td><td align="center" valign="top"><img src="gallery/sorolla-seashore.gif" width="120" alt="Strolling along the Seashore, clock face"> <img src="gallery/sorolla-seashore-art.gif" width="120" alt="Strolling along the Seashore, art version"><br><b>Strolling along the Seashore</b><br><code>@sorolla-seashore</code><br><code>@sorolla-seashore-art</code></td><td align="center" valign="top"><img src="gallery/boating-party.gif" width="120" alt="Luncheon of the Boating Party, clock face"> <img src="gallery/boating-party-art.gif" width="120" alt="Luncheon of the Boating Party, art version"><br><b>Luncheon of the Boating Party</b><br><code>@boating-party</code><br><code>@boating-party-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/breezing-up.gif" width="120" alt="Breezing Up, clock face"> <img src="gallery/breezing-up-art.gif" width="120" alt="Breezing Up, art version"><br><b>Breezing Up</b><br><code>@breezing-up</code><br><code>@breezing-up-art</code></td><td align="center" valign="top"><img src="gallery/wheatfield-cypresses.gif" width="120" alt="Wheat Field with Cypresses, clock face"> <img src="gallery/wheatfield-cypresses-art.gif" width="120" alt="Wheat Field with Cypresses, art version"><br><b>Wheat Field with Cypresses</b><br><code>@wheatfield-cypresses</code><br><code>@wheatfield-cypresses-art</code></td><td align="center" valign="top"><img src="gallery/open-window-collioure.gif" width="120" alt="Open Window, Collioure, clock face"> <img src="gallery/open-window-collioure-art.gif" width="120" alt="Open Window, Collioure, art version"><br><b>Open Window, Collioure</b><br><code>@open-window-collioure</code><br><code>@open-window-collioure-art</code></td></tr>
+</table>
+
+<a id="islands"></a>
+
+## Islands
+
+Famous islands in summer, one picture each, with a boat, a wave or a bird on the move.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/blue-grotto.gif" width="120" alt="Blue Grotto, clock face"> <img src="gallery/blue-grotto-art.gif" width="120" alt="Blue Grotto, art version"><br><b>Blue Grotto</b><br><code>@blue-grotto</code><br><code>@blue-grotto-art</code></td><td align="center" valign="top"><img src="gallery/mont-saint-michel.gif" width="120" alt="Mont-Saint-Michel, clock face"> <img src="gallery/mont-saint-michel-art.gif" width="120" alt="Mont-Saint-Michel, art version"><br><b>Mont-Saint-Michel</b><br><code>@mont-saint-michel</code><br><code>@mont-saint-michel-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>
