@@ -1,13 +1,13 @@
 """yaquina-head-light: the tall white lighthouse at Yaquina Head at dusk, above a rock covered with murres.
 
 The picture. Dusk on the Oregon coast: deep blue overhead, a band of rose and amber on the horizon, a violet swell. At the left the slim white tower, black
-at its lantern and gallery, stands with its low white annexe on a dark basalt headland. Offshore below it lies a flat-topped sea stack whose whole top is
-alive with common murres: hundreds of small upright birds, dark backs and white fronts, and a dozen nearer ones along its front edge.
+at its lantern and gallery, stands with its low white annexe on a dark basalt headland. Offshore below it lies a sea stack crowded with common murres: five
+near ones stand along its crest as slim outlines against the bright sea, and small companies of far ones fill the ledges below.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the beam lies out over the sea to the right. It makes one slow
 turn: it swings toward us, climbs and widens overhead, passes over the rock, is gone behind the tower, and comes back along the horizon. As its light crosses
-the rock the near murres bow one after another. One murre leaves its place and flies off low over the swell; another comes in over the sea, lands in the gap
-and bows. One swell breaks white along the foot of the stack and slides back.
+the rock the near murres nod one after another, and the one that was bowing looks up. One murre leaves its place and flies off over the sea; another comes in
+the same way, lands in the gap and nods. One swell breaks white along the foot of the stack and slides back.
 
 The beam is real geometry: a level ray turning about the lantern, seen through a small camera, so that it shortens toward the horizon when it points away and
 climbs out of the panel when it points at us. It lifts the sky along `or_yaquina_beam`, a paler twin of `or_dusk`, in six even levels.
@@ -15,7 +15,8 @@ climbs out of the panel when it points at us. It lifts the sky along `or_yaquina
 The face. Plain dusk sky lies behind the clock and the date. The tower stands in the left column with its lantern below row 28, so the beam crosses only the
 sea haze under the text, and fades out before it would rise. Nothing at x 10-54 above row 28 changes.
 
-Helpers to copy: beam_at (a turning beam in perspective), sea_light (where that beam touches the water), tower, crowd (a colony on a flat rock), MURRE.
+Helpers to copy: beam_at (a turning beam in perspective), sea_light (where that beam touches the water), tower, crowd (a colony on its ledges),
+MURRE, FLYER.
 """
 import math
 import os
@@ -291,95 +292,107 @@ def annexe(T, x0, x1, foot):
 
 # ---- the murres
 
-# Common murres by hand, facing right: slim and upright, the head dark to the throat, a straight fine bill, a white breast, a dark folded wing.
-# k dark head, n brown-black wing, w white breast, b bill, f feet; n, m and o also draw the far birds
+# The near murres by hand, facing right, made to read as one-colour outlines against the sea: a slim body leaning a little forward, a neck of 1 px, a small
+# head, a straight bill and a short tail behind. The white runs down the front edge only. k head and back, w white breast, b bill, f feet
 MURRE = {
     'stand': ['..kk..',
-              '.kkkb.',
+              '..kkbb',
+              '..k...',
               '.kkw..',
-              'nkkww.',
-              'nnkww.',
-              'nnkw..',
-              '.n.f..'],
-    'long': ['..kk..',
-             '..kkbb',
-             '.nkw..',
-             'nnkww.',
-             'nnkww.',
-             'nnww..',
-             'n..f..'],
-    'tall': ['...b..',
-             '.kkb..',
-             '.kk...',
-             'nkw...',
-             'nnww..',
-             'nnww..',
-             'nnw...',
-             '..f...'],
-    'bow': ['......',
-            '.nkk..',
-            'nnkkk.',
-            'nnwwkb',
-            'nnww..',
-            'n.f...'],
-    'small': ['.kk.',
-              '.kkb',
-              'nkw.',
-              'nnw.',
-              '.f..'],
-    'smallbow': ['....',
-                 '.kk.',
-                 'nkkb',
-                 'nnw.',
-                 '.f..'],
+              '.kkw..',
+              '.kkw..',
+              'kkkw..',
+              'kkw...',
+              'k..f..'],
+    'stretch': ['....b.',
+                '...b..',
+                '..kk..',
+                '..k...',
+                '..k...',
+                '.kkw..',
+                '.kkw..',
+                'kkkw..',
+                'kkw...',
+                'k..f..'],
+    'nod': ['..kk..',
+            '.kkkb.',
+            '.kk..b',
+            '.kkw..',
+            '.kkw..',
+            'kkkw..',
+            'kkw...',
+            'k..f..'],
+    'bow': ['...kk..',
+            '..kkkbb',
+            '.kkkw..',
+            '.kkw...',
+            'kkkw...',
+            'kkw....',
+            'k..f...'],
 }
-# in the air, facing right: a slim body on a slant, dark above and white below, the narrow wings swept back
-FLYER = {'up': ['.nn.....',
-                '..nnn...',
-                '..nnnn..',
-                '..kkkkkb',
-                '.kkkwww.',
-                '.kk.....'],
-         'down': ['........',
-                  '...kkkkb',
-                  '.kkkkww.',
-                  'kknnnw..',
-                  '..nnn...',
-                  '..n.....']}
-INK = dict(k='#14102C', w='#FFF6EC', b='#14102C', f='#3A3050', n='#30264E', m='#DCCEDC', o='#A89CC0')
+# in the air, facing right: a slim level body with the neck stretched out, a white line below it, and two narrow pointed wings on one slant
+FLYER = {'up': ['nn........',
+                '.nnn......',
+                '...nn.kkbb',
+                '..kkkkkww.',
+                'kkkwwww...',
+                '.....nn...',
+                '....n.....',
+                '..........'],
+         'down': ['..........',
+                  '.....n....',
+                  '.....nkkbb',
+                  '..kkkkkww.',
+                  'kkkwnnw...',
+                  '....nn....',
+                  '...nn.....',
+                  '...n......']}
+INK = dict(k='#14102C', w='#FFF6EC', b='#14102C', f='#4A3E62', n='#33284C')
+# the crowd: one upright stroke to a bird with a pale pixel at its breast: (its dark, its breast) by rank, from the back to the front
+STROKES = [('#463B62', '#B8AECA'), ('#382E54', '#CEC4D8'), ('#30274A', '#E0D6E0')]
+GAPS = ((2, 2, 3, 2), (3, 2, 3), (3, 4, 3))                     # the columns from one bird to the next, by rank
+# the ledges by hand, no two in line: (from column, to column, how far down the stack's top at each end, rank)
+LEDGES = [(25, 32, 0.36, 0.24, 0), (36, 47, 0.22, 0.32, 0), (51, 64, 0.34, 0.20, 0), (23, 29, 0.66, 0.56, 1), (33, 42, 0.52, 0.62, 1), (46, 54, 0.68, 0.56, 1),
+          (58, 64, 0.50, 0.58, 1), (28, 36, 0.97, 0.88, 2), (40, 49, 0.90, 0.99, 2), (53, 62, 0.97, 0.86, 2)]
+
+
+def crest(P, x):
+    """The stack's top edge: a broken shoulder at its left, then nearly flat."""
+    return np.interp(x, *zip(*P['back']))
+
+
+def ledge(P, x, L):
+    """The row of a ledge at column x: a slanting line between its two ends, measured from the stack's crest to its front rim."""
+    x0, x1, a0, a1, _ = L
+    top, front = 0.35 * crest(P, x) + 0.65 * P['level'], curve(P['front'], x)
+    return top + (a0 + (a1 - a0) * (x - x0) / (x1 - x0)) * (front - top)
 
 
 def crowd(P):
-    """The far part of the colony: [(column, foot row, size, look, when it shuffles or None)], far birds first. They stand in close ranks over the stack's top,
-    larger toward us, with bare rock round each of the near birds."""
+    """The far colony: [(column, foot row, rank, side of its breast: 1 right, -1 left or 0 for a back, when it turns or None)]. One small company stands on each
+    ledge, closest together at the back, and no two birds touch."""
     rnd = np.random.RandomState(P['seed'])
-    out, row, rank = [], 0.0, 0
-    near = [(x, y, 5 if kind.startswith('small') else 7) for x, y, kind, _ in P['near'] + [(*P['gap'], 'stand', 1)]]
-    while row <= 12:
-        big = row > 4.6
-        x = P['stack_x'] + 0.6 + 1.1 * (rank % 2) + rnd.uniform(0, 0.7)
-        while x < N + 1:
-            y = float(curve(P['back'], x)) + row + rnd.uniform(-0.8, 0.8)
-            clear = all(not (a - 2.4 <= x <= a + 3.6 and b - h + 1 < y < b + 3.4) for a, b, h in near)
-            clear = clear and all(abs(a - round(x)) >= 1 or abs(b - y) >= 3.6 for a, b, *_ in out)      # no two make one dark post
-            if clear and y < float(curve(P['front'], x)) - 1.5 and rnd.uniform() > (0.08 if row else 0.3):
-                out.append((int(round(x)), int(round(y)), int(big), rnd.randint(5), rnd.randint(BEATS) if rnd.uniform() < 0.12 else None))
-            x += rnd.uniform(1.4, 2.1) + 0.4 * big
-        row += 1.7 + 0.7 * big
-        rank += 1
-    return sorted(out, key=lambda b: (b[1], b[0]))
-
-
-# a far bird by its size, dark head over a white front or a plain dark back
-FAR = {0: (['n', 'm'], ['n', 'm'], ['n', 'n'], ['n', 'm'], ['n', 'o']),
-       1: (['n.', 'nm', 'nm'], ['.n', 'mn', 'mn'], ['n', 'n', 'n'], ['n.', 'nm', 'no'], ['.n', 'mn', 'on'])}
+    out = []
+    for L in LEDGES:
+        x, rank, side = L[0] + rnd.randint(2), L[4], rnd.choice([-1, 1])
+        while x <= min(L[1], N - 1):
+            look = side if rnd.uniform() < (0.35, 0.8, 0.85)[rank] else 0
+            out.append((x, int(round(float(ledge(P, x, L)))), rank, look, rnd.randint(BEATS) if rnd.uniform() < 0.10 else None))
+            x += GAPS[rank][rnd.randint(len(GAPS[rank]))]
+    return out
 
 
 def lay_crowd(im, P, p):
-    for x, y, size, look, when in CROWD[P['key']]:
+    tall = (2, 3, 3)
+    dark = {(x, y - j) for x, y, rank, _, _ in CROWD[P['key']] for j in range(tall[rank])}
+    for x, y, rank, side, when in CROWD[P['key']]:
+        for j in range(tall[rank]):
+            im[y - j, x] = rgb(STROKES[rank][0])
         if when is not None and (p - when) % BEATS < 14:
-            x += 1
-        figure(im, FAR[size][look], x, y, INK)
+            side = 0 if side else 1
+        q = x + side, y - (tall[rank] == 3)
+        if side and 0 <= q[0] < N and q not in dark and (q[0] + side, q[1]) not in dark:
+            im[q[1], q[0]] = rgb(STROKES[rank][1])
 
 
 # ---- the scene
@@ -392,13 +405,12 @@ PLAN = {
                faces=[dict(pts=[(-1, 36), (9, 37), (11, 64), (-1, 64)], step=2.6, lean=0.25, seed=1), dict(pts=[(8, 37), (17, 37), (19, 64), (10, 64)], step=1.3, lean=-0.2, seed=2),
                       dict(pts=[(16, 37), (23, 37), (24, 64), (18, 64)], step=3.2, lean=0.3, seed=3), dict(pts=[(22, 37), (29, 39), (31, 64), (23, 64)], step=4.6, lean=0.3, seed=4)],
                head_foot=[(-1, 51), (8, 50), (14, 48.4), (21, 46.6), (28, 44.4)],
-               stack_x=21, back=[(21, 51), (24, 47), (29, 44), (37, 42), (46, 40.4), (55, 41), (65, 39.4)],
+               stack_x=21, back=[(21, 51), (22, 48.6), (24, 46.4), (26, 44.6), (28, 43.2), (33.4, 43), (35, 42), (40, 41.6), (49.4, 42.2), (50.6, 43.4), (55.6, 43.2), (57, 42), (65, 41.4)],
                front=[(21, 52), (26, 55.6), (33, 57), (43, 56.4), (53, 57.6), (65, 57)],
                foot=[(20, 57), (26, 60), (34, 61.6), (45, 61.2), (55, 62.2), (65, 61.6)],
-               seed=6,
-               near=[(31, 49, 'small', 1), (45, 48, 'small', 0), (57, 49, 'small', 1),
-                     (34, 57, 'long', 1), (41, 57, 'stand', 1), (48, 57, 'tall', 0), (54, 57, 'long', 0), (60, 57, 'stand', 0)],
-               gap=(27, 55), lane=31),
+               level=42.2, seed=26,
+               near=[(36, 'stand', 0), (44, 'stand', 1), (51, 'stretch', 0), (57, 'bow', 0)],
+               gap=28, lane=22),
     False: dict(key='face', up=False, surge=1.5, start=47, lamp=(5, 30.5), hor=41, focus=50, middle=33, deep=0.16, wide=0.15,
                 sky=[(0, 0.8), (12, 1.8), (26, 3.0), (31, 4.4), (36, 6.6), (41, 8.6)],
                 tower=(5, 25, 52, 4), annexe=(10, 15, 52),
@@ -406,13 +418,12 @@ PLAN = {
                 faces=[dict(pts=[(-1, 52), (9, 53), (11, 64), (-1, 64)], step=2.6, lean=0.25, seed=1), dict(pts=[(8, 53), (15, 53), (17, 64), (10, 64)], step=1.3, lean=-0.2, seed=2),
                        dict(pts=[(14, 53), (23, 56), (24, 64), (16, 64)], step=4.2, lean=0.3, seed=3)],
                 head_foot=[(-1, 62.4), (8, 61.6), (14, 60.4), (21, 58.4)],
-                stack_x=21, back=[(21, 56), (24, 53), (29, 50.4), (37, 48.4), (46, 46.8), (55, 47), (65, 45.6)],
+                stack_x=21, back=[(21, 56), (22, 54.6), (24, 52.4), (26, 50.6), (28, 49.2), (33.4, 49), (35, 48), (40, 47.6), (49.4, 48.2), (50.6, 49.4), (55.6, 49.2), (57, 48), (65, 47.4)],
                 front=[(21, 57), (26, 59.8), (33, 60.8), (43, 60.2), (53, 61), (65, 60.6)],
                 foot=[(20, 60.4), (26, 62), (34, 62.8), (45, 62.4), (55, 63), (65, 62.6)],
-                seed=14,
-                near=[(31, 54, 'small', 1), (45, 53, 'small', 0), (57, 54, 'small', 1),
-                      (34, 61, 'long', 1), (41, 60, 'stand', 1), (48, 60, 'tall', 0), (54, 61, 'long', 0), (60, 61, 'stand', 0)],
-                gap=(27, 60), lane=40),
+                level=48.2, seed=15,
+                near=[(36, 'stand', 0), (44, 'stand', 1), (51, 'stretch', 0), (57, 'bow', 0)],
+                gap=28, lane=29),
 }
 CROWD = {P['key']: crowd(P) for P in PLAN.values()}
 _STILL = {}
@@ -450,7 +461,7 @@ def still(art):
     annexe(B, *P['annexe'])
     tower(B, *P['tower'])
     # the stack
-    back, front, foot = (curve(P[q], XX) for q in ('back', 'front', 'foot'))
+    back, front, foot = crest(P, XX), curve(P['front'], XX), curve(P['foot'], XX)
     here = XX >= P['stack_x']
     side = here & (YY >= np.round(front)) & (YY <= np.round(foot))
     u = XX + 0.5 * (YY - front) + 1.4 * (vn(XX, YY, 4, 41) - 0.5)
@@ -459,7 +470,13 @@ def still(art):
     C.put(side, 'or_basalt', whole(np.clip(2.6 + 2.6 * (_hash(slab, np.floor(t * 1.8 + _hash(slab, 2, 5)), 9) - 0.5) - 1.0 * t, 0.3, 6), 2))
     top = here & (YY >= np.round(back)) & (YY < np.round(front))
     v = (YY - back) / np.maximum(1, front - back)
-    C.put(top, 'or_yaquina_guano', whole(np.clip(4.2 + 0.7 * v + 0.8 * (vn(XX * 0.5, YY, 2.2, 43) - 0.5), 1, 8), 2))
+    slab = np.floor((XX + 0.7 * (YY - back) + 2.0 * (vn(XX, YY, 4, 47) - 0.5)) / 5.2)
+    C.put(top, 'or_yaquina_guano', whole(3.3 + 1.5 * (_hash(slab, np.floor(v * 2.2 + _hash(slab, 4, 6)), 13) - 0.5), 2))
+    for L in LEDGES:                                       # each ledge: a pale lip at its birds' feet with a ragged end, shade under its middle
+        row = np.round(ledge(P, XX, L))
+        C.put(top & (YY == row + 1) & (XX >= L[0] - 1) & (XX <= L[1] + 1), 'or_yaquina_guano', whole(4.6 + 1.0 * vn(XX, 9 * L[0] + 0 * XX, 3.0, 59), 2))
+        C.put(top & (YY == row + 2) & (XX >= L[0] + 1) & (XX <= L[1] - 2), 'or_yaquina_guano', 2.6)
+    C.put(top & (YY == np.round(back)), 'or_yaquina_guano', whole(4.8 + 1.4 * vn(XX, 0 * XX, 4.0, 63), 2))
     C.put(top & (YY >= np.round(front) - 1), 'or_yaquina_guano', 6.6)
     _STILL[art] = A, S, B, C, low, foot
     return _STILL[art]
@@ -491,29 +508,28 @@ def foam(im, P, p, foot, x0, x1, seed, big):
                 im[y, x] = colours('or_snow', np.array(6.6 if j <= 0 else 5.6 if j < down else 3.6))
 
 
-def murre(im, kind, x, foot, left):
+def murre(im, P, kind, x, left):
+    """One near bird; x: the first column of its six, so that its body keeps its place in every pose."""
     rows = MURRE[kind]
-    figure(im, rows, x - (len(rows[0]) - 3 if left else 1), foot, INK, flip=bool(left))
+    foot = int(round(float(crest(P, x + (4 if left else 1)))))
+    figure(im, rows, x - (len(rows[0]) - 6 if left else 0), foot, INK, flip=bool(left))
 
 
-BOW = 9                                # the pose the beam's light reaches the near birds
+NOD = 9                                # the pose the beam's light reaches the near birds
 
 
 def life(im, P, p):
-    """The near birds at pose p, and the two that change places."""
-    gx, gy = P['gap']
-    for i, (x, foot, kind, left) in enumerate(P['near']):
-        when = (BOW + i * 3 % 8) % BEATS
-        low = (p - when) % BEATS < 3
-        pose = {'small': 'smallbow'}.get(kind, 'bow') if low else kind
-        murre(im, pose, x, foot, left)
-    if p < 9 or p >= 26:                                   # at home, turned to the water; it stretches up before it goes, the new one bows when it has landed
-        murre(im, 'bow' if p in (26, 27) else 'tall' if p in (7, 8) else 'stand', gx, gy, 1)
+    """The near birds on the crest at pose p, and the two that change places."""
+    for i, (x, kind, left) in enumerate(P['near']):
+        lit = (p - NOD - 2 * i) % BEATS < 4
+        murre(im, P, {'bow': 'stand'}.get(kind, 'nod') if lit else kind, x, left)       # as the light passes the others nod, and the bowing one looks up
+    if p < 9 or p >= 26:                                   # at home; it stretches up before it goes, the new one nods when it has landed
+        murre(im, P, 'nod' if p in (27, 28) else 'stretch' if p in (7, 8) else 'stand', P['gap'], 1)
     for q, out in ((p - 9, True), (25 - p, False)):        # one goes up from its place and off to the right; the other comes in the same way
         if 0 <= q < 9 and (out or p >= 17):
-            x = gx - 2 + [1, 4, 9, 14, 19, 24, 29, 34, 39][q]
-            y = round(P['lane'] + (gy - 4 - P['lane']) * [0.8, 0.5, 0.25, 0.1, 0, 0, 0, 0, 0][q]) - (0 if out else 2) + (q == 6) - (q == 7)
-            figure(im, FLYER['up' if q % 2 == 0 else 'down'], x, y + 2, INK, flip=not out)
+            x = P['gap'] - 4 + [0, 5, 10, 15, 20, 25, 30, 35, 40][q]
+            y = P['lane'] + [5, 2, 1, 0, 0, 1, 1, 0, 0][q]
+            figure(im, FLYER['up' if q % 2 == 0 else 'down'], x, y + 7, INK, flip=not out)
 
 
 def frame_at(p, art):
@@ -563,5 +579,5 @@ def paint_version(v):
 
 if __name__ == '__main__':
     skies = {'dusk': [(y, pk.shade('or_dusk', s)) for y, s in PLAN[False]['sky'][:3]]}
-    _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT, skies=skies, keep=set(INK.values()))
+    _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT, skies=skies, keep=set(INK.values()) | {c for pair in STROKES for c in pair})
     pk.finish(problems, code)
