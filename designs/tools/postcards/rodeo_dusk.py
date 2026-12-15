@@ -4,7 +4,7 @@ The picture. A palomino and its rider, in a plain coral shirt, jeans and a light
 board fence and low wooden bleachers full of people in warm half-light. Two floodlight poles carry their lamps in a solid block and send broad soft beams down into the dusty air. The sky is slate and indigo with a last
 band of rose and ember over the top bench.
 
-The story, once a loop (48 frames at 200 ms). The horse gallops in from the left beyond the barrel, rounds it by the right in six leaning poses and runs out to the left on this side of it. Its hooves throw a fan of
+The story, once a loop (48 frames at 200 ms). The horse gallops in from the left beyond the barrel, rounds it by the right in six leaning poses, its hooves under it and its back level, and runs out to the left on this side of it. Its hooves throw a fan of
 dust, which swells in the light, hangs and thins; a ripple of raised arms passes along the benches; the arena is quiet; then a look-alike gallops in and reaches the pose of frame 0.
 The rider steps on the even frames only, and the dust, the light and the arms on the odd ones, so nothing blinks and no step changes more than a twentieth of the panel.
 
@@ -183,6 +183,10 @@ GALLOP = {
     'push': dict(up=0.00, dip=-0.10, fore=(((0.86, 0.82), (0.74, 0.42)), ((0.80, 0.66), (0.52, 0.36))), hind=(((-0.98, 0.52), (-0.92, 0.02)), ((-0.78, 0.48), (-0.48, 0.02)))),
     'reach': dict(up=0.02, dip=0.02, fore=(((0.88, 0.66), (1.22, 0.34)), ((0.78, 0.56), (0.96, 0.14))), hind=(((-1.08, 0.60), (-1.44, 0.26)), ((-1.00, 0.46), (-1.22, 0.08)))),
     'land': dict(up=-0.02, dip=0.08, fore=(((0.66, 0.48), (0.80, 0.02)), ((0.54, 0.46), (0.36, 0.02))), hind=(((-0.94, 0.70), (-1.14, 0.46)), ((-0.82, 0.62), (-0.86, 0.32)))),
+    # the turn: hindquarters a little low, hind hooves planted under the body, the forelegs apart
+    'sit': dict(up=-0.03, dip=-0.07, fore=(((0.80, 0.68), (0.54, 0.48)), ((1.02, 0.82), (1.46, 0.38))), hind=(((-1.04, 0.54), (-0.86, 0.04)), ((-0.76, 0.50), (-0.44, 0.04))), wide=0.17, proud=0.12),
+    'plant': dict(up=-0.02, dip=-0.04, fore=(((0.70, 0.54), (0.64, 0.04)), ((0.84, 0.74), (0.66, 0.42))), hind=(((-1.02, 0.54), (-0.90, 0.04)), ((-0.84, 0.50), (-0.54, 0.04))), wide=0.19, proud=0.12),
+    'square': dict(up=-0.02, dip=-0.04, fore=(((0.72, 0.58), (0.82, 0.10)), ((0.62, 0.52), (0.60, 0.04))), hind=(((-0.90, 0.50), (-0.72, 0.04)), ((-0.96, 0.52), (-0.84, 0.04))), wide=0.17, proud=0.14),
 }
 STRIDE = ('gather', 'push', 'reach', 'land')
 
@@ -190,31 +194,32 @@ STRIDE = ('gather', 'push', 'reach', 'land')
 def solids(pose, look=0.0, sway=0.0):
     """The figure as tapering rods: (material, from, to, thickness there, thickness here). look: how far head and neck bend to its left; sway: the tail's swing."""
     G = GALLOP[pose]
-    u, d = G['up'], G['dip']
+    u, d, side, proud = G['up'], G['dip'], G.get('wide', 0.15), G.get('proud', 0)
 
     def b(x, y, z):                    # a point of the body, with the forehand up or down
         return x, y, z + u - d * (x + 0.2) * 0.9
     L = []
-    for near, y in ((0, 0.15), (1, -0.15)):
+    for near, y in ((0, side), (1, -side)):
         for limb, root, r in ((G['fore'], (0.46, 0.98), (0.135, 0.085, 0.06)), (G['hind'], (-0.62, 1.02), (0.20, 0.10, 0.065))):
             (kx, kz), (hx, hz) = limb[near]
             a, k, h = b(root[0], y, root[1]), (kx, y, kz + u), (hx, y * 0.9, hz + u * 0.5)
             L += [('coat', a, k, r[0], r[1]), ('leg', k, h, r[1] * 0.9, r[2]), ('hoof', h, (h[0] + 0.07, h[1], h[2] - 0.0), 0.07, 0.07)]
     L += [('coat', b(-0.62, 0, 1.17), b(0.0, 0, 1.12), 0.34, 0.33), ('coat', b(0.0, 0, 1.12), b(0.42, 0, 1.16), 0.33, 0.33)]
-    poll, nose = b(1.06, look * 0.55, 1.74), b(1.44, look * 0.95, 1.36)
-    L += [('coat', b(0.44, 0, 1.30), b(0.80, look * 0.22, 1.54), 0.26, 0.19), ('coat', b(0.80, look * 0.22, 1.54), poll, 0.19, 0.135), ('coat', poll, nose, 0.145, 0.085),
-          ('nose', nose, (nose[0] + 0.03, nose[1], nose[2] - 0.04), 0.095, 0.09), ('coat', (poll[0] - 0.04, poll[1] + 0.07, poll[2] + 0.1), (poll[0] - 0.02, poll[1] + 0.09, poll[2] + 0.25), 0.05, 0.035),
-          ('coat', (poll[0] - 0.04, poll[1] - 0.07, poll[2] + 0.1), (poll[0] - 0.02, poll[1] - 0.09, poll[2] + 0.25), 0.05, 0.035)]
+    ear = 0.08 if proud else 0.05
+    poll, nose = b(1.06, look * 0.55, 1.74 + proud), b(1.44 - proud * 0.4, look * 0.95, 1.36 + proud * 1.2)
+    L += [('coat', b(0.44, 0, 1.30), b(0.80, look * 0.22, 1.54 + proud * 0.5), 0.26, 0.19), ('coat', b(0.80, look * 0.22, 1.54 + proud * 0.5), poll, 0.19, 0.135), ('coat', poll, nose, 0.145, 0.085),
+          ('nose', nose, (nose[0] + 0.03, nose[1], nose[2] - 0.04), 0.095, 0.09), ('coat', (poll[0] - 0.04, poll[1] + 0.07, poll[2] + 0.1), (poll[0] - 0.02, poll[1] + 0.09, poll[2] + 0.25), ear, ear - 0.015),
+          ('coat', (poll[0] - 0.04, poll[1] - 0.07, poll[2] + 0.1), (poll[0] - 0.02, poll[1] - 0.09, poll[2] + 0.25), ear, ear - 0.015)]
     L += [('eye', (poll[0] + 0.11, poll[1] + y, poll[2] - 0.05), (poll[0] + 0.13, poll[1] + y * 1.02, poll[2] - 0.07), 0.05, 0.05) for y in (0.11, -0.11)]
     L += [('mane', (poll[0] + 0.12, poll[1], poll[2] + 0.03), (nose[0] + 0.03, nose[1], nose[2] + 0.10), 0.055, 0.055)]          # a white blaze
     for t, back in ((0.15, 0.20), (0.42, 0.30), (0.7, 0.32), (0.96, 0.26)):              # the mane in four flying locks
-        x, y, z = 0.46 + 0.6 * t, look * 0.5 * t, 1.50 + 0.36 * t
-        L.append(('mane', b(x, y, z), b(x - back, y + sway * 0.12, z + 0.17), 0.10, 0.055))
+        x, y, z = 0.46 + 0.6 * t, look * 0.5 * t, 1.50 + (0.36 + proud) * t
+        L.append(('mane', b(x, y, z), b(x - back, y + sway * 0.12, z + (0.10 if proud else 0.17)), 0.08 if proud else 0.10, 0.055))
     tail = [(-0.92, 0, 1.30), (-1.14, sway * 0.2, 1.42), (-1.42, sway * 0.6, 1.34), (-1.74, sway, 1.20)]
     L += [('mane', b(*p), b(*q), r, s) for p, q, r, s in zip(tail, tail[1:], (0.07, 0.10, 0.11), (0.10, 0.11, 0.05))]
     # the rider: plain shirt, jeans, boots, a light hat, hair tied back; a plain saddle
     L += [('saddle', b(-0.26, 0, 1.46), b(0.14, 0, 1.45), 0.13, 0.12), ('saddle', b(-0.06, 0.27, 1.22), b(-0.06, -0.27, 1.22), 0.12, 0.12)]
-    hip, neck = b(-0.08, 0, 1.64), b(0.12, 0, 2.10)
+    hip, neck = b(-0.08, 0, 1.64), b(0.12 - proud, 0, 2.10)
     for y in (0.2, -0.2):
         L += [('jeans', (hip[0], y * 0.6, hip[2]), b(0.24, y * 1.75, 1.40), 0.13, 0.105), ('jeans', b(0.24, y * 1.75, 1.40), b(0.04, y * 1.9, 1.00), 0.10, 0.075),
               ('boot', b(0.04, y * 1.9, 0.94), b(0.18, y * 1.9, 0.90), 0.075, 0.06),
@@ -233,18 +238,18 @@ CAMERA = math.radians(14)                       # how far from above we look
 FINER = 6                                       # sub-pixels to a pixel
 
 
-def cast(L, yaw, lean, scale, box=44):
+def cast(L, yaw, lean, scale, box=44, above=CAMERA, planted=False):
     """The figure turned to a heading (degrees: 0 runs right, 90 away from us, -90 toward us) and leaned to its right by `lean` degrees, as {(column, row): (material, light 0..1)} from the ground
-    point under it. Each pixel is whole: the material that covers most of it, with that material's mean light."""
+    point under it. Each pixel is whole: the material that covers most of it, with that material's mean light. above: how far from above we look; planted: lean over the hooves and leave every hoof on the ground."""
     w = box * FINER
     deep, what, lit = np.full((w, w), -1e9), np.full((w, w), -1), np.zeros((w, w))
     c, s, cl, sl = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), math.cos(math.radians(lean)), math.sin(math.radians(lean))
-    ce, se = math.cos(CAMERA), math.sin(CAMERA)
+    ce, se = math.cos(above), math.sin(above)
     k = scale * FINER
 
     def world(p):
         x, y, z = p
-        y, z = y * cl - z * sl, z * cl + y * sl
+        y, z = (y - z * sl, z * cl) if planted else (y * cl - z * sl, z * cl + y * sl)
         return np.array([x * c - y * s, x * s + y * c, z])       # right, away, up
     lamp = LAMPS / np.linalg.norm(LAMPS)
     for name, p, q, r0, r1 in L:
@@ -285,22 +290,24 @@ def cast(L, yaw, lean, scale, box=44):
 
 
 # the ramp of each material, with its steps from shade to full light
-PAINT = {'coat': ('ok_rodeo_coat', 2.6, 8.4), 'leg': ('ok_rodeo_coat', 2.4, 7.6), 'hoof': ('ok_umber', 1.0, 3.0), 'nose': ('ok_rodeo_coat', 0.6, 3.0), 'mane': ('ok_rodeo_mane', 3.0, 10.0), 'saddle': ('ok_umber', 1.6, 5.0),
-         'jeans': ('ok_rodeo_denim', 1.8, 8.0), 'boot': ('ok_umber', 1.4, 3.6), 'shirt': ('ok_rodeo_shirt', 2.6, 8.4), 'skin': ('ok_rodeo_skin', 3.6, 9.0), 'hair': ('ok_umber', 2.0, 5.6),
+PAINT = {'coat': ('ok_rodeo_coat', 2.6, 7.5), 'leg': ('ok_rodeo_coat', 2.4, 7.0), 'hoof': ('ok_umber', 2.0, 4.0), 'nose': ('ok_rodeo_coat', 0.6, 3.0), 'mane': ('ok_rodeo_mane', 3.0, 10.0), 'saddle': ('ok_umber', 1.6, 5.0),
+         'jeans': ('ok_rodeo_denim', 2.4, 8.0), 'boot': ('ok_umber', 1.4, 3.6), 'shirt': ('ok_rodeo_shirt', 2.6, 8.4), 'skin': ('ok_rodeo_skin', 3.6, 9.0), 'hair': ('ok_umber', 2.0, 5.6),
          'eye': ('ok_umber', 0.4, 0.8), 'hat': ('ok_rodeo_mane', 4.0, 10.0)}
+# the heart of the turn, by step: pose, heading, lean, bend of the neck, swing of the tail, columns to the side. Nearer to a side view than the path itself, so that back, neck and legs read; every hoof that is down stays down
+TURN = {21: ('square', -47, 26, -0.05, 0.1, 0), 22: ('plant', -112, 28, -0.1, 0.1, 1), 23: ('plant', -132, 28, -0.2, 0.1, 0), 0: ('sit', -142, 28, -0.25, 0.1, -1)}
 _CAST = {}
 
 
-def rider(pose, yaw, lean, scale, look, sway):
+def rider(pose, yaw, lean, scale, look, sway, turning=False):
     """One pose of the horse and rider as {(column, row): (ramp, step)}, in four flat tones a material."""
-    key = pose, yaw, lean, scale, look, sway
+    key = pose, yaw, lean, scale, look, sway, turning
     if key not in _CAST:
-        out, px = {}, cast(solids(pose, look, sway), yaw, lean, scale)
+        out, px = {}, cast(solids(pose, look, sway), yaw, lean, scale, above=math.radians(6) if turning else CAMERA, planted=turning)
         front = max(d for _, _, d in px.values())
         for q, (m, light, d) in px.items():
             ramp, dark, full = PAINT[m]
             t = min(3, max(0, math.floor((light + 0.25) / 1.2 * 4))) / 3
-            back = 1.8 * min(1, max(0, (front - d - 0.7) / 0.9)) if m in ('coat', 'leg') else 0          # what is further off is darker, so a head stands out from its body
+            back = (0.4 if turning else 1.8) * min(1, max(0, (front - d - 0.7) / 0.9)) if m in ('coat', 'leg') else 0          # what is further off is darker, so a head stands out from its body
             out[q] = ramp, dark + (full - dark) * t - back
         _CAST[key] = out
     return _CAST[key]
@@ -559,12 +566,17 @@ def frame_at(k, art):
     if on:
         x, foot, yaw, lean, size, look = on
         shadow(x + 1, foot, 1.2 * size * abs(math.cos(math.radians(yaw))) + 0.5 * size)
-        px = rider(STRIDE[n % 4], yaw, lean, size, look, (0.75 if lean > 14 else 0.1) + 0.2 * (n % 2))
-    if on and foot <= bf:
+        if n in TURN:
+            pose, yaw, lean, look, sway, aside = TURN[n]
+            px = rider(pose, yaw, lean, size, look, sway, True)
+            x, foot = x + aside, foot + 1                                       # the hooves stand in the middle of the shadow
+        else:
+            px = rider(STRIDE[n % 4], yaw, lean, size, look, (0.75 if lean > 14 else 0.1) + 0.2 * (n % 2))
+    if on and on[1] <= bf:
         for (i, j), (ramp, step) in px.items():
             F.dot(x + i, foot + j, ramp, step)
     lay_barrel(F, bx, bf, bw, bh)
-    if on and foot > bf:
+    if on and on[1] > bf:
         for (i, j), (ramp, step) in px.items():
             F.dot(x + i, foot + j, ramp, step)
     F.lay(im)
