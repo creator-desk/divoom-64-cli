@@ -7,7 +7,7 @@ one. Outside the light everything is pale mist, with blue hills and wet firs, an
 price tag or lettering anywhere, and the stall is no real market's.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): the fishmonger at the left swings
-a salmon back, throws it over the ice, and the one at the right catches it in a sheet of paper, carries it to the gap in
+a salmon back, throws it over the ice, and the one at the right catches it in a sheet of paper held open like a sling, carries it to the gap in
 the middle of the ice and lays it down. All is quiet for a while; then the first one picks the same salmon up again. A
 gull on the end of the awning follows the fish with its head. Frame 0: the salmon at the top of its arc.
 
@@ -215,7 +215,8 @@ def salmon(s, x, y, slant, long, light=0.0, wrap=False, rim=False):
     ex, ey = .37 * long, .035 * long
     s.dots.append((x + ex * math.cos(a) - ey * math.sin(a), y - ex * math.sin(a) - ey * math.cos(a), 'wa_market_salmon', 0))
     if wrap:
-        fold = (np.abs(t + .10 * w) < .52) & (np.abs(v) <= deep + .05 * long) & (v < .34 * deep + .05 * long * np.sin(5 * t))
+        q = np.abs(t) / .60
+        fold = (q < 1) & (v < .30 * deep) & (v > -(deep + .07 * long) * np.sqrt(np.clip(1 - q ** 4, 0, 1)))
         s.add(fold, 'wa_market_canvas', 7.8, 'paper', 1.3)
 
 
@@ -233,9 +234,10 @@ def elbow(a, b, one, two, side):
 # Units are the art version's pixels.
 POSES = {
     'rest':    ((0, 14.5), (0, 24.5), (0.6, 30.8), (4.2, 15.0), (5.4, 16.4), (-2.2, 2.4)),
-    'ready':   ((-.4, 14.2), (0.2, 24.2), (1.0, 30.4), (5.6, 17.2), (11.6, 19.0), (-3.0, 3.0)),
-    'reach':   ((0.4, 14.0), (1.2, 23.8), (2.4, 30.0), (7.0, 22.0), (12.8, 25.4), (-3.2, 3.8)),
-    'stretch': ((0.8, 14.0), (2.0, 23.8), (3.4, 29.8), (7.8, 22.8), (13.8, 26.4), (-3.2, 4.2)),
+    'wait':    ((0, 14.5), (0, 24.5), (0.6, 30.8), (4.6, 16.2), (11.4, 16.4), (-2.2, 2.4)),
+    'ready':   ((-.4, 14.2), (0.2, 24.2), (1.0, 30.4), (5.6, 18.6), (12.6, 18.9), (-3.0, 3.0)),
+    'reach':   ((0.4, 14.0), (1.2, 23.8), (2.4, 30.0), (6.0, 19.4), (13.0, 20.0), (-3.2, 3.8)),
+    'stretch': ((0.8, 14.0), (2.0, 23.8), (3.4, 29.8), (6.6, 19.8), (13.8, 20.6), (-3.2, 4.2)),
     'caught':  ((-1.0, 12.6), (-1.2, 22.4), (-.2, 28.6), (5.0, 18.0), (10.6, 19.6), (-3.4, 3.6)),
     'hold':    ((-.5, 14.2), (-.4, 24.2), (0.2, 30.4), (5.0, 21.6), (10.4, 23.0), (-2.8, 2.8)),
     'lean':    ((1.8, 13.6), (4.6, 22.4), (7.0, 28.2), (11.4, 14.4), (15.4, 15.6), (-2.2, 5.0)),
@@ -331,31 +333,31 @@ class Person:
 # ---- the story
 
 # who does what at each of the 32 poses; pose 0 has the salmon at the top of its arc
-THROWER = ['follow', 'follow', ('follow', 'settle', .5), ('follow', 'settle', .67), ('follow', 'settle', .83), 'settle', 'settle',
-           ('settle', 'rest', .2), ('settle', 'rest', .2), ('settle', 'rest', .2), ('settle', 'rest', .6), ('settle', 'rest', .6),
-           ('settle', 'rest', .8)] + ['rest'] * 4 + [
-    ('rest', 'lean', .5), 'lean', ('lean', 'down', .5), 'down', ('down', 'lean', .33), ('down', 'lean', .67), 'lean', ('lean', 'hold', .33),
-    ('lean', 'hold', .67), 'hold', ('hold', 'low', .6), ('low', 'throw', .33), ('low', 'throw', .67), 'throw', 'follow']
-CATCHER = ['reach', 'stretch', 'stretch', ('stretch', 'caught', .6), 'caught', ('caught', 'lean', .33), ('caught', 'lean', .67), 'lean',
-           ('lean', 'down', .5), 'down', 'down', 'lean', ('lean', 'rest', .5)] + ['rest'] * 15 + ['ready'] * 4
+THROWER = ['follow', 'follow'] + [('follow', 'settle', .5)] * 3 + [('follow', 'settle', .65)] * 6 + [
+    'settle'] * 4 + [('settle', 'rest', .5), 'rest'] + [
+    ('rest', 'lean', .5), 'lean', ('lean', 'down', .5), 'down', ('down', 'lean', .35), ('down', 'lean', .67), 'lean', ('lean', 'hold', .24),
+    ('lean', 'hold', .56), 'hold', ('hold', 'low', .6), ('low', 'throw', .38), ('low', 'throw', .74), 'throw', 'follow']
+CATCHER = ['reach', 'stretch', 'stretch', ('stretch', 'caught', .45), 'caught', ('caught', 'lean', .27), ('caught', 'lean', .54),
+           ('caught', 'lean', .81), ('lean', 'down', .18), ('lean', 'down', .62), 'down', 'down', ('down', 'lean', .85),
+           ('lean', 'wait', .48)] + ['wait'] * 14 + ['ready'] * 4
 
 PLAN = {
     False: dict(size=.77, foot=62, thrower=7, catcher=56, long=14.5,
-                awning=(26, 31, 8, 55, 4, 59), bulbs=34, wall=32, ice=(46, 60), bank=(10, 52, 8, 55), gull=(55, 25), post=(60, 26),
+                awning=(26, 31, 8, 55, 4, 59), bulbs=34, wall=32, ice=(46, 60), bank=(10, 52, 8, 55), gull=(55, 25), post=(59, 26),
                 laid=[(20, 47.8, 4), (21, 52.4, 4)], spot=(32, 57.2, 2),
-                crabs=[('face', 33, 44), ('face-back', 33, 50), ('face-back', 41, 51)],
+                crabs=[('face', 30, 42), ('face-back', 34, 51), ('face-back', 41, 50)],
                 lemons=[(19, 56), (42, 57), (47, 56)], kelp=[[(13, 46), (18, 45), (24, 46.4), (31, 45), (36, 46.6)]],
-                hills=[(0, 17), (5, 19), (11, 23), (18, 27), (30, 29), (42, 28), (50, 24), (57, 18), (64, 15)],
-                firs=[(0, 19, 3), (4, 21, 3), (8, 24, 2), (57, 23, 3), (62, 17, 4)],
+                hills=[(0, 17), (5, 19), (11, 23), (18, 27), (30, 29), (42, 29), (50, 29), (57, 30), (64, 30)],
+                firs=[(0, 19, 3), (4, 21, 3), (8, 24, 2)],
                 fly=[(22, 39.8, 26), (27, 38.2, 12), (32, 37.8, 0), (37.4, 39.2, -16), (42, 42.4, -30), (46.4, 44.6, -20)]),
-    True: dict(size=.95, foot=62, thrower=8, catcher=56, long=18,
+    True: dict(size=.93, foot=62, thrower=8, catcher=56, long=18,
                awning=(10, 17, 5, 58, 0, 63), bulbs=21, wall=18, ice=(40, 58), bank=(9, 54, 6, 57), gull=(44, 9), post=None,
                laid=[(21, 42.4, 4), (22.5, 48, 4)], spot=(32, 54.4, 2),
-               crabs=[('art', 31, 37), ('art-back', 31, 45), ('art-back', 41, 46)],
+               crabs=[('art', 29, 35), ('art-back', 33, 47), ('art-back', 41, 46)],
                lemons=[(17, 53), (43, 53), (48, 51)], kelp=[[(13, 40), (19, 38.6), (26, 40.4), (34, 38.6), (40, 40.4)]],
                hills=[(0, 2), (8, 4), (18, 7), (28, 8), (38, 6), (48, 2), (56, 0), (64, 1)],
                firs=[(1, 3, 3), (6, 5, 3), (58, 2, 3), (62, 0, 4)],
-               fly=[(23, 30.2, 28), (27.5, 27.4, 14), (32, 26.4, 0), (37.5, 28.2, -18), (42.2, 32, -30), (45.6, 36.4, -22)]),
+               fly=[(23, 30.2, 28), (27.5, 27.4, 14), (32, 26.4, 0), (37.5, 28.2, -18), (42.2, 32, -30), (45.3, 36.0, -23)]),
 }
 FLY = {30: 0, 31: 1, 0: 2, 1: 3, 2: 4, 3: 5}
 
@@ -366,7 +368,10 @@ def mist_at(art):
     """The pale morning behind the stall: mist, paler low down, with blue hills and wet firs at the sides."""
     im = np.zeros((N, N, 3))
     top, low = (5.4, 8.6) if not art else (6.4, 8.8)
-    im[:] = colours('wa_mist', whole(top + (low - top) * np.clip(YY / (30 if not art else 16), 0, 1), 3))
+    s = top + (low - top) * np.clip(YY / (30 if not art else 16), 0, 1)
+    if not art:                       # a bluer bank of mist at the right, plain, for the white gull to stand against
+        s = s - 2.6 * ease((XX - 42) / 18) * ease((YY + 4) / 22)
+    im[:] = colours('wa_mist', whole(s, 3))
     return im
 
 
@@ -394,30 +399,31 @@ def stripe(im, x, y, band, s):
         im[y, x] = rgb(ramp('wa_fir', 5.0 + s) if band % 2 == 0 else ramp('wa_market_canvas', 8.0 + s))
 
 
-CRAB = {                              # one whole crab on top, claws up, and the backs of the others under it
-    'art': ['o.oo.........oo.o',
-            'ohoo.........ooho',
-            '.oho.........oho.',
-            '..ooo.......ooo..',
-            '...oo.ooooo.oo...',
-            '....ohHHHHHho....',
-            '.oo.hhHHHHHhh.oo.',
-            'o.oohhhhhhhhhoo.o',
-            '.o.oohhhhhhhoo.o.',
-            'o..o.ooooooo.o..o'],
+CRAB = {                              # one whole crab on top, pincers turned inward, and the backs of the others under it
+    'art': ['.hhhh...........hhhh.',
+            'ohoooho.......ohoooho',
+            'ooo...............ooo',
+            'ooo.ooo.......ooo.ooo',
+            'oooooo..ooooo..oooooo',
+            '.ooo..oHHHHHHHo..ooo.',
+            '..ooooohHHHHHhooooo..',
+            '.ooo..hhhhhhhhh..ooo.',
+            'oo..ooohhhhhhhooo..oo',
+            'o..oo...ooooo...oo..o'],
     'art-back': ['..ooooo..',
                  '.ohHHHho.',
                  'ohhhhhhho',
                  '.oohhhoo.',
                  'o.o...o.o'],
-    'face': ['o.oo.....oo.o',
-             'ohoo.....ooho',
-             '.oo.......oo.',
-             '..oo.ooo.oo..',
-             '.o.ohHHHho.o.',
-             'o.oohhhhhoo.o',
-             '.oo.hhhhh.oo.',
-             'o..o.....o..o'],
+    'face': ['.hhhh.......hhhh.',
+             'oooooo.....oooooo',
+             'oo.............oo',
+             'oooo.........oooo',
+             '.oo...ooooo...oo.',
+             '..ooohHHHHHhooo..',
+             '.oo..hhhhhhh..oo.',
+             'oo.ooohhhhhooo.oo',
+             'o..o.........o..o'],
     'face-back': ['..ooo..',
                   '.oHHHo.',
                   'ohhhhho',
@@ -475,11 +481,12 @@ def display(im, P, art, spot):
         rows = LEMON[kind]
         sprite(im, ['.' + 's' * (len(rows[0]) - 1)], x, y + len(rows), {'s': ('wa_market_ice', 3)})
         sprite(im, rows, x, y, LEMON_TONES)
-    for which, x, y in P['crabs']:
+    for which, x, y in P['crabs'][::-1]:              # the top crab last, its legs over the others
         rows = CRAB[which]
         for dx, dy in ((0, 1), (1, 0), (-1, 0), (0, -1)):
             sprite(im, rows, x + dx, y + dy, {c: ('wa_market_crab', .4) for c in 'ohH'})
-        sprite(im, rows, x, y, CRAB_TONES)
+        under = 1.5 if 'back' in which else -.6           # the ones beneath lie in its shade
+        sprite(im, rows, x, y, {c: (name, st - under) for c, (name, st) in CRAB_TONES.items()})
 
 
 def covers(s):
@@ -488,11 +495,11 @@ def covers(s):
 
 
 # the gull, standing, facing left toward the fish: its head high, level or bent down
-GULL_TONES = {'w': ('wa_market_salmon', 9.6), 'v': ('wa_market_salmon', 7.2), 'g': ('wa_market_salmon', 5), 'k': ('wa_market_salmon', .6),
+GULL_TONES = {'w': ('wa_market_salmon', 9.6), 'v': ('wa_market_salmon', 7.2), 'g': ('wa_market_salmon', 5), 'G': ('wa_market_salmon', 4.2), 'k': ('wa_market_salmon', .6),
               'b': ('wa_tulip_yellow', 5), 'l': ('wa_market_flank', 5.4)}
 GULL = {
-    'face': (['..wggg...', '.wwwggggk', '..wwggkk.', '...l.l...'],
-             {'high': ['..ww.....', 'bwkw.....', '..ww.....'], 'mid': ['..ww.....', '.wkw.....', 'b.ww.....'], 'low': ['.........', '.www.....', 'bwkww....']}),
+    'face': (['.wwGGG..', '.wwwGGGk', '..vvvGkk', '...l.l..', '...l.l..'],
+             {'high': ['..ww....', 'bwkw....', '..ww....'], 'mid': ['..ww....', '.wkw....', 'b.ww....'], 'low': ['........', '.www....', 'bwkw....']}),
     'art': (['...wwggg...', '..wwwgggg..', '..wwwggggkk', '...vwwgkk..', '....l.l....', '....l.l....'],
             {'high': ['...www.....', 'bbwkww.....', '...www.....'], 'mid': ['...www.....', '..wkww.....', 'bb.www.....'],
              'low': ['...........', '..www......', 'bwkwww.....'] }),
@@ -544,7 +551,7 @@ def bank(im, P):
     left, right = a0 + (b0 - a0) * t, a1 + (b1 - a1) * t
     crest = y0 + np.round(1.3 * (vn(XX, 0 * XX, 4, 5) - .5) * 2)
     mid = P['crabs'][0][1] + len(CRAB[P['crabs'][0][0]][0]) // 2
-    crest = np.where(np.abs(XX - mid) <= 6, y0 + 3, crest)          # a hollow, so that the claws stand against the dark boards
+    crest = np.where(np.abs(XX - mid) <= 5, y0 + 3, crest)          # a hollow, so that the claws stand against the dark boards
     on = (YY >= crest) & (YY <= y1) & (XX >= np.round(left)) & (XX <= np.round(right))
     chip = _hash(XX // 2 + YY * 3, YY, 11)
     s = 7.4 + 1.0 * (vn(XX, YY * 1.6, 5, 3) - .5) * 2 + np.where(chip > .80, 1.6, np.where(chip < .14, -1.8, 0))
@@ -592,21 +599,27 @@ def still(art, spot):
     return _STILL[art, spot].copy()
 
 
-PICKED, LAID = 21, 9                  # the poses at which the salmon leaves the ice and comes to lie on it
+PICKED, LAID = 21, 10                  # the poses at which the salmon leaves the ice and comes to lie on it
 HAS = {'thrower': range(PICKED, 30), 'catcher': range(4, LAID + 1)}
 
 
 def paper(s, m, pose):
-    """The catcher's sheet of paper: a slack cradle between two hands, or folded in one hand."""
-    near, far_ = pose_of(pose)[3:5]
-    if pose in ('ready', 'reach', 'stretch'):
-        (ax, ay), (bx, by) = near, far_
-        pts = [(ax - 1.6, ay + 3.4), (ax - .8, ay - .4), (ax + 2.2, ay - 2.4), (bx - 1.6, by - 3.0), (bx + .8, by - .4), (bx + 1.2, by + 3.0),
-               (bx - 1.6, by + .2), (ax + 2.6, ay + .4)]
-    else:
-        ax, ay = near
-        pts = [(ax - 1.6, ay + .8), (ax + 2.2, ay + 1.2), (ax + 1.8, ay - 5), (ax - 1.2, ay - 4.4)]
-    s.shape([m.at(q) for q in pts], 'wa_market_canvas', 7.8, 'paper', 1.2)
+    """The catcher's sheet of paper, a broad soft sling hanging open between two hands: wider than it is deep, its ends
+    rounded over the hands and its lower edge drooping."""
+    (ax, ay), (bx, by) = pose_of(pose)[3:5]
+    x, y, half = (ax + bx) / 2, (ay + by) / 2, max(5.4, (bx - ax) / 2 + 2)
+    tilt = max(-.1, min(.1, (by - ay) / max(4, bx - ax)))
+    f = ((SX - m.x) * m.face / m.size - x) / half
+    g = (m.foot - SY) / m.size - y - tilt * f * half
+    lip = .9 * f * f - .5                               # the near edge, slack in the middle
+    hem = -(.62 * half + 1.2) * np.sqrt(np.clip(1 - f ** 4, 0, 1))
+    wide = np.abs(f) < 1
+    ring = (np.abs(f) < 1 + .9 / half) & (g < lip - 1) & (g > hem - .9)
+    s.add(ring, 'wa_market_canvas', 2.4, 'ring', 0)     # a thin lilac shade, so that it parts from the ice
+    s.add(wide & (g < lip + 1.5) & (g > hem), 'wa_market_canvas', 4.6, 'fold', 0)
+    s.add(wide & (g < lip) & (g > hem), 'wa_market_canvas', 8.0, 'paper', 1.2)
+    ex, ey = x + .84 * half, y + .84 * half * tilt + .4          # the far hand's fingers over the outer end
+    s.limb([m.at((ex, ey + .5)), m.at((ex, ey - .5))], 1.3 * m.size, 1.2 * m.size, 'wa_skin', m.who['skin'] - .4, 'farhand', .5)
 
 
 def frame_at(p, art):
