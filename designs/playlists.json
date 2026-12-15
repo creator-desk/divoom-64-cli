@@ -230,6 +230,27 @@
     "shotgun-houses-art",
     "jackson-square-art"
    ]
+  },
+  {
+   "id": "yukon",
+   "title": "Yukon",
+   "description": "The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns, in animated pixel art.",
+   "soundtrack": "soundtrack-yukon",
+   "designs": [
+    "aurora-tent-art",
+    "miles-canyon-art",
+    "carcross-dunes-art",
+    "kaskawulsh-ski-plane-art",
+    "hot-springs-frost-art",
+    "emerald-lake-ice-art",
+    "dawson-ice-fog-art",
+    "kluane-dall-sheep-art",
+    "tagish-ice-fishing-art",
+    "wood-bison-art",
+    "dempster-highway-art",
+    "yukon-river-ice-art",
+    "klondike-sternwheeler-art"
+   ]
   }
  ]
 }
