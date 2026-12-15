@@ -1574,7 +1574,7 @@ mod tests {
     /// FNV-1a of the `site/chip.js` this file is a port of. When chip.js
     /// changes, make the same change here, run `site/dev/compare-chip.cjs`
     /// until it passes, then update this to the new value the test prints.
-    const CHIP_JS: u64 = 0x45b6_aa60_a096_a520;
+    const CHIP_JS: u64 = 0x35d8_e452_98ca_b866;
 
     #[test]
     fn the_port_follows_this_chip_js() {

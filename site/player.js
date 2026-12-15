@@ -127,9 +127,18 @@ export function setupRadio() {
   async function soundtrack(id) {
     const p = playlists.get(id);
     if (!p || !hasChip || typeof chip.load !== 'function') return null;
-    if (!timelines.has(p.soundtrack)) {
-      const list = await chip.load('soundtracks.json');
-      for (const t of list) if (!timelines.has(t.id)) timelines.set(t.id, timeline(t));
+    // Once more by itself before anyone is told it did not load: after a
+    // moment when the request failed, at once when the list read earlier
+    // lacks it (that list is older than the playlists).
+    for (const again of [false, true]) {
+      if (timelines.has(p.soundtrack)) break;
+      try {
+        const list = await chip.load('soundtracks.json', again);
+        for (const t of list) if (!timelines.has(t.id)) timelines.set(t.id, timeline(t));
+      } catch (err) {
+        if (again) throw err;
+        await new Promise((done) => { setTimeout(done, 1000); });
+      }
     }
     return timelines.get(p.soundtrack) || null;
   }
