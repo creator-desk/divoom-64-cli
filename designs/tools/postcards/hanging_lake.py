@@ -80,8 +80,8 @@ pk.register_ramps({
 
 pk.register_ramps({
     # the canyon's limestone in shade: near-black plum, plum-brown, warm brown, a warm tan
-    'co_hanging_stone': pk.make_ramp(['#120A18', '#24142A', '#3A2236', '#54323E', '#704648', '#8C5E54',
-                                      '#A87A64', '#C49A7C']),
+    'co_hanging_stone': pk.make_ramp(['#120A18', '#24142A', '#3C2434', '#58363C', '#765044', '#94684E',
+                                      '#B0865E', '#C8A27A']),
     # travertine: shaded ochre, warm cream, a pale ivory
     'co_hanging_trav': pk.make_ramp(['#4A3A44', '#7A6662', '#A89282', '#CCB89E', '#E6D6B8', '#F6ECD4',
                                      '#FFFAEC']),
@@ -160,28 +160,30 @@ GEO = {
              (39, 5.0), (45, 4.2), (50, 3.8), (54, 2.6), (58, 1.0), (61, -0.5), (65, -2)],
         lit=2.0,                                  # how deep the sun's band reaches below the rim
         top=10.6,                                 # the ice's highest lip (v = 0)
-        ledge=[(-1, 37.6), (5, 37.0), (14, 36.4), (24, 36.0), (33, 36.8), (43, 36.2), (52, 36.6), (59, 37.2),
-               (65, 38.0)],
+        ledge=[(-1, 35.0), (4, 36.4), (10, 37.4), (16, 36.6), (22, 35.8), (28, 36.4), (33, 37.4), (38, 36.8),
+               (44, 35.8), (50, 36.2), (56, 37.4), (61, 36.2), (65, 34.6)],
         thick=3.2,                                # the travertine's front face, in rows
-        shore=[(-1, 52.0), (6, 54.6), (14, 57.6), (19, 57.0), (23, 55.8), (27, 56.6), (33, 58.8), (44, 58.4),
-               (52, 56.2), (58, 54.0), (65, 51.0)],
+        shore=[(-1, 50.0), (4, 52.4), (9, 55.6), (13, 57.0), (17, 56.0), (20, 53.6), (23, 55.4), (27, 58.4),
+               (31, 60.0), (36, 60.4), (40, 59.0), (43, 57.2), (47, 57.6), (52, 55.6), (57, 52.6), (62, 50.0),
+               (65, 48.6)],
         banks=(3.0, 60.5),                        # the lake's left and right shores at its back
         thread=32.0, rock=(49.0, 50.4), log=((12.5, 45.6), (29.5, 51.6)),
-        spruce=((3.0, 17), (60.0, 20)), firs=[],
+        spruce=((3.2, 16), (60.4, 19)), firs=[],
     ),
     False: dict(
         rim=[(-1, -2), (3, -0.4), (6, 1.0), (10, 1.8), (16, 2.2), (24, 1.9), (32, 2.4), (40, 2.0), (48, 2.2),
              (54, 1.6), (58, 0.6), (61, -0.5), (65, -2)],
         lit=1.8,
         top=25.4,
-        ledge=[(-1, 42.0), (5, 41.4), (14, 40.9), (24, 40.6), (33, 41.2), (43, 40.8), (52, 41.0), (59, 41.6),
-               (65, 42.4)],
+        ledge=[(-1, 40.0), (4, 41.0), (10, 41.6), (16, 41.0), (22, 40.4), (28, 40.8), (33, 41.6), (38, 41.2),
+               (44, 40.4), (50, 40.7), (56, 41.6), (61, 40.6), (65, 39.4)],
         thick=2.4,
-        shore=[(-1, 54.6), (6, 56.6), (14, 58.8), (19, 58.4), (23, 57.4), (27, 58.0), (33, 59.6), (44, 59.2),
-               (52, 57.8), (58, 56.0), (65, 53.6)],
+        shore=[(-1, 53.6), (4, 55.4), (9, 57.6), (13, 58.6), (17, 58.0), (20, 56.4), (23, 57.6), (27, 59.6),
+               (31, 60.6), (36, 60.8), (40, 60.0), (43, 58.8), (47, 59.0), (52, 57.6), (57, 55.6), (62, 53.6),
+               (65, 52.6)],
         banks=(3.0, 60.5),
         thread=32.0, rock=(49.0, 54.0), log=((13.0, 48.8), (29.0, 53.8)),
-        spruce=((3.0, 9), (60.0, 11)), firs=[],
+        spruce=((3.2, 8), (60.4, 10)), firs=[],
     ),
 }
 
@@ -204,7 +206,7 @@ def ledge(art, x):
 def ledge_bottom(art, x):
     """The travertine's foot at the water: lobes bulging out over the lake, a different rhythm from the top."""
     lobe = math.sin(x / 2.6 + 0.8 + 0.9 * math.sin(x / 5.9)) ** 2
-    return interp(GEO[art]['ledge'], x) + GEO[art]['thick'] - 0.3 + 0.8 * lobe
+    return interp(GEO[art]['ledge'], x) + GEO[art]['thick'] - 0.5 + 1.4 * lobe
 
 
 def shore(art, x):
@@ -223,8 +225,8 @@ def in_lake(art, x, y):
         return 0.0
     u = max(0.0, min(1.0, (y + 0.5 - t0) / max(1.0, t1 - t0)))
     bl, br = GEO[art]['banks']
-    left = bl + 7.0 * u ** 2.2 + 0.8 * (vnoise(y, 0, 2.0, 15) - 0.5)
-    right = br - 6.0 * u ** 2.2 + 0.8 * (vnoise(y, 0, 2.0, 16) - 0.5)
+    left = bl + 5.0 * u ** 1.3 + 2.4 * math.sin(u * 6.5 + 0.4) * u + 1.2 * (vnoise(y, 0, 2.5, 15) - 0.5)
+    right = br - 3.0 * u ** 1.4 - 2.2 * math.sin(u * 5.2 + 1.3) * u + 1.2 * (vnoise(y, 0, 2.5, 16) - 0.5)
     a = min(1.0, y + 1 - t0, t1 - y)
     return a * smoothstep(x + 0.5 - left + 0.5) * smoothstep(right - x - 0.5 + 0.5)
 
@@ -269,8 +271,9 @@ def stone(art, x, y, w):
     crag = vnoise(x, y, 4.0, 22)
     quiet = 0.0 if art else smoothstep((1 - calm_zone(x, y + 1)))       # 0 behind the clock on the face
     amp = 0.35 + 0.65 * (1.0 if art else quiet)
-    tone = 3.5 + amp * (1.4 * (crag - 0.5) + 1.0 * (bed - 0.5)) - 0.5 * smoothstep((d - 6) / 10)
-    c = mix(ramp('co_hanging_stone', tone), ramp('co_snow', 2.0 + 0.6 * (tone - 3.0)), 0.25)   # in blue skylight
+    base = 3.1 + 1.5 * (1.0 if art else smoothstep((y - 24.0) / 5.0))     # the face's wall stays dark above
+    tone = base + amp * (1.4 * (crag - 0.5) + 1.0 * (bed - 0.5)) - 0.5 * smoothstep((d - 6) / 10)
+    c = mix(ramp('co_hanging_stone', tone), ramp('co_snow', 2.0 + 0.6 * (tone - 3.0)), 0.12)   # in blue skylight
     moss = smoothstep((vnoise(x, y, 3.0, 23) - 0.56) / 0.12) * smoothstep((d - 5) / 4) * amp
     c = mix(c, ramp('co_hanging_moss', 1.8 + 1.6 * crag), 0.8 * moss)
     lit_depth = GEO[art]['lit'] * (0.7 + 0.6 * vnoise(x, 0, 2.6, 24))
@@ -572,25 +575,47 @@ def travertine(im, art):
 
 # ---- the lake
 
+_SHORE = {}
+
+
+def shore_distance(art):
+    """Each lake pixel's distance to the nearest shore or ledge, in pixels (8-neighbour steps, diagonals 1.4)."""
+    if art in _SHORE:
+        return _SHORE[art]
+    inside = np.array([[in_lake(art, x, y) > 0.5 for x in range(N)] for y in range(N)])
+    d = np.where(inside, 99.0, 0.0)
+    for _ in range(12):
+        for dy, dx, w in ((0, 1, 1), (0, -1, 1), (1, 0, 1), (-1, 0, 1), (1, 1, 1.4), (1, -1, 1.4), (-1, 1, 1.4),
+                          (-1, -1, 1.4)):
+            d = np.minimum(d, np.roll(np.roll(d, dy, 0), dx, 1) + w)
+        d = np.where(inside, d, 0.0)
+    _SHORE[art] = d
+    return d
+
+
 def lake_depth(art, x, y):
-    """0 (shallow, bright) .. 1 (deep) at a lake pixel."""
-    t0, t1 = lake_top(art, x), shore(art, x)
-    u = (y + 0.5 - t0) / max(1.0, t1 - t0)
-    back = smoothstep(u / 0.3)
-    front = 1 - smoothstep((u - 0.6) / 0.4)
-    side = smoothstep((x - 6) / 12) * smoothstep((58 - x) / 12)
-    return back * front * side * (0.85 + 0.3 * (vnoise(x, y, 6.0, 121) - 0.5))
+    """0 (shallow, bright) .. 1 (deep) at a lake pixel: shallow along every shore, deepening toward the middle and
+    toward the pool under the falls' foot."""
+    dist = shore_distance(art)[y, x]
+    fx, fy = GEO[art]['thread'] + 0.5, lake_top(art, GEO[art]['thread'])
+    pool = math.exp(-((x + 0.5 - fx) / 9.0) ** 2 - ((y + 0.5 - fy - 4.0) / 5.0) ** 2)
+    d = smoothstep(dist / 7.0) * (0.75 + 0.25 * vnoise(x, y, 6.0, 121)) + 0.35 * pool * smoothstep(dist / 2.0)
+    return min(1.0, d)
 
 
 def skin(art, x, y):
-    """How much thin ice skins the lake here, 0..1: along the left edge and the near-left corner, and along the
-    right edge, with a broken, ragged rim."""
-    t0, t1 = lake_top(art, x), shore(art, x)
-    u = max(0.0, min(1.0, (y + 0.5 - t0) / max(1.0, t1 - t0)))
-    rag = 2.4 * (vnoise(x * 0.7, y * 1.4, 1.6, 131) - 0.5)
-    left = 9.0 + 9.0 * u ** 1.5 + rag
-    right = 53.0 - 2.0 * u - 2.0 * smoothstep((u - 0.5) / 0.5) + rag
-    return max(smoothstep((left - x) / 0.6), smoothstep((x - right) / 0.6))
+    """How much thin ice skins the lake here, 0..1: hugging parts of the shore unevenly, wide in some stretches and
+    missing in others, with a ragged edge; none in the open water by the falls' foot, some beside the dipper's rock."""
+    dist = shore_distance(art)[y, x]
+    if dist <= 0:
+        return 0.0
+    reach = 4.2 * smoothstep((vnoise(x * 0.7, y * 0.7, 6.0, 133) - 0.4) / 0.25)
+    rx, ry = GEO[art]['rock']
+    reach = max(reach, 3.5 * smoothstep((x - rx - 1.0) / 2.0) * smoothstep((y + 4 - ry) / 3.0))
+    reach *= smoothstep((abs(x + 0.5 - GEO[art]['thread'] - 0.5) - 6.0) / 4.0) if y < ry - 3 else 1.0
+    reach *= smoothstep((y + 0.5 - lake_top(art, x + 0.5) - 1.5) / 2.5)       # little along the ledge
+    reach += 1.4 * (vnoise(x * 1.3, y * 1.3, 1.6, 131) - 0.5)
+    return smoothstep((reach - dist) / 0.7 + 0.5)
 
 
 def lake(im, art, store):
@@ -608,7 +633,7 @@ def lake(im, art, store):
             if cov <= 0:
                 continue
             dep = lake_depth(art, x, y)
-            c = ramp('co_hanging_water', 6.7 - 2.6 * dep + 0.25 * (vnoise(x, y * 2, 5.0, 141) - 0.5))
+            c = ramp('co_hanging_water', 7.6 - 3.2 * dep + 0.25 * (vnoise(x, y * 2, 5.0, 141) - 0.5))
             r = y + 0.5 - t0
             if r < 1.0:
                 c = mix(c, ramp('co_hanging_water', 2.6), 0.6)                  # the ledge's shadow on the water
@@ -633,17 +658,20 @@ def lake(im, art, store):
                 c = mix(c, ice, sk)
             put(im, x, y, c, cov)
             water[y, x] = cov * (1 - sk)
-    # crisp 1 px cracks that wander across the skins
+    # crisp 1 px cracks that wander across the wider skins
     rnd = random.Random(7)
-    for sx, sy, dx, n in ((2.0, 0.55, 1.0, 7), (4.0, 0.85, 1.0, 9), (61.0, 0.3, -1.0, 6), (60.0, 0.7, -1.0, 7)):
-        t0, t1 = lake_top(art, sx), shore(art, sx)
-        x, y = sx, t0 + sy * (t1 - t0)
-        for k in range(n):
-            xi, yi = int(x), int(y)
-            if 0 <= xi < N and 0 <= yi < N and skin(art, xi, yi) > 0.9 and in_lake(art, xi, yi) > 0.9:
-                put(im, xi, yi, ramp('co_ice', 2.4), 0.8)
+    sk = np.array([[skin(art, x, y) for x in range(N)] for y in range(N)])
+    seeds = [(x, y) for y in range(N) for x in range(N) if sk[y, x] > 0.95 and in_lake(art, x, y) > 0.9]
+    for _ in range(5 if seeds else 0):
+        x, y = rnd.choice(seeds)
+        dx = rnd.choice((-1, 1))
+        for k in range(rnd.randint(4, 7)):
+            xi, yi = int(x), int(round(y))
+            if not (0 <= xi < N and 0 <= yi < N) or sk[yi, xi] < 0.9:
+                break
+            put(im, xi, yi, ramp('co_ice', 2.4), 0.8)
             x += dx
-            y += rnd.choice((-0.7, 0, 0, 0.6))
+            y += rnd.choice((-0.6, 0, 0, 0.5))
     # a pale broken edge where each skin gives way to open water
     for y in range(N):
         for x in range(N):
@@ -704,7 +732,7 @@ def near_bank(im, art):
             if below and d < 1.0:
                 c = mix(c, ramp('co_snow', 4.4), 0.5)                           # the bank's shaded lip
             put(im, x, y, c, 1 - lk)
-    for rx, w, h, dy in ((10.0, 4.0, 4.2, 2.6), (28.0, 2.6, 2.8, 2.0), (54.0, 3.4, 3.4, 2.2)):
+    for rx, w, h, dy in ((9.0, 3.6, 3.8, 2.4), (20.4, 3.0, 3.2, 1.4), (40.0, 2.2, 2.4, 2.2), (57.0, 3.2, 3.4, 1.6)):
         boulder(im, rx, shore(art, rx) + dy, w, h)
     dipper_rock(im, art)
 
@@ -746,57 +774,53 @@ def dipper_rock(im, art):
 
 
 def near_spruce(im, cx, foot, top, seed, reach, sun=1.0, clip=None):
-    """A narrow snowy spruce at the panel's edge: long, lumpy banks of snow left and right by turns, each sagging at
-    its tip over ragged rows of dark needles, the trunk dark between them, and a bowed tip."""
+    """A narrow snow-laden spruce at the panel's edge, in the Maroon Bells way but in fewer, larger shapes: tiers
+    well apart, each reaching far to one side and only a little to the other, sides alternating; a thick cushion of
+    snow on each bough, its top row brighter, sagging toward its tip; two rows of dark needles under it; the dark
+    trunk and the rock behind showing in the gaps between tiers."""
     rnd = random.Random(seed)
     height = foot - top
 
     def ok(x, y):
         return 0 <= x < N and 0 <= y < N and (clip is None or clip(x, y))
-    for y in range(int(top) - 1, N):
-        for x in (int(cx), int(cx) - 1 if y > top + height * 0.5 else None):
-            if x is not None and ok(x, y):
-                put(im, x, y, ramp('co_spruce', 0.6), 1.0)
+    for y in range(int(top), N):                                       # the trunk
+        if ok(int(cx), y):
+            put(im, int(cx), y, ramp('co_spruce', 0.7), 1.0)
     tiers = []
     side = -1 if seed % 2 else 1
-    y = top + 2.5
+    y = top + 1.5
     while y < N + 2:
         t = min(1.0, (y - top) / height)
-        w = 1.0 + reach * min(1.0, 2.5 * t) ** 0.7
-        main, other = w * rnd.uniform(0.7, 1.1), w * rnd.uniform(0.15, 0.5)
-        if not tiers:
-            main, other = w * 0.8, 0.2                    # the first tier to one side only: no cross under the tip
+        w = 1.2 + reach * min(1.0, 2.2 * t) ** 0.8
+        main, other = w * rnd.uniform(0.85, 1.05), w * rnd.uniform(0.2, 0.35)
         tiers.append((y, main, other) if side < 0 else (y, other, main))
-        side = -side if rnd.random() < 0.85 else side
-        y += rnd.uniform(3.0, 4.4) * (0.75 + 0.35 * t)
+        side = -side
+        y += rnd.uniform(5.2, 6.4)
     for i, (ty, wl, wr) in enumerate(tiers):
-        thick = 0.9 + 0.6 * min(1.0, (ty - top) / height)
         for x in range(math.floor(cx - wl - 1), math.ceil(cx + wr) + 2):
             u = (x + 0.5 - cx) / (wl if x + 0.5 < cx else wr)
-            if abs(u) >= 1.05:
+            if abs(u) >= 1.0:
                 continue
-            au = min(1.0, abs(u))
-            sag = 1.3 * au ** 1.7 + 0.7 * (noise(x // 2, i, seed + 1) - 0.5)
-            low = ty + sag
-            stop = low - thick * (1 - au ** 2.4) ** 0.5 - 0.4
-            for yy in range(round(low) + 1, round(low + 2.6 + 1.6 * noise(x, i, seed + 7) - 0.9 * au) + 1):
+            au = abs(u)
+            low = ty + 1.6 * au ** 1.8                                   # the bough sags toward its tip
+            depth = 1.3 * (1 - au ** 3) ** 0.5 + 0.5                      # the snow cushion's thickness
+            stop = low - depth
+            hang = 3.6 * (1 - au) ** 0.7 + 1.0 + 0.8 * (noise(x, i, seed + 7) > 0.6)
+            for yy in range(round(low) + 1, round(low + hang) + 1):        # the boughs' needles hanging under it
                 if ok(x, yy):
-                    put(im, x, yy, ramp('co_spruce', 1.0 + 0.9 * noise(x, yy, seed) + 0.5 * sun * (u < 0)))
+                    put(im, x, yy, ramp('co_spruce', 1.0 + 0.9 * (yy == round(low) + 1) + 0.5 * sun * (u < 0)))
             for yy in range(round(stop), round(low) + 1):
                 if not ok(x, yy):
                     continue
-                depth = smoothstep((yy - stop) / max(1.5, low - stop))
-                lit = sun * smoothstep((-u + 0.5) / 1.0)
-                cool = ramp('co_snow', 6.8 - 1.8 * depth - 0.8 * au)
-                c = mix(cool, ramp('co_snow', 8.4 - 1.0 * depth), 0.6 * lit)
-                put(im, x, yy, c, 1.0 if abs(u) < 1.0 else 0.5)
+                k = yy - round(stop)
+                lit = sun * smoothstep((-u + 0.6) / 1.2)
+                c = ramp('co_snow', (8.2 if k == 0 else 6.6 - 0.6 * min(k, 2)) - 0.6 * au)
+                c = mix(c, ramp('co_snow', 9.0 if k == 0 else 7.6), 0.5 * lit)
+                put(im, x, yy, c, 1.0)
     tx = int(round(cx))
-    for dx, dy, c in ((0, -3, 0.7), (0, -2, 1.0), (1, -2, 0.4), (-1, -1, 0.8), (0, -1, 1.0), (1, -1, 1.0)):
+    for dx, dy, a in ((0, -2, 0.8), (0, -1, 1.0), (1, -1, 0.5)):                  # a small bowed tip of snow
         if ok(tx + dx, int(top) + dy):
-            put(im, tx + dx, int(top) + dy, ramp('co_snow', 8.0) if dx <= 0 else ramp('co_snow', 6.4), c)
-    for dx, dy in ((0, 0), (1, 0), (0, 1)):
-        if ok(tx + dx, int(top) + dy):
-            put(im, tx + dx, int(top) + dy, ramp('co_spruce', 1.1), 1.0)
+            put(im, tx + dx, int(top) + dy, ramp('co_snow', 7.8), a)
 
 
 def side_clip(art):
@@ -808,8 +832,8 @@ def side_clip(art):
 def side_spruce(im, art):
     (lx, lt), (rx, rt) = GEO[art]['spruce']
     clip = side_clip(art)
-    near_spruce(im, lx, 63, lt, 301, 3.6, sun=0.5, clip=clip)
-    near_spruce(im, rx, 63, rt, 306, 3.4, sun=0.3, clip=clip)
+    near_spruce(im, lx, 63, lt, 301, 5.0, sun=0.5, clip=clip)
+    near_spruce(im, rx, 63, rt, 306, 4.6, sun=0.3, clip=clip)
 
 
 # ---- the dipper
