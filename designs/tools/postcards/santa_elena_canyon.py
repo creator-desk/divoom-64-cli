@@ -10,14 +10,15 @@ paddlers, seen from behind, makes the scale.
 The story, once a loop (48 frames at 200 ms), on the series' shared three-frame beat (`beat`), so there are 32 poses.
 The canoe rests on the water. Its two paddlers take four strokes and it draws away from us up the canyon; the wake
 opens behind it and breaks the reflection. They lift their paddles, the slow current brings the canoe back to where it
-was, and the mirror heals. Cliff swallows, four in the art version and three on the face, loop through the gap and past
-the lit wall all the while.
+was, and the mirror heals. Cliff swallows, dark against the sky and pale against the
+shaded wall, loop all the while: three in the art version, two on the face.
 
 How it is drawn. The canyon is a small piece of land: two banks in plan (`banks`), and a wall that climbs in an uneven
 stair of sheer faces and narrow ledges (`land`). One ray per pixel finds what it sees, so the ledges of both walls run
 together toward the bend, and the same rays turned at the water's surface give the true reflection. Tones are whole
-ramp steps. The face looks from nearer the lit wall, so that the shaded one stands behind the clock and date, kept
-quiet there and no lighter than TEXT_MAX_LUMA.
+ramp steps. On the face the shaded wall stands behind the clock and date, kept quiet there and no lighter than
+TEXT_MAX_LUMA, and the lit wall beside them is a nearer cliff drawn by hand (`cliff`): level beds, two setbacks and a
+slope of fallen blocks that opens toward us at the water.
 """
 import os
 import sys
@@ -237,6 +238,50 @@ def still(art):
     return im, river, S['wet'], solid
 
 
+# ---- the lit cliff on the face, drawn by hand: it stands nearer than in the art version
+
+# its outline: (row, last column), a straight face down to each setback, then the talus running out into the river
+EDGE = [(0, 7), (3, 7), (4, 8), (14, 8), (15, 12), (20, 12), (21, 13), (30, 13), (31, 16), (38, 16), (40, 19), (42, 20), (44, 24),
+        (46, 26), (47, 29)]
+# its beds: (row at the outline, rows higher at the panel's left edge)
+BEDS = [(5.6, 4), (14.6, 5), (30.6, 2), (36.6, 1)]
+# cracks: (column, from row, to row, how dark)
+CRACKS = [(8, 16, 27, 1.8), (2, 12, 19, 1.2)]
+FOOT = 47
+
+
+def cliff(im, river, wet):
+    """Level beds, each with a lit lip over a shaded underside that runs on to the panel's edge, two setbacks, and a
+    slope of fallen blocks at the water."""
+    edge = np.interp(YY, *zip(*EDGE))
+    on = (XX <= np.round(edge)) & (YY <= FOOT)
+    step = np.full((N, N), 6.6)
+    for i, (row, rise) in enumerate(BEDS):
+        line = np.round(row - rise * np.clip(1 - XX / np.interp(row, *zip(*EDGE)), 0, 1)
+                        + 1.6 * (vn(XX, 0 * XX, 4, 90 + i) - 0.5))
+        below = YY - line
+        step = np.where(below >= 0, (7.2, 6.4, 7.0, 5.8)[i], step)
+        worn = vn(XX, 0 * XX, 3, 95 + i)                                  # where the ledge has broken away
+        step = np.where(below == 0, np.where(worn > 0.36, 9.2, 7.4), step)                         # the lip, in the sun
+        step = np.where((below == -1) | ((below == -2) & (worn > 0.55)), np.where(worn > 0.3, 3.0, 4.6), step)   # shade
+    step = step + 0.9 * np.round(vn(XX + 0.3 * YY, YY * 0.5, 7, 81) * 2 - 1)
+    step = np.where((XX >= np.round(edge) - 1) & (step > 5), step - 1.6, step)                     # the face that turns away
+    for x, a, b, dark in CRACKS:                                           # a few upright cracks, none across a bed
+        step = np.where((XX == x + (YY > (a + b) / 2)) & (YY >= a) & (YY <= b), step - dark, step)
+    blocks = 5.6 + 2.6 * (vn(XX * 0.8, YY * 1.3, 2.2, 83) - 0.5) + 0.5 * np.round(vn(XX, YY, 5, 84) * 2 - 1)
+    talus = (YY > 37 + 4 * np.clip(1 - XX / 14, 0, 1)) & on
+    step = np.where(talus, blocks - 1.4 * (YY >= FOOT), step)
+    step = whole(np.clip(step, 2, 9.4))
+    im[on] = colours('tx_elena_sun', step)[on]
+    for y in range(FOOT + 1, N):                                           # and upside down in the river
+        up = 2 * FOOT + 1 - y
+        mine = XX[y] <= np.round(edge[up]) - 1
+        river[y, mine] = (2.4 + 0.62 * np.convolve(np.pad(step[up], 2, mode='edge'), np.ones(5) / 5, 'valid')
+                          - 0.06 * (y - FOOT))[mine]
+        wet[y] |= mine
+    wet &= ~on
+
+
 # ---- the gravel bar and its cane
 
 BAR = {True: (44, 53.5), False: (45, 54.5)}
@@ -272,18 +317,17 @@ def bar(im, river, wet, art):
 
 # ---- the canoe, seen from behind, its bow up the canyon to the left
 
-HULL = ['YY...........',
-        '.yYkkYY......',
-        '.yyYYkkkkYY..',
-        '..dyyyYYkkkYY',
-        '....ddyyyyYYy',
-        '.......ddddy.']
-CREW = ['.hh',
-        'hhH',
-        '.sS',
-        'ttT',
-        'tTT']
-SEATS = ((2, -3), (7, -1))                                               # bow, stern: the sprite's corner in the hull
+HULL = ['Y................',
+        'yYYkkkYY.........',
+        '.dyYYYkkkkkYY....',
+        '...ddyyYYYkkkkYYY',
+        '......dddyyyYYYy.',
+        '..........dddd...']
+CREW = ['.hh.',
+        'hhhH',
+        '.sS.',
+        'ttT.']
+SEATS = ((3, -2), (10, 0))                                               # bow, stern: the sprite's corner in the hull
 WEAR = ({'h': '#F4EADC', 'H': '#C8B8C0', 't': '#F0705C', 'T': '#B84454'},
         {'h': '#4A6CC8', 'H': '#30489C', 't': '#8CD0E8', 'T': '#4C94C0'})
 PAINT = {'Y': '#FFE070', 'y': '#F4B838', 'd': '#B87830', 'k': '#5A3848', 's': '#C88868', 'S': '#A06854', 'p': '#E0AC78',
@@ -291,10 +335,11 @@ PAINT = {'Y': '#FFE070', 'y': '#F4B838', 'd': '#B87830', 'k': '#5A3848', 's': '#
 # each stroke: the bow's paddle on the near side, the stern's on the far side; a hand's stub of the shaft and the blade,
 # so that no shaft lies across the pale gunwale
 STROKE = {'rest': [],
-          'reach': [(1, 0, 'p'), (0, 1, 'q'), (0, 2, 'q'), (-1, 3, 'b'), (-1, 4, 'b'), (10, -1, 'p'), (11, -1, 'p'), (12, -2, 'b'), (13, -2, 'b')],
-          'catch': [(1, 0, 'p'), (1, 1, 'q'), (1, 2, 'q'), (1, 3, 'b'), (1, 4, 'b'), (10, 0, 'p'), (11, 0, 'p'), (12, 1, 'b'), (13, 1, 'b')],
-          'pull': [(3, 2, 'q'), (3, 3, 'q'), (4, 5, 'b'), (4, 6, 'b'), (10, 0, 'p'), (11, 1, 'p'), (12, 2, 'p'), (13, 3, 'b'), (13, 4, 'b')]}
-HOME = {True: (36, 54), False: (26, 55)}
+          'reach': [(2, 0, 'p'), (1, 1, 'q'), (0, 2, 'b'), (-1, 3, 'b'), (13, 1, 'p'), (14, 0, 'p'), (15, -1, 'b'), (16, -1, 'b')],
+          'catch': [(2, 1, 'q'), (2, 2, 'q'), (2, 3, 'b'), (2, 4, 'b'), (13, 1, 'p'), (14, 1, 'p'), (15, 2, 'b'), (16, 2, 'b')],
+          'pull': [(4, 2, 'q'), (4, 3, 'q'), (5, 4, 'b'), (5, 5, 'b'), (13, 1, 'p'), (14, 1, 'p'), (15, 2, 'p'), (16, 2, 'p'),
+                   (17, 3, 'b'), (18, 4, 'b')]}
+HOME = {True: (31, 55), False: (25, 55)}
 POSE = {4: 'reach', 5: 'catch', 6: 'pull', 7: 'reach', 8: 'catch', 9: 'pull', 10: 'reach', 11: 'catch', 12: 'pull',
         13: 'reach', 14: 'catch', 15: 'pull'}
 # steps up the river at each pose: four strokes, a glide, and the current's slow return
@@ -333,7 +378,7 @@ def wake(art, p):
         if not 0 <= age < 11:
             continue
         x, y = place(art, born)
-        x, y = x + 9, y + 5
+        x, y = x + 13, y + 5
         r = 3.0 + 1.5 * age
         d = np.hypot((XX - x) / r, (YY - y) / (0.30 * r + 0.6))
         fall = 1 - age / 11
@@ -361,16 +406,16 @@ BIRDS = {'up': ['k....',
                  '..k.'],
          'far low': ['.kk.',
                      'k.kk']}
-INK = '#1C1638'
+# dark violet against the sky, pale lilac against the shaded wall
+INK, PALE = '#281C4E', '#B8A2CC'
 # each bird's loop: middle, reach, laps a loop, its start, how uneven its speed is, and its poses
-LOOPS = {True: [(26, 12, 5, 8, 2, 0.05, 0.5, 0), (12, 27, 8, 6, 1, 0.4, 0.35, 1), (28, 28, 3, 4, 1, 0.35, 0.4, 2),
-                (10, 10, 7, 5, 1, 0.05, 0.4, 2)],
-         False: [(11, 32, 2, 2, 1, 0.05, 0.4, 2), (5, 14, 2, 8, 1, 0.05, 0.4, 2), (4, 40, 2, 2, 1, 0.9, 0.4, 0)]}
+LOOPS = {True: [(28, 7, 3.6, 3, 2, 0.1, 0.3, 2, INK), (29, 18.5, 3, 3, 1, 0.6, 0.3, 4, INK), (43, 20, 5, 6, 1, 0.3, 0.4, 2, PALE)],
+         False: [(26, 34, 5, 3, 1, 0.1, 0.4, 2, PALE), (42, 37, 4, 4, 1, 0.45, 0.4, 5, PALE)]}
 
 
 def swallows(im, art, p):
     tau = 2 * np.pi
-    for mx, my, rx, ry, laps, at, uneven, kind in LOOPS[art]:
+    for mx, my, rx, ry, laps, at, uneven, kind, ink in LOOPS[art]:
         def where(q):
             t = laps * q / BEATS + at
             t = t + uneven * np.sin(tau * t) / tau
@@ -378,12 +423,12 @@ def swallows(im, art, p):
         (x, y), (x1, y1) = where(p), where(p + 0.5)
         vx, vy = x1 - x, y1 - y
         beat3 = (p // 2 + kind) % 4
-        pose = ('far', 'far low')[beat3 // 2] if kind == 2 else ('up', 'bank', 'down', 'bank')[beat3]
+        pose = ('far', 'far low')[beat3 // 2] if kind != 5 else ('up', 'bank', 'down', 'bank')[beat3]
         rows = BIRDS[pose]
         for j, r in enumerate(rows):
             for i, ch in enumerate(r if vx < 0 else r[::-1]):
                 if ch == 'k':
-                    dot(im, int(round(x)) - 2 + i, int(round(y)) - 2 + j, INK)
+                    dot(im, int(round(x)) - 2 + i, int(round(y)) - 2 + j, ink)
 
 
 # ---- the film
@@ -398,6 +443,8 @@ _STILL = {}
 def frame_at(p, art):
     if art not in _STILL:
         im, river, wet, solid = still(art)
+        if not art:
+            cliff(im, river, wet)
         bar(im, river, wet, art)
         for y, a, b, s in RIPPLES[art]:
             river[y, a:b] += s
