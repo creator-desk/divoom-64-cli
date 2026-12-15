@@ -1,30 +1,30 @@
 """route-66-neon: Route 66, the last design of the Arizona series.
 
-The picture. Blue hour on the main street of a small desert town, seen from across the road. The sky is huge and clear,
-deep blue going violet, with a thin line of rose and amber left along the horizon. Low fronts stand on the left: a
-motel wing under a flat overhanging roof, its doors each with a lamp, and a small diner with one wide lit window. Big
-neon shapes glow over them: a green saguaro on a tall post, a pink arrow that swoops over and down, and an amber coffee
-cup with turquoise steam; a row of bulbs runs along the motel's eave. Their colours lie in pools on the road. On the
-right the town stops: a side road sweeps out past a street lamp to a low line of mesas. The buildings, the signs and the car
-are invented; there is no name, number, lettering, shield or badge anywhere.
+The picture. Blue hour on the main street of a small desert town, seen from across the road. The sky is huge and
+clear, deep blue going violet, with a thin line of rose and amber left along the horizon. Low fronts stand on the
+left: a motel wing under a flat overhanging roof, its doors each with a lamp, and a small diner with one wide lit
+window. Big neon shapes glow over them: a green saguaro on a tall post, a pink arrow that swoops over and down, and an
+amber coffee cup with turquoise steam; a row of bulbs runs along the motel's eave. Their colours lie in pools on the
+road. On the right the town stops: a side road sweeps out past a street lamp to a low line of mesas. The buildings,
+the signs and the car are invented; there is no name, number, lettering, shield or badge anywhere.
 
-Something alive. A rounded old coupe, turquoise with a cream roof, rolls through once from left to right, its hubs
-turning and its headlight sliding along the road before it. A tumbleweed hops along the street behind it. The signs
-come on one at a time, each in three slow steps, hold together, and ease off; the last colour fades from the horizon
-while they shine, and comes back softly.
+Something alive. A rounded old pickup, turquoise with a cream roof, an open bed behind its small cab and a long bonnet
+before it, rolls through once from left to right, its hubs turning and its headlight sliding along the road before it.
+A tumbleweed hops along the street behind it. The signs come on one at a time, each in three slow steps, hold
+together, and ease off; the last colour fades from the horizon while they shine, and comes back softly.
 
 The loop. 48 frames at 200 ms on the shared beat of three frames (`beat`), two that may change and one that holds, so
 there are 32 poses. Frame 0: the car in the middle of the street, the saguaro and the cup fully lit and the arrow half
-awake. The car runs LAP columns a loop, four a pose, so it is out of sight for ten poses and back in its place as the
+awake. The car runs LAP columns a loop, four a pose, so it is out of sight for nine poses and back in its place as the
 loop ends. WAKE and EASE hold each sign's times.
 
 How it is drawn. The still town is painted once, as it looks with every sign dark. Each sign then has its own map of
 light: a halo round its tubes, a wash on the roofs and walls near it and a pool on the road, all added to the dusk by
 how bright the sign is (`level`). A dark tube still shows as dull glass, so each shape can be read before it wakes.
 
-The face. The clock and the date sit on still blue sky. The saguaro's sign stands in the left column, the other signs
-start under row 29, and every light fades out before x 10-54 above row 28, where nothing changes. The art version
-brings the signs closer and larger, up into the sky.
+The face. The clock and the date sit on still blue sky. The saguaro's sign, small and whole, stands in the left
+column, the other signs start under row 29, and every light fades out before x 10-54 above row 28, where nothing
+changes. The art version brings the signs closer and larger, up into the sky.
 
 The series' clock and date pair (TEXT) comes from superbloom_saguaro.py; the az_route_ ramps are this design's own.
 """
@@ -41,7 +41,7 @@ from postcards_kit import N, rgb, hexc, smoothstep  # noqa: E402
 SLUG = 'route-66-neon'
 FRAMES, SPEED = 48, 200
 META = {"title": "Route 66", "category": "creative",
-        "description": "Neon signs come on one by one over an old desert main street at dusk as a vintage coupe "
+        "description": "Neon signs come on one by one over an old desert main street at dusk as a vintage pickup "
                        "rolls past. #route66 #arizona #neon #pixelart"}
 TEXT = ('#FFFAF0', '#FFD092')
 
@@ -96,7 +96,8 @@ def sky_stops(art, fade=0.0):
     s = 'az_route_sky'
     if art:
         return [(0, ramp(s, 0.2)), (14, ramp(s, 0.9)), (26, ramp(s, 2.1)), (32, ramp(s, 3.6 - 0.4 * f)),
-                (35, ramp(s, 4.8 - 0.8 * f)), (38, ramp(s, 7.6 - f)), (40, ramp(s, 9.2 - f)), (h, ramp(s, 9.8 - f)), (63, ramp(s, 9.8 - f))]
+                (35, ramp(s, 4.8 - 0.8 * f)), (38, ramp(s, 7.6 - f)), (40, ramp(s, 9.2 - f)),
+                (h, ramp(s, 9.8 - f)), (63, ramp(s, 9.8 - f))]
     return [(0, ramp(s, 0.2)), (14, ramp(s, 1.4)), (27, ramp(s, 2.9)), (34, ramp(s, 4.2 - 0.4 * f)),
             (39, ramp(s, 6.0 - 0.8 * f)), (43, ramp(s, 8.4 - f)), (h, ramp(s, 9.8 - f)), (63, ramp(s, 9.8 - f))]
 
@@ -246,10 +247,10 @@ def post(im, art):
 
 # ---- the neon
 
-# tubes drawn by hand: g the saguaro, c the cup, s steam, u the saucer
+# tubes drawn by hand: g the saguaro, f its filled middle on the face, c the cup, s steam, u the saucer
 SAGUARO = {
-    False: ['.gg.....', 'g..g....', 'g..g....', 'g..g..g.', 'g..g.g.g', 'g..g.g.g', 'g..g.g.g', 'g..ggg.g', 'g......g',
-            'g.....g.', 'g..ggg..', 'g..g....', 'g..g....', 'g..g....', 'g..g....', 'g..g....'],
+    False: ['..ggg..', '..gfg..', '..gfg..', '..gfg.g', '..gfg.g', '..gfg.g', '..gfg.g', 'g.gfgg.', 'g.gfg..',
+            'g.gfg..', 'g.gfg..', '.ggfg..', '..gfg..', '..gfg..', '..gfg..', '..gfg..', '..gfg..'],
     True: ['.....ggg.....', '....g...g....', '....g...g....', '....g...g....', '....g...g....', '....g...g..g.',
            '....g...g.g.g', '....g...g.g.g', '....g...g.g.g', '....g...g.g.g', '....g...ggg.g', '.g..g.......g',
            'g.g.g......g.', 'g.g.g...ggg..', 'g.ggg...g....', 'g.......g....', '.g......g....', '..ggg...g....',
@@ -271,6 +272,7 @@ TUBE = {            # core, the glow's colour, the dull glass of a dark tube
     's': ('#D4FFF6', '#34DCE0', '#4A7C96'),
     'u': ('#D4FFF6', '#34DCE0', '#4A7C96'),
     'p': ('#FFD8EC', '#FF3C9C', '#94487C'),
+    'f': ('#30C870', None, '#2C5668'),
     'q': ('#D43A98', None, '#6A3468'),
     'b': ('#FFF0A8', '#FFA838', '#8A6A70'),
 }
@@ -345,7 +347,7 @@ def frames_of_signs(im, art):
         box(im, 38, 32, 38, L['diner'][2] - 1, c)
         box(im, 44, 32, 44, L['diner'][2] - 1, c)
     else:
-        box(im, 2, 26, 3, L['foot'], c)
+        box(im, 4, 27, 4, L['foot'], c)
         box(im, 10, 36, 10, L['motel'][2] - 1, c)
         box(im, 23, 43, 23, L['motel'][2] - 1, c)
         box(im, 36, 42, 36, L['diner'][2] - 1, c)
@@ -374,11 +376,12 @@ def light_maps(art, T):
         g = np.zeros((N, N, 3))
         near = {}
         for x, y, kind in px:
-            if kind == 'q':
+            if kind in 'fq':
                 continue
             d = np.hypot(XX - x, YY - y)
             v = near.setdefault(kind, np.zeros((N, N)))
-            np.maximum(v, 0.62 * np.exp(-((d / 1.35) ** 2)) + (0.11 if art else 0.17) * np.exp(-((d / 4.0) ** 2)), out=v)
+            wide = (0.11 if art else 0.17) * np.exp(-((d / 4.0) ** 2))
+            np.maximum(v, 0.62 * np.exp(-((d / 1.35) ** 2)) + wide, out=v)
         for kind, v in near.items():
             if sign == 'bulbs':
                 v = v * 0.9
@@ -426,59 +429,60 @@ def horizon_fade(p):
     return round(8 * smoothstep(min((p - 3) / 9.0, (28 - p) / 9.0))) / 8
 
 
-# ---- the coupe, drawn by hand, facing right
+# ---- the pickup, drawn by hand, facing right
 
 # r cream roof, R its shade, k glass, K its glint, t lit turquoise, T the body, d its shade, c chrome, h headlight,
-# w tyre, o hub, e a red tail lamp
-COUPE = ['.......rrrrrr...........',
-         '.....rrrrrrrrrr.........',
-         '....RKkkRkkKkkRr........',
-         '...tRkkkRkkkkkkRt.......',
-         '..tttttttttttttttttttt..',
-         '.tTTTTTTTTTTTTTTTTTTTTt.',
-         'etTttttTTTTcTTTTttttTThh',
-         'tTttTTTtdTTTTTTttTTTtdhh',
-         'cTtTwwwwTdTTTTTtwwwwTtdc',
-         'ccdwwoowwddddddwwoowwdcc',
-         '...wwoowwddddddwwoowwd..',
-         '....wwww........wwww....']
-CAR = {'r': '#FFF2D2', 'R': '#D8BCB0', 'k': '#2C3A72', 'K': '#8CA8DC', 't': '#9CF4E4', 'T': '#4CCCC4', 'd': '#268C9C',
-       'c': '#E8ECF4', 'h': '#FFF6C8', 'w': '#1C1838', 'o': '#D8D4E4', 'e': '#F0485C'}
-CAR_AT = {False: (21, 61), True: (20, 61)}         # left column at frame 0, the tyres' last row
+# w tyre, o hub, x its darker centre, e a red tail lamp
+PICKUP = ['.........rrrrrr.............',
+          '........rrrrrrrr............',
+          '........RkkkkkkKr...........',
+          '........RkkkkkkkR...........',
+          '........TTTTTTTTTttttttt....',
+          'ccccccccTTTTTTTTTTTTTTTTt...',
+          'TTTTTTTdTTTTTTTTTTdddttttt..',
+          'dttttttdTTTTTTTTTdtttttTTThh',
+          'ettTwwwtdcccccccddtTTwwwTThh',
+          'cTTwooowTdTTTTTTdTTTwooowTTc',
+          'ccdwoxowddddddddddddwoxowdcc',
+          '....www..............www....']
+CAR = {'r': '#FFF2D2', 'R': '#D8BCB0', 'k': '#1E2858', 'K': '#8CA8DC', 't': '#9CF4E4', 'T': '#4CCCC4', 'd': '#268C9C',
+       'c': '#E8ECF4', 'h': '#FFF6C8', 'w': '#1C1838', 'o': '#D8D4E4', 'x': '#5C5482', 'e': '#F0485C'}
+CAR_AT = {False: (18, 61), True: (17, 61)}         # left column at frame 0, the tyres' last row
 LAP, STRIDE = BEATS * 4, 4
-HUBS = [(5, 9), (17, 9)]
+HUBS = [(4, 9), (21, 9)]
+LONG = len(PICKUP[0])
 
 
 def car_x(art, p):
     return (CAR_AT[art][0] + STRIDE * p + 40) % LAP - 40
 
 
-def coupe(im, art, p, glow):
+def pickup(im, art, p, glow):
     x0, foot = car_x(art, p), CAR_AT[art][1]
-    y0 = foot - len(COUPE) + 1
+    y0 = foot - len(PICKUP) + 1
     # the headlight on the road: a warm wedge, brightest near the lamp
     for y in range(foot - 5, min(N, foot + 2)):
-        for x in range(max(0, x0 + 23), min(N, x0 + 46)):
-            d = x - x0 - 23
+        for x in range(max(0, x0 + LONG), min(N, x0 + LONG + 23)):
+            d = x - x0 - LONG
             spread = 0.8 + 0.16 * d
             v = y - (foot - 3.2 + 0.11 * d)
             if abs(v) < spread and y >= LAY[art]['road']:
                 a = 0.62 * (1 - d / 23.0) * smoothstep((spread - abs(v)) / 1.4)
                 im[y, x] += (arr('#FFDC8C') - im[y, x]) * a
-    for x in range(x0 + 1, x0 + 23):               # its shadow
+    for x in range(x0 + 1, x0 + LONG - 1):               # its shadow
         if 0 <= x < N:
             for y, a in ((foot, 0.55), (foot + 1, 0.4)):
                 if y < N:
                     im[y, x] += (arr('#221C44') - im[y, x]) * a
-    for j, row in enumerate(COUPE):
+    for j, row in enumerate(PICKUP):
         for i, ch in enumerate(row):
             if ch in CAR:
                 c = arr(CAR[ch])
                 if j < 7 and 0 <= x0 + i < N:          # the signs' colours slide over its roof and back
                     c = 255 - (255 - c) * (1 - np.clip(0.55 * glow[LAY[art]['road'] + 1, x0 + i], 0, 255) / 255)
                 put(im, x0 + i, y0 + j, c)
-    for hx, hy in HUBS:                            # the hub's dark quarter goes round as it rolls
-        i, j = ((0, 0), (1, 0), (1, 1), (0, 1))[p % 4]
+    for hx, hy in HUBS:                            # a shadow goes round the hub as it rolls
+        i, j = ((0, 1), (0, 0), (2, 0), (2, 1))[p % 4]
         put(im, x0 + hx + i, y0 + hy + j, '#9C90B4')
 
 
@@ -544,7 +548,7 @@ def frame_at(p, art):
             core, _, dull = TUBE[kind]
             put(im, x, y, pk.mix(dull, core, v))
     tumbleweed(im, art, p)
-    coupe(im, art, p, glow)
+    pickup(im, art, p, glow)
     return im
 
 
