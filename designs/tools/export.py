@@ -100,6 +100,8 @@ COLLECTIONS = [
      "Florida at the end of winter: clear springs, the Keys, the Everglades and the coast in turquoise, coral and gold."),
     ("arizona", "Arizona",
      "Arizona in early spring: desert flowers, red rock and deep canyons under gold light, violet dusk and dark starry skies."),
+    ("utah", "Utah",
+     "Utah as winter turns to spring: arches, spires and canyons of red rock, with the last snow under deep blue skies."),
 ]
 
 MEMBERS = {
@@ -180,7 +182,8 @@ MEMBERS = {
                "ice-cave", "caribou-crossing", "inlet-train", "stilt-town", "fishing-fleet", "great-peak",
                "orca-pod", "braided-river", "musk-oxen", "gold-rush-street", "glacier-calving"],
     "music-summer-festival": ["festival-main-stage", "symphony-under-stars", "salsa-street", "taiko-drums",
-                              "flamenco-courtyard", "seaside-bandstand", "rooftop-dj", "folk-festival"],
+                              "flamenco-courtyard", "seaside-bandstand", "rooftop-dj", "folk-festival",
+                              "gamelan"],
     "artists-summer-light": ["woman-with-parasol", "sorolla-seashore", "boating-party", "breezing-up",
                              "wheatfield-cypresses", "open-window-collioure"],
     "islands": ["blue-grotto", "mont-saint-michel"],
@@ -205,6 +208,9 @@ MEMBERS = {
     "arizona": ["flagstaff-dark-sky", "route-66-neon", "grand-canyon-snow", "superbloom-saguaro", "salt-river-horses",
                 "cathedral-rock", "organ-pipe", "javelinas", "horseshoe-bend", "chiricahua-hoodoos",
                 "vermilion-cliffs", "petrified-forest", "jerome-hillside", "lake-powell"],
+    "utah": ["zion-narrows", "goblin-valley", "fisher-towers", "delicate-arch-snow", "coral-pink-dunes",
+             "wasatch-powder", "bonneville-avocets", "antelope-island-bison", "capitol-reef-blossom",
+             "mesa-arch-sunrise", "bryce-hoodoos-snow", "flaming-gorge", "natural-bridges-stars", "dead-horse-point"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
