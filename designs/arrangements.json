@@ -17,7 +17,9 @@
   "soundtrack-arizona": {"title": "Desert Bloom", "bridge": "golden"},
   "soundtrack-utah": {"title": "Canyon Snow", "bridge": "anthem"},
   "soundtrack-georgia": {"title": "Azalea Morning", "bridge": "hearthside"},
-  "soundtrack-texas": {"title": "Bluebonnet Highway", "bridge": "golden"}
+  "soundtrack-texas": {"title": "Bluebonnet Highway", "bridge": "golden"},
+  "soundtrack-washington": {"title": "Evergreen Sound", "bridge": "seasons", "bpm": 132},
+  "soundtrack-virginia": {"title": "Tidewater", "bridge": "anthem"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

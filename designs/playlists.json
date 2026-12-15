@@ -383,6 +383,50 @@
     "san-antonio-river-walk-art",
     "santa-elena-canyon-art"
    ]
+  },
+  {
+   "id": "washington",
+   "title": "Washington",
+   "description": "Washington in April: tulip fields in the Skagit Valley, the rainforest, the volcanoes and Puget Sound, in animated pixel art.",
+   "soundtrack": "soundtrack-washington",
+   "designs": [
+    "seattle-ferry-art",
+    "mount-rainier-dawn-art",
+    "fish-market-stall-art",
+    "skagit-tulips-art",
+    "dry-falls-art",
+    "palouse-hills-art",
+    "mount-st-helens-art",
+    "chelan-orchards-art",
+    "lime-kiln-lighthouse-art",
+    "seattle-houseboats-art",
+    "deception-pass-art",
+    "diablo-lake-art",
+    "hoh-rainforest-art",
+    "ruby-beach-art"
+   ]
+  },
+  {
+   "id": "virginia",
+   "title": "Virginia",
+   "description": "Virginia in April: bluebells by the river, the Blue Ridge, Chesapeake watermen and island ponies, in animated pixel art.",
+   "soundtrack": "soundtrack-virginia",
+   "designs": [
+    "great-dismal-swamp-art",
+    "mabry-mill-art",
+    "virginia-vineyard-art",
+    "virginia-bluebells-art",
+    "chincoteague-ponies-art",
+    "chesapeake-oyster-boat-art",
+    "old-rag-summit-art",
+    "cape-henry-lighthouse-art",
+    "norfolk-tugs-art",
+    "richmond-rapids-art",
+    "tangier-island-art",
+    "alexandria-dusk-art",
+    "great-falls-potomac-art",
+    "skyline-drive-art"
+   ]
   }
  ]
 }

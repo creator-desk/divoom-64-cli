@@ -6,8 +6,9 @@
   Midnight Sun), Hawaii (14, Trade Winds), Québec (14, Carnival Snow),
   Louisiana (14, Second Line), Yukon (13, Northern Trail), Colorado (14, High
   Country), Florida (14, Gulf Breeze), Arizona (14, Desert Bloom), Utah (14,
-  Canyon Snow), Georgia (14, Azalea Morning) and Texas (14, Bluebonnet
-  Highway), each named after its place.
+  Canyon Snow), Georgia (14, Azalea Morning), Texas (14, Bluebonnet
+  Highway), Washington (14, Evergreen Sound) and Virginia (14, Tidewater),
+  each named after its place.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
