@@ -10,7 +10,7 @@ Everything a person can do from the terminal, an AI assistant can do through
 the MCP server, and the output of every command is available as JSON.
 
 Its built-in clock faces and scenes are on the
-[Pixoo Design Library](https://piekstra.github.io/divoom-64-cli/), each
+[design library's site](https://briochepixels.com/), each
 with an 8-bit tune of its own.
 
 Unofficial; not affiliated with or endorsed by Divoom.
@@ -163,7 +163,7 @@ films, wild places, spring arriving, games of quests, music on
 stages and streets, modern paintings, science-fiction films,
 summer postcards, winter postcards, summer games, the first week of summer,
 Alaska, music at summer festivals, paintings of summer light, famous
-islands, Hawaii, Québec, Louisiana, the Yukon, Colorado, Florida, Arizona, Utah, Georgia, and Texas. See them in [designs/](designs/README.md) or on the [design library](https://piekstra.github.io/divoom-64-cli/). Each
+islands, Hawaii, Québec, Louisiana, the Yukon, Colorado, Florida, Arizona, Utah, Georgia, and Texas. See them in [designs/](designs/README.md) or on the [design library's site](https://briochepixels.com/). Each
 puts the panel's clock and date where the fireplace does, so the same
 clock-face settings fit every one of them. Each also has an art version,
 `<name>-art`, with no clock and the space filled in:
@@ -182,7 +182,7 @@ America the Beautiful, Around the World, Cozy Nights, Under the Water,
 Golden Hour and After Dark. Each has a soundtrack: its designs' tunes in
 turn, in one key and tempo, joined by short composed bridges
 (`pixoo tune list --kind soundtrack`; `site/TUNES.md` says how they are
-arranged). On the [site](https://piekstra.github.io/divoom-64-cli/#playlists)
+arranged). On the [site](https://briochepixels.com/#playlists)
 a playlist plays in order on a big panel with its soundtrack: each design
 holds for about half a minute and dissolves into the next while the bridge
 plays.

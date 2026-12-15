@@ -11,6 +11,8 @@
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
   in any one pattern.
+- The design library's public site is https://briochepixels.com. The old GitHub Pages address only
+  redirects there, and `--site` in videos prints the new one.
 - `community reply` refuses a reply over 128 characters, which Divoom would cut without an error (it
   allowed 500).
 - The repository is now `creator-desk/divoom-64-cli`: `self-update` reads its releases there, and the
