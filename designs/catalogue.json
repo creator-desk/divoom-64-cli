@@ -195,6 +195,11 @@
    "id": "yukon",
    "title": "Yukon",
    "about": "The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns in blue polar twilight and pink low sun."
+  },
+  {
+   "id": "florida",
+   "title": "Florida",
+   "about": "Florida at the end of winter: clear springs, the Keys, the Everglades and the coast in turquoise, coral and gold."
   }
  ],
  "designs": [
@@ -9044,6 +9049,328 @@
     "title": "Wood Bison",
     "description": "A small herd of wood bison grazes a snowy meadow by a frozen river along the Alaska Highway at pink dusk, breath steaming in the cold.",
     "gif": "gallery/wood-bison-art.gif"
+   }
+  },
+  {
+   "template": "cape-launch",
+   "title": "Launch at Dawn",
+   "description": "A rocket climbs from the Cape at dawn on a column of fire, people tiny on the beach watching, pelicans skimming the surf.",
+   "tags": [
+    "florida",
+    "rocket",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/cape-launch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "cape-launch-art",
+    "title": "Launch at Dawn",
+    "description": "A rocket climbs from the Cape at dawn on a column of fire, people tiny on the beach watching, pelicans skimming the surf.",
+    "gif": "gallery/cape-launch-art.gif"
+   }
+  },
+  {
+   "template": "emerald-coast-dunes",
+   "title": "Emerald Coast",
+   "description": "Sea oats nod on rolling sugar-white dunes above the emerald Gulf as a breeze passes, and a ghost crab scuttles down to the surf and home again.",
+   "tags": [
+    "florida",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/emerald-coast-dunes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "emerald-coast-dunes-art",
+    "title": "Emerald Coast",
+    "description": "Sea oats nod on rolling sugar-white dunes above the emerald Gulf as a breeze passes, and a ghost crab scuttles down to the surf and home again.",
+    "gif": "gallery/emerald-coast-dunes-art.gif"
+   }
+  },
+  {
+   "template": "st-augustine-fort",
+   "title": "St. Augustine",
+   "description": "First light on the pale coquina walls of the old Spanish fort at St. Augustine, mirrored in the calm bay, with pelicans on the posts.",
+   "tags": [
+    "florida",
+    "staugustine",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "creative",
+   "face_gif": "gallery/st-augustine-fort.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "st-augustine-fort-art",
+    "title": "St. Augustine",
+    "description": "First light on the pale coquina walls of the old Spanish fort at St. Augustine, mirrored in the calm bay, with pelicans on the posts.",
+    "gif": "gallery/st-augustine-fort-art.gif"
+   }
+  },
+  {
+   "template": "art-deco-night",
+   "title": "Ocean Drive",
+   "description": "Pastel art deco buildings glow with neon along Ocean Drive on a warm Florida night, palms swaying as an open-top car cruises past.",
+   "tags": [
+    "florida",
+    "artdeco",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "creative",
+   "face_gif": "gallery/art-deco-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "art-deco-night-art",
+    "title": "Ocean Drive",
+    "description": "Pastel art deco buildings glow with neon along Ocean Drive on a warm Florida night, palms swaying as an open-top car cruises past.",
+    "gif": "gallery/art-deco-night-art.gif"
+   }
+  },
+  {
+   "template": "key-west-sunset",
+   "title": "Key West Sunset",
+   "description": "Sailboats cross a blazing sunset off the Key West waterfront while a small crowd watches from the pier and a rooster struts along the deck.",
+   "tags": [
+    "florida",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/key-west-sunset.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "key-west-sunset-art",
+    "title": "Key West Sunset",
+    "description": "Sailboats cross a blazing sunset off the Key West waterfront while a small crowd watches from the pier and a rooster struts along the deck.",
+    "gif": "gallery/key-west-sunset-art.gif"
+   }
+  },
+  {
+   "template": "everglades-airboat",
+   "title": "Everglades",
+   "description": "An airboat skims a channel through the golden sawgrass of the Everglades at sunset, egrets lifting ahead of it and an alligator's eyes watching from the water.",
+   "tags": [
+    "florida",
+    "everglades",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/everglades-airboat.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "everglades-airboat-art",
+    "title": "Everglades",
+    "description": "An airboat skims a channel through the golden sawgrass of the Everglades at sunset, egrets lifting ahead of it and an alligator's eyes watching from the water.",
+    "gif": "gallery/everglades-airboat-art.gif"
+   }
+  },
+  {
+   "template": "little-havana",
+   "title": "Little Havana",
+   "description": "A coffee window pours tiny cups of cafecito on a sunny corner in Little Havana, with friends playing dominoes in the park and a parrot on the wire.",
+   "tags": [
+    "florida",
+    "cafecito",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "creative",
+   "face_gif": "gallery/little-havana.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "little-havana-art",
+    "title": "Little Havana",
+    "description": "A coffee window pours tiny cups of cafecito on a sunny corner in Little Havana, with friends playing dominoes in the park and a parrot on the wire.",
+    "gif": "gallery/little-havana-art.gif"
+   }
+  },
+  {
+   "template": "orange-blossom",
+   "title": "Orange Blossom",
+   "description": "A sandy lane runs between rows of orange trees in white blossom, bees working the flowers of a near branch heavy with fruit, a row of beehives under the trees.",
+   "tags": [
+    "florida",
+    "oranges",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/orange-blossom.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "orange-blossom-art",
+    "title": "Orange Blossom",
+    "description": "A sandy lane runs between rows of orange trees in white blossom, bees working the flowers of a near branch heavy with fruit, a row of beehives under the trees.",
+    "gif": "gallery/orange-blossom-art.gif"
+   }
+  },
+  {
+   "template": "sanibel-shells",
+   "title": "Sanibel Shells",
+   "description": "Shells lie strewn across Sanibel's beach at low tide as a shallow wave slides in and draws back, sandpipers racing it both ways.",
+   "tags": [
+    "florida",
+    "seashells",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/sanibel-shells.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "sanibel-shells-art",
+    "title": "Sanibel Shells",
+    "description": "Shells lie strewn across Sanibel's beach at low tide as a shallow wave slides in and draws back, sandpipers racing it both ways.",
+    "gif": "gallery/sanibel-shells-art.gif"
+   }
+  },
+  {
+   "template": "dry-tortugas",
+   "title": "Dry Tortugas",
+   "description": "Fort Jefferson's brick hexagon fills its island in a turquoise sea, seen from the air in low sun, with sooty terns wheeling over its walls.",
+   "tags": [
+    "florida",
+    "nationalpark",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/dry-tortugas.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "dry-tortugas-art",
+    "title": "Dry Tortugas",
+    "description": "Fort Jefferson's brick hexagon fills its island in a turquoise sea, seen from the air in low sun, with sooty terns wheeling over its walls.",
+    "gif": "gallery/dry-tortugas-art.gif"
+   }
+  },
+  {
+   "template": "seven-mile-bridge",
+   "title": "Seven Mile Bridge",
+   "description": "The Overseas Highway's long bridge curves across turquoise shallows to the horizon, the old broken bridge beside it and frigatebirds hanging on the wind.",
+   "tags": [
+    "florida",
+    "bridge",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/seven-mile-bridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "seven-mile-bridge-art",
+    "title": "Seven Mile Bridge",
+    "description": "The Overseas Highway's long bridge curves across turquoise shallows to the horizon, the old broken bridge beside it and frigatebirds hanging on the wind.",
+    "gif": "gallery/seven-mile-bridge-art.gif"
+   }
+  },
+  {
+   "template": "manatee-spring",
+   "title": "Manatee Spring",
+   "description": "Manatees rest in a clear blue Florida spring over white sand rippling with light, one rising to breathe, while a great blue heron stands on a fallen log.",
+   "tags": [
+    "florida",
+    "manatee",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/manatee-spring.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "manatee-spring-art",
+    "title": "Manatee Spring",
+    "description": "Manatees rest in a clear blue Florida spring over white sand rippling with light, one rising to breathe, while a great blue heron stands on a fallen log.",
+    "gif": "gallery/manatee-spring-art.gif"
+   }
+  },
+  {
+   "template": "ichetucknee-springs",
+   "title": "Ichetucknee",
+   "description": "A crystal-clear spring river winds under bald cypress and Spanish moss, eelgrass streaming over white sand, as a river otter slips off a log into the water.",
+   "tags": [
+    "florida",
+    "otter",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/ichetucknee-springs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "ichetucknee-springs-art",
+    "title": "Ichetucknee",
+    "description": "A crystal-clear spring river winds under bald cypress and Spanish moss, eelgrass streaming over white sand, as a river otter slips off a log into the water.",
+    "gif": "gallery/ichetucknee-springs-art.gif"
+   }
+  },
+  {
+   "template": "mangrove-tunnel",
+   "title": "Mangrove Tunnel",
+   "description": "A coral kayak glides through a tunnel of arching mangrove roots toward bright turquoise water, sunlight dappling the creek, a small green heron on a root.",
+   "tags": [
+    "florida",
+    "kayak",
+    "pixelart"
+   ],
+   "collection": "florida",
+   "category": "nature",
+   "face_gif": "gallery/mangrove-tunnel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC6B8",
+   "art": {
+    "template": "mangrove-tunnel-art",
+    "title": "Mangrove Tunnel",
+    "description": "A coral kayak glides through a tunnel of arching mangrove roots toward bright turquoise water, sunlight dappling the creek, a small green heron on a root.",
+    "gif": "gallery/mangrove-tunnel-art.gif"
    }
   }
  ]
