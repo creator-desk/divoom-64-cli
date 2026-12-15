@@ -1,15 +1,16 @@
 """mount-hood-orchards: Mount Hood over the pear orchards of the Hood River valley, in the Oregon series.
 
 The picture. Sunset late in May, looking south from the valley. Mount Hood stands alone: one sharp, slightly lopsided snowy pyramid with a short crooked
-summit ridge, a long shoulder running out to the left and dark ribs of rock breaking through the snow. The sun is low on the right. It turns that side of
-every rib rose-gold and leaves the other blue-violet. Dark forested foothills lie at its foot, then the orchard: rows of round-headed pear trees in full
+summit, long slopes of snow that sweep out to its foot, a dark crag just under the top and a few broken outcrops low down. The sun is low on the right.
+One ridge falls from the summit: right of it the snow is rose-cream, left of it blue-lilac. Dark forested foothills lie at its foot, then the orchard: rows of round-headed pear trees in full
 green leaf that run away to one vanishing point, warm on their sunny sides, with violet shade in the grassy lanes.
 
 Something alive. Barn swallows dip over the rows, and a small red tractor of no make, with a plainly dressed driver, comes along the cross lane.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the tractor in the open lane, the swallows over the rows. The
-tractor drives slowly on and out of the picture; another like it comes in and reaches its place as the loop ends. The swallows sweep over the rows in
-a loose curve and turn back to where they began. A small cloud beside the summit drifts two pixels down the wind and comes back.
+tractor drives slowly on and out of the picture; another like it comes in and reaches its place as the loop ends. A swallow
+sweeps over the far rows, turns back, climbs into the sky and dives again; in the art version a second one hunts in the sky beside the mountain. A small
+cloud beside the summit drifts two pixels down the wind and comes back.
 
 The face. Plain sunset sky lies behind the clock and the date, and the mountain stands whole to one side. Nothing at x 10-54 above row 28 changes.
 
@@ -42,6 +43,8 @@ pk.register_ramps({
     'or_hood_sky': pk.make_ramp(['#6C9EDA', '#98AEE4', '#CDBBE2', '#F2BFC4', '#FFCFA0', '#FFE6AC']),
     # snow at sunset: blue-violet shade (0-3), lilac (4-5), rose (6), rose-gold (7-8), cream (9-10)
     'or_hood_snow': pk.make_ramp(['#38408C', '#5F6DB8', '#929CD8', '#DBA6C4', '#FFBC94', '#FFEFC8']),
+    # the mountain's snow: blue shade (0-2), lilac-blue (3-4), lilac-rose (5-6), rose-cream (7-8), near white (9-10)
+    'or_hood_firn': pk.make_ramp(['#4450A0', '#7080CA', '#A0B0E6', '#DABCDA', '#FFDAC6', '#FFF9EA']),
     # its rock at sunset: ink violet (0-2), plum (3-4), rust-rose (5-6), copper (7-8), gold (9-10)
     'or_hood_rock': pk.make_ramp(['#231E50', '#3E3570', '#6C4A78', '#A86068', '#E08E64', '#FFCB90']),
     # pear leaf: blue-green shade (0-2), leaf (3-5), sunny leaf (6-7), gold light on it (8-10)
@@ -151,6 +154,18 @@ class Tones:
             im[on] = colours(name, whole(s, 4 if name in FINE else 2))[on]
 
 
+def poly(pts):
+    """The pixels whose middles lie inside a polygon of (x, row) corners."""
+    on = np.zeros((N, N), bool)
+    j = len(pts) - 1
+    for i, (xi, yi) in enumerate(pts):
+        xj, yj = pts[j]
+        if yi != yj:
+            on ^= ((yi > YY) != (yj > YY)) & (XX < (xj - xi) * (YY - yi) / (yj - yi) + xi)
+        j = i
+    return on
+
+
 def sky(T, stops, warm=None, clouds=(), ramp='or_sky'):
     """The sky: stops of (row, step of the ramp); warm: (x, row, reach, lift) round the sun; clouds: (x, row, half length,
     depth), long thin drifts lit along their lower edge."""
@@ -191,34 +206,20 @@ def between(pts, y):
 
 
 def mountain(T, M):
-    """One steep snowy pyramid. M: line, its skyline (column, row); foot, the row where the forest takes over; ribs, crests of rock by hand from left to right,
-    each (points from its top down, tone of the side in the sun, tone of the side in shade, half width of its bare rock); gully: how far toward the next rib
-    the sunny side reaches. Each rib falls from the summit ridge or starts part-way down: right of it lies a face in the sun, left of it one in shade."""
+    """One steep snowy pyramid. M: line, its skyline (column, row); foot, its last row; ridge, the one crest that falls from the summit and parts the snow in
+    the sun (right) from the snow in shade (left); folds, broad soft planes of snow laid over both, (corners, step); rocks, the few bare pieces (corners)."""
     top = np.round(np.interp(XX, *zip(*M['line'])))
     on = (YY >= top) & (YY <= M['foot'])
-    best = np.full((N, N), -99.0)                            # the crest of the rib just left of each pixel
-    nxt = np.full((N, N), 999.0)                             # and of the one just right of it
-    lit, dark = np.full((N, N), M['side'][0]), np.full((N, N), M['side'][1])
-    bare = np.zeros((N, N))
-    for i, (pts, sun, shade, wide) in enumerate(M['ribs']):
-        x = between(pts, YY) + 1.5 * (vn(YY, 0 * YY, 2.4, 30 + i) - 0.5)
-        here = YY >= pts[0][1]
-        left = here & (XX >= x) & (x > best)
-        best, lit = np.where(left, x, best), np.where(left, sun, lit)
-        right = here & (XX < x) & (x < nxt)
-        nxt, dark = np.where(right, x, nxt), np.where(right, shade, dark)
-        t = np.clip((YY - pts[0][1]) / max(1, pts[-1][1] - pts[0][1]), 0, 1)
-        w = wide * (0.5 + 0.9 * np.sin(math.pi * np.clip(0.15 + 0.85 * t, 0, 1))) * (0.35 + 1.3 * vn(XX * 0.4, YY, 2.2, 50 + i))
-        d = XX - x
-        shows = vn(XX * 0.6 + 0.3 * YY, YY, 2.6, 70 + i) > M['snowy'] - 0.12 * (t < 0.25)
-        bare = np.where(here & shows & (d > -w) & (d < 0.3 * w), np.where(d >= 0, 2, 1), bare)
-    u = (XX - best) / np.maximum(1, nxt - best)
-    sunny = u < M['gully'] + 0.24 * (vn(XX * 0.5, YY, 3.0, 9) - 0.5)
-    s = np.where(sunny, lit - 1.6 * np.clip(u, 0, 1), dark)
-    s = s + 0.9 * (vn(XX + 0.7 * YY, YY * 0.5, 2.6, 4) - 0.5) - M['fade'] * np.clip((YY - M['mid']) / 14, 0, 1)
-    T.put(on, 'or_hood_snow', whole(np.clip(s, 0.4, 9.8)))
-    r = np.where(bare == 2, lit - 3.0, dark - 2.2)
-    T.put(on & (bare > 0), 'or_hood_rock', whole(np.clip(r, 0.6, 7)))
+    off = XX - between(M['ridge'], YY) - 1.2 * (vn(YY, 0 * YY, 2.2, 31) - 0.5)
+    sunny = off >= 0
+    s = np.where(sunny, 9.4 - 0.06 * off, 1.7 + 0.9 * np.clip(-off / 8, 0, 1))
+    for pts, step in M['folds']:
+        s = np.where(poly(pts), step, s)
+    T.put(on, 'or_hood_firn', whole(np.clip(s, 1, 10), 2))
+    for pts in M['rocks']:                                   # dark on the side away from the sun, copper where it strikes
+        rock = poly(pts)
+        edge = rock & ~np.roll(rock, -1, 1)
+        T.put(on & rock, 'or_hood_rock', whole(1.4 + 1.6 * (vn(XX, YY, 1.6, 12) > 0.6) + 2.4 * edge))
 
 
 def forest(T, line, foot, step, seed, tall=2.2, warm=1.4, ramp='or_fir'):
@@ -356,31 +357,42 @@ PLAN = {
     True: dict(
         sky=[(0, 0.6), (8, 2.4), (16, 4.4), (24, 6.6), (30, 8.4)],
         hood=dict(line=[(-1, 28), (6, 25.4), (11, 23), (15, 20.6), (18, 20), (22, 16.4), (26, 11.6), (29, 8.4), (31, 5.6), (33, 3.4), (34.5, 3), (36, 3.6), (38, 4.6), (39.4, 4.4), (41, 7), (43.5, 9.4),
-                        (46, 13), (49, 15), (52, 18.6), (56, 21.4), (60, 24.4), (64, 26)], foot=32, mid=20, fade=-1.6, gully=0.62, snowy=0.52, side=(4.4, 3.0),
-                  ribs=[([(18, 20), (14, 24), (9, 29)], 4.6, 1.8, 1.0), ([(30, 8), (26, 14), (23, 20), (19, 25), (17, 31)], 5.0, 2.2, 1.8),
-                        ([(29, 15), (28, 21), (25, 26), (26, 31)], 5.2, 1.8, 1.3),
-                        ([(34.5, 3), (35, 8), (33, 13), (34.5, 18), (32, 24), (33, 31)], 8.8, 2.6, 2.0),
-                        ([(39, 5), (40.5, 11), (40, 16), (42, 22), (42, 31)], 9.0, 4.0, 1.7), ([(44, 13), (46, 18), (49, 24), (51, 31)], 8.6, 3.8, 1.6),
-                        ([(51, 18), (55, 23), (59, 29)], 8.2, 3.6, 1.2)]),
-        hills=[dict(line=[(0, 24), (8, 23.4), (16, 25.6), (24, 27.6), (34, 28), (44, 27.4), (54, 25.6), (64, 23)], foot=33, step=0.8, seed=3, tall=1.2, warm=1.0, ramp='or_hood_snow'),
-               dict(line=[(0, 27), (10, 28.6), (22, 29.8), (36, 29.8), (46, 29.4), (56, 27.6), (64, 26)], foot=34, step=2.4, seed=8, tall=2.4)],
+                        (46, 13), (49, 15), (52, 18.6), (56, 21.4), (60, 24.4), (64, 26)], foot=32,
+                  ridge=[(35.6, 3), (38, 7), (36, 10.6), (37.4, 13.6), (33.6, 18.4), (34.4, 21.4), (29.6, 26), (28.4, 32)],
+                  folds=[([(47.4, 12), (52, 18), (58, 25), (62, 32), (50, 32), (49, 25), (46.4, 19)], 8.0),
+                         ([(40.4, 9), (41.8, 14), (40.8, 18), (43.4, 24), (44, 28), (40.6, 25), (38.4, 18.6), (39.6, 13.4)], 5.4),
+                         ([(44, 28), (40.6, 25), (36, 29), (34, 32), (46, 32)], 7.4),
+                         ([(31, 8), (29.6, 13), (26, 18), (22.4, 25), (20, 32), (26, 32), (27.4, 25), (31, 17.4)], 3.4),
+                         ([(19, 20), (16, 23), (8, 29), (13, 32), (18, 26)], 3.6)],
+                  rocks=[[(32.6, 3.6), (34.4, 3.4), (36, 4.6), (36.6, 7), (35.4, 10), (34.8, 13), (33.2, 12.6), (32.6, 9.6), (31, 10), (31.4, 7.4)],
+                         [(46.6, 15), (48.4, 16.6), (50, 19.4), (52.8, 22.6), (50, 22.6), (48, 20.6), (47, 18)],
+                         [(24, 18.6), (25, 20.6), (24.4, 23), (23.6, 24.6), (24.4, 26.4), (21, 26.6), (18.6, 26), (20.6, 24), (21.4, 22.6), (22.8, 21.4)],
+                         [(36.6, 25.4), (38.6, 26.6), (41, 31), (34.4, 31), (35.4, 28)]]),
+        hills=[dict(line=[(0, 27.6), (5, 26.6), (9, 28.6), (15, 30), (20, 28.8), (24, 30), (32, 30.4), (37, 29.2), (42, 30.4), (49, 29.6), (53, 27.8), (58, 28.6), (64, 26.4)], foot=34, step=2.4, seed=8, tall=2.8)],
         orchard=dict(at=(44, 30), high=11.2, ranks=[1.62, 1.25, 0.98, 0.78, 0.62, 0.48, 0.38, 0.30], shift=0.5, lane=48, ruts=(52, 55), glow=6.0, bars=[(10, 9), (43, 7), (65, 11)]),
-        near=[(0, 73, 4.4), (30, 75, 4.6), (60, 73.4, 4.3)], cap=(43, 4), birds=[[(8, 15), (3, 12), (8, 9), (15, 14), (22, 28), (33, 37), (32, 32), (18, 22)], [(47, 33), (55, 31), (60, 23), (59, 14), (54, 12), (57, 19), (50, 29), (41, 35)]],
+        near=[(0, 73, 4.4), (30, 75, 4.6), (60, 73.4, 4.3)], cap=(43, 4), birds=[[(26, 32), (33, 32), (39, 32), (41, 32), (36, 31.6), (28, 32), (20, 32), (13, 31), (8, 20), (5, 15), (4, 11), (8, 10), (12, 13), (13, 17), (12, 21), (18, 32)],
+               [(54, 14), (57, 16), (63, 17), (69, 15), (69, 12), (64, 10), (58, 11), (54, 13), (54, 14), (57, 16), (62, 18), (68, 16), (69, 13), (65, 11), (59, 11), (55, 13)]],
         far=[[(14, 4), (18, 5), (23, 3), (25, 4), (22, 6), (17, 6), (12, 5), (11, 3)]],
         tractor=(22, 55)),
     False: dict(
         sky=[(0, 0), (4, 0.8), (8, 1.0), (18, 2.9), (28, 5.6), (38, 8.0)],
         hood=dict(line=[(-1, 39.6), (8, 38.4), (14, 36.6), (19, 34.4), (24, 33.6), (29, 33), (33, 30.4), (38, 28.4), (42, 26.6), (45, 25.2), (46, 22.6), (47.4, 20), (48.6, 17.4), (50, 17), (51.4, 17.6),
-                        (53, 18.6), (54.4, 18.4), (56, 21), (58, 23), (60, 26.4), (62, 28.4), (64, 31.6)], foot=43, mid=33, fade=-1.6, gully=0.62, snowy=0.52, side=(5.0, 3.6),
-                  ribs=[([(26, 33), (22, 36), (18, 41)], 5.0, 3.0, 0.9), ([(35, 30), (32, 34), (29, 38), (27, 42)], 5.2, 3.0, 1.1), ([(46, 23), (43, 28), (39, 33), (36, 37), (34, 42)], 5.4, 3.0, 1.5),
-                        ([(46, 28), (45, 33), (42, 38), (42, 42)], 5.4, 2.6, 1.2),
-                        ([(50, 17), (50.5, 22), (49, 27), (50.5, 32), (48.5, 37), (49, 42)], 8.8, 2.8, 1.9),
-                        ([(54.4, 19), (55.6, 24), (55, 29), (57, 35), (57, 42)], 9.0, 4.2, 1.5), ([(58, 24), (60, 30), (62.4, 36), (63, 42)], 8.6, 4.0, 1.3)]),
-        hills=[dict(line=[(0, 35.6), (8, 34.6), (16, 36.6), (24, 38), (34, 38.6), (44, 38.2), (54, 37.4), (64, 36)], foot=44, step=0.8, seed=3, tall=1.2, warm=1.0, ramp='or_hood_snow'),
-               dict(line=[(0, 37.6), (10, 39), (22, 39.8), (36, 39.8), (46, 39.6), (56, 38.4), (64, 37.4)], foot=44, step=2.4, seed=8, tall=2.2)],
+                        (53, 18.6), (54.4, 18.4), (56, 21), (58, 23), (60, 26.4), (62, 28.4), (64, 31.6)], foot=43,
+                  ridge=[(50.7, 17.0), (52.3, 20.5), (51.0, 23.7), (51.9, 26.3), (49.3, 30.6), (49.9, 33.2), (46.1, 37.2), (45.1, 42.5)],
+                  folds=[([(58.5, 24.9), (61.5, 30.2), (65.5, 36.4), (68.2, 42.5), (60.2, 42.5), (59.6, 36.4), (57.9, 31.1)], 8.0),
+                         ([(53.9, 22.3), (54.8, 26.7), (54.2, 30.2), (55.9, 35.5), (56.3, 39.0), (54.0, 36.4), (52.6, 30.7), (53.4, 26.2)], 5.4),
+                         ([(56.3, 39.0), (54.0, 36.4), (51.0, 39.9), (49.6, 42.5), (57.6, 42.5)], 7.4),
+                         ([(47.2, 21.4), (46.1, 25.8), (43.2, 30.2), (40.3, 36.4), (38.4, 42.5), (43.2, 42.5), (44.3, 36.4), (47.2, 29.7)], 3.4),
+                         ([(37.6, 32.0), (35.2, 34.6), (28.8, 39.9), (32.8, 42.5), (36.8, 37.2)], 3.6)],
+                  rocks=[[(48.5, 17.5), (49.9, 17.4), (51.0, 18.4), (51.4, 20.5), (50.6, 23.2), (50.2, 24.6), (49.0, 24.6), (48.5, 22.8), (47.2, 23.2), (47.5, 20.9)],
+                         [(57, 26.4), (58.8, 28), (60.2, 31), (62, 33.8), (59.4, 33.8), (58, 31.4)],
+                         [(40.4, 32), (41.6, 33.6), (41.4, 35.4), (43, 37.4), (39.4, 37.8), (35.4, 37.4), (36.8, 35.8), (38.6, 35), (39.2, 33.4)],
+                         [(51.6, 36.6), (53, 37.6), (55, 42), (49.6, 42), (50.4, 39.2)]]),
+        hills=[dict(line=[(0, 35.6), (8, 34.6), (16, 37), (22, 40), (64, 41)], foot=44, step=0.8, seed=3, tall=1.2, warm=1.0, ramp='or_hood_snow'),
+               dict(line=[(0, 37.6), (10, 39), (18, 39.6), (25, 38.4), (30, 39.8), (38, 40), (43, 38.8), (48, 40), (55, 39.2), (60, 37.8), (64, 38.4)], foot=44, step=2.4, seed=8, tall=2.6)],
         orchard=dict(at=(20, 40), high=9.2, ranks=[1.56, 1.20, 0.94, 0.74, 0.58, 0.46, 0.36, 0.28], shift=0.5, lane=54, ruts=(57, 60), glow=5.4, bars=[(3, 8), (36, 6), (59, 9)]),
-        near=[(6, 74.6, 4.0), (33, 76.4, 4.2), (61, 74.8, 4.0)], cap=(56, 15), birds=[[(14, 33), (22, 37), (30, 43), (37, 44), (34, 39), (24, 35), (12, 32), (5, 31)], [(33, 45), (42, 46), (50, 45), (57, 43), (55, 41), (46, 42), (36, 41), (28, 42)]],
-        far=[[(4, 12), (6, 13), (7, 15), (6, 17), (4, 18), (3, 16), (2, 14), (3, 12)]],
+        near=[(6, 74.6, 4.0), (33, 76.4, 4.2), (61, 74.8, 4.0)], cap=(56, 15), birds=[[(28, 41.4), (36, 41.4), (43, 41.4), (47, 41.4), (43, 41.2), (35, 41.4), (26, 41.4), (17, 41), (10, 32), (5, 28), (3, 24), (5, 22), (6, 26), (11, 31), (15, 33), (20, 41.4)]],
+        far=[[(4, 10), (6, 10), (7, 12), (6, 14), (4, 14), (3, 13), (2, 11), (3, 9)]],
         tractor=(14, 60)),
 }
 _STILL = {}
