@@ -9,16 +9,16 @@ on the right-hand one. Round the walls lie the moat and its own low brick wall; 
 of scrub and a narrow wooden dock. The island sits in turquoise shallows with darker patches of seagrass and coral,
 which drop into sapphire, and the open sea runs flat to a thin band of low cloud. No people, no flags, no lettering.
 
-Something alive. Sooty terns, black above and white below, wheel round the fort in a loose string. The net of sunlight
-drifts over the shallows, the moat glints, a white sail crosses far out, and once a loop a band of warmer light creeps
-along the brick from left to right.
+Something alive. Five sooty terns, dark above and white below, circle the island as one loose flock. The net of sunlight
+drifts over the shallows, the moat glints, a white sail works a few pixels out and back beyond the fort, and once a
+loop a band of warmer light creeps along the brick from left to right.
 
 The loop. 48 frames at 200 ms, on the series' shared beat of three frames: two may change and the third holds, so
-there are 32 poses. Frame 0 has the first terns over the fort. The rest sweep in from the left over the parade ground
-as the light creeps along the walls and the moat glints. They bank away beyond the right edge, with their white
-undersides showing, and go back small and pale over the far sea while the fort lies quiet; then the first of them
-turn in again at the left. The terns are hand-drawn sprites placed by whole pixels, never rotated, and each goes over
-or under the harbour light, never across it, where its wings would make a cross.
+there are 32 poses. Frame 0 has one tern over the parade ground and the others over the water, none on the brick. One
+bird wheels in over the back wall, across the grass and out again; the rest go right round the island, past the left
+shore and along the near water, then back small and pale over the far sea. At most one is over brick at a time, and
+only for a step or two. The terns are hand-drawn sprites 5 to 7 px wide, placed by whole pixels and never rotated, and
+they keep clear of the harbour light, where their wings would make a cross.
 
 How it is drawn. The fort is a plan (hexagon()) raised to one height and projected, so every wall, shadow and arch
 comes from the same view. The island's lines run to a row well above the sea's horizon (vy in VIEW), which keeps the
@@ -69,7 +69,7 @@ pk.register_ramps({
     'fl_tortugas_reef': pk.make_ramp(['#0A3C5C', '#0E566C', '#1A7478', '#4A8C7C', '#8CA07C']),
     # the low cloud on the horizon: lilac-blue underneath, cream on the sunny side
     'fl_tortugas_cloud': pk.make_ramp(['#7AA4DC', '#A6C4EA', '#D2DCF0', '#F6EADF', '#FFF6E4']),
-    # the terns: sooty black above, white below
+    # the terns: dark slate above, white below
     'fl_tortugas_tern': pk.make_ramp(['#14142A', '#2A2C4C', '#6E7C9C', '#C8D6E2', '#FFFFFF']),
 })
 
@@ -88,7 +88,7 @@ def beat(k):
 
 
 BEATS = beat(FRAMES - 1) + 1          # 32 poses a loop
-FIRST = 11                            # the pose frame 0 shows: the first terns over the fort
+FIRST = 11                            # the pose frame 0 shows: one tern over the grass, the others over the water
 
 YY, XX = np.mgrid[0:N, 0:N].astype(float)
 
@@ -423,8 +423,8 @@ def fort(art):
 # 'l' a low gun port near the foot, how much darker than the wall). Set by hand, unevenly: openings in a regular grid
 # would read as a barcode or a spreadsheet.
 ARCHES = {
-    ('out', 1): [(0.15, 'u', .9), (0.27, 'u', 1.0), (0.38, 'u', .8), (0.53, 'u', 1.0), (0.64, 'u', .9), (0.78, 'u', 1.0),
-                 (0.21, 'l', .9), (0.33, 'l', .7), (0.59, 'l', .9), (0.71, 'l', .8)],
+    ('out', 1): [(0.15, 'u', .9), (0.27, 'u', 1.0), (0.38, 'u', .8), (0.53, 'u', 1.0), (0.64, 'u', .9),
+                 (0.78, 'u', 1.0), (0.21, 'l', .9), (0.33, 'l', .7), (0.59, 'l', .9), (0.71, 'l', .8)],
     ('out', 0): [(0.22, 'u', .8), (0.38, 'u', .9), (0.56, 'u', .7), (0.72, 'u', .8), (0.30, 'l', .7), (0.64, 'l', .6)],
     ('out', 2): [(0.55, 'u', .8)],
     ('in', 4): [(0.22, 'u', .8), (0.36, 'u', 1.0), (0.50, 'u', .8), (0.66, 'u', 1.0), (0.80, 'u', .7)],
@@ -494,111 +494,130 @@ def dock(im, art):
         put(im, x, y + 1, ramp('fl_bark', 2.4), 0.65)
 
 
+# ---- the sail far out: one, standing off the fort's right shoulder. It works a few pixels to the left, comes about
+# and works back, a pixel every second or third pose
+
+SAIL = ['..W..', '.wWW.', '.wWW.', 'wwWWW', '.hhh.']
+SAIL_X, SAIL_REACH = 57, 5
+
+
+def sail_at(p):
+    """(the sail's left column, whether it is on its way back) at pose p."""
+    p = p % BEATS
+    if p < 15:
+        return SAIL_X - int(p * SAIL_REACH / 14.0 + 0.5), False
+    if p < 17:
+        return SAIL_X - SAIL_REACH, True
+    return SAIL_X - SAIL_REACH + int(min(13, p - 17) * SAIL_REACH / 13.0 + 0.5), p < 31
+
+
+def draw_sail(im, art, p):
+    y = VIEW[art]['hy'] + 1
+    key = {'W': '#FFFDF4', 'w': '#9DBBE0', 'h': '#3A4A7C'}
+    x, back = sail_at(p)
+    for j, row in enumerate(SAIL):
+        for i, ch in enumerate(row[::-1] if back else row):
+            if ch in key:
+                put(im, x + i, y - 1 + j, key[ch])
+
+
 # ---- the terns
 
-# Hand-drawn, never rotated: black above (K), white below (W), the wings 1 px and bowed. 'glide' and 'beat' are level, the wings spread and
-# then raised; 'dip' banks
-# with its back to us, 'flash' banks the other way and shows its white underside.
+# Hand-drawn, never rotated: dark slate wings a pixel thick (K) and one white pixel of body (W). 'glide' and 'beat' are
+# level, 'down' and 'up' bank along a falling or a rising path. Larger birds, or near-black ones, read as cracks and
+# barbed wire on the brick.
 TERNS = {
-    'near': {'glide': ['.KKK..KK.',
-                       'K...KK..K',
-                       '....WW...'],
-             'beat': ['KK.....KK',
-                      '..KK.KK..',
-                      '...KKW...'],
-             'dip': ['KKK......',
-                     '...KKK...',
-                     '...WW.KK.',
-                     '........K'],
-             'flash': ['.......KK',
-                       '....WWW..',
-                       '.KWWWW...',
-                       'K..WW....']},
-    'mid': {'glide': ['KK...KK',
-                      '..KKK..',
-                      '..WW...'],
-            'beat': ['K....K',
-                     '.KKKK.',
-                     '..WW..'],
-            'dip': ['KKK...',
-                    '..KKK.',
-                    '..WW.K'],
-            'flash': ['.....KK',
-                      '..WWW..',
-                      'KKWW...']},
-    'far': {'glide': ['K...K',
-                      '.KWW.'],
-            'beat': ['K..K',
-                     '.WK.'],
-            'dip': ['KK...',
-                    '.WWKK'],
-            'flash': ['...WK',
-                      'KWWW.']},
+    'near': {'glide': ['.KK.KK.',
+                       'K..W..K'],
+             'beat': ['KK...KK',
+                      '..KWK..'],
+             'down': ['KK.....',
+                      '..KWK..',
+                      '.....KK'],
+             'up': ['.....KK',
+                    '..KWK..',
+                    'KK.....']},
+    'mid': {'glide': ['KK.KK',
+                      '..W..'],
+            'beat': ['K...K',
+                     '.KWK.'],
+            # over the grass the wingtips droop: raised, they would smile beneath the two round trees
+            'bowed': ['.K.K.',
+                      'K.W.K'],
+            'down': ['KK...',
+                     '..WKK'],
+            'up': ['...KK',
+                   'KKW..']},
 }
-TERN_KEY = {'K': ('fl_tortugas_tern', 0.4), 'W': ('fl_tortugas_tern', 9.4)}
-FAR_WING = ('fl_tortugas_tern', 5.0)       # far out, the dark wings pale with distance, or the sapphire would hide them
+TERNS['far'] = TERNS['mid']
+WHITE = ('fl_tortugas_tern', 9.4)
+# over bright water, sand and grass the wings are dark slate; over the sapphire, which would hide them, pale
+WING = {'near': ('fl_tortugas_tern', 2.1), 'mid': ('fl_tortugas_tern', 2.1), 'far': ('fl_tortugas_tern', 5.0)}
 
-# each bird's place in the loose flock: how far behind the leader on the round (in poses), and its own offset
-FLOCK = [(0.0, 0, 0), (1.6, -2, -8), (3.2, 1, 6), (5.0, 3, -3), (6.6, -3, 7), (8.6, 1, -7), (10.4, 0, 2)]
-# the round they fly: its middle and half-sizes, as the art version's panel places
-ROUND = {True: (33.0, 26.5, 43.0, 6.8), False: (33.0, 38.8, 43.0, 4.8)}
+# Two ways round, as (pose, x, y) on the panel. 'round' circles the whole island: over the far sea to the left, down
+# past the left shore, along the near water to the right and up again. 'court' cuts across the fort: along the far
+# sea, in over the back wall, across the green parade ground, out again and away beyond the right edge. It crosses each
+# wall in a step or two, where the wall is narrowest. Both keep clear of the harbour light and the sail.
+WAYS = {
+    True: {'round': [(0, 67, 22), (2, 57, 21), (3, 48, 18), (8, 22, 15), (12, 1, 19), (14, 1, 29), (16, 1, 40),
+                     (18, 2, 51), (20, 10, 57), (23, 27, 58), (27, 47, 59), (30, 61, 56), (31, 70, 48)],
+           'court': [(0, 67, 22), (2, 57, 21), (3, 48, 18), (8, 22, 16), (11, 7, 20), (12, 8, 21), (13, 13, 21),
+                     (14, 18, 27), (15, 25, 31), (16, 27, 32), (17, 29, 36), (18, 38, 32), (19, 42, 26), (20, 46, 20),
+                     (21, 54, 20), (22, 61, 21), (23, 68, 22)]},
+    False: {'round': [(0, 67, 37), (2, 58, 37), (3, 48, 31), (8, 22, 30), (12, 2, 34), (14, 3, 41), (16, 3, 49),
+                      (18, 3, 57), (19, 4, 70), (28, 70, 70), (29, 68, 47), (30, 62, 43), (31, 64, 42)],
+            'court': [(0, 67, 37), (2, 58, 37), (3, 48, 31), (8, 22, 30), (11, 6, 34), (12, 8, 36), (13, 13, 33),
+                      (14, 19, 38), (15, 26, 42), (16, 28, 43), (17, 30, 46), (18, 38, 42), (19, 42, 37), (20, 46, 32),
+                      (21, 56, 37), (22, 63, 38), (23, 70, 39)]},
+}
+# each bird: its way, how far along it is (in poses) at pose 0, and how much lower than the way it flies
+FLOCK = {True: [('court', 5, 0), ('round', 10, -1), ('round', 13, 1), ('round', 2, 0), ('round', 26, 1)],
+         False: [('court', 5, 0), ('round', 3, 0), ('round', 7, 0), ('round', 19, 0), ('round', 29, 0)]}
+
+
+def on_way(way, t):
+    """The place (x, y) at pose t along a closed way."""
+    t = t % BEATS
+    keys = way + [(BEATS,) + way[0][1:]]
+    for (t0, x0, y0), (t1, x1, y1) in zip(keys, keys[1:]):
+        if t <= t1:
+            u = (t - t0) / (t1 - t0)
+            return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
+    return keys[-1][1:]
 
 
 def flock(art, p):
-    """Each tern at pose p: (x, y, size, pose, mirrored), the far ones first. Once a loop the flock goes round: along
-    the near side it sweeps over the fort from left to right, banks at the right with its white undersides flashing,
-    goes back small over the far sea, and banks again at the left."""
-    cx, cy, rx, ry = ROUND[art]
+    """Each tern at pose p: (x, y, size, pose, mirrored)."""
+    luma = _STILL[art]['ground']
     out = []
-    for n, (lag, ox, oy) in enumerate(FLOCK):
-        u = ((p - lag) / BEATS + 0.20) % 1.0
-        u = u + 0.02 * math.sin(2 * math.pi * 2 * u)                   # quicker over the fort, easy at the turns
-        a = 2 * math.pi * u
-        depth = 0.5 - 0.5 * math.cos(a)                                 # 1 at the near side
-        side = -math.sin(a)                                             # -1 the left .. 1 the right
-        x = cx + rx * side * (0.86 + 0.14 * depth) + ox * (0.6 + 0.4 * depth)
-        y = cy - ry + 2 * ry * depth + oy * (0.35 + 0.35 * depth)
-        # give the harbour light a wide berth, over it or under it: wings across the tower would make a cross
-        lx, top, foot = lighthouse_at(art)
-        near = min(1.0, 1.5 * math.exp(-((x - lx) / 8.0) ** 2))
-        y += ((top - 4 if oy <= 0 or depth < 0.4 else foot + 6) - y) * near
-        if depth < 0.4 and min(abs(x - sx - 2) for sx in sail_xs(p)) < 8:          # and pass under the sail
-            y = max(y, VIEW[art]['hy'] + 7.6)
-        size = 'near' if depth > 0.72 else 'mid' if depth > 0.28 else 'far'
-        pose = ('glide', 'beat')[(p // 2 + n) % 2] if abs(side) < 0.62 else 'flash' if side > 0 else 'dip'
-        out.append((y, x, size, pose, math.cos(a) > 0))
-    return [(int(round(x)), int(round(y)), z, q, m) for y, x, z, q, m in sorted(out)]
+    for n, (name, start, low) in enumerate(FLOCK[art]):
+        x, y = on_way(WAYS[art][name], p + start)
+        x1, y1 = on_way(WAYS[art][name], p + start + 1)
+        dx, dy = x1 - x, y1 - y
+        x, y = int(round(x)), int(round(y + low))
+        here = luma[min(N - 1, max(0, y)), max(0, x - 2):x + 3]
+        dark = here.size > 0 and here.mean() < 92
+        size = 'far' if dark else 'near' if art and y > 50 else 'mid'
+        pose = ('glide', 'beat')[(p // 2 + n) % 2]
+        if abs(dy) > 0.55 * abs(dx):
+            pose = 'down' if dy > 0 else 'up'
+        if name == 'court' and 14 <= (p + start) % BEATS <= 18:
+            size, pose = 'mid', 'bowed'
+        out.append((x, y, size, pose, dx < 0))
+    return out
 
 
 def draw_terns(im, art, p):
     for x, y, size, pose, flip in flock(art, p):
-        rows = TERNS[size][pose]
-        w = max(len(r) for r in rows)
-        for j, row in enumerate(rows):
-            for i, ch in enumerate(row):
-                if ch in TERN_KEY:
-                    tone = FAR_WING if size == 'far' and ch == 'K' else TERN_KEY[ch]
-                    put(im, x - w // 2 + (w - 1 - i if flip else i), y - 1 + j, ramp(*tone))
+        for q, ch in tern_pixels(x, y, size, pose, flip):
+            put(im, *q, ramp(*(WHITE if ch == 'W' else WING[size])))
 
 
-# ---- the sail far out: it crosses from right to left, two pixels a pose, and as it leaves the next one enters
-
-SAIL = ['..W..', '.wWW.', '.wWW.', 'wwWWW', '.hhh.']
-LANE = 64                             # how far behind the next sail is, and how far each goes in a loop
-
-
-def sail_xs(p):
-    return [44 + LANE * (k - 1) - int(round(LANE * p / BEATS)) for k in range(3)]
-
-
-def draw_sails(im, art, p):
-    y = VIEW[art]['hy'] + 1
-    key = {'W': '#FFFDF4', 'w': '#9DBBE0', 'h': '#3A4A7C'}
-    for x in sail_xs(p):
-        for j, row in enumerate(SAIL):
-            for i, ch in enumerate(row):
-                if ch in key:
-                    put(im, x + i, y - 1 + j, key[ch])
+def tern_pixels(x, y, size, pose, flip):
+    rows = TERNS[size][pose]
+    w = len(rows[0])
+    return [((x - w // 2 + (w - 1 - i if flip else i), y - 1 + j), ch)
+            for j, row in enumerate(rows) for i, ch in enumerate(row) if ch != '.']
 
 
 # ---- the moat's glints and the low sun creeping along the brick
@@ -638,7 +657,9 @@ def still(art):
     o = np.arange(N) + 0.5
     gx, gy = ground(art, *np.meshgrid(o, o))
     gx, gy = np.clip(gx, -60, 60), np.clip(gy, -60, 9)
-    _STILL[art] = dict(im=im, net=net, moat=moat, col=col, cov=cov, sun=sun * (cov > 0.5), gx=gx, gy=gy)
+    whole = im + (col - im) * cov[..., None]
+    _STILL[art] = dict(ground=whole @ np.array([0.299, 0.587, 0.114]),
+                       im=im, net=net, moat=moat, col=col, cov=cov, sun=sun * (cov > 0.5), gx=gx, gy=gy)
     return _STILL[art]
 
 
@@ -648,7 +669,7 @@ def frame_at(p, art):
     light = shimmer(S['gx'], S['gy'], p) * S['net']
     im = lerp(im, arr('#EAFFF4'), 0.42 * light)
     im = lerp(im, arr('#E8FFF6'), 0.6 * moat_glints(S, p))
-    draw_sails(im, art, p)
+    draw_sail(im, art, p)
     brick = lerp(S['col'], S['col'] * 0.5 + 0.5 * arr('#FFD894'), 0.62 * S['sun'] * creep(p))
     im = im + (brick - im) * S['cov'][..., None]
     lighthouse(im, art)
