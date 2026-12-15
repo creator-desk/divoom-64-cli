@@ -1,18 +1,20 @@
 """lake-powell: Lake Powell, a design of the Arizona series.
 
-The picture. A clear, bright morning in a red-rock cove. Smooth, sheer walls of salmon and red sandstone overlap like the
-wings of a stage round a pocket of still blue-green water, and part on the left of the middle, where the lake opens to a
-strip of far blue water and low, flat mesas. The walls are tall and rounded; long dark streaks of desert varnish run
-down them, and a pale band follows the waterline, where the lake once stood higher. The sun comes from the left, so the
-near left wall is in violet shade and the others glow. Two houseboats, one large and one small, are nosed up to a little
-beach of pink sand, each on a thin line: long, low, white boats on pontoons, with an open upper deck and a rail, uneven
-windows, a porch at the bow, and on the large one a yellow awning and slide at the stern. The water runs from deep
-teal under the walls to bright turquoise over the sand, and the red walls lie in it in soft, broken, level bars.
+The picture. A clear, bright morning in a red-rock cove. Smooth, sheer walls of salmon and red sandstone overlap like
+the wings of a stage round a pocket of still blue-green water, and part on the left of the middle, where the lake opens
+to a strip of far blue water and low, flat mesas. The walls are tall and rounded; long dark streaks of desert varnish
+run down them, and near the water the stone is bleached a paler salmon, in broken patches, where the lake once stood
+higher. The sun comes from the left, so the near left wall is in violet shade and the others glow. Two houseboats, one
+large and one small, are nosed up to a little beach of pink sand, each on a thin line: long, low, white boats on
+pontoons, with an open upper deck and a rail, uneven windows, a porch at the bow, and on the large one a yellow awning
+and slide at the stern. The water runs from deep teal under the walls to bright turquoise over the sand, and the red
+walls lie in it in soft, broken, level bars.
 
 The cove is an invented one. It has no arch, no lone dome of a mountain and no lone butte on its skyline.
 
-Something alive. A great blue heron crosses once, low and steady over the near water, from the left edge to the right:
-slate-blue, its neck folded, its legs trailing, its broad wings rowing slowly, a faint mirror of it below. The boats
+Something alive. A great blue heron crosses once, low and steady over the open near water, from the left edge to the
+right: slate-blue and slim, its neck folded, its legs trailing, both broad bowed wings rowing slowly, its soft shadow on
+the water well below it. Nothing else reaches down into its rows (`OPEN`). The boats
 rock by one pixel, slowly and not together. Light thrown up by the water moves softly over the shaded wall, and
 the bars of the walls' reflection slide a pixel and back.
 
@@ -22,7 +24,7 @@ boats. The heron is a set of hand-drawn sprites, always in side view, moved by w
 never lies straight across the body, which would make a cross.
 
 The face. The clock and the date, the Arizona series' warm white and apricot gold, sit on still deep-blue sky. The walls
-rise past it in the side columns only, at unlike heights; the rock between them stays at row 29 or lower, and nothing
+rise past it in the side columns only, at unlike heights; the rock between them stays at row 28 or lower, and nothing
 changes at x 10-54 above row 28. The art version raises the walls.
 """
 import math
@@ -50,8 +52,6 @@ pk.register_ramps({
     'az_powell_wall': pk.make_ramp(['#3A1A40', '#642844', '#963C42', '#C4543F', '#E27A50', '#F4A274', '#FFCFA2']),
     # the same stone in the shade, lit by the sky and the water
     'az_powell_shade': pk.make_ramp(['#2A1844', '#46244E', '#6A3456', '#8E4A5C', '#B46A68', '#DC9A84', '#FFD2AC']),
-    # the pale band the high water left
-    'az_powell_ring': pk.make_ramp(['#6C5078', '#A0808E', '#D0B0A4', '#F0DAC0', '#FFF4DC']),
     # the cove: deep blue-green under the walls, teal, turquoise, a pale glint
     'az_powell_water': pk.make_ramp(['#062A4C', '#0A4668', '#0C6A84', '#14929E', '#34B8B8', '#72D8CC', '#C4F4E2']),
     # the open lake, far off
@@ -102,45 +102,45 @@ def along(pts, x):
 # ---- the sky
 
 def sky_stops(art):
-    S = [(0, 0.8), (10, 1.5), (20, 2.8), (27, 4.9), (33, 7.4), (63, 7.8)] if art else \
-        [(0, 0.8), (12, 1.5), (25, 2.8), (30, 4.2), (36, 6.2), (41, 7.4), (63, 7.8)]
+    S = [(0, 0.8), (10, 1.3), (20, 2.6), (26, 4.9), (31, 7.4), (63, 7.8)] if art else \
+        [(0, 0.8), (12, 1.5), (25, 2.8), (28, 4.2), (31, 6.2), (35, 7.4), (63, 7.8)]
     return [(y, pk.shade('az_sky', s)) for y, s in S]
 
 
 # ---- the walls
 
-HORIZON = {True: 34, False: 41}              # the far lake's first row
+HORIZON = {True: 32, False: 35}              # the far lake's first row
 
 # Far to near. top and foot: (column, row) points of the rim and of the water's edge; folds: the columns where one
 # rounded buttress ends and the next begins; varnish: (column, width, rows below the rim where it starts, length,
 # strength); light: the stone's mean step; ring: rows of pale band
 WALLS = {
     True: [
-        dict(ramp='az_powell_wall', light=5.3, ring=2, folds=[10, 19, 25],
-             top=[(10, 17), (18, 17), (21, 18), (23, 20), (24, 23)], foot=[(10, 37), (24, 36)],
+        dict(ramp='az_powell_wall', light=5.1, ring=2, folds=[10, 19, 25],
+             top=[(10, 17), (18, 17), (21, 18), (23, 20), (24, 23)], foot=[(10, 35), (24, 34)],
              varnish=[(15, 2, 2, 12, 2.2), (22, 1, 3, 9, 1.4)]),
-        dict(ramp='az_powell_wall', light=5.6, ring=2, folds=[32, 40, 52],
-             top=[(32, 19), (33, 16), (35, 14), (40, 13), (46, 13), (52, 12)], foot=[(32, 36), (52, 38)],
+        dict(ramp='az_powell_wall', light=5.4, ring=2, folds=[32, 40, 52],
+             top=[(32, 19), (33, 16), (35, 14), (40, 13), (46, 13), (52, 12)], foot=[(32, 34), (52, 36)],
              varnish=[(35, 2, 2, 12, 2.4), (39, 1, 1, 7, 1.4), (43, 2, 2, 17, 2.0)]),
-        dict(ramp='az_powell_wall', light=5.4, ring=3, folds=[45, 56, 68],
-             top=[(45, 11), (46, 7), (48, 4), (52, 2), (58, 1), (66, 0)], foot=[(45, 39), (66, 42)],
+        dict(ramp='az_powell_wall', light=5.0, ring=3, folds=[45, 56, 68],
+             top=[(45, 11), (46, 7), (48, 4), (52, 2), (58, 1), (66, 0)], foot=[(45, 37), (66, 41)],
              varnish=[(48, 2, 3, 17, 2.2), (53, 3, 1, 24, 2.6), (58, 1, 3, 9, 1.4), (61, 3, 2, 19, 2.4)]),
         dict(ramp='az_powell_shade', light=4.5, ring=3, folds=[-6, 6, 15], caustic=True,
-             top=[(-2, -6), (9, -3), (11, 0), (13, 4), (14, 9)], foot=[(-2, 45), (14, 41)],
+             top=[(-2, -6), (9, -3), (11, 0), (13, 4), (14, 9)], foot=[(-2, 44), (14, 39)],
              varnish=[(1, 2, 10, 22, 1.2), (8, 3, 7, 22, 1.2)]),
     ],
     False: [
         dict(ramp='az_powell_wall', light=6.2, ring=2, folds=[8, 16, 22],
-             top=[(8, 30), (16, 30), (19, 31), (21, 33)], foot=[(8, 44), (21, 43)],
+             top=[(8, 29), (16, 29), (19, 30), (21, 32)], foot=[(8, 38), (21, 37)],
              varnish=[(12, 2, 1, 8, 2.2), (18, 1, 2, 6, 1.4)]),
         dict(ramp='az_powell_wall', light=6.7, ring=2, folds=[30, 38, 47, 58],
-             top=[(30, 34), (31, 31), (33, 30), (40, 29), (58, 29)], foot=[(30, 43), (58, 45)],
+             top=[(30, 32), (31, 30), (33, 29), (40, 28), (58, 28)], foot=[(30, 37), (58, 40)],
              varnish=[(34, 2, 1, 8, 2.4), (41, 2, 1, 10, 2.0), (48, 2, 1, 7, 2.2), (51, 1, 2, 5, 1.3)]),
         dict(ramp='az_powell_wall', light=6.4, ring=3, folds=[55, 62, 70],
-             top=[(55, 21), (56, 17), (58, 14), (61, 13), (66, 12)], foot=[(55, 46), (66, 48)],
+             top=[(55, 21), (56, 17), (58, 14), (61, 13), (66, 12)], foot=[(55, 41), (66, 44)],
              varnish=[(58, 2, 3, 15, 2.4), (62, 2, 2, 19, 2.2)]),
         dict(ramp='az_powell_shade', light=4.7, ring=3, folds=[-5, 5, 10], caustic=True,
-             top=[(-2, 1), (4, 2), (7, 5), (9, 11)], foot=[(-2, 49), (9, 46)],
+             top=[(-2, 1), (4, 2), (7, 5), (9, 11)], foot=[(-2, 46), (9, 41)],
              varnish=[(1, 2, 6, 22, 1.6), (6, 2, 7, 17, 1.4)]),
     ],
 }
@@ -156,6 +156,11 @@ def fold(w, x):
     return 0.0
 
 
+def crease(w, x):
+    """Whether column x lies where one buttress steps back behind the next."""
+    return any(b - 1.5 <= x < b + 0.5 for b in w['folds'][1:])
+
+
 def walls(art):
     """{(x, y): (ramp, step, how much the water's light plays on it)} and each column's water edge."""
     out, edge = {}, {}
@@ -165,11 +170,6 @@ def walls(art):
             edge[x] = f
             for y in range(max(0, t), f):
                 d, up = y - t, f - 1 - y
-                if up < w['ring']:
-                    lit = fold(w, x) if w['ramp'] == 'az_powell_wall' else -3.2
-                    s = 6.7 + 0.8 * lit - (1.2 if up == 0 else 0) + 1.2 * (vn(x, y, 3.0, 5) - 0.5)
-                    out[(x, y)] = ('az_powell_ring', s, 0.6 if w.get('caustic') else 0.0)
-                    continue
                 # the folds swing a little as they fall
                 s = w['light'] + fold(w, x + w.get('lean', 0.05) * (y - 30))
                 s += 1.0 * (vn(x * 0.4, y + 0.35 * x, 5.0, 9 + n) - 0.5)          # faint sweeping beds
@@ -182,24 +182,28 @@ def walls(art):
                     if a <= d < a + ln and c - 0.5 <= x < c - 0.5 + vw:
                         s -= k * min(1.0, (d - a + 1) / 2.0) * min(1.0, 1.35 * (1 - (d - a) / ln) + 0.15)
                 s -= 0.5 * max(0.0, 1 - up / 9.0)
+                # the band the high water bleached: the stone's own colour, paler, its edges wandering, gone in creases
+                low = w['ring'] * 0.5 - 0.6 + 1.6 * (vn(x, n, 3.4, 23) - 0.5)
+                high = low + w['ring'] + 1.5 * (vn(x, n + 40, 4.2, 25) - 0.5)
+                if low <= up < high and not crease(w, x) and vn(x, n + 80, 3.0, 27) > 0.2:
+                    s = max(s, w['light'] - 0.2) + (2.1 if w['ramp'] == 'az_powell_wall' else 1.2)
                 out[(x, y)] = (w['ramp'], s, 1.0 if w.get('caustic') else 0.0)
     return out, edge
 
 
 # the tableland beyond the open lake: long level tops, one wide step
-MESA = {True: [(20, 31), (27, 31), (28, 32), (36, 32)], False: [(18, 38), (25, 38), (26, 39), (36, 39)]}
+MESA = {True: [(20, 29), (27, 29), (28, 30), (36, 30)], False: [(18, 32), (25, 32), (26, 33), (36, 33)]}
 
 
 # ---- the beach
 
 # a small fan of sand at the wall's foot, between the boats, by row: (row, its left column, its right column)
-BEACH = {True: [(38, 43, 51), (41, 41.6, 51), (44, 40, 51.4), (47, 37.6, 52.4), (49, 36, 54), (50, 37, 53.6),
-                (51, 40, 51), (52, 44, 48)],
-         False: [(44, 43, 51), (47, 41.6, 51), (50, 39.4, 52), (52, 37.6, 53), (53, 36.4, 55), (54, 38, 53),
-                 (55, 41, 47)]}
+BEACH = {True: [(35, 43, 51), (38, 41.6, 51), (41, 40, 51), (44, 37.6, 51), (46, 36, 52), (47, 36.6, 51.6),
+                (48, 38, 50), (49, 41, 47)],
+         False: [(38, 43, 51), (41, 41.6, 51), (44, 40, 51), (47, 37.6, 51), (48, 36, 52), (49, 36.6, 51.6),
+                 (50, 39, 50), (51, 41, 47)]}
 # the red rock the large boat's line is tied to: (column, row) of rows of light to shade
-STONES = {True: [(44, 46, ['75', '42'])],
-          False: [(43, 50, ['75', '42'])]}
+STONES = {True: [(44, 42, ['75', '42'])], False: [(43, 45, ['75', '42'])]}
 
 
 def beach(art):
@@ -210,7 +214,7 @@ def beach(art):
         b = float(np.interp(y, [q[0] for q in pts], [q[2] for q in pts])) + 0.8 * (vn(2, y, 2.0, 33) - 0.5)
         for x in range(int(round(a)), min(N - 1, int(round(b))) + 1):
             u = (x - a) / (b - a)
-            s = 8.0 - 2.6 * smoothstep((u - 0.35) / 0.6) + 1.4 * (vn(x * 0.5, y, 2.6, 35) - 0.5)
+            s = 7.6 - 2.6 * smoothstep((u - 0.35) / 0.6) + 1.4 * (vn(x * 0.5, y, 2.6, 35) - 0.5)
             out[(x, y)] = ('az_powell_sand', s)
     for x, y in list(out):
         if (x, y + 1) not in out:
@@ -255,9 +259,10 @@ COAT = {'A': '#FFD458', 'a': '#D08C38', 'p': '#E8E4EC', 'W': '#FFFDF2', 'c': '#F
         'G': '#7CC4DC', 'B': '#2C68C0', 'd': '#A898A8', 'P': '#DDE4EA', 'q': '#4A5878', 'Y': '#FFC93C', 'y': '#E09030'}
 SMALL_COAT = dict(COAT, B='#F0A030', W='#FFF8E8', c='#F8E6D0')
 # (its rows, its colours, left column, the row of its pontoon's dark side, the poses in which it sits a row lower)
-BOATS = {True: [(SMALL, SMALL_COAT, 49, 46, ((9, 19),)), (BIG, COAT, 15, 51, ((5, 13), (22, 29)))],
-         False: [(SMALL, SMALL_COAT, 49, 50, ((9, 19),)), (BIG, COAT, 15, 55, ((5, 13), (22, 29)))]}
-LINES = {True: [((38, 48), (43, 46)), ((50, 43), (48, 41))], False: [((38, 52), (42, 50)), ((50, 47), (48, 45))]}
+BOATS = {True: [(SMALL, SMALL_COAT, 49, 44, ((9, 16), (23, 30))), (BIG, COAT, 15, 48, ((5, 14),))],
+         False: [(SMALL, SMALL_COAT, 49, 46, ((9, 16), (23, 30))), (BIG, COAT, 15, 50, ((5, 14),))]}
+LINES = {True: [((38, 45), (43, 42)), ((50, 41), (48, 39))], False: [((38, 47), (42, 45)), ((50, 43), (48, 41))]}
+OPEN = {True: 52, False: 53}                 # from this row down lies nothing but open water: the heron's
 
 
 def boats(art, p):
@@ -276,8 +281,8 @@ def boats(art, p):
             body = [c for y, c in col if y >= foot - 8]
             if len(body) < 4:
                 continue
-            for j, (at, k) in enumerate([(-3, 0.55), (-5, 0.50), (-5, 0.18), (-4, 0.42), (-7, 0.12), (-6, 0.24)]):
-                if n < 10 and j > 3:
+            for j, (at, k) in enumerate([(-3, 0.60), (-5, 0.50), (-7, 0.22)]):
+                if foot + 1 + j >= OPEN[art] - (1 if art else 0):
                     break
                 c = body[max(-len(body), at)]
                 if c == coat['B'] and coat is SMALL_COAT:
@@ -297,8 +302,10 @@ def slide(y, p):
 def depth(art, x, y):
     """The water's own step at (x, y): deep under the walls, turquoise over the sand toward us."""
     h = HORIZON[art]
-    s = along([(h, 2.6), (h + 5, 3.0), (h + 12, 4.3), (h + 18, 6.2), (h + 26, 6.4), (63, 5.6)] if art else
-              [(h, 2.6), (h + 4, 3.4), (h + 10, 5.2), (h + 14, 6.5), (63, 6.0)], y)
+    s = along([(h, 2.6), (h + 4, 3.0), (h + 10, 4.2), (h + 16, 5.9), (h + 20, 6.7), (63, 6.6)] if art else
+              [(h, 2.6), (h + 3, 3.2), (h + 9, 4.8), (h + 14, 6.2), (h + 18, 7.0), (63, 6.8)], y)
+    small = BOATS[art][0]
+    s += max(0.0, 5.9 - s) * smoothstep((x - 48) / 4.0) * (y >= small[3] - 2)         # bright under the small boat
     return s + 0.9 * (vn(x * 0.35, y, 3.0, 41) - 0.5)
 
 
@@ -323,12 +330,16 @@ def water(im, art, p, edge, stone):
                 if src in stone and j >= 0:
                     r = stone[src] * np.array([0.84, 0.66, 0.80]) + np.array([0, 4, 14])
                     far = j / (15.0 if art else 11.0)
-                    bar = vn(xs * 0.42, y * 1.0, 1.7, 47) - 0.55 * far               # level bars, rarer toward us
+                    bar = vn(xs * 0.42, y * 1.0, 1.7, 48) - 0.55 * far               # level bars, rarer toward us
                     k = 0.86 * smoothstep((bar - 0.08) / 0.16) * smoothstep((1.0 - far) / 0.35)
+                    k *= smoothstep((OPEN[art] - y) / 3.0)
+                    if x >= 48 and y >= BOATS[art][0][3] - 2:
+                        k = 0.0                                          # clear water round the small boat
+                    if j == 0:
+                        c = tone('az_powell_water', max(5.4, depth(art, x, y)))
+                        k *= 0.9 * smoothstep((vn(xs, 3, 3.0, 49) - 0.45) / 0.2)     # bright water laps the wall's foot
                     c = c + (r - c) * k
             im[y, x] = c
-        if e < N:
-            im[e, x] += (arr('#0A3A5C') - im[e, x]) * (0.55 if x in edge else 0.0)   # the dark line at the wall's foot
 
 
 # ---- the light the water throws on the shaded wall
@@ -343,55 +354,57 @@ def ripple(x, y, p):
 
 # ---- the heron
 
-# Hand-drawn, flying right. k the dark plume, w white head, b bill, n the pale folded neck, s the lit leading edge of the
-# wing, S slate, D the dark flight feathers, l the trailing legs
+# Hand-drawn, flying right. k the dark plume, w the pale head, b bill, n the folded neck's pale bulge, s the pale top of
+# the back and the wing's leading edge, S slate, D the dark flight feathers along the trailing edge, F the far wing, a
+# paler sliver, l the trailing legs
 HERON = {
-    'up': ['................',
-           '..DD............',
-           '...DSss.........',
-           '...DDSSss.......',
-           '....DDSSSs......',
-           '.....DSSSS.kw...',
-           'llllDSSSSSnwwbbb',
-           '.....SSSSSnn....',
-           '................',
-           '................',
-           '................'],
-    'level': ['................',
-              '................',
-              '................',
-              '...ssss.........',
-              '.DDDSSSSs.......',
-              '.....SSSSS.kw...',
-              'llllDSSSSSnwwbbb',
-              '.....SSSSSnn....',
-              '................',
-              '................',
-              '................'],
-    'down': ['................',
-             '................',
-             '................',
-             '................',
-             '................',
-             '.....ssssS.kw...',
-             'llllDSSSSSnwwbbb',
-             '.....SSSSSnn....',
-             '....DSSSS.......',
-             '....DDSS........',
-             '...DDD..........'],
+    'up': ['..DD....FF........',
+           '..DDSs..FFF.......',
+           '...DDSSs.FF.......',
+           '....DDSSsFF.......',
+           '.....DDSSss.kw....',
+           'lllllssSSSSnwwbbb.',
+           '......SSSSSnn.....',
+           '..................',
+           '..................',
+           '..................',
+           '..................'],
+    'level': ['..................',
+              '....FFFFF.........',
+              '..SSSsssssF.......',
+              '.DDDDDSSSSs.......',
+              '........SSS.kw....',
+              'lllllssSSSSnwwbbb.',
+              '......SSSSSnn.....',
+              '..................',
+              '..................',
+              '..................',
+              '..................'],
+    'down': ['..................',
+             '..................',
+             '..................',
+             '..................',
+             '............kw....',
+             'lllllssssssnwwbbb.',
+             '......SSSSSnn.....',
+             '.....DSSSs.FF.....',
+             '....DDSSs...F.....',
+             '....DDSs....F.....',
+             '...DDD............'],
 }
-BIRD = {'k': '#28304E', 'w': '#FFFCF6', 'b': '#DCA84C', 'n': '#CCD0E0', 's': '#7890BC', 'S': '#3A4A74', 'D': '#222A4A',
-        'l': '#4A3450'}
+BIRD = {'k': '#2C3656', 'w': '#FBF8F0', 'b': '#C2AE74', 'n': '#D4D8E6', 's': '#7082AC', 'S': '#465880', 'D': '#242D4E',
+        'F': '#7484B0', 'l': '#463A54'}
 BEAT = ['up', 'up', 'level', 'down', 'down', 'level']
 STEP = 3                                     # columns a pose
-START = 46                                   # its left column in frame 0
-BODY = {True: 58, False: 59}                 # the row of its body (the sprite's row 6)
+START = 45                                   # its left column in frame 0
+WIDE = 17
+SHADOW = 63                                  # the row of its soft shadow on the water
 
 
 def flight(p):
     """The heron's left column and its wings at pose p, or None while it is away."""
     lap = BEATS * STEP
-    x = (START + STEP * p + 16) % lap - 16
+    x = (START + STEP * p + WIDE) % lap - WIDE
     return (x, BEAT[p % 6]) if x < N else None
 
 
@@ -400,11 +413,10 @@ def heron(im, art, p):
     if not f:
         return
     x0, wings = f
-    y0 = BODY[art] - 6
-    for y, a, b, k in ((y0 + 9, 5, 12, 0.34), (y0 + 10, 7, 15, 0.22)):            # its faint mirror
-        for x in range(max(0, x0 + a), min(N, x0 + b)):
-            if y < N:
-                im[y, x] += (arr('#24486C') - im[y, x]) * k
+    y0 = OPEN[art]
+    for i, k in enumerate((0.2, 0.42, 0.55, 0.55, 0.55, 0.55, 0.42, 0.2)):       # its soft shadow, well below it
+        if 0 <= x0 + 5 + i < N:
+            im[SHADOW, x0 + 5 + i] += (arr('#1C5C7C') - im[SHADOW, x0 + 5 + i]) * k
     for j, r in enumerate(HERON[wings]):
         for i, ch in enumerate(r):
             x = x0 + i
