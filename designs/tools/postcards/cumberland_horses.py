@@ -10,8 +10,8 @@ Something alive. Three wild horses walk along the flat in a loose file: a dark b
 stretched forward, a small chestnut foal, and nearest to us a tall bay with an upright neck. Each has a soft broken
 mirror under its hooves.
 
-The story, once a loop (48 frames at 200 ms). Frame 0: all three on the panel, heads up. The bay stops, lowers her
-head toward the sand, swishes her tail, lifts her head again and walks on after the others. A thin wave slides up over the
+The story, once a loop (48 frames at 200 ms). Frame 0: all three on the panel, heads up. The bay lowers her head
+and stops, swishes her tail, lifts her head again and walks on after the others. A thin wave slides up over the
 flat, reaches almost to her hooves and drains away. Each horse leaves at the right edge and comes in again at the left
 within the loop, a lap as long as the panel and the horse together, so nobody appears or vanishes in the open and all
 are back in their places when the loop ends.
@@ -332,20 +332,14 @@ BIG = dict(hind=4, fore=12, legs=6, tail=(2, 8), heads={
     'up': ['..............e.....', '............mmHH....', '...........mmBHHH...', '..........mmBBBHHH..',
            '.........mmBBBBHHHH.', '.........mBBBBB.HHhh', '...BBBBBBmBBBBB..hh.', '..BBBBBBBBBBBBB.....',
            '..BBBBBBBBBBBBB.....', '..BBBBBBBBBBBBB.....', '..BBBBBBBBBBBB......', '..BBBBDDDDBBBB......'],
-    'mid': ['....................', '....................', '....................', '.............me.....',
-            '...........mmmHHH...', '.........mmmBBHHHH..', '...BBBBBBmmBBBBHHHH.', '..BBBBBBBBBBBBB.HHhh',
-            '..BBBBBBBBBBBBB..hh.', '..BBBBBBBBBBBBB.....', '..BBBBBBBBBBBB......', '..BBBBDDDDBBBB......'],
-    'low': ['......................'] * 6 + [
-        '...BBBBBBmm....e......', '..BBBBBBBBBmmmmHHH....', '..BBBBBBBBBBBBBHHHHH..', '..BBBBBBBBBBBBB.HHHHH.',
-        '..BBBBBBBBBBB....HHhh.', '..BBBBDDDDBBB.....hh..']})
+    'down': ['....................', '....................', '....................', '.............me.....',
+             '...........mmmHHH...', '.........mmmBBHHHH..', '...BBBBBBmmBBBBHHHH.', '..BBBBBBBBBBBBB.HHhh',
+             '..BBBBBBBBBBBBB..hh.', '..BBBBBBBBBBBBB.....', '..BBBBBBBBBBBB......', '..BBBBDDDDBBBB......']})
 MID = dict(hind=3, fore=11, legs=5, tail=(1, 7), heads={
     'up': ['............e.....', '..........mmHH....', '.........mmBHHH...', '........mmBBBHHH..', '........mBBBB.Hhh.',
               '..BBBBBBmBBBB..h..', '.BBBBBBBBBBBB.....', '.BBBBBBBBBBBB.....', '.BBBBBBBBBBB......', '.BBBBDDDDBBB......'],
-    'mid': ['..................', '..................', '...........mme....', '.........mmmHHH...', '........mmBBHHHH..', '..BBBBBBmBBBBHHHh.',
-            '.BBBBBBBBBBBB.Hhh.', '.BBBBBBBBBBBB.....', '.BBBBBBBBBBB......', '.BBBBDDDDBBB......'],
-    'low': ['....................'] * 5 + [
-        '..BBBBBBmm...e......', '.BBBBBBBBBmmmHHH....', '.BBBBBBBBBBBBHHHHH..', '.BBBBBBBBBBB..HHHHh.',
-        '.BBBBDDDDBBB...HHh..']})
+    'down': ['..................', '..................', '...........mme....', '.........mmmHHH...', '........mmBBHHHH..', '..BBBBBBmBBBBHHHh.',
+             '.BBBBBBBBBBBB.Hhh.', '.BBBBBBBBBBBB.....', '.BBBBBBBBBBB......', '.BBBBDDDDBBB......']})
 SMALL = dict(hind=3, fore=9, legs=5, tail=(1, 6), heads={
     'up': ['...........e...', '.........mmHH..', '.......mmmBHHH.', '..BBBBBmBBB.HHh', '.BBBBBBBBBB..h.', '.BBBBBBBBBB....',
            '.BBBBBBBBB.....', '.BBBDDDDBB.....']})
@@ -403,7 +397,7 @@ BAND = {
     False: [(SMALL, 'dark', 46, 52, DARK, 2), (TINY, 'chestnut', 28, 56, YOUNG, 0), (MID, 'bay', 3, 60, BAY, 0)],
 }
 # the bay's head and tail, by frame
-HEAD = dict([(4, 'mid'), (5, 'mid'), (12, 'mid'), (13, 'mid')] + [(k, 'low') for k in range(6, 12)])
+HEAD = {k: 'down' for k in range(4, 14)}
 SWISH = {8: 'out', 9: 'out', 10: 'in', 11: 'in', 24: 'out', 25: 'out', 26: 'in', 27: 'in'}
 
 
