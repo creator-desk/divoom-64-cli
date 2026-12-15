@@ -9,18 +9,19 @@ valley, a line of red cliffs and violet mountains, under a still sky that goes f
 rim. The low sun comes from the left: every wall has a gold left edge and a violet right side. No window bars, no
 signs, no steeple, and nothing on the hill above the town.
 
-Something alive. A small burro plods up the near stretch of the road, carrying nothing: a few steps, a stop, two
-flicks of its ears, and on. Four windows light one at a time through dark rose and amber to gold, stay lit, and fade
-slowly before the loop joins. A thin curl of smoke leans from a chimney, and the light on the far cliffs warms and
-eases.
+Something alive. A small dark burro, seen against a plain pale bank, plods up the near stretch of the road, carrying
+nothing: a few steps, a stop, two flicks of its ears, and on. Four windows light one at a time through dark rose and
+amber to gold, stay lit, and fade slowly before the loop joins. In the art version a thin curl of smoke leans from a
+chimney. The light on the far cliffs warms and eases.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the burro in the open, three windows already lit. The
 burro walks LAP columns in a loop: it passes behind the juniper at the left as a fresh one comes in at the right
 edge, beyond the tin roof, so it stands in its first place as the loop ends.
 
-The face. The town keeps below row 28 except in the side column (x 55-63), where its upper tiers and the smoke are;
-the clock and the date sit on the still sky. The art version raises the valley and stacks the whole town up the panel.
+The face. The town keeps below row 28 except in the side column (x 55-63), where the hillside climbs to the panel's
+edge with two houses stepping up it; no chimney smokes there. The clock and the date sit on the still sky. The art
+version raises the valley and stacks the whole town up the panel.
 """
 import math
 import os
@@ -124,8 +125,8 @@ LAY = {
         mount=[(-2, 18), (4, 15.5), (9, 17), (14, 14.4), (19, 13), (23, 15), (28, 17), (34, 16), (44, 18)],
         cliff=21.5, floor=26.0),
     False: dict(
-        hill=[(-2, 54), (6, 51), (12, 47), (18, 42.5), (24, 37), (30, 32), (37, 29.5), (46, 28.6), (53, 27.6),
-              (55, 22), (58, 13), (66, 7)],
+        hill=[(-2, 54), (6, 51), (12, 47), (18, 42.5), (24, 37), (30, 32), (37, 29.5), (44, 28.4), (49, 26.2),
+              (52.5, 23.4), (55, 20), (58, 12), (61, 6.5), (63, 3.5), (66, 0)],
         mount=[(-2, 29.4), (4, 28.6), (10, 30), (15, 29), (20, 28.4), (25, 30), (31, 31), (44, 31)],
         cliff=33.0, floor=36.6),
 }
@@ -189,7 +190,7 @@ def hill(im, art):
             g = vn(x + 0.7 * y, y * 0.6, 5.0, 52)
             s = 4.2 + 3.0 * (g - 0.5) - 0.02 * d + (1.6 if d < 1 else 0)
             c = col('az_rock', s) * 0.55 + col('az_sand', s - 0.6) * 0.45
-            b = vn(x, y * 1.4, 2.7, 53)
+            b = vn(x, y * 1.4, 2.7, 53) if art or x < 55 or y > 27 else 0      # bare above the face's side column
             if b > (0.63 if y < ROAD[art]['near'][1][1] - 13 or x < 16 else 2):
                 c = col('az_scrub', 2.6 + 6 * (b - 0.63) + (1.4 if vn(x - 1, (y - 1) * 1.4, 2.7, 53) < b - 0.06 else 0))
             put(im, x, y, c)
@@ -198,11 +199,11 @@ def hill(im, art):
 # each stretch: centre-line points (x, row, half-thickness in rows), from its lower end to its upper
 ROAD = {
     True: dict(
-        near=[(70, 59.5, 3.2), (48, 57.2, 3.1), (28, 55.4, 2.8), (14, 53.8, 2.0), (6.5, 51.8, 1.7), (4, 48.8, 1.5)],
-               mid=[(4, 48.8, 1.5), (7, 46.0, 1.4), (20, 43.2, 1.5), (32, 40.2, 1.3), (38, 38.2, 1.2), (40, 36.6, 1.1)],
-               up=[(40, 36.6, 1.1), (38, 35.0, 1.0), (31, 33.4, 0.9), (24, 31.8, 0.8)]),
+        near=[(70, 60.4, 3.0), (48, 58.8, 2.9), (28, 57.2, 2.7), (14, 54.8, 2.0), (6.5, 51.8, 1.7), (4, 48.8, 1.5)],
+        mid=[(4, 48.8, 1.5), (7, 46.0, 1.4), (20, 43.2, 1.5), (32, 40.2, 1.3), (38, 38.2, 1.2), (40, 36.6, 1.1)],
+        up=[(40, 36.6, 1.1), (38, 35.0, 1.0), (31, 33.4, 0.9), (24, 31.8, 0.8)]),
     False: dict(
-        near=[(70, 60.5, 3.2), (48, 58.2, 3.1), (28, 56.6, 2.8), (14, 55.2, 2.0), (6.5, 53.6, 1.7), (4, 51.0, 1.5)],
+        near=[(70, 60.8, 3.0), (48, 59.4, 2.9), (28, 58.0, 2.7), (14, 55.8, 2.0), (6.5, 53.6, 1.7), (4, 51.0, 1.5)],
         mid=[(4, 51.0, 1.5), (7, 48.2, 1.4), (20, 46.2, 1.4), (32, 43.8, 1.2), (38, 42.2, 1.1), (40, 40.8, 1.0)],
         up=[(40, 40.8, 1.0), (38, 39.4, 0.9), (31, 38.0, 0.8), (25, 36.6, 0.8)]),
 }
@@ -233,8 +234,8 @@ def road(im, art, name, wall, bank):
         up = next((j for j in range(1, 9) if (x, y - j) not in cells), 9)
         dn = next((j for j in range(1, 9) if (x, y + j) not in cells), 9)
         s = 5.9 + 1.1 * (vn(x / 2.0, y, 2.2, 61) - 0.5)
-        if up == 1:
-            s -= 2.2                                    # the shade under the bank above
+        if up == 1 or name == 'near' and up == 2:
+            s -= 2.2 if up == 1 else 0.8                                   # the shade under the bank above
         if name == 'near' and up in (3, 5) and vn(x, up, 4.0, 62) > 0.35:
             s -= 0.9
         if dn == 2 and name != 'up':
@@ -254,7 +255,26 @@ def road(im, art, name, wall, bank):
                     im[y + j, x] += (c - im[y + j, x]) * (1 - 0.5 * (j - wall - 1) / max(1, bank))
 
 
+def near_bank(im, art):
+    """The cut bank behind the near stretch: plain pale earth, warm rose going to ochre, from the shade of the walls
+    above it down to the road. It is the calm light ground the burro is seen against."""
+    mid = road_cells(art, 'mid')
+    for x in range(20, N):
+        under = [y for (q, y) in mid if q == x]
+        top = max(under) + (4 if art else 3) if under else 0
+        if x >= NEAR_HOUSE[art][0]:
+            top = NEAR_HOUSE[art][1] + (1 if x < 61 else -1)
+        elif not under:
+            top = NEAR_HOUSE[art][1] - 5
+        for y in range(top, N):
+            d = y - top
+            c = col('az_sand', 6.1 + 0.6 * (vn(x / 2.2, y, 4.0, 64) - 0.5) - (2.6 if d == 0 else 0.9 if d == 1 else 0))
+            put(im, x, y, c + (arr('#E08C80') - c) * 0.5)
+
+
 # ---- the houses
+
+NEAR_HOUSE = {True: (43, 45), False: (43, 47)}         # the nearest house's left column and lowest row
 
 WALL = {'brick': 'az_jerome_brick', 'cream': 'az_jerome_cream', 'green': 'az_jerome_green',
         'ochre': 'az_jerome_ochre'}
@@ -276,7 +296,8 @@ def house(im, lights, x, foot, w, h, side=2, wall='brick', roof='tin', rh=3, kin
     tin roof.
 
     x, foot: the front's left column and lowest row; w, h: its size; side: columns of its shaded side; kind: 'hip',
-    'gable' (its peak to the front) or 'front' (a false front with a cornice). wins: (dx, dy, w, h, state)
+    'gable' (its peak to the front), 'front' (a false front with a cornice),
+    'flat' (a plain parapet) or 'shed' (one slope of tin, high at the right). wins: (dx, dy, w, h, state)
     from the front's top left: None a dark pane, 'on' always lit, 'door', 'shutter', or the number of one that lights.
     balcony: (dx, dy, w) a level rail and deck with the wall in shade behind it.
     stilts: rows of leaning props under it; stone: rows of field stone at its foot; terrace: rows of stone wall under
@@ -339,6 +360,16 @@ def house(im, lights, x, foot, w, h, side=2, wall='brick', roof='tin', rh=3, kin
                 put(im, x + i, top, col(W, 3.4 - dim * 0.5))
         for i in range(2, w - 2):
             put(im, x + i, top - 2, col(W, 7.6 - dim - 1.4 * i / w))
+    elif kind == 'flat':
+        for i in range(w + side):
+            put(im, x + i, top - 1, col(W, 9.0 - dim - 2.0 * i / w))
+            put(im, x + i, top, col(W, 4.4 - dim))
+    elif kind == 'shed':
+        for i in range(-1, w + side):
+            up = int(round(rh * max(0, i) / (w + side - 1)))
+            for j in range(up):
+                put(im, x + i, top - 1 - j, col(W, (4.8 if i < w else 2.6) - dim))
+            put(im, x + i, top - 1 - up, col(R, 8.8 - 0.25 * max(0, i) - dim))
     for j in range(1, terrace + 1):                     # the stone wall that holds its tier up
         for i in range(-1, w + side):
             put(im, x + i, foot + j, col('az_jerome_stone', (6.2 if j == 1 else 3.4) - 2.0 * (i + 1) / (w + side)
@@ -386,45 +417,52 @@ def chimney(im, x, y, h):
         put(im, x + 1, y - j, col('az_jerome_brick', 3.0 if j < h - 1 else 5.6))
 
 
+# a shrub on the bare slope between the face's two top houses: (column, row, step)
+SHRUB = [(61, 17, 6.4), (62, 17, 4.6), (60, 18, 5.6), (61, 18, 4.4), (62, 18, 3.4), (63, 18, 2.4), (61, 19, 2.6),
+         (62, 19, 2.0)]
+
+
 def town(im, art):
     """Draw the tiers, from the top of the town to the bottom, with the road's stretches between them. Returns the
     panes that light, {(x, y): (which, strength)}."""
     L = {}
     if art:
         house(im, L, 56, 10, 6, 5, 2, 'brick', 'tin', 2, 'hip', [(1, 1, 2, 2, None)], dim=0.9, terrace=2)
-        house(im, L, 47, 15, 6, 5, 2, 'green', 'rust', 3, 'gable', [(3, 1, 2, 2, 3)], dim=0.7, terrace=2)
+        house(im, L, 47, 15, 6, 5, 2, 'green', 'rust', 3, 'gable', [(1, 0, 2, 2, 3)], dim=0.7, terrace=2)
         chimney(im, 40, 14, 3)
         house(im, L, 38, 23, 9, 7, 2, 'cream', 'rust', 2, 'hip', [(1, 1, 3, 2, None), (6, 2, 1, 2, None)], dim=0.6)
-        house(im, L, 51, 24, 10, 9, 3, 'ochre', 'tin', 3, 'front', [(1, 2, 3, 2, 'on'), (7, 2, 1, 3, None)], dim=0.5)
+        house(im, L, 51, 22, 10, 8, 3, 'ochre', 'tin', 3, 'front', [(1, 1, 3, 2, 'on'), (7, 1, 1, 3, None)], dim=0.5)
         house(im, L, 30, 32, 9, 9, 3, 'green', 'tin', 3, 'gable', [(1, 3, 3, 3, 1),
                                                                   (6, 4, 2, 5, 'door')], dim=0.2)
-        house(im, L, 44, 35, 13, 11, 4, 'brick', 'tin', 3, 'front', [(2, 2, 1, 3, None), (4, 2, 1, 3, None),
+        house(im, L, 44, 32, 13, 11, 4, 'brick', 'tin', 3, 'front', [(2, 2, 1, 3, None), (4, 2, 1, 3, None),
                                                                    (8, 2, 3, 3, 'on')], dim=0.1)
         road(im, art, 'up', 1, 3)
         house(im, L, 14, 37, 11, 10, 2, 'ochre', 'rust', 3, 'hip',
               [(3, 1, 4, 4, 2), (2, 1, 1, 4, 'shutter'), (7, 1, 1, 4, 'shutter')],
               balcony=(-1, 6, 13), stilts=7)
-        road(im, art, 'mid', 1, 5)
-        house(im, L, 43, 54, 18, 19, 3, 'cream', 'tin', 4, 'hip',
-              [(2, 2, 1, 4, None), (4, 2, 1, 4, None), (8, 2, 3, 4, 4), (14, 3, 2, 3, None),
-               (3, 12, 5, 4, 'on'), (12, 12, 3, 7, 'door')], balcony=(-1, 7, 20), stone=2, dim=1.1)
+        road(im, art, 'mid', 1, 3)
+        near_bank(im, art)
+        house(im, L, *NEAR_HOUSE[art], 18, 15, 3, 'cream', 'tin', 4, 'hip',
+              [(2, 1, 1, 3, None), (4, 1, 1, 3, None), (8, 1, 3, 3, 4), (14, 1, 2, 3, None),
+               (3, 9, 5, 3, 'on'), (12, 9, 3, 6, 'door')], balcony=(-1, 5, 20), stone=1, dim=0.9)
         road(im, art, 'near', 2, 4)
     else:
-        chimney(im, 61, 8, 3)
-        house(im, L, 59, 14, 6, 5, 2, 'brick', 'tin', 2, 'hip', [(1, 1, 2, 2, None)], dim=0.7, terrace=2)
-        house(im, L, 56, 26, 8, 7, 0, 'ochre', 'rust', 2, 'hip', [(1, 1, 3, 2, 3), (5, 2, 2, 5, 'door')], dim=0.4,
-              terrace=2)
+        house(im, L, 60, 13, 5, 5, 0, 'cream', 'tin', 1, 'flat', [(1, 1, 2, 2, None)], dim=0.9)
+        house(im, L, 55, 26, 5, 6, 1, 'ochre', 'tin', 2, 'shed', [(1, 1, 2, 2, 3)], dim=0.4)
+        for x, y, v in SHRUB:
+            put(im, x, y, col('az_scrub', v))
         house(im, L, 31, 38, 8, 7, 2, 'green', 'tin', 2, 'hip', [(1, 1, 3, 2, 1), (5, 2, 2, 5, 'door')], dim=0.2)
-        house(im, L, 43, 38, 12, 9, 3, 'brick', 'tin', 2, 'front', [(2, 2, 1, 3, None), (4, 2, 1, 3, None),
-                                                                   (7, 2, 3, 3, 'on')], dim=0.1)
+        house(im, L, 43, 36, 12, 9, 3, 'brick', 'tin', 2, 'front', [(2, 1, 1, 3, None), (4, 1, 1, 3, None),
+                                                                   (7, 1, 3, 3, 'on')], dim=0.1)
         road(im, art, 'up', 1, 2)
         house(im, L, 14, 41, 11, 8, 2, 'ochre', 'rust', 3, 'hip',
               [(3, 0, 4, 3, 2), (2, 0, 1, 3, 'shutter'), (7, 0, 1, 3, 'shutter')],
               balcony=(-1, 4, 13), stilts=6)
-        road(im, art, 'mid', 1, 4)
-        house(im, L, 43, 56, 18, 16, 3, 'cream', 'tin', 4, 'hip',
+        road(im, art, 'mid', 1, 1)
+        near_bank(im, art)
+        house(im, L, *NEAR_HOUSE[art], 18, 13, 3, 'cream', 'tin', 3, 'hip',
               [(2, 1, 1, 3, None), (4, 1, 1, 3, None), (8, 1, 3, 3, 4), (14, 1, 2, 3, None),
-               (3, 10, 5, 3, 'on'), (12, 10, 3, 6, 'door')], balcony=(-1, 5, 20), stone=2, dim=0.3)
+               (3, 9, 5, 2, 'on'), (12, 9, 3, 4, 'door')], balcony=(-1, 5, 20), stone=0, dim=0.3)
         road(im, art, 'near', 2, 4)
     return L
 
@@ -446,20 +484,13 @@ def foreground(im, art):
                     u = ((x + 0.5 - cx) + (y + 0.5 - cy)) / r
                     put(im, x, y, col('az_scrub', max(0.9, 3.6 - 2.7 * u + 1.6 * (vn(x, y, 1.5, 82) - 0.5))))
                     m[y, x] = True
-    for j in range(0, 12):                             # the roof: a ridge and a slope of tin sheets
-        y = 54 + dy + j
-        for x in range(52 - j // 2, N):
+    for j in range(0, 8):                              # the roof: a ridge and a slope of tin sheets
+        y = 58 + dy + j
+        for x in range(53 - j, N):
             if y < N:
-                s = 5.4 - 0.12 * j - (1.1 if (x + j // 2) % 4 == 0 else 0)
-                if j == 0:
-                    s = 8.4
-                elif x == 52 - j // 2:
-                    s = 8.0
+                s = 8.4 if j == 0 else 8.0 if x == 53 - j else 5.4 - 0.12 * j - (1.1 if (x + j) % 4 == 0 else 0)
                 put(im, x, y, col('az_jerome_rust', s))
                 m[y, x] = True
-    for y in range(50 + dy, 55 + dy):                   # its stovepipe
-        put(im, 59, y, col('az_jerome_tin', 7.4))
-        put(im, 60, y, col('az_jerome_tin', 3.0))
     return m
 
 
@@ -468,21 +499,21 @@ def foreground(im, art):
 BODY = ['....E.e......',
         '....E.e......',
         '....Ehe......',
-        '..hhkhn......',
-        '.hhhhhttt....',
-        'hmhh.nttttt..',
-        'mm...bbbbbbb.',
+        '..hhrkh......',
+        '.hhhhhntt....',
+        'mmhh.nntttt..',
+        'mmh..bbbbbbb.',
         '.....bbbbbbdu',
-        '.....dwwwbbdu']
+        '.....bwwwbbdu']
 BURRO = {
     'stand': BODY + ['.....l.l..l.u', '.....l.l..l.l', '.....l.l..l.l'],
     'walk1': BODY + ['.....l.l..l.u', '....l..l.l..l', '....l.l..l..l'],
     'walk2': BODY + ['.....l.l..l.u', '.....ll...ll.', '......l...l..'],
     'flick': ['......e......', '..EE..e......'] + BODY[2:] + ['.....l.l..l.u', '.....l.l..l.l', '.....l.l..l.l'],
 }
-COAT = {'E': '#B89C88', 'e': '#8A766A', 'h': '#94806F', 'k': '#1C1428', 'n': '#8C7A6A', 't': '#AA9480', 'b': '#857068',
-        'd': '#54424C',
-        'u': '#54424C', 'm': '#E8D4BC', 'w': '#D8C4AC', 'l': '#4A3A46'}
+# a dark chocolate-grey coat, its back a little lighter, with a pale muzzle (m), eye ring (r) and belly (w)
+COAT = {'E': '#75615F', 'e': '#54444C', 'h': '#69575A', 'r': '#D8C0A8', 'k': '#140E20', 'n': '#5A4A50', 't': '#75625F',
+        'b': '#5E4E53', 'd': '#4C3E48', 'u': '#4C3E48', 'm': '#F4E4CE', 'w': '#E0CCB4', 'l': '#463844'}
 # its left column at frame 0; how far it walks in a loop, from the panel's right edge to behind the juniper; its step
 START, LAP, STEP = 34, 54, 3
 WALKS = [(3, 2), (10, 16)]             # (first pose, poses) of each walk: between them it stops and flicks its ears
@@ -514,7 +545,8 @@ def burro(im, art, p):
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch in COAT:
-                put(im, x + i, feet - len(rows) + 1 + j, COAT[ch])
+                deep = 0.88 if art and ch not in 'mrw' else 1.0        # the art version's ground is dimmer
+                put(im, x + i, feet - len(rows) + 1 + j, arr(COAT[ch]) * deep)
 
 
 # ---- slow light and smoke
@@ -535,19 +567,19 @@ def warmth(p):
 
 
 # the curl of smoke: its chimney's column and the row above its top, how many rows it climbs, its drift a row
-SMOKE = {True: (41.0, 11, 11, -0.35), False: (62.0, 5, 6, -0.45)}
+SMOKE = (41.0, 11, 11, -0.35)
 
 
-def smoke(im, art, p):
+def smoke(im, p):
     """One thin unbroken curl from a chimney, widening and fading as it climbs; its bends travel slowly up it."""
-    x0, y0, rows, drift = SMOKE[art]
+    x0, y0, rows, drift = SMOKE
     for j in range(rows):
         u = j / rows
         cx = x0 + drift * j + (0.2 + 1.3 * u) * math.sin(2 * math.pi * (j / 9.0 - 2 * p / BEATS))
         half = 0.7 + 0.7 * u
         for x in range(int(cx - 4), int(cx + 5)):
             a = min(1.0, max(0.0, half + 0.5 - abs(x + 0.5 - cx))) * 0.62 * (1 - u) ** 0.7
-            if a > 0.03 and 0 <= x < N and y0 - j >= 0 and (art or x >= 56):
+            if a > 0.03 and 0 <= x < N and y0 - j >= 0:
                 im[y0 - j, x] += (arr('#D8B8CC') - im[y0 - j, x]) * a
 
 
@@ -567,7 +599,7 @@ def still(art):
             lights = town(im, art)
             m = foreground(im, art)
             if art:
-                im *= 0.955                             # less sky, more lit walls: hold it to its neighbours' level
+                im *= 0.915                             # less sky, more lit walls: hold it to its neighbours' level
             ims.append(im)
         _STILL[art] = (ims[0], ims[1], lights, m)
     return _STILL[art]
@@ -580,7 +612,8 @@ def frame_at(p, art):
         u = lamp(which, p)
         if u > 0 and not m[y, x]:
             im[y, x] = lit_colour(u * s)
-    smoke(im, art, p)
+    if art:
+        smoke(im, p)
     before = im.copy()
     burro(im, art, p)
     im[m] = before[m]
