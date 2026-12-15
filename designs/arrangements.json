@@ -8,7 +8,9 @@
   "soundtrack-golden-hour": {"title": "Long Light", "bridge": "golden"},
   "soundtrack-after-dark": {"title": "Nocturne", "bridge": "nocturne"},
   "soundtrack-alaska": {"title": "Midnight Sun", "bridge": "postcard"},
-  "soundtrack-hawaii": {"title": "Trade Winds", "bridge": "tide"}
+  "soundtrack-hawaii": {"title": "Trade Winds", "bridge": "tide"},
+  "soundtrack-quebec": {"title": "Carnival Snow", "bridge": "hearthside"},
+  "soundtrack-louisiana": {"title": "Second Line", "bridge": "postcard"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
