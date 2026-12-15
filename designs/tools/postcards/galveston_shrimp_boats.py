@@ -2,19 +2,20 @@
 
 The picture. Sunrise on calm Gulf water. A wooden shrimp boat comes home with her nets up, seen broadside and a little
 from ahead: a high raked bow, a low working deck, a small white wheelhouse well forward, a raked mast, and two long
-outrigger booms held up in a wide V with green-brown nets gathered under them. The sun stands half risen on the horizon
-astern. Laughing gulls (dark hoods, slate wings) follow in a loose cloud behind her, and a bottlenose dolphin leaps at
-her bow. Ahead lies the low island shore and a second, small shrimp boat already home.
+outrigger booms held up in a wide V. A brown net hangs straight down from the tip of each: an open curtain the sky shows
+through, bunched at its tail over a float or a wooden trawl board. The sun stands half risen on the horizon astern.
+Laughing gulls (black hoods, pale grey wings with dark tips) trail behind her in a loose cloud, and a bottlenose dolphin
+leaps at her bow. Ahead lies the low island shore and a second, small shrimp boat already home.
 
 The story, once a loop (48 frames at 200 ms), on the series' shared three-frame beat (`beat`), so there are 32 poses.
-The dolphin drops back into the water and its rings spread; the boat runs on alone for a while, pitching gently, her
-nets swaying and the gulls working their wings; then the dolphin's back and fin show beside the bow, go under, and it
-leaps again. Frame 0 is the top of the leap.
+The dolphin drops back into the water and its rings spread; the boat runs on alone for a while, a low swell climbing her
+side and falling again, her nets swaying and the gulls working their wings; then the dolphin's back and fin show beside
+the bow, go under, and it leaps again. Frame 0 is the top of the leap.
 
-How it is drawn. The boat is laid out by hand for each version (`PLAN`) and painted once for each sway of the nets; a
-pitch lowers one end by a pixel while the other stays. The water is one ramp, from the sky's gold near the horizon to
-blue-violet near us: still ripples whose light swells and fades, the sun's path, the boat's reflection and a wake of
-dashes that slide astern. Gulls are hand-drawn poses. The dolphin is a solid body bent along the arc of its leap.
+How it is drawn. The boat is laid out by hand for each version (`PLAN`) and painted once for each sway of the nets. Her
+hull never moves; the waterline, wake and reflection rise and fall a row along her whole length. The water is one ramp,
+from the sky's gold near the horizon to blue-violet near us: still ripples whose light swells and fades, the sun's path,
+the boat's broken reflection and a wake of dashes that slide astern. Gulls and the dolphin are hand-drawn poses.
 """
 import math
 import os
@@ -44,8 +45,8 @@ pk.register_ramps({
                                         '#FFEBB4']),
     # white boat paint at sunrise: violet shade, rose half-shade, peach to cream
     'tx_galveston_paint': pk.make_ramp(['#3A3270', '#6A5490', '#A47CA2', '#D8A09E', '#F8CDA4', '#FFEAC4', '#FFF8E4']),
-    # trawl net, green-brown
-    'tx_galveston_net': pk.make_ramp(['#1E2430', '#2E4038', '#4A5E3E', '#76803F', '#ACA04E', '#E4CC7E']),
+    # trawl net, brown to grey-mauve
+    'tx_galveston_net': pk.make_ramp(['#2A1A2C', '#4C3038', '#74504C', '#94747A', '#B6A0AC', '#DCCCCC']),
 })
 
 
@@ -184,23 +185,23 @@ PLAN = {
     True: dict(
         sky=[(0, 0.7), (8, 1.9), (15, 3.6), (21, 5.2), (27, 7.0), (33, 8.6), (38, 9.4)],
         horizon=37, sun=(6, 36, 5.0),
-        stern=15, bow=54, stem=48, water=51,
-        sheer=[(15, 43), (25, 44), (35, 43), (45, 40.6), (54, 36)],
-        house=(36, 46, 29, 32, 35), pivot=(30, 42), mast=(28.4, 14), tips=((10, 5), (52, 4)),
-        nets=(0.26, 0.88), shore=43, far=(58, 37),
-        clouds=[(50, 70, 12, 2, 3), (-8, 8, 4, 2, 8)],
-        gulls=[('big', 5, 11, 0), ('mid', 4, 19, 5), ('mid', 22, 8, 3), ('big', 7, 27, 9), ('small', 37, 8, 2),
-               ('small', 24, 19, 7), ('small', 28, 4, 4)],
+        stern=16, bow=55, stem=49, water=51,
+        sheer=[(16, 43), (26, 44), (36, 43), (46, 40.6), (55, 36)],
+        house=(37, 47, 29, 32, 35), pivot=(31, 42), mast=(29.4, 14), tips=((13, 5), (53, 4)),
+        nets=((6, 36, 'float'), (6, 25, 'board')), shore=43, far=(59, 37),
+        clouds=[(58, 76, 13, 2, 3), (-8, 8, 4, 2, 8)],
+        gulls=[('big', 5, 9, 0), ('far', 5, 17, 9), ('mid', 4, 25, 5), ('big', 7, 46, 9), ('mid', 24, 9, 3),
+               ('far', 36, 6, 7)],
         lifts=True, leap=(55, 61, DIVE)),
     False: dict(
         sky=[(0, 0.5), (12, 1.8), (24, 3.4), (28, 5.0), (33, 7.0), (39, 8.7), (43, 9.4)],
         horizon=42, sun=(5, 41, 4.2),
-        stern=15, bow=49, stem=44, water=54,
-        sheer=[(15, 48.0), (23, 48.4), (32, 47.6), (40, 45.4), (49, 41.6)],
-        house=(33, 42, 37, 39, 42), pivot=(28, 47), mast=(27, 31), tips=((10, 29), (46, 29)),
-        nets=(0.22, 0.88), shore=47, far=(57, 42),
+        stern=17, bow=51, stem=46, water=54,
+        sheer=[(17, 48.0), (25, 48.4), (34, 47.6), (42, 45.4), (51, 41.6)],
+        house=(35, 44, 37, 39, 42), pivot=(30, 47), mast=(29, 31), tips=((13, 29), (49, 29)),
+        nets=((5, 42, 'float'), (6, 38, 'float')), shore=47, far=(59, 42),
         clouds=[],
-        gulls=[('big', 5, 33, 0), ('mid', 4, 23, 5), ('small', 3, 14, 7), ('mid', 5, 6, 3), ('small', 21, 32, 9)],
+        gulls=[('mid', 5, 12, 5), ('far', 3, 25, 11), ('far', 22, 33, 7), ('mid', 4, 34, 0), ('big', 7, 49, 9)],
         lifts=False, leap=(55, 62, SMALL)),
 }
 
@@ -273,32 +274,31 @@ def spar(C, x0, y0, x1, y1, w0, w1, tone):
             put(C, math.floor(x + 0.5) + j, y, tone(y, j))
 
 
-def net(C, foot, tip, span, deck, sway, seed, inner):
-    """One net gathered under its boom: hung along the boom, falling in folds to a narrow bag at the rail."""
-    (fx, fy), (tx, ty) = foot, tip
-    a, b = span
-    bx = fx + (tx - fx) * (a + 0.10) + sway
-    for y in range(int(round(fy + (ty - fy) * b)), deck + 1):
-        ub = (y - fy) / (ty - fy)                                    # where the boom is on this row
-        top = fx + (tx - fx) * b
-        v = max(0.0, (y - (fy + (ty - fy) * b)) / (deck - (fy + (ty - fy) * b)))
-        out = top + (bx - top) * v ** 1.9 + sway * 0.6 * math.sin(math.pi * v)
-        side = fx + (tx - fx) * max(ub, a) if ub > a else bx - math.copysign(inner, tx - fx)
-        lo, hi = sorted((out, side))
-        lo, hi = int(round(lo)), int(round(hi))
-        if hi - lo < 2:
-            hi = lo + 2 if tx < fx else hi
-            lo = hi - 2
-        for x in range(lo, hi + 1):
-            w = (x - lo) / max(1, hi - lo)
-            fold = math.sin(2 * math.pi * (w * 2.2 + 0.2 * seed))
-            s = 5.0 + 1.9 * fold - 1.6 * w
-            edge = x in (lo, hi) or y == deck
-            put(C, x, y, ramp('tx_galveston_net', float(whole(max(1.6, s)))),
-                0.95 if edge or fold > 0.2 or v > 0.8 else 0.62)
-        rim = lo if tx < fx else hi                                  # its orange floats
-        if (y + seed) % 5 == 0 and 0.06 < v < 0.9:
-            put(C, rim, y, '#FF9A48')
+def net(C, tip, shape, sway, sky_at):
+    """One trawl net hung straight down from its boom's tip: gathered there, an open curtain of threads with the sky
+    showing through its weave, and a bunched tail above the deck with a float or a wooden trawl board."""
+    (x0, y0), (wide, foot, end) = tip, shape
+    x0 = int(x0)
+    tall = foot - y0
+    for y in range(y0 + 1, foot + 1):
+        v = (y - y0) / tall
+        left = foot - y                                              # an even curtain, gathered only at its two ends
+        w = min(wide, 2 * (y - y0)) if left > 2 else min(wide, left + 2)
+        lo = x0 - (w - 1) // 2 + int(round(sway * 1.3 * ease(v / 0.9)))
+        s = float(np.interp(sky_at(y), [3.2, 4.4], [6.6, 2.2]))      # light threads on violet, dark ones on gold
+        for i in range(w):
+            x = lo + i
+            fold = i in (0, 2, w - 1) if w == wide else i in (0, w - 1)  # uneven folds, with a thin slanting mesh between
+            a = 0.70 if fold else 0.46 if (x + y) % 3 == 0 else 0.20
+            put(C, x, y, ramp('tx_galveston_net', s + (0.8 if i == 0 else -0.5 if i == w - 1 else 0)), a)
+    x = x0 + int(round(sway * 1.2))
+    if end == 'float':
+        for dx, dy, c in ((-1, 1, '#FFB060'), (0, 1, '#F07838'), (-1, 2, '#E86830'), (0, 2, '#B84430')):
+            put(C, x + dx, foot + dy, c)
+    else:
+        for dy in range(1, 4):
+            for dx in range(-1, 1):
+                put(C, x + dx, foot + dy, ramp('tx_wood', 5.4 - dy * 0.6 if dx < 0 else 2.6))
 
 
 def boat(P, sway):
@@ -311,7 +311,6 @@ def boat(P, sway):
         s = float(np.interp(y, [r for r, _ in dark], [v for _, v in dark]))
         return ramp('tx_galveston_paint', 8.4 if s < 4.6 else 7.4) if j == 0 and s < 6.4 else ramp('tx_wood', 1.4)
     left, right = P['tips']
-    deck = int(P['sheer'][1][1])
     for tip in (right, left) if P['lifts'] else ():                   # thin topping lifts, masthead to boom
         mx, my = P['mast']
         n = int(abs(tip[0] - mx))
@@ -319,11 +318,11 @@ def boat(P, sway):
             u = i / n
             put(C, mx + (tip[0] - mx) * u * 0.93, my + (tip[1] + 3 - my) * u + 1.6 * math.sin(math.pi * u),
                 ramp('tx_haze', 4.2), 0.55)
-    net(C, (px, py), right, P['nets'], deck, sway, 2, 3)
     spar(C, px + 1, py, *right, 2, 1, spar_tone)
     spar(C, px, py, *P['mast'], 2, 2, spar_tone)
-    net(C, (px, py), left, P['nets'], deck, sway, 1, 4)
     spar(C, px - 1, py, *left, 2, 1, spar_tone)
+    for tip, shape in zip(P['tips'], P['nets']):
+        net(C, tip, shape, sway, lambda y: float(np.interp(y, [a for a, _ in dark], [v for _, v in dark])))
     # wheelhouse: side and front, one band of glass, a roof that juts forward
     x0, x1, top, glass, sill = P['house']
     for y in range(top, int(P['sheer'][3][1]) + 4):
@@ -366,30 +365,12 @@ def boat(P, sway):
     return C
 
 
-def pitch(p, inner):
-    """How far the stern and the bow are lowered at pose p, in pixels: one end at a time, its outer part (inner 0) a
-    pose before the part nearer the mast (1) and back a pose after it."""
-    stern = any(a + inner <= p < b - inner for a, b in ((5, 11), (18, 23)))
-    bow = any(a + inner <= p < b - inner for a, b in ((11, 17), (22, 27)))
-    return int(stern), int(bow)
+def swell(p):
+    """1 while a low swell stands a row up the still hull at pose p, else 0: twice a loop."""
+    return int(6 <= p < 13 or 20 <= p < 27)
 
 
 SWAY = [0] * 7 + [1] * 7 + [0] * 5 + [-1] * 7 + [0] * 6               # by pose
-
-
-def moved(P, C, p):
-    """The boat's layer pitched: columns aft or forward of the mast drop by a pixel."""
-    col, cov = C
-    a, b = np.zeros_like(col), np.zeros_like(cov)
-    mid, house = P['pivot'][0] - 4, P['house']
-    for x in range(N):
-        if x < mid:
-            d = pitch(p, int(x >= P['stern'] + 5))[0]
-        else:
-            d = pitch(p, int(x <= house[1] + 1))[1] if x >= house[0] - 1 else 0
-        a[d:, x], b[d:, x] = col[:N - d, x], cov[:N - d, x]
-    b[P['water'] + 1:] = 0                                            # what dips goes under
-    return a, b
 
 
 # ---- the water
@@ -438,38 +419,41 @@ def wake(P, p):
 
 # ---- gulls
 
-GULL = {'k': '#241C3C', 'g': '#6C6C98', 'G': '#8E8CB4', 'w': '#FFF4E2', 'v': '#D8C2CC', 'b': '#C83C40', 'd': '#2C2650'}
+# a gull's letters on a dark sky and on a bright one: pale grey wings with dark tips, white body, black hood, red bill
+GULL = {False: {'g': '#B4B6D6', 'd': '#100C34', 'w': '#FFF6E8', 'k': '#0E0A2C', 'b': '#E8504A', 'f': '#A8A6D0'},
+        True: {'g': '#8486AE', 'd': '#2A2248', 'w': '#FFF8EC', 'k': '#1C1430', 'b': '#C83C40', 'f': '#5A4E84'}}
+# Wings seen a little from ahead, near wing (left) longer than the far one: raised, level in a shallow M, pressed down.
 GULLS = {
-    'big': {'up': (['..dd......',
-                    '..dggd....',
-                    '...gggd...',
-                    '....ggg...',
-                    'wvwwwwwkk.',
-                    '..vwwwwkkb'], 5),
-            'mid': (['....dd....',
-                     '..gggg....',
-                     'wvggwwwkk.',
-                     'dgggwwwkkb',
-                     'd..vvv....'], 3),
-            'down': (['wvwwwwwkk.',
-                      '..ggggwkkb',
-                      '..gggvv...',
-                      '.ggg......',
-                      '.dd.......'], 1)},
-    'mid': {'up': (['..d....',
-                    '..gg...',
-                    '...ggk.',
-                    'wwwwwkb'], 3),
-            'mid': (['..dd...',
-                     '.ggg.k.',
-                     'wggwwkb',
-                     'd..v...'], 2),
-            'down': (['wwwwwkb',
-                      '.gggvk.',
-                      '.gg....',
-                      'dd.....'], 0)},
-    'small': {'up': (['.d...', '.gg..', 'wwwwk'], 2), 'mid': (['.dd..', 'gggwk', 'd.v..'], 1),
-              'down': (['wwwwk', '.gg..', 'd....'], 0)},
+    'big': {'up': (['d........d.',
+                    'gg......gg.',
+                    '.gg....gg..',
+                    '..gggwgg...',
+                    '....wwwkb..',
+                    '...ww......'], 4),
+            'mid': (['..ggg..ggg.',
+                     'dgg.gggg.gd',
+                     '....wwwkb..',
+                     '...ww......'], 2),
+            'down': (['....wwwkb..',
+                      '..gggwwgg..',
+                      '.gg....gg..',
+                      'gg......gd.',
+                      'd..........'], 0)},
+    'mid': {'up': (['d......d',
+                    'gg....g.',
+                    '.gg..gg.',
+                    '..ggwg..',
+                    '...wwk..',
+                    '..w.....'], 4),
+            'mid': (['.gg..gg.',
+                     'd.ggwg.d',
+                     '...wwk..',
+                     '..w.....'], 2),
+            'down': (['...wwk..',
+                      '..gwgg..',
+                      '.gg..gg.',
+                      'd......d'], 0)},
+    'far': {'up': (['f...f', '.f.f.', '..f..'], 2), 'mid': (['ff.ff', '..f..'], 1), 'down': (['.f.f.', 'f.f.f'], 0)},
 }
 BEAT = ['up', 'up', 'mid', 'mid', 'down', 'down', 'mid', 'mid'] + ['mid'] * 8
 
@@ -481,10 +465,13 @@ def gulls(im, P, p):
         rows, mid = GULLS[kind][BEAT[q % 16]]
         dx = 1 if 6 <= q < 20 else 0
         dy = 1 if 10 <= q < 24 else 0
+        behind = im[min(N - 1, y + dy), min(N - 1, x + dx)] @ (0.299, 0.587, 0.114)
+        bright = bool(behind > (88 if kind == 'far' else 105))
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
-                if ch in GULL:
-                    dot(im, x + dx + i - len(row) // 2, y + dy + j - mid, GULL[ch])
+                qx, qy = x + dx + i - len(row) // 2, y + dy + j - mid
+                if ch != '.' and 0 <= qx < N:
+                    dot(im, qx, qy, GULL[bright][ch])
 
 
 # ---- the dolphin
@@ -554,11 +541,13 @@ def frame_at(p, art):
     h, w = P['horizon'], P['water']
     s = water_step(P, p)
     sea = YY >= h
-    col, cov = moved(P, boats[SWAY[p]], p)
+    col, cov = boats[SWAY[p]][0], boats[SWAY[p]][1].copy()
+    rise = swell(p)
+    cov[w + 1 - rise:] = 0                                            # the hull never moves: the water climbs it
     # the boat's broken reflection: rows in pairs, shifted a pixel as the ripples pass
     im[sea] = colours('tx_galveston_water', whole(s, 2))[sea]
-    for y in range(w + 1, N):
-        src = w - int(round((y - w) * 1.5))
+    for y in range(w + 1 - rise, N):
+        src = w - int(round((y - w + rise) * 1.5))
         if src < h - 24:
             break
         shift = int(round(0.9 * math.sin(2 * math.pi * (y // 2 * 0.37 + p // 2 * 2 / BEATS))))
@@ -569,9 +558,9 @@ def frame_at(p, art):
                 if a > 0:
                     im[y, x] = im[y, x] * (1 - a) + (col[src, xs] * 0.62 + arr('#2A2C6C') * 0.38) * a
     for x in range(P['stern'] + 1, P['stem'] + 1):                    # the dark water under the hull
-        im[w + 1, x] = im[w + 1, x] * 0.35 + arr('#1C1E52') * 0.65
+        im[w + 1 - rise, x] = im[w + 1 - rise, x] * 0.35 + arr('#1C1E52') * 0.65
     for (x, y), a in wake(P, p).items():
-        dot(im, x, y, '#FFE8D0', 0.8 * a)
+        dot(im, x, y - rise, '#FFE8D0', 0.8 * a)
     gulls(im, P, p)
     im = im * (1 - cov[..., None]) + col * cov[..., None]
     dolphin(im, P, p)
