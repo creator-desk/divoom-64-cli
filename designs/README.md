@@ -1,6 +1,6 @@
 # Designs
 
-473 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+487 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -63,6 +63,7 @@ draws them and says how to change one or make your own.
 - [Utah](#utah)
 - [Georgia](#georgia)
 - [Texas](#texas)
+- [Washington](#washington)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -643,6 +644,20 @@ Texas in spring: bluebonnets, canyons, desert and the Gulf under big violet skie
 <tr><td align="center" valign="top"><img src="gallery/san-antonio-river-walk.gif" width="120" alt="River Walk, clock face"> <img src="gallery/san-antonio-river-walk-art.gif" width="120" alt="River Walk, art version"><br><b>River Walk</b><br><code>@san-antonio-river-walk</code><br><code>@san-antonio-river-walk-art</code></td><td align="center" valign="top"><img src="gallery/santa-elena-canyon.gif" width="120" alt="Santa Elena Canyon, clock face"> <img src="gallery/santa-elena-canyon-art.gif" width="120" alt="Santa Elena Canyon, art version"><br><b>Santa Elena Canyon</b><br><code>@santa-elena-canyon</code><br><code>@santa-elena-canyon-art</code></td></tr>
 </table>
 
+<a id="washington"></a>
+
+## Washington
+
+Washington in spring: tulip fields, snowy volcanoes, ferries and mossy forest between the Pacific and the dry east.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/seattle-ferry.gif" width="120" alt="Ferry to the Islands, clock face"> <img src="gallery/seattle-ferry-art.gif" width="120" alt="Ferry to the Islands, art version"><br><b>Ferry to the Islands</b><br><code>@seattle-ferry</code><br><code>@seattle-ferry-art</code></td><td align="center" valign="top"><img src="gallery/seattle-houseboats.gif" width="120" alt="Floating Homes, clock face"> <img src="gallery/seattle-houseboats-art.gif" width="120" alt="Floating Homes, art version"><br><b>Floating Homes</b><br><code>@seattle-houseboats</code><br><code>@seattle-houseboats-art</code></td><td align="center" valign="top"><img src="gallery/chelan-orchards.gif" width="120" alt="Orchards above Lake Chelan, clock face"> <img src="gallery/chelan-orchards-art.gif" width="120" alt="Orchards above Lake Chelan, art version"><br><b>Orchards above Lake Chelan</b><br><code>@chelan-orchards</code><br><code>@chelan-orchards-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/lime-kiln-lighthouse.gif" width="120" alt="San Juan Island, clock face"> <img src="gallery/lime-kiln-lighthouse-art.gif" width="120" alt="San Juan Island, art version"><br><b>San Juan Island</b><br><code>@lime-kiln-lighthouse</code><br><code>@lime-kiln-lighthouse-art</code></td><td align="center" valign="top"><img src="gallery/mount-st-helens.gif" width="120" alt="Mount St. Helens, clock face"> <img src="gallery/mount-st-helens-art.gif" width="120" alt="Mount St. Helens, art version"><br><b>Mount St. Helens</b><br><code>@mount-st-helens</code><br><code>@mount-st-helens-art</code></td><td align="center" valign="top"><img src="gallery/dry-falls.gif" width="120" alt="Dry Falls, clock face"> <img src="gallery/dry-falls-art.gif" width="120" alt="Dry Falls, art version"><br><b>Dry Falls</b><br><code>@dry-falls</code><br><code>@dry-falls-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/ruby-beach.gif" width="120" alt="Ruby Beach, clock face"> <img src="gallery/ruby-beach-art.gif" width="120" alt="Ruby Beach, art version"><br><b>Ruby Beach</b><br><code>@ruby-beach</code><br><code>@ruby-beach-art</code></td><td align="center" valign="top"><img src="gallery/fish-market-stall.gif" width="120" alt="Fish Market, clock face"> <img src="gallery/fish-market-stall-art.gif" width="120" alt="Fish Market, art version"><br><b>Fish Market</b><br><code>@fish-market-stall</code><br><code>@fish-market-stall-art</code></td><td align="center" valign="top"><img src="gallery/palouse-hills.gif" width="120" alt="Palouse Hills, clock face"> <img src="gallery/palouse-hills-art.gif" width="120" alt="Palouse Hills, art version"><br><b>Palouse Hills</b><br><code>@palouse-hills</code><br><code>@palouse-hills-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/skagit-tulips.gif" width="120" alt="Skagit Tulips, clock face"> <img src="gallery/skagit-tulips-art.gif" width="120" alt="Skagit Tulips, art version"><br><b>Skagit Tulips</b><br><code>@skagit-tulips</code><br><code>@skagit-tulips-art</code></td><td align="center" valign="top"><img src="gallery/mount-rainier-dawn.gif" width="120" alt="Mount Rainier, clock face"> <img src="gallery/mount-rainier-dawn-art.gif" width="120" alt="Mount Rainier, art version"><br><b>Mount Rainier</b><br><code>@mount-rainier-dawn</code><br><code>@mount-rainier-dawn-art</code></td><td align="center" valign="top"><img src="gallery/diablo-lake.gif" width="120" alt="Diablo Lake, clock face"> <img src="gallery/diablo-lake-art.gif" width="120" alt="Diablo Lake, art version"><br><b>Diablo Lake</b><br><code>@diablo-lake</code><br><code>@diablo-lake-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/deception-pass.gif" width="120" alt="Deception Pass, clock face"> <img src="gallery/deception-pass-art.gif" width="120" alt="Deception Pass, art version"><br><b>Deception Pass</b><br><code>@deception-pass</code><br><code>@deception-pass-art</code></td><td align="center" valign="top"><img src="gallery/hoh-rainforest.gif" width="120" alt="Hoh Rainforest, clock face"> <img src="gallery/hoh-rainforest-art.gif" width="120" alt="Hoh Rainforest, art version"><br><b>Hoh Rainforest</b><br><code>@hoh-rainforest</code><br><code>@hoh-rainforest-art</code></td></tr>
+</table>
+
 <a id="playlists"></a>
 
 ## Playlists
@@ -745,3 +760,15 @@ Arizona in spring: the desert in bloom, red rock and the canyon country, in anim
 Utah in late winter: arches, hoodoos and canyons under snow, and the salt flats, in animated pixel art.
 
 <img src="gallery/zion-narrows-art.gif" width="48" alt="The Narrows" title="The Narrows"> <img src="gallery/capitol-reef-blossom-art.gif" width="48" alt="Fruita Orchards" title="Fruita Orchards"> <img src="gallery/antelope-island-bison-art.gif" width="48" alt="Antelope Island" title="Antelope Island"> <img src="gallery/delicate-arch-snow-art.gif" width="48" alt="Delicate Arch" title="Delicate Arch"> <img src="gallery/coral-pink-dunes-art.gif" width="48" alt="Coral Pink Dunes" title="Coral Pink Dunes"> <img src="gallery/bryce-hoodoos-snow-art.gif" width="48" alt="Bryce Canyon" title="Bryce Canyon"> <img src="gallery/bonneville-avocets-art.gif" width="48" alt="Salt Flats" title="Salt Flats"> <img src="gallery/wasatch-powder-art.gif" width="48" alt="Wasatch Powder" title="Wasatch Powder"> <img src="gallery/flaming-gorge-art.gif" width="48" alt="Flaming Gorge" title="Flaming Gorge"> <img src="gallery/natural-bridges-stars-art.gif" width="48" alt="Canyon Stars" title="Canyon Stars"> <img src="gallery/fisher-towers-art.gif" width="48" alt="Fisher Towers" title="Fisher Towers"> <img src="gallery/goblin-valley-art.gif" width="48" alt="Goblin Valley" title="Goblin Valley"> <img src="gallery/dead-horse-point-art.gif" width="48" alt="Dead Horse Point" title="Dead Horse Point"> <img src="gallery/mesa-arch-sunrise-art.gif" width="48" alt="Mesa Arch" title="Mesa Arch">
+
+### Georgia
+
+Georgia in early spring: azaleas in Savannah, cherry blossom in Macon, the mountains and the sea islands, in animated pixel art.
+
+<img src="gallery/okefenokee-canoe-art.gif" width="48" alt="Okefenokee" title="Okefenokee"> <img src="gallery/savannah-azaleas-art.gif" width="48" alt="Savannah Square" title="Savannah Square"> <img src="gallery/tallulah-gorge-art.gif" width="48" alt="Tallulah Gorge" title="Tallulah Gorge"> <img src="gallery/atlanta-dogwoods-art.gif" width="48" alt="Atlanta in Bloom" title="Atlanta in Bloom"> <img src="gallery/jekyll-driftwood-art.gif" width="48" alt="Driftwood Beach" title="Driftwood Beach"> <img src="gallery/peach-blossom-orchard-art.gif" width="48" alt="Peach Blossom" title="Peach Blossom"> <img src="gallery/providence-canyon-art.gif" width="48" alt="Providence Canyon" title="Providence Canyon"> <img src="gallery/cumberland-horses-art.gif" width="48" alt="Cumberland Island" title="Cumberland Island"> <img src="gallery/tybee-lighthouse-art.gif" width="48" alt="Tybee Island" title="Tybee Island"> <img src="gallery/macon-cherry-blossoms-art.gif" width="48" alt="Cherry Blossom Creek" title="Cherry Blossom Creek"> <img src="gallery/golden-isles-marsh-art.gif" width="48" alt="Golden Isles" title="Golden Isles"> <img src="gallery/vidalia-fields-art.gif" width="48" alt="Onion Country" title="Onion Country"> <img src="gallery/chattooga-raft-art.gif" width="48" alt="Chattooga Rapids" title="Chattooga Rapids"> <img src="gallery/amicalola-falls-art.gif" width="48" alt="Amicalola Falls" title="Amicalola Falls">
+
+### Texas
+
+Texas in bluebonnet season: the Hill Country in flower, the river canyons, the desert and the Gulf, in animated pixel art.
+
+<img src="gallery/guadalupe-peak-art.gif" width="48" alt="Guadalupe Mountains" title="Guadalupe Mountains"> <img src="gallery/balmorhea-pool-art.gif" width="48" alt="Desert Spring" title="Desert Spring"> <img src="gallery/austin-bats-art.gif" width="48" alt="Bats over Austin" title="Bats over Austin"> <img src="gallery/stock-tank-windmill-art.gif" width="48" alt="Windmill and Stock Tank" title="Windmill and Stock Tank"> <img src="gallery/galveston-shrimp-boats-art.gif" width="48" alt="Galveston Shrimp Boats" title="Galveston Shrimp Boats"> <img src="gallery/palo-duro-canyon-art.gif" width="48" alt="Palo Duro Canyon" title="Palo Duro Canyon"> <img src="gallery/wind-farm-sunset-art.gif" width="48" alt="Wind Country" title="Wind Country"> <img src="gallery/terlingua-ghost-town-art.gif" width="48" alt="Terlingua" title="Terlingua"> <img src="gallery/bluebonnets-hill-country-art.gif" width="48" alt="Bluebonnets" title="Bluebonnets"> <img src="gallery/marfa-lights-art.gif" width="48" alt="Marfa Lights" title="Marfa Lights"> <img src="gallery/chisos-window-art.gif" width="48" alt="The Window" title="The Window"> <img src="gallery/brisket-smoker-art.gif" width="48" alt="Low and Slow" title="Low and Slow"> <img src="gallery/san-antonio-river-walk-art.gif" width="48" alt="River Walk" title="River Walk"> <img src="gallery/santa-elena-canyon-art.gif" width="48" alt="Santa Elena Canyon" title="Santa Elena Canyon">

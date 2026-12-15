@@ -225,6 +225,11 @@
    "id": "texas",
    "title": "Texas",
    "about": "Texas in spring: bluebonnets, canyons, desert and the Gulf under big violet skies, from gold sunrise to starlit plains."
+  },
+  {
+   "id": "washington",
+   "title": "Washington",
+   "about": "Washington in spring: tulip fields, snowy volcanoes, ferries and mossy forest between the Pacific and the dry east."
   }
  ],
  "designs": [
@@ -11099,6 +11104,328 @@
     "title": "Santa Elena Canyon",
     "description": "A small yellow canoe drifts between the sheer limestone walls of Santa Elena Canyon on the Rio Grande, with swallows in the strip of sky above.",
     "gif": "gallery/santa-elena-canyon-art.gif"
+   }
+  },
+  {
+   "template": "seattle-ferry",
+   "title": "Ferry to the Islands",
+   "description": "A lit ferry crosses Elliott Bay at dusk toward the towers of Seattle as more windows come on along the shore and gulls ride alongside.",
+   "tags": [
+    "washington",
+    "seattle",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "creative",
+   "face_gif": "gallery/seattle-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "seattle-ferry-art",
+    "title": "Ferry to the Islands",
+    "description": "A lit ferry crosses Elliott Bay at dusk toward the towers of Seattle as more windows come on along the shore and gulls ride alongside.",
+    "gif": "gallery/seattle-ferry-art.gif"
+   }
+  },
+  {
+   "template": "seattle-houseboats",
+   "title": "Floating Homes",
+   "description": "A row of painted floating homes on Seattle's Lake Union after the rain, tulips in pots on the decks, a kayak gliding past and a heron on a piling.",
+   "tags": [
+    "washington",
+    "seattle",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "creative",
+   "face_gif": "gallery/seattle-houseboats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "seattle-houseboats-art",
+    "title": "Floating Homes",
+    "description": "A row of painted floating homes on Seattle's Lake Union after the rain, tulips in pots on the decks, a kayak gliding past and a heron on a piling.",
+    "gif": "gallery/seattle-houseboats-art.gif"
+   }
+  },
+  {
+   "template": "chelan-orchards",
+   "title": "Orchards above Lake Chelan",
+   "description": "Apple orchards in white blossom step down to long blue Lake Chelan, ladders leaning in the rows, as a swallow skims the trees.",
+   "tags": [
+    "washington",
+    "orchard",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/chelan-orchards.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "chelan-orchards-art",
+    "title": "Orchards above Lake Chelan",
+    "description": "Apple orchards in white blossom step down to long blue Lake Chelan, ladders leaning in the rows, as a swallow skims the trees.",
+    "gif": "gallery/chelan-orchards-art.gif"
+   }
+  },
+  {
+   "template": "lime-kiln-lighthouse",
+   "title": "San Juan Island",
+   "description": "A small white lighthouse stands on the rocks of San Juan Island as an orca blows and slides past offshore, and red-barked madronas lean out over the water.",
+   "tags": [
+    "washington",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/lime-kiln-lighthouse.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "lime-kiln-lighthouse-art",
+    "title": "San Juan Island",
+    "description": "A small white lighthouse stands on the rocks of San Juan Island as an orca blows and slides past offshore, and red-barked madronas lean out over the water.",
+    "gif": "gallery/lime-kiln-lighthouse-art.gif"
+   }
+  },
+  {
+   "template": "mount-st-helens",
+   "title": "Mount St. Helens",
+   "description": "Steam drifts from the dome in the open crater of Mount St. Helens as elk cross the plain below, green again with young alder.",
+   "tags": [
+    "washington",
+    "mountsthelens",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/mount-st-helens.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "mount-st-helens-art",
+    "title": "Mount St. Helens",
+    "description": "Steam drifts from the dome in the open crater of Mount St. Helens as elk cross the plain below, green again with young alder.",
+    "gif": "gallery/mount-st-helens-art.gif"
+   }
+  },
+  {
+   "template": "dry-falls",
+   "title": "Dry Falls",
+   "description": "White pelicans soar past Dry Falls, the huge dry cliff in Washington where an Ice Age flood once poured over, with small blue lakes at its foot.",
+   "tags": [
+    "washington",
+    "dryfalls",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/dry-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "dry-falls-art",
+    "title": "Dry Falls",
+    "description": "White pelicans soar past Dry Falls, the huge dry cliff in Washington where an Ice Age flood once poured over, with small blue lakes at its foot.",
+    "gif": "gallery/dry-falls-art.gif"
+   }
+  },
+  {
+   "template": "ruby-beach",
+   "title": "Ruby Beach",
+   "description": "Sea stacks stand over the wet sand of Ruby Beach at sunset as one thin wave slides in and drains away, and oystercatchers step back from it.",
+   "tags": [
+    "washington",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/ruby-beach.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "ruby-beach-art",
+    "title": "Ruby Beach",
+    "description": "Sea stacks stand over the wet sand of Ruby Beach at sunset as one thin wave slides in and drains away, and oystercatchers step back from it.",
+    "gif": "gallery/ruby-beach-art.gif"
+   }
+  },
+  {
+   "template": "fish-market-stall",
+   "title": "Fish Market",
+   "description": "Two fishmongers toss a salmon over a market stall of crushed ice, salmon and crab under warm bulbs on a rainy morning, while a gull watches.",
+   "tags": [
+    "washington",
+    "market",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "creative",
+   "face_gif": "gallery/fish-market-stall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "fish-market-stall-art",
+    "title": "Fish Market",
+    "description": "Two fishmongers toss a salmon over a market stall of crushed ice, salmon and crab under warm bulbs on a rainy morning, while a gull watches.",
+    "gif": "gallery/fish-market-stall-art.gif"
+   }
+  },
+  {
+   "template": "palouse-hills",
+   "title": "Palouse Hills",
+   "description": "Evening light rolls over the green wheat hills of the Palouse, past a lone red barn, while a crop duster turns far off.",
+   "tags": [
+    "washington",
+    "palouse",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/palouse-hills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "palouse-hills-art",
+    "title": "Palouse Hills",
+    "description": "Evening light rolls over the green wheat hills of the Palouse, past a lone red barn, while a crop duster turns far off.",
+    "gif": "gallery/palouse-hills-art.gif"
+   }
+  },
+  {
+   "template": "skagit-tulips",
+   "title": "Skagit Tulips",
+   "description": "Bands of red, yellow and purple tulips run to a red barn in the Skagit Valley, under the snowy Cascades, as snow geese graze and a far flock flies past.",
+   "tags": [
+    "washington",
+    "tulips",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/skagit-tulips.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "skagit-tulips-art",
+    "title": "Skagit Tulips",
+    "description": "Bands of red, yellow and purple tulips run to a red barn in the Skagit Valley, under the snowy Cascades, as snow geese graze and a far flock flies past.",
+    "gif": "gallery/skagit-tulips-art.gif"
+   }
+  },
+  {
+   "template": "mount-rainier-dawn",
+   "title": "Mount Rainier",
+   "description": "Pink dawn light slides down the glaciers of Mount Rainier above a forest of firs and valley fog, as a raven crosses.",
+   "tags": [
+    "washington",
+    "mountrainier",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/mount-rainier-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "mount-rainier-dawn-art",
+    "title": "Mount Rainier",
+    "description": "Pink dawn light slides down the glaciers of Mount Rainier above a forest of firs and valley fog, as a raven crosses.",
+    "gif": "gallery/mount-rainier-dawn-art.gif"
+   }
+  },
+  {
+   "template": "diablo-lake",
+   "title": "Diablo Lake",
+   "description": "A red canoe draws a long pale wake across the milky turquoise water of Diablo Lake, between dark firs and the snowy peaks of the North Cascades.",
+   "tags": [
+    "washington",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/diablo-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "diablo-lake-art",
+    "title": "Diablo Lake",
+    "description": "A red canoe draws a long pale wake across the milky turquoise water of Diablo Lake, between dark firs and the snowy peaks of the North Cascades.",
+    "gif": "gallery/diablo-lake-art.gif"
+   }
+  },
+  {
+   "template": "deception-pass",
+   "title": "Deception Pass",
+   "description": "The high steel bridge over Deception Pass after spring rain, green tide swirling through below and a harbour seal in the current.",
+   "tags": [
+    "washington",
+    "bridge",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/deception-pass.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "deception-pass-art",
+    "title": "Deception Pass",
+    "description": "The high steel bridge over Deception Pass after spring rain, green tide swirling through below and a harbour seal in the current.",
+    "gif": "gallery/deception-pass-art.gif"
+   }
+  },
+  {
+   "template": "hoh-rainforest",
+   "title": "Hoh Rainforest",
+   "description": "Giant maples draped in moss arch over a clearing in the Hoh Rainforest, ferns dripping, as a Roosevelt elk steps through the green light.",
+   "tags": [
+    "washington",
+    "rainforest",
+    "pixelart"
+   ],
+   "collection": "washington",
+   "category": "nature",
+   "face_gif": "gallery/hoh-rainforest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2440",
+   "date": "#520832",
+   "art": {
+    "template": "hoh-rainforest-art",
+    "title": "Hoh Rainforest",
+    "description": "Giant maples draped in moss arch over a clearing in the Hoh Rainforest, ferns dripping, as a Roosevelt elk steps through the green light.",
+    "gif": "gallery/hoh-rainforest-art.gif"
    }
   }
  ]
