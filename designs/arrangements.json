@@ -11,7 +11,11 @@
   "soundtrack-hawaii": {"title": "Trade Winds", "bridge": "tide"},
   "soundtrack-quebec": {"title": "Carnival Snow", "bridge": "hearthside"},
   "soundtrack-louisiana": {"title": "Second Line", "bridge": "postcard"},
-  "soundtrack-yukon": {"title": "Northern Trail", "bridge": "nocturne"}
+  "soundtrack-yukon": {"title": "Northern Trail", "bridge": "nocturne"},
+  "soundtrack-colorado": {"title": "High Country", "bridge": "seasons", "bpm": 85},
+  "soundtrack-florida": {"title": "Gulf Breeze", "bridge": "tide"},
+  "soundtrack-arizona": {"title": "Desert Bloom", "bridge": "golden"},
+  "soundtrack-utah": {"title": "Canyon Snow", "bridge": "anthem"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
