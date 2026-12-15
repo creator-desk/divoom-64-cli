@@ -560,7 +560,9 @@ def frame_at(p, art):
     T.put((mat == COPE) & (o < 0), 'ky_lane_slab', whole(np.clip(6.6 + tone + 1.6 * sun, 0, 9.6)))
     T.put((mat == COPE) & (o > 0), 'ky_lane_slab', whole(np.clip(4.6 + tone, 0, 9.6)))
     T.lay(im)
-    _TREES.setdefault(art, trees(P, mat, z)).lay(im, breeze(p, art), ('ky_leaf',))
+    if art not in _TREES:
+        _TREES[art] = trees(P, mat, z)
+    _TREES[art].lay(im, breeze(p, art), ('ky_leaf',))
     for x, y, start, dx, dy in P['seeds']:               # the sycamores' seeds, drifting down
         t = p - start
         if 0 <= t < 12:
