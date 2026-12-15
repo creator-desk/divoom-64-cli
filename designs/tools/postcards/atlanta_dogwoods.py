@@ -187,7 +187,7 @@ PLAN = {
         trunk=[[(1, 66, 3.4), (2.6, 56, 3), (3, 47, 2.6), (5, 37, 2), (3, 27, 1.7), (5, 17, 1.5),
                 (3.4, 8, 1.2), (4.4, -2, 1)]],
         limbs=[
-            [(4.4, 10, 1.4), (8, 4, 1), (14, 2.6, 1), (24, 2.4, 1)],
+            [(4.4, 10, 1.4), (8, 4, 1), (14, 2.6, 1), (24, 2.4, 1)],         # cut short: see 'cut'
             [(4.6, 18, 1), (6, 15, 1), (8, 14, 1)], [(3, 28, 1), (5, 25, 1), (8, 24, 1)],
             [(4.6, 36, 1.6), (9, 33, 1), (15, 32, 1), (23, 33, 1)],
             [(3, 48, 1.6), (8, 45.6, 1), (13, 45, 1), (18, 46, 1)],
@@ -195,6 +195,7 @@ PLAN = {
             [(3.6, 42, 1), (1, 39, 1), (-3, 38, 1)], [(3, 31, 1), (1, 29, 1), (-3, 28, 1)]],
         bank=[(0, 58), (5, 58), (10, 60), (15, 63), (18, 65)],
         geese=[('big', 18, 61, 2, 11, 2, 1), ('big', 34, 59, 3, 11, 1, 1), ('small', 49, 50, 6, 10, 1, -1)],
+        cut=(0, 12, 15),            # limb 0: no head starts past column 12 and its twig ends at 15, clear of the clock
         petals=[(5, 20, 35, 52), (9, 15, 47, 56), (12, 23, 35, 49)]),
 }
 
@@ -380,7 +381,7 @@ TONE = {'W': ('ga_atlanta_bloom', 9), 'w': ('ga_atlanta_bloom', 7), 's': ('ga_at
         'y': ('ga_leaf', 8.6), 'g': ('ga_leaf', 6)}
 
 
-def heads(limbs):
+def heads(limbs, cut=None):
     """The heads along each limb: (x, y, which, how far behind), back rank first. They sit on top of the limb, at
     uneven heights, with the limb showing between them."""
     out, n = [], 0
@@ -393,7 +394,8 @@ def heads(limbs):
                 x, y = np.interp(t, d, line[:, 0]), np.interp(t, d, line[:, 1])
                 h = float(_hash(float(n), float(k), 3.0))
                 lift = (4.0 if n % 2 else 2.8) if back else (2.4 if n % 2 else 0.6)
-                out.append((int(round(x)) - 2, int(round(y - lift)), int(h * 97) % len(HEADS), back))
+                if not cut or k != cut[0] or int(round(x)) - 2 <= cut[1]:
+                    out.append((int(round(x)) - 2, int(round(y - lift)), int(h * 97) % len(HEADS), back))
                 t += 4.2 + 1.0 * h if back else 5.0 + 1.5 * h
                 n += 1
     return sorted(out, key=lambda q: not q[3])
@@ -401,7 +403,8 @@ def heads(limbs):
 
 def dogwood(im, P):
     """Its blossom behind, in the shade, then the dark limbs, then the blossom in front."""
-    hs = heads(P['limbs'])
+    cut = P.get('cut')
+    hs = heads(P['limbs'], cut)
 
     def lay(back):
         for x, y, which, b in hs:
@@ -412,8 +415,10 @@ def dogwood(im, P):
                             name, s = TONE[ch]
                             dot(im, x + i, y + j, ramp(name, s - (3.2 if back else 0)))
     lay(True)
-    for pts in P['limbs'] + P['trunk']:
+    for k, pts in enumerate(P['limbs'] + P['trunk']):
         for x, y, w in spline(pts, 40):
+            if cut and k == cut[0] and x > cut[2]:
+                continue
             n = max(1, int(round(w)))
             for i in range(n):
                 px, py = int(round(x - w / 2 + i)), int(round(y))
@@ -589,9 +594,62 @@ def film(art):
     return _CACHE[art]
 
 
+# Colours are fitted for both versions at once, so a change to one would shift the other's. These are the fitted ones,
+# and each version is painted with the nearest of them.
+PALETTE = """
+#16142C #18344F #1C4054 #1D593F #254F57 #2A7040 #2E2438 #2E5E5A #341F38 #397E41 #3C576B #3E6F5D #415E6C #438842
+#45646E #462C3D #465764 #49676E #4A6B72 #4B5292 #4D6E73 #4D9243 #4E8060 #51619D #517174 #535A9B #536B7A #56649E
+#567677 #5960A0 #5CA044 #5D65A3 #5E6896 #5E7C7D #607684 #6169A7 #616A9F #637E80 #6471AF #665D9A #67677E #676D90
+#676FAB #677D88 #688186 #6975B3 #699368 #6A463E #6B848A #6C77B5 #6D75AF #6E6AA5 #6F78B2 #704A4B #71848F #737BB5
+#75829A #7678B2 #767EBC #7681A1 #787FB8 #79679F #797CAF #798998 #7A82BE #7B677F #7D80B8 #7D83CA #7D88A6 #7E7BB3
+#7E84C0 #7F85BC #806194 #8087AC #81B74D #8283BB #828C9F #8386C2 #8387CC #8482B4 #8486BE #866799 #8684B9 #868BAD
+#8789C4 #8888BE #8A80AE #8A8BC1 #8B8CCF #8B8EB0 #8C6450 #8C8CC3 #8D8ABD #8E8BB7 #8E91B4 #8F8EC3 #8F8EC8 #9089AC
+#908B99 #918CBF #9293A9 #9293C6 #938FC3 #9390C8 #946790 #9491D1 #9691C2 #9695B2 #9792C8 #9A94C8 #9B9193 #9B929F
+#9B94B5 #9C93C0 #9C96D4 #9E95C7 #9F96CB #A198B4 #A297C5 #A29AD6 #A397A2 #A39DB8 #A49A93 #A4A2CC #A599C3 #A59CD6
+#A66A89 #A69CD6 #A799CA #A89DD7 #A8A3B9 #A99BC1 #AA9CA6 #AB9CCB #AB9DB8 #AB9FD7 #AC93B2 #AC9F9A #AD9CC7 #AD9FD7
+#ADA4C2 #AEA0D8 #B19FC4 #B1A1A8 #B1A2D8 #B29E94 #B2A0B6 #B4A2D6 #B5A1C1 #B5A2CA #B7A5D7 #B7A7CC #B7AAC5 #B8A4AC
+#B96D82 #BAA497 #BAA5B8 #BAADCD #BAD96C #BBA4C5 #BBA6D6 #BDA7A8 #BDAEC1 #BEA7D6 #C09A80 #C0A7C2 #C0A99B #C0B1D0
+#C1A8D5 #C1B3C2 #C2B5CC #C3AAA5 #C3C3D6 #C4AAD6 #C5A9C3 #C5ABAC #C7AAD5 #C7AB89 #C7B9D5 #C8C7D9 #C9ACB7 #C9BACF
+#CB7874 #CBACD5 #CBADC2 #CBAE9C #CCBAD4 #CDB08D #CDBFD8 #CDCADA #CEAED4 #D1AFD4 #D1B19D #D2B38F #D2C0D6 #D2CCDC
+#D3B2A9 #D6B1D1 #D8C2D4 #D9836B #D9B3CE #DAB67E #DAD0DD #DAD1D0 #DBB78E #DBB79C #DDB6CA #DFBA81 #E1B8C7 #E1B8C8
+#E1D5CB #E3DEE3 #E5BAC4 #E5D9E3 #E68E62 #E6BD8E #E6BE82 #E7E1E5 #E9BCC1 #EAD8BE #EDBEBE #EDC181 #EFC373 #F1E7DA
+#F29A58 #F2E8E8 #F3C2B9 #F5A65A #F6C76E #F6E1BC #F8B15C #F9C6B3 #F9EBD4 #FBF5EC #FCBC5E #FCCEAF #FEFCF0 #FFC860
+#FFD171 #FFDA82
+""".split()
+# colours that lie between two of these, and the one that was fitted
+TIES = {'#48646C': '#49676E', '#496871': '#4A6B72', '#50706F': '#4D6E73', '#5B669E': '#5D65A3', '#648084': '#688186',
+        '#6B768E': '#677D88', '#7275B0': '#7678B2', '#767DB6': '#737BB5', '#7B7DB6': '#7D80B8', '#8081B9': '#8283BB',
+        '#8083BC': '#8283BB', '#8387C0': '#8486BE', '#8687BE': '#8888BE', '#8786BB': '#8888BE', '#878AC0': '#8A8BC1',
+        '#878BA5': '#868BAD', '#8886BB': '#8888BE', '#8A909D': '#828C9F', '#8B8FA0': '#828C9F', '#8C8BC1': '#8C8CC3',
+        '#8E8CC0': '#8C8CC3', '#8F8BBE': '#918CBF', '#908DC1': '#918CBF', '#918EC1': '#918CBF', '#918FC6': '#9390C8',
+        '#9490C2': '#9691C2', '#9591C7': '#9792C8', '#9992C5': '#9A94C8', '#9C94C7': '#9E95C7', '#9C94C8': '#9E95C7',
+        '#9E97C4': '#A297C5', '#9E9EB4': '#A198B4', '#9F96C4': '#A297C5', '#9F97C5': '#A297C5', '#9F97C6': '#A297C5',
+        '#9F9AB9': '#A198B4', '#A399B8': '#A198B4', '#A49BD6': '#A69CD6', '#A89FB9': '#A8A3B9', '#A998A2': '#A397A2',
+        '#AA9BC8': '#AD9CC7', '#AA9CC8': '#AD9CC7', '#AA9ED7': '#AD9FD7', '#AC9ED5': '#AD9FD7', '#ACA0D7': '#AD9FD7',
+        '#B0A1D8': '#AD9FD7', '#B1A1D5': '#B4A2D6', '#BAABC2': '#BDAEC1', '#C3B5D3': '#C7B9D5', '#C9B7D2': '#C9BACF',
+        '#C9BCD6': '#CCBAD4', '#CAAD8B': '#CDB08D', '#CBACD4': '#CEAED4', '#CBAD8A': '#CDB08D', '#CDC4DB': '#CDCADA',
+        '#CFBDD5': '#D2C0D6', '#CFC2D7': '#D2C0D6', '#D0AED3': '#CEAED4', '#D0CBDA': '#CDCADA', '#D8CAD7': '#D8C2D4',
+        '#D9B3CF': '#D6B1D1', '#EABDC0': '#EDBEBE'}
+
+
+def snapped(colour):
+    """The fitted colour for a painted one."""
+    near = min(PALETTE, key=lambda c: sum((a - b) ** 2 for a, b in zip(rgb(c), rgb(colour))))
+    return TIES.get(colour, near)
+
+
 def paint_version(v):
     fr = film(v.art)
     pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'evening')
+    fitted = {}
+    moving = [f for _, frames, _ in v.anims for f in frames]
+    for c in [p[1] for p in v.back.px.values()] + [c for f in moving for c in f.values()]:
+        if c not in fitted:
+            fitted[c] = snapped(c)
+    v.back.px = {q: pk.C(fitted[p[1]]) for q, p in v.back.px.items()}
+    for f in moving:
+        for q in f:
+            f[q] = fitted[f[q]]
 
 
 if __name__ == '__main__':
