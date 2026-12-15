@@ -7,11 +7,13 @@ and bluer than the one before it: the white rim; a flat-topped butte in strong r
 and its side in crimson shade; rose buttes across the gulf; and the violet-blue far rim, its top level under the sky.
 Thin broken lengths of snow lie along the ledges. Blue air fills the depths.
 
-Something alive. A California condor rides the updraft in one wide, slow circle a loop: leftward along the near side,
-a steep bank at the left end, round, and back along the far side. It is near black, with fingered wing tips, a white
-patch under the front of each wing and a very small orange head. A cloud's shadow slides over the buttes from left to
-right; a scarf of mist in the side canyon behind the near butte thins away and later gathers again; and a small clump
-of snow slips off the juniper's long bough and drops past the rim.
+Something alive. A California condor soars below us on the updraft, facing up the canyon: it slides left on banked
+wings, levels them, comes round and slides back right, once a loop, its small soft shadow on the slope far beneath. We
+see its back, so it is one black shape with a thin grey line along each wing, fingered tips, a short wedge of a tail
+and a small orange head. It keeps to the open violet depths, which sunlit haze lightens a little under its path. A
+cloud's shadow slides over the buttes from left to right; a scarf of mist in the side canyon behind the near butte
+thins away and later gathers again; and a small clump of snow slips off the juniper's long bough and drops past the
+rim.
 
 The loop, 48 frames at 200 ms, is told in 32 poses on the shared three-frame beat (`beat`): of every three frames two
 may change and the third holds. Frame 0: the condor below the sunlit butte, the mist lying, no cloud.
@@ -21,8 +23,9 @@ whose sides go down one stair of cliffs and slopes shared by the whole canyon (`
 every butte at the same height, and smooth noise pushes the walls out and in to make promontories and alcoves. The sun
 stands behind us to the left, and rock it cannot reach is in shadow. `canyon` takes one crisp tone a pixel, the
 commonest of sixteen samples; `canyon_colour` lays the distance and the blue air over it. Everything near is drawn in
-screen space: the rim (`rim`), the juniper (`limb`, `bough`) and the condor, three fixed sprites moved by whole pixels
-and mirrored for the other way. The cloud's shadow is laid on the canyon's own ground, so it bends down the walls.
+screen space: the rim (`rim`), the juniper (`limb`, `bough`) and the condor, two fixed sprites for each version moved
+by whole pixels and mirrored for the other way. The cloud's shadow is laid on the canyon's own ground, so it bends
+down the walls.
 
 The face. The clock and the date sit on still deep-blue sky; the far rim's top is at row 29, the juniper's crown keeps
 to columns 0-9, and everything that moves stays below row 28. The art version raises the far rim to row 17 and brings
@@ -236,7 +239,7 @@ def canyon(art):
     s += 0.9 * (_hash(bed, 3, 5) - 0.5)
     # snow lies at the foot of each slope, on the ledge over the next cliff, and on the summits, in broken lengths
     up = zz - feet[bed]
-    ledge = ~cliff & (up < 0.10 + 0.010 * Y) & (zz > -9.0)
+    ledge = ~cliff & (up < 0.10 + 0.010 * Y) & (zz > -7.4)
     ledge |= G['steep'] < 0.5
     broken = vn(X, Y * 0.7, 1.1 + 0.03 * Y, 61) > 0.46
     snow = ledge & broken & (Z > -10.5)
@@ -289,7 +292,11 @@ TAB = np.stack([table(m) for m in MATS])
 _STILL = {}
 
 
-def canyon_colour(C, shade=0.0):
+# sunlit haze over the depths under the condor, so that the black bird stands clear: (column, row, half-sizes)
+GLOW = {True: (46, 53, 24, 11), False: (43, 58, 29, 10)}
+
+
+def canyon_colour(C, art, shade=0.0):
     s = np.round((C['step'] + 0.45 * (C['plane'] == 2) - shade) * 2) / 2
     im = TAB[C['mat'], np.clip(s * 20, 0, 200).astype(int)]
     for p, (h, a) in HAZE.items():
@@ -298,6 +305,9 @@ def canyon_colour(C, shade=0.0):
     # blue air fills the canyon: the deeper the rock, the more of it lies over it
     d = np.round(np.clip((-C['Z'] - 8.4) / 3.6, 0, 1) * 5) / 5 * np.where(C['plane'] == 1, 0.84, 0.74)
     im += (arr('#48409C') - im) * d[..., None]
+    cx, cy, rx, ry = GLOW[art]
+    w = np.clip(1.35 - np.hypot((XX - cx) / rx, (YY - cy) / ry), 0, 1)
+    im += (arr('#9084D0') - im) * (0.46 * np.round(w * 8) / 8 * np.clip(d * 2.2, 0, 1))[..., None]
     return im
 
 
@@ -427,37 +437,40 @@ def near_corner(im, art):
 
 # ---- the condor: hand-drawn sprites, moved by whole pixels, mirrored for the other way, never turned
 
-# k black, g the lit back between the wings, w the white under the front of the wing, o the small bare head
+# We look down on its back as it faces up the canyon. k black, g a thin grey line along the wing, o the small bare head
 CONDOR = {
-    'glide': ['.............k..', '............kk.k', '...........kkkk.', '.....o...kwwkk..', '......ggkwwkkk..',
-              '......kggkkkk...', '..kwwwkkgkk.....', 'kkkwwkk..kkk....', '.kkkk.....k.....', 'k.k.............'],
-    'soft': ['..............k.', '............kk.k', '...........kkkk.', '.....o..kwwwkk..', '..kwwwggkwkkk...',
-             'kkkwwkkggkk.....', '.kkkk...kkk.....', 'k.k.............'],
-    'steep': ['.......k..', '......kk.k', '.....kkkk.', '.....wwkk.', '.o..kwwkk.', '..kgkwkkk.', '...kggkk..',
-              '..kkkkkkk.', '.wwkk.kkk.', '.wwkk..k..', 'kkkk......', '.kkk......', 'k.k.......'],
+    True: {'glide': ['..............k.', '............kk.k', '.......oo.kkkkk.', '.......okkkggkk.', '....kkkkkkkkk...',
+                     '..kkggkkkkkk....', 'kkkkkkkkkk......', '.kkkk..kkkk.....', 'k.k.....kkkk....', '.........kk.....'],
+           'level': ['..............k.', '.k.....oo...kk.k', 'k.kk...okkkkkkk.', '.kkkkkkkkkggkk..', '..kkggkkkkkk....',
+                     '....kkkkkkk.....', '.......kkk......', '.......kkkk.....', '........kk......']},
+    False: {'glide': ['...........k.', '..........kk.', '.....oo.kkkkk', '...kkokkkkk..', 'kkkkkkkgkk...',
+                      '.kkkgkkkk....', 'k....kkkk....', '......kkk....', '.......k.....'],
+            'level': ['...........k.', '.k...oo..kk.k', 'k.kk.okkkkkk.', '.kkkkkkkkgk..', '..kgkkkkk....', '.....kkk.....',
+                      '.....kkkk....', '......kk.....']},
 }
-CONDOR_INK = {'k': '#1A1630', 'g': '#2E2848', 'w': '#F4ECEE', 'o': '#F08A5C'}
+CONDOR_INK = {'k': '#14121F', 'g': '#5C5870', 'o': '#F4946A'}
 
-
-# the wide, slow circle: (middle column, middle row, half-width, half-height, where on it the loop starts in turns)
-RING = {True: (42, 43.5, 13.0, 5.4, 0.21), False: (36, 50.0, 12.0, 4.0, 0.31)}
+# its beat to and fro in the updraft: (middle column, middle row, half-width, half-height, where the loop starts)
+BEAT_PATH = {True: (45, 52.0, 9.6, 1.8, 0.21), False: (43, 57.6, 12.0, 1.0, 0.21)}
 
 
 def flight(art, p):
-    """(column, row, pose, whether it flies right) at pose p: leftward along the near side of the circle, round, and
-    rightward along the far side."""
-    cx, cy, rx, ry, start = RING[art]
-    u = (start + p / BEATS) % 1.0                            # 0 the right end, 0.25 the near side, 0.5 the left end
+    """(column, row, pose, whether it heads right) at pose p. It soars facing up the canyon, as birds do in wind that
+    rises at a cliff: it slides left, levels its wings, comes round and slides back right, once a loop."""
+    cx, cy, rx, ry, start = BEAT_PATH[art]
+    u = (start + p / BEATS) % 1.0                            # 0 the right end, 0.5 the left end
     a = 2 * math.pi * u
-    right = u >= 0.5
-    d = min(abs(u - 0.5), u, 1 - u)                          # turns from the nearer end
-    pose = 'soft' if d < 0.045 else 'steep' if 0.045 <= 0.5 - u < 0.14 else 'glide'
-    return int(round(cx + rx * math.cos(a))), int(round(cy + ry * math.sin(a))), pose, right
+    pose = 'level' if min(abs(u - 0.5), u, 1 - u) < 0.085 else 'glide'
+    return int(round(cx + rx * math.cos(a))), int(round(cy + ry * math.sin(2 * a))), pose, u >= 0.5
 
 
-def bird(im, art, p):
+def bird(im, C, art, p):
+    """The condor, and far below it a small soft shadow on the slope."""
     cx, cy, pose, flip = flight(art, p)
-    rows = CONDOR[pose]
+    far = np.hypot((XX - cx - 3) / 6.0, (YY - cy - (9 if art else 6)) / 1.6)
+    under = np.where(C['on'], 0.34 * np.clip((1.2 - far) / 0.6, 0, 1), 0)
+    im += (arr('#30246C') - im) * under[..., None]
+    rows = CONDOR[art][pose]
     w = len(rows[0])
     for j, row in enumerate(rows):
         for i, ch in enumerate(row[::-1] if flip else row):
@@ -538,11 +551,11 @@ def frame_at(p, art):
     sky, C, near = still(art)
     im = sky.copy()
     shade = cloud_shadow(C, p)
-    c = canyon_colour(C, 2.1 * shade)
+    c = canyon_colour(C, art, 2.1 * shade)
     c += (arr('#4A3C94') - c) * (0.22 * shade)[..., None]
     im[C['on']] = c[C['on']]
     mist(im, C, art, p)
-    bird(im, art, p)
+    bird(im, C, art, p)
     m = near[..., 0] >= 0
     im[m] = near[m]
     let_go(im, art, p)
