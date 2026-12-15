@@ -43,7 +43,7 @@ pk.register_ramps({
 SKY, TREE, PAD = 'pt_nymph_sky', 'pt_nymph_tree', 'pt_nymph_pad'
 
 # The story, counted from the dragonfly's coming; the loop is turned so that frame 0 is the hover.
-START, COME, TOUCH, LEAVE, GONE = 14, 8, 22, 26, 32
+START, COME, TOUCH, LEAVE = 14, 8, 22, 26
 
 
 def story(k):
@@ -288,22 +288,27 @@ BODY = {'h': '#123C90', 't': '#1C6CD8', 'b': '#2C8CF0', 'd': '#164CA8'}
 HEAD = (2, 9)
 
 
+# Its way in, up to COME, and its way out, from LEAVE: steps from the hover, long enough that no pixel
+# goes from wing to body to wing in three frames, which calm() would hold back and so cut it in two.
+WAY_IN = [(26, -5), (14, -3), (2, -1)]
+WAY_OUT = {True: [(-12, -1), (-26, -2), (-42, -3)], False: [(-16, 0), (-34, 0)]}
+
+
 def dragonfly_at(pl, k):
     """Where its head is in frame k, and how high it flies over the water; None when it is away."""
     s, (tx, ty) = story(k), pl.touch
-    hover = (tx - 4, ty - 6)
-    if s < COME:
-        u = pk.ease((s + 1) / COME)
-        return hover[0] + (72 - hover[0]) * (1 - u), hover[1] - 3 * (1 - u), 7
-    if s < TOUCH - 1:
-        return hover[0], hover[1] + (1 if 12 <= s < 17 else 0), 7
-    if s < TOUCH + 2:
-        return hover[0], hover[1] + 3, 3
-    if s < LEAVE:
-        return hover[0], hover[1], 7
-    if s < GONE:
-        u = (s - LEAVE + 1) / (GONE - LEAVE)
-        return hover[0] - (hover[0] + 18) * u ** 1.15, hover[1] - 3 * u, 8
+    x, y = tx - 4, ty - 6
+    out = WAY_OUT[pl.art]
+    if COME - len(WAY_IN) <= s < COME:
+        dx, dy = WAY_IN[s - COME]
+        return x + dx, y + dy, 7
+    if COME <= s < LEAVE:
+        if TOUCH - 1 <= s < TOUCH + 2:
+            return x, y + 3, 3
+        return x, y + (1 if 12 <= s < 17 else 0), 7
+    if LEAVE <= s < LEAVE + len(out):
+        dx, dy = out[s - LEAVE]
+        return x + dx, y + dy, 8
     return None
 
 
@@ -311,7 +316,7 @@ def dragonfly(f, pl, k):
     at = dragonfly_at(pl, k)
     if not at:
         return
-    x, y, up = math.floor(at[0] + 0.5), math.floor(at[1] + 0.5), at[2]
+    x, y, up = at
     for i in range(8):                                  # its shade on the water
         q = (x + 1 + i, y + up)
         if q in f and i != 5:
