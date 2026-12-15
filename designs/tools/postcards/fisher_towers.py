@@ -1,13 +1,13 @@
 """fisher-towers: the Fisher Towers at sunset, in the Utah series.
 
-The picture. A family of colossal fins of dark red mudstone stands on one broad foot above the Colorado River, the
-last sun raking across them from the left. The tallest narrows by ragged steps to a thin summit, with a broken shoulder
-and a pinnacle on its shaded side; a lower, blocky fin with a split top and a third, farther one stand beside it, each
-with a cap of its own. Muddy flutes run down every face like melted wax, branching as they widen, and broken beds of
-harder, paler rock cross them at heights of their own. Where a face looks at the sun it burns rust and orange, and where
-it turns away it is maroon. Below are ledges, skirts of red talus with a little snow in their shade, and the river,
-bottle green with a sunset gleam, bending through the low ground past bare cottonwoods. The sky is violet-blue overhead
-and rose to gold along the far mesas.
+The picture. A family of colossal fins of dark red mudstone stands on one broad foot above the Colorado River, the last
+sun raking across them from the left. The tallest narrows by ragged steps to a thin summit, with a broken shoulder and a
+pinnacle on its shaded side; a lower, blocky fin with a split top and a third, farther one stand beside it, each with a
+cap of its own. Muddy flutes run down every face like melted wax, branching as they widen, and broken beds of harder,
+paler rock cross them at heights of their own. Where a face looks at the sun it burns rust and orange, and where it
+turns away it is maroon. Below are ledges, skirts of red talus with a little snow in their shade, and the river, deep
+jade with the towers' red broken in it, bending past bare cottonwoods. The sky is violet-blue overhead and rose to gold
+along the far mesas.
 
 Something alive. One climber in a turquoise jacket stands on the highest summit against plain sky, six pixels tall. They
 pull in their rope hand over hand, raise one arm for a moment and lower it. Meanwhile the shadow of the far rim climbs
@@ -52,6 +52,8 @@ pk.register_ramps({
     'ut_tower_red': pk.make_ramp(['#2C1238', '#561A3C', '#862636', '#B83A2C', '#E45E2E', '#FC9644', '#FFD284']),
     # the harder cap beds: the same light on a paler, pinker rock
     'ut_tower_cap': pk.make_ramp(['#40204C', '#743650', '#AC5450', '#DC7C58', '#F8A870', '#FFD29C', '#FFEEC8']),
+    # the river at dusk: blue-black, deep jade, blue-green, then the sky's violet and rose far off
+    'ut_tower_river': pk.make_ramp(['#0A2238', '#0F3C4C', '#17595C', '#2C7672', '#6C7CA0', '#C486AC']),
     # bare cottonwoods: mauve twigs to gold in the sun
     'ut_tower_tree': pk.make_ramp(['#2E1C3C', '#5C3C50', '#946C5C', '#D0A068', '#FFDC94']),
 })
@@ -261,11 +263,12 @@ def towers(art):
 
 # ---- the low ground, the river and its cottonwoods
 
-# the river's middle line and half-width, from far to near: (column, row, half-width in rows)
-RIVER = {True: [(-4, 53.2, 0.9), (8, 53.4, 1.0), (20, 54.6, 1.2), (27, 56.4, 1.5), (25, 58.6, 1.9), (16, 60.6, 2.4),
-                (10, 64, 3.2), (12, 69, 4.0)],
-         False: [(-4, 57.0, 0.7), (8, 57.2, 0.8), (20, 57.8, 0.9), (29, 59.0, 1.2), (28, 60.8, 1.5), (19, 62.4, 1.9),
-                 (12, 65, 2.6), (14, 69, 3.0)]}
+# the river's middle line and half-width, from far to near: (column, row, half-width in rows). It comes out from behind
+# the talus, bends against the panel's left edge and leaves, wide, by the lower one.
+RIVER = {True: [(46, 52.2, 0.8), (34, 52.8, 0.9), (22, 53.0, 1.0), (11, 53.8, 1.3), (3, 55.6, 1.9), (2, 58.4, 2.6),
+                (10, 62.0, 4.0), (24, 66.4, 5.4), (38, 72, 6.4)],
+         False: [(44, 55.4, 0.7), (33, 56.0, 0.8), (21, 56.2, 0.9), (10, 56.8, 1.1), (3, 58.2, 1.5), (2, 60.2, 2.0),
+                 (10, 63.0, 3.2), (24, 66.8, 4.4), (38, 71, 5.2)]}
 BANK = {True: [(0, 50.6), (12, 51), (22, 52), (32, 54), (40, 57), (50, 60.4), (64, 63)],
         False: [(0, 55.2), (12, 55.4), (24, 56), (34, 57.4), (44, 59.4), (54, 61.6), (64, 63)]}
 
@@ -282,31 +285,65 @@ def spline(pts, n=14):
     return np.array(out)
 
 
+# the sun path, on the bend: (row, first column, length) of each dash, and how far the whole path slides
+GLEAM = {True: ([(55, 5, 3), (57, 2, 5), (59, 5, 4), (61, 9, 5)], 4),
+         False: ([(57, 8, 2), (59, 2, 4), (61, 5, 5), (63, 10, 3)], 4)}
+# the towers in the water, as broken red dashes, and the dark of the trees under the far bank: (row, column, length)
+REDS = {True: [(60, 12, 3), (61, 15, 4), (62, 18, 3), (63, 14, 5), (63, 23, 3)],
+        False: [(61, 12, 3), (62, 14, 5), (63, 18, 4)]}
+DARKS = {True: [(53, 13, 3), (54, 10, 2), (53, 19, 2), (52, 27, 3)], False: [(56, 12, 3), (57, 9, 2), (56, 25, 3)]}
+
+
 def valley(im, art):
-    """The low ground and the river. Returns the river's mask, each pixel's way along it and its place across it."""
+    """The low ground and the river, with its ripples, its banks and what it mirrors. Returns the river's mask."""
     low = YY >= np.round(along(BANK[art], XX) + 1.2 * (vn(XX, 0 * XX, 4, 31) - 0.5))
     g = 4.4 + 2.2 * (vn(XX, YY * 2.2, 6, 33) - 0.5) - 0.05 * (YY - 50)
     im[low] = (colours('ut_tower_cap', np.round(g * 2) / 2) * 0.8 + arr('#6A3E6C') * 0.2)[low]
-    best, way, across = np.full((N, N), 9e9), np.zeros((N, N)), np.zeros((N, N))
-    s = 0.0
-    line = spline(RIVER[art])
-    for i, (cx, cy, h) in enumerate(line):
-        if i:
-            s += math.hypot(cx - line[i - 1][0], 2 * (cy - line[i - 1][1]))
-        d = np.hypot((XX - cx) / 2.6, YY - cy) / h
-        m = d < best
-        best, way = np.where(m, d, best), np.where(m, s, way)
-        across = np.where(m, (YY - cy) / h, across)
+    best = np.full((N, N), 9e9)
+    for cx, cy, h in spline(RIVER[art]):
+        best = np.minimum(best, np.hypot((XX - cx) / 2.6, YY - cy) / h)
     wet = (best <= 1.0) & low
-    im[wet] = colours('ut_water', np.round((4.6 - 1.5 * across) * 2) / 2)[wet]
-    bank = np.zeros((N, N), bool)
-    bank[:-1] = wet[1:] & ~wet[:-1] & low[:-1]                  # a dark edge under the far bank
-    im[bank] = arr(ramp('ut_tower_red', 1.8))
-    return wet, way, across
+    far, near = (53, 59) if art else (57, 61)
+    st = np.interp(YY, [far, far + 2, near, 63], [8.9, 6.8, 4.6, 3.6])
+    for y in range(N):                                          # level ripples, longer toward us
+        long = 3.0 + 0.6 * max(0, y - far)
+        v = vn(XX[y], y * 13.7, long, 47)
+        st[y] += np.where(v > 0.68, 0.9, np.where(v < 0.30, -0.9, 0))
+    im[wet] = colours('ut_tower_river', st)[wet]
+    for dashes, c, a in ((REDS[art], '#A03C48', 0.85), (DARKS[art], '#1A2444', 0.75)):
+        for y, x, n in dashes:
+            for i in range(x, x + n):
+                if wet[y, i]:
+                    im[y, i] = im[y, i] * (1 - a) + arr(c) * a
+    # banks: a dark cut bank round the outside of the bend, a pale bar of sand on the inside
+    up, down = np.roll(wet, 1, 0), np.roll(wet, -1, 0)          # water just above, just below
+    left, right = np.roll(wet, 1, 1), np.roll(wet, -1, 1)
+    mid = (56.5, 59.0)[not art]                                 # the row that parts the far reach from the near one
+    dry = low & ~wet
+    cut = dry & ((down & (YY < mid)) | (up & (YY > mid)))
+    im[cut] = arr(ramp('ut_tower_red', 1.6))
+    reach = 26 if art else 24
+    inner = (up & (YY < mid + 1)) | ((down & (YY > mid) | left) & (YY < mid + 3))
+    bar = dry & ~cut & inner & (XX < reach)
+    im[bar] = arr('#E0AE98')
+    return wet
 
 
-# bare cottonwoods: g gold twigs in the sun, t tan, m mauve, d the dark middle, w a pale trunk
-TREES = [['..gg...',
+def gleam(im, art, p, wet):
+    """One narrow sun path of level dashes on the bend, sliding slowly downstream and back."""
+    dashes, slide = GLEAM[art]
+    for n, (y, x, long) in enumerate(dashes):
+        u = 0.5 - 0.5 * math.cos(2 * math.pi * (p - 0.5 * (n % 3)) / BEATS)
+        x += int(round(slide * u)) * (-1 if n == 0 else 1)
+        for i in range(x, x + long):
+            if wet[y, i]:
+                im[y, i] = arr('#FFC890')
+
+
+# bare cottonwoods: g gold twigs in the sun, t tan, b a bare fork, m mauve, d the dark middle, w a pale trunk
+TREES = [['b..b..b',
+          '.bb..b.',
+          '..ggw..',
           '.gtgg..',
           'gtttmtg',
           'ttmtmmt',
@@ -314,7 +351,9 @@ TREES = [['..gg...',
           '..mwd..',
           '...w...',
           '...w...'],
-         ['.gg..',
+         ['b..b.',
+          '.bb..',
+          '.gg..',
           'gttg.',
           'ttmtt',
           '.mdm.',
@@ -324,12 +363,12 @@ TREES = [['..gg...',
           'gttm',
           '.md.',
           '.w..']]
-WOODS = {True: [(1, 13, 48), (0, -2, 45), (2, 9, 49), (1, 4, 47), (1, 30, 51), (0, 34, 50), (1, 39, 53), (0, 53, 55)],
-         False: [(2, 12, 54), (1, -1, 51), (2, 3, 53), (2, 8, 53), (2, 32, 55), (1, 35, 54), (1, 46, 57)]}
+WOODS = {True: [(1, 13, 44), (0, -2, 42), (2, 9, 47), (1, 4, 43), (1, 29, 48), (0, 33, 47), (1, 39, 50), (0, 53, 53)],
+         False: [(2, 14, 52), (1, -1, 47), (2, 4, 52), (2, 9, 51), (1, 29, 52), (1, 33, 51), (1, 44, 57)]}
 
 
 def cottonwoods(im, art):
-    ink = {'g': 8.6, 't': 6.2, 'm': 4.0, 'd': 2.0, 'w': 7.2}
+    ink = {'g': 8.6, 't': 6.2, 'm': 4.0, 'd': 2.0, 'w': 7.2, 'b': 7.4}
     for which, x0, y0 in WOODS[art]:
         for j, row in enumerate(TREES[which]):
             for i, ch in enumerate(row):
@@ -356,7 +395,7 @@ def snow(im, art, sun):
 
 # ---- what moves
 
-# The climber: h orange helmet, s face, j turquoise jacket, o its shaded side, l trousers.
+# The climber: h pale helmet, s face, j turquoise jacket, o its shaded side, l trousers.
 CLIMBER = {
     'stand': ['.hh.',
               '.ss.',
@@ -378,7 +417,7 @@ CLIMBER = {
            '.ll.',
            'l.l.'],
 }
-PEOPLE = {'h': '#FF8A4A', 's': '#FFDCB8', 'j': '#5CF4E4', 'o': '#2CD0D4', 'l': '#D8D4F4'}
+PEOPLE = {'h': '#FFF9DE', 's': '#DC9470', 'j': '#5CF4E4', 'o': '#2CD0D4', 'l': '#8A8EC0'}
 ROPE = '#E4A890'
 STANDS = {True: (32, 10), False: (56, 13)}                      # the sprite's left column, the row under the boots
 
@@ -464,12 +503,8 @@ def frame_at(p, art):
     c = c * (1 - h) + arr('#A0508C') * h
     im[t['on']] = c[t['on']]
     snow(im, art, sun)
-    wet, way, across = valley(im, art)
-    # the sunset on the water: long broken bars, sliding along it
-    g = vn((way - p * 14 / BEATS * 2) % 56, np.round(YY), 5.0, 41)
-    gleam = wet & (np.abs(across) < 0.7)
-    im[gleam & (g > 0.56)] = arr(ramp('ut_water', 7.0))
-    im[gleam & (g > 0.66)] = arr('#FFC48C')
+    wet = valley(im, art)
+    gleam(im, art, p, wet)
     cottonwoods(im, art)
     rope(im, art, p)
     climber(im, art, p)
