@@ -543,6 +543,8 @@ question) and take `--dry-run`.
 A reply to a reply in a thread goes under the thread's first comment,
 addressed to its author, as the app does it. `reply` asks first (`--force`
 skips the question) and takes `--dry-run`; `--like` likes the comment too.
+A reply over 128 characters (most emoji count as 2) is refused, since Divoom
+keeps the first 128 and drops the rest without an error.
 A reply already there with the same text is not sent again, and a thread
 Divoom sent only part of is refused, since the check cannot see a reply in
 the missing part. When the answer to a reply is lost on the way back, the

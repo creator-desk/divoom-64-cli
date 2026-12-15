@@ -7,9 +7,10 @@ use pk_cli_core::CliError;
 use serde::Serialize;
 use serde_json::{json, Value};
 
-/// Longest reply sent. The app sets no limit of its own that we know of;
-/// a reply is a line or two.
-pub const MAX_REPLY: usize = 500;
+/// Longest comment Divoom keeps, in UTF-16 units: it stores the first 128
+/// and drops the rest without an error. It is not a count of bytes: a
+/// comment of 130 bytes and 128 units is kept whole.
+pub const MAX_REPLY: usize = 128;
 
 /// Comments read per post: the first page `Comment/GetCommentListV3` gives.
 pub const THREAD_PAGE: i64 = 100;
@@ -98,11 +99,12 @@ pub fn check_reply(reply: &str) -> Result<&str, CliError> {
     if r.is_empty() {
         return Err(CliError::Usage("the reply is empty".into()));
     }
-    if r.chars().count() > MAX_REPLY {
+    let units = r.encode_utf16().count();
+    if units > MAX_REPLY {
         return Err(CliError::Usage(format!(
-            "the reply is {} characters; keep it under {MAX_REPLY}",
-            r.chars().count()
-        )));
+            "the reply is {units} units long, where most emoji count as 2 and other characters as 1; Divoom cuts a comment at {MAX_REPLY}"
+        ))
+        .with_remedy("shorten it, or send it as two replies".to_string()));
     }
     Ok(r)
 }
@@ -1173,6 +1175,8 @@ mod tests {
         assert!(check_reply("   ").is_err());
         assert!(check_reply(&"x".repeat(MAX_REPLY + 1)).is_err());
         assert!(check_reply(&"é".repeat(MAX_REPLY)).is_ok());
+        assert!(check_reply(&"😊".repeat(MAX_REPLY / 2)).is_ok());
+        assert!(check_reply(&"😊".repeat(MAX_REPLY / 2 + 1)).is_err());
     }
 
     #[test]

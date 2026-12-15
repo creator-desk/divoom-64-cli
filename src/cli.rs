@@ -1131,7 +1131,7 @@ pub enum CommentsCmd {
 
 #[derive(Args, Debug)]
 pub struct CommentReplyArgs {
-    /// <POST_ID> <COMMENT_ID> <TEXT>, or <COMMENT_ID> <TEXT> with --post.
+    /// <POST_ID> <COMMENT_ID> <TEXT>, or <COMMENT_ID> <TEXT> with --post. Divoom keeps 128 characters of the text, most emoji counting as 2; a longer one is refused.
     #[arg(num_args = 2..=3, required = true, value_name = "ARGS")]
     words: Vec<String>,
     /// The post's gallery id, when the arguments start at the comment.
