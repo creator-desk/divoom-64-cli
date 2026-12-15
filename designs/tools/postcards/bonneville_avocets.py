@@ -1,4 +1,4 @@
-"""salt-flats-mirror: the Bonneville Salt Flats under a film of water, in the Utah series.
+"""bonneville-avocets: the Bonneville Salt Flats under a film of water, in the Utah series.
 
 The picture. Early morning after rain. A perfectly still sheet of water a finger deep lies over the white salt and
 doubles everything above it: a chain of blue desert mountains, and a great bank of cloud with pink and gold low down
@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import postcards_kit as pk  # noqa: E402
 from postcards_kit import N, rgb, hexc  # noqa: E402
 
-SLUG = 'salt-flats-mirror'
+SLUG = 'bonneville-avocets'
 FRAMES, SPEED = 48, 200
 META = {"title": "Salt Flats", "category": "nature",
         "description": "A film of still water turns the Bonneville Salt Flats into a mirror of cloud and blue mountains, "

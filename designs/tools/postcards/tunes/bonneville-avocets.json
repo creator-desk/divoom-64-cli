@@ -1,5 +1,5 @@
 {"tunes": [
- {"id": "salt-flats-mirror", "title": "Standing on the Sky", "bpm": 66,
+ {"id": "bonneville-avocets", "title": "Standing on the Sky", "bpm": 66,
   "voices": {
    "glass": {"wave": "triangle", "env": [0.004, 1.5, 0.0, 1.1], "vol": 0.5, "echo": 0.42, "pan": -0.28},
    "under": {"wave": "sine", "env": [0.02, 1.4, 0.0, 1.1], "vol": 0.42, "echo": 0.5, "pan": 0.34},
