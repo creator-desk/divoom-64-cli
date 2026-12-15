@@ -3,13 +3,14 @@
 The picture. We stand a little above one corner of a huge, plain, concrete-edged pool on the dry plain of West Texas,
 late in the afternoon. The spring water is turquoise and so clear that the bed shows: pale stones, dark green weed and
 a soft net of light. A woman sits on the left edge with her feet in the water, one person swims a slow crawl, one lies
-back in a white and violet ring and one stands far out, in to the shoulders. Two loose schools of little gold fish hang
-in the near water over their own shadows. Cottonwoods stand past the far side, then gold grass with low scrub, a line
+back in a white and violet ring and one stands far out, in to the shoulders. Little blue-green fish hang in loose schools
+deep in the near water over faint shadows, two schools in the art version and one on the face. Cottonwoods stand past the far side, then gold grass with low scrub, a line
 of blue-mauve mountains, a warm band of sky and the deep blue-violet above it.
 
 The story, once a loop (48 frames at 200 ms), on the series' shared three-frame beat (`beat`), so there are 32 poses.
 The swimmer crosses the pool, turns upright, swims back and turns again. The ring drifts and turns a little and comes
-back. First one school darts, turns all together and settles, then the other. The net of light moves slowly and with
+back. A school darts as one, turns with a brief glint, comes
+back and settles, and then the other. The net of light moves slowly and with
 low contrast: the centres of its cells go once round a small circle.
 
 How it is drawn. The pool is laid out in metres (`PLAN`) and seen through one level camera: 16 rays a pixel find the
@@ -426,12 +427,12 @@ def sprite(im, rows, x0, y0, flip=False, ink=INK, wet=('k',), strength=1.0):
                 dot(im, x0 + i, y0 + j, ink[ch], 0.45 if ch in wet else strength)
 
 
-SWIM = {True: (13, 43), False: (14, 50)}
+SWIM = {True: (13, 43, 22), False: (14, 48, 18)}     # where it starts, and how far it goes
 
 
 def swimmer(im, art, p):
     """Across and back once a loop, with a slow crawl of four poses a stroke."""
-    x, y = SWIM[art]
+    x, y, span = SWIM[art]
     strokes = ('reach', 'pull', 'lift', 'over')
     if p <= 13:
         step, right = max(0, p - 2), True
@@ -441,7 +442,7 @@ def swimmer(im, art, p):
         step, right = 11 - min(11, p - 17), False
     else:
         step, right = 0, None
-    x += 2 * step
+    x += int(round(span * step / 11))
     if right is None:
         sprite(im, UPRIGHT, x + 5, y - 1, p in (15, 16, 30))
         return
@@ -532,35 +533,52 @@ def sitter(im, art, p):
     sprite(im, SITTER[1 if p % 16 in (5, 6, 9, 10) else 0], x, y)
 
 
-# a little fish: a gold back, a silver side and a notched tail
-FISH = {'g': '#FBE9B4', 'G': '#D79A48', 'w': '#FFF8DC', 't': '#E4B262'}
-DART = ['t.GGG.', '.ggggw', 't.....']
-TURN = ['.GG', 'tgw']
-SCHOOLS = {                     # where, the places in the school, how late it goes, how far and which way it goes first
-    True: [((21, 51), [(0, 1), (7, 0), (4, 4)], 0, 0.6),
-           ((41, 47), [(0, 0), (7, 1), (3, 4)], 10, -0.6)],
-    False: [((21, 55), [(0, 0), (7, -1), (5, 3)], 0, 0.6),
-            ((41, 53), [(0, 1), (7, 0), (4, 4)], 10, -0.6)],
+# the fish, seen through the water: a small body that tapers to a raised, lighter tail. This one heads away to the
+# right; turned half round, the same drawing heads back
+FISH = {'D': '#125A7C', 'd': '#176688', 'g': '#FFEFB8', 'G': '#E6BE6C'}
+AWAY = ['d.DD',
+        '.DDD']
+TURN = ['.DD',
+        '.d.']
+GLINT = ['.gG',
+         '.d.']
+# each school is one loose teardrop. where, the places of its fish, how late it goes, the dart (across, down), the way
+# it heads first, and which of its fish catch the light as they turn
+SCHOOLS = {
+    True: [((20, 50), [(9, 0), (4, 1), (10, 3), (0, 4), (5, 5), (2, 8)], 0, (5, -1), 1, (1, 4)),
+           ((42, 49), [(6, 0), (1, 1), (7, 3), (2, 4), (0, 7)], 13, (-3, 1), -1, (3,))],
+    False: [((23, 55), [(11, 0), (6, 2), (13, 3), (0, 2), (8, 5), (2, 5)], 0, (8, -1), 1, (1, 4))],
 }
-ROUTE = [(0, 1)] * 7 + [(2, 1), (5, 1), (7, 1), (8, 1), (8, 0), (8, -1), (8, -1), (7, -1), (5, -1), (2, -1),
-                        (-1, -1), (-2, -1), (-2, -1), (-2, 0), (-1, 1), (0, 1)]
+# how far along its dart the school is, and its heading (1 as at first, 0 turning, -1 going back), from its own start
+ROUTE = ([(0, 1)] * 5 + [(.2, 1), (.6, 1), (.9, 1), (1, 1), (1, 0), (1, 0), (1, -1), (.8, -1), (.4, -1), (.1, -1), (0, -1),
+                         (0, 0), (0, 0)])
 ROUTE = ROUTE + [(0, 1)] * (BEATS - len(ROUTE))
 
 
+def shoal(art, p):
+    """Every fish at pose p: (column, row, drawing)."""
+    out = []
+    for (x, y), places, late, (across, down), first, bright in SCHOOLS[art]:
+        far, way = ROUTE[(p - late) % BEATS]
+        for i, (a, b) in enumerate(places):
+            rows = AWAY if way * first > 0 else [r[::-1] for r in AWAY[::-1]] if way else GLINT if i in bright else TURN
+            out.append((x + a + int(round(far * across)), y + b + int(round(far * down)), rows))
+    return out
+
+
 def fish(im, k, art, p):
-    """Loose schools that rest, dart, turn together, dart back and settle, each over its own shadows on the bed."""
-    for (x, y), places, late, first in SCHOOLS[art]:
-        dx, way = ROUTE[(p - late) % BEATS]
-        dx, way = int(round(first * dx)), int(math.copysign(1, first)) * way
-        rows = DART if way else TURN
-        spots = [(x + a + dx + 2 * (way == 0), y + b) for a, b in places]
-        for a, b in spots:
-            for i in range(3):
-                c, d = a + i + 2, b + 4
-                if 0 <= c < N and 0 <= d < N and k[d, c] == 4:
-                    im[d, c] = im[d, c] * np.array([.45, .70, .84])
-        for a, b in spots:
-            sprite(im, rows, a, b, way < 0, FISH, (), 0.88)
+    """The schools, each darting as one, turning with a brief glint and settling, over faint shadows on the bed."""
+    here = shoal(art, p)
+    shade = np.zeros((N, N), bool)
+    for x, y, rows in here:
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch != '.' and 0 <= x + i + 2 < N and 0 <= y + j + 2 < N:
+                    shade[y + j + 2, x + i + 2] = True
+    shade &= k == 4
+    im[shade] = im[shade] * np.array([.84, .91, .94])
+    for x, y, rows in here:
+        sprite(im, rows, x, y, False, FISH, ())
 
 
 def ladder(im, art):
@@ -609,6 +627,6 @@ if __name__ == '__main__':
     assert min(pk.contrast(rgb(t), rgb(c)) for t in TEXT for c in behind) >= 4.5
     assert max(1.05 / pk.contrast((255, 255, 255), rgb(c)) - 0.05 for c in behind) <= TEXT_MAX_LUMA
     skies = {'late afternoon': [(y, ramp('tx_sky', s)) for y, s in PLAN[False]['sky'][:3]]}
-    keep = sorted({hexc(c) for c in film(False)[0, 0:28, 40]}) + [INK[c] for c in 'rRyMm'] + [FISH['g'], FISH['G']]
+    keep = sorted({hexc(c) for c in film(False)[0, 0:28, 40]}) + [INK[c] for c in 'rRyMm'] + [FISH['D'], FISH['g']]
     _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT, skies=skies, keep=keep)
     pk.finish(problems, code)
