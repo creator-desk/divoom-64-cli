@@ -3,7 +3,7 @@
 The picture. Late afternoon in May. A tall, steep-gabled black tobacco barn stands in a wide field of yellow ragwort, big flower
 heads near us and one smooth band of gold far away, with a blue-green tree line and soft hills behind. Its boards are near black:
 warm brown on the gable end, which has the sun, and blue on the long side, which is in shade. Tall narrow vent doors stand ajar
-along that side, each at its own angle. The gable end carries one painted quilt square of nested diamonds.
+along that side, each at its own angle. The gable end carries one painted quilt square of small triangles.
 
 Something alive. Seven swallows (six on the face) stream out of the widest vent door, curl low over the flowers, climb at the
 left, turn over in the sky and stream back in through a door further along.
@@ -245,19 +245,18 @@ def vents(T, V, rows, swing=0):
                 T.dot(x, y, 'ky_barn_shade', tone + (2.0 if i == wide - 1 else 0.9 * (y - top[0, a] < 4)))
 
 
-def quilt(T, x0, y0, size):
-    """The painted quilt square: a coral diamond inside a cream one, on blue. An even size keeps its heart a 2 x 2 block, never a
-    plus sign."""
-    m = (size - 1) / 2
-    for j in range(size):
-        for i in range(size):
-            d = abs(i - m) + abs(j - m)
-            c = QUILT[size][min(len(QUILT[size]) - 1, int(d) - 1)]
+def quilt(T, x0, y0):
+    """The painted quilt square, 11 px: three rows of three half-square triangles on deep blue, all split the same way, inside
+    a thin pale border. Each row starts one colour further on, so it has no centre, no stripe and no coral beside the cream."""
+    for j in range(11):
+        for i in range(11):
+            u, v = i - 1, j - 1
+            c = 'c' if i in (0, 10) or j in (0, 10) else QUILT[v // 3][u // 3] if u % 3 + v % 3 <= 2 else 'b'
             T.paint[(x0 + i, y0 + j)] = PAINT[c]
 
 
-PAINT = {'c': '#F8EAC8', 'b': '#2C62B4', 'r': '#E04A3C'}
-QUILT = {10: 'rrrccbbbbb'}                                  # its colours from the heart out to the corners
+PAINT = {'c': '#F8EAC8', 'b': '#22406E', 'r': '#E0603C', 'y': '#F4B430', 't': '#2A9C92'}
+QUILT = ['ytr', 'try', 'ryt']
 
 
 # ---- the field
@@ -325,15 +324,19 @@ def heads(T, F, p):
 
 # ---- the swallows
 
-# Drawn by hand for each way they head. B wings and tail, b back, r throat. One wing is always longer and no
-# wing stands square to the body, so that no pose is a cross or a jet.
-LEFT = [['...B..', '..BB..', 'rbbbB.', '..b..B'], ['....BB', '..BB..', 'rbbbBB', '..b...']]
-CLIMB = [['rb....', '.bbBBB', '..bb..', '..B.B.', '..B...'], ['..BB', 'r.B.', 'bbB.', '.bb.', '..bB', '...B']]   # up and to the left
+# Drawn by hand, heading left. B wings and tail, b the solid body, r the rust throat, inside the head. The wings curve back from
+# the shoulders, one of them always much the longer; the tail is a pixel or two behind the body.
+LEVEL = [['....BB', '..BBB.', 'brbb..', '.bbbB.'],                     # wing up and swept back
+         ['brbb..', '.bbbbB', '..BB..', '...BBB'],                     # wing down and swept back
+         ['...BB.', '..BB..', 'brbbB.', '.bbb.B']]                     # gliding, tail open
+CLIMB = [['...BBB', 'brBB..', 'bbbb..', '..bB..', '....B.'],           # up and to the left, one wing showing
+         ['.....B', 'br.BB.', 'bbBB..', '.bbb..', '...BB.'],           # the same, the wing raised
+         ['...BBB', 'brBB..', 'bbb...', '.BbB..', '.B....']]           # banking: a crescent with the body at its middle
 
 
 def drawn(climb, right):
-    """The two wing poses for a heading: level, or climbing (1) or diving (-1), and to the left or the right."""
-    rows = CLIMB if climb else LEFT
+    """The three wing poses for a heading: level, or climbing (1) or diving (-1), and to the left or the right."""
+    rows = CLIMB if climb else LEVEL
     rows = [r[::-1] if climb < 0 else r for r in rows]
     return [[q[::-1] for q in r] if right else r for r in rows]
 
@@ -368,7 +371,7 @@ def swallows(S, p):
         off = side * math.sin(math.pi * u) ** 0.5
         x, y = x - dy / h * off, y + dx / h * off
         climb = 0 if abs(dx) > 1.3 * abs(dy) else 1 if dy < 0 else -1
-        rows = drawn(climb, dx > 0)[(p // 2 + n) % 2]
+        rows = drawn(climb, dx > 0)[(p // 2 + n) % 3]
         out.append((int(round(x - len(rows[0]) / 2)), int(round(y - len(rows) / 2)), rows))
     return out
 
@@ -382,7 +385,7 @@ PLAN = {
         trees=(31, 34),
         barn=dict(gable=(41, 62), peak=7, eave=21, foot=47, far=21, vp=(-20, 34)),
         vents=[(37, 39, 3, 3.8, ''), (32, 32, 1, 4.6, 'swing'), (26, 27, 2, 4.2, '')],
-        quilt=(47, 19, 10), door=(45, 51, 34, 53),
+        quilt=(46, 19), door=(45, 51, 34, 53),
         field=dict(line=[(0, 35), (30, 34.6), (64, 35)], start=3, last=54, seed=5, wind=(8, 6), shadow=(21, 42, 19, 4),
                    near=[(40, 45, 5), (59, 45, 5), (52, 46, 4), (47, 49, 5), (2, 50, 5), (12, 51, 5), (22, 49, 5), (31, 51, 5), (55, 51, 5),
                          (39, 52, 7), (-2, 56, 7), (6, 58, 7), (17, 55, 7), (27, 57, 7), (49, 56, 7), (58, 58, 7), (36, 60, 7), (14, 62, 5), (45, 62, 5), (23, 62, 5)]),
@@ -394,7 +397,7 @@ PLAN = {
         trees=(41, 44),
         barn=dict(gable=(43, 62), peak=29, eave=40, foot=57, far=21, vp=(-18, 47)),
         vents=[(39, 41, 3, 3.8, ''), (33, 33, 1, 4.6, 'swing'), (26, 27, 2, 4.2, '')],
-        quilt=(48, 36, 10), door=(46, 51, 48, 53),
+        quilt=(47, 36), door=(46, 51, 48, 53),
         field=dict(line=[(0, 45), (30, 44.6), (64, 45)], start=2, last=56, seed=8, wind=(8, 6), shadow=(21, 52, 18, 3),
                    near=[(43, 55, 4), (59, 54, 5), (52, 55, 4), (1, 54, 5), (12, 55, 5), (24, 54, 5), (34, 56, 5), (46, 58, 7), (6, 59, 7), (18, 58, 7),
                          (29, 60, 7), (57, 59, 7), (-3, 60, 5), (39, 61, 5)]),
