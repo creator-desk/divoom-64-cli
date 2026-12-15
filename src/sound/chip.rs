@@ -51,7 +51,7 @@ const DRUMS: &str = "ksSoOhcCtTxb";
 
 /// A soundtrack (site/TUNES.md) draws on many tunes' voices, but no more
 /// than `MAX_PLAYING` have a line in any one pattern.
-pub const MAX_VOICES: usize = 96;
+pub const MAX_VOICES: usize = 192;
 pub const MAX_PLAYING: usize = 6;
 
 /// A chord's notes, in semitones above its root.
@@ -1574,7 +1574,7 @@ mod tests {
     /// FNV-1a of the `site/chip.js` this file is a port of. When chip.js
     /// changes, make the same change here, run `site/dev/compare-chip.cjs`
     /// until it passes, then update this to the new value the test prints.
-    const CHIP_JS: u64 = 0xc6c0_e221_1e03_e74f;
+    const CHIP_JS: u64 = 0x45b6_aa60_a096_a520;
 
     #[test]
     fn the_port_follows_this_chip_js() {
@@ -1655,7 +1655,10 @@ mod tests {
         let errs = parse(&tune(json!(more), json!({"A": {"v0": "C4"}}), json!(["A"])))
             .unwrap_err()
             .join("\n");
-        assert!(errs.contains("a tune has 1-96 voices"), "{errs}");
+        assert!(
+            errs.contains(&format!("a tune has 1-{MAX_VOICES} voices")),
+            "{errs}"
+        );
         let errs = parse(&tune(
             json!({"v": {"wave": "sine", "grid": 3, "swing": 0.7}}),
             json!({"A": {"v": "C4"}}),

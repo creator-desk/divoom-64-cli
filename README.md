@@ -187,6 +187,11 @@ a playlist plays in order on a big panel with its soundtrack: each design
 holds for about half a minute and dissolves into the next while the bridge
 plays.
 
+Each place series (Alaska, Hawaii, and the rest as they are drawn) is a
+playlist too, named after the place: its art versions, in the order
+`make place-order PLACE=<collection>` finds, with a soundtrack made of
+their tunes.
+
 ## Sharing to the Divoom app
 
 **Profiles.** Each Divoom account is a named profile, and every command

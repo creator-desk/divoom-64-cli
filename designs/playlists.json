@@ -139,6 +139,53 @@
     "northern-lights-art",
     "lake-cabin-art"
    ]
+  },
+  {
+   "id": "alaska",
+   "title": "Alaska",
+   "description": "Alaska under the midnight sun: salmon runs, glaciers, puffins and the great mountain, in animated pixel art.",
+   "soundtrack": "soundtrack-alaska",
+   "designs": [
+    "salmon-falls-art",
+    "floatplane-art",
+    "puffins-art",
+    "orca-pod-art",
+    "ice-cave-art",
+    "humpback-breach-art",
+    "great-peak-art",
+    "stilt-town-art",
+    "gold-rush-street-art",
+    "fishing-fleet-art",
+    "moose-fireweed-art",
+    "musk-oxen-art",
+    "glacier-calving-art",
+    "caribou-crossing-art",
+    "braided-river-art",
+    "inlet-train-art",
+    "bald-eagle-art"
+   ]
+  },
+  {
+   "id": "hawaii",
+   "title": "Hawaii",
+   "description": "Hawaii in winter: humpbacks off Maui, North Shore surf and lava meeting the sea, in animated pixel art.",
+   "soundtrack": "soundtrack-hawaii",
+   "designs": [
+    "humpback-maui-art",
+    "north-shore-surf-art",
+    "hanauma-bay-art",
+    "hanalei-taro-art",
+    "napali-coast-art",
+    "punaluu-turtles-art",
+    "rainbow-falls-art",
+    "road-to-hana-art",
+    "kilauea-lava-art",
+    "manta-night-art",
+    "lava-ocean-entry-art",
+    "haleakala-sunrise-art",
+    "waimea-canyon-art",
+    "diamond-head-sunset-art"
+   ]
   }
  ]
 }
