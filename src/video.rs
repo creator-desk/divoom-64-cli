@@ -29,7 +29,7 @@ pub const SAMPLE_RATE: u32 = 48_000;
 /// Audio frames per video frame.
 const SAMPLES_PER_FRAME: usize = (SAMPLE_RATE / FPS) as usize;
 /// The design library's address, for `--site`.
-pub const SITE: &str = "piekstra.github.io/divoom-64-cli";
+pub const SITE: &str = "briochepixels.com";
 /// The length the content plan settled on, in seconds.
 pub const TARGET_SECONDS: f64 = 15.0;
 /// How far the animation may run faster or slower than designed so that

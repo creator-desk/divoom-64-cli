@@ -53,8 +53,10 @@ empty test service `PIXOO_KEYCHAIN_SERVICE=piekstra.pixoo.hermetic-tests`.
   from `make place-order PLACE=<collection>` (`site/TUNES.md`).
 - `site/`: the design library site, plain ES modules with no build step or
   dependencies. `site/build.sh OUT` assembles it with
-  `designs/catalogue.json`, `designs/playlists.json` and the gallery, and
-  `.github/workflows/pages.yml` publishes it from main;
+  `designs/catalogue.json`, `designs/playlists.json` and the gallery to try it
+  locally. It is not published from here: briochepixels.com, the one public
+  site, is built from `designs/` and `site/`, and `.github/workflows/pages.yml`
+  publishes only `redirect/`, which sends the old address there;
   `tests/site_build.rs` checks that every file the page loads is in it.
   `app.js` is the library and a design's detail view; `playlists.js` the
   Playlists section and its player, which holds each design for its part

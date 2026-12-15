@@ -191,3 +191,23 @@ fn the_built_site_carries_the_library_playlists_unchanged() {
     let source = std::fs::read(root().join("designs/playlists.json")).unwrap();
     assert_eq!(built, source);
 }
+
+/// The old public address sends every visitor, and every search engine, to
+/// the one public site.
+#[test]
+fn the_old_address_redirects_to_the_brand_site() {
+    for page in ["redirect/index.html", "redirect/404.html"] {
+        let html = std::fs::read_to_string(root().join(page)).unwrap();
+        for part in [
+            r#"<link rel="canonical" href="https://briochepixels.com/">"#,
+            r#"<meta http-equiv="refresh" content="0; url=https://briochepixels.com/">"#,
+            r#"location.replace("https://briochepixels.com/" + location.search + location.hash)"#,
+        ] {
+            assert!(html.contains(part), "{page} lacks {part}");
+        }
+        assert!(
+            !html.contains("noindex"),
+            "{page}: noindex hides the redirect from search engines"
+        );
+    }
+}

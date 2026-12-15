@@ -4,7 +4,7 @@
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
-[design library](https://piekstra.github.io/divoom-64-cli/).
+[design library's site](https://briochepixels.com/).
 
 ```sh
 pixoo show @tropical-beach        # the clock face
