@@ -323,7 +323,7 @@ def lay_mist(im, bank, warm):
 # ---- the horses
 
 # Drawn by hand, facing right, hooves on the last row. B coat, L back in the light, H head, h muzzle, e ear, m mane and tail,
-# D belly in shade, K near leg, F far leg, S a pale sock.
+# D belly in shade, K near leg, F far leg, C cheek, d eye, t a foal's tuft of tail.
 MARE = {
     'stand': ['..............e..',
               '............mmHH.',
@@ -346,11 +346,11 @@ MARE = {
               'mmBBBBBBBBBmm.....',
               'mmBBBBBBBBBBmm....',
               'mmBBDDDDBBBBBmme..',
-              'm.BBF...BBFBBBmHe.',
-              'm.K.F...K.F.BBHHH.',
-              '..K.F...K.F..BHHH.',
-              '..K.F...K..F..HHH.',
-              '..K.F...K..F..HHh.',
+              'm.BBF...BBFBBBBCC.',
+              'm.K.F...K.F.DBBCCC',
+              '..K.F...K.F...CCCC',
+              '..K.F...K..F..CCC.',
+              '..K.F...K..F..CCh.',
               '..K.F...K..F..hh..'],
     'half': ['...............e..',
              '.............mmHH.',
@@ -443,6 +443,19 @@ FOAL = {
              '.....K.F...',
              '.....K.F...',
              '.....K.F...'],
+    'side': ['......e....',
+             '.....mHH...',
+             '....mBdHh..',
+             '....mBB.h..',
+             '.LLLLBB....',
+             'tBBBBBB....',
+             'tBDDDBB....',
+             '.KF..FK....',
+             '.KF..FK....',
+             '.KF..F.K...',
+             '.KF..F.K...',
+             '.KF..F.K...',
+             '.K.....K...'],
 }
 SMALL = {
     'stand': ['...........e..',
@@ -457,15 +470,15 @@ SMALL = {
               '..K.F...KF....',
               '..K.F...KF....',
               '..K.F...KF....'],
-    'graze': ['..LLLLLL.......',
-              '.mBBBBBBLm.....',
-              'mmBBBBBBBBm....',
-              'mmBBDDDBBBBm...',
-              'm.K.F..KFBBBe..',
-              '..K.F..KF.BBHH.',
-              '..K.F..K.F.HHH.',
-              '..K.F..K.F..HH.',
-              '..K.F..K.F..hh.'],
+    'graze': ['..LLLLLL........',
+              '.mBBBBBBBm......',
+              'mmBBBBBBBBmm....',
+              'mmBBDDDBBBBBm.e.',
+              'm.K.F..KFBBBBmCC',
+              '..K.F..KF..BBCCC',
+              '..K.F..KF....CCC',
+              '..K.F..KF....CCh',
+              '..K.F..KF....hh.'],
     'half': ['...........e...',
              '.........mmHH..',
              '..LLLLL.mmBHHh.',
@@ -542,15 +555,25 @@ TINY = {
              '....K.F..',
              '....K.F..',
              '....K.F..'],
+    'side': ['.....e...',
+             '....mHH..',
+             '....mdHh.',
+             '.LLLBB...',
+             'tBBBBB...',
+             '.BDDBB...',
+             '.KF.FK...',
+             '.KF.F.K..',
+             '.KF.F.K..',
+             '.K....K..'],
 }
 
 COAT = {
     # the standing mare: dark bay, black points
     'bay': dict(B='#5A2C26', L='#B4703E', H='#5A2C26', h='#2A1620', m='#22141E', e='#3A1E22', D='#3C1E22', K='#2E1820', F='#4C3436'),
     # her foal: light golden chestnut
-    'gold': dict(B='#C87834', L='#FFCE80', H='#C87834', h='#8E4C28', m='#8A4A26', e='#8A4A26', D='#8E4E2A', K='#A45C2E', F='#7C4A34'),
+    'gold': dict(B='#C87834', L='#FFCE80', H='#D88C42', h='#84442A', m='#8A4A26', t='#E8A858', e='#8A4A26', d='#22141E', D='#8E4E2A', K='#E09C54', F='#7A4430'),
     # the grazing mare: red chestnut with a pale mane and tail
-    'chestnut': dict(B='#9C4420', L='#F0A050', H='#9C4420', h='#5E2820', m='#E8BC78', e='#6E2E1E', D='#6A2C20', K='#7A3420', F='#5A302C'),
+    'chestnut': dict(B='#9C4420', L='#F0A050', H='#9C4420', h='#5E2820', m='#E8BC78', e='#6E2E1E', C='#AE5026', D='#6A2C20', K='#7A3420', F='#5A302C'),
     # her foal: nearly black, with a brown edge where the sun catches it
     'colt': dict(B='#552824', L='#C88450', H='#552824', h='#22141E', m='#1E121C', e='#22141E', D='#38191E', K='#22141E', F='#46303A'),
 }
@@ -588,7 +611,7 @@ PLAN = {
         mists=[dict(puffs=[(29, 28.6, 8, 3.4), (40, 31, 12, 3.8), (52, 31.4, 13, 4), (64, 32.4, 10, 4.4), (46, 33, 12, 2.8)], strength=0.95, drift=1, seed=5),
                dict(puffs=[(2, 41.5, 12, 4.4), (17, 42.6, 13, 5), (33, 43, 13, 4.6), (48, 42.6, 10, 3), (8, 45, 14, 3.4), (26, 45.6, 12, 2.6)],
                     strength=1.0, drift=-1, seed=9)],
-        mare=(7, 57), side=(1, 59), dam=(39, 58),
+        mare=(7, 57), side=(0, 59), dam=(39, 58),
         ring=[('stand', 25, 59, 0), ('stand', 25, 59, 0), ('half', 25, 59, 0), ('low', 25, 59, 0), ('low', 25, 59, 0), ('startle', 23, 58, 0),
               ('startle', 23, 59, 0), ('kick', 27, 57, 0), ('gather', 29, 55, 0), ('reach', 31, 53, 0), ('gather', 35, 53, 0), ('reach', 39, 52, 0),
               ('gather', 43, 53, 0), ('reach', 47, 52, 0), ('gather', 51, 54, 0), ('stand', 53, 56, 0), ('stand', 53, 59, 1), ('kick', 52, 60, 1),
@@ -612,7 +635,7 @@ PLAN = {
         mists=[dict(puffs=[(28, 37.4, 7, 2.6), (39, 39.2, 11, 3), (51, 39.6, 12, 3.2), (64, 40.4, 10, 3.6)], strength=0.95, drift=1, seed=5),
                dict(puffs=[(2, 47, 12, 3.6), (17, 47.6, 12, 4), (33, 48.2, 12, 3.6), (46, 48, 9, 2.6), (8, 50, 13, 2.6)],
                     strength=1.0, drift=-1, seed=9)],
-        mare=(7, 59), side=(1, 60), dam=(39, 60),
+        mare=(7, 59), side=(0, 60), dam=(39, 60),
         ring=[('stand', 29, 61, 0), ('stand', 29, 61, 0), ('half', 29, 61, 0), ('low', 29, 61, 0), ('low', 29, 61, 0), ('startle', 27, 60, 0),
               ('startle', 27, 61, 0), ('kick', 28, 59, 0), ('gather', 31, 57, 0), ('reach', 34, 56, 0), ('gather', 37, 56, 0), ('reach', 40, 55, 0),
               ('gather', 43, 56, 0), ('reach', 46, 55, 0), ('gather', 50, 57, 0), ('stand', 53, 59, 0), ('stand', 54, 61, 1), ('kick', 52, 61, 1),
@@ -630,8 +653,9 @@ def herd(art, p):
     big, small = (MARE, FOAL) if art else (SMALL, TINY)
     pose, x, foot, flip = P['ring'][p]
     run = (horse(small[pose], 'colt', x, foot, bool(flip)), foot if pose not in ('reach',) else foot + 1)
-    dam = (horse(big[DAM[p]], 'chestnut', *P['dam'], flip=True), P['dam'][1])
-    out = [(horse(big['stand'], 'bay', *P['mare']), P['mare'][1]), (horse(small['stand'], 'gold', *P['side']), P['side'][1])]
+    rows, (x, foot) = big[DAM[p]], P['dam']                # placed by her tail, so her body stays put as her head moves
+    dam = (horse(rows, 'chestnut', x + len(big['half'][0]) - len(rows[0]), foot, flip=True), foot)
+    out = [(horse(big['stand'], 'bay', *P['mare']), P['mare'][1]), (horse(small['side'], 'gold', *P['side'], flip=True), P['side'][1])]
     return out + sorted([run, dam], key=lambda q: q[1])
 
 
