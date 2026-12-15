@@ -19,7 +19,7 @@ The text pair for dark scenes and the helpers vn, ease, colours, whole and beat 
 Helpers to copy:
 - rib and mound: rounded folds and hanging points of rock, lit from below by a lamp that may move;
 - lake: a bed seen through clear water, each pixel's ray bent at the surface and followed down, lit by the same lamp;
-- TROUT: a slim trout in five hand-drawn headings, mirrored for the other three.
+- TROUT: a slim trout in five hand-drawn headings, mirrored for the other three, each with two bends of the tail.
 """
 import math
 import os
@@ -356,51 +356,60 @@ def boat(im, art, dx, swing):
 
 # ---- the trout
 
+# each heading twice, the tail straight and bent: t fork, b back, f fin, w side, e eye
 TROUT = {
-    'E': ["t...bbb...",
-          "ttbbbbbbb.",
-          ".twwwwwwew",
-          "t...www..."],
-    'SE': [".t.......",
-           "ttb......",
-           "..bbbd...",
-           "...wbbbb.",
-           "....wwwbe",
-           "......ww."],
-    'S': ["t.t.",
-          ".b..",
-          ".bb.",
-          ".wb.",
-          ".wbb",
-          ".wwb",
-          ".we.",
-          "..w."],
-    'NE': ["......bb.",
-           "....dbbbe",
-           "..bbbwww.",
-           ".tbwww...",
-           "tt.......",
-           ".t......."],
-    'N': [".w..",
-          ".ew.",
-          "bww.",
-          "bbw.",
-          ".bw.",
-          ".bb.",
-          "..b.",
-          ".t.t"],
+    'E': ([".....f.....", "t..bbbbbbb.", ".bbbbwwweww", "t....wwww..",
+           "..........."],
+          [".....f.....", "...bbbbbbb.", "t.bbbwwweww", ".b...wwww..",
+           "t.........."]),
+    'SE': ([".t......", "tb......", "..bb....", "..wbbf..",
+            "...wbbb.", "...wweb.", ".....ww.", ".......w"],
+           ["........", ".t......", "tbbb....", "..wbbf..",
+            "...wbbb.", "...wweb.", ".....ww.", ".......w"]),
+    'S': ([".t.t.", "..b..", "..b..", "..bw.",
+           "..bw.", ".bbw.", ".bfw.", ".bew.",
+           "..bw.", "..w.."],
+          ["t.t..", ".b...", "..b..", "..bw.",
+           "..bw.", ".bbw.", ".bfw.", ".bew.",
+           "..bw.", "..w.."]),
+    'NE': ([".......w", ".....bw.", "...bbew.", "..fbbww.",
+            "..bbww..", "..bb....", "tb......", ".t......"],
+           [".......w", ".....bw.", "...bbew.", "..fbbww.",
+            "..bbww..", "tbbb....", ".t......", "........"]),
+    'N': (["..w..", "..bw.", ".bew.", ".bfw.",
+           ".bbw.", "..bw.", "..bw.", "..b..",
+           "..b..", ".t.t."],
+          ["..w..", "..bw.", ".bew.", ".bfw.",
+           ".bbw.", "..bw.", "..bw.", "..b..",
+           "...b.", "..t.t"]),
 }
 SMALL_TROUT = {
-    'E': ["t..bb...",
-          "ttbbbbb.",
-          ".twwwwew",
-          "t......."],
-    'SE': [".t.....", "ttbb...", "..wbbb.", "...wwbe", "....ww."],
-    'S': ["t.t.", ".b..", ".bb.", ".wbb", ".wwb", ".ew.", "..w."],
-    'NE': ["....bb.", "..bbbbe", ".tbwww.", "ttww...", ".t....."],
-    'N': [".w..", ".we.", "bww.", "bbw.", ".bb.", "..b.", ".t.t"],
+    'E': (["....f....", "t..bbbbb.", ".bbbwweww", "t...www..",
+           "........."],
+          ["....f....", "...bbbbb.", "t.bbwweww", ".b..www..",
+           "t........"]),
+    'SE': ([".t.....", "tb.....", "..bbf..", "..wbbb.",
+            "..wweb.", "....ww.", "......w"],
+           [".......", ".t.....", "tbbbf..", "..wbbb.",
+            "..wweb.", "....ww.", "......w"]),
+    'S': ([".t.t.", "..b..", "..b..", "..bw.",
+           ".bbw.", ".bfw.", ".bew.", "..bw.",
+           "..w.."],
+          ["t.t..", ".b...", "..b..", "..bw.",
+           ".bbw.", ".bfw.", ".bew.", "..bw.",
+           "..w.."]),
+    'NE': (["......w", "....bw.", "..bbew.", ".fbbww.",
+            "..bb...", "tb.....", ".t....."],
+           ["......w", "....bw.", "..bbew.", ".fbbww.",
+            "tbbb...", ".t.....", "......."]),
+    'N': (["..w..", "..bw.", ".bew.", ".bfw.",
+           ".bbw.", "..bw.", "..b..", "..b..",
+           ".t.t."],
+          ["..w..", "..bw.", ".bew.", ".bfw.",
+           ".bbw.", "..bw.", "..b..", "...b.",
+           "..t.t"]),
 }
-FISH = {'t': 5.6, 'd': 4.0, 'b': 5.2, 'w': 9.0, 'e': 0.2}
+FISH = {'t': 5.2, 'b': 4.8, 'f': 4.0, 'w': 9.0, 'e': 0.0}
 RING = {True: dict(at=(37, 52), size=(21, 6.8), off=4), False: dict(at=(36, 54), size=(19, 5.4), off=3)}
 PLACES = (0.13, 0.40, 0.64, 0.86)     # along the ring, in turns; each trout goes to the place of the next but one
 RISER, TOUCH = 0, 10                  # which trout rises, and the pose at which it touches the surface
@@ -421,11 +430,11 @@ def fish_at(i, p, art):
     return x, y - up * R['off'] * 0.8, math.atan2((y1 - y0) * 1.1, x1 - x0) / (2 * math.pi) % 1, up
 
 
-def sprite_for(turn, art):
-    """The drawing for a heading: eight, of which three are mirrored."""
+def sprite_for(turn, bend, art):
+    """The drawing for a heading (eight, of which three are mirrored), its tail straight (0) or bent (1)."""
     k = int(round(turn * 8)) % 8
     name, flip = [('E', 0), ('SE', 0), ('S', 0), ('SE', 1), ('E', 1), ('NE', 1), ('N', 0), ('NE', 0)][k]
-    rows = (TROUT if art else SMALL_TROUT)[name]
+    rows = (TROUT if art else SMALL_TROUT)[name][bend]
     return [r[::-1] for r in rows] if flip else rows
 
 
@@ -459,9 +468,9 @@ def frame_at(p, art):
     under = poly([(x - 5, y + 10.2), (x + 2, y + 8.2), (x + L - 4, y + 6.4), (x + L - 3, y + 7.6), (x + L - 9, y + 10.8), (x + 1, y + 12.6)])
     w = np.where(under, w - 1.5, w)
     lx = B['lantern'][0] + 2 + dx
-    fish = [fish_at(i, p, art) for i in range(4)]
-    for fx, fy, turn, up in fish:
-        for cx, cy, ch in cells(sprite_for(turn, art), fx + 0.12 * (fx - lx), fy + R['off'] * (1 + 0.9 * up)):
+    fish = [fish_at(i, p, art) + (((p + i) // 4) % 2,) for i in range(4)]
+    for fx, fy, turn, up, bend in fish:
+        for cx, cy, ch in cells(sprite_for(turn, bend, art), fx + 0.12 * (fx - lx), fy + R['off'] * (1 + 0.9 * up)):
             w[cy, cx] -= 2.4
     # the surface: a pale edge along the far shore, the lantern's broken reflection, thin ripples by the hull
     shore = wet & ~np.roll(wet, 1, 0)
@@ -489,9 +498,9 @@ def frame_at(p, art):
     im[wet] = colours('tn_lake_bed', whole(np.clip(w, 0.4, 9.4), 1))[wet]
     on = wet & stone & (glint == 0)
     im[on] = colours('tn_lake_pebble', whole(np.clip(w, 0.4, 9.4), 1))[on]
-    for fx, fy, turn, up in sorted(fish, key=lambda f: f[1]):
-        for cx, cy, ch in cells(sprite_for(turn, art), fx, fy):
-            im[cy, cx] = colours('tn_lake_trout', np.array(FISH[ch]))
+    for fx, fy, turn, up, bend in sorted(fish, key=lambda f: f[1]):
+        for cx, cy, ch in cells(sprite_for(turn, bend, art), fx, fy):
+            im[cy, cx] = colours('tn_lake_trout' if ch != 'e' else 'tn_lake_bed', np.array(FISH[ch]))
     boat(im, art, dx, int(round(sw)))
     return im
 
