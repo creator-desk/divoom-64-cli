@@ -5,7 +5,7 @@
 BIN := pixoo
 CARGO := cargo
 
-.PHONY: all build release test lint fmt fmt-check clean install deps smoke verify dev soundtracks designs-venv
+.PHONY: all build release test lint fmt fmt-check clean install deps smoke verify dev soundtracks place-order designs-venv
 
 all: verify
 
@@ -61,12 +61,14 @@ verify: fmt-check lint test smoke
 # The playlists' soundtracks: arrange them from designs/arrangements.json,
 # set their gains in Chromium (Playwright, as site/TUNES.md says), then
 # check the file is what the arrangements make.
-PLAYWRIGHT_MODULES ?= /tmp/pw/node_modules
+PLAYWRIGHT_MODULES ?= $(HOME)/.local/share/pixoo-dev/pw/node_modules
 # A place's art versions, ordered so each is nearest the next in colour, for
 # its playlist's `designs` in designs/playlists.json.
 place-order:
-	@test -n "$(PLACE)" || { echo "make place-order PLACE=<collection>" >&2; exit 2; }
-	@PLACE=$(PLACE) $(CARGO) test --quiet --test design_playlists place_order -- --ignored --nocapture 2>&1 | grep -v '^running\|^test \|^$$\|test result'
+	@test -n '$(PLACE)' || { echo "make place-order PLACE=<collection>, such as alaska" >&2; exit 2; }
+	@out=$$(PLACE='$(PLACE)' $(CARGO) test --quiet --test design_playlists -- --ignored --nocapture --exact place_order) \
+		|| { printf '%s\n' "$$out" >&2; exit 1; }; \
+		printf '%s\n' "$$out" | grep '^\['
 
 soundtracks:
 	$(CARGO) run --quiet -- tune arrange

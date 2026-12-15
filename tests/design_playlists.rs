@@ -395,10 +395,19 @@ fn place_order() {
         .filter(|d| d["collection"] == place.as_str())
         .filter_map(|d| d["art"]["template"].as_str().map(str::to_string))
         .collect();
-    assert!(
-        names.len() > 1,
-        "{place}: fewer than two drawn designs with an art version"
-    );
+    if names.len() < 2 {
+        let doc = read("designs/catalogue.json");
+        let known: BTreeSet<&str> = doc["designs"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter_map(|d| d["collection"].as_str())
+            .collect();
+        panic!(
+            "{place}: fewer than two designs with an art version in that collection; collections: {}",
+            known.into_iter().collect::<Vec<_>>().join(", ")
+        );
+    }
     let looks: Vec<[f64; 3]> = names
         .iter()
         .map(|n| average(&root().join("designs").join(&gifs[n])))
