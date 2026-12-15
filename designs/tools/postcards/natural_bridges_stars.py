@@ -1,16 +1,17 @@
 """natural-bridges-stars: Canyon Stars, a design of the Utah series.
 
-The picture. Late winter, moonless, some hours before dawn, on the rim of a sandstone canyon. A great old juniper, half dead and half alive,
-twists up out of the ledge: a thick spiralling trunk of weathered wood, silver along the side that faces the stars and
-blue-violet in its own shade, dense clumps of foliage on one side, bare crooked limbs on the other. Behind it the Milky
-Way pours down the sky from the upper left, teal and silver, with a rose glow only round its core, low over the canyon.
-A great horned owl sits on the longest bare limb, a dark shape against the brightest stars. Below, the far rim breaks
-down in ledges into a deep blue gulf with a thread of water at the bottom. The stars are the only light.
+The picture. Late winter, moonless, some hours before dawn, on the rim of a sandstone canyon. A great old juniper, half
+dead and half alive, twists up out of the ledge: a thick spiralling trunk of weathered wood, silver along the side that
+faces the stars and blue-violet in its own shade, dense clumps of foliage on one side, bare crooked limbs on the other.
+Behind it the Milky Way crosses the sky from the upper left and goes down beyond the trunk into the haze: one broad
+band, teal and silver, with ragged edges, a few soft star clouds, a dark dust lane and a little broken rose low down. A
+great horned owl sits on the longest bare limb, slate-plum against the stars. Below, the far rim breaks down in ledges
+into a deep blue gulf with a thread of water at the bottom. The stars are the only light.
 
-Something alive. The owl turns its head to one side, then toward us, its two eyes dim amber, then back out over the
-canyon, and lifts its wings a little to settle. At another moment one slow meteor crosses an empty part of the sky. A
-few of the brighter stars swell and fade, each at its own time, once a loop; a thin mist slides along the gulf; a breath
-of air passes through the foliage.
+Something alive. The owl looks toward us for most of the loop, its two eyes dim amber; it turns out over the canyon,
+lifts its wings a little to settle, turns its head aside, and looks toward us again. Later one slow meteor crosses an
+empty part of the sky. A few of the brighter stars swell and fade, each at its own time, once a loop; a thin mist slides
+along the gulf; a breath of air passes through the foliage.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the owl looking toward us, the air still.
@@ -127,8 +128,8 @@ def sky_stops(art):
 
 
 # the Milky Way's spine from the top edge down to the canyon: (column, row, half-width, how much it glows rose, how bright)
-SPINE = {True: [(9, -6, 5.5, 0, .62), (16, 6, 6.5, 0, .70), (24, 18, 8.0, .2, .86), (31, 29, 10.0, .85, 1.12), (39, 40, 10.5, .9, 1.1),
-                (48, 54, 8, .3, 1)],
+SPINE = {True: [(-14, -12, 8.0, 0, 1), (4, 5, 8.2, 0, 1), (18, 16, 8.4, .1, 1), (31, 27, 9.6, .5, 1), (44, 36, 11, .85, 1),
+                (56, 45, 11, .3, 1), (72, 57, 11, 0, 1)],
          False: [(-18, 9, 5.5, 0, .66), (-4, 16.5, 6.0, 0, .72), (9, 24.5, 6.6, .1, .82), (23, 32, 7.4, .45, 1.0),
                  (38, 39.5, 8.6, .95, 1.15), (54, 47.5, 8, .7, 1.05), (70, 56, 6, .2, 1)]}
 
@@ -154,9 +155,44 @@ def calm(art):
     return np.clip(1 - np.hypot(dx, dy * 1.1) / 4.6, 0, 1)
 
 
+# the art's star clouds, each (how far along the band, how far off its middle, length, breadth, strength): three large ones
+# of unlike size, none behind the owl, and small ones that break away from its edges
+CLOUDS = [(24, 3.0, 4.0, 3.2, .18), (40, -1.5, 6.0, 4.0, .26), (79, 0.5, 9.0, 5.0, .24),
+          (38, 11.0, 3.4, 1.5, .20), (53, -11.5, 4.0, 1.5, .20), (66, 11.5, 4.0, 1.6, .20),
+          (84, -11, 3.2, 1.5, .18)]
+
+
+RAGGED = 57                                    # the shape of the band's torn edges
+
+
+def river():
+    """The art's Milky Way: one band of nearly even width across the whole sky. (how bright, how rose.)"""
+    s, t, w, rose, _ = along(True)
+    ragged = 5.0 * (vn(s, t, 5.0, RAGGED) - .5) + 3.4 * (vn(XX, YY, 2.4, 44) - .5)
+    far = np.maximum(np.abs(t) + ragged, 0)
+    body = np.exp(-(far / w) ** 2.4 * 1.35)
+    core = np.exp(-(far / (w * .62)) ** 2)
+    mottle = .5 * vn(s * .8, t * 1.2, 4.4, 45) + .5 * vn(XX, YY, 2.0, 46)
+    v = body * (.20 + .20 * mottle) + core * (.04 + .34 * mottle)
+    for at, off, ln, wide, much in CLOUDS:
+        v = v + much * np.exp(-((s - at) / ln) ** 2 - ((t - off) / wide) ** 2) * (.2 + 1.5 * mottle)
+    # the dust lane: wandering, of uneven width, with two spurs
+    mid = .6 + 4.6 * (vn(s, 0, 13.0, 31) - .5) + 2.8 * (vn(s, 0, 4.0, 32) - .5)
+    half = .9 + 1.3 * vn(s, 5, 5.0, 33)
+    lane = np.clip(1.4 - np.abs(t - mid) / half, 0, 1)
+    for at, lean in ((30, -.6), (66, .55)):
+        on = s - at
+        lane = np.maximum(lane, .7 * np.clip(1.3 - np.abs(t - mid - lean * on), 0, 1) * ((on > 0) & (on < 11)))
+    v = v * (1 - .72 * lane * (.7 + .3 * vn(s, 9, 3.0, 48)))
+    patches = np.clip((vn(s, t, 4.6, 47) - .30) * 2.4, 0, 1)
+    return np.clip(v, 0, .80), np.clip(rose * patches, 0, 1)
+
+
 def galaxy(art):
     """How bright the Milky Way is at every pixel, 0..1, and how rose: bright broken clouds of stars along a core that
     swells low down, and a dark rift that wanders along it and forks."""
+    if art:
+        return river()
     s, t, w, rose, gain = along(art)
     w = w * (0.82 + 0.40 * vn(s, np.sign(t) * 9, 7.0, 23))
     body = np.exp(-(np.abs(t) / w) ** 2.2 * 1.5)
@@ -167,15 +203,18 @@ def galaxy(art):
     half = 0.5 + 1.9 * vn(s, 5, 6.0, 33)
     lane = np.clip(1.5 - np.abs(t - mid) / half, 0, 1)
     fork = np.clip(1.2 - np.abs(t - mid + 0.40 * ((s - 4) % 24)) / 1.1, 0, 1) * (((s - 4) % 24) < 11)
-    v = v * (1 - (0.66 if art else 0.42) * lane) * (1 - 0.4 * fork)
+    v = v * (1 - 0.42 * lane) * (1 - 0.4 * fork)
     return np.clip(v * gain, 0, 1) * (1 - 0.95 * calm(art)), np.clip(rose * np.exp(-(t / (w * 0.75)) ** 2) * 1.15, 0, 1)
 
 
 # stars that swell and fade: (column, row, the middle of it in poses)
-TWINKLE = {True: [(5, 20, 4), (11, 30, 24), (31, 5, 13), (3, 36, 15), (37, 13, 28), (17, 39, 9)],
+TWINKLE = {True: [(5, 25, 4), (24, 41, 24), (31, 5, 13), (8, 41, 15), (37, 13, 28), (16, 40, 9)],
            False: [(3, 33, 5), (12, 42, 25), (60, 5, 12), (5, 5, 20), (25, 45, 15), (57, 11, 28)]}
-METEOR = {True: ((15, 21), (1, 31)), False: ((15, 37), (2, 45))}
-FALL = (16, 25)                                # poses: while the owl rests
+METEOR = {True: ((14, 28), (1, 37)), False: ((15, 37), (2, 45))}
+FALL = (23, 32)                                # poses: while the owl sits still, looking toward us
+
+
+STARS = {True: 19, False: 12}                   # where the still stars fall
 
 
 def sky(art):
@@ -188,7 +227,7 @@ def sky(art):
     pink = np.round(rose * 4)[..., None] / 4
     river = tones('ut_stars', 0.4 + 11.2 * lv) * (1 - pink) + tones('ut_core', 0.4 + 11.2 * lv) * pink
     im = im + (river - im) * a
-    rnd = np.random.RandomState(12)
+    rnd = np.random.RandomState(STARS[art])
     quiet = calm(art)
     (mx0, my0), (mx1, my1) = METEOR[art]
     way = pk.line(mx0, my0, mx1, my1)
@@ -447,70 +486,70 @@ def tree(im, art, p):
 
 # ---- the owl
 
-# b body, w the bars of its plumage, r the starlit rim, d the disc of its face, e eye, k bill, v throat, t tail. The last
-# three rows are the feet on the limb and the tail below it.
+# b body, s its shaded underside, w the edges of the folded wings, r the starlit rim, d the disc of its face, o the disc's
+# edge, e eye, k bill, t tail. The tenth row is the feet on the limb, the last two the tail below it.
 OWL = {
     'toward': ['..b...b...',
-               '..bbbbbr..',
-               '.bddbddbr.',
-               '.bedkdebr.',
-               '.bddkddbr.',
-               '.bbbvbbbr.',
-               '.bwbbbwbr.',
-               '.bbwbwbbr.',
-               '..bbbbbr..',
-               '...bbbb...',
+               '..bbbbb...',
+               '.bddbddb..',
+               '.bedkdeb..',
+               '.bddkddb..',
+               '.brbobbb..',
+               '.brwbbwb..',
+               '.bbwbwbs..',
+               '..bbbbs...',
+               '...sss....',
                '....tt....',
                '....tt....'],
     'away': ['..b...b...',
-             '..bbbbbr..',
-             '.bbbbbbbr.',
-             '.bbbbbbbr.',
-             '.bbbbbbbr.',
-             '.bbbbwbbr.',
-             '.bbwbbbbr.',
-             '.bbbwbbbr.',
-             '..bbbbbr..',
-             '...bbbb...',
+             '..bbbbb...',
+             '.brrbbbb..',
+             '.brbbbbb..',
+             '..bbbbb...',
+             '.brbbbwb..',
+             'brwbbbwbs.',
+             'bbbwbwbbs.',
+             '.bbbwbbs..',
+             '..sssss...',
              '....tt....',
              '....tt....'],
-    # the head in profile, its bill to the left
+    # the head in profile, its bill to the left, the back sloping to the tail
     'side': ['....b.b...',
-             '..bbbbbr..',
-             '..dbbbbr..',
-             '.kbdbbbr..',
-             '..bbbbbr..',
-             '..vbbbbbr.',
-             '..bbbwbbr.',
-             '..bwbbbbr.',
-             '..bbbwbr..',
              '...bbbb...',
-             '....tt....',
-             '....tt....'],
-    # the wings lifted off the body: a little, then more
+             '..obrrbb..',
+             '.kobbbbb..',
+             '.k.obbb...',
+             '..bbbrrb..',
+             '..bbbbbwb.',
+             '..bbwbbwb.',
+             '..sbbwbwb.',
+             '...ssssbb.',
+             '....s..tt.',
+             '.......tt.'],
+    # the wings eased off the body, and settled again
     'lift': ['..b...b...',
-             '..bbbbbr..',
-             '.bbbbbbbr.',
-             '.bbbbbbbr.',
-             'bbbbbbbbbr',
-             'bbbbbwbbbr',
-             'bbwbbbbbbr',
-             'bbbbwbbwbr',
-             '.bwbbbbbr.',
-             '.b.bbb.b..',
+             '..bbbbb...',
+             '.brrbbbb..',
+             '.brbbbbb..',
+             '..bbbbb...',
+             'bbrbbbwbb.',
+             'brwbbbwbbs',
+             'bbbwbwbbbs',
+             'b.bbwbbs.s',
+             '..sssss...',
              '....tt....',
              '....tt....'],
 }
-OWL_INK = {'b': '#0B0A26', 'w': '#26265C', 'r': '#4C72B4', 'd': '#30306A', 'e': '#DE9838', 'k': '#05040E', 'v': '#6468A4',
-           't': '#15143A'}
+OWL_INK = {'b': '#2C2648', 's': '#1A1634', 'w': '#544C7C', 'r': '#62659E', 'd': '#423A66', 'o': '#7A70A4', 'e': '#E8A23C',
+           'k': '#120E26', 't': '#1E1A3A'}
 OWL_AT = {True: (26, 25), False: (35, 31)}
 
 
 def owl_pose(p):
-    """Toward us at the loop's join; then out over the canyon, a lift of the wings, a long rest; aside, and toward us."""
-    if p < 8 or p >= 28:
+    """Toward us for most of the loop and at its join; then out over the canyon, a lift of the wings, aside, and back."""
+    if p < 9 or p >= 22:
         return 'toward'
-    return 'side' if p >= 25 else 'lift' if 11 <= p < 15 else 'away'
+    return 'side' if p >= 18 else 'lift' if 12 <= p < 15 else 'away'
 
 
 def owl(im, art, p):
