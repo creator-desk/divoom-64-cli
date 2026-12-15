@@ -1,17 +1,15 @@
 """black-canyon: Black Canyon, a design of the Colorado series.
 
-The picture. A clear late-winter afternoon on the rim of the Black Canyon of the Gunnison. We stand on the south
-rim's overlook, a snowy ledge of dark rock in the lower left, a gnarled juniper clinging to it, and look across and
-down into the gorge at an angle. Across it, broadside, rises the far wall: sheer, near-black schist and gneiss,
-broad buttresses of unlike width lit on their sunward sides with dark gullies between, streaked with pale pink
-pegmatite in irregular slanting bands of unlike width, bending, broken in places and forking. The sun catches the
-wall's upper half and leaves the depths in deep violet shadow along a ragged line. Snow lies along the far rim's
-edge and in short thick patches on a few ledges. Far below, at the wall's foot, the Gunnison River winds as a thin
-dark green thread flecked with white rapids, widening as it comes toward us across the lower right, where the near
-wall falls away from our ledge in deep shadow. To the left the canyon bends away upstream, the far wall paling into
-blue haze and the river winding up behind the juniper. Above the far rim a strip of snowy plateau and a low far
-range glow with pink alpenglow under the deep blue sky of high altitude. A peregrine falcon, small and whole,
-circles high over the canyon. No people, no signs, no railing, no lettering.
+The picture. A clear late-winter afternoon on the rim of the Black Canyon of the Gunnison. We stand on the snowy
+south rim at the left, at an overlook where a gnarled juniper leans out over the gulf, and look down into the slot of
+the gorge. The sky and the far rim take the top third: deep high-altitude blue, a low far range and a strip of snowy
+plateau glowing with pink alpenglow. Below the far rim two walls of near-black schist close into a narrow V: the far
+wall across, a low sun lighting only a band along its top where the tips of its buttresses catch the light, its face
+falling below that into violet shadow, bluer and blacker toward the bottom; and the near wall, dropping steeply from
+our rim in shadow, the juniper dark against it. Thin pale pink pegmatite veins zigzag diagonally across the dark rock,
+broken where gullies cut. At the very bottom of the V, deep below, the Gunnison is a thin jade thread with a few
+white rapids, coming round a bend from behind a spur. A peregrine falcon, small and whole, circles high over the
+canyon. No people, no signs, no railing, no lettering.
 
 Something alive. The peregrine circles high, folds its wings and stoops, a tucked teardrop, steeply down past the
 lit wall; deep in the gorge it swoops out level and climbs back in a long arc to its circling. The rapids sparkle
@@ -31,7 +29,7 @@ copied from maroon_bells_snow.py):
     co_black_schist     the canyon's schist and gneiss: near-black violet, slate violet, a warm lit mauve-grey
     co_black_pegmatite  the pegmatite veins: dusky rose, pale pink, a pinkish white
     co_black_river      the Gunnison: near-black green-blue, dark bottle green, jade, white water
-    co_black_juniper    the rim's juniper and pinyon: near-black olive, dark sage, a lit dusty green
+    co_black_juniper    the rim's juniper: near-black olive, dark sage, a lit dusty green
     co_black_falcon     the peregrine: dark slate head, blue-slate back, barred grey, a pale cream front
 
 The world is drawn once in a frame of its own (art-space, `world_at`, `ledge_at`, `tree_at`) and sampled through
@@ -39,10 +37,10 @@ each version's placement (PLACE), so the face's smaller canyon keeps the same ba
 colours, in the first light and in the warm light; a pose mixes them by how warm the light has grown, most at the
 rim.
 
-The face. The clock and the date sit on the still deep-blue sky in the series' warm white and pink pair. The far rim
-and the low far range lie still below row 26 at x 10-54; every change eases to nothing at x 10-54 above row 28
-(calm_zone). The face leaves out the nearest rows of the ledge, so its canyon is as deep as the art version's. The
-falcon circles in the right side column above the rim and stoops down it into the canyon.
+The face. The clock and the date sit on the still deep-blue sky in the series' warm white and pink pair. The far range
+and the plateau lie still below row 26 at x 10-54 (`ceiling`); every change eases to nothing at x 10-54 above row 28
+(calm_zone). The face shows the slot a little smaller, its far rim at row 30. The falcon circles in the right side
+column above the rim and stoops down it into the canyon.
 """
 import math
 import os
@@ -97,7 +95,7 @@ pk.register_ramps({
     # the Gunnison: near-black green-blue, dark bottle green, jade, white water
     'co_black_river': pk.make_ramp(['#03100F', '#062020', '#0A302C', '#10443A', '#1A5A4A', '#2C745E',
                                     '#4E9480', '#9CCCBC', '#EEFAF4']),
-    # juniper and pinyon: near-black olive, dark sage, a lit dusty green
+    # the juniper: near-black olive, dark sage, a lit dusty green
     'co_black_juniper': pk.make_ramp(['#070D0A', '#0E1A14', '#18281C', '#243826', '#344A30', '#4A5E3C',
                                       '#64744C']),
     # the peregrine: dark slate head, blue-slate back, barred grey, a pale cream front
@@ -181,8 +179,8 @@ def env(p, span):
 # ---- placement: art-space (xa, ya) = (LOOK + (x - CX) / S, BASE - (BOTTOM - y) / S)
 
 # (scale, art-space column at the panel's middle, art-space row at the panel's bottom edge): the face shows the
-# canyon a little smaller, its rim at row 28 under the clock, and leaves out the nearest rows of the ledge
-PLACE = {True: (1.0, 32.0, 64.0), False: (0.78, 29.0, 60.0)}
+# slot a little smaller, its far rim under the clock at row 30
+PLACE = {True: (1.0, 32.0, 64.0), False: (0.8, 30.0, 64.0)}
 CX, BOTTOM = 32.0, 64.0
 
 
@@ -196,14 +194,24 @@ def to_screen(art, xa, ya):
     return CX + (xa - look) * s, BOTTOM - (base - ya) * s
 
 
+def ceiling(art, xa):
+    """On the face, the highest art-space row a still shape may reach at a column: row 26 under the clock and the
+    date, nothing in the side columns. In the art version, nothing."""
+    if art:
+        return -99.0
+    x, _ = to_screen(art, xa, 0)
+    inside = 1 - smoothstep((max(9.0 - x, x - 55.0)) / 3.0)
+    return -99.0 + (to_art(art, x, 26.5)[1] + 99.0) * inside
+
+
 # ---- sky
 
 def sky_stops(art):
     """Top to bottom: deep high-altitude blue overhead, saturated cobalt, paling to a clear blue low over the far
     range."""
     if art:
-        return [(0, R('co_sky', 1.6)), (4, R('co_sky', 2.4)), (8, R('co_sky', 3.4)), (11, R('co_sky', 4.4)),
-                (14, R('co_sky', 4.8))]
+        return [(0, R('co_sky', 1.9)), (6, R('co_sky', 2.6)), (11, R('co_sky', 3.4)), (15, R('co_sky', 4.3)),
+                (19, R('co_sky', 4.8))]
     return [(0, R('co_sky', 1.8)), (10, R('co_sky', 2.5)), (20, R('co_sky', 3.1)), (25, R('co_sky', 3.7)),
             (28, R('co_sky', 4.4)), (31, R('co_sky', 4.8))]
 
@@ -218,102 +226,118 @@ def sky_colour(art, y):
     return st[-1][1]
 
 
-# ---- the world in art-space
+# ---- the world in art-space: the sky and the far rim take the top third; below it the slot of the gorge, the far
+# wall across on the right and the near wall falling from our rim on the left, meeting at the river far below
 
-def far_range(xa):
+def far_range(xa, art):
     """The low far range beyond the far rim: soft rounded snowy ridges, highest at the right."""
-    return (10.6 - 1.6 * math.exp(-((xa - 46) / 9.0) ** 2) - 2.2 * math.exp(-((xa - 66) / 8.0) ** 2)
-            - 1.0 * math.exp(-((xa - 18) / 7.0) ** 2) + 0.5 * (vn(xa, 0, 3.0, 5) - 0.5))
+    top = (15.6 - 1.8 * math.exp(-((xa - 46) / 9.0) ** 2) - 2.6 * math.exp(-((xa - 68) / 8.0) ** 2)
+           - 1.2 * math.exp(-((xa - 16) / 7.0) ** 2) + 0.5 * (vn(xa, 0, 3.0, 5) - 0.5))
+    return max(top, ceiling(art, xa))
 
 
-def plateau_top(xa):
-    return 12.2 + 0.5 * (vn(xa, 0, 4.0, 7) - 0.5)
+def plateau_top(xa, art):
+    return max(17.6 + 0.5 * (vn(xa, 0, 4.0, 7) - 0.5), ceiling(art, xa) + 0.3)
 
 
 def rim(xa):
     """The far rim's edge: a level plateau, broken by two shallow notches where gullies cut back into it."""
-    r = 14.2 + 0.6 * (vn(xa, 0, 5.0, 11) - 0.5)
-    for c, d, w in ((31.0, 1.3, 2.4), (55.5, 1.0, 2.0)):
+    r = 20.6 + 0.6 * (vn(xa, 0, 5.0, 11) - 0.5)
+    for c, d, w in ((38.0, 1.2, 2.4), (58.5, 1.0, 2.0)):
         r += d * max(0.0, 1 - abs(xa - c) / w)
-    if xa < 18:                                      # the rim upstream, farther off
-        r += 0.6 * smoothstep((18 - xa) / 12)
     return r
 
 
-def foot(xa):
-    """The far wall's foot, where the river runs: winding, nearer and lower toward the right."""
-    return 45.0 + 0.27 * (xa - 18) + 2.0 * math.sin((xa - 14) / 6.5) + 0.4 * (vn(xa, 0, 3.0, 13) - 0.5)
+# our side's edge, top to bottom: (column, row). Left of it is our snowy rim, ending in the overlook where the
+# juniper stands; right of it the near wall drops into the slot.
+NEAR = [(13.0, 21.0), (11.0, 25.0), (8.5, 30.0), (6.5, 35.0), (6.0, 40.0), (7.5, 45.0), (10.5, 50.0), (14.0, 55.0),
+        (17.5, 60.0), (20.0, 64.0), (21.0, 70.0)]
 
 
-def river_width(xa):
-    return 1.0 + 1.3 * smoothstep((xa - 18) / 50)
+def near_x(ya):
+    """Our rim's edge at a row, a little ragged."""
+    for (x0, y0), (x1, y1) in zip(NEAR, NEAR[1:]):
+        if y0 <= ya <= y1:
+            x = x0 + (x1 - x0) * (ya - y0) / (y1 - y0)
+            break
+    else:
+        x = NEAR[0][0] if ya < NEAR[0][1] else NEAR[-1][0]
+    return x + 0.7 * (vn(ya, 0, 2.2, 15) - 0.5)
 
 
-def lip(xa):
-    """Our ledge's lip: high on the left, falling to the bottom edge to the right, in lumpy drifts."""
-    return 45.0 + 0.50 * xa + 0.8 * math.sin(xa / 4.1 + 1.0) + 0.5 * (vn(xa, 0, 3.0, 17) - 0.5)
+def river_x(ya):
+    """The river's middle at a row: from where it comes round a bend high in the slot, down toward us, winding."""
+    t = ya - 27.0
+    return 15.5 + 0.6 * t + 2.6 * math.sin(t / 4.2) * smoothstep(t / 6) + 0.3 * (vn(ya, 0, 3.0, 13) - 0.5)
 
 
-# hand-placed pegmatite bands across the far wall: (xa, ya, half-width) points along each
-BANDS = [
-    [(17, 41.0, 0.6), (22, 35.0, 1.0), (27, 30.5, 1.7), (32, 27.5, 1.3), (37, 22.0, 1.0), (41, 17.5, 0.6)],
-    [(33, 47.0, 0.5), (38, 41.0, 1.1), (43, 37.5, 1.9), (48, 34.5, 1.5), (51, 29.0, 1.0), (54, 24.5, 0.8),
-     (56, 19.0, 0.5)],
-    [(44, 37.0, 0.9), (49, 38.5, 0.7), (55, 37.5, 0.6), (61, 34.0, 0.4)],            # a branch off the last
-    [(53, 50.0, 0.5), (57, 45.0, 0.9), (62, 41.5, 1.4), (66, 35.0, 1.0), (71, 30.0, 0.7)],
-    [(22, 23.5, 0.4), (26, 21.5, 0.7), (30, 23.0, 0.4)],
-    [(59, 27.0, 0.4), (62, 24.5, 0.8), (66, 25.5, 0.5)],
-]
-# short thick snow on a few ledges of the far wall: (xa, ya, length)
-LEDGES = [(35.5, 26.0, 4), (57.0, 21.5, 5), (24.0, 31.0, 3), (63.0, 32.0, 4)]
+RIVER_FROM = 37.0      # above this row a spur of the near wall hides the river round its bend
 
 
-def _band_segments():
+def river_width(ya):
+    return 0.6 + 0.9 * smoothstep((ya - 27.0) / 37.0)
+
+
+def _veins():
+    """The pegmatite veins: long, thin, zigzag polylines running diagonally across the walls, each a run of short
+    segments that turn by unlike angles, of unlike length; (points, half-width, seed)."""
+    rnd = random.Random(1717)
+    starts = [(30, 22), (44, 21), (58, 23), (66, 30), (22, 31), (36, 36), (50, 40), (62, 46), (14, 36), (11, 46),
+              (26, 47), (46, 54)]
     out = []
-    for b, pts in enumerate(BANDS):
-        s = 0.0
-        for (x0, y0, w0), (x1, y1, w1) in zip(pts, pts[1:]):
-            ln = math.hypot(x1 - x0, y1 - y0)
-            out.append((x0, y0, w0, x1, y1, w1, ln, s, b))
-            s += ln
+    for k, (x, y) in enumerate(starts):
+        pts = [(float(x), float(y))]
+        heading = rnd.choice((1, -1)) * rnd.uniform(0.6, 1.0)          # mostly diagonal, down to either side
+        for _ in range(rnd.randint(4, 7)):
+            ln = rnd.uniform(3.0, 8.0)
+            turn = rnd.uniform(0.45, 1.0) * (1 if len(pts) % 2 else -1)
+            ang = math.atan2(1.0, heading) + turn * 0.6
+            x += ln * math.cos(ang)
+            y += ln * math.sin(ang) * 0.8
+            pts.append((x, y))
+        out.append((pts, rnd.uniform(0.32, 0.5), k))
     return out
 
 
-SEGS = _band_segments()
+VEINS = _veins()
+SEGS = []
+for _pts, _w, _k in VEINS:
+    _s = 0.0
+    for (_x0, _y0), (_x1, _y1) in zip(_pts, _pts[1:]):
+        _ln = math.hypot(_x1 - _x0, _y1 - _y0)
+        SEGS.append((_x0, _y0, _x1, _y1, _ln, _s, _w, _k))
+        _s += _ln
 
 
 def pegmatite(xa, ya):
-    """How much of a pegmatite band covers a point, 0..1: each band a broken stroke of varying width."""
+    """How much of a pegmatite vein covers a point, 0..1: thin strokes, broken in places."""
     best = 0.0
-    for x0, y0, w0, x1, y1, w1, ln, s0, b in SEGS:
-        if not (min(x0, x1) - 3 <= xa <= max(x0, x1) + 3 and min(y0, y1) - 3 <= ya <= max(y0, y1) + 3):
+    for x0, y0, x1, y1, ln, s0, w, k in SEGS:
+        if not (min(x0, x1) - 2 <= xa <= max(x0, x1) + 2 and min(y0, y1) - 2 <= ya <= max(y0, y1) + 2):
             continue
         dx, dy = x1 - x0, y1 - y0
         t = max(0.0, min(1.0, ((xa - x0) * dx + (ya - y0) * dy) / (ln * ln)))
         d = math.hypot(xa - (x0 + dx * t), ya - (y0 + dy * t))
         s = s0 + t * ln
-        w = (w0 + (w1 - w0) * t) * (0.7 + 0.6 * vn(s, b, 2.5, 41 + b))
-        on = smoothstep((vn(s, b, 3.2, 51 + b) - 0.28) / 0.08)         # broken in places
-        best = max(best, on * smoothstep((w - d) / 0.45 + 0.5))
+        on = smoothstep((vn(s, k, 3.0, 51 + k) - 0.3) / 0.08)
+        best = max(best, on * smoothstep((w - d) / 0.3 + 0.5))
     return best
 
 
 # the far wall's buttresses: (column at the rim, lean a row, reach of the lit face to the left, of the shaded face to
-# the right, the row it starts at). Unequal widths and leans, some starting below the rim, so they never read as
-# folds of a curtain.
-BUTTRESSES = [(-6.0, 0.20, 5.0, 3.0, 15), (4.0, 0.16, 6.0, 2.5, 22), (14.0, 0.22, 4.5, 3.5, 18),
-              (22.5, 0.10, 6.5, 2.5, 16), (30.0, 0.26, 4.0, 3.0, 26), (37.5, 0.12, 7.0, 3.0, 19),
-              (46.0, 0.20, 5.0, 2.0, 24), (52.5, 0.08, 6.5, 3.5, 15), (61.5, 0.18, 7.5, 2.5, 21),
-              (70.0, 0.12, 5.0, 3.0, 17), (78.0, 0.20, 6.0, 3.0, 25)]
+# the right, the row it starts at). Unequal widths and leans, each growing out of the plain face below the rim at its
+# own row.
+BUTTRESSES = [(14.0, 0.22, 4.5, 3.5, 24), (22.5, 0.30, 6.5, 2.5, 26), (30.0, 0.36, 4.0, 3.0, 31),
+              (37.5, 0.30, 7.0, 3.0, 25), (46.0, 0.34, 5.0, 2.0, 29), (52.5, 0.26, 6.5, 3.5, 23),
+              (61.5, 0.32, 7.5, 2.5, 28), (70.0, 0.26, 5.0, 3.0, 24), (78.0, 0.30, 6.0, 3.0, 30)]
 
 
-def relief(xa, ya):
-    """How much a point of the far wall faces the sun, 0..1: on the lit (left) face of a buttress, its crest, its
-    shaded right face, or a dark gully between two. Each buttress grows out of the plain face below the rim from its
-    own row."""
+def relief(xa, ya, kinds=BUTTRESSES):
+    """How much a point of a wall faces the sun, 0..1: on the lit (left) face of a buttress, its crest, its shaded
+    right face, or a dark gully between two."""
     best, lit, grow = 0.0, 0.05, 0.0
-    for k, (c0, lean, wl, wr, start) in enumerate(BUTTRESSES):
-        c = c0 + lean * (ya - 14) + 1.4 * (vn(ya, k, 5.0, 300 + k) - 0.5)
+    for k, (c0, lean, wl, wr, start) in enumerate(kinds):
+        c = c0 + lean * (ya - 20) + 1.4 * (vn(ya, k, 5.0, 300 + k) - 0.5)
         if xa <= c:
             h = 1 - (c - xa) / wl
             face = 0.62 + 0.25 * (c - xa) / wl if c - xa > 0.7 else 1.0
@@ -327,17 +351,20 @@ def relief(xa, ya):
     return max(0.0, min(1.0, lit + 0.12 * (vn(xa, ya, 2.0, 63) - 0.5)))
 
 
-def shadow_line(xa):
-    return min(44.0 + 0.12 * (xa - 20), foot(xa) - 7.0) + 3.0 * (vn(xa, 0, 5.0, 71) - 0.5)
+# the near wall's ribs, seen steeply from above and leaning back toward our rim
+NEAR_RIBS = [(4.0, 0.30, 3.0, 2.0, 22), (9.0, 0.34, 2.5, 2.5, 28), (14.0, 0.38, 3.5, 2.0, 24),
+             (19.0, 0.40, 2.5, 3.0, 33), (24.0, 0.42, 3.0, 2.0, 40)]
 
 
-def haze_of(xa):
-    """How far off a point of the far wall is, 0..1: the wall recedes upstream to the left."""
-    return smoothstep((30 - xa) / 36)
+def band_line(xa):
+    """The lower edge of the low sun's band across the upper far wall."""
+    return rim(xa) + 11.0 + 0.05 * (xa - 30) + 2.4 * (vn(xa, 0, 4.0, 71) - 0.5)
 
 
 HAZE = np.array(pk.rgb('#2C3C7A'), float)
+DEEP = np.array(pk.rgb('#0A0E24'), float)       # the blue-black at the bottom of the slot
 GOLD = np.array(pk.rgb('#FFD890'), float)       # the warmest of the light on snow
+LEDGES = [(58.0, 23.0, 5)]
 
 
 def ledge_snow(ledges, xa, ya):
@@ -346,121 +373,124 @@ def ledge_snow(ledges, xa, ya):
     for lx, ly, ln in ledges:
         if abs(ya - ly) < 2 and lx - 1 <= xa <= lx + ln + 1:
             t = (xa - lx) / ln
-            th = 0.9 * math.sin(math.pi * max(0.0, min(1.0, t))) ** 0.6 + 0.25
+            th = 0.6 * math.sin(math.pi * max(0.0, min(1.0, t))) ** 0.6 + 0.2
             snow = max(snow, smoothstep((th - abs(ya - ly - 0.3)) / 0.35 + 0.5) * (0 <= t <= 1))
     return snow
 
 
 def far_wall(xa, ya):
-    """(base, warm, glow weight) for a point of the far wall."""
+    """(base, warm, glow weight) for a point of the far wall: near-black schist, lit only by a band of low sun along
+    its top, darker and bluer with depth to near-black at the bottom of the slot, pale pink veins across it."""
     top = rim(xa)
     lit = relief(xa, ya)
-    lit = 0.72 + (lit - 0.72) * smoothstep((ya - top - 0.5) / 4.5)    # the rim's edge a level band of cliff
-    sl = shadow_line(xa) + 2.5 * (lit - 0.5)
-    sun = 1 - smoothstep((ya - sl) / 1.6 + 0.5)                 # in the sun above the ragged shadow line
-    depth = smoothstep((ya - 38) / (foot(xa) - 38 + 1e-6))        # 0 high, 1 at the river
-    up = 1 - smoothstep((ya - top) / 14.0)                        # near the rim
+    lit = 0.72 + (lit - 0.72) * smoothstep((ya - top - 0.5) / 3.5)      # the rim's edge a level band of cliff
+    sun = 1 - smoothstep((ya - band_line(xa) - 1.2 * (lit - 0.5)) / 1.4 + 0.5)
+    depth = smoothstep((ya - top - 3) / 30.0)                            # 0 at the rim, 1 deep in the slot
+    up = 1 - smoothstep((ya - top) / 8.0)
     tone = vn(xa, ya, 3.0, 81) - 0.5
-    rock_sun = lerp(R('co_black_schist', 1.8 + 7.4 * lit + 0.5 * tone), R('co_alpenglow', 2.4), 0.3 * up * lit)
-    rock_warm = lerp(R('co_black_schist', 2.0 + 7.8 * lit + 0.5 * tone), lerp(R('co_alpenglow', 3.6), GOLD, 0.25),
+    rock_sun = lerp(R('co_black_schist', 3.2 + 5.0 * lit + 0.4 * tone), R('co_alpenglow', 2.4), 0.3 * up * lit)
+    rock_warm = lerp(R('co_black_schist', 3.6 + 5.4 * lit + 0.4 * tone), lerp(R('co_alpenglow', 3.6), GOLD, 0.25),
                      0.5 * up * lit)
-    rock_shade = lerp(R('co_black_schist', 2.6 + 3.0 * lit + 0.4 * tone - 0.8 * depth), R('co_snow', 2.8), 0.32)
-    peg = pegmatite(xa, ya)
+    rock_shade = lerp(R('co_black_schist', (1.6 + 2.4 * lit + 0.3 * tone) * (1 - 0.7 * depth) + 0.5),
+                      R('co_snow', 0.6), 0.3 * (1 - depth))
+    rock_shade = lerp(rock_shade, DEEP, 0.55 * depth)                   # bluer toward the bottom of the slot
+    peg = pegmatite(xa, ya) * smoothstep((lit - 0.18) / 0.1)            # broken where the gullies cut
+    peg *= smoothstep((ya - band_line(xa)) / 2.5)                       # none across the sunlit band
     if peg > 0:
-        rock_sun = lerp(rock_sun, R('co_black_pegmatite', 5.4 + 1.4 * lit), peg)
-        rock_warm = lerp(rock_warm, R('co_black_pegmatite', 6.0 + 1.0 * lit), peg)
-        rock_shade = lerp(rock_shade, lerp(R('co_black_pegmatite', 2.4 - 0.8 * depth), R('co_snow', 2.0), 0.3),
-                          peg * 0.85)
+        rock_sun = lerp(rock_sun, R('co_black_pegmatite', 5.0 + 0.8 * lit), 0.85 * peg)
+        rock_warm = lerp(rock_warm, R('co_black_pegmatite', 5.6 + 0.8 * lit), 0.85 * peg)
+        rock_shade = lerp(rock_shade, R('co_black_pegmatite', 2.6 - 1.4 * depth), 0.8 * peg)
     base = lerp(rock_shade, rock_sun, sun)
     warm = lerp(rock_shade, rock_warm, sun)
-    # snow: a lip along the rim's edge, and short thick patches on a few ledges
-    snow = smoothstep((top + 1.3 - ya) / 0.5 + 0.5) * (0.55 + 0.45 * smoothstep((vn(xa, 0, 2.5, 83) - 0.3) / 0.2))
-    snow = max(snow, ledge_snow(LEDGES, xa, ya) * (0.55 + 0.45 * smoothstep((shadow_line(xa) - ya) / 1.5)))
+    snow = smoothstep((top + 1.2 - ya) / 0.5 + 0.5) * (0.55 + 0.45 * smoothstep((vn(xa, 0, 2.5, 83) - 0.3) / 0.2))
+    snow = max(snow, ledge_snow(LEDGES, xa, ya) * sun)
     if snow > 0:
         sn_sun = lerp(R('co_snow', 8.4), R('co_alpenglow', 6.0), 0.55 + 0.4 * up)
         sn_warm = lerp(lerp(R('co_alpenglow', 6.8), R('co_alpenglow', 8.0), 0.5 * up), GOLD, 0.35)
-        sn_shade = lerp(R('co_snow', 3.0 - 0.8 * depth), R('co_black_schist', 3.0), 0.3)
-        base = lerp(base, lerp(sn_shade, sn_sun, sun), snow)
-        warm = lerp(warm, lerp(sn_shade, sn_warm, sun), snow)
-    hz = 0.45 * haze_of(xa)
-    base, warm = lerp(base, HAZE, hz), lerp(warm, HAZE, hz)
+        base = lerp(base, sn_sun, snow)
+        warm = lerp(warm, sn_warm, snow)
     return base, warm, sun * (0.35 + 0.65 * up)
 
 
+def near_wall(xa, ya):
+    """Our own wall, falling from our rim into the slot in deep shadow: near-black ribs lit only by the sky at its
+    top, a few dim veins."""
+    edge = near_x(ya)
+    lit = relief(xa, ya, NEAR_RIBS)
+    depth = smoothstep((ya - 22) / 36.0)
+    sky = 1 - smoothstep((xa - edge) / 5.0)                              # the sky's light just under our rim
+    c = lerp(R('co_black_schist', (1.4 + 1.6 * lit) * (1 - 0.6 * depth) + 0.6 + 1.0 * sky), R('co_snow', 1.6),
+             0.35 * (1 - depth))
+    peg = pegmatite(xa, ya) * smoothstep((lit - 0.18) / 0.1)
+    return lerp(c, R('co_black_pegmatite', 2.0 - 1.0 * depth), 0.7 * peg)
+
+
 def world_at(xa, ya, art):
-    """The still world at an art-space point, back to front: (base, warm, glow weight), or None for the sky. On the
-    face the far range is held down to row 26 under the clock and the date."""
+    """The still world at an art-space point, back to front: (base, warm, glow weight), or None for the sky."""
     out = None
-    fr = far_range(xa)
-    if not art:
-        x, _ = to_screen(art, xa, ya)
-        inside = 1 - smoothstep((max(9.0 - x, x - 55.0)) / 3.0)
-        fr = fr + (max(fr, 11.6) - fr) * inside
+    fr = far_range(xa, art)
     if ya >= fr:
-        # the far range: snowy, pink on the slopes toward the sun, blue on those turned away, hazy rock low down
         d = ya - fr
-        sl = far_range(xa + 0.7) - far_range(xa - 0.7)
+        sl = far_range(xa + 0.7, art) - far_range(xa - 0.7, art)
         lit = smoothstep((0.15 - sl) / 0.5)
         rock = lerp(lerp(R('co_snow', 3.4), R('co_black_schist', 5.0), 0.35), HAZE, 0.2)
         snow = 1 - smoothstep((d - 1.0 - 1.4 * vn(xa, 0, 2.0, 91)) / 0.5)
         sn = lerp(R('co_snow', 5.4), lerp(R('co_snow', 7.6), R('co_alpenglow', 5.4), 0.6), lit)
         sn_w = lerp(R('co_snow', 5.6), lerp(R('co_alpenglow', 6.6), GOLD, 0.3), lit)
         out = (lerp(rock, sn, snow), lerp(rock, sn_w, snow), 0.8 * lit)
-    pt = plateau_top(xa)
+    pt = plateau_top(xa, art)
     if ya >= pt:
-        # the far plateau: snow lit pink, with soft patches of dark scrub set back from its edge
+        # the plateaus on both sides: snow lit pink, with soft patches of dark scrub set back from the edge
         scrub = smoothstep((vn(xa, 0, 4.5, 93) - 0.55) / 0.1) * smoothstep((ya - pt - 0.3) / 0.5) \
             * (1 - smoothstep((ya - rim(xa) + 1.2) / 0.5))
         sn = lerp(R('co_snow', 7.2), R('co_alpenglow', 5.4), 0.7)
         sn_w = lerp(R('co_alpenglow', 7.0), GOLD, 0.4)
         sc = lerp(R('co_black_juniper', 2.0), R('co_black_schist', 3.0), 0.3)
         out = (lerp(sn, sc, 0.35 * scrub), lerp(sn_w, sc, 0.35 * scrub), 1.0)
-    if ya >= rim(xa) and ya <= foot(xa) + 0.5:
-        out = far_wall(xa, ya)
-    # the river at the wall's foot
-    f = foot(xa)
-    if f < ya <= f + river_width(xa):
-        s = (ya - f) / river_width(xa)
-        c = R('co_black_river', 4.0 + 1.6 * (1 - s) + 0.8 * (vn(xa * 0.7, 0, 2.0, 95) - 0.5))
-        out = (c, c, 0.0)
-    elif ya > f + river_width(xa):
-        # the near wall, falling from our ledge to the river: deep shadow, crags lit only by the sky, faint veins
-        t = ya - f - river_width(xa)
-        lit = relief(xa + 23.0, 14 + (ya - 40) * 2.5)
-        c = lerp(R('co_black_schist', 2.6 + 2.8 * lit + 1.4 * smoothstep(t / 10)), R('co_snow', 3.0), 0.34)
-        out = (c, c, 0.0)
+    if ya >= rim(xa) or (ya >= pt + 1.5 and xa < near_x(ya)):
+        rx, w = river_x(ya), river_width(ya)
+        if xa < near_x(ya):
+            return None                                                   # our rim: ledge_at paints it
+        if xa < rx - w / 2 or (ya <= RIVER_FROM and xa < rx + 0.3):
+            c = near_wall(xa, ya)
+            out = (c, c, 0.0)
+        elif xa <= rx + w / 2 and ya > RIVER_FROM:
+            # the river, a thin bright line deep in the slot
+            c = R('co_black_river', 4.4 + 1.4 * smoothstep((ya - 30) / 30) + 0.8 * (vn(ya, 0, 2.0, 95) - 0.5))
+            out = (c, c, 0.0)
+        else:
+            out = far_wall(xa, ya)
     return out
 
 
-# ---- our ledge: snowy rock in the lower left, and its juniper
+# ---- our rim: snow lit warm on the left, its edge falling into the slot, and the overlook's juniper
 
 def ledge_at(xa, ya):
-    """Our overlook: thick snow lit warm, rounded drifts with soft blue hollows, a bright lip. None off the
-    ledge."""
-    lp = lip(xa)
-    if ya < lp:
+    """Our rim: thick snow lit warm, rounded drifts with soft blue hollows, a bright lip along the edge. None off
+    it."""
+    if ya < plateau_top(xa, True) + 1.5 or xa >= near_x(ya):
         return None
-    d = ya - lp
-    drift = vn(xa * 0.5, ya, 5.0, 112)
-    sn = sun_snow(0.66 - 0.02 * d + 0.2 * (drift - 0.5))
-    sn = lerp(sn, sun_snow(0.15), 0.6 * smoothstep((d - 1.5) / 2.0) * smoothstep((drift - 0.58) / 0.12))
+    d = near_x(ya) - xa
+    drift = vn(xa, ya * 0.5, 5.0, 112)
+    sn = sun_snow(0.6 + 0.2 * (drift - 0.5) + 0.12 * smoothstep((ya - 40) / 20))
+    sn = lerp(sn, sun_snow(0.15), 0.6 * smoothstep((d - 2.0) / 2.0) * smoothstep((drift - 0.58) / 0.12))
     if d < 1.0:
         sn = warm_snow(0.5)                                     # the lit lip
+    elif d < 2.0:
+        sn = lerp(sn, R('co_black_schist', 3.0), 0.35)          # rock showing just behind the lip
     return sn
 
 
-# the juniper on our ledge: a twisted trunk and flat, uneven clumps of foliage, snow on their tops
-# trunk: (xa, ya) points from its root up; clumps: (xa, ya, rx, ry, seed)
-TRUNK = [(9.4, 52.0), (10.6, 47.5), (9.8, 43.5), (9.6, 40.5), (10.8, 37.0), (12.6, 34.0), (14.8, 31.5)]
-BRANCHES = [[(10.2, 41.5), (7.0, 38.0), (4.8, 36.6)], [(11.8, 35.4), (16.5, 36.0), (19.5, 34.4)]]
-CLUMPS = [(15.5, 29.8, 4.6, 1.9, 1), (19.8, 33.2, 3.4, 1.5, 2), (4.6, 35.0, 3.8, 1.7, 3), (11.0, 33.6, 2.6, 1.3, 4),
-          (7.8, 38.6, 2.2, 1.1, 5)]
-# a low pinyon bush near the lip
-BUSH = [(25.6, 56.0, 2.8, 1.4, 6), (28.0, 56.8, 1.8, 1.0, 7)]
+# the juniper on the overlook, leaning out over the gulf: a twisted trunk and flat, uneven clumps of foliage, dark
+# against the near wall, snow on their tops. trunk: (xa, ya) points from its root up; clumps: (xa, ya, rx, ry, seed)
+TRUNK = [(3.0, 45.0), (4.4, 41.5), (4.2, 38.0), (5.8, 34.5), (8.4, 31.5), (11.0, 29.4)]
+BRANCHES = [[(6.8, 33.4), (11.0, 34.0), (14.6, 32.6)]]
+CLUMPS = [(12.4, 27.8, 3.8, 1.5, 1), (15.8, 31.6, 3.0, 1.3, 2), (7.6, 31.0, 2.2, 1.1, 4)]
+BUSH = []
 
 
 def tree_at(xa, ya):
-    """The juniper and the pinyon bush at an art-space point: a colour, or None."""
+    """The juniper at an art-space point: a colour, or None."""
     for cx, cy, rx, ry, sd in CLUMPS + BUSH:
         dx, dy = (xa - cx) / rx, (ya - cy) / ry
         r = math.hypot(dx, dy) + 0.35 * (vn(xa, ya, 1.6, 120 + sd) - 0.5)
@@ -540,10 +570,10 @@ def paint_world(im, art, p):
 
 def _rapids():
     rnd = random.Random(707)
-    out, xa = [], 20.0
-    while xa < 80:
-        out.append((xa, rnd.random()))
-        xa += rnd.uniform(3.5, 7.0)
+    out, ya = [], RIVER_FROM + 2.0
+    while ya < 70:
+        out.append((ya, rnd.random()))
+        ya += rnd.uniform(2.5, 5.0)
     return out
 
 
@@ -552,17 +582,15 @@ RAPIDS = _rapids()
 
 def rapids(im, art, p):
     """White water at a few places along the river: a pale fleck that brightens and dims once a loop, each at its own
-    time, so the river sparkles slowly."""
-    for xa, ph in RAPIDS:
-        x, y = to_screen(art, xa, foot(xa) + 0.55 * river_width(xa))
+    time, so the thread of river glints slowly."""
+    for ya, ph in RAPIDS:
+        x, y = to_screen(art, river_x(ya), ya)
         x, y = int(round(x)), int(y)
         if not (0 <= x < N and 0 <= y < N) or (not art and CALM[y, x] > 0):
             continue
         b = 0.5 + 0.5 * math.cos(2 * math.pi * (p / BEATS + ph))
         b = round(b * 4) / 4
-        put(im, x, y, R('co_black_river', 6.6 + 1.8 * b), 0.9)
-        if xa > 40:
-            put(im, x - 1, y, R('co_black_river', 6.0 + 1.4 * b), 0.6)
+        put(im, x, y, R('co_black_river', 6.8 + 1.8 * b), 0.9)
 
 
 # ---- snow sifting off the far rim
