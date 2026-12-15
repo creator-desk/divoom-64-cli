@@ -1,8 +1,8 @@
 """red-dirt-road: a red dirt road in Oklahoma after the rain, a box turtle crossing it.
 
 The picture. The storm has moved off to the right, a slate-blue cloud with peach edges over a pale curtain of rain and a short piece of rainbow; the sky is clear and peach over the low sun on
-the left. A road of wet red earth runs straight from our feet to a point on a level horizon, wine-dark in its two wheel ruts, red-orange on the crown, with a broken strip of grass along it
-farther off. Long puddles lie in the ruts, each a piece of the sky turned over: peach far away, slate blue near us with a small white cloud. Green fields on both sides, a few pink and yellow flowers,
+the left. A road of wet red earth lies flat and straight to a level horizon, filling the panel's foot and ending 3 px wide in pale haze: wine-dark in its two broken wheel ruts, red-orange on the crown, with level wet bands and a few
+tufts. Long level puddles lie across the ruts, each a mirror: peach or lilac at its far edge, blue near us, the cloud as broken dashes, a blade of grass upside down. Green fields on both sides, a few pink and yellow flowers,
 a fence of posts and one wire going back with the road, one far line of trees.
 
 Something alive. A box turtle on the crown: a high dark shell with amber rays, a moss-green head and legs flecked with orange.
@@ -11,9 +11,9 @@ The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Fr
 neck over the water to look. Two late drops ring the puddle and it draws its head in; then it looks out, turns round, walks the six steps back and turns again, which closes the loop. A pixel's
 drift of the clouds in the water is undone under the second ring. One breath of wind crosses the grass.
 
-The face. Plain sky lies behind the clock and the date, the cloud and the rainbow stand in the right-hand column, the horizon is at row 32. Nothing at x 10-54 above row 28 changes.
+The face. Plain sky lies behind the clock and the date, the same cloud, smaller, with its rain and rainbow stands right of column 46, the horizon is at row 32. Nothing at x 10-54 above row 28 changes.
 
-To copy: ground (the place across a straight road and the distance of every pixel from one vanishing point), road (ruts with a shaded and a lit bank), puddles (hand-laid rows), drops (open rings),
+To copy: ground (the place across a straight road that flares toward us), road (level shading over ruts), puddles (hand-laid rows), drops (open rings),
 cloud (four tones by depth inside each head, counted toward the sun), turtle with BIG and SMALL.
 """
 import math
@@ -49,6 +49,8 @@ pk.register_ramps({
     'ok_prairie': pk.make_ramp(['#123A48', '#1B5E48', '#348444', '#70AC42', '#BCCE58', '#F6E896']),
     # red earth and red rock: wine shade (0-2), brick red (3-4), red-orange (5-6), apricot (7-8), pale sand (9-10)
     'ok_earth': pk.make_ramp(['#34123C', '#6A2040', '#A63C36', '#D06840', '#EE9E60', '#FFDCA4']),
+    # blue-green pool: deep teal (0-2), teal (3-4), clear blue-green (5-6), pale jade (7-8), foam (9-10)
+    'ok_pool': pk.make_ramp(['#0A2C44', '#0E5466', '#1C8888', '#52B8A4', '#A6DEC0', '#F2FADC']),
     # river and puddle water: slate ink (0-2), slate blue (3-5), lilac (6), peach shine (7-8), gold (9-10)
     'ok_river': pk.make_ramp(['#1C2850', '#3A5080', '#6A80AC', '#A8A0BE', '#ECBCA4', '#FFE6B4']),
     # woodland leaf and fern: blue shade (0-2), deep leaf (3-4), leaf (5-6), new leaf (7-8), lit edge (9-10)
@@ -234,16 +236,16 @@ def rainbow(im, P):
 # ---- the land, laid out from one vanishing point
 
 def ground(P):
-    """For each pixel below the horizon: rows below it (d) and the place across the road (f: 0 at its left edge, 1 at its right)."""
+    """For each pixel below the horizon: rows below it (d), the place across the road (f: 0 at its left edge, 1 at its right) and the road's width there in pixels. The sides flare: the
+    road narrows fast near us and then slowly, which lays it flat; straight sides running to a point stand up like a roof."""
     d = np.maximum(YY - P['hy'] + 0.6, 0.6)
-    q = (XX - P['vx']) / d
-    a, b = P['road']
-    return d, (q - a) / (b - a)
+    left, right = (P['vx'] + side * (0.8 + q * d ** 1.85) for side, q in zip((-1, 1), P['flare']))
+    return d, (XX - left) / (right - left), right - left
 
 
 def fields(T, P):
     """Rain-washed grass on both sides: long level swells that close up toward the horizon, brighter toward the sun, with short upright tufts near us."""
-    d, f = ground(P)
+    d = ground(P)[0]
     on = YY >= P['hy']
     band = vn(XX * 0.35 / np.sqrt(d / 8) + 9, 9.0 * np.log(d + 1.5), 2.6, 3)
     tuft = vn(XX / (0.5 + d / 22), YY / (0.9 + d / 11), 1.0, 7)
@@ -254,34 +256,32 @@ def fields(T, P):
 
 
 def road(T, P):
-    """The road: wet red earth with two wheel ruts, a raised crown with broken grass on it and soft shoulders."""
-    d, f = ground(P)
+    """The road, lying flat: wet red earth with two wheel ruts, a raised crown and soft shoulders. All its shading is level: wet bands and tyre ripples break the ruts' long lines."""
+    d, f, wide = ground(P)
     n = vn(XX / (0.7 + d / 18), YY / (0.6 + d / 24), 1.0, 11) - 0.5
-    g = f + n * 0.055
+    g = f + n * 0.05
     on = (YY >= P['hy'] + 1) & (g > 0) & (g < 1)
-    wide = (P['road'][1] - P['road'][0]) * d
-    along = 5.0 * np.log(d + 1)
-    streak = vn(f * 15, along * 0.45, 1.0, 21) - 0.5
-    h = f + 0.030 * (vn(along * 1.3, 0 * XX, 1.0, 31) - 0.5)
-    rut1, rut2 = P['ruts']
-    s = np.full((N, N), 5.0)
-    s = np.where((h > 0.42) & (h < 0.60), 6.0, s)                  # the crown
-    for a, b in (rut1, rut2):
+    level = vn(XX / (3 + d / 5), YY, 1.15, 21) - 0.5                 # long level patches, never streaks that run up the road
+    h = f + 0.05 * level
+    s = np.where((h > 0.30) & (h < 0.62), 5.8, 5.0)
+    for i, (a, b) in enumerate(P['ruts']):
         u = (h - a) / (b - a)
         px = 1.1 / np.maximum(wide * (b - a), 1)                    # one panel pixel across the rut
-        s = np.where((u > 0) & (u < 1), 2.6, s)
-        s = np.where((u > 0) & (u < px), 1.6, s)                    # its bank away from the sun
-        s = np.where((u > 1) & (u < 1 + px), 7.0, s)                # and the one that faces it
-    s = s + 1.8 * streak * np.clip(d / 8, 0.2, 1)
-    s = s + 1.0 * np.clip((9 - d) / 9, 0, 1)                        # paler with distance
-    T.put(on, 'ok_earth', whole(np.clip(s, 0.8, 8)))
-    mid = np.abs(f - 0.47 - 0.04 * np.sin(along * 1.1)) < 0.055 + 0.07 * (vn(XX * 0.8, along * 2.2, 1.0, 41) - 0.35)
-    strip = on & mid & (d > 1.5) & (d < P['strip']) & (vn(0 * XX, along * 1.2, 1.0, 43) > 0.30)
-    T.put(strip, 'ok_prairie', whole(4.6 + 2.4 * (n + 0.2)))         # the broken strip of grass along the crown
-    for x, y, long in P['shine']:
-        T.put((YY == y) & (XX >= x) & (XX < x + long), 'ok_river', 4.6)
-    edge = (YY >= P['hy'] + 2) & (g >= -0.9 / wide) & (g < 0)
-    T.put(edge, 'ok_prairie', 2)                                     # the dark root of the verge
+        worn = vn(0 * XX + 7 * i, YY, 2.3, 51) > 0.40               # where the rut is deep; between, the mud has closed
+        s = np.where((u > 0) & (u < 1), np.where(worn, 2.8, 3.8), s)
+        s = np.where((u > 0) & (u < px) & worn, 2.0, s)             # its bank away from the sun
+        s = np.where((u > 1) & (u < 1 + px) & worn, 6.6, s)         # and the one that faces it
+    s = s + 1.7 * level * np.clip(d / 8, 0.2, 1)
+    s = s + 1.6 * np.clip((10 - d) / 10, 0, 1)                      # paler with distance
+    T.put(on, 'ok_earth', whole(np.clip(s, 1.4, 8)))
+    for y, a, b, step in P['ripples']:                               # faint level rows: wet bands and the marks of tyres
+        T.put(on & (YY == y) & (XX >= a) & (XX <= b), 'ok_earth', step)
+    for y, a, b in P['shine']:
+        T.put(on & (YY == y) & (XX >= a) & (XX <= b), 'ok_river', 4.6)
+    T.put(on & (d < 2), 'ok_haze', 6.0)                              # its far end sinks into the pale haze
+    T.put(on & (d >= 2) & (d < 3), 'ok_earth', 8.4)
+    T.put(on & (d >= 3) & (d < 5), 'ok_earth', 7.4)
+    T.put((YY >= P['hy'] + 4) & (g >= -0.9 / wide) & (g < 0), 'ok_prairie', 3)   # the root of the verge
 
 
 def grass(T, P):
@@ -333,7 +333,7 @@ BLOOMS = {'pink': ('ok_violet', ['.qr.', 'qcrq', '.qpg', '..g.']), 'pink2': ('ok
           'gold': ('ok_gold', ['.rs.', 'rnqg', '.qp.', '.g..']), 'gold2': ('ok_gold', ['rq', 'qg']), 'dotp': ('ok_violet', ['q']), 'doty': ('ok_gold', ['q'])}
 
 
-# ---- puddles: hand-laid rows of (row, first column, last column)
+# ---- puddles: hand-laid level rows of (row, first column, last column), pointed at both ends
 
 def rows_mask(rows):
     on = np.zeros((N, N), bool)
@@ -343,18 +343,24 @@ def rows_mask(rows):
 
 
 def puddles(T, P, drift=0):
-    """Water in the ruts, each a clean piece of the sky turned over: peach where it lies far off, then lilac, then slate blue near us with a pale cloud in it, under a thin dark near rim.
-    drift: columns the mirrored cloud has moved."""
-    for rows, stops, heads in P['puddles']:
+    """Water lying flat, with no outline: a broken darker bank along the far edge only, and one row of wet wine-red with a glint on the near side. In it the sky turned over: peach at the far
+    edge, blue near us, the cloud as broken level dashes with soft ends, and short upright reflections of the grass behind. drift: columns the mirrored cloud has moved."""
+    for rows, stops, dashes, blades, glints in P['puddles']:
         on = rows_mask(rows)
         near, far = np.zeros_like(on), np.zeros_like(on)
         near[1:], far[:-1] = on[:-1], on[1:]
-        T.put(near & ~on, 'ok_earth', 1.8)                       # a thin dark near rim, and the darker face of the far bank, so the water lies in a hollow
-        T.put(far & ~on, 'ok_earth', 0.8)
-        top = rows[0][0]
-        T.put(on, 'ok_sky', whole(np.interp(YY - top, range(len(stops)), stops), 4))
-        for cx, cy, rx, ry, step in heads:
-            T.put(on & (np.hypot((XX - cx - drift) / rx, (YY - cy) / ry) <= 1), 'ok_mist', step)
+        T.put(near & ~on, 'ok_earth', 2.4)
+        T.put(far & ~on & (vn(XX, YY, 2.2, 61) > 0.42), 'ok_earth', 2.0)
+        for x, y, long in glints:
+            T.put((YY == y) & (XX >= x) & (XX < x + long), 'ok_river', 4.4)
+        T.put(on, 'ok_sky', whole(np.interp(YY - rows[0][0], range(len(stops)), stops), 4))
+        T.put(on & (YY == rows[0][0]), 'ok_river', stops[0])     # the low peach sky, dimmed: cream here makes the water a slab
+        for x, y, long in dashes:
+            at = XX - x - drift
+            T.put(on & (YY == y) & (at >= -1) & (at <= long), 'ok_mist', 5.0)
+            T.put(on & (YY == y) & (at >= 0) & (at < long), 'ok_mist', 8.4)
+        for x, y, long in blades:
+            T.put(on & (XX == x) & (YY >= y) & (YY < y + long), 'ok_pool', 2.6)
 
 
 # ---- the turtle, by hand, facing right: # dark shell, y and Y its bright and dull rays, e the flared edge
@@ -446,34 +452,37 @@ def turtle(T, x, foot, head='up', walk=0, flip=False, K=BIG):
 # ---- the picture
 
 PLAN = {
-    True: dict(hy=23, vx=40, road=(-1.02, 0.60), ruts=((0.10, 0.28), (0.66, 0.84)),
+    True: dict(hy=23, vx=40, flare=(0.053, 0.032), ruts=((0.08, 0.26), (0.68, 0.86)), lush=6.0, main=3,
                sky=[(0, 1.0), (7, 2.2), (13, 4.2), (18, 6.0), (23, 7.6)], glow=(4, 22, 26, 1.8),
                cloud=([(36, 10, 9, 5, 0.2), (46, 5, 11, 9, 0.4), (63, 4, 13, 12, 0), (55, 11, 12, 6, -0.2), (41, 12, 8, 4, -0.2)], 15, (43, 0.25, 4.6)),
                bow=(28, 33, 24, 14, 24, 0.8),
                trees=[(3, 5, 1.2, 3.6), (8, 3.4, 2.7, 3.0), (14, 5, 1.8, 3.4), (20, 5, 1.1, 3.6), (50, 4, 1.6, 2.8), (57, 6, 3.2, 2.6), (64, 5, 2.4, 2.4)],
                fence=(1.05, 0.40, (3, 4, 5.6, 8.2, 12.6, 20)),
-               tufts=[(17, 43, 3, 4, 6), (13, 47, 4, 5, 6.4), (8, 51, 5, 6, 6), (3, 55, 6, 6, 6.6), (0, 60, 7, 6, 6), (56, 49, 4, 5, 6), (59, 54, 5, 6, 5.6), (62, 60, 7, 6, 6), (25, 36, 2, 4, 6.4), (51, 40, 3, 4, 6),
-                      ],
+               tufts=[(17, 43, 3, 4, 6), (13, 47, 4, 5, 6.4), (8, 51, 5, 6, 6), (3, 55, 6, 6, 6.6), (0, 57, 7, 4, 6), (57, 49, 4, 5, 6), (61, 53, 5, 6, 5.6), (63, 57, 7, 5, 6), (26, 36, 2, 4, 6.4), (49, 40, 3, 4, 6),
+                      (38, 41, 2, 6, 6), (34, 44, 2, 8, 5.6), (39, 36, 2, 4, 6)],
                flowers=[('pink', 2, 47), ('pink2', 7, 45), ('pink2', 0, 52), ('gold2', 12, 42), ('gold', 59, 46), ('gold2', 56, 43), ('pink2', 61, 52), ('doty', 18, 38), ('dotp', 9, 41)],
-               puddles=[([(35, 41, 43), (36, 40, 45), (37, 40, 44)], [7.5, 7, 6], []),
-                        ([(40, 27, 30), (41, 24, 31), (42, 23, 31), (43, 21, 29), (44, 20, 27), (45, 21, 23)], [5, 3.4, 2, 1.4, 1, 1], []),
-                        ([(48, 43, 47), (49, 42, 51), (50, 41, 53), (51, 42, 55), (52, 41, 56), (53, 43, 57), (54, 45, 57), (55, 44, 56), (56, 48, 54), (57, 50, 52)], [5.4, 3.6, 2.2, 1.4, 1, 0.8, 0.6, 0.4, 0.2, 0.2],
-                         [(52.6, 53.6, 3.6, 0.9, 7.4), (54.2, 52.2, 2.3, 1.3, 9), (52.2, 53, 1.2, 0.9, 9)]),
-                        ([(56, 15, 18), (57, 12, 19), (58, 9, 19), (59, 8, 18), (60, 5, 17), (61, 4, 15), (62, 5, 10)], [3.4, 2, 1.4, 1, 0.8, 0.5, 0.3], [(12, 60, 2.6, 0.9, 8.6), (11, 59, 1.2, 0.9, 8.6)])],
-               lush=6.0, main=2, strip=24, shine=[(43, 44, 3), (19, 50, 4), (43, 60, 5)], drops=[(46, 52), (48, 53)], turtle=(21, 58), K=BIG),
-    False: dict(hy=32, vx=40, road=(-1.02, 0.60), ruts=((0.10, 0.28), (0.66, 0.84)),
-               sky=[(0, 1.75), (12, 2.0), (20, 2.75), (25, 4.0), (29, 5.4), (32, 6.6)], glow=(4, 31, 22, 1.6),
-               cloud=([(64, 13, 12, 10, -0.6), (52, 27, 5, 4, -0.4), (57, 23, 8, 6, 0), (66, 24, 10, 7, -0.8)], 28, (48, 0.8, 3.8)),
-               bow=(31, 43, 26, 22, 33, 0.8),
-               trees=[(3, 5, 1.2, 3.6), (8, 3.4, 2.7, 3.0), (14, 5, 1.8, 3.4), (20, 5, 1.1, 3.6), (50, 4, 1.6, 2.8), (57, 6, 2.9, 2.6), (64, 5, 2.2, 2.4)],
-               fence=(1.05, 0.40, (3, 4, 5.6, 8.2, 12.6, 20)),
-               tufts=[(21, 49, 3, 4, 6), (16, 54, 4, 5, 6.4), (11, 58, 5, 6, 6), (5, 62, 6, 6, 6.6), (55, 57, 4, 5, 6), (59, 62, 5, 6, 5.6), (27, 43, 2, 4, 6.4), (50, 48, 3, 4, 6)],
-               flowers=[('pink', 3, 54), ('pink2', 8, 51), ('pink2', 1, 60), ('gold2', 14, 48), ('gold', 59, 55), ('gold2', 54, 51), ('doty', 20, 44), ('dotp', 11, 47)],
-               puddles=[([(42, 41, 43), (43, 41, 45)], [7.5, 7], []),
-                        ([(45, 29, 31), (46, 27, 32), (47, 26, 32), (48, 24, 30), (49, 25, 27)], [5, 3.2, 2, 1.4, 1], []),
-                        ([(51, 42, 45), (52, 41, 49), (53, 42, 51), (54, 41, 53), (55, 43, 54), (56, 44, 54), (57, 47, 52)], [5.2, 3.4, 2, 1.2, 0.8, 0.5, 0.3], [(51, 55, 2.6, 0.9, 7.6), (51.6, 54, 1.6, 0.9, 9)]),
-                        ([(59, 17, 20), (60, 14, 20), (61, 12, 19), (62, 9, 18), (63, 8, 16)], [3.4, 2, 1.2, 0.8, 0.5], [(14, 62, 2.2, 0.9, 8.6), (13, 61, 0.9, 0.9, 8.6)])],
-               lush=4.7, main=2, strip=16, shine=[(43, 48, 2), (21, 54, 3), (43, 60, 4)], drops=[(45, 54), (47, 55)], turtle=(23, 60), K=SMALL),
+               ripples=[(41, 24, 33, 4.4), (48, 14, 24, 2.6), (49, 33, 41, 5.0), (56, 43, 55, 4.6), (58, 40, 49, 2.4), (59, 22, 37, 5.0), (60, 45, 58, 4.8), (62, 24, 46, 5.0)], shine=[(49, 19, 22), (58, 50, 53), (41, 44, 46)],
+               puddles=[([(31, 36, 39)], [7.2], [], [], []),
+                        ([(36, 41, 43), (37, 39, 45)], [7.0, 2.4], [], [], []),
+                        ([(44, 25, 29), (45, 20, 32), (46, 23, 28)], [6.8, 1.8, 0.8], [(29, 45, 2)], [(25, 45, 1)], []),
+                        ([(50, 47, 52), (51, 43, 57), (52, 41, 60), (53, 45, 55)], [6.8, 2.0, 1.0, 0.4], [(52, 51, 3), (55, 52, 2)], [(49, 51, 2), (58, 52, 1)], [(48, 55, 3)]),
+                        ([(59, 5, 12), (60, 0, 18), (61, 0, 15)], [6.6, 1.4, 0.4], [(12, 60, 3), (5, 61, 2)], [(8, 60, 1)], [])],
+               drops=[(46, 52), (49, 52)], turtle=(21, 58), K=BIG),
+    False: dict(hy=32, vx=40, flare=(0.084, 0.051), ruts=((0.08, 0.26), (0.68, 0.86)), lush=4.7, main=3,
+                sky=[(0, 1.75), (12, 2.0), (20, 2.75), (25, 4.0), (29, 5.4), (32, 6.6)], glow=(4, 31, 22, 1.6),
+                cloud=([(67, 11, 9, 11, -0.2), (57, 17, 5, 6, 0.2), (62, 22, 9, 4, -0.4), (51, 22, 4, 3, 0)], 24, (51, 0.25, 4.6)),
+                bow=(32, 43, 26, 23, 33, 0.8),
+                trees=[(3, 5, 1.2, 3.6), (8, 3.4, 2.7, 3.0), (14, 5, 1.8, 3.4), (20, 5, 1.1, 3.6), (50, 4, 1.6, 2.8), (57, 6, 2.9, 2.6), (64, 5, 2.2, 2.4)],
+                fence=(1.05, 0.40, (3, 4, 5.6, 8.2, 12.6, 20)),
+                tufts=[(17, 48, 3, 4, 6), (10, 52, 4, 5, 6.4), (4, 55, 5, 6, 6), (0, 57, 6, 4, 6.6), (57, 51, 4, 5, 6), (62, 55, 5, 5, 5.6), (25, 42, 2, 4, 6.4), (52, 46, 3, 4, 6), (36, 48, 2, 7, 6), (38, 43, 2, 4, 6)],
+                flowers=[('pink', 2, 49), ('pink2', 7, 47), ('pink2', 0, 54), ('gold2', 13, 45), ('gold', 57, 48), ('gold2', 53, 45), ('doty', 19, 42), ('dotp', 10, 43)],
+                ripples=[(49, 19, 28, 2.8), (50, 33, 43, 5.0), (58, 45, 58, 4.6), (59, 40, 49, 2.6), (61, 24, 38, 5.0), (62, 45, 60, 4.8)], shine=[(51, 20, 23), (60, 50, 53)],
+                puddles=[([(38, 36, 39)], [7.2], [], [], []),
+                         ([(41, 41, 43), (42, 39, 45)], [7.0, 2.4], [], [], []),
+                         ([(46, 26, 30), (47, 22, 33)], [6.8, 1.6], [(30, 47, 1)], [(26, 47, 1)], []),
+                         ([(52, 47, 52), (53, 43, 57), (54, 41, 59), (55, 45, 54)], [6.8, 2.0, 1.0, 0.4], [(52, 53, 3), (54, 54, 2)], [(49, 53, 2), (57, 54, 1)], [(48, 57, 3)]),
+                         ([(61, 4, 12), (62, 0, 17), (63, 0, 13)], [6.6, 1.4, 0.4], [(12, 62, 3), (5, 63, 2)], [(8, 62, 1)], [])],
+                drops=[(46, 54), (49, 54)], turtle=(23, 60), K=SMALL),
 }
 
 
