@@ -10,6 +10,8 @@
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
   in any one pattern.
+- `community reply` refuses a reply over 128 characters, which Divoom would cut without an error (it
+  allowed 500).
 - The repository is now `creator-desk/divoom-64-cli`: `self-update` reads its releases there, and the
   other links to it name it. GitHub redirects the old name.
 - **Profiles, and `--profile <NAME>` is required on every command that acts

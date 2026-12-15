@@ -102,7 +102,7 @@ pub fn check_reply(reply: &str) -> Result<&str, CliError> {
     let units = r.encode_utf16().count();
     if units > MAX_REPLY {
         return Err(CliError::Usage(format!(
-            "the reply is {units} characters (an emoji counts as 2 or more); Divoom cuts a comment at {MAX_REPLY}"
+            "the reply is {units} units long, where most emoji count as 2 and other characters as 1; Divoom cuts a comment at {MAX_REPLY}"
         ))
         .with_remedy("shorten it, or send it as two replies".to_string()));
     }
