@@ -6,12 +6,12 @@ stands above it. The near tower is large, two legs that step in as they climb, j
 between them; the deck runs away from us to the far tower, a quarter of its size, under the long sag of the cables. The steel is
 international orange: coral where the low sun on the left catches it, plum-red in shade. Low blue hills lie beyond.
 
-Something alive. Six brown pelicans glide in a slanting line above the fog, one behind another.
+Something alive. Five brown pelicans glide in a slanting line above the fog, one behind another, the farthest the smallest.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the bridge above the fog, the whole line of
 pelicans below it. The billows stream slowly to the left and pass under the deck; one slow swell comes in from the right, closes the
 gap under the deck, laps over the foot of its truss and sinks again. The sunrise brightens the near tower a little from the top
-down and eases back. The pelicans leave on the right, and later the next six come in on the left to the same places.
+down and eases back. The pelicans leave on the right, and later the next five come in on the left to the same places.
 
 The face. The near tower stands in the left side column, its cable passes 2 px below the date's corner, and the clock and the date
 have plain sky behind them. Nothing at x 10-54 above row 28 changes.
@@ -326,26 +326,68 @@ def sunrise(P, p):
     return np.where(on, whole(up * (0.5 - 0.5 * np.cos(2 * math.pi * u)), 2), 0.0)
 
 
-# brown pelicans gliding to the right: a far wing, a crooked near wing over the body, a pale head drawn back and a long bill
-PELICAN = [['.lll...',
-            'kkkbhh..',
-            'k.bb.yyy'],
-           ['.ll....',
-            '..lkhh..',
-            '.kkbbyyy',
-            'kk......']]
-PELICAN_INK = dict(k='#4A2A44', b='#5E3A48', l='#8E6A74', h='#FFEBC8', y='#A8604C')
+# brown pelicans flying to the right, seen a little from above: long bowed wings, the near one dark and two rows deep at the shoulder, the
+# far one paler behind it, a cream head drawn back on the shoulders and a short bill pointing down. Three sizes, the nearest first; three
+# poses each: gliding, wings up, wings down, with the head on the same pixels
+PELICAN = [
+    [['.ll......',
+      '..lll....',
+      '...lkkhh.',
+      '.kkkkkbhy',
+      'kkkk....y',
+      'k........'],
+     ['.kk......',
+      '.kkk.ll..',
+      '..kkklhh.',
+      '...kkkbhy',
+      '........y',
+      '.........'],
+     ['.........',
+      '..ll.....',
+      '...lkkhh.',
+      '...kkkbhy',
+      '..kkk...y',
+      '..kk.....']],
+    [['.ll....',
+      '..lkhh.',
+      '.kkkbhy',
+      'kkk....',
+      'k......'],
+     ['kk..l..',
+      '.kklhh.',
+      '..kkbhy',
+      '.......',
+      '.......'],
+     ['.......',
+      '..lkhh.',
+      '..kkbhy',
+      '.kkk...',
+      '.kk....']],
+    [['.l....',
+      '..lkh.',
+      '.kkb.y',
+      'kk....'],
+     ['kk....',
+      '.kklh.',
+      '..kb.y',
+      '......'],
+     ['......',
+      '..lkh.',
+      '..kb.y',
+      '.kk...']]]
+PELICAN_INK = dict(k='#3E2440', b='#4E3040', l='#6A4658', h='#FFEBC8', y='#7C5050')
 
 
 def birds(P, p):
-    """The line of pelicans at pose p: (column, last row, pose). Each flies `lap` columns a loop and comes back in from the left as the next."""
+    """The line of pelicans at pose p: (column, last row, size, pose). Each flies 128 columns a loop and comes back in from the left to its
+    own place. One slow wingbeat passes down the line from the leader; otherwise they glide."""
     Q = P['birds']
     out = []
-    for i in range(Q['n']):
-        x = (Q['x'] - Q['gap'][i] + 4 * p + 12) % (4 * BEATS) - 12
-        row = Q['row'] + Q['drop'][i] - 0.05 * (x - 30)
-        flex = (p - 2 * i) % BEATS in Q['flap']
-        out.append((int(x), int(round(row)) + (not flex), int(not flex)))
+    for x0, row0, size, turn in Q['line']:
+        x = (x0 + 4 * p + 12) % (4 * BEATS) - 12
+        row = row0 - Q['climb'] * (x - x0)
+        since = (p - Q['beat'] - turn) % BEATS
+        out.append((int(x), int(round(row)), size, (1, 1, 0, 2, 2)[since] if since < 5 else 0))
     return out
 
 
@@ -371,7 +413,7 @@ PLAN = {
         lanes=[(34, 5, 1.6, 7), (36, 6, 2.2, 8), (38.6, 7, 3, 9.6), (42, 8, 3.8, 12), (46.6, 10, 5, 15), (52.6, 13, 6.6, 19), (60, 16, 8, 23), (69, 20, 10, 28)],
         split=50, dusk=2.3, stream=[(0, 38), (20, 43), (40, 47), (64, 55)], broad=8.0, sunlit=1.0, shaded=2.2, glow=((0, 19), (1, 44), 1.5),
         hangers=[(0.035, 4), (0.085, 3), (0.145, 4), (0.22, 3), (0.31, 4)],
-        birds=dict(n=6, x=54, row=51, gap=(0, 9, 19, 28, 37, 47), drop=(0, 1, 3, 4, 6, 7), flap=(9, 10, 11)),
+        birds=dict(climb=0.13, beat=22, line=[(9, 59, 0, 4), (21, 56, 0, 3), (33, 53, 1, 2), (43, 49, 1, 1), (53, 46, 2, 0)]),
         swell=2.6, gap=4, crest=46, reach=12),
     False: dict(
         span=((8, 46, 31), (56, 39.5, 9)), road=2.4, truss=2.6, cables=[(-5, 5.4, 0.03, 0.46), (0.6, 3.0, 0, 0.5)],
@@ -386,7 +428,7 @@ PLAN = {
         lanes=[(39, 5, 1.6, 7), (41, 6, 2.2, 8), (43.6, 7, 3, 9.6), (47, 8, 3.8, 12), (51.6, 10, 5, 15), (57.6, 13, 6.4, 19), (65, 16, 8, 23), (74, 20, 10, 28)],
         split=53, dusk=3.1,  stream=[(0, 43), (20, 48), (40, 52), (64, 59)], broad=7.5, sunlit=1.0, shaded=2.4, glow=((0, 9), (15, 49), 1.5),
         hangers=[],
-        birds=dict(n=6, x=54, row=54, gap=(0, 9, 19, 28, 37, 47), drop=(0, 1, 2, 4, 5, 6), flap=(9, 10, 11)),
+        birds=dict(climb=0.12, beat=22, line=[(9, 62, 0, 4), (21, 60, 0, 3), (33, 57, 1, 2), (43, 54, 1, 1), (53, 51, 2, 0)]),
         swell=2.4, gap=4, crest=51, reach=10),
 }
 
@@ -429,8 +471,8 @@ def frame_at(p, art):
     for lift, step in ((1, 6.0), (0, 7.0)):              # at its height it laps over the foot of the truss
         on = wet & (YY == under - lift) & (under > P['near']['struts'][0][0]) & ((lift == 0) | (high > 0.82) & (XX < 40))
         im[on] = colours(FOG, np.array(step))
-    for x, row, pose in birds(P, p):
-        figure(im, PELICAN[pose], x, row, PELICAN_INK)
+    for x, row, size, pose in birds(P, p):
+        figure(im, PELICAN[size][pose], x, row, PELICAN_INK)
     return im
 
 
