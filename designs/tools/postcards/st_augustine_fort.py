@@ -328,11 +328,11 @@ TURRET = {
         ".aabgh.",
         ".CCcee.",
         "..abg.."],
-    5: [".dde.",
+    5: [".dde.",              # the face's: a stout drum with no overhang, which at this size made a cross
         "CCcee",
-        ".abh.",
-        ".abh.",
-        ".abh."],
+        "aabgh",
+        "aabgh",
+        "aabgh"],
     3: ["dde",
         "abh",
         "abh"]}
