@@ -1,6 +1,6 @@
 # Designs
 
-385 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+399 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -57,6 +57,7 @@ draws them and says how to change one or make your own.
 - [Québec](#quebec)
 - [Louisiana](#louisiana)
 - [Yukon](#yukon)
+- [Florida](#florida)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -552,6 +553,20 @@ The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns i
 <tr><td align="center" valign="top"><img src="gallery/wood-bison.gif" width="120" alt="Wood Bison, clock face"> <img src="gallery/wood-bison-art.gif" width="120" alt="Wood Bison, art version"><br><b>Wood Bison</b><br><code>@wood-bison</code><br><code>@wood-bison-art</code></td></tr>
 </table>
 
+<a id="florida"></a>
+
+## Florida
+
+Florida at the end of winter: clear springs, the Keys, the Everglades and the coast in turquoise, coral and gold.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/cape-launch.gif" width="120" alt="Launch at Dawn, clock face"> <img src="gallery/cape-launch-art.gif" width="120" alt="Launch at Dawn, art version"><br><b>Launch at Dawn</b><br><code>@cape-launch</code><br><code>@cape-launch-art</code></td><td align="center" valign="top"><img src="gallery/emerald-coast-dunes.gif" width="120" alt="Emerald Coast, clock face"> <img src="gallery/emerald-coast-dunes-art.gif" width="120" alt="Emerald Coast, art version"><br><b>Emerald Coast</b><br><code>@emerald-coast-dunes</code><br><code>@emerald-coast-dunes-art</code></td><td align="center" valign="top"><img src="gallery/st-augustine-fort.gif" width="120" alt="St. Augustine, clock face"> <img src="gallery/st-augustine-fort-art.gif" width="120" alt="St. Augustine, art version"><br><b>St. Augustine</b><br><code>@st-augustine-fort</code><br><code>@st-augustine-fort-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/art-deco-night.gif" width="120" alt="Ocean Drive, clock face"> <img src="gallery/art-deco-night-art.gif" width="120" alt="Ocean Drive, art version"><br><b>Ocean Drive</b><br><code>@art-deco-night</code><br><code>@art-deco-night-art</code></td><td align="center" valign="top"><img src="gallery/key-west-sunset.gif" width="120" alt="Key West Sunset, clock face"> <img src="gallery/key-west-sunset-art.gif" width="120" alt="Key West Sunset, art version"><br><b>Key West Sunset</b><br><code>@key-west-sunset</code><br><code>@key-west-sunset-art</code></td><td align="center" valign="top"><img src="gallery/everglades-airboat.gif" width="120" alt="Everglades, clock face"> <img src="gallery/everglades-airboat-art.gif" width="120" alt="Everglades, art version"><br><b>Everglades</b><br><code>@everglades-airboat</code><br><code>@everglades-airboat-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/little-havana.gif" width="120" alt="Little Havana, clock face"> <img src="gallery/little-havana-art.gif" width="120" alt="Little Havana, art version"><br><b>Little Havana</b><br><code>@little-havana</code><br><code>@little-havana-art</code></td><td align="center" valign="top"><img src="gallery/orange-blossom.gif" width="120" alt="Orange Blossom, clock face"> <img src="gallery/orange-blossom-art.gif" width="120" alt="Orange Blossom, art version"><br><b>Orange Blossom</b><br><code>@orange-blossom</code><br><code>@orange-blossom-art</code></td><td align="center" valign="top"><img src="gallery/sanibel-shells.gif" width="120" alt="Sanibel Shells, clock face"> <img src="gallery/sanibel-shells-art.gif" width="120" alt="Sanibel Shells, art version"><br><b>Sanibel Shells</b><br><code>@sanibel-shells</code><br><code>@sanibel-shells-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/dry-tortugas.gif" width="120" alt="Dry Tortugas, clock face"> <img src="gallery/dry-tortugas-art.gif" width="120" alt="Dry Tortugas, art version"><br><b>Dry Tortugas</b><br><code>@dry-tortugas</code><br><code>@dry-tortugas-art</code></td><td align="center" valign="top"><img src="gallery/seven-mile-bridge.gif" width="120" alt="Seven Mile Bridge, clock face"> <img src="gallery/seven-mile-bridge-art.gif" width="120" alt="Seven Mile Bridge, art version"><br><b>Seven Mile Bridge</b><br><code>@seven-mile-bridge</code><br><code>@seven-mile-bridge-art</code></td><td align="center" valign="top"><img src="gallery/manatee-spring.gif" width="120" alt="Manatee Spring, clock face"> <img src="gallery/manatee-spring-art.gif" width="120" alt="Manatee Spring, art version"><br><b>Manatee Spring</b><br><code>@manatee-spring</code><br><code>@manatee-spring-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/ichetucknee-springs.gif" width="120" alt="Ichetucknee, clock face"> <img src="gallery/ichetucknee-springs-art.gif" width="120" alt="Ichetucknee, art version"><br><b>Ichetucknee</b><br><code>@ichetucknee-springs</code><br><code>@ichetucknee-springs-art</code></td><td align="center" valign="top"><img src="gallery/mangrove-tunnel.gif" width="120" alt="Mangrove Tunnel, clock face"> <img src="gallery/mangrove-tunnel-art.gif" width="120" alt="Mangrove Tunnel, art version"><br><b>Mangrove Tunnel</b><br><code>@mangrove-tunnel</code><br><code>@mangrove-tunnel-art</code></td></tr>
+</table>
+
 <a id="playlists"></a>
 
 ## Playlists
@@ -624,3 +639,9 @@ Québec in deep winter: carnival, ice canoes, Old Montréal and the frozen falls
 Louisiana at carnival time: the French Quarter, the bayous, crawfish and the river, in animated pixel art.
 
 <img src="gallery/french-quarter-rain-art.gif" width="48" alt="French Quarter Rain" title="French Quarter Rain"> <img src="gallery/atchafalaya-houseboat-art.gif" width="48" alt="Atchafalaya" title="Atchafalaya"> <img src="gallery/riverboat-dusk-art.gif" width="48" alt="Riverboat" title="Riverboat"> <img src="gallery/cajun-dance-hall-art.gif" width="48" alt="Cajun Dance Hall" title="Cajun Dance Hall"> <img src="gallery/evangeline-oak-art.gif" width="48" alt="Evangeline Oak" title="Evangeline Oak"> <img src="gallery/st-charles-streetcar-art.gif" width="48" alt="Streetcar under the Oaks" title="Streetcar under the Oaks"> <img src="gallery/crawfish-boil-art.gif" width="48" alt="Crawfish Boil" title="Crawfish Boil"> <img src="gallery/spoonbills-art.gif" width="48" alt="Roseate Spoonbills" title="Roseate Spoonbills"> <img src="gallery/king-cake-art.gif" width="48" alt="King Cake" title="King Cake"> <img src="gallery/beignets-art.gif" width="48" alt="Beignets" title="Beignets"> <img src="gallery/causeway-fog-art.gif" width="48" alt="The Causeway" title="The Causeway"> <img src="gallery/grand-isle-pelicans-art.gif" width="48" alt="Grand Isle" title="Grand Isle"> <img src="gallery/shotgun-houses-art.gif" width="48" alt="Shotgun Houses" title="Shotgun Houses"> <img src="gallery/jackson-square-art.gif" width="48" alt="Jackson Square" title="Jackson Square">
+
+### Yukon
+
+The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns, in animated pixel art.
+
+<img src="gallery/aurora-tent-art.gif" width="48" alt="Aurora Camp" title="Aurora Camp"> <img src="gallery/miles-canyon-art.gif" width="48" alt="Miles Canyon" title="Miles Canyon"> <img src="gallery/carcross-dunes-art.gif" width="48" alt="Carcross Dunes" title="Carcross Dunes"> <img src="gallery/kaskawulsh-ski-plane-art.gif" width="48" alt="Over the Icefield" title="Over the Icefield"> <img src="gallery/hot-springs-frost-art.gif" width="48" alt="Hot Springs" title="Hot Springs"> <img src="gallery/emerald-lake-ice-art.gif" width="48" alt="Emerald Lake" title="Emerald Lake"> <img src="gallery/dawson-ice-fog-art.gif" width="48" alt="Dawson City" title="Dawson City"> <img src="gallery/kluane-dall-sheep-art.gif" width="48" alt="Kluane Ridge" title="Kluane Ridge"> <img src="gallery/tagish-ice-fishing-art.gif" width="48" alt="Ice Fishing" title="Ice Fishing"> <img src="gallery/wood-bison-art.gif" width="48" alt="Wood Bison" title="Wood Bison"> <img src="gallery/dempster-highway-art.gif" width="48" alt="Dempster Highway" title="Dempster Highway"> <img src="gallery/yukon-river-ice-art.gif" width="48" alt="River Ice" title="River Ice"> <img src="gallery/klondike-sternwheeler-art.gif" width="48" alt="SS Klondike" title="SS Klondike">
