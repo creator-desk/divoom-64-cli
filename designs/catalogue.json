@@ -190,6 +190,11 @@
    "id": "louisiana",
    "title": "Louisiana",
    "about": "Louisiana in carnival season: the French Quarter, the bayous and the river in warm gold fading to purple dusk."
+  },
+  {
+   "id": "yukon",
+   "title": "Yukon",
+   "about": "The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns in blue polar twilight and pink low sun."
   }
  ],
  "designs": [
@@ -8740,6 +8745,305 @@
     "title": "The Causeway",
     "description": "The long causeway runs out across Lake Pontchartrain and disappears into the morning fog, brown pelicans resting on old pilings in front of it.",
     "gif": "gallery/causeway-fog-art.gif"
+   }
+  },
+  {
+   "template": "aurora-tent",
+   "title": "Aurora Camp",
+   "description": "A canvas wall tent glows warm on a frozen Yukon lake under rippling green northern lights, wood smoke rising and snowshoe tracks leading away.",
+   "tags": [
+    "yukon",
+    "aurora",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/aurora-tent.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "aurora-tent-art",
+    "title": "Aurora Camp",
+    "description": "A canvas wall tent glows warm on a frozen Yukon lake under rippling green northern lights, wood smoke rising and snowshoe tracks leading away.",
+    "gif": "gallery/aurora-tent-art.gif"
+   }
+  },
+  {
+   "template": "dawson-ice-fog",
+   "title": "Dawson City",
+   "description": "Old false-front buildings of a gold-rush town in ice fog at forty below, two sun dogs beside the low pink sun and a raven on a sign.",
+   "tags": [
+    "yukon",
+    "icefog",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "creative",
+   "face_gif": "gallery/dawson-ice-fog.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6F4FF",
+   "date": "#FFC8D6",
+   "art": {
+    "template": "dawson-ice-fog-art",
+    "title": "Dawson City",
+    "description": "Old false-front buildings of a gold-rush town in ice fog at forty below, two sun dogs beside the low pink sun and a raven on a sign.",
+    "gif": "gallery/dawson-ice-fog-art.gif"
+   }
+  },
+  {
+   "template": "klondike-sternwheeler",
+   "title": "SS Klondike",
+   "description": "The old sternwheeler SS Klondike rests on timber cribbing on the snowy riverbank in Whitehorse at twilight, ravens on her rail.",
+   "tags": [
+    "yukon",
+    "sternwheeler",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "creative",
+   "face_gif": "gallery/klondike-sternwheeler.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "klondike-sternwheeler-art",
+    "title": "SS Klondike",
+    "description": "The old sternwheeler SS Klondike rests on timber cribbing on the snowy riverbank in Whitehorse at twilight, ravens on her rail.",
+    "gif": "gallery/klondike-sternwheeler-art.gif"
+   }
+  },
+  {
+   "template": "miles-canyon",
+   "title": "Miles Canyon",
+   "description": "The jade-green Yukon River runs fast between snowy basalt walls and shelves of ice in Miles Canyon, ice pans drifting, a footbridge high across.",
+   "tags": [
+    "yukon",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/miles-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FAF8FF",
+   "date": "#FFDCE6",
+   "art": {
+    "template": "miles-canyon-art",
+    "title": "Miles Canyon",
+    "description": "The jade-green Yukon River runs fast between snowy basalt walls and shelves of ice in Miles Canyon, ice pans drifting, a footbridge high across.",
+    "gif": "gallery/miles-canyon-art.gif"
+   }
+  },
+  {
+   "template": "kluane-dall-sheep",
+   "title": "Kluane Ridge",
+   "description": "A small band of white Dall sheep picks along a snowy ridge in Kluane, the icefield peaks glowing pink beyond at sunset.",
+   "tags": [
+    "yukon",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/kluane-dall-sheep.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "kluane-dall-sheep-art",
+    "title": "Kluane Ridge",
+    "description": "A small band of white Dall sheep picks along a snowy ridge in Kluane, the icefield peaks glowing pink beyond at sunset.",
+    "gif": "gallery/kluane-dall-sheep-art.gif"
+   }
+  },
+  {
+   "template": "yukon-river-ice",
+   "title": "River Ice",
+   "description": "Round pans of ice drift down the wide Yukon River at dusk, frost smoke rising from the dark water between them and ravens calling overhead.",
+   "tags": [
+    "yukon",
+    "riverice",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/yukon-river-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "yukon-river-ice-art",
+    "title": "River Ice",
+    "description": "Round pans of ice drift down the wide Yukon River at dusk, frost smoke rising from the dark water between them and ravens calling overhead.",
+    "gif": "gallery/yukon-river-ice-art.gif"
+   }
+  },
+  {
+   "template": "emerald-lake-ice",
+   "title": "Emerald Lake",
+   "description": "Emerald Lake in the Yukon lies frozen glass-clear and glowing green among snowy mountains, snow streaks drifting over the ice as a raven's shadow crosses.",
+   "tags": [
+    "yukon",
+    "frozenlake",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/emerald-lake-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "emerald-lake-ice-art",
+    "title": "Emerald Lake",
+    "description": "Emerald Lake in the Yukon lies frozen glass-clear and glowing green among snowy mountains, snow streaks drifting over the ice as a raven's shadow crosses.",
+    "gif": "gallery/emerald-lake-ice-art.gif"
+   }
+  },
+  {
+   "template": "kaskawulsh-ski-plane",
+   "title": "Over the Icefield",
+   "description": "A small ski plane banks over a vast Yukon glacier striped with dark moraines, pink peaks on either side in the low winter sun.",
+   "tags": [
+    "yukon",
+    "glacier",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/kaskawulsh-ski-plane.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "kaskawulsh-ski-plane-art",
+    "title": "Over the Icefield",
+    "description": "A small ski plane banks over a vast Yukon glacier striped with dark moraines, pink peaks on either side in the low winter sun.",
+    "gif": "gallery/kaskawulsh-ski-plane-art.gif"
+   }
+  },
+  {
+   "template": "carcross-dunes",
+   "title": "Carcross Dunes",
+   "description": "Small sand dunes half under snow at Carcross in the Yukon, golden in the low pink sun, with tall lodgepole pines, a frozen lake and a snowshoe hare's tracks.",
+   "tags": [
+    "yukon",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/carcross-dunes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "carcross-dunes-art",
+    "title": "Carcross Dunes",
+    "description": "Small sand dunes half under snow at Carcross in the Yukon, golden in the low pink sun, with tall lodgepole pines, a frozen lake and a snowshoe hare's tracks.",
+    "gif": "gallery/carcross-dunes-art.gif"
+   }
+  },
+  {
+   "template": "hot-springs-frost",
+   "title": "Hot Springs",
+   "description": "A wild hot spring steams in the Yukon's boreal forest at minus thirty: turquoise water among dark rocks, every spruce and grass blade white with hoarfrost under a pink twilight sky.",
+   "tags": [
+    "yukon",
+    "hotspring",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/hot-springs-frost.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "hot-springs-frost-art",
+    "title": "Hot Springs",
+    "description": "A wild hot spring steams in the Yukon's boreal forest at minus thirty: turquoise water among dark rocks, every spruce and grass blade white with hoarfrost under a pink twilight sky.",
+    "gif": "gallery/hot-springs-frost-art.gif"
+   }
+  },
+  {
+   "template": "dempster-highway",
+   "title": "Dempster Highway",
+   "description": "A lone truck drives a winding snowy gravel road through the Tombstone Mountains on the Dempster Highway, under a pink noon twilight.",
+   "tags": [
+    "yukon",
+    "roadtrip",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/dempster-highway.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "dempster-highway-art",
+    "title": "Dempster Highway",
+    "description": "A lone truck drives a winding snowy gravel road through the Tombstone Mountains on the Dempster Highway, under a pink noon twilight.",
+    "gif": "gallery/dempster-highway-art.gif"
+   }
+  },
+  {
+   "template": "tagish-ice-fishing",
+   "title": "Ice Fishing",
+   "description": "A lone ice-fishing hole on frozen Tagish Lake in the Yukon under a pink evening sky: a fish flips out onto the snow and back while a whiskey jack watches from the stool.",
+   "tags": [
+    "yukon",
+    "icefishing",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/tagish-ice-fishing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "tagish-ice-fishing-art",
+    "title": "Ice Fishing",
+    "description": "A lone ice-fishing hole on frozen Tagish Lake in the Yukon under a pink evening sky: a fish flips out onto the snow and back while a whiskey jack watches from the stool.",
+    "gif": "gallery/tagish-ice-fishing-art.gif"
+   }
+  },
+  {
+   "template": "wood-bison",
+   "title": "Wood Bison",
+   "description": "A small herd of wood bison grazes a snowy meadow by a frozen river along the Alaska Highway at pink dusk, breath steaming in the cold.",
+   "tags": [
+    "yukon",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "yukon",
+   "category": "nature",
+   "face_gif": "gallery/wood-bison.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#FFD596",
+   "art": {
+    "template": "wood-bison-art",
+    "title": "Wood Bison",
+    "description": "A small herd of wood bison grazes a snowy meadow by a frozen river along the Alaska Highway at pink dusk, breath steaming in the cold.",
+    "gif": "gallery/wood-bison-art.gif"
    }
   }
  ]

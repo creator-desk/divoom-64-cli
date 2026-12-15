@@ -92,6 +92,8 @@ COLLECTIONS = [
      "Québec in deep winter: carnival, river ice and frozen falls in blue-white snow, pink-gold dusk and warm window light."),
     ("louisiana", "Louisiana",
      "Louisiana in carnival season: the French Quarter, the bayous and the river in warm gold fading to purple dusk."),
+    ("yukon", "Yukon",
+     "The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns in blue polar twilight and pink low sun."),
 ]
 
 MEMBERS = {
@@ -185,6 +187,9 @@ MEMBERS = {
     "louisiana": ["french-quarter-rain", "king-cake", "jackson-square", "beignets", "st-charles-streetcar",
                   "shotgun-houses", "riverboat-dusk", "crawfish-boil", "cajun-dance-hall", "atchafalaya-houseboat",
                   "evangeline-oak", "spoonbills", "grand-isle-pelicans", "causeway-fog"],
+    "yukon": ["aurora-tent", "dawson-ice-fog", "klondike-sternwheeler", "miles-canyon", "kluane-dall-sheep",
+              "yukon-river-ice", "emerald-lake-ice", "kaskawulsh-ski-plane", "carcross-dunes", "hot-springs-frost",
+              "dempster-highway", "tagish-ice-fishing", "wood-bison"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
