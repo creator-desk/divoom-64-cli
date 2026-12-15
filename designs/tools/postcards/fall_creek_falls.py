@@ -17,8 +17,9 @@ beds bend the way they do in a round gorge; `wall` colours by bed and then darke
 threads with fixed tones and their own starts, ends and softness, and long dashes that slide down them; the left edge never
 changes, and the right one feathers. `mist` and `rainbow` are laid over that as soft cover.
 
-The face. The same bowl with the fall down the right side at x 56-61, from the rim to the pool, and a plain sunlit wall
-washed by pale mist behind the text; nothing at x 10-54 above row 28 changes.
+The face. The same place: the cliff stands highest on the right, where the ribbon falls at x 56-61 almost the whole height
+of the panel, and its wooded rim (RIM) steps down to the left in uneven drops, so plain hazy sky lies behind the text.
+Nothing at x 10-54 above row 28 changes; the petal drops from the low rim on the left.
 """
 import math
 import os
@@ -211,18 +212,8 @@ def wall(T, B):
     side = 0.62 + 0.75 * vn(0 * XX + 3 * (XX > P['fall']), H, 6.0, 49) + 0.25 * vn(0 * XX, H, 1.7, 43)
     wet = np.exp(-(np.abs(XX - P['fall'] - 1.5) / (P['wet'] * side)) ** 2.4)
     s = s + wet * (P['stain'] - s) * (0.85 + 0.3 * (vn(A, 0.15 * H, 2.2, 46) - 0.5))
-    calm = P['calm'](XX, YY) if P['calm'] else np.zeros((N, N))
-    if P['calm']:
-        soft = np.zeros((N, N))                         # faint wandering beds, all pale enough for the text
-        for i, (top, tone) in enumerate(P['faint']):
-            edge = top + 2.4 * (vn(A, 0 * A + 9 * i, 11, 90 + i) - 0.5) + 0.8 * (vn(A, 0 * A, 3.6, 91 + i) - 0.5)
-            soft = np.where(h <= edge, tone, soft)
-        away = np.maximum(ease((16 - XX) / 5), np.maximum(ease((XX - 46) / 5), ease((YY - 25) / 3)))
-        soft = soft * (1 + 2.6 * away * (soft < -0.5))  # its ledges show clearly only away from the text
-        s = s * (1 - calm) + calm * (P['pale'] + soft + 0.5 * np.clip(B.u + 0.4, -0.6, 0.4))
-    on = H <= P['rim']
-    B.calm = calm * on
-    T.put(on, 'tn_falls_rock', np.where(calm > 0.6, whole(s, 8), whole(np.clip(s, 0.6, 9.4), 2)))
+    on = (YY >= P['skyline'][0]) if P['skyline'] else (H <= P['rim'])
+    T.put(on, 'tn_falls_rock', whole(np.clip(s, 0.6, 9.4), 2))
     # the hollow under the overhang
     lip = P['hollow'](XX) + 1.6 * (vn(A, 0 * A, 5, 50) - 0.5)
     d = lip - H
@@ -386,12 +377,19 @@ def visitors(T, P):
 
 
 INK = {'h': ('tn_falls_rock', 1.2), 's': ('tn_falls_rock', 6.6), 'r': ('tn_rust', 4.6), 'y': ('tn_sky', 8.6),
-       'b': ('tn_stone', 1.0), 'o': ('tn_falls_rock', 4.0), 'w': ('tn_falls_white', 7.5)}
+       'b': ('tn_stone', 0.8),
+       'H': ('tn_rust', 1.2), 'S': ('tn_falls_rock', 5.6), 'R': ('tn_rust', 3.4), 'Y': ('tn_sky', 6.8)}
 
 
 def canopy(T, B):
     """The wooded rim: hazy crowns behind, dark leafy edge hanging over the rock."""
     P, H, A = B.P, B.H, B.A
+    if P['skyline']:
+        rock, tree = P['skyline']
+        low = rock + 1.2 + 2.2 * (vn(XX, 0 * XX, 2.6, 81) - 0.35)
+        s = 3.4 + 2.8 * (vn(XX + 0.3 * YY, YY * 1.3, 2.7, 84) - 0.5) + 1.6 * (YY <= tree + 1) - 1.8 * ease((YY - low + 3) / 3)
+        T.put((YY >= tree) & (YY <= low), 'tn_moss', whole(np.clip(s, 0.8, 6.6)))
+        return
     hang = P['rim'] - P['hang'] - 2.4 * (vn(A, 0 * A, 2.6, 81) - 0.35)
     crown = P['rim'] + P['crown'] + 1.8 * np.abs(np.sin(A * 0.52 + 2 * vn(A, 0 * A, 6, 82))) + 1.4 * (vn(A, 0 * A, 2.2, 83) - 0.5)
     crown = crown - P['crown'] * ease(1.5 - np.abs(XX - P['fall'] - 1.5) / 5)     # a gap where the creek comes out
@@ -407,8 +405,9 @@ def still(art):
         P = PLAN[art]
         B = Bowl(P)
         W = Tones()
-        s = np.interp(YY, [0, 8, 16], [5.6, 7.2, 8.2])
-        W.put(YY < N, 'tn_sky', whole(s, 2))
+        W.put(YY < N, 'tn_sky', whole(np.interp(YY, *P['sky']), P['skystep']))
+        if P['ridge']:
+            W.put(YY >= np.round(curve(P['ridge'], XX)), 'tn_haze', whole(7.6 + 0.9 * ease((YY - 24) / 8), 4))
         wall(W, B)
         canopy(W, B)
         F = Tones()
@@ -420,8 +419,6 @@ def still(art):
         bushes(R, P)
         im = np.zeros((N, N, 3))
         W.lay(im)
-        haze = whole(0.45 * B.calm * (W.name == W.index('tn_falls_rock')), 16)[..., None]
-        im = im * (1 - haze) + colours('tn_sky', np.array(8.2)) * haze         # the mist that washes the face's wall
         F.lay(im)
         _STILL[art] = im, R
     return _STILL[art]
@@ -466,7 +463,19 @@ def frame_at(p, art):
     return im
 
 
-TWO = [(['h.', 's.', 'rr', 'rr', 'b.'], INK), (['.h', '.s', 'yy', 'yy', 'b.'], INK)]
+# two visitors: one stands, one sits with the knees out over the boulder's edge
+TWO = [(['hh', 'ss', 'rr', 'rR', 'bb', '.b'], INK), (['HH', 'SS', 'yy', 'yYb', '..b'], INK)]
+
+def rim(steps, seed, rough):
+    """The face's rim: level shelves of unlike length joined by short drops, as a row for every column."""
+    return np.round(np.interp(XX, [a for a, _ in steps], [b for _, b in steps]) + rough * (vn(XX, 0 * XX, 2.3, seed) - 0.5))
+
+
+# the cliff is highest on the right, where the creek goes over, and steps down to the left: the rock's top, the trees' top
+RIM = (rim([(0, 35), (11, 34.4), (15, 31), (28, 30.4), (32, 28.4), (44, 28), (46, 25), (47, 18), (49, 15.6), (50, 8), (53, 6), (54, 3),
+            (56, 2), (61, 2), (62, 3), (64, 3)], 85, 1.0),
+       rim([(0, 31), (10, 30.6), (14, 27.4), (28, 27.2), (32, 26), (45, 25.6), (46, 21), (47, 14.6), (48.6, 12.4), (49.4, 5.4), (52, 3.4),
+            (53, 0), (55, 0), (56, 2), (61, 2), (62, 0), (64, 0)], 86, 1.8))
 
 PLAN = {
     True: dict(
@@ -475,7 +484,8 @@ PLAN = {
         ends=[2, 2, 2, 2, 0.86, 0.93],
         beds=[(40, 7.1), (33.0, 5.2), (31.4, 7.5), (25.6, 4.4), (23.8, 6.7), (19.4, 3.8)], seams=[(12, 0.45), (6.5, 0.5)], gloom=2.6, turn=1.6,
         wet=5.0, stain=2.0,
-        calm=None, pale=0, hollow=lambda x: 18.5 - 0.0075 * (x - 34) ** 2,
+        skyline=None, ridge=None, sky=([0, 8, 16], [5.6, 7.2, 8.2]), skystep=2,
+        hollow=lambda x: 18.5 - 0.0075 * (x - 34) ** 2,
         crown=2.6, hang=1.0,
         foot=1.0, shore=1.6, pool=(34, 53, 25, 7.6),
         rocks=[(6, 47, 6, 3, 1, 0.4, 2.6), (15, 46, 4, 2, 2, 0.3, 3.0), (57, 47, 5, 3, 3, 0.4, 3.4), (49, 45.6, 3, 1.6, 4, 0.2, 3.2)],
@@ -485,24 +495,25 @@ PLAN = {
                 (60, 53, 4.6, 5, 0.6), (51, 60, 4.8, 6, 0.8), (62, 63, 4.2, 7, 0)],
         mist=[(0, 0.6, 5.5, 2.6, 0.85, 0.0), (-5, 2.5, 4.4, 2.6, 0.55, 1.7), (5, 4, 4.4, 3.4, 0.6, 3.6), (-2, 7, 3.6, 4, 0.36, 5.0),
               (9, 8, 4.5, 3.6, 0.34, 0.8), (-11, 1, 5, 1.8, 0.35, 2.6), (12, 1, 5, 1.6, 0.35, 4.4)],
-        bow=(39, 52, 17, 88, 172), band=1.0, bowlight=0.62, petal=((10, 10), (14, 50)), ring=(26, 54, 11, 2.6)),
+        bow=(39, 52, 17, 88, 172), band=1.0, bowlight=0.62, petal=((10, 10), (8, 50)), ring=(26, 54, 11, 2.6)),
     False: dict(
         fall=56, reach=(66, 30), near=0.5, eye=49, rim=45.5, lip=2, land=53,
         threads=[8.2, 9.9, 7.6, 9.5, 6.4, 5.6], soft=[0.45, 0.25, 1.0, 0.6, 1.0, 0.8], land_at=[2, 0, 1, 0, 2, 3],
         starts=[0, 0, 0, 0.0, 0.12, 0.5], ends=[2, 2, 2, 2, 0.86, 0.93],
-        beds=[(50, 7.6), (24.6, 5.0), (23.4, 7.2), (19.0, 4.4), (17.6, 6.2), (14.4, 3.6)], seams=[(8, 0.45), (4.5, 0.5)],
-        gloom=2.4, turn=1.0,        faint=[(60, -0.1), (43.4, -0.6), (42.2, 0.2), (37, -0.15), (33.4, -0.65), (32.2, 0.3), (28.4, -0.1)], wet=4.2, stain=1.6,
-        calm=lambda x, y: ease((36 - y - 0.10 * (56 - x)) / 8) * ease((53.5 - x - 1.5 * np.sin(y / 3.1)) / 6), pale=8.3,
-        hollow=lambda x: 14.5 - 0.0035 * (x - 44) ** 2, crown=2.4, hang=0.2,
+        beds=[(60, 7.2), (41.5, 5.2), (40, 7.5), (32, 4.6), (30.2, 7.0), (24.4, 5.0), (23, 7.4), (17.4, 4.4), (15.8, 6.9), (11.0, 4.0), (9.8, 6.7), (6.6, 4.2)],
+        seams=[(8.5, 0.45), (3.4, 0.5)], gloom=2.4, turn=1.4, wet=4.2, stain=1.8,
+        skyline=RIM, ridge=[(0, 24), (9, 25.4), (20, 27), (34, 26), (48, 27), (64, 27)],
+        sky=([0, 10, 24, 34], [4.6, 5.6, 7.0, 7.8]), skystep=8,
+        hollow=lambda x: np.interp(x, [0, 10, 30, 46, 56, 64], [4.2, 5.2, 8.2, 12.8, 15.0, 14]),
         foot=0.5, shore=1.6, pool=(38, 56, 27, 6.4),
-        rocks=[(6, 50, 6, 3, 1, 0.4, 2.6), (11, 49, 3, 1.6, 2, 0.3, 3.0), (63, 50.6, 4, 2.4, 3, 0.4, 3.4)],
+        rocks=[(4, 50, 6, 3, 1, 0.4, 2.6), (8, 49, 3, 1.6, 2, 0.3, 3.0), (63, 50.6, 4, 2.4, 3, 0.4, 3.4)],
         near_rocks=[(13, 59, 6.5, 3.6, 5, 0.2, 4.2), (2, 62, 7, 5, 6, 0.5, 3.0), (27, 65, 8, 3.4, 8, 0.45, 3.4), (42, 65, 7, 2.6, 9, 0.3, 3.2)],
         people=[(14, 55, TWO[0]), (17, 55, TWO[1])],
-        bushes=[(3, 3, 3.8, 1, 0.2), (4, 11, 2.8, 2, 0), (49, 0, 2.6, 3, 0.4), (64, 12, 2.4, 4, 0.2),
+        bushes=[(5, 33, 3.2, 1, 0.3), (25, 31, 2.4, 2, 0.2), (50, 15, 1.9, 4, 0.3), (51.4, 4, 1.8, 3, 0.5),
                 (61, 57, 4.2, 5, 0.6), (53, 62, 4.2, 6, 0.8), (63, 64, 3.4, 7, 0)],
         mist=[(0, 0.6, 5.5, 2.6, 0.85, 0.0), (-5, 2.5, 4.4, 2.6, 0.55, 1.7), (5, 4, 4.4, 3.4, 0.55, 3.6), (-2, 7, 3.6, 4, 0.36, 5.0),
               (-11, 1, 5, 1.8, 0.35, 2.6)],
-        bow=(56, 55, 16, 88, 172), band=1.0, bowlight=0.62, petal=((6, 14), (10, 54)), ring=(27, 57, 11, 2.2)),
+        bow=(56, 55, 16, 88, 172), band=1.0, bowlight=0.62, petal=((7, 34), (7, 54)), ring=(27, 57, 11, 2.2)),
 }
 
 
@@ -516,12 +527,46 @@ def film(art):
     return _CACHE[art]
 
 
+# The fitted colours of the art version (first) and those only the face needs, kept here so that a change to one version
+# never shifts the other's.
+PALETTE = """
+#0E4A47 #12604E #132641 #14403C #162D46 #19344B #1C3A50 #1C5240 #1E6F80 #207950 #224254 #247C8A #252E4F #274957
+#295645 #297686 #2A8894 #2C505A #2E3C66 #2E9252 #2F828F #30673A #313451 #32575F #348E98 #384B6D #396E44 #39949C
+#3A8893 #3B527B #3C3A56 #3C5A61 #3C6263 #4299A0 #445B81 #447C34 #459098 #46405A #466063 #46696E #467659 #467B9A
+#476B66 #486890 #4999A1 #49A0A4 #4D5D7C #4D833E #4EA853 #4F7176 #4F736D #506685 #517094 #51979E #536065 #536965
+#53737E #537668 #5488A4 #54A2A7 #568949 #574658 #57ABAC #587B76 #597899 #597D70 #5B7C7F #5B8395 #5C9EA5 #5D6669
+#5D748A #5D7F6C #5D8FA7 #5E8760 #5E96B0 #5F6E64 #5F9053 #5FA29C #60A8AB #618478 #627993 #62809E #62899A #62918A
+#639234 #63AFAF #648482 #657F6D #684D57 #68636B #687169 #68975E #6A7F96 #6A8C80 #6A973E #6A97AC #6AAB9B #6BAFB1
+#6C86A2 #6D919C #6DA3B7 #6E8C89 #6F9D99 #70706F #709D8A #719D49 #729385 #729E69 #7393A5 #75938C #75B6B5 #767768
+#76886F #77AD99 #78A253 #795456 #7A9BAB #7BADBE #7BBBA7 #7C998E #7D987A #7DA5B3 #7DA674 #7EA085 #7F9C93 #7FBDBA
+#82A834 #846F73 #85886C #85AEB8 #86308E #877D73 #87A398 #88A586 #88AD7F #89A2B1 #89C4BE #8A5A54 #8AB8C5 #8E9170
+#8E9D76 #8F8478 #917677 #91AA8F #91AB9F #92ACB6 #92BD9B #92C8C2 #93866D #93AA7F #93B589 #94BDC6 #97685A #99C4CC
+#9A7575 #9AB096 #9AB2A5 #9BCEC6 #9C9971 #9DB7BC #9DBC94 #A27A7B #A2916C #A33E9C #A37760 #A3BAAA #A4D2C9 #A5CCD0
+#A69B71 #A78A75 #A7A475 #A7BFC1 #AAC59F #AC9373 #ADC1B1 #AED8CD #B18765 #B1D3A4 #B2C7C5 #B2D4D3 #B5CAAD #B8C9B9
+#B9DDD0 #BCDAA4 #BE946A #C04CAA #C0D1BA #C0D1CC #C0DED5 #C5A275 #C5DAA8 #C8D5C4 #CBDAD1 #CC462A #CCE4D9 #CDAF80
+#D365B5 #D3BD8B #D4E8DC #DBCA96 #DDECDE #E0D8A1 #E5E1AF #E67EC0 #E6F0E0 #EAE9B6 #EDF4E2 #EF98CA #F2F6E4 #F6F8E6
+#F8B2D4 #FAFAE8 #FCCADD #FFFCEA #242F54 #5A1836 #AE332B #B18664 #C6A275 #CFE2A9 #E9ECB2
+""".split()
+FACE_EXTRA = """
+#A4CDA6 #98C6A7 #C6DEA6 #7A9474 #B4A372 #DCE6CE #B0887D #AED29E #9DA97A #4F829E #D0DEC2 #8EB373 #72666E #1A2242
+#435F73 #5D8A8E #79A490 #3A566C #806C6B
+""".split()
+
+
+def snapped(frames, names):
+    """Frames with each colour replaced by the nearest one named."""
+    table = np.array([rgb(c) for c in names], float)
+    seen, back = np.unique(frames.reshape(-1, 3), axis=0, return_inverse=True)
+    near = np.argmin(((seen[:, None] - table[None]) ** 2).sum(-1), axis=1)
+    return table[near][back.reshape(-1)].reshape(frames.shape)
+
+
 def paint_version(v):
-    fr = film(v.art)
+    fr = snapped(film(v.art), PALETTE if v.art else PALETTE + FACE_EXTRA)
     pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'falls')
 
 
 if __name__ == '__main__':
-    skies = {'wall': [(y, pk.shade('tn_falls_rock', PLAN[False]['pale'])) for y in (0, 14, 28)]}
+    skies = {'haze': [(y, pk.shade('tn_sky', s)) for y, s in list(zip(*PLAN[False]['sky']))[:3]]}
     _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT, skies=skies)
     pk.finish(problems, code)
