@@ -10,8 +10,8 @@ Something alive. A kestrel hangs in the wind over the road, rust back and tail, 
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the kestrel in its place, a small red car at the foot of the
 horseshoe. A gust runs up the bluff from right to left as one soft swell of lighter flowers, and the near flowers lean as it passes. The kestrel tilts,
-slides back four pixels, drops three, and climbs to its place again. The car follows the loop and is gone behind the trees; another like it comes in
-from the right and reaches the first one's place as the loop ends. The gold dashes on the river slip by whole pixels throughout.
+slides back three pixels, drops three, and climbs to its place again. The car follows the loop and is gone behind the trees; another like it comes in
+from the right and reaches the first one's place as the loop ends. The gold glints on the river slip by whole pixels throughout, well clear of the bird.
 
 The face. Plain evening sky lies behind the clock and the date; the cliffs stand in the side columns and the gorge lies below. Nothing at x 10-54 above
 row 28 changes.
@@ -663,48 +663,38 @@ def leaf(T, kind, x, foot, flip=False):
 
 # ---- what is alive, and the car
 
-# the kestrel, by hand, seen from a little above, facing right into the wind and looking down: d dark wing end and bill, b blue-grey wing, B its lit side,
-# s its shade, R rust back, o lit rust, r rust in shade, h slate crown, w c cream cheek and breast, k eye and tail band, t cream tail tip
+# the kestrel, by hand, seen from the side and a little above, facing right into the wind and looking down. Every pose has the same short tapered body, round head
+# and fanned tail; only its wings beat, always raised, broad at the body and swept back to a point, the near one larger.
+# d dark wing end and bill, b blue-grey wing, p its pale trailing edge, f far wing, R rust back, o lit rust, r rust in shade, c buff breast, h blue-grey crown,
+# w pale cheek, k dark mark and tail band, t pale tail tip
+_BODY = ['...pbbbRhwkh',
+         '....oRRRwwcd',
+         '..r.oRRcc...',
+         '.kRrRrc.....',
+         'tkRRr.......',
+         '.tkk........',
+         '..t.........']
 KESTREL = {
     'up': ['d...........',
-            'dd.......d..',
-            'sbd.....dd..',
-            '.Bbbd..Bbd..',
-            '..Bbbbbbb...',
-            '...BbbbRhhh.',
-            '....oRRRkwd.',
-            '..ooRRRRwwd.',
-            'oRRRRrrcc...',
-            'RRRk........',
-            'kkkR........',
-            'ttt.........'],
-    'mid': ['.........d..',
-            '........dd..',
-            '.ddd...Bbd..',
-            'dbbbbb.Bb...',
-            '.sBBBbbbb...',
-            '...sbbbRhhh.',
-            '....oRRRkwd.',
-            '..ooRRRRwwd.',
-            'oRRRRrrcc...',
-            'RRRk........',
-            'kkkR........',
-            'ttt.........'],
-    'bank': ['.dd.........',
-             '.sbd....dd..',
-             '..bbd..dbd..',
-             '..Bbbd.bb...',
-             '...Bbbbbb...',
-             '....BbbRhhh.',
-             '....obRRRkwd',
-             '...oRRRRrwwd',
-             '..oRRRrrcc..',
-             '.oRRRrc.....',
-             'oRRk........',
-             'kkkR........',
-             '.tt.........'],
+           'ddb....d....',
+           'dbbb...dd...',
+           '.bbbbb.fd...',
+           '.pbbbbbff...',
+           '..pbbbbfRhh.'] + _BODY,
+    'mid': ['............',
+            '.......dd...',
+            'dd.....dd...',
+            'ddbbb..fd...',
+            '.bbbbbbff...',
+            '..pbbbbfRhh.'] + _BODY,
+    'bank': ['.d..........',
+             '.ddb..d.....',
+             '..bbb.dd....',
+             '..bbbb.fd...',
+             '..pbbbbff...',
+             '..pbbbbfRhh.'] + _BODY,
 }
-KESTREL_INK = dict(d='#1C2044', b='#465C8E', B='#A4BCDC', s='#303C6C', R='#C85A28', o='#FFA050', r='#8E3430', h='#3C4A7C', w='#FFF4DE', c='#F6CC98', k='#181428', t='#FFF0D4')
+KESTREL_INK = dict(d='#1C2044', b='#40548C', p='#C4D4E8', f='#2E3C70', R='#C85A28', o='#F48C40', r='#8E3430', h='#5C78A8', w='#FFF4DE', c='#F6CC98', k='#181428', t='#FFF0D4')
 # a plain small car of no make, seen from above: level, steep and far away. b body, l lit body, g glass, k tyres and shade
 CARS = {'level': ['.ggl.', 'bbbbl', 'kbbbk'], 'steep': ['.gg', 'bbl', 'bbl', 'kkk'], 'far': ['gl', 'bb']}
 CAR_INK = dict(b='#B83440', l='#F48868', g='#2C3A66', k='#241C3C')
@@ -813,7 +803,7 @@ PLAN = {
             dict(side='right', air=0.0, step=3.0, seed=10, tiers=[('rock', (55, 7), 4), ('wood', (54.4, 12), 11), ('rock', (51, 15.4), 17), ('wood', (50.4, 19), 22), (None, (44.6, 24), 29)]),
         ],
         shore=[(0, 23), (33, 20.5), (40, 20), (44, 21), (64, 24)], water=[(20, 9.0), (24, 7.4), (30, 6.2), (34, 5.0), (39, 3.6)],
-        light=dict(x=38, rows=(21, 38), half=(0.8, 3.6), lean=-9, seed=4),
+        glints=[(24, 25, 3), (26, 22, 5), (26, 28, 1), (28, 19, 2), (28, 24, 4), (30, 21, 6), (31, 17, 2), (32, 25, 2), (33, 20, 4), (33, 27, 1), (35, 23, 5), (37, 26, 2)],
         bench=[(0, 42), (24, 40.4), (30, 39), (36, 37.6), (42, 36), (47, 35), (52, 35.8), (58, 35.2), (64, 34)],
         road=[(65, 37.4, 1.2), (58, 37.8, 1.3), (53, 39.2, 1.5), (54.6, 41, 1.8), (59.6, 43.6, 2.2), (60, 47.6, 2.8), (54, 50.8, 3.2), (46, 50.8, 3.2), (39.6, 47.8, 2.8), (39, 44, 2.2), (43, 41, 1.8), (47, 39, 1.5), (46, 37.2, 1.2), (42, 36.6, 1.0)],
         wall=(14, 50), line=(18, 42),
@@ -837,7 +827,7 @@ PLAN = {
             dict(side='right', air=0.0, step=3.0, seed=10, tiers=[('rock', (57, 18), 15), ('wood', (56.4, 23.6), 22), ('rock', (53, 28.6), 28), ('wood', (52.4, 31.4), 33), (None, (45, 35.6), 39)]),
         ],
         shore=[(0, 34), (33, 32.4), (40, 32), (44, 33), (64, 36)], water=[(32, 9.0), (35, 7.4), (39, 6.2), (42, 5.2), (46, 3.8)],
-        light=dict(x=38, rows=(33, 46), half=(0.8, 3.2), lean=-9, seed=4),
+        glints=[(36, 24, 4), (36, 18, 2), (38, 21, 6), (38, 28, 1), (40, 19, 3), (40, 25, 2), (41, 22, 1), (42, 24, 5), (43, 20, 2), (44, 23, 3), (45, 27, 1)],
         bench=[(0, 48), (24, 48), (30, 46.8), (36, 45.4), (42, 44), (47, 43), (52, 43.8), (58, 43.2), (64, 42)],
         road=[(65, 45.2, 1.2), (58, 45.6, 1.3), (53, 46.8, 1.5), (54.6, 48.4, 1.8), (59.6, 50.4, 2.2), (60, 53.6, 2.6), (54, 56.4, 3.0), (46, 56.4, 3.0), (39.6, 53.8, 2.6), (39, 50.8, 2.2), (43, 48.4, 1.8), (47, 46.6, 1.5), (46, 45.2, 1.2), (42, 44.8, 1.0)],
         wall=(14, 49), line=(18, 41),
@@ -864,11 +854,40 @@ def gust(p, x):
 def hang():
     """The kestrel's loop: (pixels right, rows down, its drawing) at each pose. It hangs on quick wings; when the gust comes it tilts, slides back
     and drops, then climbs to its place."""
-    slide = {9: (0, 0), 10: (-1, 0), 11: (-2, 1), 12: (-3, 1), 13: (-4, 2), 14: (-4, 3), 15: (-4, 3), 16: (-4, 3), 17: (-3, 2), 18: (-3, 2), 19: (-2, 1), 20: (-2, 1), 21: (-1, 0), 22: (-1, 0)}
+    slide = {9: (0, 0), 10: (-1, 0), 11: (-2, 1), 12: (-3, 1), 13: (-3, 2), 14: (-3, 3), 15: (-3, 3), 16: (-3, 3), 17: (-3, 2), 18: (-3, 2), 19: (-2, 1), 20: (-2, 1), 21: (-1, 0), 22: (-1, 0)}
     return [slide.get(p, (0, 0)) + ('bank' if 9 <= p <= 14 else 'up' if p // 2 % 2 == 0 else 'mid',) for p in range(BEATS)]
 
 
 HANG = hang()
+
+
+_NEAR = {}
+
+
+def near_bird(art):
+    """The pixels within 3 px of any place the kestrel takes in the loop: no light on the water there."""
+    if art not in _NEAR:
+        on = np.zeros((N, N), bool)
+        for dx, dy, pose in HANG:
+            rows = KESTREL[pose]
+            for j, row in enumerate(rows):
+                for i, ch in enumerate(row):
+                    if ch != '.':
+                        on |= np.hypot(XX - PLAN[art]['bird'][0] - dx - i, YY - PLAN[art]['bird'][1] - dy + len(rows) - 1 - j) <= 3.2
+        _NEAR[art] = on
+    return _NEAR[art]
+
+
+def sparkle(glints, p):
+    """The sun broken on the river at pose p: {(x, row): step of or_river}. glints: dashes of unlike lengths laid by hand as (row, column, length). Each slips one
+    whole pixel out and back once a loop, and brightens once, at a time of its own."""
+    out = {}
+    for i, (r, x, long) in enumerate(glints):
+        u = p / BEATS + 0.37 * i
+        slip = int(round(0.8 * math.sin(2 * math.pi * u)))
+        for q in range(x + slip, x + slip + long):
+            out[q, r] = 8.6 + round(1.2 * (0.5 + 0.5 * math.sin(2 * math.pi * (u + 0.2)))  * 2) / 2
+    return out
 
 
 def still(art):
@@ -880,6 +899,8 @@ def still(art):
     for r in P['ridges']:
         ridge(A, **r)
     river_reach(A, P['shore'], P['water'])
+    calm = near_bird(art) & (A.name == A.index('or_river'))
+    A.step[calm] = np.minimum(A.step[calm], 7.0)             # plain silver water round the bird, no gold
     for h in P['lands']:
         headland(A, **h)
     top = np.round(curve(P['bench'], XX))
@@ -918,9 +939,9 @@ def frame_at(p, art):
     A, B, _, E, way = still(art)
     im = np.zeros((N, N, 3))
     A.lay(im)
-    for (x, r), a in light_path(P['light'], p).items():
-        if A.names[A.name[r, x]] == 'or_river':
-            im[r, x] = colours('or_river', np.array(8.2 + 1.8 * a))
+    for (x, r), a in sparkle(P['glints'], p).items():
+        if A.names[A.name[r, x]] == 'or_river' and not near_bird(art)[r, x]:
+            im[r, x] = colours('or_river', np.array(a))
     B.lay(im)
     for at in (P['car'] + CAR_STEP * p, P['car'] + CAR_STEP * (p - BEATS)):       # the next car reaches the first one's place as the loop ends
         car_on(im, way, at)
