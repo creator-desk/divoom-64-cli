@@ -1,18 +1,21 @@
 """garden-of-the-gods: Garden of the Gods, a design of the Colorado series.
 
-The picture. A clear morning after a night's snowfall at the foot of the Front Range. Three great fins of red sandstone,
-upended slabs worn into tall, thin, ragged-topped walls, rise from a snowy plain of juniper and scrub oak, each at its
-own angle and depth. The great fin stands left of the middle, its crest climbing from the left to a broken top and
-dropping sheer on the right; a second, lower and a little farther off, stands to its right, its crest falling the other
-way; a third, low and near, fills the left edge. Each is seen nearly broadside: a lit face of brick red and salmon in
-large crag masses, the upended beds showing as shallow grooves down from the crest, a few broken, nearly level bedding
-lines, fresh snow on its ledges, along its top and drifted against its foot, and a narrow end face in deep maroon-violet
-shade. Behind them the massive snowy Pikes Peak rises as one broad, rugged, flat-topped summit with a long shoulder to
-the left, its east face lit pink and cream by the low sun, blue gullies right of its ribs, rock along two of them,
-snowy forest on its lower slopes and on the foothills at its foot, under a deep high-altitude blue sky. In front a
-snowy path winds up between the fins past small rounded junipers and red-brown clumps of scrub oak, the plain crossed
-by the fins' and the junipers' long blue shadows, the near foreground in the shadow of a rise behind the viewer. Two
-bighorn sheep climb a snowy ledge across the great fin's lower face. No people, no signs, no lettering.
+The picture. A clear morning after a night's snowfall at the foot of the Front Range. Three great fins of red
+sandstone, upended slabs worn into tall, thin, ragged-topped walls, rise from a snowy plain of juniper and scrub oak,
+each at its own angle and depth. The great fin stands left of the middle, narrow, tall and leaning a little right, its
+crest a sawtooth of unlike notches and pinnacles climbing to a high point near its right end; a second, thinner, lower
+and a little farther off, stands to its right, leaning, its ragged crest falling the other way; a third, low and near,
+fills the left edge. Each is seen nearly broadside: a lit face of brick red and salmon in large crag masses, the
+upended beds showing as shallow grooves down from the crest, a few broken, nearly level bedding lines, fresh snow on
+its ledges, along its top and drifted against its foot, and a narrow end face in deep maroon-violet shade on the
+flank. Each fin is drawn upright and then leaned and narrowed toward its top. Behind them the massive snowy Pikes Peak
+rises as one broad, rugged, flat-topped summit with a long shoulder to the left, its east face lit pink and cream by
+the low sun, blue gullies right of its ribs, rock along two of them, snowy forest on its lower slopes and on the
+foothills at its foot, under a deep high-altitude blue sky. In front a snowy path winds up between the fins past three
+loose clumps of rounded, snow-dusted junipers and low red-brown scrub oak thickets with open snow between them, the
+plain crossed by the fins' and the junipers' long blue shadows, the near foreground in the shadow of a rise behind the
+viewer. Two bighorn sheep, small and in side profile, climb a snowy ledge slanting up across the great fin's lower
+face. No people, no signs, no lettering.
 
 Something alive. The low sun creeps down the great fin's face from its crest to its foot, and later draws back up. A
 wisp of cloud lifts off the peak's summit and drifts away. Powder sifts off the great fin's top edge in the breeze and
@@ -168,7 +171,7 @@ def env(p, span):
 
 # the land (fins, plain, path, bushes): px = ox + xa * sx, py = base - (ART_BASE - ya) * sy
 ART_BASE = 50.0
-LAND = {True: dict(ox=0.0, sx=1.0, sy=1.0, base=50.0), False: dict(ox=5.0, sx=0.80, sy=0.77, base=59.0)}
+LAND = {True: dict(ox=0.0, sx=1.0, sy=1.0, base=50.0), False: dict(ox=5.0, sx=0.80, sy=0.74, base=60.0)}
 # the peak and its foothills, placed on their own
 PEAK = {True: dict(ox=0.0, sx=1.0, sy=1.0, base=40.0), False: dict(ox=12.3, sx=0.82, sy=0.80, base=50.6)}
 PEAK_BASE = 40.0
@@ -329,21 +332,44 @@ def sample_layer(art, pl, ref, fn):
 # its foot's row, the tilt of its bedding, its seed and how hazed it is with distance. The lit face looks toward the
 # viewer and the low sun; the end face, right of the arete, is in shade.
 FINS = {
-    'B': dict(top=[(39.6, 46.0), (39.8, 30.0), (40.2, 24.6), (41.6, 23.8), (43.4, 24.0), (44.2, 24.8),
-                   (48.0, 27.0), (48.6, 28.6), (49.4, 28.4), (53.6, 31.0), (55.2, 32.0), (56.2, 36.2), (56.8, 46.0)],
-              arete=(53.4, 54.2), foot=46.5, dip=0.10, seed=310, haze=0.08,
-              grooves=[(42.8, 10.0), (45.8, 15.0), (49.6, 7.0), (52.0, 12.0)]),
-    'A': dict(top=[(11.0, 50.0), (11.2, 30.0), (11.6, 25.0), (15.8, 20.0), (20.0, 14.4), (20.6, 15.0), (21.4, 14.8),
-                   (25.0, 8.6), (26.4, 8.0), (27.6, 8.6), (28.8, 8.0), (29.6, 8.6), (30.2, 13.8), (31.6, 14.6),
-                   (32.4, 22.0), (32.8, 50.0)],
-              arete=(28.2, 30.2), foot=50.5, dip=-0.10, seed=320, haze=0.0,
-              grooves=[(13.8, 15.0), (17.2, 24.0), (20.8, 11.0), (24.2, 28.0)]),
+    'B': dict(top=[(42.0, 46.0), (42.2, 30.0), (42.8, 25.4), (44.0, 23.0), (45.0, 24.6), (46.2, 22.2), (47.4, 21.6),
+                   (48.2, 24.4), (49.4, 25.4), (50.4, 27.8), (51.2, 29.6), (51.8, 34.0), (52.0, 46.0)],
+              arete=(49.6, 50.4), foot=46.5, dip=0.10, seed=310, haze=0.08, lean=0.17, taper=0.25,
+              grooves=[(44.6, 10.0), (47.8, 14.0), (49.2, 8.0)]),
+    'A': dict(top=[(13.0, 50.0), (13.2, 30.0), (13.8, 26.4), (15.2, 24.6), (16.2, 26.0), (17.4, 19.6), (19.0, 18.4),
+                   (19.8, 20.6), (21.0, 13.0), (22.4, 11.4), (23.0, 13.2), (23.6, 8.0), (24.6, 5.4), (26.0, 4.8),
+                   (27.0, 6.4), (27.6, 10.0), (28.0, 16.0), (28.2, 30.0), (28.4, 50.0)],
+              arete=(25.6, 26.0), foot=50.5, dip=-0.10, seed=320, haze=0.0, lean=0.08, taper=0.12,
+              grooves=[(16.2, 14.0), (19.8, 22.0), (23.0, 12.0)]),
     'C': dict(top=[(-30.0, 24.0), (-8.0, 27.4), (-5.0, 28.6), (-2.6, 29.6), (0.0, 29.8), (1.4, 30.6), (3.0, 30.4),
                    (4.4, 31.2), (6.0, 31.6), (7.6, 32.4), (9.4, 33.0), (10.2, 33.4), (10.6, 36.6), (11.8, 37.2),
                    (12.2, 42.0), (12.6, 50.0), (13.0, 60.0)],
-              arete=(10.0, 11.0), foot=60.0, dip=0.0, seed=330, haze=0.0,
+              arete=(10.0, 11.0), foot=60.0, dip=0.0, seed=330, haze=0.0, lean=0.0, taper=0.0,
               grooves=[(-6.4, 8.0), (-2.4, 12.0), (2.2, 6.0), (5.8, 10.0), (8.2, 7.0)]),
 }
+
+
+def fin_centre(k):
+    xs = [p[0] for p in FINS[k]['top']]
+    return (xs[0] + xs[-1]) / 2
+
+
+def to_local(k, xa, ya):
+    """A fin is drawn upright in its own frame (its top, arete and grooves are in that frame's columns) and then
+    leaned and narrowed toward its top: the art-space column xa at row ya in the fin's own frame."""
+    f = FINS[k]
+    h = max(0.0, f['foot'] - ya)
+    c = fin_centre(k)
+    return c + (xa - c - f['lean'] * h) / (1 - f['taper'] * h / 40)
+
+
+def from_local(k, xl, ya):
+    f = FINS[k]
+    h = max(0.0, f['foot'] - ya)
+    c = fin_centre(k)
+    return c + f['lean'] * h + (xl - c) * (1 - f['taper'] * h / 40)
+
+
 FIN_ORDER = ('B', 'A', 'C')         # back to front
 
 
@@ -391,6 +417,7 @@ def fin_at(k, xa, ya):
     brick red and salmon in large crag masses with a few broken, nearly level bedding lines, fresh snow on some ledges
     and along its ragged top; the end face right of the arete is deep maroon-violet with a little blue snow."""
     f = FINS[k]
+    xa = to_local(k, xa, ya)
     top = fin_top(k, xa)
     if top is None or ya < top or ya > f['foot']:
         return None
@@ -414,7 +441,7 @@ def fin_at(k, xa, ya):
             continue
         dx = xa - (gx + 0.04 * (ya - gtop) + 0.4 * (vnoise(ya, gx, 3.0, sd + 7) - 0.5))
         if -1.0 <= dx < 0.0:
-            tone -= 0.75 * g
+            tone -= 1.1 * g
         elif 0.0 <= dx < 0.8:
             rim = max(rim, g)
     d = ya - top
@@ -445,7 +472,7 @@ def fin_at(k, xa, ya):
         up = 1 - t
         left = f['top'][0][0]
         across = (xa - left) / max(1.0, arete - left)            # the face turns a little from the sun toward its end
-        st = 5.3 + 2.2 * tone + 0.5 * up - 1.6 * dark + 1.3 * rim + 1.2 * crest - 1.0 * across
+        st = 5.3 + 2.2 * tone + 0.5 * up - 1.6 * dark + 1.3 * rim + 1.2 * crest - 1.4 * across ** 2
         lit_rock = ramp('co_redrock_sun', st)
         pre_rock = mix(ramp('co_redrock_sun', st - 1.3), ramp('co_redrock_shade', 5.8 + tone), 0.3)
         lit_snow = warm_snow(0.55 + 0.25 * tone)
@@ -453,7 +480,8 @@ def fin_at(k, xa, ya):
         lit = mix(lit_rock, lit_snow, snow)
         pre = mix(pre_rock, pre_snow, snow)
     else:
-        rock = ramp('co_redrock_shade', 3.6 + 1.2 * tone - 0.8 * dark + 0.5 * (1 - t))
+        # the shaded flank: maroon-violet, lighter high up where it stands against the deep sky
+        rock = ramp('co_redrock_shade', 4.4 + 1.0 * tone - 0.8 * dark + 1.6 * (1 - t) ** 2)
         sn = ramp('co_snow', 5.4 + 0.4 * tone)
         lit = pre = mix(rock, sn, 0.9 * snow)
     if f['haze']:
@@ -647,10 +675,24 @@ def plain(im, art):
 
 # small bushes are solid rounded blobs, wider than tall, whose top row is at least two pixels wide and whose sides
 # step down a row at a time, so no pixel sticks out as an arm: no plus, cross, T or letter shapes
-BUSHES = {4: [(1, 2, 2, 1), (1, 2, 2, 2)],
-          5: [(1, 2, 2, 2, 1), (2, 2, 2, 2, 1)],
-          6: [(1, 2, 3, 3, 3, 2), (2, 3, 3, 3, 2, 1)],
-          7: [(1, 2, 3, 3, 3, 3, 2), (2, 3, 3, 3, 3, 2, 1)]}
+def thicket_pixels(cx, fy, width, seed):
+    """A low thicket of scrub oak: a long mound one or two rows tall, wider than any juniper, ragged on top."""
+    rnd = random.Random(seed)
+    w = width + 2
+    x0 = int(round(cx - w / 2))
+    base = int(round(fy)) - 1
+    out = {}
+    for i in range(w):
+        h = 1 if i in (0, w - 1) else (2 if rnd.random() < 0.7 else 1)
+        for k in range(h):
+            out[(x0 + i, base - k)] = (1 - (k + 0.5) / 2, (i + 0.5) / w * 2 - 1)
+    return out
+
+
+BUSHES = {4: [(2, 3, 3, 2), (2, 2, 3, 2)],
+          5: [(2, 3, 3, 3, 2), (2, 3, 3, 2, 2)],
+          6: [(2, 3, 3, 3, 3, 2), (2, 2, 3, 3, 3, 2)],
+          7: [(2, 3, 3, 3, 3, 3, 2), (2, 2, 3, 3, 3, 3, 2)]}
 
 
 def bush_pixels(cx, fy, width, seed):
@@ -669,27 +711,11 @@ def bush_pixels(cx, fy, width, seed):
 
 
 def _bushes():
-    """Junipers and scrub oak over the plain in a few loose clumps of unlike size with open snow between them, larger
-    toward the viewer, kept off the path: (xa, ya, size, kind, seed)."""
-    rnd = random.Random(707)
-    path = [path_point(i / 60) for i in range(61)]
-    out = []
-    clumps = [(4.0, 44.0, 3), (15.0, 51.4, 2), (27.0, 51.4, 1), (42.0, 47.4, 2), (54.0, 47.6, 2), (48.0, 50.5, 3),
-              (61.0, 45.0, 2), (19.0, 55.0, 2), (45.0, 57.0, 3), (58.0, 60.5, 2), (6.0, 63.0, 2), (37.0, 63.5, 1)]
-    for cx, cy, n in clumps:
-        for _ in range(n * 6):
-            if sum(1 for b in out if b[5] == (cx, cy)) >= n:
-                break
-            xa, ya = cx + rnd.uniform(-5, 5), cy + rnd.uniform(-1.6, 1.6)
-            if min(math.hypot(xa - px, (ya - py) * 1.6) for px, py in path) < 4.5:
-                continue
-            size = (1.4 + 2.0 * smoothstep((ya - HORIZON) / 22)) * rnd.uniform(0.75, 1.25)
-            if any(math.hypot(xa - b[0], (ya - b[1]) * 2.2) < (size + b[2]) * 1.4 for b in out):
-                continue
-            out.append((xa, ya, size, 'oak' if rnd.random() < 0.45 else 'juniper', rnd.randint(0, 999), (cx, cy)))
-    out = [b[:5] for b in out]
-    out += [(14.8, 60.6, 2.8, 'juniper', 711)]          # a juniper at the near fin's foot
-    return sorted(out, key=lambda b: b[1])
+    """Junipers and scrub oak in three loose clumps with open snow between them: one at the great fin's foot, one
+    right of the far fin, one in the near right foreground: (xa, ya, size, kind, seed)."""
+    return sorted([(16.6, 51.8, 2.8, 'juniper', 701), (20.8, 51.6, 2.6, 'oak', 702), (23.6, 52.4, 1.9, 'juniper', 703),
+                   (49.6, 49.0, 2.4, 'juniper', 704), (53.4, 48.6, 2.8, 'oak', 705), (57.0, 49.6, 2.0, 'juniper', 706),
+                   (45.0, 58.6, 3.4, 'oak', 707), (50.6, 59.4, 3.0, 'juniper', 708)], key=lambda b: b[1])
 
 
 BUSH_LIST = _bushes()
@@ -702,7 +728,7 @@ def bush(im, art, xa, ya, size, kind, seed, hidden):
     pl = LAND[art]
     fx, fy = to_px(pl, xa, ya, ART_BASE)
     width = max(4, min(7, int(round(2 * size * pl['sx']))))
-    pix = bush_pixels(fx, fy, width, seed)
+    pix = bush_pixels(fx, fy, width, seed) if kind == 'juniper' else thicket_pixels(fx, fy, width, seed)
     tops = {}
     for (x, y) in pix:
         tops[x] = min(tops.get(x, 99), y)
@@ -717,9 +743,17 @@ def bush(im, art, xa, ya, size, kind, seed, hidden):
         if kind == 'oak':
             step += 1.4
         c = ramp(name, step)
-        if y == tops[x] and x in snow_cols:
-            c = mix(c, warm_snow(0.6), 0.75 if kind == 'juniper' else 0.55)
-        put(im, x, y, c)
+        a = 1.0
+        if kind == 'juniper':
+            if y == tops[x] and x in snow_cols:
+                c = mix(c, warm_snow(0.6), 0.75)
+            elif noise(x, y, seed + 5) > 0.8 and dep < 0.6:
+                c = mix(c, warm_snow(0.5), 0.35)                     # a dusting of snow in the boughs
+        else:
+            a = 0.55 if abs(side) > 0.75 else 0.9                     # the thicket's twiggy edges are soft
+            if y == tops[x] and noise(x, 0, seed + 6) > 0.6:
+                c = mix(c, warm_snow(0.6), 0.4)
+        put(im, x, y, c, a)
     # its short blue shadow on the snow, cast right by the low sun
     y = int(round(fy)) - 1
     for x in range(int(round(fx + width / 2)), int(round(fx + width / 2 + 1.2 * width)) + 1):
@@ -868,29 +902,25 @@ def birds(im, art, p):
 # ---- the bighorn sheep
 
 SHEEP = {
-    # facing left, climbing: a thick buff horn curling back and down round the side of the raised dark head, a pale
-    # muzzle, a grey-brown coat, a cream rump at the tail end, four legs on the ledge
-    'stand': ['..hhh.....',
-              '.DDDhh....',
-              'mDDhh.....',
-              '.DDBBBBBr.',
-              '..BBBBBBrr',
-              '..bBBBBBr.',
-              '..l.l..l.l'],
-    'step': ['..hhh.....',
-             '.DDDhh....',
-             'mDDhh.....',
-             '.DDBBBBBr.',
-             '..BBBBBBrr',
-             '..bBBBBBr.',
-             '.l..l.l..l'],
+    # facing right, climbing: a cream rump, a dark-brown back, a grey-brown flank, the head raised a row above the
+    # back with a 2 px buff horn curled behind it and a pale muzzle, thin legs on the ledge
+    'stand': ['....hD.',
+              'DDDDhDm',
+              'rBBBBD.',
+              'rBBBB..',
+              '.l.l.l.'],
+    'step': ['....hD.',
+             'DDDDhDm',
+             'rBBBBD.',
+             'rBBBB..',
+             'l..l..l'],
 }
-SHEEP_LEGEND = {'h': ('co_redrock_sheep', 6.4), 'H': ('co_redrock_sheep', 4.6), 'm': ('co_redrock_sheep', 9.0),
-                'D': ('co_redrock_sheep', 1.6), 'b': ('co_redrock_sheep', 2.0), 'B': ('co_redrock_sheep', 3.2),
-                'r': ('co_redrock_sheep', 9.6), 'l': ('co_redrock_sheep', 0.8)}
+SHEEP_W = 7
+SHEEP_LEGEND = {'h': ('co_redrock_sheep', 6.6), 'm': ('co_redrock_sheep', 8.6), 'D': ('co_redrock_sheep', 1.3),
+                'B': ('co_redrock_sheep', 3.4), 'r': ('co_redrock_sheep', 9.8), 'l': ('co_redrock_sheep', 0.8)}
 # the ledge they climb across the great fin's lower face: art-space (x, row) at its low left end, and its rise per
 # pixel to the right
-LEDGE = (11.0, 47.6, 0.22)
+LEDGE = (12.0, 47.6, 0.34)
 
 
 def ledge_row(art, x):
@@ -901,12 +931,13 @@ def ledge_row(art, x):
 
 
 def sheep_period(art):
-    """The sheep walk a loop of column places along the ledge: from hidden behind the near fin, across the great
-    fin's face, to hidden round its far end. Returns (the first place's column, the loop's length, even)."""
+    """The sheep walk a loop of column places along the ledge: from hidden round the great fin's near end, across
+    its face, to hidden round its far end. Returns (the first place's column, the loop's length, even)."""
     pl = LAND[art]
-    near = to_px(pl, FINS['C']['arete'][1], LEDGE[1], ART_BASE)[0]
-    far = to_px(pl, FINS['A']['arete'][1], LEDGE[1], ART_BASE)[0]
-    x0 = int(math.floor(near)) - 10
+    row = LEDGE[1] - 2
+    near = to_px(pl, from_local('A', FINS['A']['top'][0][0], row), row, ART_BASE)[0]
+    far = to_px(pl, from_local('A', FINS['A']['arete'][1], row), row, ART_BASE)[0]
+    x0 = int(math.floor(near)) - SHEEP_W
     length = int(math.ceil(far)) - x0
     return x0, length + (length % 2)
 
@@ -927,7 +958,7 @@ def sheep_at(art, p):
         s = start + sheep_steps(p) * half // len(SHEEP_STEPS)
         x = x0 + s
         moving = p in SHEEP_STEPS
-        out.append(('step' if moving and p % 2 else 'stand', x, ledge_row(art, x + 5)))
+        out.append(('step' if moving and p % 2 else 'stand', x, ledge_row(art, x + 3)))
     return out
 
 
@@ -937,14 +968,14 @@ def ledge(im, art):
     pl = LAND[art]
     x0, L = sheep_period(art)
     ex, ey = to_px(pl, LEDGE[0], LEDGE[1], ART_BASE)
-    for x in range(x0, x0 + L + 10):
+    for x in range(x0, x0 + L + SHEEP_W):
         yf = ey - LEDGE[2] * (x + 0.5 - ex) / pl['sx'] * pl['sy'] - 0.5     # the ledge's top, unrounded
         for y in range(int(yf) - 1, int(yf) + 3):
             if not (0 <= x < N and 0 <= y < N) or face_a[y, x] <= 0.5:
                 continue
-            snow = max(0.0, min(1.0, y + 1 - yf)) * max(0.0, min(1.0, yf + 1.1 - y))
-            under = max(0.0, min(1.0, y - yf - 0.1)) * max(0.0, min(1.0, yf + 2.2 - y))
-            put(im, x, y, ramp('co_redrock_shade', 4.0), 0.5 * under)
+            snow = max(0.0, min(1.0, y + 1 - yf)) * max(0.0, min(1.0, yf + 1.6 - y))
+            under = max(0.0, min(1.0, y - yf - 0.6)) * max(0.0, min(1.0, yf + 2.8 - y))
+            put(im, x, y, ramp('co_redrock_shade', 3.0), 0.75 * under)
             put(im, x, y, warm_snow(0.55), 0.85 * snow)
 
 
@@ -953,7 +984,7 @@ def sheep(im, art, p):
     view: they come out from behind the near fin and go round the great fin's far end."""
     face_a = fins(art)[5]
     for name, x0, foot in sheep_at(art, p):
-        rows = [r[::-1] for r in SHEEP[name]]
+        rows = SHEEP[name]
         y0 = foot - len(rows)
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
