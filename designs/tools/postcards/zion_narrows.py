@@ -19,9 +19,10 @@ ferns and leave small rings.
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses.
 
-The face. The shaded wall leans out over the river and fills the top, calm and dark behind the clock and date; the
-glowing wall runs the panel's full height at the right and the bend opens under the overhang. Nothing there moves. The art
-version stands back from the wall and shows the whole height, up to the sky.
+The face. The shaded wall stands calm and dark behind the clock and date, its edge upright but for three broken steps
+low down. Past it the canyon goes back in curtains, rust-red and orange, to a small bend of pale sunlit stone. The lit
+wall rises the panel's full height at the right, with a scrap of blue sky over its rim. Nothing beside the text moves.
+The art version stands back from the wall and shows the whole height, up to the sky.
 
 How a wall is drawn. A curtain is its free edge and its foot. Inside it a smooth relief (relief()) is lit from the
 glowing bend, a ledge adds a lit lip, a dark seam and the stains below it, and tones are rounded to whole ramp steps.
@@ -53,6 +54,8 @@ pk.register_ramps({
     'ut_narrows_shade': pk.make_ramp(['#1A1238', '#2E1E50', '#4A2E62', '#70425E', '#A05A50', '#D88650']),
     # the stream: ut_water a little bluer, so that it never reads as grass
     'ut_narrows_stream': pk.make_ramp(['#0A2A46', '#0C4C60', '#16787C', '#44A698', '#98D6BC', '#ECFAE4']),
+    # sunlit stone at the face's small bend: rust through honey to a pale cream
+    'ut_narrows_bend': pk.make_ramp(['#7A3440', '#B85038', '#E48A4C', '#F8C488', '#FDE8C4']),
     # the lit wall lying on the water: rust over bottle green to honey
     'ut_narrows_shine': pk.make_ramp(['#123E50', '#5A4A4C', '#B05C34', '#F08C3C', '#FFC468', '#FFF0B8']),
 })
@@ -129,18 +132,20 @@ CURTAINS = {
         ('L1', 'L', [(0, 29), (3, 31), (9, 29), (12, 25), (18, 24), (21, 19), (28, 18), (31, 20), (36, 17), (41, 12),
                      (46, 11), (64, 11)], [(0, 55), (16, 49)], 'ut_narrows_shade', 3.6, 1.3)],
     'face': [
-        ('far', 'R', [(0, 27), (64, 18)], [(0, 46), (32, 46), (44, 48), (64, 48)], 'ut_rock', 7.0, 0.8),
-        ('R2', 'R', [(0, 49), (20, 50), (28, 46), (33, 49), (36, 49), (38, 47), (42, 50), (64, 50)],
-         [(40, 47), (64, 49)], 'ut_rock', 5.4, 1.0),
-        ('L2', 'L', [(0, 50), (28, 44), (31, 37), (35, 36), (38, 31), (43, 31), (46, 29), (64, 29)],
-         [(0, 51), (34, 47)], 'ut_rock', 3.2, 1.0),
-        ('R1', 'R', [(0, 58), (9, 60), (18, 57), (27, 59), (34, 57), (44, 58), (47, 61), (64, 61)],
-         [(50, 51), (64, 53)], 'ut_rock', 4.8, 1.2),
-        ('L1', 'L', [(0, 56), (6, 57), (13, 55), (20, 56), (25, 53), (28, 46), (30, 38), (32, 29), (36, 23), (42, 19),
-                     (47, 14), (52, 14), (64, 14)],
-         [(0, 58), (18, 53)], 'ut_narrows_shade', 3.75, 0.6)],
+        ('far', 'R', [(0, 70), (11, 70), (12, 27), (64, 18)], [(0, 46), (36, 46), (47, 48), (64, 48)],
+         'ut_narrows_bend', 5.6, 0.5),
+        ('R2', 'R', [(0, 70), (11, 70), (12, 56), (30, 56), (31, 54), (36, 54), (37, 52), (42, 52), (43, 54), (64, 54)],
+         [(40, 48), (64, 49)], 'ut_rock', 5.2, 1.1),
+        ('L2', 'L', [(0, 52), (30, 52), (31, 48), (35, 47), (40, 46), (41, 43), (64, 42)],
+         [(0, 51), (40, 47)], 'ut_rock', 3.7, 1.0),
+        ('R1', 'R', [(0, 62), (2, 61), (3, 59), (5, 59), (6, 57), (9, 56), (10, 55), (19, 55), (20, 56), (28, 59),
+                     (35, 58), (36, 60), (45, 59), (47, 61), (64, 61)], [(50, 51), (64, 53)],
+         'ut_rock', 6.1, 1.2),
+        ('L1', 'L', [(0, 55), (11, 55), (12, 56), (27, 56), (28, 49), (31, 48),
+                     (32, 43), (36, 42), (41, 42), (42, 36), (47, 35), (48, 30), (64, 30)],
+         [(0, 58), (14, 54), (30, 50)], 'ut_narrows_shade', 4.7, 0.4)],
 }
-GLOW = {'art': (35, 33), 'face': (41, 40)}
+GLOW = {'art': (35, 33), 'face': (49, 40)}
 # Ledges, by curtain: a line of (column, row) whose lip catches the light, with varnish running down from under it.
 LEDGES = {
     'art': {'R1': [[(51, 29), (56, 27), (60, 27), (64, 24)], [(52, 9), (57, 11), (64, 10)]],
@@ -148,11 +153,10 @@ LEDGES = {
             'L2': [[(18, 31), (22, 30), (27, 31)]],
             'far': [[(28, 23), (33, 22), (37, 24)], [(34, 33), (38, 32), (44, 34)]],
             'L1': [[(0, 18), (6, 17), (12, 20), (19, 20)], [(5, 36), (11, 35), (16, 37)]]},
-    'face': {'R1': [[(58, 19), (64, 17)], [(57, 35), (64, 33)]],
-             'R2': [[(50, 12), (54, 13), (59, 11)], [(48, 37), (53, 36), (58, 38)]],
-             'L2': [[(26, 41), (31, 40)]],
-             'far': [[(40, 40), (44, 39), (48, 41)]],
-             'L1': [[(0, 38), (7, 37), (13, 39), (19, 38)]]},
+    'face': {'R1': [[(55, 18), (59, 17), (64, 18)], [(56, 33), (60, 32), (64, 33)]],
+             'L2': [[(38, 43), (42, 43)]],
+             'far': [[(46, 36), (50, 36), (54, 37)]],
+             'L1': [[(0, 38), (7, 37), (13, 39), (19, 38)], [(35, 32), (44, 31)]]},
 }
 
 
@@ -187,8 +191,8 @@ def wall(which, i, c):
     s += BODY[name] * (1 - np.clip(d / (24 * z), 0, 2))
     if name == 'far':                                           # the sun comes in on a slant and lights the near part
         sun = (YY - gy) + 0.9 * (XX - gx) + 3.0 * (vn(XX, YY, 4, 5) - 0.5)
-        line = -9.0 if which == 'art' else -8.0
-        s = np.where(sun > line, 8.9, 6.6) + 0.5 * (vn(XX, YY, 5 * z, 7) > 0.55)
+        line, sunlit, shady = (-9.0, 8.9, 6.6) if which == 'art' else (-4.0, 7.7, 5.6)
+        s = np.where(sun > line, sunlit, shady) + 0.5 * (vn(XX, YY, 5 * z, 7) > 0.55)
         stain = vn(XX + 0.10 * YY, 0.05 * YY, 2.3, 9)           # long rusty stains, broad and few
         s += np.where(stain > 0.72, -1.2, 0)
         s += np.where((sun > line + 5) & (stain < 0.5) & (YY > gy - 6 * z), 0.8, 0)       # its heart, low on the wall
@@ -203,12 +207,13 @@ def wall(which, i, c):
         streak = vn(XX, 0 * XX, 2.0, seed + 60 + n) > 0.52
         s = np.where(here & streak & (under > 0) & (under < run), s - (1.5 if name != 'L1' else 0.8), s)
     if side == 'R' and name != 'far':                           # the free edge turns away from us
-        s = np.where(inn < 1.2, s - 1.9, np.where(inn < 2.4, s - 0.8, s))
+        s = np.where(inn < 1.2, s - (1.9 if which == 'art' else 3.0), np.where(inn < 2.4, s - 0.8, s))
     if name == 'L2':
         s = np.where(inn < 1.2, np.maximum(s + 1.6, 5.0), s)
     if name == 'L1':
         near = np.clip(1 - np.hypot(XX - gx, YY - gy) / (26 * z), 0, 1)        # the glow creeps round its edge
-        s = np.where(inn < 1.0, s + 1.6 + 2.0 * near, np.where(inn < 3.2, s + 2.2 * near, s))
+        creep = 2.0 if which == 'art' else 0.6
+        s = np.where(inn < 1.0, s + 1.6 + creep * near, np.where(inn < 3.2, s + 1.1 * creep * near, s))
     rows, dark = FOOT[name]
     s = np.where(down <= rows, s - dark, s)
     return on, s
@@ -260,19 +265,24 @@ def stream(which, L):
     v2 = vn(XX / long + off * 1.7, row * 3.77, 1.0, 83)
     # the wall above, mirrored, slid a little from row to row
     j = YY - top
-    sx = np.clip(np.round(XX + 2.4 * (_hash(row // 2, 0 * XX, 84) - 0.5)), 0, N - 1).astype(int)
+    aside = 0 if which == 'art' else 5                          # on the face, clear of the boulder
+    sx = np.clip(np.round(XX + aside + 2.4 * (_hash(row // 2, 0 * XX, 84) - 0.5)), 0, N - 1).astype(int)
     t = np.round(top - 2 - 0.9 * j)
     sy = np.clip(t[row, sx], 0, N - 1).astype(int)
     who, st = L['whose'][sy, sx], L['step'][sy, sx]
     names = [c[0] for c in CURTAINS[which]]
-    lit = np.where(np.isin(who, [names.index('far'), names.index('R2')]), np.clip((st - 5.6) / 3.0, 0, 1), 0)
+    dull = 5.6 if which == 'art' else 4.2
+    lit = np.where(np.isin(who, [names.index('far'), names.index('R2')]), np.clip((st - dull) / 3.0, 0, 1), 0)
     lit *= np.clip(1.15 - j / 17, 0, 1)
     shade = np.isin(who, [names.index('L1'), names.index('L2')])
     soft = np.stack([np.roll(shade.astype(float), i, axis=1) for i in range(-5, 6)]).mean(axis=0) + 0.5 * (v - 0.5)
-    tone = 4.4 - 1.8 * np.clip(soft, 0, 1) + 0.05 * d + np.where(v2 > 0.66, 0.9, np.where(v2 < 0.3, -0.8, 0))
-    warm = on & (lit > 0.3) & (v > 0.36 + 0.012 * d)
+    tone = (4.4 if which == 'art' else 5.1) - 1.8 * np.clip(soft, 0, 1) + 0.05 * d
+    tone += np.where(v2 > 0.66, 0.9, np.where(v2 < 0.3, -0.8, 0))
+    warm = on & (lit > 0.3) & (v > (0.36 + 0.012 * d if which == 'art' else 0.3))
     (lead, base), _ = START[which]
     warm &= (XX >= lead + 9) | (YY < base - 8)                  # plain cool water behind the hikers
+    if which == 'face':                                         # thin single dashes with turquoise between them
+        warm &= (row % 2 == 0) & (d < 12)
     side = np.roll(warm, 1, axis=1) & np.roll(warm, -1, axis=1)                 # only dashes of three pixels or more
     warm = warm & (side | np.roll(side, 1, axis=1) | np.roll(side, -1, axis=1))
     return dict(on=on, tone=tone, warm=warm, lit=lit, ph=0.31 * row + 1.2 * v, v=v, shade=shade)
@@ -315,7 +325,7 @@ FERN = ['GlGG.lG',
         'g.g.Gg.',
         '..g..g.',
         '.....g.']
-PLANTS = {'art': [(SHRUB, 39, 38), (FERN, 12, 21), (FERN[:3], 57, 28)], 'face': [(SHRUB, 43, 43), (FERN[:4], 5, 39)]}
+PLANTS = {'art': [(SHRUB, 39, 38), (FERN, 12, 21), (FERN[:3], 57, 28)], 'face': [(SHRUB, 45, 43), (FERN[:4], 5, 39)]}
 
 
 def boulders(im, which):
@@ -532,8 +542,47 @@ def film(art):
     return _CACHE[art]
 
 
+# The panel's colours are fitted for both versions at once, so a change to the face would shift the art version's. These
+# are the art version's own; the face is painted with them and a few pale stone tones of its own (240 in all).
+PALETTE = """
+#0C445A #0C495E #0C4E61 #0E5465 #0F5968 #105E6C #11626E #126671 #136972 #136C74 #147077 #157479 #16777B
+#187A7D #194DAB #1A1238 #1B7D7F #1C433D #1E4157 #1E8081 #1F495D #1F58B7 #208282 #215060 #228483 #241844
+#258785 #2764C0 #283650 #288A87 #294057 #295A66 #2B485D #2B8D89 #2C2850 #2D4F61 #2E1E50 #2E908B #2F6968
+#302E4A #31626C #32344E #32948D #34183E #355867 #35978F #372355 #393F53 #3A2038 #3A6646 #3A9C92 #3C1A3F
+#3C2659 #3C6B72 #3D5D6A #3E465A #3F4E60 #3FA195 #415665 #424154 #42636D #43A598 #447675 #452B5E #476D74
+#476E55 #484A58 #48A99A #4A2850 #4A2E62 #4A6793 #4A7D5E #4B1E41 #4B7695 #4C5D67 #4D7F9B #4DAB9C #4E374B
+#4E435B #4E666D #4F6F73 #50847C #511F42 #518B68 #527199 #52AE9E #5388A1 #54305A #547778 #553461 #555260
+#577B9E #57B1A0 #582142 #594353 #5983A2 #5A3030 #5A7D7B #5B9083 #5C89A6 #5C92A6 #5C966E #5D3860 #5D6C6B
+#5DB5A3 #606168 #607570 #60827F #612342 #627E76 #63505D #63B8A5 #6592AC #67A174 #683E5F #692542 #696B6F
+#69887B #69BBA8 #6A87AD #6A8984 #6B9BAF #6EBEAA #6F2742 #6F425E #6FA879 #707671 #708B52 #708E87 #718075
+#7191B3 #71A18E #729181 #73887A #7480C8 #74C2AD #756268 #759558 #782A40 #79907F #799389 #7A2E4C #7A4468
+#7BC5AF #7D8472 #7E4660 #7E495A #7E9A54 #7E9E5E #809884 #812C3E #81978E #81C9B2 #82914A #839D89 #858D78
+#86984F #874E57 #87A763 #87CCB5 #897E7D #8999D7 #8A2F3C #8B7836 #8B7B6A #8D9F53 #8FA48D #8FBB87 #90D1B8
+#91313A #91A194 #93813B #958671 #95A758 #985652 #989C83 #993438 #99A990 #9AD7BD #9CAAE0 #9DAC5C #9E9B40
+#A13836 #A6A547 #A6B299 #A8B4F0 #A9BB71 #A9DDC4 #AA3C35 #B05C34 #B0B69A #B13F33 #B16750 #B4695C #B8425A
+#B94331 #C04830 #C2E8D0 #C4492F #C84C2E #D0502C #D07438 #D5562C #D8C8A8 #DA5C2C #DBD4E7 #DBF3DC #DE622C
+#E09A28 #E0A080 #E3682C #E5DAE5 #E76E2E #EB752F #EF7C30 #F08C3C #F0B088 #F38232 #F3E2E3 #F58936 #F8903A
+#F8A852 #FA973E #FC9E42 #FDA64B #FEAE54 #FEB55C #FFBD65 #FFC468 #FFC570 #FFCC7A #FFD43A #FFD485 #FFDB90
+""".split()
+# colours that lie between two of these, and the one the art version takes
+TIES = {'#30928C': '#32948D', '#11606D': '#105E6C', '#1F8181': '#208282', '#6D8CB1': '#6A87AD', '#84CBB3': '#87CCB5',
+        '#0D5163': '#0E5465', '#5986A5': '#5C89A6', '#587FA0': '#5983A2'}
+FACE_EXTRA = [ramp('ut_narrows_bend', st) for st in (4.0, 5.2, 6.4, 7.4, 8.4, 9.2)]
+
+
+def snapped(frames, names):
+    """Frames with each colour replaced by the nearest one named."""
+    table = np.array([rgb(c) for c in names], float)
+    seen, back = np.unique(frames.reshape(-1, 3), axis=0, return_inverse=True)
+    near = np.argmin(((seen[:, None] - table[None]) ** 2).sum(-1), axis=1)
+    for i, c in enumerate(seen):
+        if hexc(c) in TIES:
+            near[i] = names.index(TIES[hexc(c)])
+    return table[near][back.reshape(-1)].reshape(frames.shape)
+
+
 def paint_version(v):
-    fr = film(v.art)
+    fr = snapped(film(v.art), PALETTE if v.art else PALETTE + FACE_EXTRA)
     pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'river')
 
 
