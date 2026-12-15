@@ -230,6 +230,11 @@
    "id": "washington",
    "title": "Washington",
    "about": "Washington in spring: tulip fields, snowy volcanoes, ferries and mossy forest between the Pacific and the dry east."
+  },
+  {
+   "id": "virginia",
+   "title": "Virginia",
+   "about": "Virginia in April: bluebells and redbuds, the misty Blue Ridge, rocky rivers and the Chesapeake from dawn to lamplight."
   }
  ],
  "designs": [
@@ -11426,6 +11431,328 @@
     "title": "Hoh Rainforest",
     "description": "Giant maples draped in moss arch over a clearing in the Hoh Rainforest, ferns dripping, as a Roosevelt elk steps through the green light.",
     "gif": "gallery/hoh-rainforest-art.gif"
+   }
+  },
+  {
+   "template": "great-dismal-swamp",
+   "title": "Lake Drummond",
+   "description": "Old bald cypresses stand mirrored in the tea-coloured water of Lake Drummond, in the Great Dismal Swamp, as mist drifts by and two yellow warblers trade places.",
+   "tags": [
+    "virginia",
+    "swamp",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/great-dismal-swamp.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "great-dismal-swamp-art",
+    "title": "Lake Drummond",
+    "description": "Old bald cypresses stand mirrored in the tea-coloured water of Lake Drummond, in the Great Dismal Swamp, as mist drifts by and two yellow warblers trade places.",
+    "gif": "gallery/great-dismal-swamp-art.gif"
+   }
+  },
+  {
+   "template": "virginia-bluebells",
+   "title": "Bluebells by the River",
+   "description": "Virginia bluebells carpet the bank under pale sycamores as mist lifts off the river, and a white-tailed doe steps out to nibble among the flowers.",
+   "tags": [
+    "virginia",
+    "bluebells",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/virginia-bluebells.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "virginia-bluebells-art",
+    "title": "Bluebells by the River",
+    "description": "Virginia bluebells carpet the bank under pale sycamores as mist lifts off the river, and a white-tailed doe steps out to nibble among the flowers.",
+    "gif": "gallery/virginia-bluebells-art.gif"
+   }
+  },
+  {
+   "template": "norfolk-tugs",
+   "title": "Norfolk Tugs",
+   "description": "Two tugboats nudge a huge container ship past the cranes of Norfolk harbor at sunrise as gulls wheel over the water.",
+   "tags": [
+    "virginia",
+    "tugboat",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "creative",
+   "face_gif": "gallery/norfolk-tugs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "norfolk-tugs-art",
+    "title": "Norfolk Tugs",
+    "description": "Two tugboats nudge a huge container ship past the cranes of Norfolk harbor at sunrise as gulls wheel over the water.",
+    "gif": "gallery/norfolk-tugs-art.gif"
+   }
+  },
+  {
+   "template": "skyline-drive",
+   "title": "Skyline Drive",
+   "description": "Redbuds bloom at an overlook on Skyline Drive at sunrise, the Blue Ridge fading away in misty layers as a small car stops by the stone wall.",
+   "tags": [
+    "virginia",
+    "blueridge",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/skyline-drive.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "skyline-drive-art",
+    "title": "Skyline Drive",
+    "description": "Redbuds bloom at an overlook on Skyline Drive at sunrise, the Blue Ridge fading away in misty layers as a small car stops by the stone wall.",
+    "gif": "gallery/skyline-drive-art.gif"
+   }
+  },
+  {
+   "template": "tangier-island",
+   "title": "Tangier Island",
+   "description": "Weathered crab shacks stand on stilts along the harbour channel at Tangier Island in the evening, crab pots stacked high, while a cat on the dock watches a skiff go by.",
+   "tags": [
+    "virginia",
+    "chesapeake",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/tangier-island.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "tangier-island-art",
+    "title": "Tangier Island",
+    "description": "Weathered crab shacks stand on stilts along the harbour channel at Tangier Island in the evening, crab pots stacked high, while a cat on the dock watches a skiff go by.",
+    "gif": "gallery/tangier-island-art.gif"
+   }
+  },
+  {
+   "template": "great-falls-potomac",
+   "title": "Great Falls",
+   "description": "A kayaker drops through the white water of Great Falls on the Potomac between black rocks, while a heron stands unmoved.",
+   "tags": [
+    "virginia",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/great-falls-potomac.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "great-falls-potomac-art",
+    "title": "Great Falls",
+    "description": "A kayaker drops through the white water of Great Falls on the Potomac between black rocks, while a heron stands unmoved.",
+    "gif": "gallery/great-falls-potomac-art.gif"
+   }
+  },
+  {
+   "template": "virginia-vineyard",
+   "title": "Vineyard in Bud",
+   "description": "Rows of vines in first leaf sweep over a hill below the Blue Ridge at dawn, frost fans turning and sheep grazing between the rows.",
+   "tags": [
+    "virginia",
+    "vineyard",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/virginia-vineyard.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "virginia-vineyard-art",
+    "title": "Vineyard in Bud",
+    "description": "Rows of vines in first leaf sweep over a hill below the Blue Ridge at dawn, frost fans turning and sheep grazing between the rows.",
+    "gif": "gallery/virginia-vineyard-art.gif"
+   }
+  },
+  {
+   "template": "mabry-mill",
+   "title": "Mabry Mill",
+   "description": "An old watermill turns beside its still pond on the Blue Ridge one spring morning, while a duck leads her ducklings across the reflection.",
+   "tags": [
+    "virginia",
+    "watermill",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/mabry-mill.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "mabry-mill-art",
+    "title": "Mabry Mill",
+    "description": "An old watermill turns beside its still pond on the Blue Ridge one spring morning, while a duck leads her ducklings across the reflection.",
+    "gif": "gallery/mabry-mill-art.gif"
+   }
+  },
+  {
+   "template": "alexandria-dusk",
+   "title": "Old Town Alexandria",
+   "description": "Gas lamps warm a cobbled street of old brick row houses in Old Town Alexandria at dusk, with wisteria over a door and a cat on the step.",
+   "tags": [
+    "virginia",
+    "alexandria",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "creative",
+   "face_gif": "gallery/alexandria-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "alexandria-dusk-art",
+    "title": "Old Town Alexandria",
+    "description": "Gas lamps warm a cobbled street of old brick row houses in Old Town Alexandria at dusk, with wisteria over a door and a cat on the step.",
+    "gif": "gallery/alexandria-dusk-art.gif"
+   }
+  },
+  {
+   "template": "richmond-rapids",
+   "title": "Richmond on the James",
+   "description": "The James River runs over its rocks through Richmond at dusk, a footbridge across it and the city's windows lit behind, while an osprey flies home to its nest.",
+   "tags": [
+    "virginia",
+    "richmond",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/richmond-rapids.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "richmond-rapids-art",
+    "title": "Richmond on the James",
+    "description": "The James River runs over its rocks through Richmond at dusk, a footbridge across it and the city's windows lit behind, while an osprey flies home to its nest.",
+    "gif": "gallery/richmond-rapids-art.gif"
+   }
+  },
+  {
+   "template": "chesapeake-oyster-boat",
+   "title": "Chesapeake Waterman",
+   "description": "A waterman works long oyster tongs from the side of his white workboat on the Chesapeake at dawn, gulls around him, the water like pink glass.",
+   "tags": [
+    "virginia",
+    "chesapeake",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/chesapeake-oyster-boat.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "chesapeake-oyster-boat-art",
+    "title": "Chesapeake Waterman",
+    "description": "A waterman works long oyster tongs from the side of his white workboat on the Chesapeake at dawn, gulls around him, the water like pink glass.",
+    "gif": "gallery/chesapeake-oyster-boat-art.gif"
+   }
+  },
+  {
+   "template": "chincoteague-ponies",
+   "title": "Island Ponies",
+   "description": "Wild ponies and a foal wade a salt marsh on Assateague at sunrise, egrets fishing beside them and a lighthouse far behind.",
+   "tags": [
+    "virginia",
+    "ponies",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/chincoteague-ponies.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "chincoteague-ponies-art",
+    "title": "Island Ponies",
+    "description": "Wild ponies and a foal wade a salt marsh on Assateague at sunrise, egrets fishing beside them and a lighthouse far behind.",
+    "gif": "gallery/chincoteague-ponies-art.gif"
+   }
+  },
+  {
+   "template": "old-rag-summit",
+   "title": "Old Rag",
+   "description": "Hikers stand tiny on the granite boulders of Old Rag's summit in Virginia while fog fills the valleys of the Blue Ridge and a raven rides the wind.",
+   "tags": [
+    "virginia",
+    "blueridge",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/old-rag-summit.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "old-rag-summit-art",
+    "title": "Old Rag",
+    "description": "Hikers stand tiny on the granite boulders of Old Rag's summit in Virginia while fog fills the valleys of the Blue Ridge and a raven rides the wind.",
+    "gif": "gallery/old-rag-summit-art.gif"
+   }
+  },
+  {
+   "template": "cape-henry-lighthouse",
+   "title": "Cape Henry",
+   "description": "The old stone lighthouse and the tall black and white one stand over the dunes at Cape Henry as gulls hang on the wind and container ships cross the horizon.",
+   "tags": [
+    "virginia",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "virginia",
+   "category": "nature",
+   "face_gif": "gallery/cape-henry-lighthouse.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083624",
+   "date": "#600840",
+   "art": {
+    "template": "cape-henry-lighthouse-art",
+    "title": "Cape Henry",
+    "description": "The old stone lighthouse and the tall black and white one stand over the dunes at Cape Henry as gulls hang on the wind and container ships cross the horizon.",
+    "gif": "gallery/cape-henry-lighthouse-art.gif"
    }
   }
  ]
