@@ -11,7 +11,7 @@ and then light one after another while the busker strums; the boot warms and dim
 makes one ring in the puddle by the kerb; the streaks tremble and settle. Every change of light is a slow swell.
 
 How it is drawn. `Tones` keeps ramp and step for each pixel. `tube` turns a smooth line into a clean tube one pixel
-wide; the guitar's neck climbs two rows a column, so its two strings stay clear lines. A dark painted board inside each
+wide; the guitar is drawn by hand (`GUITARS`), its neck three rows to a column, so its two strings stay clear. A dark painted board inside each
 tube gives the sign a solid shape from far off. `halo` is the soft light a tube throws on the brick. `road` finds how
 much of each colour stands over every column and draws it down the wet road, in strands that slide and dim where a band
 of ripples crosses them.
@@ -151,18 +151,6 @@ def box(x0, y0, x1, y1):
 
 # ---- neon
 
-def smooth(pts, closed):
-    """A dense smooth line (Catmull-Rom) through the points."""
-    n, out = len(pts), []
-    at = (lambda i: pts[i % n]) if closed else (lambda i: pts[min(n - 1, max(0, i))])
-    for i in range(n if closed else n - 1):
-        p = [np.array(at(i + j), float) for j in (-1, 0, 1, 2)]
-        for t in np.linspace(0, 1, 60, endpoint=False):
-            out.append(0.5 * (2 * p[1] + (p[2] - p[0]) * t + (2 * p[0] - 5 * p[1] + 4 * p[2] - p[3]) * t * t
-                              + (3 * p[1] - p[0] - 3 * p[2] + p[3]) * t ** 3))
-    return out if closed else out + [np.array(pts[-1], float)]
-
-
 def tube(line, closed=False):
     """The pixels of a tube one pixel wide along a dense line, with no doubled corners."""
     path = []
@@ -183,38 +171,105 @@ def tube(line, closed=False):
     return path
 
 
-def guitar(x, y, s, head, wide, count):
-    """The guitar sign: {part: pixels}. (x, y): where its neck meets its body; s: the size of the body; head: the row
-    where the strings start; wide: half the head's width; count: its
-    strings. It leans two
-    rows to a column, head high on the left."""
-    ax, ay = 1 / math.sqrt(5), 2 / math.sqrt(5)                 # along the guitar, toward its foot
-    def at(a, b):
-        return x + a * ax + b * ay, y + a * ay - b * ax
-    half = [(0.2, 4.6), (1.8, 6.8), (4.6, 7.2), (8.2, 5.6), (11.0, 7.4), (14.0, 9.6), (17.0, 8.6), (19.0, 4.8)]
-    loop = [at(a * s, b * s) for a, b in half] + [at(19.6 * s, 0)] + [at(a * s, -b * s) for a, b in half[::-1]]
-    body = tube(smooth(loop, True), True)
-    # the strings, three columns apart, from the head to the bridge
-    first, last = head, int(round(y + 14.0 * s * ay))
+# The guitar sign, worked out upright (bouts, waist, round end), leaned one column in three rows, then cleaned by hand:
+# '#' tube, 'o' the painted board inside it. Each part: (column, row) of its top left pixel, and its rows.
+# axis: the column of the guitar's middle line at row 0; strings: the first row of each; hole: its row and radius;
+# bridge: its runs of (first column, last column, row), square to the neck; pegs: two a side, touching the head.
+GUITARS = {
+    'large': dict(
+        axis=5.13, strings=(8, 8), hole=(17.5, 3.5), bridge=[(11, 13, 28), (14, 17, 27)],
+        pegs=[(2, 2), (3, 4), (10, 2), (10, 4)],
+        head=((3, 1), ['#######',
+                        '#ooooo#',
+                        '#ooooo#',
+                        '.#oooo#',
+                        '.#oooo#',
+                        '..#ooo#',
+                        '..#####']),
+        body=((4, 11), ['.......####.........',
+                        '....###oooo##.......',
+                        '..##ooooooooo#......',
+                        '.#ooooooooooo#......',
+                        '.#ooooooooooo#......',
+                        '#oooooooooooo#......',
+                        '#ooooooooooo#.......',
+                        '#oooooooooo#........',
+                        '.#ooooooooo#........',
+                        '..##ooooooo#........',
+                        '....#ooooooo##......',
+                        '....#ooooooooo##....',
+                        '....#ooooooooooo#...',
+                        '...#ooooooooooooo#..',
+                        '...#oooooooooooooo#.',
+                        '..#ooooooooooooooo#.',
+                        '.#oooooooooooooooo#.',
+                        '.#ooooooooooooooo#..',
+                        '.#oooooooooooooo#...',
+                        '..#oooooooooooo#....',
+                        '...##oooooooo##.....',
+                        '.....########.......'])),
+    'small': dict(
+        axis=-0.6, strings=(21, 21), hole=(32, 2.6), bridge=[(9, 11, 41), (12, 15, 40)],
+        pegs=[(1, 16), (2, 18), (8, 16), (8, 18)],
+        head=((2, 15), ['######',
+                        '#oooo#',
+                        '#oooo#',
+                        '.#ooo#',
+                        '..#oo#',
+                        '..####']),
+        body=((4, 27), ['.....#####.....',
+                        '...##ooooo#....',
+                        '..#oooooooo#...',
+                        '.#ooooooooo#...',
+                        '.#ooooooooo#...',
+                        '#ooooooooo#....',
+                        '#oooooooo#.....',
+                        '.##oooooo#.....',
+                        '...#ooooo#.....',
+                        '....#ooooo##...',
+                        '....#ooooooo##.',
+                        '....#ooooooooo#',
+                        '...#oooooooooo#',
+                        '..#ooooooooooo#',
+                        '.#oooooooooooo#',
+                        '.#ooooooooooo#.',
+                        '..#ooooooooo#..',
+                        '...##ooooo##...',
+                        '.....#####.....'])),
+}
+
+
+def cells(part, ch):
+    """The pixels of one letter in a hand-drawn part."""
+    (x0, y0), rows = part
+    return [(x0 + i, y0 + j) for j, row in enumerate(rows) for i, c in enumerate(row) if c == ch]
+
+
+def mask(pixels):
+    on = np.zeros((N, N), bool)
+    for x, y in pixels:
+        on[y, x] = True
+    return on
+
+
+def guitar(size):
+    """The guitar sign: {part: pixels or mask}. `board`: the dark sound hole; `neck`: the head and the neck."""
+    q = GUITARS[size]
+    at = lambda row: q['axis'] + row / 3                     # noqa: E731
     strings = []
-    for i in range(count):
-        dx = 3 * (i - (count - 1) / 2)
-        strings.append([(int(math.floor(x + dx + (v - y) / 2 + 0.5)), v) for v in range(first - i, last - i + 1)])
-    ends = [q[-1] for q in strings]
-    bridge = tube([(ends[0][0] - 1 + t * (ends[-1][0] + 2 - ends[0][0]), ends[0][1] + 1 - t * (ends[0][1] - ends[-1][1]))
-                   for t in np.linspace(0, 1, 60)])
-    neck = {q for c in strings for q in c} | {(a + d, b) for c in strings for a, b in c for d in (-1, 1)}
-    glass = inside(body)
-    hx, hy = at(6.4 * s, 0)
-    board = np.hypot(XX - hx, YY - hy) <= 4.6 * s           # the sound hole
-    body = [q for q in body if q not in neck or q[1] > y + 4]
-    board_half = 1.5 * count - 0.5
-    for row in range(first, int(y) + 4):                    # the dark board of the neck, behind the strings
-        board |= box(x - board_half + (row - y) / 2, row, x + board_half + (row - y) / 2, row)
-    a0 = (first - 1 - y) / ay
-    peg = tube(poly_line([at(a0, wide), at(a0 - 1.6 * wide, wide + 0.4), at(a0 - 1.9 * wide, 0.4), at(a0 - 1.6 * wide, -wide), at(a0, -wide)]), True)
-    pegs = [tuple(int(round(v)) for v in at(a0 - a, b)) for a, b in ((1.6, wide + 1.2), (1.2 * wide, wide + 1.4), (1.6, -wide - 1.2), (1.2 * wide, -wide - 1.2))]
-    return {'body': body, 'head': peg, 'strings': strings, 'bridge': bridge, 'pegs': pegs, 'glass': glass, 'board': board | inside(peg)}
+    for first, side in zip(q['strings'], (-1, 1)):
+        col = [(int(math.floor(at(v) + side + 0.5)), v) for v in range(first, 64)]
+        stop = {(x, row) for a, b, row in q['bridge'] for x in range(a, b + 1)}
+        strings.append(col[:next(i for i, c in enumerate(col) if c in stop)])
+    row, radius = q['hole']
+    board = np.hypot(XX - at(row), YY - row) <= radius
+    neck = np.zeros((N, N), bool)
+    for (x0, y0), (x1, _) in zip(strings[0], strings[1][strings[0][0][1] - strings[1][0][1]:]):
+        if y0 <= row:
+            neck |= box(x0 - 1, y0, x1 + 1, y0)              # from the head to the hole
+    return {'body': [c for c in cells(q['body'], '#') if not neck[c[1], c[0]]], 'glass': mask(cells(q['body'], 'o')),
+            'head': cells(q['head'], '#'), 'board': board, 'neck': neck & ~board | mask(cells(q['head'], 'o')), 'strings': strings,
+            'bridge': [(x, v) for a, b, v in q['bridge'] for x in range(a, b + 1)], 'pegs': q['pegs']}
 
 
 def inside(loop):
@@ -351,7 +406,7 @@ PLAN = {
                     panes=[(33, 16, 6, 4, 6.2)], shops=[(37, 29, 4, 37, 5.6)]),
                dict(wall=(42, 63, 8, 38, 'tn_nashville_brick', 5.0), seed=9, trim=4.6, stacks=[(57, 4, 4)],
                     shops=[(50, 33, 12, 38, 6.6)], doors=[(44, 32, 4, 38, 'tn_nashville_road', 2.2)])],
-        guitar=(9.6, 14.0, 0.95, 8, 3.2, 2), boot=(43, 11, 20), awning=(28, 39, 22, 3), busker=(27, 39),
+        guitar='large', boot=(43, 11, 20), awning=(28, 39, 22, 3), busker=(27, 39),
         foot=39, kerb=41, drip=(41, 26)),
     False: dict(
         sky=[(0, 1.6), (12, 2.2), (25, 2.9), (27, 3.4), (30, 4.6), (36, 6.4)], clouds=[],
@@ -360,7 +415,7 @@ PLAN = {
                dict(wall=(21, 42, 29, 46, 'tn_nashville_slate', 4.4), seed=5, trim=5.6, shops=[(37, 37, 4, 45, 5.6)]),
                dict(wall=(43, 63, 26, 46, 'tn_nashville_brick', 5.0), seed=9, trim=4.6),
                ],
-        guitar=(8.6, 30.0, 0.82, 22, 2.6, 2), boot=(46, 29, 16), awning=(25, 39, 31, 2), busker=(27, 47),
+        guitar='small', boot=(46, 29, 16), awning=(25, 39, 31, 2), busker=(27, 47),
         foot=47, kerb=49, drip=(41, 34)),
 }
 
@@ -400,7 +455,7 @@ def still(art):
     B.put(box(0, foot, 63, kerb - 1), 'tn_nashville_slate', 3.2 + 0.8 * (_hash(np.floor((XX + 3 * np.mod(YY, 2)) / 5), YY, 4) > 0.6))
     B.put(box(0, kerb, 63, kerb), 'tn_nashville_slate', 5.6)
     awning(B, P)
-    G = guitar(*P['guitar'])
+    G = guitar(P['guitar'])
     G['boot'] = boot(*P['boot'])
     bx, by, tall = P['boot']
     G['seam'] = [(bx + a, by + b) for a, b in SEAM[tall]]
@@ -481,11 +536,12 @@ def frame_at(p, art):
                  + [(x, 0) for x in range(x0, x1 + 1) for _ in range(3)])
     top_of_road = P['kerb'] + 1
     road(im, P, p, G, strings, warm)
-    for glass, name, step in ((G['glass'], 'tn_pink', 2.5), (G['board'], 'tn_pink', 0.6), (G['boot glass'], 'tn_teal', 1.2 + 0.6 * warm)):
+    for glass, name, step in ((G['glass'], 'tn_pink', 2.5), (G['neck'], 'tn_pink', 1.4), (G['board'], 'tn_pink', 0.2),
+                              (G['boot glass'], 'tn_teal', 1.2 + 0.6 * warm)):
         im[glass] = colours(name, np.array(whole(step, 4)))
     ink(im, G['body'] + G['head'] + G['bridge'], 'tn_pink', 7.4)
     ink(im, G['boot'], 'tn_teal', 6.8 + 1.4 * warm)
-    ink(im, G['pegs'], 'tn_pink', 5.4)
+    ink(im, G['pegs'], 'tn_lamp', 6.0)
     ink(im, G['seam'], 'tn_teal', 4.2 + 0.8 * warm)
     for s, v in zip(G['strings'], strings):
         ink(im, s, 'tn_lamp', 3.0 + 4.8 * round(v * 8) / 8)
