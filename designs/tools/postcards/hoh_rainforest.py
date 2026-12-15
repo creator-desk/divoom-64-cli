@@ -2,23 +2,25 @@
 
 The picture. A clearing in the Hoh Rainforest after rain. Huge bigleaf maples stand on both sides, their thick limbs
 bending in over the clearing until they make an arch, and every limb is coated in moss that hangs in deep uneven
-curtains, gold-green where the light comes through and dark where it does not. Between the trees the mist glows pale
-green-gold, with paler maples fading into it and slanting shafts of soft light. Sword ferns arch in fans along the
-bottom. In the clearing walks one Roosevelt elk, small: tan, with a dark mane, a pale rump and a modest pair of antlers.
+curtains. Between the trees hangs silver-green mist, with paler maples fading into it. The gold is kept for the slanting
+shafts of light, the ground they reach and the moss beside them; everything else cools to the series' evergreen. Sword
+ferns arch in fans along the bottom. In the clearing walks one Roosevelt elk, small: tan, with a dark mane, a pale rump
+and a modest pair of antlers.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the elk stands in the light with its head lifted. It lowers
 its head, walks on behind the right-hand maple and is gone; the clearing lies empty for a moment; it steps out from
 behind the left-hand maple, crosses into the light, stops and lifts its head. The shafts of light swell and fade once, and
-a few bright drops form on the tips of the ferns and the moss, hang, and fall.
+a few bright drops form on the tips of the ferns, hang, and fall.
 
 The face. The same clearing from a little further back: the trunks keep to the side columns and the arch closes above the
-clock, so that the clock and the date stand on the pale mist alone. Nothing at x 10-54 above row 28 moves.
+clock in leaves, a dipping limb, fringes of moss and foliage melting into the mist, so that the clock and the date stand
+on pale mist alone. Nothing at x 10-54 above row 28 moves.
 
-Ramps and helpers: the series' wa_* ramps live in skagit_tulips.py. This file adds wa_hoh_light (mist and light, deep
-green to pale gold; safe behind the series' text from step 4.4), wa_hoh_moss (blue-green shade through moss green and
-lime to gold), wa_hoh_bark and wa_hoh_fern. limb() draws a mossy trunk or limb along a spline, drape() hangs a curtain of
-moss from one, fern() is a sword fern, and walk() gives the elk's legs, whose hooves hold the ground they stand on.
+Ramps and helpers: the series' wa_* ramps live in skagit_tulips.py. This file adds wa_hoh_light (silver-green mist; safe
+behind the series' text from step 4.4), wa_hoh_moss (evergreen shade through moss green to gold), wa_hoh_bark and
+wa_hoh_fern. limb() draws a mossy trunk or limb along a spline, drape() hangs a curtain of moss from one, fern() is a
+sword fern, and walk() gives the elk's legs, whose hooves hold the ground they stand on.
 """
 import math
 import os
@@ -39,17 +41,18 @@ TEXT = ('#0A2440', '#520832')         # the Washington series' pair, set in skag
 SAFE = 4.4                            # the lowest step of wa_hoh_light that keeps the text at 4.5:1
 
 pk.register_ramps({
-    # mist and light: deep fir green (0-1), wet green (2-3), pale green (4-6), green-gold (7-8), cream (9-10)
-    'wa_hoh_light': pk.make_ramp(['#1C5A50', '#3C8A68', '#72B480', '#A6D292', '#D0E8A4', '#EEF6C0', '#FFFBE0']),
-    # moss: blue-green shade (0-2), moss green (3-4), lime (5-7), gold (8-10)
-    'wa_hoh_moss': pk.make_ramp(['#0B2A2C', '#164430', '#2F642C', '#5C8A2A', '#94B232', '#CCD44C', '#F4EC8C']),
-    # wet bark: green-black to grey-brown
-    'wa_hoh_bark': pk.make_ramp(['#14221F', '#223026', '#38402C', '#565438', '#7E7450', '#AC9C70']),
-    # sword fern: blue-green shade (0-2), clear green (4-6), fresh light green (8-10)
-    'wa_hoh_fern': pk.make_ramp(['#06282E', '#0B4038', '#15603F', '#2F8A44', '#6CBC50', '#B4E474', '#E8FAB4']),
+    # silver-green mist, between the opener's wa_mist and its firs: deep blue-green (0-2), grey-green (3-5), silver (6-10)
+    'wa_hoh_light': pk.make_ramp(['#1E5660', '#3E8280', '#72B09E', '#A2D2B8', '#C8E8CE', '#E0F2DA', '#F6F8E4']),
+    # moss: the opener's evergreen in the shade (0-3), moss green (4-5), gold-green only where the light falls (6-10)
+    'wa_hoh_moss': pk.make_ramp(['#0B2436', '#113E42', '#1D5C46', '#427E3E', '#86A83A', '#CED04C', '#F6EC90']),
+    # wet bark: blue-black to grey-brown
+    'wa_hoh_bark': pk.make_ramp(['#0E2030', '#1A303A', '#324642', '#585C48', '#7E7654', '#AC9C70']),
+    # sword fern: blue-green shade (0-3), cool green (4-6), silver-green light (8-10)
+    'wa_hoh_fern': pk.make_ramp(['#08203A', '#0C3A4A', '#125C58', '#24866A', '#58B684', '#A2DCA8', '#DCF4D2']),
 })
 ELK = {'t': '#B07844', 'd': '#42261F', 'p': '#F2CE98', 'b': '#6A4029'}   # tan, mane, rump, antlers and legs
 DROP = '#F6FFF0'
+GOLD = '#FFF0A4'                      # the light in the shafts
 
 
 # ---- helpers (from the opener)
@@ -120,6 +123,11 @@ def spline(pts, per=14):
 
 # ---- maples
 
+def dusk(x, y):
+    """Steps of light lost away from the clearing: there the moss goes from gold-green to evergreen."""
+    return 1.1 * ease((np.hypot(np.asarray(x, float) - 34, 0.6 * (np.asarray(y, float) - 28)) - 14) / 15)
+
+
 def limb(im, pts, seed=0, lift=0.0, haze=None):
     """A trunk or limb: a tapering tube through pts (x, y, width). Wet bark shows along its shaded underside; the rest is
     a thick coat of moss in soft lengths, brightest toward the light. haze: (step, share), how it fades into the mist.
@@ -144,7 +152,8 @@ def limb(im, pts, seed=0, lift=0.0, haze=None):
         across = np.where(on, side * w / 2, across)
     mask = best < 1.0
     length = vn(along * 0.30, across, 1.5, seed + 8)
-    s = 3.5 + 2.3 * tone + 3.0 * (length - 0.5) + lift
+    s = 4.0 + 2.5 * tone + 3.2 * (length - 0.5) + lift
+    s = s - (0 if haze else dusk(XX, YY))
     moss = colours('wa_hoh_moss', whole(np.clip(s, 0.6, 8.4)))
     bark = colours('wa_hoh_bark', whole(np.clip(2.4 + 1.2 * tone + 3.0 * (length - 0.5) + lift, 0.6, 6)))
     bare = (tone < -0.2) & (vn(along * 0.45, across, 3.0, seed + 17) > 0.5)
@@ -175,8 +184,9 @@ def drape(im, on, x0, x1, long, seed=0, lift=0.0, haze=None):
             if py >= N:
                 break
             v = j / n
-            s = 2.9 + 2.6 * (fold - 0.45) + 2.6 * (rag - 0.5) + 3.8 * ease((v - 0.30) / 0.65) - 1.2 * (j < 1) + lift
+            s = 3.4 + 2.8 * (fold - 0.45) + 2.6 * (rag - 0.5) + 3.8 * ease((v - 0.30) / 0.65) - 1.2 * (j < 1) + lift
             s += 0.9 * (float(vn(i * 1.4, j * 0.5, 2.2, seed + 9)) - 0.5)
+            s -= 0 if haze else float(dusk(px, py))
             c = colours('wa_hoh_moss', np.array(whole(min(8.4, max(0.9, s)))))
             if haze:
                 c = c + (arr(ramp('wa_hoh_light', haze[0])) - c) * haze[1]
@@ -190,6 +200,7 @@ def leaves(im, blobs, seed=0, lift=0.0, haze=None):
         g = vn(XX, YY, 1.9, seed + 13 * i)
         on = np.hypot(ux, uy) < r * (0.74 + 0.50 * g)
         s = 4.0 + more + lift + 2.2 * (ux * LIGHT[0] + uy * LIGHT[1]) / r + 1.4 * (g - 0.5)
+        s = s - (0 if haze else dusk(XX, YY))
         col = colours('wa_hoh_moss', whole(np.clip(s, 1.0, 8.6)))
         if haze:
             col = col + (arr(ramp('wa_hoh_light', haze[0])) - col) * haze[1]
@@ -198,13 +209,13 @@ def leaves(im, blobs, seed=0, lift=0.0, haze=None):
 
 def pinholes(im):
     """Fill single see-through pixels in the trees (they twinkle like eyes) with the colour beside them."""
-    for _ in range(2):
+    for _ in range(3):
         gap = im[..., 0] < 0
         for y, x in zip(*np.where(gap)):
             beside = [(y + b, x + a) for a, b in ((-1, 0), (1, 0), (0, -1), (0, 1)) if 0 <= x + a < N and 0 <= y + b < N]
             solid = [q for q in beside if not gap[q]]
             if len(solid) >= len(beside) - 1 and len(solid) > 1:
-                im[y, x] = im[solid[0]]
+                im[y, x] = im[sorted(solid, key=lambda q: im[q].sum())[len(solid) // 2]]
 
 
 LIGHT = (-0.45, -0.89)                # toward the light: high, a little to the left
@@ -279,25 +290,25 @@ BODY = {
              'pttttttdddd...',
              'ptttttttddd...',
              '.ttttttttd....',
-             '.tt...ttt.....'],
+             '..............'],
 }
 LEG = 4                               # rows of leg under the body
 HIPS = ((2, 0), (2, 2), (7, 3), (7, 1))      # where each leg hangs (column) and its phase in a quarter-cycle walk
 STAND = (1, 2, 7, 8)
 
 
+STRIDE = {2: (0, 1, 1, 2, 2), 1: (0, 0, 1, 1, 1), 0: (0, 0, 0, 0, 0), -2: (0, -1, -1, -2, -2)}
+
+
 def walk(x, phase):
-    """The four legs while walking: [(pixels, far leg)]. Each hoof stays on its ground for three poses out of four while
-    the body goes on 2 px a pose, then swings forward."""
+    """The four legs while walking: [(pixels, far leg)]. Both legs of a pair start at one column under the belly and open
+    as a narrow upside-down V, so they never cross. Each hoof stays on its ground for three poses out of four while the
+    body goes on 2 px a pose, then swings forward."""
     out = []
     for n, (hip, ph) in enumerate(HIPS):
         q = (phase + ph) % 4
-        foot = (2, 0, -2, 1)[q]
-        lift = 1 if q == 3 else 0
-        pix = []
-        for j in range(LEG - lift):
-            pix.append((x + hip + int(round(foot * (j + 1) / LEG)), j))
-        out.append((pix, n in (1, 2)))
+        bend = STRIDE[(2, 0, -2, 1)[q]]
+        out.append(([(x + hip + bend[j], j - 1) for j in range(LEG + 1 - (q == 3))], n in (1, 2)))
     return out
 
 
@@ -313,13 +324,13 @@ def elk(im, P, p):
     if len(seen) < 5:                                     # no lone muzzle or rump beside a trunk
         return
     if phase is None:
-        legs = [([(x + c, j) for j in range(LEG)], n in (1, 2)) for n, c in enumerate(STAND)]
+        legs = [([(x + c, j) for j in range(0 if pose == 'up' else -1, LEG)], n in (1, 2)) for n, c in enumerate(STAND)]
     else:
         legs = walk(x, phase)
     for pix, far in sorted(legs, key=lambda g: not g[1]):
         for px, j in pix:
             if 0 <= px < N:
-                im[foot - LEG + 1 + j, px] = arr(ELK['b'] if not far else ELK['d'])
+                im[foot - LEG + 1 + j, px] = arr(ELK['d'] if not far else ELK['b'])
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch == 'b' and x + 9 >= P['open'][1]:       # the antlers go out of sight with the head
@@ -344,9 +355,10 @@ def route(rest, hold_to, hold_from):
 
 PLAN = {
     True: dict(
-        glow=(34, 27, 28, 27), floor=45, foot=49, open=(19, 50), route=route(27, 4, 29),
+        glow=(34, 27, 28, 27), pool=(36, 49), floor=45, foot=49, open=(19, 50), route=route(27, 4, 29),
         far=[([(21, 48, 3), (22, 36, 2.6), (24, 28, 2.2)], []),
              ([(45, 48, 3.4), (43, 34, 2.8), (46, 20, 2.2)], [])],
+        soft=[],
         crown=[(6, -1, 11, -1.2), (20, -3, 9, -.6), (34, -4, 8, .2), (47, -3, 9, -.6), (60, 0, 11, -1.2)],
         limbs=[([(10, 15, 8), (18, 9, 6.6), (28, 10, 5), (37, 6, 3.6), (45, 9, 2)], [(17, 23, 17), (24, 31, 12), (34, 38, 6)]),
                ([(58, 23, 7), (51, 15, 6), (44, 15, 4.6), (37, 20, 2.4)], [(44, 53, 18), (37, 42, 9)]),
@@ -357,10 +369,12 @@ PLAN = {
         ferns=[(33, 68, 15, 1.0), (8, 65, 21, 1.6), (56, 65, 21, 1.4)],
         drops=[(19, 54, 8, 2), (43, 57, 6, 11), (2, 50, 10, 19), (50, 50, 8, 25)]),
     False: dict(
-        glow=(33, 24, 34, 30), floor=47, foot=51, open=(18, 50), route=route(27, 4, 29),
+        glow=(33, 24, 34, 30), pool=(36, 51), floor=47, foot=51, open=(18, 50), route=route(27, 4, 29),
         far=[([(23, 50, 3), (24, 42, 2.4), (22, 34, 2)], []), ([(43, 50, 3), (42, 40, 2.4), (44, 33, 1.8), (43, 28, 1.4)], [])],
-        crown=[(2, -2, 9, -1.2), (14, -4, 7, -.6), (50, -4, 7, -.6), (62, -2, 9, -1.2)],
-        limbs=[([(5, 14, 6), (8, 5, 5), (16, 0, 4), (28, 1, 3), (40, -1, 2.4), (52, 0, 4), (59, 6, 6)], [(9, 16, 15), (46, 51, 9), (51, 57, 19)]),
+        soft=[(12, 9, 4.0, 0, .62), (12, 15, 3.6, .4, .74), (11, 21, 3.4, .4, .82), (52, 10, 4.6, 0, .62), (51, 16, 4.4, .4, .74), (51, 22, 3.4, .4, .82),
+              (19, 0, 3.6, 0, .6), (30, 0, 2.8, 0, .7), (43, 0, 3.8, 0, .6)],
+        crown=[(2, -2, 9, -1.2), (12, 1, 5.4, -.4), (18, -3, 5.2, 0), (27, -5, 6, .2), (37, -5, 6.4, 0), (45, -2, 4.8, 0), (52, 1, 6, -.4), (62, -2, 9, -1.2)],
+        limbs=[([(5, 14, 6), (9, 7, 4.6), (14, 3, 3.6), (21, 0, 2.8), (28, 2, 2.2), (35, 0, 1.8), (42, 1, 2.4), (49, 4, 3.6), (55, 9, 5), (60, 16, 6)], [(7, 10, 19), (10, 13, 13), (13, 16, 5), (14, 15, 15), (46, 47, 5), (48, 48, 14), (49, 53, 8), (53, 57, 21)]),
                ([(3, 40, 9), (10, 34, 7), (16, 30, 5.6), (22, 31, 4.2), (27, 29, 3), (32, 27, 1.8)], [(13, 20, 11), (21, 26, 6)]),
                ([(60, 33, 7), (54, 28, 5.6), (49, 27, 4)], [(47, 56, 15)])],
         trunks=[([(14, 64, 12), (14, 50, 9), (12, 40, 8), (7, 28, 6), (9, 14, 5), (5, -4, 5)], -1.0),
@@ -376,7 +390,9 @@ def ground(im, P):
     cx = P['glow'][0]
     edge = P['floor'] + 1.4 * (vn(XX, 0 * XX, 5, 60) - 0.5) + 0.004 * (XX - cx) ** 2 * -1
     on = YY >= np.round(edge)
-    s = 7.4 - np.abs(XX - cx) / 9 - 0.42 * np.clip(YY - P['foot'], 0, 99) + 1.6 * (vn(XX, 2.6 * YY, 4, 61) - 0.5)
+    px, py = P['pool']                                    # gold only where the shafts land
+    s = 4.4 + 3.3 * np.exp(-((XX - px) / 13) ** 2 - ((YY - py) / 4.2) ** 2) + 1.6 * (vn(XX, 2.6 * YY, 4, 61) - 0.5)
+    s = s - 0.16 * np.clip(YY - P['foot'], 0, 99) - 0.03 * np.abs(XX - cx)
     im[on] = colours('wa_hoh_moss', whole(np.clip(s, 1.4, 8)))[on]
 
 
@@ -422,6 +438,8 @@ def layers(art):
         on = limb(back, pts, 70 + i, 0, hz)
         for j, (x0, x1, n) in enumerate(hung):
             drape(back, on, x0, x1, n, 80 + 3 * i + j, 0, hz)
+    for i, blob in enumerate(P['soft']):                  # foliage melting into the mist at the edges of the opening
+        leaves(back, [blob[:4]], 60 + i, 0, (6.6, blob[4]))
     ground(back, P)
     front = none.copy()
     leaves(front, P['crown'], 20)
@@ -444,9 +462,10 @@ def frame_at(p, art, beast=True):
     P = PLAN[art]
     haze, back, front = layers(art)
     breath = 0.5 - 0.5 * math.cos(2 * math.pi * (p / BEATS))
-    swell = 1.3 * breath * (1 if art else ease((YY - 27.5) / 7))      # on the face nothing changes beside the text
-    s = haze + (0.9 + swell) * beams(P)
-    im = colours('wa_hoh_light', whole(s, 2))
+    swell = 0.46 * breath * (1 if art else ease((YY - 27.5) / 7))      # on the face nothing changes beside the text
+    im = colours('wa_hoh_light', whole(haze, 2))
+    gold = whole((0.42 + swell) * beams(P), 10)[..., None]
+    im += (arr(GOLD) - im) * gold
     on = back[..., 0] >= 0
     im[on] = back[on]
     if beast:
