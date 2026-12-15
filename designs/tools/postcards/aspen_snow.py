@@ -560,26 +560,30 @@ def leaves(art, im, warm):
 # ---- the hare
 
 HARE = {
-    # facing right; W white, w lilac-white, v blue-grey shade, k the near ear's black tip (the far ear's tip, a row
-    # lower, only blue-grey, so no two dark dots pair up as eyes); a gap between the ears
-    'sit':    ['..k......',
-               '...W.v...',
-               '...WW.W..',
-               '...WWWWW.',
-               '..wWWWWWv',
+    # in profile, facing right; W white, w lilac-white, v blue-grey shade, k the near ear's black tip (the far ear's
+    # only blue-grey, so no two dark dots pair up as eyes). Sitting: two upright ears with a gap, a round head, a
+    # rounded haunch and the long hind foot reaching forward under the chest; never a symmetric cone (a ghost)
+    'sit':    ['..k.v....',
+               '..W.W....',
+               '...WWW...',
+               '..WWWWWW.',
+               '...WWWWWv',
                '.wWWWWWw.',
                'wWWWWWWv.',
-               '.vvvvwvv.'],
-    'up':     ['....k....',
-               '....W.v..',
-               '....W.W..',
-               '....WWW..',
+               'wWWWWWWWW',
+               '.vv.wvvvv'],
+    'up':     ['...k.v...',
+               '...W.W...',
+               '...W.W...',
+               '...WWW...',
+               '..WWWWWW.',
                '...WWWWWv',
-               '...WWWWw.',
-               '..wWWWWw.',
-               '.wWWWWWv.',
+               '...wWWWw.',
+               '.wWWWWWw.',
                'wWWWWWWv.',
-               '.vvvvwv..'],
+               'wWWWWWWv.',
+               'wWWWWWWWW',
+               '.vv.wvvvv'],
     'crouch': ['...kW....',
                '....WWWW.',
                '.wWWWWWWv',
