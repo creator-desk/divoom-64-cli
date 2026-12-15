@@ -9,8 +9,9 @@ long deck chair and a cool box. Boat and banks hang upside down in the water, in
 Something alive. A small brown and white dog sits on the front deck, and a fish lives in the cove.
 
 The story, once a loop (48 frames at 200 ms). Frame 0: the dog sits and wags its tail. A fish jumps once, in one clear arc, and
-leaves a ring that spreads and fades. The dog stands, trots two steps to the bow, and the boat dips a row under it, bow
-first; it barks twice at the ring, trots back and sits down again, and the boat comes level.
+leaves a ring that spreads and fades. The dog stands, trots two steps to the bow, and one soft
+ripple runs out from under it; it barks twice at the ring, trots back and sits down again. Meanwhile the boat's reflection slides
+a pixel and back, and the mooring line slackens and tightens by a row.
 
 The face. The cove is drawn again, lower and wider, with a smaller boat; the clock and the date sit on open sky, and nothing
 at x 10-54 above row 28 changes.
@@ -296,7 +297,7 @@ CHAIR = ['........b...',
 def houseboat(H):
     """The boat as {(column, rows above the waterline): (ramp, step)}, bow on the left at column 0, the light on its bow.
     H: its length (long), the front deck's and the stern deck's length (deck, aft), the height of the cabin (cab), where the canopy
-    starts (shade), how high it stands (up), where the hull bends as it dips (seam) and the windows (from the cabin's front: column, width, bottom, height, kind)."""
+    starts (shade), how high it stands (up) and the windows (from the cabin's front: column, width, bottom, height, kind)."""
     P = {}
 
     def box(x0, x1, y0, y1, name, step):
@@ -361,12 +362,12 @@ def houseboat(H):
 
 
 def rail(H):
-    """The bow rail, in front of nothing: one thin bar at the height of the dog's back, and its uprights below it."""
+    """The bow rail, in front of nothing: one thin bar below the dog's head, and its uprights below it."""
     P = {}
     for x in range(2, H['deck']):
-        P[x, 8] = (CREAM, 3.4)
-    for x in range(4, H['deck'] - 1, 4):
-        for y in range(5, 8):
+        P[x, 7] = (CREAM, 3.4)
+    for x in (4, H['deck'] - 2):
+        for y in range(5, 7):
             P[x, y] = (CREAM, 2.8)
     return P
 
@@ -375,51 +376,44 @@ def rail(H):
 
 # Drawn by hand, facing left, feet on the last row. n nose, W white, B brown coat, L coat in the light, E ear, y eye, T tail.
 DOG = {
-    'sit': ['...EE....',
-            '..LBEE...',
-            'nWWyBE...',
-            '.WWBBB...',
-            '...WBBB..',
-            '...WBBBB.',
-            '...WBBBB.',
-            '...W.WBB.'],
-    'stand': ['...EE.....',
-              '..LBEE....',
-              'nWWyBE....',
-              '.WWBBBLLB.',
-              '...WBBBBB.',
-              '...WBBBBB.',
-              '...W.B.BB.',
-              '...W.B..B.'],
-    'step': ['...EE.....',
-             '..LBEE....',
-             'nWWyBE....',
-             '.WWBBBLLB.',
-             '...WBBBBB.',
-             '...WBBBBB.',
-             '..W.B..BB.',
-             '..W..B.B..'],
-    'bark': ['n..EE.....',
-             '.WWLEE....',
-             '..WyBE....',
-             '.WWBBBLLB.',
-             '...WBBBBB.',
-             '...WBBBBB.',
-             '...W.B.BB.',
-             '...W.B..B.'],
+    'sit': ['..LBB..',
+            'nWyBE..',
+            '.WWBE..',
+            '...WBB.',
+            '...WBBB',
+            '...W.BB'],
+    'stand': ['..LBB...',
+              'nWyBE...',
+              '.WWBELLB',
+              '...WBBBB',
+              '...W..BB',
+              '...W..B.'],
+    'step': ['..LBB...',
+             'nWyBE...',
+             '.WWBELLB',
+             '...WBBBB',
+             '...W..BB',
+             '..W....B'],
+    'bark': ['nWLBB...',
+             '..yBE...',
+             '.WWBELLB',
+             '...WBBBB',
+             '...W..BB',
+             '...W..B.'],
 }
-TAIL = {'sit': ([(8, 0), (9, 1), (9, 2)], [(8, 1), (9, 2), (8, 3)]), 'stand': ([(9, 5), (10, 6)], [(9, 5), (9, 6)])}
+# the tail, up and wagging: (column, rows above the feet)
+TAIL = {'sit': ([(7, 0), (8, 1), (8, 2)], [(7, 0), (7, 1), (7, 2)]), 'stand': ([(8, 3), (8, 4)], [(8, 3), (7, 4)])}
 FUR = {'n': '#1E1620', 'y': '#1E1620', 'W': '#FBF0DC', 'B': '#6E3A26', 'L': '#A8623A', 'E': '#3C2028', 'T': '#6E3A26'}
 
 
 def dog(pose, x, foot, wag, flip=False):
     """The dog as {(column, row): colour}; x: its left column, foot: the row of its feet."""
     rows, out = DOG[pose], {}
-    w = 9                                                # turned round, its nose stays clear of the cabin
+    w = 9
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch != '.':
-                out[x + (w - 1 - i if flip else i), foot - 7 + j] = FUR[ch]
+                out[x + (w - 1 - i if flip else i), foot - len(rows) + 1 + j] = FUR[ch]
     for i, up in TAIL['sit' if pose == 'sit' else 'stand'][wag]:
         out[x + (w - 1 - i if flip else i), foot - up] = FUR['T']
     return out
@@ -477,7 +471,7 @@ PLAN = {
         water=dict(slip=(0, 1, -1, 1, -2, 1, 2, -2, 1, 3, -2, 2, -3),
                    gleams=[(0, 4, 41, 4.5), (9, 12, 58, 4.5), (0, 3, 61, 4), (58, 63, 43, 4.5), (56, 60, 50, 4.5), (59, 63, 57, 4)]),
         mists=[dict(puffs=[(27, 33.4, 10, 4), (17, 32, 6, 4.4), (12, 35.4, 8, 2), (36, 35, 11, 3), (1, 38.6, 9, 2), (63, 32.6, 5, 4.6), (58, 37.6, 9, 1.8), (3, 41, 9, 1.5), (61, 45, 7, 1.4)], strength=1.0, drift=1, seed=5)],
-        boat=dict(long=42, seam=29, deck=15, aft=3, cab=10, up=6, shade=19, chairs=(3,), bulb=((3, 2),),
+        boat=dict(long=42, deck=15, aft=3, cab=10, up=6, shade=19, chairs=(3,), bulb=((3, 2),),
                   windows=[(2, 3, 0, 8, 'door'), (7, 6, 4, 4, 'lamp'), (15, 4, 4, 4, 'glass'), (21, 2, 5, 3, 'glass')]),
         at=(13, 49), dog=3, rope=[(55, 45), (58, 45.6), (61, 43.6), (63, 41.6)], fish=(2, 49), ring=(5, 54.0)),
     False: dict(
@@ -490,7 +484,7 @@ PLAN = {
         water=dict(slip=(0, 1, -1, 1, -2, 1, 2, -2, 1, 3, -2, 2, -3),
                    gleams=[(0, 4, 47, 4.5), (58, 63, 48, 4.5), (55, 59, 55, 4.5), (60, 63, 60, 4)]),
         mists=[dict(puffs=[(27, 39.2, 10, 3.8), (17, 38, 6, 4.2), (12, 41.2, 8, 1.8), (36, 41, 11, 2.8), (1, 44.8, 9, 1.8), (63, 38.8, 5, 4.4), (57, 43.8, 9, 1.6), (3, 46.6, 9, 1.4), (62, 50.6, 7, 1.3)], strength=1.0, drift=1, seed=5)],
-        boat=dict(long=36, seam=26, deck=14, aft=2, cab=9, up=4, shade=17, chairs=(2,), bulb=((2, 1),),
+        boat=dict(long=36, deck=14, aft=2, cab=9, up=4, shade=17, chairs=(2,), bulb=((2, 1),),
                   windows=[(2, 2, 0, 7, 'door'), (6, 5, 4, 3, 'lamp'), (13, 3, 4, 3, 'glass'), (17, 1, 4, 3, 'glass')]),
         at=(17, 55), dog=3, rope=[(53, 51), (56, 51.8), (60, 49.8), (63, 47)], fish=(4, 54), ring=(7, 59.0)),
 }
@@ -500,13 +494,27 @@ JUMP = {4: ('climb', 5, 1), 5: ('climb', 4, -3), 6: ('top', 2, -5), 7: ('top', 1
 WALK = ([('sit', 2, 0)] * 7 + [('stand', 2, 0)] * 2 + [('step', 1, 0), ('stand', 0, 0), ('step', -1, 0)] + [('stand', -1, 0)] + [('bark', -1, 0)] * 2
         + [('stand', -1, 0)] * 2 + [('bark', -1, 0)] * 2 + [('stand', -1, 0)] * 3 + [('stand', 0, 1), ('step', 1, 1), ('stand', 2, 1)] + [('stand', 2, 0)] * 2
         + [('sit', 2, 0)] * 5)
-# rows the boat has dipped by pose, for its bow, its middle and its stern
-DIP = {12: (1, 0, 0), 13: (1, 1, 0), **{p: (1, 1, 1) for p in range(14, 22)}, 22: (0, 1, 1), 23: (0, 0, 1)}
+SLACK = range(12, 21)                 # the poses with the mooring line a row slacker
+RIPPLE = 13                           # the pose when a ripple leaves the bow
 
 
-def dip(H, p, x):
-    """How far column x of the boat has sunk at pose p."""
-    return DIP.get(p, (0, 0, 0))[0 if x < H['deck'] else 1 if x < H['seam'] else 2]
+def sway(p, d):
+    """How far the row d below the waterline has slid in the reflection at pose p: a pixel and back, once a loop, in pairs of rows
+    that follow one another."""
+    return int(round(0.5 - 0.5 * math.cos(2 * math.pi * p / BEATS - 0.55 * (d // 2)))) * (1 if d // 2 % 2 else -1)
+
+
+def ripple(im, x, y, t):
+    """One soft ripple running out from the bow over the water on its near side, fading: t 0..1."""
+    if not 0 <= t < 1:
+        return
+    r, strong = 3 + 9 * t, 0.85 * (1 - t) ** 0.7
+    for c in range(max(0, int(x - r)), x + 2):
+        u = (x + 1 - c) / (r + 1)
+        q = int(round(y + 0.42 * r * math.sqrt(max(0, 1 - u ** 2))))
+        for yy, colour, a in ((q, '#FFF6DC', strong), (q + 1, '#4C7C8C', 0.45 * strong)):
+            if y < yy < N:
+                im[yy, c] = im[yy, c] * (1 - a) + np.array(rgb(colour), float) * a
 
 
 _STILL = {}
@@ -534,9 +542,11 @@ def frame_at(p, art):
     for M in P['mists']:
         lay_mist(im, mist(M, p), (P['warm'][0], 26))
     hull, bar = houseboat(H), rail(H)
+    x1, x2, y1, y2 = x0 + 2, x0 + H['deck'], row - 4 - H['cab'], row - 4
+    im[y1:y2, x1:x2] = 0.25 * im[y1:y2, x1:x2] + 0.75 * colours('ky_cove_far', np.array(4.6))     # plain haze behind the dog
     pose, dx, flip = WALK[p]
     pet = dog(pose, x0 + P['dog'] + dx, 0, p // 2 % 2, bool(flip))
-    pet = {(x, row - 5 + y + dip(H, p, 2)): c for (x, y), c in pet.items()}
+    pet = {(x, row - 5 + y): c for (x, y), c in pet.items()}
     # the reflection: the boat upside down, deeper along its own ramps, fading and broken with depth
     for (x, up), (name, s) in hull.items():
         y = row + 1 + int(round(up * 0.72))
@@ -544,8 +554,8 @@ def frame_at(p, art):
         if y >= N:
             continue
         slip = int(round(1.1 * math.sin(d * 1.1 + 0.8 * (d // 2)))) if d > 2 else 0
-        xx = x0 + x + slip
-        if d > 2 and vn(np.float64(xx * 0.45), np.float64(d // 1 * 1.7), 1.6, 3) > 0.80 - 0.02 * d:
+        xx = x0 + x + slip + (sway(p, d) if d > 1 else 0)
+        if d > 2 and vn(np.float64((x0 + x + slip) * 0.45), np.float64(d // 1 * 1.7), 1.6, 3) > 0.80 - 0.02 * d:
             continue
         a = 0.86 - 0.022 * d
         if 0 <= xx < N:
@@ -553,6 +563,7 @@ def frame_at(p, art):
     if 'ring' in P:
         rx, ry = P['ring']
         ring(im, rx, ry, (p - 9) / 10)
+    ripple(im, x0, row, (p - RIPPLE) / 9)
     draw = JUMP.get(p)
     if draw:
         rows, fx, fy = FISH[draw[0]], P['fish'][0] + draw[1], P['fish'][1] + draw[2]
@@ -560,14 +571,12 @@ def frame_at(p, art):
             for i, ch in enumerate(line):
                 if ch != '.' and 0 <= fx + i < N and fy + j < P['ring'][1] + 1:
                     im[fy + j, fx + i] = rgb(SCALE[ch])
-    for x in range(P['rope'][0][0], P['rope'][-1][0] + 1):  # the mooring line
-        im[int(round(float(curve(P['rope'], x)))), x] = colours('ky_oak', np.array(8.4))
+    line = [(x, y + (p in SLACK and 0 < i < len(P['rope']) - 1)) for i, (x, y) in enumerate(P['rope'])]
+    for x in range(line[0][0], line[-1][0] + 1):         # the mooring line
+        im[int(round(float(curve(line, x)))), x] = colours('ky_oak', np.array(8.4))
     for part in (bar, hull):
         for (x, up), (name, s) in part.items():
-            y = row - up + dip(H, p, x)
-            if y > row:                                  # below the water
-                continue
-            im[y, x0 + x] = colours(name, np.array(float(s)))
+            im[row - up, x0 + x] = colours(name, np.array(float(s)))
         if part is bar:
             for (x, y), c in pet.items():
                 im[y, x] = rgb(c)
