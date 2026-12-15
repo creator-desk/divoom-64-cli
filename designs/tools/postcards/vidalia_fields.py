@@ -4,23 +4,25 @@ The picture. A field of sweet onions in pale sandy soil near Vidalia, seen from 
 side. A few plants stand large by us: each a pale golden bulb sitting half out of the sand, and above it a fan of
 hollow blue-green leaves, some folded over. Behind them the beds run away as green stripes, three rows to a bed, to one
 point left of the middle, and each row's shadow lies long and violet to its right. A line of dark pines closes the
-field, with one plain tin-roofed packing shed under it. A sprinkler on a low post throws one long arc of water to the
-left: a clear gold thread at the nozzle that breaks into white beads, then loose drops, and ends in a soft fall of mist.
+field, with one plain tin-roofed packing shed under it. A sprinkler on a low post throws one long low arc of water to
+the left: a short gold thread at the nozzle, then beads with gaps that widen along the way, and out of the second half
+of the throw a soft veil of drops that falls to the ground.
 
 Something alive. A killdeer, a small plover with a brown back, a white belly and two black bands across its breast,
-stands in the open furrow.
+stands a little way up the open furrow.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`), in 32 poses. The bird stands and
-the beads run along the arc. The sprinkler turns toward us, and the falling water comes down the rows behind the bird;
-it runs a few steps, stops upright, runs again and stops. The water reaches the place it left, waits a moment and swings
-back, and the bird trots back to its place and turns round. Frame 0: the arc at its longest over the rows, the bird
-standing.
+the beads run along the arc. The sprinkler turns a little toward us, and the falling water comes down the furrow behind
+the bird, with a dark wet patch on the sand and a glint on the leaves under it; the bird runs a few steps, stops
+upright, runs again and stops. The water waits a moment and swings back, and the bird trots back to its place and turns
+round. Frame 0: the arc at its longest over the rows, the bird standing.
 
-The water is a real throw seen in the field's own perspective (`arc`): the nozzle turns about its post, so the arc grows
-shorter across the panel as its end comes nearer.
+The water is a real throw seen in the field's own perspective (`arc`): the nozzle turns about its post, and the top of
+the arc keeps to one row, so it is always wider than it is tall.
 
-The face. The same field from a lower horizon: the arc, the onions and the bird lie below row 28, the taller pines stand
-in the right side column, and the clock and the date sit on open sky. The art version's field fills more of the panel.
+The face. The same field from a lower horizon: the water, the onions and the bird lie below row 28, the taller pines
+stand in the right side column, and the clock and the date sit on open sky. Its nearer rows are whole stripes on open
+sand, so that they read as rows at this size. The art version's field fills more of the panel.
 
 Text: the series' pair on ga_sky 3.4 and lighter. The ga_* ramps are the opener's; ga_vidalia_sand, ga_vidalia_leaf and
 ga_vidalia_bulb are this design's own.
@@ -122,13 +124,14 @@ def dot(im, x, y, c, a=1.0):
 
 EYE = 37.0
 PLAN = {
-    True: dict(vx=13, horizon=25, scale=1.0, stand=(104.5, 2.55), reach=121, turn=(14, 40), high=46, bird=(23, 60), run=0.9, first=1.0, big=1.04,
-               pines=[(0, 19), (10, 17.6), (24, 17), (38, 15), (50, 12.6), (64, 11)], shed=(53, 25), bare=6.5),
-    False: dict(vx=9, horizon=38, scale=0.703, stand=(166, 2.6), reach=177, turn=(14, 28), high=46, bird=(12, 61), run=0.75, first=1.06, big=1.26,
-                pines=[(0, 33), (12, 31.6), (28, 31), (46, 30), (54, 28), (59, 22), (64, 19)], shed=(53, 38), bare=0),
+    True: dict(vx=13, horizon=25, scale=1.0, shift=0, stand=(104.5, 2.55), reach=113, turn=(8, 30), peak=16.6,
+               bird=(22, 56), first=1.0, big=1.04, far=2.5, row=7.0,
+               pines=[(0, 19), (10, 17.6), (24, 17), (38, 15), (50, 12.6), (64, 11)], shed=(53, 25)),
+    False: dict(vx=15, horizon=38, scale=0.703, shift=-12, stand=(148, 2.6), reach=172, turn=(5, 20), peak=30.6,
+                bird=(13, 60), first=1.06, big=1.16, far=1.36, row=6.2,
+                pines=[(0, 33), (12, 31.6), (28, 31), (46, 30), (54, 28), (59, 22), (64, 19)], shed=(53, 38)),
 }
 ROWS = [92 * k + r for k in range(-12, 20) for r in (44, 66, 88)]      # beds of three rows, a furrow between them
-FAR = 2.5                             # beyond this depth a row is a plain stripe
 STEP = 0.36                           # from plant to plant along a row
 
 
@@ -179,7 +182,7 @@ def pines(im, P):
 def rows_at(P, x, y):
     """How far across the field (x, y) lies from the nearest row, and its depth."""
     depth = P['scale'] * EYE / np.maximum(0.3, y - P['horizon'])
-    across = (x - P['vx']) * depth / P['scale']
+    across = (x - P['vx']) * depth / P['scale'] - P['shift']
     u = (across - 44 + 8) % 92 - 8                      # 0 on a bed's first row
     return np.where(u < 12, u, np.where(u < 34, u - 22, u - 44)), depth, across
 
@@ -194,23 +197,40 @@ def ground(im, P):
     edge = np.where(across < 44, 19 + 12 * (ragged - .5), 14)
     s = np.where((u > -2) & (u < edge), 4.2, s)
     im[on] = colours('ga_vidalia_sand', whole(s))[on]
-    tone, open_, n = np.zeros((N, N)), np.zeros((N, N)), 0
-    for dy in np.arange(.05, 1, .1):                    # the far rows: each lit on the left, dark between, averaged
-        for dx in (-.4, -.2, 0, .2, .4):                # over the pixel, with the sand of the furrows between beds
+    tone, open_, gap, n = np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N)), 0
+    for dy in np.arange(.05, 1, .1):                    # the far rows: each lit on the left, the soil between them in
+        for dx in (-.4, -.2, 0, .2, .4):                # shade, averaged over the pixel
             v, d, a = rows_at(P, XX + dx, YY - .5 + dy)
             furrow = v > 9.5
             open_ += furrow & (v < 33)
-            tone += np.where(furrow, 0, np.where(np.abs(v) > 7.0, 1.6, np.where(v < 1, 7.4, 4.2)))
+            gap += np.abs(v) > P['row']
+            tone += np.where(furrow, 0, np.where(np.abs(v) > P['row'], 1.6, np.where(v < 1, 7.4, 4.2)))
             n += 1
-    tone = np.where(open_ > .7 * n, 3.4, tone / np.maximum(1, n - open_))
-    sand = (across > 0) & (across < 38)                 # the furrow by us stays open to the trees
-    far = on & (depth > FAR - .25) & ~sand
-    post = seen(P, *P['stand'])[0]
-    bare = (open_ / n > .36) & (depth < P['bare']) & (XX < post - 7)  # no pale bar runs behind the sprinkler's post
-    col = np.where(bare[..., None], colours('ga_vidalia_sand', whole(6.6 + 0 * s)),
-                   colours('ga_vidalia_leaf', whole(tone)))
+    tone = np.where(open_ > .7 * n, 2.6, tone / np.maximum(1, n - open_))
+    path = (across > 0) & (across < 38)                 # the furrow by us stays open to the trees
+    far = on & (depth > P['far'] - .25) & ~path
+    soil = (gap > .56 * n) & (open_ < .4 * n) & (depth < 4.2) & ~path & on
+    around = sum(np.roll(np.roll(soil, i, 0), j, 1).astype(int) for i in (-1, 0, 1) for j in (-1, 0, 1))
+    soil = soil & (around > 3)                          # no lone specks of it
+    col = np.where(soil[..., None], colours('ga_vidalia_sand', whole((5.8 if P['scale'] < 1 else 4.6) + 0 * s)), colours('ga_vidalia_leaf', whole(tone)))
+    if P['scale'] < 1:                                  # the face's nearer rows: whole stripes on open sand
+        v, d, _ = rows_at(P, XX, YY)
+        plain = (np.abs(v) > 6.6) & (v < 15.4)
+        near = np.where(plain[..., None], colours('ga_vidalia_sand', whole(np.where(v > 0, 4.6, 6.6))),
+                        colours('ga_vidalia_leaf', whole(np.where(v > 15, 2.8, np.where(v < 1.5, 6.2, 3.8)))))
+        col = np.where((d < 2.9)[..., None], near, col)
     im[far] = col[far]
+    if P['scale'] < 1:                                       # on the face the furrow melts into the green as it narrows
+        for j, a in ((2, .75), (3, .45), (4, .2)):
+            m = path & (YY == h + j)
+            im[m] += (arr(ramp('ga_vidalia_leaf', 5)) - im[m]) * a
     im[on & (YY <= h + 1)] = arr(ramp('ga_vidalia_leaf', 4))
+    for r in ROWS if P['scale'] == 1 else []:           # the nearer stripes: a speck of bulb at the foot of each plant
+        d = P['far'] + .14
+        while d < 2.9:
+            x, y = seen(P, r + P['shift'], d)
+            dot(im, x, y, ramp('ga_vidalia_bulb', 6.6 if d < 2 else 5.4))
+            d *= 1.13
 
 
 # each leaf of an onion: where its tip is (across, up), how far it bows, whether it is folded, its tone
@@ -276,8 +296,8 @@ def field(im, P):
     for r in ROWS:
         for i in range(40):
             d = P['first'] + STEP * i + 0.12 * float(_hash(r, 1, 5)) * (i > 0)
-            x, y = seen(P, r, d)
-            if -14 < x < N + 14 and d < FAR:
+            x, y = seen(P, r + P['shift'], d)
+            if -14 < x < N + 14 and d < P['far']:
                 todo.append((d, x, y, r, i))
     for d, x, y, r, i in sorted(todo, reverse=True):
         onion(im, x, y, P['scale'] * P['big'] / d ** 1.6, int(abs(r) * 7 + i * 13 + (r < 0)))
@@ -299,51 +319,71 @@ def shed(im, P):
 
 # ---- the sprinkler
 
-def arc(P, swing, t):
-    """Where the water is at t (0 at the nozzle, 1 on the ground) with the sprinkler turned by swing (0..1)."""
+HEAD = 21.0                           # the nozzle's height
+
+
+def arc(P, swing):
+    """Where the water is, from the nozzle (0) to the ground (1) in T steps, with the sprinkler turned by swing (0..1).
+    However it is turned, its top stays at the row P['peak']: a long low throw."""
     X, Z = P['stand']
     a = math.radians(P['turn'][0] + (P['turn'][1] - P['turn'][0]) * swing)
-    u = t ** 0.72
-    return seen(P, X - P['reach'] * math.cos(a) * u, Z - P['reach'] * math.sin(a) * u / 60,
-                HEAD * (1 - t) + 4 * P['high'] * t * (1 - t))
+    u = T ** 0.72
+    across, depth = X - P['reach'] * math.cos(a) * u, Z - P['reach'] * math.sin(a) * u / 60
+    lo, hi = 5.0, 90.0
+    for _ in range(24):
+        high = (lo + hi) / 2
+        x, y = seen(P, across, depth, HEAD * (1 - T) + 4 * high * T * (1 - T))
+        lo, hi = (high, hi) if y.min() > P['peak'] else (lo, high)
+    return x, y
 
 
-HEAD = 21.0                           # the nozzle's height
-DROPS = [(float(_hash(i, 1, 61)), float(_hash(i, 2, 61)) - .5, float(_hash(i, 3, 61)) - .5) for i in range(26)]
+T = np.linspace(0, 1, 401)
 
 
-def water(im, P, p, swing):
-    """The arc: one clear thread at the nozzle that breaks into beads, then into loose drops, with a soft fall of mist
-    at its end. The beads move along it a pixel a pose."""
+def water(im, P, p, swing, leaf, sand):
+    """The sprinkler's throw: a short gold thread that breaks into beads, the gaps between them widening along the way,
+    and out of its second half a soft veil of drops that falls to the ground. Under it the sand is wet and dark and the
+    leaves shine. leaf, sand: where the ground shows each."""
     S = P['scale'] ** .5
-    tops = [arc(P, swing, .56 + .44 * i / 60) for i in range(61)]
-    x1, y1 = tops[-1]
-    top = np.interp(XX, [q[0] for q in tops][::-1], [q[1] for q in tops][::-1], left=y1 - 3)
-    side = np.clip(1 - np.abs(XX - x1 - 2.5 * S) / (8.0 * S), 0, 1)
-    fall = ease((YY - top + 1) / 5) * ease((y1 + 3.0 - YY - .10 * (XX - x1) ** 2 / S) / 3.5)
-    streak = .62 + .38 * vn(XX - x1 + .25 * YY, (YY - 1.0 * p) * .3, 1.7, 71)
-    al = (0.66 * ease(side * 1.25) * fall * streak)[..., None]
-    im += (arr('#FFF6E2') - im) * al
-    n = 300
-    run, last = 0.0, None
-    cells = {}
-    for i in range(n + 1):
-        t = i / n
-        x, y = arc(P, swing, t)
-        if last:
-            run += math.hypot(x - last[0], y - last[1])
-        last = (x, y)
-        on = (run - p) % 6 < (6.1 if t < .22 else 4 if t < .6 else 3)
-        c, a = (('#FFFDF0' if t > .12 else '#FFE9B8'), 1.0) if on else ('#FFD98C', .62 if t < .6 else .35)
-        q = (int(math.floor(x + .5)), int(math.floor(y + .5)))
-        if a > cells.get(q, (0, 0))[1]:
-            cells[q] = (c, a)
-    for (x, y), (c, a) in cells.items():
-        dot(im, x, y, c, a)
-    for f, side_, down in DROPS:                        # loose drops round its outer half
-        t = .42 + .56 * ((f + p / BEATS) % 1)
-        x, y = arc(P, swing, t)
-        dot(im, x + 9 * S * side_ * (t - .3), y + 7 * S * (down + .35) * (t - .3), '#FFF3CC', .8)
+    x, y = arc(P, swing)
+    x1, y1 = x[-1], y[-1]
+    # what it does to the ground
+    wet = ease(1.5 - 1.5 * np.hypot((XX - x1 - 1.5) / (8.0 * S), (YY - y1 - .5) / (3.4 * S)))
+    for where, colour, much in ((sand, '#5C4260', .72), (leaf, '#E4F2B0', .42)):
+        im += (arr(colour) - im) * (much * wet * where)[..., None]
+    # the veil: it thickens along the second half of the throw, and reaches the ground over the last few columns
+    top = np.interp(XX, x[::-1], y[::-1], left=y1 - 5 * S)
+    t = np.interp(XX, x[::-1], T[::-1], left=1.0)
+    grow = np.clip((t - .42) / .58, 0, 1)
+    deep = np.maximum(1, (y1 + 1.5 - top) * grow ** .8)
+    fall = (YY - top) / deep
+    edge = np.clip(1 - (x1 - XX) / (4.0 * S), 0, 1)
+    mist = ease(grow * 2.0) * ease(edge) * np.clip((YY - top + 1) / 2, 0, 1) * np.clip((1.12 - fall) / .5, 0, 1)
+    streak = .55 + .45 * vn(XX + .3 * YY, YY * .12, 1.5, 71)
+    im += (arr('#F6F1E6') - im) * (.60 * mist * streak)[..., None]
+    col = np.floor(XX + .25 * (YY - top))              # single drops falling through it
+    drop = ((YY - 2 * p + np.floor(16 * _hash(col, 3.0, 5))) % 16 < 2) & (_hash(col, 9.0, 6) < .75)
+    im += (arr('#FFFBEA') - im) * (.8 * drop * (mist > .22))[..., None]
+    # the thread, then the beads
+    for i in range(0, 401):
+        if T[i] <= .14:
+            dot(im, x[i], y[i], '#FFD884' if T[i] < .09 else '#FFE6A8')
+    for k in range(BEADS + 1):
+        u = (k + (p * 8 / BEATS) % 1) / BEADS
+        b = .14 + .86 * u ** 1.2
+        if u > 1 or b > .985:
+            continue
+        i = int(b * 400)
+        px, py = x[i], y[i]
+        dot(im, px, py, '#FFFDF0' if b > .4 else '#FFF0C0')
+        if b < .3 or k % 2:                            # nearer the nozzle the beads are still short dashes
+            q = min(400, i + 6)
+            while q < 400 and round(x[q]) == round(px) and round(y[q]) == round(py):
+                q += 1
+            dot(im, x[q], y[q], '#FFE6A8', .8 if b < .42 else .5)
+
+
+BEADS = 11                            # on their way at once
 
 
 NOZZLE = ['nn....',
@@ -371,46 +411,36 @@ def swing_at(p):
 
 
 BIRD = {
-    'stand': ['..........BBB...',
-              '.........BBBBw..',
-              '.........BwkBKK.',
-              '.........wwww...',
-              '.........KKKKK..',
-              '.......BBwwwww..',
-              '....BBBBBBKKKK..',
-              '..BBBBBBBBwww...',
-              'bbbbBBBBwwww....',
-              '.....vwwww......',
-              '......l..l......',
-              '.......l.l......',
-              '.......l..l.....',
-              '.......l..l.....'],
-    'reach': ['...........BBB..',
-              '..........BBBBw.',
-              '..........BwkBKK',
-              '..........wwww..',
-              '......BBBBKKKK..',
-              '..BBBBBBBBwwww..',
-              'bbbbBBBBBKKKK...',
-              '.....vwwwwww....',
-              '......ll.l......',
-              '....ll....l.....',
-              '...l.......ll...',
-              '...l.........l..'],
-    'gather': ['...........BBB..',
-               '..........BBBBw.',
-               '..........BwkBKK',
-               '..........wwww..',
-               '......BBBBKKKK..',
-               '..BBBBBBBBwwww..',
-               'bbbbBBBBBKKKK...',
-               '.....vwwwwww....',
-               '.......l.l......',
-               '.......ll.......',
-               '......l.l.......',
-               '.....l..ll......'],
+    'stand': ['......BBB..',
+              '......BkwKK',
+              '....BBwww..',
+              '..BBBBKKK..',
+              'BBBBBBwww..',
+              'bbBBBBKKK..',
+              '...vwwww...',
+              '....l.l....',
+              '....l.l....',
+              '....l..l...'],
+    'reach': ['.......BBB..',
+              '.......BkwKK',
+              '....BBBwww..',
+              '.BBBBBBKKK..',
+              'BBBBBBBwww..',
+              'bb.wwwwKKK..',
+              '....l.l.....',
+              '...l...l....',
+              '..l.....l...'],
+    'gather': ['.......BBB..',
+               '.......BkwKK',
+               '....BBBwww..',
+               '.BBBBBBKKK..',
+               'BBBBBBBwww..',
+               'bb.wwwwKKK..',
+               '.....l.l....',
+               '.....ll.....',
+               '....l.l.....'],
 }
-COAT = {'B': '#8A5A40', 'b': '#543446', 'w': '#FFFAEC', 'v': '#B8A4B8', 'K': '#150E20', 'k': '#150E20', 'l': '#A06A58'}
+COAT = {'B': '#8A5A40', 'b': '#543446', 'w': '#FFFAEC', 'v': '#B8A4B8', 'K': '#150E20', 'k': '#150E20', 'l': '#94604E'}
 
 
 def put(im, rows, x0, foot, flip=False, legend=None):
@@ -430,9 +460,9 @@ RUN = {6: ('gather', 2, 0), 7: ('reach', 5, 0), 8: ('gather', 8, 0), 9: ('stand'
 
 def killdeer(im, P, p):
     name, dx, left = RUN[max(q for q in RUN if q <= p)] if p >= 6 else ('stand', 0, 0)
-    x, foot = P['bird'][0] + int(round(dx * P['run'])), P['bird'][1]
-    for i in range(7, 18):                              # its long shadow on the sand, away from the sun
-        dot(im, x + i, foot, ramp('ga_vidalia_sand', 3.4), 1.0 if i < 14 else .6)
+    x, foot = P['bird'][0] + dx * 5 // 14, P['bird'][1]
+    for i in range(5, 13):                              # its long shadow on the sand, away from the sun
+        dot(im, x + i, foot, ramp('ga_vidalia_sand', 3.4), 1.0 if i < 10 else .6)
     put(im, BIRD[name], x, foot, bool(left))
 
 
@@ -440,6 +470,7 @@ _STILL = {}
 
 
 def still(art):
+    """What never changes, and where its leaves and its sand lie."""
     if art not in _STILL:
         P = PLAN[art]
         im = np.zeros((N, N, 3))
@@ -451,15 +482,18 @@ def still(art):
         shed(im, P)
         field(im, P)
         stand(im, P)
-        _STILL[art] = im
+        low = YY > P['horizon'] + 1
+        leaf = low & (im[..., 1] > im[..., 0] + 8)
+        _STILL[art] = im, leaf, low & ~leaf & (im[..., 2] < 200) & (im[..., 0] < 250)
     return _STILL[art]
 
 
 def frame_at(p, art):
     P = PLAN[art]
-    im = still(art).copy()
+    im, leaf, sand = still(art)
+    im = im.copy()
+    water(im, P, p, swing_at(p), leaf, sand)
     killdeer(im, P, p)
-    water(im, P, p, swing_at(p))
     return im
 
 
