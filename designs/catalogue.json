@@ -240,6 +240,11 @@
    "id": "tennessee",
    "title": "Tennessee",
    "about": "Tennessee in April: Smoky Mountain flowers and creeks, a cave lake, old cypress stumps, neon streets and the Mississippi."
+  },
+  {
+   "id": "kentucky",
+   "title": "Kentucky",
+   "about": "Kentucky at the turn of May: foals on bluegrass, stone fences, sandstone arches, a moonbow, and race day with mint juleps."
   }
  ],
  "designs": [
@@ -12080,6 +12085,328 @@
     "title": "Take One",
     "description": "A small recording studio at night: a big microphone waits in the lamplight, guitars hang on the wall and the reels of a tape machine turn.",
     "gif": "gallery/recording-studio-art.gif"
+   }
+  },
+  {
+   "template": "bourbon-barrels",
+   "title": "Barrel House",
+   "description": "A cat sleeps in a shaft of sun on an oak barrel in a dim Kentucky barrel house, dust drifting in the light.",
+   "tags": [
+    "kentucky",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "creative",
+   "face_gif": "gallery/bourbon-barrels.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E2F6E2",
+   "date": "#FFD45E",
+   "art": {
+    "template": "bourbon-barrels-art",
+    "title": "Barrel House",
+    "description": "A cat sleeps in a shaft of sun on an oak barrel in a dim Kentucky barrel house, dust drifting in the light.",
+    "gif": "gallery/bourbon-barrels-art.gif"
+   }
+  },
+  {
+   "template": "burgoo-kettle",
+   "title": "Burgoo",
+   "description": "A great iron kettle of burgoo, Kentucky's thick stew, steams over a fire at a town-square supper while a ladle fills the bowls.",
+   "tags": [
+    "kentucky",
+    "food",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "creative",
+   "face_gif": "gallery/burgoo-kettle.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E2F6E2",
+   "date": "#FFD45E",
+   "art": {
+    "template": "burgoo-kettle-art",
+    "title": "Burgoo",
+    "description": "A great iron kettle of burgoo, Kentucky's thick stew, steams over a fire at a town-square supper while a ladle fills the bowls.",
+    "gif": "gallery/burgoo-kettle-art.gif"
+   }
+  },
+  {
+   "template": "cumberland-falls-moonbow",
+   "title": "Moonbow",
+   "description": "A pale moonbow stands in the mist of Cumberland Falls on a full-moon night, the river silver and three visitors on the rocks.",
+   "tags": [
+    "kentucky",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/cumberland-falls-moonbow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E2F6E2",
+   "date": "#FFD45E",
+   "art": {
+    "template": "cumberland-falls-moonbow-art",
+    "title": "Moonbow",
+    "description": "A pale moonbow stands in the mist of Cumberland Falls on a full-moon night, the river silver and three visitors on the rocks.",
+    "gif": "gallery/cumberland-falls-moonbow-art.gif"
+   }
+  },
+  {
+   "template": "louisville-footbridge",
+   "title": "Walking Bridge",
+   "description": "An old iron railway bridge at Louisville, now a footbridge, lit in slowly changing colours over the Ohio at dusk as cyclists and a dog walker cross.",
+   "tags": [
+    "kentucky",
+    "louisville",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "creative",
+   "face_gif": "gallery/louisville-footbridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E2F6E2",
+   "date": "#FFD45E",
+   "art": {
+    "template": "louisville-footbridge-art",
+    "title": "Walking Bridge",
+    "description": "An old iron railway bridge at Louisville, now a footbridge, lit in slowly changing colours over the Ohio at dusk as cyclists and a dog walker cross.",
+    "gif": "gallery/louisville-footbridge-art.gif"
+   }
+  },
+  {
+   "template": "mammoth-cave",
+   "title": "Mammoth Cave",
+   "description": "A line of tiny visitors walks through a vast passage of Mammoth Cave, their lanterns lighting the limestone ledges as a bat crosses.",
+   "tags": [
+    "kentucky",
+    "cave",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/mammoth-cave.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E2F6E2",
+   "date": "#FFD45E",
+   "art": {
+    "template": "mammoth-cave-art",
+    "title": "Mammoth Cave",
+    "description": "A line of tiny visitors walks through a vast passage of Mammoth Cave, their lanterns lighting the limestone ledges as a bat crosses.",
+    "gif": "gallery/mammoth-cave-art.gif"
+   }
+  },
+  {
+   "template": "stone-fence-lane",
+   "title": "Stone Fence Lane",
+   "description": "Evening sun lies in gold bars across a Kentucky lane between old dry-stone fences and tall pale sycamores, and a red cardinal sings on the wall.",
+   "tags": [
+    "kentucky",
+    "cardinal",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/stone-fence-lane.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "stone-fence-lane-art",
+    "title": "Stone Fence Lane",
+    "description": "Evening sun lies in gold bars across a Kentucky lane between old dry-stone fences and tall pale sycamores, and a red cardinal sings on the wall.",
+    "gif": "gallery/stone-fence-lane-art.gif"
+   }
+  },
+  {
+   "template": "lake-cumberland",
+   "title": "Houseboat Morning",
+   "description": "A houseboat lies moored in a wooded cove on Lake Cumberland at sunrise, mist on the water, as a fish jumps and a small dog on the deck trots over to look.",
+   "tags": [
+    "kentucky",
+    "houseboat",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/lake-cumberland.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "lake-cumberland-art",
+    "title": "Houseboat Morning",
+    "description": "A houseboat lies moored in a wooded cove on Lake Cumberland at sunrise, mist on the water, as a fish jumps and a small dog on the deck trots over to look.",
+    "gif": "gallery/lake-cumberland-art.gif"
+   }
+  },
+  {
+   "template": "hat-shop-window",
+   "title": "Hat Shop Window",
+   "description": "A shop window in Kentucky crowded with enormous spring hats, all flowers and feathers, with a bell on the door and a small dog staring in.",
+   "tags": [
+    "kentucky",
+    "hats",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "creative",
+   "face_gif": "gallery/hat-shop-window.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "hat-shop-window-art",
+    "title": "Hat Shop Window",
+    "description": "A shop window in Kentucky crowded with enormous spring hats, all flowers and feathers, with a bell on the door and a small dog staring in.",
+    "gif": "gallery/hat-shop-window-art.gif"
+   }
+  },
+  {
+   "template": "black-barn",
+   "title": "Black Barn",
+   "description": "A tall black tobacco barn with a painted quilt square stands in a Kentucky field of yellow ragwort, swallows streaming out of one door and in at another.",
+   "tags": [
+    "kentucky",
+    "barn",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/black-barn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "black-barn-art",
+    "title": "Black Barn",
+    "description": "A tall black tobacco barn with a painted quilt square stands in a Kentucky field of yellow ragwort, swallows streaming out of one door and in at another.",
+    "gif": "gallery/black-barn-art.gif"
+   }
+  },
+  {
+   "template": "cumberland-gap",
+   "title": "Cumberland Gap",
+   "description": "Dawn fog pours through the notch of Cumberland Gap and down into the valley, blue ridges behind, while a wild turkey walks the overlook wall.",
+   "tags": [
+    "kentucky",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/cumberland-gap.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "cumberland-gap-art",
+    "title": "Cumberland Gap",
+    "description": "Dawn fog pours through the notch of Cumberland Gap and down into the valley, blue ridges behind, while a wild turkey walks the overlook wall.",
+    "gif": "gallery/cumberland-gap-art.gif"
+   }
+  },
+  {
+   "template": "mint-julep",
+   "title": "Mint Julep",
+   "description": "A frosted silver cup of mint julep on a porch rail, with crushed ice and a sprig of mint, rocking chairs and a green Kentucky lawn behind.",
+   "tags": [
+    "kentucky",
+    "mintjulep",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "everyday",
+   "face_gif": "gallery/mint-julep.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "mint-julep-art",
+    "title": "Mint Julep",
+    "description": "A frosted silver cup of mint julep on a porch rail, with crushed ice and a sprig of mint, rocking chairs and a green Kentucky lawn behind.",
+    "gif": "gallery/mint-julep-art.gif"
+   }
+  },
+  {
+   "template": "race-day",
+   "title": "Race Day",
+   "description": "A field of racehorses rounds the last bend of a Kentucky dirt track, dust flying, past a crowd in bright spring hats along the rail.",
+   "tags": [
+    "kentucky",
+    "horses",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/race-day.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "race-day-art",
+    "title": "Race Day",
+    "description": "A field of racehorses rounds the last bend of a Kentucky dirt track, dust flying, past a crowd in bright spring hats along the rail.",
+    "gif": "gallery/race-day-art.gif"
+   }
+  },
+  {
+   "template": "red-river-gorge",
+   "title": "Natural Bridge",
+   "description": "Hikers stroll across the great sandstone arch of Natural Bridge in Kentucky, with a hawk circling below them over the new green forest of Red River Gorge.",
+   "tags": [
+    "kentucky",
+    "hiking",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/red-river-gorge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "red-river-gorge-art",
+    "title": "Natural Bridge",
+    "description": "Hikers stroll across the great sandstone arch of Natural Bridge in Kentucky, with a hawk circling below them over the new green forest of Red River Gorge.",
+    "gif": "gallery/red-river-gorge-art.gif"
+   }
+  },
+  {
+   "template": "bluegrass-foals",
+   "title": "Bluegrass Morning",
+   "description": "Two mares and their new foals on a Kentucky bluegrass farm at sunrise, with dark plank fences over the hills and mist in the hollows.",
+   "tags": [
+    "kentucky",
+    "horses",
+    "pixelart"
+   ],
+   "collection": "kentucky",
+   "category": "nature",
+   "face_gif": "gallery/bluegrass-foals.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#3C1A0A",
+   "date": "#06304A",
+   "art": {
+    "template": "bluegrass-foals-art",
+    "title": "Bluegrass Morning",
+    "description": "Two mares and their new foals on a Kentucky bluegrass farm at sunrise, with dark plank fences over the hills and mist in the hollows.",
+    "gif": "gallery/bluegrass-foals-art.gif"
    }
   }
  ]
