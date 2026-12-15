@@ -1,8 +1,8 @@
 """roan-mountain-balds: Roan Mountain, for the Tennessee series.
 
-The picture. The grassy balds of Roan Mountain at sunset. We stand on the crest and look along it: one big smooth swell of
+The picture. The grassy balds of Roan Mountain at sunset. We stand on the crest and look along it: one broad smooth swell of
 grass, gold-green on the side toward the sun and cool blue-green on the other, falls away left and right. A narrow pale
-trail curves up its spine, dips behind it and climbs the next round bald, which stands against the glowing sky. A small
+trail curves up its spine, dips behind it and climbs the next, a long low dome, and a third beyond it. A small
 ridge tent, lit from within, sits on the crest beside the trail, and two walkers watch the sunset by it. Blue ridges lie
 below on both sides in six flat layers, the far ones pale and warm. The sun has just gone behind them on the left.
 
@@ -192,12 +192,12 @@ def bald(G, B, seed, behind=None):
     lit, shade = B['tones']
     s = lit + (shade - lit) * side
     run = YY - B['fall'] * np.abs(d) - 0.004 * d ** 2   # the bands leave the spine and run down the flanks
-    ragged = 1.5 * (vn(XX * 1.0, YY * 0.45, 1.3, seed + 3) - 0.5)
+    ragged = B.get('rag', 1.5) * (vn(XX * 1.0, YY * 0.45, 1.3, seed + 3) - 0.5)
     wave = np.sin((run + ragged + 4 * vn(XX, YY, 15, seed)) * 2 * math.pi / B['wide'])
     s = s + B['deep'] * wave * (1 - 0.35 * side) - B['sink'] * ease((YY - top) / 34)
     s = s + (YY == top) * (1 - side)
     if behind is not None:                               # evening mist in the dip behind the next swell
-        s = s + 2.0 * ease((YY - np.round(curve(behind, XX)) + 9) / 9) * side
+        s = s + 2.0 * ease((YY - curve(behind, XX) + 9) / 9) * side
     G.put(on, 'tn_roan_grass', whole(np.clip(s, 1.6, 9.5), 1))
     return on
 
@@ -263,37 +263,45 @@ PLAN = {
         sky=[(0, 5.0), (6, 6.0), (12, 7.4), (18, 9.0), (24, 9.8)], glow=(9, 19, 15, 1.2),
         clouds=[(52, 8, 19, 2.6, 6.2), (13, 12, 16, 2.2, 7.0), (24, 4, 13, 1.9, 5.6)],
         ridges=[([(0, 20), (12, 21.4), (24, 19.6), (36, 21), (50, 20), (64, 21)], 8.5),
-                ([(0, 24), (9, 22.6), (20, 24.4), (34, 23), (50, 24), (64, 23)], 7.0),
-                ([(0, 26.6), (14, 28), (26, 26), (40, 28), (54, 28), (64, 26.6)], 5.5),
-                ([(0, 32), (8, 30.4), (22, 32.6), (40, 31), (56, 33), (64, 31)], 4.0),
+                ([(0, 24), (9, 22.6), (20, 24.4), (34, 23), (50, 22.6), (64, 22)], 7.0),
+                ([(0, 26.6), (14, 28), (26, 26), (40, 28), (54, 24.4), (64, 23.6)], 5.5),
+                ([(0, 32), (8, 30.4), (22, 32.6), (40, 30), (50, 27.6), (57, 25.8), (64, 26.6)], 4.0),
                 ([(0, 36), (12, 38), (28, 36), (50, 40), (58, 38.4), (64, 37)], 2.5),
                 ([(0, 43), (12, 44), (50, 46), (58, 44.4), (64, 43)], 1.0)],
-        far=dict(line=[(2, 45), (12, 40), (21, 33), (28, 25.8), (33, 21.6), (37, 19.0), (41, 17.8), (45, 18.8), (49, 21.6), (53, 26.4), (58, 34.6), (62, 41), (66, 47)],
-                 spine=[(40, 15), (41, 20), (42, 26), (40, 33), (36, 40), (31, 50)], turn=10, tones=(7.3, 3.6), fall=-0.30,
-                 wide=12, deep=0.8, sink=0.4),
+        beyond=dict(line=[(-2, 64), (36, 41), (46, 33.4), (50, 31), (54, 29.5), (58, 29), (62, 29.9), (66, 32)],
+                    spine=[(58.5, 29), (54.5, 35), (50, 44)], turn=9, tones=(6.2, 4.4), fall=0.25, wide=12, deep=0.4, sink=0.2, rag=0.5),
+        far=dict(line=[(-2, 53), (6, 45.8), (13, 39), (19, 33.8), (24, 31.2), (29, 29.2), (34, 28), (39, 27.6), (43, 27.9),
+                       (47, 28.9), (51, 30.7), (55, 32.9), (59, 35.2), (66, 39.2)],
+                 spine=[(40.6, 25), (40.8, 31), (39, 37), (36, 43), (31, 52)], turn=11, tones=(7.3, 3.6), fall=0.28,
+                 wide=11, deep=0.8, sink=0.4, rag=0.5),
         near=dict(line=[(-2, 51), (6, 45), (15, 41), (26, 39.6), (36, 41), (46, 44.6), (56, 49.6), (66, 55)],
-                  spine=[(33, 38), (33, 43), (30, 49), (31, 56), (37, 66)], turn=15, tones=(7.4, 2.6), fall=0.32,
+                  spine=[(33, 38), (32, 45), (30, 51), (29, 58), (30, 66)], turn=15, tones=(7.4, 2.6), fall=0.32,
                   wide=10, deep=1.1, sink=1.2),
-        far_trail=[(40, 18, 1), (41, 21, 1), (42, 25, 1.2), (40.6, 30, 1.5), (38, 35, 1.8), (36, 42, 2.0)],
-        near_trail=[(34, 40, 2), (33, 43, 2.4), (30, 48, 3.0), (30, 53, 3.8), (34, 59, 5.0), (40, 65, 6.4)],
-        tent=(10, 43), walkers=[('stand', 25, 43), ('sit', 19, 50)], front=(64, 14)),
+        beyond_trail=[(60.4, 29, 2), (53.2, 34, 2)],
+        far_trail=[(40.6, 28, 1), (40.8, 31, 1.3), (39.6, 35, 1.6), (37.6, 42, 2.0)],
+        near_trail=[(34, 40, 2), (32, 45, 2.6), (29.6, 51, 3.4), (28, 58, 4.2), (27.4, 65, 5.2)],
+        tent=(10, 43), walkers=[('stand', 25, 43), ('sit', 19, 50)], front=(64, 27)),
     False: dict(
         sky=[(0, 6.3), (10, 6.9), (20, 8.0), (28, 9.2), (34, 9.8)], glow=(6, 31, 10, 0.8), clouds=[],
         ridges=[([(0, 31), (12, 32.4), (24, 31), (36, 32), (50, 31), (64, 32)], 8.5),
-                ([(0, 35), (9, 33.6), (20, 35), (34, 34), (50, 35), (64, 34)], 7.0),
-                ([(0, 37), (14, 38.4), (26, 37), (40, 38), (54, 38), (64, 36.6)], 5.5),
-                ([(0, 41.4), (8, 40), (22, 42), (40, 41), (56, 42), (64, 40)], 4.0),
+                ([(0, 35), (9, 33.6), (20, 35), (34, 34), (50, 33.2), (64, 32.6)], 7.0),
+                ([(0, 37), (14, 38.4), (26, 37), (40, 38), (54, 34.8), (64, 34.2)], 5.5),
+                ([(0, 41.4), (8, 40), (22, 42), (40, 39), (50, 37.4), (57, 36), (64, 36.6)], 4.0),
                 ([(0, 45), (12, 46), (28, 45), (50, 47), (58, 45.4), (64, 44)], 2.5),
                 ([(0, 50), (12, 51), (50, 52), (58, 50), (64, 49)], 1.0)],
-        far=dict(line=[(4, 52), (14, 47.6), (23, 41.6), (30, 35.2), (34, 32.2), (38, 30), (42, 29), (46, 30), (50, 32.6), (55, 37.6), (60, 44), (66, 52)],
-                 spine=[(41, 28), (42, 33), (42, 38), (39.5, 44), (36, 50), (31, 56)], turn=9, tones=(7.3, 3.6), fall=-0.30,
-                 wide=11, deep=0.8, sink=0.4),
+        beyond=dict(line=[(-2, 64), (36, 47), (46, 40.6), (50, 38.2), (54, 36.7), (58, 36.2), (62, 37.1), (66, 39.2)],
+                    spine=[(58.5, 36), (54.5, 42), (50, 50)], turn=9, tones=(6.2, 4.4), fall=0.25, wide=12, deep=0.4, sink=0.2, rag=0.5),
+        far=dict(line=[(-2, 59), (6, 52.4), (13, 46.4), (19, 41.2), (24, 38.4), (29, 36.4), (34, 35.2), (39, 34.8), (43, 35.1),
+                       (47, 36.1), (51, 37.9), (55, 40.1), (59, 42.4), (66, 46.4)],
+                 spine=[(40.6, 33), (41, 38), (40, 43), (37, 49), (32, 56)], turn=10, tones=(7.3, 3.6), fall=0.28,
+                 wide=10, deep=0.8, sink=0.4, rag=0.5),
         near=dict(line=[(-2, 56), (6, 51), (15, 48), (26, 47), (36, 48.4), (46, 51), (56, 55), (66, 59)],
-                  spine=[(33, 46), (33, 50), (30, 55), (31, 60), (35, 66)], turn=14, tones=(7.4, 2.6), fall=0.32,
+                  spine=[(33, 46), (32, 51), (30, 56), (29, 61), (30, 66)], turn=14, tones=(7.4, 2.6), fall=0.32,
                   wide=9, deep=1.0, sink=1.0),
-        far_trail=[(41, 29, 1), (42, 33, 1), (42.4, 37, 1.2), (40.6, 42, 1.5), (37.6, 47, 1.8), (36, 52, 2.0)],
-        near_trail=[(34, 47.6, 2), (33, 50, 2.4), (30, 54, 3.0), (30, 58, 3.6), (33, 64, 4.8)],
-        tent=(12, 50), walkers=[('stand', 26, 50)], front=(64, 28)),
+        beyond_trail=[(60.4, 36, 2), (53.2, 41, 2)],
+        far_trail=[(40.6, 35, 1), (41, 38, 1.2), (40.2, 42, 1.5), (38.4, 49, 1.9)],
+        near_trail=[(34, 47.6, 2), (32.4, 51, 2.5), (30, 56, 3.2), (28.6, 64, 4.2)],
+        tent=(12, 50), walkers=[('stand', 26, 50)], front=(64, 34)),
 }
 
 
@@ -325,6 +333,8 @@ def still(art):
         S, G = Tones(), Tones()
         dusk_sky(S, P['sky'], P['glow'], P['clouds'])
         ridges(S, P['ridges'])
+        on = bald(G, P['beyond'], 7, P['far']['line'])
+        trail(G, P['beyond_trail'], on, 1.4)
         on = bald(G, P['far'], 11, P['near']['line'])
         trail(G, P['far_trail'], on, 0.6)
         on = bald(G, P['near'], 3)
