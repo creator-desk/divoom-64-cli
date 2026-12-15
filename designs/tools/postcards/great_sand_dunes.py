@@ -202,15 +202,15 @@ def sky(im, art):
 
 # ---- the Sangre de Cristo range, in screen space
 
-# its skyline, left to right, in each version: one long mass with a high summit left of the middle, a second summit
-# to the right, and lesser tops between, joined by notched ridges. On the face the middle stays below row 26 and the
+# its skyline, left to right, in each version: one long crest with three broad summits of nearly one height, none
+# standing above the rest and no real mountain's outline, joined by notched ridges. On the face the middle stays below row 26 and the
 # mass rises higher only at the panel's edges.
 CREST = {
-    True: [(-1, 15.0), (2, 13.8), (4.5, 12.4), (6, 12.9), (8, 10.6), (10, 9.8), (11.5, 10.4), (13.5, 8.0),
-           (15.5, 6.2), (17.0, 5.4), (18.5, 5.9), (20, 7.4), (22, 8.6), (23.5, 8.2), (25, 9.8), (27, 11.4),
-           (28.5, 12.6), (30, 12.0), (31.5, 13.2), (33.5, 12.2), (35.5, 10.4), (37.5, 9.0), (39.5, 8.2),
-           (41, 8.6), (42.5, 10.0), (44, 10.6), (45.5, 12.2), (47.5, 13.0), (49, 12.4), (51, 14.0), (53, 15.2),
-           (55, 14.6), (57, 16.2), (59.5, 17.4), (62, 17.0), (65, 18.4)],
+    True: [(-1, 11.6), (1.5, 10.4), (3.5, 10.8), (5.5, 9.4), (7.5, 8.2), (9, 7.6), (10.5, 8.8), (12, 9.4),
+           (14, 11.4), (16, 12.0), (18.5, 13.6), (20.5, 12.8), (22.5, 12.9), (24.5, 11.4), (26.5, 11.0),
+           (28.5, 9.0), (30.5, 8.4), (32, 7.2), (33.5, 8.2), (35.5, 8.8), (37.5, 10.8), (39.5, 11.2), (41.5, 12.8),
+           (43.5, 13.0), (45.5, 14.4), (47.5, 13.4), (49.5, 13.2), (52, 11.4), (54, 10.8), (55.5, 9.8), (57, 11.0),
+           (59, 11.6), (61.5, 13.4), (65, 14.8)],
     False: [(-1, 9.0), (0.5, 9.6), (1.5, 10.8), (2.5, 10.4), (3.5, 11.6), (4.5, 12.6), (5.5, 12.2), (6.5, 14.4),
             (7.5, 15.8), (8.5, 15.4), (9.5, 17.6), (10.5, 20.4), (11.5, 23.6), (12.5, 25.4), (14, 26.4), (16, 26.0),
             (18, 26.8), (20, 26.2), (22, 27.0), (24, 27.6), (26, 27.0), (28, 27.8), (30, 26.8), (32, 27.4),
@@ -224,9 +224,8 @@ FOOT = {True: 30.0, False: 37.0}
 # left of it the face turns toward the low sun on the left, right of it the face turns away) or a gully (right of it
 # the next sunward face begins). (kind, top x, top row, bottom x at the foot)
 EDGES = {
-    True: [('spur', 10.0, 9.8, 8.0), ('gully', 13.0, 9.5, 14.5), ('spur', 17.0, 5.4, 23.0),
-           ('gully', 28.5, 12.6, 29.0), ('spur', 39.5, 8.2, 45.0), ('gully', 47.5, 13.0, 49.5),
-           ('spur', 55.0, 14.6, 59.0)],
+    True: [('spur', 9.0, 7.6, 17.5), ('gully', 18.5, 13.6, 22.0), ('spur', 32.0, 7.2, 41.5),
+           ('gully', 45.5, 14.4, 47.0), ('spur', 55.5, 9.8, 62.0)],
     False: [('spur', 1.5, 10.8, 3.0), ('gully', 4.5, 12.6, 6.0), ('spur', 7.5, 15.8, 10.0),
             ('gully', 9.5, 17.6, 12.0), ('spur', 18.0, 26.8, 21.0), ('gully', 24.5, 27.4, 25.0),
             ('spur', 36.0, 25.8, 39.0), ('gully', 44.0, 26.4, 44.5), ('spur', 55.5, 19.2, 58.0),
@@ -263,9 +262,9 @@ def range_at(art, x, y):
     h = max(0.0, min(1.0, (y - top) / max(1.0, foot - top)))
     best = None
     for i, (kind, tx, ty, bx) in enumerate(EDGES[art]):
-        if y < ty:
+        if y < ty and not (art and kind == 'gully'):
             continue
-        ex = edge_x(art, i, y)
+        ex = edge_x(art, i, max(y, ty))  # above a gully's head the sunward face still reaches the summit
         if ex <= x and (best is None or ex > best[0]):
             best = (ex, kind)
     lit = 1.0
