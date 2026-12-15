@@ -102,6 +102,8 @@ COLLECTIONS = [
      "Arizona in early spring: desert flowers, red rock and deep canyons under gold light, violet dusk and dark starry skies."),
     ("utah", "Utah",
      "Utah as winter turns to spring: arches, spires and canyons of red rock, with the last snow under deep blue skies."),
+    ("georgia", "Georgia",
+     "Georgia in early spring: blossom, red clay, mountain water, black swamp and the Golden Isles in soft peach morning light."),
 ]
 
 MEMBERS = {
@@ -212,6 +214,9 @@ MEMBERS = {
     "utah": ["zion-narrows", "goblin-valley", "fisher-towers", "delicate-arch-snow", "coral-pink-dunes",
              "wasatch-powder", "bonneville-avocets", "antelope-island-bison", "capitol-reef-blossom",
              "mesa-arch-sunrise", "bryce-hoodoos-snow", "flaming-gorge", "natural-bridges-stars", "dead-horse-point"],
+    "georgia": ["okefenokee-canoe", "tallulah-gorge", "peach-blossom-orchard", "macon-cherry-blossoms",
+                "golden-isles-marsh", "atlanta-dogwoods", "amicalola-falls", "chattooga-raft", "vidalia-fields",
+                "providence-canyon", "cumberland-horses", "jekyll-driftwood", "tybee-lighthouse", "savannah-azaleas"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
