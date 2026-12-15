@@ -7,9 +7,11 @@
  *
  *   window.Chip = {
  *     tunes()            -> Promise<tune[]>, every tune in tunes.json
- *     load(file)         -> Promise<tune[]>, the tunes in another file of this
+ *     load(file, again)  -> Promise<tune[]>, the tunes in another file of this
  *                           site in tunes.json's shape (soundtracks.json),
  *                           fetched once; play() then knows them too.
+ *                           The browser's copy is checked with the server
+ *                           first; again: true reads the file once more.
  *     play(id, opts)     -> Promise. Call from a click. opts.loops: how many
  *                           times to play the loop before ending (default:
  *                           until stopped). opts.from: the file the tune is

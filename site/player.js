@@ -134,7 +134,7 @@ export function setupRadio() {
       if (timelines.has(p.soundtrack)) break;
       try {
         const list = await chip.load('soundtracks.json', again);
-        for (const t of list) if (!timelines.has(t.id)) timelines.set(t.id, timeline(t));
+        for (const t of list) if (again || !timelines.has(t.id)) timelines.set(t.id, timeline(t));
       } catch (err) {
         if (again) throw err;
         await new Promise((done) => { setTimeout(done, 1000); });
