@@ -7,10 +7,10 @@ stand large and overlapping on both sides; the middle rank is paler; the far ran
 of hazy trees and melt into a violet range under the series' deep blue sky. Pines and oaks grow at their feet. Across
 the front climbs a sloping ledge, striped by the long shadows of columns beyond the panel.
 
-Something alive. A troop of five coatis, three grown and two young, crosses the ledge in file: long low brown bodies,
-dark masks, pale pointed snouts, and thin ringed tails held straight up, each with its own lean and curl. The last one
-stops to nose in a crack, then hurries after the others. A hawk circles in the open sky, a thin band of haze slides
-through the far ranks, and the warm light slides slowly along the columns.
+Something alive. A troop of five coatis, three grown and two young, crosses the ledge in file: long low umber bodies,
+dark masks, long brown snouts turned up a little, and thin tails ringed in buff and dark brown, held straight up, each
+with its own lean and curl. The last one stops to nose in a crack, then hurries after the others. A hawk circles in
+the open sky, a thin band of haze slides through the far ranks, and the warm light slides slowly along the columns.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the whole troop on the ledge, standing. Each coati walks
@@ -333,13 +333,13 @@ def land(P, art):
     ok = (lambda x, y: y >= 28 or x >= 55 or x <= 9)
     for c in MID[art]:
         column(P, *c[:4], haze=0.20, rank=2, seed=c[4], lichen=0.18, dim=0.2)
-    woods(P, WOODS[art], 2.6, 60, 0.04, 1, 35, 0.4)
+    woods(P, WOODS[art], 2.6, 60, 0.04, 1, 35, -0.6)
     for c in NEAR[art]:
         column(P, *c[:4], rank=0, seed=c[4], lichen=c[5], clip=None if art else ok)
     for x, y, r, seed in OAKS[art]:
-        crown(P, x, y, r, r * 0.85, 0, 0, seed, 0.2)
+        crown(P, x, y, r, r * 0.85, 0, 0, seed, -0.7)
     for x, foot, kind in TREES[art]:
-        pine(P, x, foot, kind)
+        pine(P, x, foot, kind, dim=-1.0)
     ledge(P, art)
 
 
@@ -405,10 +405,10 @@ def ledge(P, art):
         f = curve(L['back'], x) + L['deep'] + 3.0 * (float(vn(x, 7, 5.5, 62)) - 0.5)
         for y in range(int(round(b)), N):
             if y < f:
-                s = 5.6 + 1.5 * (float(vn(x, y * 2.4, 6.0, 63)) - 0.5) + (1.6 if y > f - 1.2 else 0)
+                s = 6.1 + 1.4 * (float(vn(x, y * 2.4, 6.0, 63)) - 0.5) + (1.6 if y > f - 1.2 else 0)
                 for at, w in SHADE:                        # long violet shadows of columns beyond the panel
                     if abs(x - 1.1 * (y - b) - at) < w:
-                        s -= 1.5
+                        s -= 1.1
                 P.put(x, y, ROCK, s, 0.2)
             else:
                 d = y - f
@@ -427,27 +427,30 @@ def ledge(P, art):
 
 # ---- the coatis
 
-# Hand-drawn, facing right, never turned. h the lit back, b brown, B the shaded haunch, d the dark feet, K the mask,
-# m and w the pale snout, n the nose, e an ear. The first column of the top row carries the tail.
+# Hand-drawn, facing right, never turned. b the umber coat, h its lighter back, s the paler shoulder, B the shaded
+# haunch, d the near-black feet, K the mask, e the pale spot over the eye, m the long brown-grey snout, turned up a
+# little, w its one pale pixel, N the nose.
 ADULT = {
-    'walk1': ['bbhh........', 'bhhhhhe.....', 'bbbbbhhhK...', 'BbbbbbbbmwwN', 'Bb.BBb.b....', 'd.d..d.d....'],
-    'walk2': ['bbhh........', 'bhhhhhe.....', 'bbbbbhhhK...', 'BbbbbbbbmwwN', '.BbbBb.b....', '..d.d..d....'],
-    'nose': ['bbhh........', 'bhhhhh......', 'bbbbbhhe....', 'BbbbbbbhK...', 'Bb.BBb.mw...', 'd.d..d..wN..'],
+    'walk1': ['bhhh........', 'bbbhhhes...N', 'bbbbbssKmmmw', 'Bbbbbbsbmm..', 'BbbbbbbB....', 'dd...dd.....'],
+    'walk2': ['bhhh........', 'bbbhhhes...N', 'bbbbbssKmmmw', 'Bbbbbbsbmm..', 'BbbbbbbB....', '..dd...dd...'],
+    'nose': ['bhhh........', 'bbbhhh......', 'bbbbbsse....', 'BbbbbbsKm...', 'BbbbbbbBmmw.', 'dd...dd...N.'],
 }
 KIT = {
-    'walk1': ['bhh.e...', 'bbbhhK..', 'Bbbb.wwN', 'd.d.d...'],
-    'walk2': ['bhh.e...', 'bbbhhK..', 'Bbbb.wwN', '.d.d....'],
+    'walk1': ['bhhe...N', 'bbbsKmmw', 'Bbbbbm..', 'dd.dd...'],
+    'walk2': ['bhhe...N', 'bbbsKmmw', 'Bbbbbm..', '.dd.dd..'],
 }
 # tails held up, each its own way: pixels (columns, rows up from the rump), root first
 TAILS = [
-    [(0, 1), (-1, 2), (-1, 3), (-1, 4), (-1, 5), (0, 6), (1, 6)],
-    [(0, 1), (0, 2), (-1, 3), (-1, 4), (-2, 5), (-2, 6), (-1, 7)],
-    [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (1, 6), (0, 7)],
+    [(0, 1), (-1, 2), (-1, 3), (-1, 4), (-1, 5), (-1, 6), (0, 7), (1, 7)],
+    [(0, 1), (0, 2), (-1, 3), (-1, 4), (-2, 5), (-2, 6), (-2, 7), (-1, 8)],
+    [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (1, 6), (1, 7), (0, 8)],
 ]
-KIT_TAILS = [[(0, 1), (-1, 2), (-1, 3), (-1, 4), (0, 5)], [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5)]]
-FUR = {'h': '#CC8648', 'b': '#94512F', 'B': '#643330', 'd': '#3A2230', 'K': '#24142A', 'm': '#D9A878', 'w': '#FFEBCB',
-       'N': '#24142A', 'e': '#7A4636'}
-RINGS = ('#8E4C30', '#8E4C30', '#F0C88C', '#8E4C30', '#F0C88C', '#8E4C30', '#8E4C30')
+KIT_TAILS = [[(0, 1), (-1, 2), (-1, 3), (-1, 4), (-1, 5), (0, 6)], [(0, 1), (0, 2), (0, 3), (1, 4), (1, 5), (1, 6)]]
+FUR = {'h': '#9A7658', 'b': '#664836', 'B': '#443030', 'd': '#33222A', 'K': '#2A1C22', 's': '#8A6850', 'e': '#E0C8A4',
+       'm': '#6C5044', 'w': '#F0DEC0', 'N': '#1E141E'}
+BUFF, DARK = '#F0D29C', '#452A2A'
+RINGS = (FUR['b'], BUFF, BUFF, DARK, DARK, BUFF, BUFF, DARK)          # two pixels each, with a dark tip
+KIT_RINGS = (FUR['b'], BUFF, BUFF, DARK, DARK, DARK)
 
 # (sprites, tail, left column at frame 0), from the leader back
 TROOP = [(ADULT, TAILS[0], 51), (KIT, KIT_TAILS[0], 41), (ADULT, TAILS[1], 25), (KIT, KIT_TAILS[1], 15),
@@ -487,7 +490,7 @@ def coatis(im, art, p):
             q, y = x + i + 1, top + len(rows)
             if 0 <= q < N and y < N:
                 im[y, q] += (arr(ramp('az_rhyolite', 2.2)) - im[y, q]) * 0.5
-        for (dx, up), c in zip(tail, RINGS):
+        for (dx, up), c in zip(tail, RINGS if who is ADULT else KIT_RINGS):
             dot(x + dx, top - up, c)
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
@@ -497,22 +500,27 @@ def coatis(im, art, p):
 
 # ---- a hawk, the haze and the light
 
-HAWK = {'level': ['r.....K', 'rr...KK', '.rrbKK.', '...b...'], 'bank': ['....KK.', '...KK..', '.rbb...', 'rr.....'],
-        'tilt': ['rr.....', '.rr....', '..bbK..', '....KK.']}
-PLUME = {'K': '#8E5648', 'r': '#D8935C', 'b': '#F0C08C'}
-ORBIT = {True: (22.0, 5.5, 8.0, 2.5), False: (1.0, 13.0, 2.0, 5.0)}
+# D the dark body and wings, T the fanned tail, l the light under the near wing. At each end of its circle it glides
+# with both wings in a shallow V; going round it banks, the long near wing held level and the short far one raised.
+HAWK = {'level': ['DD.....DD', '.DDD.DDD.', '..DDDDD..', '...lDD...', '...TT....'],
+        'left': ['.......DD', '......DD.', 'DD..DDDD.', '.DDDDDD..', '...lDDD..', '.....TTT.']}
+HAWK['right'] = [row[::-1] for row in HAWK['left']]
+PLUME = {'D': '#22141C', 'T': '#4A2C28', 'l': '#C08A58'}
+ORBIT = {True: (20.0, 6.6, 8.0, 2.0), False: (0.4, 12.0, 0.5, 4.0)}
 
 
 def hawk(im, art, p):
-    """A hawk circling on the warm air, once round a loop: fixed sprites, moved on whole pixels."""
+    """A hawk circling on the warm air, once round a loop: fixed sprites, moved on whole pixels, and on the face
+    whole within the side column."""
     cx, cy, rx, ry = ORBIT[art]
     a = 2 * math.pi * p / BEATS
     x, y = int(round(cx + rx * math.cos(a))), int(round(cy + ry * math.sin(a)))
     c = math.sin(a)
-    rows = HAWK['level' if abs(c) < 0.5 else 'bank' if c > 0 else 'tilt']
+    rows = HAWK['level' if abs(c) < 0.5 else 'left' if c > 0 else 'right']
+    y -= len(rows) // 2
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
-            if ch in PLUME and 0 <= x + i < N and 0 <= y + j < N:
+            if ch in PLUME:
                 im[y + j, x + i] = arr(PLUME[ch])
 
 
