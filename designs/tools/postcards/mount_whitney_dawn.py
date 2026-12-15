@@ -18,7 +18,7 @@ The sky, the crest, the snow, the stone and the sage have ramps of their own; To
 (yosemite_falls_spring.py). This design's own:
 - crest: summits as hand-laid faces on either side of one leaning ridge each, every pixel with its step in the shade and the
   steps that the sun adds, so that the light can move down them;
-- stone, march, boulders: weathered boulders as solids with cracks cut in, again as shade and sun;
+- STONES, boulders: weathered boulders as a few flat hand-laid planes each, with lips, pits, flakes and cracks, again as shade and sun;
 - sage, grass; HARE and TALE, the jackrabbit's poses and what it does.
 """
 import math
@@ -48,8 +48,8 @@ pk.register_ramps({
     'ca_whitney_crest': pk.make_ramp(['#2F3070', '#4A4A90', '#6E64AA', '#B0689E', '#EC768C', '#FFA07E', '#FFE0A6']),
     # old snow: blue shade (0-3), lilac (4-6), rose to cream in the light (7-10)
     'ca_whitney_snow': pk.make_ramp(['#6E80C4', '#8E9AD6', '#B4B0E0', '#E6B8D4', '#FFCFC4', '#FFF0D8']),
-    # the boulders: plum shade (0-2), cool brown (3-5), brown-gold (6-7), gold to cream in the light (8-10)
-    'ca_whitney_stone': pk.make_ramp(['#2E1F4C', '#57395E', '#875C62', '#BC8A66', '#ECC084', '#FFEDC0']),
+    # the boulders: plum shade (0-2), cool brown (3-5), rust (6-7), ochre in the light (8-9), cream for a thin rim (10)
+    'ca_whitney_stone': pk.make_ramp(['#2C1E4A', '#50365A', '#784E52', '#A2633E', '#CB8B46', '#F6D28E']),
     # sage: blue-green shade (0-2), grey-green (3-5), silver green (6-8), first sun on it (9-10)
     'ca_whitney_sage': pk.make_ramp(['#22324E', '#3C5566', '#637F7C', '#92A890', '#C2CBA4', '#F2E4AC']),
 })
@@ -197,88 +197,99 @@ def lay_hills(T, P):
         T.put((d >= 0) & (YY < P['ground'] + 3), 'ca_whitney_crest', step + 0.16 * d + 0.7 * (vn(XX + d, YY, 4.0, 19) - 0.5))
 
 
-# ---- the boulders as solids: x to the right, y up (minus the row), z toward us, in panel pixels
+# ---- the boulders: each a few flat planes laid by hand
 
-SUB = 4                                             # rays a pixel, each way
-SUN = np.array([-0.70, 0.44, 0.56]) / np.linalg.norm([-0.70, 0.44, 0.56])
-
-
-def turned(a):
-    """The rotation that takes view axes to a boulder's own: its lean, and how far it is turned to the side (degrees)."""
-    r, y = (math.radians(v) for v in a)
-    rz = np.array([[math.cos(r), -math.sin(r), 0], [math.sin(r), math.cos(r), 0], [0, 0, 1]])
-    ry = np.array([[math.cos(y), 0, math.sin(y)], [0, 1, 0], [-math.sin(y), 0, math.cos(y)]])
-    return rz @ ry.T
-
-
-def stone(R, i, p):
-    """The distance from points p to one weathered boulder: a rounded box, swollen in places, with deep cracks cut in."""
-    q = (p - np.array([R['at'][0], -R['at'][1], R['at'][2]])) @ turned(R['turn']).T
-    half = np.array(R['half'], float)
-    u = np.abs(q / half) + 1e-6
-    k = (u ** 2.15).sum(1) ** (1 / 2.15)
-    d = (k - 1) * half.min() * 0.85
-    w = 6.0 / half.max()
-    d = d + 0.055 * R.get('swell', 1.0) * half.min() * (np.sin(w * 0.9 * q[:, 0] + 2.1 * i) * np.cos(w * 0.8 * q[:, 2] + i) + 0.8 * np.sin(w * 1.1 * q[:, 1] + w * 0.6 * q[:, 0] + 1.3 * i))
-    for slant, place, wide, low in R.get('cracks', ()):
-        a = math.radians(slant)
-        away = np.abs(q[:, 0] * math.cos(a) + q[:, 1] * math.sin(a) - place + 0.9 * np.sin(0.42 * q[:, 1] + i)) - wide + 0.35 * np.clip(low - q[:, 1], 0, 9)
-        d = np.maximum(d, -np.maximum(away, -(d + 3.5)))
-    return d
-
-
-def march(rocks, o, d, reach, steps=80):
-    """How far along each ray the first boulder is, and which (-1: none)."""
-    t, who, live = np.zeros(len(o)), np.full(len(o), -1), np.arange(len(o))
-    for _ in range(steps):
-        if not len(live):
-            break
-        p = o[live] + d * t[live, None]
-        e = np.stack([stone(R, i, p) for i, R in enumerate(rocks)], 1)
-        near = e.min(1)
-        hit = near < 0.05
-        who[live[hit]] = e[hit].argmin(1)
-        t[live] += np.where(hit, 0, np.maximum(near, 0.05) * 0.8)
-        live = live[~hit & (t[live] < reach)]
-    return t, who
+# the planes a stone can turn: their step in the cool shade, and the steps the sun adds
+PLANE = dict(top=(4.0, 4.0), sun=(3.2, 4.0), half=(2.8, 3.0), front=(2.4, 1.7), shade=(1.2, 0.7), foot=(0.7, 0.3))
+# Far to near, as (column, row) in the art version. planes: (which way it looks, its corners); cracks: lines that run off the stone;
+# lips: an overhanging edge; pits: shallow hollows (column, row, width) under a dark lip; flakes: a scaled-off patch, paler, with a dark lower edge; lichen: dark specks;
+# when: how far the light has come when it reaches this stone.
+STONES = [
+    # a low far one, lopsided, higher on the left
+    dict(planes=[('front', [(18.4, 41), (20, 38), (24, 37), (28, 39.4), (30.4, 42), (29.6, 44.6), (20, 45), (18.4, 43.6)]),
+                 ('sun', [(18.4, 41), (20, 37.6), (22.4, 39), (22, 42), (23, 45), (20, 45), (18.4, 43.6)]), ('top', [(19.6, 38.6), (21.4, 36), (24.6, 36), (28.4, 39.4), (25, 39.8), (22, 39.4)]),
+                 ('shade', [(28, 39.4), (30.4, 42), (29.6, 45), (25, 45), (26.6, 42)])],
+         cracks=[], pits=[(24, 41, 2)], flakes=[], lichen=[(23, 37)], when=0.50),
+    # at the left edge, a long one that slopes away to the right, cracked across
+    dict(planes=[('front', [(-2, 35.6), (4, 34.2), (9, 36.6), (13, 40.6), (13, 43.6), (10, 46.2), (-2, 46.2)]), ('top', [(-2, 33), (2, 32.2), (6.4, 33.6), (10.6, 37.2), (6, 37.4), (2, 36), (-2, 36.2)]),
+                 ('half', [(-2, 36.2), (2, 36), (6, 37.4), (5, 40.6), (6, 46.2), (-2, 46.2)]), ('shade', [(10, 37), (13.4, 40.6), (13.4, 43.6), (10, 46.2), (8, 46.2), (9.4, 41.6)]),
+                 ('foot', [(-2, 44.6), (6, 44.2), (13, 43), (10, 46.6), (-2, 46.6)])],
+         cracks=[[(4.6, 32.6), (3.6, 36.6), (0.6, 40.6), (-1, 43.6)]], pits=[(8, 39.6, 2)], flakes=[], lichen=[(8, 35.6), (3, 42.6)], when=0.34),
+    # the great one: a tilted, nearly flat top jutting over its walls
+    dict(planes=[('front', [(43, 38), (58, 39), (66, 42), (66, 60), (43, 60)]), ('half', [(40.4, 41), (44, 38), (49, 39), (48, 44), (49.6, 50), (48, 60), (42, 60), (40.4, 50)]),
+                 ('front', [(49, 39), (56, 40.4), (55, 45), (57, 51), (56, 60), (48, 60), (49.6, 50), (48, 44)]),
+                 ('shade', [(61, 41), (66, 43), (66, 60), (60, 60), (62, 51), (60, 46)]), ('shade', [(43, 53), (50, 51), (58, 49.4), (66, 48), (66, 60), (43, 60)]),
+                 ('top', [(39.4, 40), (40.4, 36.6), (43.6, 33.6), (48, 32.4), (53, 33.4), (59, 36.4), (64, 40), (66, 42.6), (61, 42), (56, 40.4), (49, 39), (44, 38.4), (41, 41)])],
+         cracks=[[(55, 34), (53.4, 38), (54.4, 41), (52, 45), (50.6, 49), (47, 54)]], pits=[(57, 44, 2)], lips=[[(40, 44), (43, 42.6), (47, 40.4), (49, 40.2)], [(48, 48), (51, 46.6)]],
+         flakes=[], lichen=[(57, 38), (58, 38), (43, 37), (47, 50), (59, 45), (54, 48)], when=0.04),
+    # a small one perched on the low end of its top
+    dict(planes=[('half', [(57.6, 33), (60, 31), (64, 32), (65.4, 35), (64.4, 38.6), (60, 38), (57.4, 36)]), ('top', [(57.8, 33.4), (59.4, 30.6), (62.4, 30), (64.4, 31.8), (61, 33.4)]),
+                 ('shade', [(63, 32.4), (65, 32.4), (66, 35), (65, 39), (60.6, 38.4), (62.4, 36)])],
+         cracks=[], pits=[], flakes=[], lichen=[(60, 35)], when=0.0),
+    # a narrow, squarer block leaning back against it
+    dict(planes=[('sun', [(29.6, 48), (31, 46), (38, 48), (38.6, 53), (41, 61), (32.6, 61), (32, 56), (30.4, 52)]), ('front', [(37.6, 47.6), (42.4, 45), (44.4, 50), (46.4, 57), (46, 61), (41, 61), (39, 54)]),
+                 ('top', [(29.4, 47.6), (30, 44.4), (32, 43.4), (41, 42.4), (43, 43.6), (42.4, 46.4), (38, 48.6), (33, 47.4)]),
+                 ('foot', [(32.4, 59.4), (40, 59.6), (46.4, 58), (46.4, 62), (32.4, 62)])],
+         cracks=[], pits=[], flakes=[[(30, 49), (33, 50.4), (34.6, 53), (33.4, 55), (31, 53)]], lichen=[(36, 45), (38, 57), (42, 52)], when=0.24),
+    # in front, a low one split right through, its halves slipped apart
+    dict(planes=[('front', [(45, 60), (48, 56.4), (53, 55), (56, 56), (54, 66), (44.6, 66)]), ('sun', [(44.6, 61.6), (46.6, 57.6), (50, 58), (49, 62), (50, 66), (44.6, 66)]),
+                 ('top', [(45.6, 59), (48, 55.6), (52, 53.6), (56.4, 54.4), (55.8, 56.6), (51, 58.2)])], cracks=[], pits=[(52, 60, 2)], flakes=[], lichen=[(53, 55), (47, 63)], when=0.46),
+    dict(planes=[('foot', [(55.6, 57), (57.4, 52), (60, 55), (58, 66), (54, 66)]), ('half', [(57.8, 53), (66, 53), (66, 66), (56, 66), (57, 59)]), ('top', [(57.4, 53.4), (59, 50.4), (62.6, 48.8), (66, 49.4), (66, 53), (61.6, 54.4)]),
+                 ('shade', [(63, 56), (66, 54), (66, 66), (61, 66)])], cracks=[], pits=[], flakes=[], lichen=[(63, 51), (59, 61)], when=0.32),
+    # a low wedge at the foot of the block
+    dict(planes=[('front', [(38, 61), (41, 58.6), (45, 59), (48, 61.6), (49, 66), (37, 66)]), ('top', [(38, 61.4), (40.4, 58), (43, 57.4), (46, 59), (43, 60.8), (40, 61.8)]),
+                 ('sun', [(37.6, 61.4), (40, 61.4), (41.4, 66), (37, 66)])], cracks=[], pits=[], flakes=[], lichen=[(44, 59)], when=0.50),
+]
 
 
 def boulders(art):
-    """What each pixel sees: which boulder (-1: none), its step in the cool shade, the steps the sun would add, and its height on
-    that boulder (0 top .. 1 foot)."""
-    rocks = PLAN[art]['rocks']
-    g = (np.arange(N * SUB) + 0.5) / SUB - 0.5
-    px, py = np.meshgrid(g, g)
-    look = np.array([0, -0.16, -1.0]) / math.hypot(1, 0.16)       # we look down on them a little
-    o = np.stack([px.ravel(), -py.ravel() + 0.16 * 60, np.full(px.size, 60.0)], 1)
-    t, who = march(rocks, o, look, 120)
-    on = who >= 0
-    p = o[on] + look * t[on, None]
-    field = lambda q: np.stack([stone(R, i, q) for i, R in enumerate(rocks)], 1).min(1)  # noqa: E731
-    nrm = np.stack([field(p + h) - field(p - h) for h in np.eye(3) * 0.3], 1)
-    nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-9
-    _, hid = march(rocks, p + nrm * 0.5, SUN, 45, 60)
-    open_ = np.mean([np.clip(field(p + nrm * h) / h, 0, 1) for h in (1.2, 2.6, 5.0)], axis=0)
-    shade = 0.9 + 1.5 * nrm[:, 1] - 0.8 * nrm[:, 0] + 2.3 * open_
-    shade = np.where(open_ < 0.40, np.minimum(shade, 0.6), shade)
-    lit = np.clip(nrm @ SUN, 0, 1) * (hid < 0) * (open_ > 0.40)
-    out = np.full((3, px.size), np.nan)
-    out[0, on], out[1, on] = shade, lit
-    box = lambda a: a.reshape(N, SUB, N, SUB).transpose(0, 2, 1, 3).reshape(N, N, SUB * SUB)  # noqa: E731
-    w, a, b = box(who), box(out[0]), box(out[1])
-    ids = np.full((N, N), -1)
-    tone, gain, down = np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N))
-    for r in range(N):
-        for c in range(N):
-            k, n = np.unique(w[r, c], return_counts=True)
-            me = k[np.argmax(n)]
-            if me >= 0:
-                q = w[r, c] == me
-                ids[r, c], tone[r, c], gain[r, c] = me, a[r, c][q].mean(), b[r, c][q].mean()
-    for i in range(len(rocks)):
-        rows = np.where((ids == i).any(1))[0]
-        if len(rows):
-            down[ids == i] = ((YY - rows[0]) / max(1, rows[-1] - rows[0]))[ids == i]
+    """Which stone each pixel shows (-1: none), its step in the cool shade, the steps the sun adds, and its height on the stone (0 top ..
+    1 foot)."""
+    sx, sy = PLAN[art]['fit']
+    ids, tone, gain, down = np.full((N, N), -1), np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N))
+    for i, S in enumerate(STONES):
+        mine = np.zeros((N, N), bool)
+        edge = 0 if i < 2 else 63                        # the face draws them smaller, toward the panel's nearer side
+        place = lambda x, y: (edge + (x - edge) * sx, 63 - (63 - y) * sy)  # noqa: E731
+        for kind, pts in S['planes']:
+            on = poly([place(*q) for q in pts])
+            mine |= on
+            tone[on], gain[on] = PLANE[kind]
+        ids[mine] = i
+        coarse = vn(XX, YY * 1.5, 2.3, 60 + i)           # the rock's grain: a few small patches a step apart, never a gradient
+        tone[mine] += (0.8 * (coarse > 0.80) - 0.8 * (coarse < 0.17))[mine]
+        for pts in S['flakes']:
+            on = mine & poly([place(*q) for q in pts])
+            low = mine & np.roll(on, 1, 0) & ~on
+            gain[on] += 0.9
+            tone[low], gain[low] = tone[low] - 1.4, gain[low] * 0.35
+        for x, y, w in S['pits']:
+            x, y = (int(round(v)) for v in place(x, y))
+            for c in range(w):
+                if mine[min(63, y + 1), min(63, x + c)]:
+                    tone[y, x + c], gain[y, x + c] = 0.8, 0.6
+                    if c:
+                        gain[y + 1, x + c] += 0.8
+        for pts in S.get('lips', ()):                    # an overhanging lip: a dark run under it, the worn wall paler below
+            pts = [place(*q) for q in pts]
+            for x in range(int(round(pts[0][0])), int(round(pts[-1][0])) + 1):
+                y = int(round(np.interp(x, *zip(*pts))))
+                tone[y, x], gain[y, x] = 0.8, 0.8
+                gain[y + 1, x] *= 0.75
+        for pts in S['cracks']:
+            pts = [place(*q) for q in pts]
+            for y in range(int(round(pts[0][1])), min(N, int(round(pts[-1][1])) + 1)):
+                x = int(round(np.interp(y, [q[1] for q in pts], [q[0] for q in pts])))
+                if 0 <= x < N and mine[y, x]:
+                    tone[y, x], gain[y, x] = 0.5, 0.3
+        for x, y in S['lichen']:
+            x, y = (int(round(v)) for v in place(x, y))
+            if y < N and mine[y, x]:
+                tone[y, x], gain[y, x] = tone[y, x] - 1.2, gain[y, x] * 0.5
+        rim = mine & ~np.roll(mine, 1, 0) & (YY > 0) & (gain >= 4)
+        gain[rim] += 1.4
+        rows = np.where(mine.any(1))[0]
+        down[mine] = ((YY - rows[0]) / max(1, rows[-1] - rows[0]))[mine]
     return ids, tone, gain, down
 
 
@@ -462,16 +473,7 @@ PLAN = {
               ([(15.4, 22), (16, 26), (17, 29)], [1, 2.4, 1]), ([(7.4, 25), (9, 29), (12, 33)], [1, 2.6, 1])],
         line=[(0, 21.6), (8, 26), (15, 24.6), (24, 29), (34, 30), (44, 26), (54, 27.4), (63, 23)], slip=7.0,
         hills=[([(0, 36), (9, 34.6), (18, 37), (30, 38), (42, 36), (52, 35), (64, 37)], 1.0)], ground=41,
-        rocks=[
-            # far small ones, then the pile: one great one, one leaning on it, a small one lodged on top, and those in front
-            dict(at=(24, 43, -20), half=(5.5, 3.6, 4), turn=(8, 10), when=0.50),
-            dict(at=(5, 44, -14), half=(7.5, 5.6, 6), turn=(-12, 20), cracks=[(28, 1.6, 0.5, -2)], when=0.34),
-            dict(at=(52.5, 46.6, -6), half=(14.5, 13.4, 11), turn=(11, -18), swell=0.35, cracks=[(-24, 6.2, 0.6, 0)], when=0.04),
-            dict(at=(37, 49, 5), half=(8.4, 7.4, 7.5), turn=(-14, 4), swell=0.6, cracks=[], when=0.22),
-            dict(at=(62, 57, 8), half=(10, 9, 8), turn=(-14, 10), cracks=[(38, -1.6, 0.6, -2)], when=0.30),
-            dict(at=(47.4, 58.4, 12), half=(8, 6.4, 7), turn=(10, -12), cracks=[], when=0.48),
-        ],
-        glow=5.6,
+        fit=(1.0, 1.0),
         far_sage=[(13, 43, 3, 2, 3, 3.6), (30, 44, 3, 2, 4, 3.6), (17, 46, 3, 2, 5, 4.0), (1, 51, 4, 4, 6, 4.4), (28, 50, 3, 3, 7, 4.2)],
         sage=[(33, 60, 5, 5, 11, 4.8), (2, 63, 6, 7, 12, 5.0), (53, 63, 4, 4, 14, 4.8)],
         grass=[(11, 63, 4, 5, 3), (29, 62, 4, 6, 8), (25, 46, 3, 3, 5)],
@@ -497,15 +499,7 @@ PLAN = {
         snow=[([(28, 37), (29.4, 40), (31, 43)], [1, 2.4, 1]), ([(47, 35), (48, 38), (49.4, 41)], [1, 2.4, 1]), ([(8, 34), (10, 37), (12, 40)], [1, 2.4, 1])],
         line=[(0, 33.6), (8, 37), (15, 37), (24, 40), (34, 40.6), (44, 38), (54, 38.6), (63, 35)], slip=5.0,
         hills=[([(0, 45), (9, 43.6), (18, 45.4), (30, 46), (42, 44.6), (52, 44), (64, 45)], 1.0)], ground=48,
-        rocks=[
-            dict(at=(26, 49.4, -20), half=(4.6, 2.8, 4), turn=(8, 10), when=0.50),
-            dict(at=(5, 49.6, -14), half=(6.4, 4.4, 5), turn=(-12, 20), cracks=[(28, 1.4, 0.45, -2)], when=0.34),
-            dict(at=(53, 52, -6), half=(13, 10.2, 10), turn=(11, -18), swell=0.35, cracks=[(-24, 5.4, 0.55, 0)], when=0.04),
-            dict(at=(39, 54.4, 5), half=(7.4, 6.2, 6.5), turn=(-14, 4), swell=0.6, cracks=[], when=0.22),
-            dict(at=(62.4, 60, 8), half=(8.8, 7.4, 7), turn=(-14, 10), cracks=[(38, -1.4, 0.55, -2)], when=0.30),
-            dict(at=(48.4, 61, 12), half=(7, 5, 6), turn=(10, -12), cracks=[], when=0.48),
-        ],
-        glow=5.6,
+        fit=(0.88, 0.76),
         far_sage=[(14, 49, 3, 2, 3, 3.6), (31, 50, 2, 2, 4, 3.6), (19, 51, 2, 2, 5, 4.0), (1, 55, 3, 3, 6, 4.4)],
         sage=[(34, 63, 4, 4, 11, 4.8), (1, 63, 5, 5, 12, 5.0), (54, 63, 3, 3, 14, 4.8)],
         grass=[(10, 63, 4, 4, 3), (30, 63, 4, 5, 8), (24, 52, 2, 2, 5)],
@@ -552,12 +546,12 @@ def frame_at(p, art):
     H.lay(im)
     G.lay(im, 1.6 * left)
     B = Tones()
-    for i, R in enumerate(P['rocks']):
+    for i, R in enumerate(STONES):
         on = ids == i
         mine = np.clip((left - R['when']) / 0.42, 0, 1)
         edge = 0.10 + 0.62 * mine                          # how far down this boulder the light has come
-        s = tone + P['glow'] * sun * ease((edge - down + 0.22 * (vn(XX, YY, 5.0, 60 + i) - 0.5)) / 0.30 + 0.5)
-        B.put(on, 'ca_whitney_stone', whole(np.clip(s, 0.3, 9), 2))
+        s = tone + sun * whole(ease((edge - down + 0.16 * (vn(XX, YY, 4.0, 60 + i) - 0.5)) / 0.30 + 0.5), 3)
+        B.put(on, 'ca_whitney_stone', whole(np.clip(s, 0.3, 9.8)))
     B.lay(im)
     F.lay(im, 0.8 * left)
     hare(im, P, p)
