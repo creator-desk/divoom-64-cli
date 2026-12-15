@@ -4,12 +4,12 @@ The picture. One long ridge of rock fills the left and sweeps down to the right.
 on the height, then bending over and plunging together into the ice, pale buff on top, then salmon, red and orange. The
 last sun comes in low from the right, so each spur has a blazing face and a plum one, and from the foot a violet shadow
 is climbing. Below lies the reservoir in cold blue and lilac: plates of ice with a few long cracks, snow blown over
-them, and one ragged lead of open water, nearly black, that holds the burning cliff in short broken bars. From the near
-corner rises a silver-grey snag, and a bald eagle sits on its long bough against the evening sky.
+them, and one ragged lead of calm navy water that holds the cliff in short level dashes, darker than the rock. From the
+near corner rises a silver-grey snag, and a bald eagle sits on its long bough against the evening sky.
 
 Something alive. The eagle turns its head, looks down at the open water, ruffles its feathers, half opens its wings to
-find its balance and folds them again. Meanwhile the shadow climbs the cliff row by row and eases back, the bars in the
-lead glimmer slowly, and a thin veil of snow drifts over the ice.
+find its balance and folds them again. Meanwhile the shadow climbs the cliff row by row and eases back, the dashes in
+the lead slide a pixel and back, and a thin veil of snow drifts over the ice.
 
 The cliff is drawn from one set of beds (`BEDS`), measured down from a bent line (`FOLD`): a place's colour is its bed,
 and its tone comes from the spur it stands on (`SPURS`). The eagle's poses are drawn by hand.
@@ -311,22 +311,33 @@ def ice(im, art):
     return on, water
 
 
+# the reflections on the water, level dashes on every second row: (row, the row of the rock it mirrors, [(column, length)]),
+# shorter and sparser toward us; and at the open right-hand end a few of the sky's: (column, row, length)
+DASHES = {True: [(50, 31, [(13, 5), (21, 6), (30, 3)]), (52, 27, [(3, 6), (11, 4), (17, 5), (25, 4)]),
+                 (54, 21, [(1, 4), (8, 6), (16, 4), (23, 3)]), (56, 14, [(4, 4), (11, 4), (18, 2)]), (58, 9, [(2, 3), (8, 2)])],
+          False: [(57, 41, [(1, 4), (7, 5), (14, 4), (20, 3)]), (59, 33, [(3, 3), (8, 3), (13, 2)])]}
+GLEAMS = {True: [(38, 48, 4), (36, 50, 4), (32, 52, 3)], False: [(25, 55, 4), (25, 57, 3)]}
+
+
 def lead(im, art, L, p):
-    """Open water: nearly black, with the cliff in short bars that glimmer slowly."""
-    z = 1.0 if art else 0.6
-    shore, seen = curve(SHORE[art], XX), im.copy()
-    for y, x in zip(*np.nonzero(L['water'])):
-        down = y - shore[y, x]
-        src = int(round(shore[y, x] - 4 * z - 2.5 * down))
-        bar = float(vn(x + 9 * _hash(y, 0, 7), y * 3.7, 5.0, 91))
-        c = arr(ramp('ut_gorge_lead', 2.0))
-        if 0 <= src < N and L['on'][src, x] and bar > 0.56:
-            glim = 1 + 0.12 * math.sin(2 * math.pi * (p / BEATS + _hash(y, np.floor(x / 6), 93)))
-            near = seen[src:src + 2, max(0, x - 1):x + 2].reshape(-1, 3).mean(0)
-            c = near * np.array([0.90, 0.70, 0.78]) * glim
-        elif bar < 0.2:
-            c = arr(ramp('ut_gorge_lead', 4.4))
-        im[y, x] = c
+    """Calm open water in three close blues, with the cliff and the sky in level dashes. Each dash takes one colour from
+    the rock straight above it, darker and nearer to plum, and slides by a pixel and back once a loop."""
+    water, seen = L['water'], im.copy()
+    tone = vn(XX + 23 * _hash(YY, 0, 7), YY * 3.7, 8, 91) + 0.012 * (XX - 16)       # paler toward the open sky
+    im[water] = colours('ut_gorge_lead', np.where(tone > 0.66, 5.8, np.where(tone > 0.40, 4.6, 3.4)))[water]
+
+    def dash(x, y, long, c):
+        x += math.sin(2 * math.pi * (p / BEATS + _hash(x, y, 93))) > 0
+        for i in range(x, x + long):
+            if water[y, i]:
+                im[y, i] = c
+    for y, src, row in DASHES[art]:
+        for x, long in row:
+            rock = sorted((seen[src, i] for i in range(x, x + long) if (i, src) not in L['extras']),
+                          key=lambda q: q @ [.299, .587, .114])
+            dash(x, y, long, rock[len(rock) * 2 // 3] * 0.70 * 0.74 + arr('#4A2858') * 0.26)
+    for x, y, long in GLEAMS[art]:
+        dash(x, y, long, arr(ramp('ut_gorge_lead', 9.4)) * 0.6 + arr('#B4A4DC') * 0.4)
 
 
 def veil(im, L, p):
