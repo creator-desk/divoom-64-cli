@@ -902,7 +902,7 @@ agent). [SECURITY.md](SECURITY.md) says how to revoke access.
 | `api COMMAND --data JSON` | A raw device command; with `--cloud`, a command to Divoom's cloud as the signed-in account, asking first unless it reads (`docs/divoom-app.md`) |
 | `auth login\|status\|logout --profile NAME` | A profile's Divoom account for `publish`, `face`, `playlist`, `custom`, `avatar` and `community` |
 | `auth set-credential` | The GIPHY key (one for the machine; no `--profile`) |
-| `auth key [--no-dialog] --profile NAME` | Read the profile's stored Divoom session (the adopted keychain item, or the vault's key) and say whether macOS had to ask (auth-key/v1). Run it first after an install; `--no-dialog` tells a scheduled job whether it can read the session with nobody at the screen |
+| `auth key [--no-dialog] --profile NAME` | Read the profile's stored Divoom session (the adopted keychain item, or the vault's key) and say whether macOS had to ask (auth-key/v1). Run it first after an install; `--no-dialog` tells a scheduled job whether it can read the session without raising a dialog |
 | `profiles list\|add\|rename\|remove\|adopt\|leftovers` | The profiles, one Divoom account each (profile-list/v1, profile-change/v1), and what is kept for none of them (profile-leftovers/v1, profile-leftover-removed/v1) |
 | `config`, `mcp`, `self-update`, `completions`, `info` | The family's standard commands |
 
