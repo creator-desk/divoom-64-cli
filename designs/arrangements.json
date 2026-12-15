@@ -19,7 +19,8 @@
   "soundtrack-georgia": {"title": "Azalea Morning", "bridge": "hearthside"},
   "soundtrack-texas": {"title": "Bluebonnet Highway", "bridge": "golden"},
   "soundtrack-washington": {"title": "Evergreen Sound", "bridge": "seasons", "bpm": 132},
-  "soundtrack-virginia": {"title": "Tidewater", "bridge": "anthem"}
+  "soundtrack-virginia": {"title": "Tidewater", "bridge": "anthem"},
+  "soundtrack-tennessee": {"title": "River to Ridge", "bridge": "nocturne", "bpm": 147}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

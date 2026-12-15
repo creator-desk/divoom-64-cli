@@ -427,6 +427,28 @@
     "great-falls-potomac-art",
     "skyline-drive-art"
    ]
+  },
+  {
+   "id": "tennessee",
+   "title": "Tennessee",
+   "description": "Tennessee in spring: wildflowers in the Smokies, neon in Nashville and the river at Memphis, in animated pixel art.",
+   "soundtrack": "soundtrack-tennessee",
+   "designs": [
+    "memphis-bridge-art",
+    "nashville-neon-art",
+    "underground-lake-art",
+    "fall-creek-falls-art",
+    "roaring-fork-art",
+    "cades-cove-art",
+    "walking-horses-art",
+    "chattanooga-incline-art",
+    "smokies-wildflowers-art",
+    "reelfoot-lake-art",
+    "quilt-porch-art",
+    "hot-chicken-art",
+    "roan-mountain-balds-art",
+    "recording-studio-art"
+   ]
   }
  ]
 }
