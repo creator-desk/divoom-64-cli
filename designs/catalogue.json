@@ -210,6 +210,11 @@
    "id": "arizona",
    "title": "Arizona",
    "about": "Arizona in early spring: desert flowers, red rock and deep canyons under gold light, violet dusk and dark starry skies."
+  },
+  {
+   "id": "utah",
+   "title": "Utah",
+   "about": "Utah as winter turns to spring: arches, spires and canyons of red rock, with the last snow under deep blue skies."
   }
  ],
  "designs": [
@@ -7613,6 +7618,29 @@
    }
   },
   {
+   "template": "gamelan",
+   "title": "Gamelan",
+   "description": "Bronze gongs, kettle gongs and a carved metallophone shimmer in an open thatched pavilion at dusk while frangipani flowers fall.",
+   "tags": [
+    "gamelan",
+    "music",
+    "pixelart"
+   ],
+   "collection": "music-summer-festival",
+   "category": "creative",
+   "face_gif": "gallery/gamelan.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DE",
+   "date": "#FFD27E",
+   "art": {
+    "template": "gamelan-art",
+    "title": "Gamelan",
+    "description": "Bronze gongs, kettle gongs and a carved metallophone shimmer in an open thatched pavilion at dusk while frangipani flowers fall.",
+    "gif": "gallery/gamelan-art.gif"
+   }
+  },
+  {
    "template": "woman-with-parasol",
    "title": "Woman with a Parasol",
    "description": "After Claude Monet, Woman with a Parasol (1875). A gust comes over the hill: the grass bends in a wave, her veil and skirt lift, and the sun comes out on her dress.",
@@ -10026,6 +10054,328 @@
     "title": "Lake Powell",
     "description": "Houseboats lie moored in a red-rock cove on Lake Powell, in still blue-green water, while a great blue heron flies low across it.",
     "gif": "gallery/lake-powell-art.gif"
+   }
+  },
+  {
+   "template": "zion-narrows",
+   "title": "The Narrows",
+   "description": "Two hikers wade the Virgin River through the Narrows of Zion, tiny between a wall in deep shade and a wall glowing orange with bounced sunlight.",
+   "tags": [
+    "utah",
+    "zion",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/zion-narrows.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "zion-narrows-art",
+    "title": "The Narrows",
+    "description": "Two hikers wade the Virgin River through the Narrows of Zion, tiny between a wall in deep shade and a wall glowing orange with bounced sunlight.",
+    "gif": "gallery/zion-narrows-art.gif"
+   }
+  },
+  {
+   "template": "goblin-valley",
+   "title": "Goblin Valley",
+   "description": "The squat stone goblins of Goblin Valley throw long shadows at dusk while a cottontail darts between them.",
+   "tags": [
+    "utah",
+    "goblinvalley",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/goblin-valley.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "goblin-valley-art",
+    "title": "Goblin Valley",
+    "description": "The squat stone goblins of Goblin Valley throw long shadows at dusk while a cottontail darts between them.",
+    "gif": "gallery/goblin-valley-art.gif"
+   }
+  },
+  {
+   "template": "fisher-towers",
+   "title": "Fisher Towers",
+   "description": "A tiny climber stands on the highest of Utah's Fisher Towers as the last sun burns on the red rock and the Colorado River runs green below.",
+   "tags": [
+    "utah",
+    "climbing",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/fisher-towers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "fisher-towers-art",
+    "title": "Fisher Towers",
+    "description": "A tiny climber stands on the highest of Utah's Fisher Towers as the last sun burns on the red rock and the Colorado River runs green below.",
+    "gif": "gallery/fisher-towers-art.gif"
+   }
+  },
+  {
+   "template": "delicate-arch-snow",
+   "title": "Delicate Arch",
+   "description": "Snow rests on the ledges of Delicate Arch, the white La Sal Mountains shine behind it, and a raven flies right through.",
+   "tags": [
+    "utah",
+    "delicatearch",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/delicate-arch-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "delicate-arch-snow-art",
+    "title": "Delicate Arch",
+    "description": "Snow rests on the ledges of Delicate Arch, the white La Sal Mountains shine behind it, and a raven flies right through.",
+    "gif": "gallery/delicate-arch-snow-art.gif"
+   }
+  },
+  {
+   "template": "coral-pink-dunes",
+   "title": "Coral Pink Dunes",
+   "description": "Coral pink sand dunes ripple under a deep blue sky in Utah while a little horned lizard scuttles by, leaving its tracks for the wind to smooth.",
+   "tags": [
+    "utah",
+    "desert",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/coral-pink-dunes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "coral-pink-dunes-art",
+    "title": "Coral Pink Dunes",
+    "description": "Coral pink sand dunes ripple under a deep blue sky in Utah while a little horned lizard scuttles by, leaving its tracks for the wind to smooth.",
+    "gif": "gallery/coral-pink-dunes-art.gif"
+   }
+  },
+  {
+   "template": "wasatch-powder",
+   "title": "Wasatch Powder",
+   "description": "A skier carves through deep powder in Utah's Wasatch Range, a plume of snow glittering behind in the low sun.",
+   "tags": [
+    "utah",
+    "skiing",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/wasatch-powder.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "wasatch-powder-art",
+    "title": "Wasatch Powder",
+    "description": "A skier carves through deep powder in Utah's Wasatch Range, a plume of snow glittering behind in the low sun.",
+    "gif": "gallery/wasatch-powder-art.gif"
+   }
+  },
+  {
+   "template": "bonneville-avocets",
+   "title": "Salt Flats",
+   "description": "A film of still water turns the Bonneville Salt Flats into a mirror of cloud and blue mountains, and avocets wade on their own reflections.",
+   "tags": [
+    "utah",
+    "avocet",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/bonneville-avocets.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "bonneville-avocets-art",
+    "title": "Salt Flats",
+    "description": "A film of still water turns the Bonneville Salt Flats into a mirror of cloud and blue mountains, and avocets wade on their own reflections.",
+    "gif": "gallery/bonneville-avocets-art.gif"
+   }
+  },
+  {
+   "template": "antelope-island-bison",
+   "title": "Antelope Island",
+   "description": "Bison graze on the shore of Antelope Island, the Great Salt Lake shining behind them and the Wasatch white with snow.",
+   "tags": [
+    "utah",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/antelope-island-bison.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "antelope-island-bison-art",
+    "title": "Antelope Island",
+    "description": "Bison graze on the shore of Antelope Island, the Great Salt Lake shining behind them and the Wasatch white with snow.",
+    "gif": "gallery/antelope-island-bison-art.gif"
+   }
+  },
+  {
+   "template": "capitol-reef-blossom",
+   "title": "Fruita Orchards",
+   "description": "The old orchards of Fruita in blossom beneath Capitol Reef's red cliffs, petals drifting down as mule deer graze.",
+   "tags": [
+    "utah",
+    "capitolreef",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/capitol-reef-blossom.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "capitol-reef-blossom-art",
+    "title": "Fruita Orchards",
+    "description": "The old orchards of Fruita in blossom beneath Capitol Reef's red cliffs, petals drifting down as mule deer graze.",
+    "gif": "gallery/capitol-reef-blossom-art.gif"
+   }
+  },
+  {
+   "template": "mesa-arch-sunrise",
+   "title": "Mesa Arch",
+   "description": "Sunrise sets the underside of Mesa Arch glowing over the canyon maze of Canyonlands, while a lizard does its morning push-ups on the rim.",
+   "tags": [
+    "utah",
+    "mesaarch",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/mesa-arch-sunrise.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "mesa-arch-sunrise-art",
+    "title": "Mesa Arch",
+    "description": "Sunrise sets the underside of Mesa Arch glowing over the canyon maze of Canyonlands, while a lizard does its morning push-ups on the rim.",
+    "gif": "gallery/mesa-arch-sunrise-art.gif"
+   }
+  },
+  {
+   "template": "bryce-hoodoos-snow",
+   "title": "Bryce Canyon",
+   "description": "First light sets Bryce Canyon's snow-dusted hoodoos glowing orange and pink as a flock of pinyon jays crosses.",
+   "tags": [
+    "utah",
+    "brycecanyon",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/bryce-hoodoos-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "bryce-hoodoos-snow-art",
+    "title": "Bryce Canyon",
+    "description": "First light sets Bryce Canyon's snow-dusted hoodoos glowing orange and pink as a flock of pinyon jays crosses.",
+    "gif": "gallery/bryce-hoodoos-snow-art.gif"
+   }
+  },
+  {
+   "template": "flaming-gorge",
+   "title": "Flaming Gorge",
+   "description": "The last sun sets the cliffs of Flaming Gorge ablaze above the frozen reservoir while a bald eagle watches from a snag.",
+   "tags": [
+    "utah",
+    "flaminggorge",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/flaming-gorge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "flaming-gorge-art",
+    "title": "Flaming Gorge",
+    "description": "The last sun sets the cliffs of Flaming Gorge ablaze above the frozen reservoir while a bald eagle watches from a snag.",
+    "gif": "gallery/flaming-gorge-art.gif"
+   }
+  },
+  {
+   "template": "natural-bridges-stars",
+   "title": "Canyon Stars",
+   "description": "The Milky Way pours down behind a great twisted juniper on a canyon rim, where a horned owl looks out over the dark.",
+   "tags": [
+    "utah",
+    "milkyway",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/natural-bridges-stars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "natural-bridges-stars-art",
+    "title": "Canyon Stars",
+    "description": "The Milky Way pours down behind a great twisted juniper on a canyon rim, where a horned owl looks out over the dark.",
+    "gif": "gallery/natural-bridges-stars-art.gif"
+   }
+  },
+  {
+   "template": "dead-horse-point",
+   "title": "Dead Horse Point",
+   "description": "A golden eagle circles over the canyon at Dead Horse Point as the sun goes down and the Colorado River shines far below.",
+   "tags": [
+    "utah",
+    "deadhorsepoint",
+    "pixelart"
+   ],
+   "collection": "utah",
+   "category": "nature",
+   "face_gif": "gallery/dead-horse-point.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD884",
+   "art": {
+    "template": "dead-horse-point-art",
+    "title": "Dead Horse Point",
+    "description": "A golden eagle circles over the canyon at Dead Horse Point as the sun goes down and the Colorado River shines far below.",
+    "gif": "gallery/dead-horse-point-art.gif"
    }
   }
  ]
