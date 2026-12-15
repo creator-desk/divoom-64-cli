@@ -449,6 +449,28 @@
     "roan-mountain-balds-art",
     "recording-studio-art"
    ]
+  },
+  {
+   "id": "kentucky",
+   "title": "Kentucky",
+   "description": "Kentucky at the start of May: foals in the bluegrass, race day, caves, arches and waterfalls, in animated pixel art.",
+   "soundtrack": "soundtrack-kentucky",
+   "designs": [
+    "bourbon-barrels-art",
+    "mammoth-cave-art",
+    "burgoo-kettle-art",
+    "black-barn-art",
+    "bluegrass-foals-art",
+    "race-day-art",
+    "stone-fence-lane-art",
+    "hat-shop-window-art",
+    "red-river-gorge-art",
+    "lake-cumberland-art",
+    "mint-julep-art",
+    "cumberland-gap-art",
+    "cumberland-falls-moonbow-art",
+    "louisville-footbridge-art"
+   ]
   }
  ]
 }
