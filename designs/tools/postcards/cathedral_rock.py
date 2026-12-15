@@ -1,28 +1,31 @@
 """cathedral-rock: Cathedral Rock, a design of the Arizona series.
 
-The picture. Sunset at a still bend of Oak Creek, below Sedona's Cathedral Rock. The low sun is behind us, so the whole
-formation is lit: a great mass of red sandstone, two broad, blocky buttresses of unlike height with a pair of slim
-spires standing close together in the gap between them, and stepped shoulders that fall away unevenly to both sides onto
-a wide, ledged foot dotted with dark green juniper. Pale cream beds run level through the red and orange ones, and
-cracks run down the cliffs and wander. Behind it the sky goes from deep blue through violet to a warm band low down. The
-rock stands again in the creek, darker and broken by the ripples. Cottonwoods and sycamores in fresh spring green frame
-the right bank, and flat red slickrock with a few round stones lies at the near edge.
+The picture. Sunset at a still bend of Oak Creek, below Sedona's Cathedral Rock. The low sun is behind us, so the
+whole formation is lit: a great mass of red sandstone, two broad, blocky buttresses of unlike height with a pair of
+slim spires standing close together in the gap between them, and stepped shoulders that fall away unevenly to both
+sides onto a wide, ledged foot dotted with dark green juniper. Pale cream beds run level through the red and orange
+ones, and cracks run down the cliffs and wander. Behind it the sky goes from deep blue through violet to a warm band
+low down. The rock stands again in the creek, darker and broken by the ripples. Cottonwoods and sycamores in fresh
+spring green frame the right bank, and flat red slickrock with a few round stones lies at the near edge.
 
-Something alive. A great blue heron stands in the shallows on the left, against the bright water: a level slate body, a
-slim curved neck, long thin legs. It takes one slow step, waits, strikes once at the water, and a small ring spreads;
-then it draws back and stands as before. The reflection wavers, a few soft level breaks opening and closing in it, never
-two in neighbouring rows. The red on the rock deepens toward sunset and eases. The cottonwood leaves stir in one passing
-breath of air, and a single leaf drifts across the water from behind one stone to behind another.
+Something alive. A great blue heron stands in the shallows on the left, against the bright water: a long level slate
+body with a drooping tail, a pale S of a neck, a white head with a thin dark plume, long thin legs set close. It takes
+one slow step, waits, strikes once at the water, and a small ring spreads; then it draws back and stands as before.
+The reflection wavers, a few soft level breaks opening and closing in it, never two in neighbouring rows. The red on
+the rock deepens toward sunset and eases. The cottonwood leaves stir in one passing breath of air, and a single leaf
+drifts across the water from behind one stone to behind another.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the heron standing, the rock at its full glow.
 
-The formation is drawn by hand, column by column (`PANELS`), once for each version; nothing in it is symmetrical and it
-has no level row of teeth and no dark squares, so that it stays a rock. The heron is a set of hand-drawn sprites.
+The formation is drawn by hand, column by column (`PANELS`), once for each version; nothing in it is symmetrical and
+it has no level row of teeth and no dark squares, so that it stays a rock. The heron is a set of hand-drawn sprites.
+It must never stand against the rock's red mirror, where its pale neck is lost and it reads as a person: the mirror's
+left half is narrowed and begins beyond the bird's reach (`bay`), and no ripple is drawn behind it.
 
-The face. The clock and the date, the Arizona series' warm white and apricot gold, sit on still blue and violet sky. The
-formation's top stays at row 28 or lower, the cottonwood keeps to the right-hand side column above that, and nothing
-changes at x 10-54 above row 28. The art version raises the formation to fill the sky.
+The face. The clock and the date, the Arizona series' warm white and apricot gold, sit on still blue and violet sky.
+The formation's top stays at row 28 or lower, the cottonwood keeps to the right-hand side column above that, and
+nothing changes at x 10-54 above row 28. The art version raises the formation to fill the sky.
 """
 import math
 import os
@@ -97,7 +100,7 @@ def vn(x, y, scale=4.0, seed=0):
 # ---- the sky
 
 def sky_stops(art):
-    S = [(0, 0.0), (8, 1.4), (16, 3.2), (24, 5.6), (30, 7.6), (36, 9.0), (63, 9.4)] if art else \
+    S = [(0, 0.0), (8, 1.4), (16, 3.2), (24, 5.4), (30, 7.2), (36, 8.4), (63, 8.8)] if art else \
         [(0, 0.0), (12, 1.0), (25, 2.6), (31, 4.8), (37, 7.0), (43, 8.8), (63, 9.4)]
     return [(y, pk.shade('az_cathedral_sky', s)) for y, s in S]
 
@@ -272,7 +275,7 @@ def cottonwood(art):
 # ---- the near edge: slickrock and stones
 
 EDGE = {True: [(-2, 60.5), (8, 61), (18, 62), (27, 61), (36, 59.4), (44, 59.8), (52, 57), (58, 55), (66, 52)],
-        False: [(-2, 61.5), (8, 62), (18, 62.6), (27, 62), (36, 60.8), (44, 61), (52, 59), (58, 57.4), (66, 55)]}
+        False: [(-2, 62.2), (8, 62.4), (18, 62.6), (27, 62), (36, 60.8), (44, 61), (52, 59), (58, 57.4), (66, 55)]}
 STONES = {True: [(33.4, 56.6, 2.6, 1.7), (23, 61, 2.2, 1.4), (49, 54, 3.3, 2.2), (55, 56, 2.2, 1.5)],
           False: [(33.4, 58.4, 2.6, 1.6), (23, 62, 2.2, 1.3), (49, 56, 3.2, 2.0), (55, 58, 2.2, 1.4)]}
 
@@ -333,7 +336,18 @@ def slide(y, p, w):
 def mirror_sky(art, y):
     """The sky as the creek shows it: the warm band near the far bank, violet toward us."""
     w = WATER[art]
-    return tone('az_cathedral_sky', float(np.interp(y, [w, w + 8, 56, 63], [8.6, 6.8, 5.0, 3.8])))
+    return tone('az_cathedral_sky', float(np.interp(y, [w, w + 8, 56, 63], [8.2, 6.3, 4.7, 3.6])))
+
+
+BAY = {True: 20, False: 18}                  # how far the open water the heron stands against reaches
+PIVOT, SQUEEZE = 37, 1.3
+
+
+def bay(art, y):
+    """The column where the rock's mirror may begin at row y: it draws back over the first rows from the bank, in uneven
+    steps, so that the whole heron stands against bright water."""
+    j = y - WATER[art]
+    return BAY[art] * min(1.0, (j + (1 if art else 4)) / 6.0) + 2.4 * vn(0, j // 2 * 2, 3.0, 91) if j else 0.0
 
 
 def creek(im, art, p, land):
@@ -349,8 +363,19 @@ def creek(im, art, p, land):
             r = (np.roll(r, 1, 0) + 2 * r + np.roll(r, -1, 0)) / 4
             row += np.where(m, r * np.array([0.86, 0.70, 0.84]) + np.array([2, 2, 12]), mirror_sky(art, y))
             n += 1
-        idx = np.clip(np.arange(N) + slide(y, p, w), 0, N - 1)
+        # seen from low on the near bank, the left half of the mirror is narrowed toward the middle
+        at = np.arange(N) + slide(y, p, w)
+        at = np.where(at < PIVOT, PIVOT - (PIVOT - at) * (SQUEEZE if y > w else 1), at)
+        idx = np.clip(np.round(at).astype(int), 0, N - 1)
         im[y] = row[idx] / n
+        q = int(round(w - 2 - (y - w) / SQUASH[art]))
+        e = bay(art, y)                                        # pink to lavender water, deeper than the peach beyond
+        rose = tone('az_cathedral_sky', float(np.interp(y, [w + 2, 62], [6.5, 4.9])))
+        for x in range(0, 36 if y > w else 0):
+            a = 1.0 if x < e - 1 else 0.5 if x < e else 0.0
+            if q < 0 or not land[q, idx[x]]:
+                a = max(a, min(1.0, (36 - x) / 16.0))
+            im[y, x] += (rose - im[y, x]) * a
     im[w] += (arr('#FFC89C') - im[w]) * 0.35                   # the pale line where the water meets the bank
     for y, x0, ln, a, n in _BREAKS[art]:
         u = ((p - a) % BEATS) / n
@@ -358,6 +383,8 @@ def creek(im, art, p, land):
             continue
         up = smoothstep(1.6 * math.sin(math.pi * u))
         for x in range(max(0, x0), min(N, x0 + ln)):
+            if x < BAY[art] + 2:
+                continue                                       # no bar behind the heron: it would cross the legs
             end = 0.55 if x in (x0, x0 + ln - 1) else 1.0
             lum = im[y, x] @ np.array([0.299, 0.587, 0.114])
             c = arr('#FFC2A0') if lum > 120 else arr('#A878C0')
@@ -368,79 +395,84 @@ def creek(im, art, p, land):
 
 # ---- the heron
 
-# Hand-drawn, facing right. k black crest and shoulder, w white face, b the bill, n the neck, N its shaded side,
-# s lit slate back, S slate, d dark wing tips and tail, l legs
+# Hand-drawn, facing right. k the thin dark plume, w white head, b and B the bill and its tip, n the pale neck, s the
+# lit upper edge of the back, S slate, d the dark drooping tail, l and L the near and the far leg
 HERON = {
-    'stand': ['.....kkwbbb',
-              '....k..nw..',
-              '.......nN..',
-              '......nN...',
-              '.....nN....',
-              '.sss.nn....',
-              'sSSSSSnk...',
-              'dSSSSSSn...',
-              '.dd.dSS....',
-              '.....l.l...',
-              '.....l.l...',
-              '.....l.l...',
-              '.....l..l..'],
-    'lift': ['......kkwbbb',
-             '.....k..nw..',
-             '........nN..',
-             '.......nN...',
-             '......nN....',
-             '.sss.nn.....',
-             'sSSSSSnk....',
-             'dSSSSSSn....',
-             '.dd.dSSS....',
-             '.....l.ll...',
-             '.....l...l..',
-             '.....l..l...',
-             '.....l......'],
-    'step': ['.......kkwbbb',
-             '......k..nw..',
-             '.........nN..',
-             '........nN...',
-             '.......nN....',
-             '..sss.nn.....',
-             '.sSSSSSnk....',
-             '.dSSSSSSn....',
-             '..dd.dSSS....',
-             '.....l..l....',
-             '.....l...l...',
-             '....l....l...',
-             '....l....l...'],
-    'aim': ['..............',
-            '..............',
-            '..............',
-            '........kkw...',
-            '.......k.nwb..',
-            '..sss..nnN.bb.',
-            '.sSSSSSnN.....',
-            '.dSSSSSSn.....',
-            '..dd.dSSS.....',
-            '.....l..l.....',
-            '.....l...l....',
-            '....l....l....',
-            '....l....l....'],
-    'strike': ['...............',
-               '...............',
-               '...............',
-               '...............',
-               '...............',
-               '..sss..nnnn....',
-               '.sSSSSSnN.nn...',
-               '.dSSSSSSn..nN..',
-               '..dd.dSSS..kw..',
-               '.....l..l..kwb.',
-               '.....l...l..bb.',
-               '....l....l...b.',
-               '....l....l...b.'],
+    'stand': ['.......kkwwbbB..',
+              '......k..ww.....',
+              '........nn......',
+              '........n.......',
+              '........nn......',
+              '.........nn.....',
+              '..sssssssnn.....',
+              '.sSSSSSSSSn.....',
+              'dSSSSSSSS.......',
+              'dd...SS.........',
+              '.....l.L........',
+              '.....l.L........',
+              '....l.L.........',
+              '....l.L.........'],
+    'lift': ['........kkwwbbB.',
+             '.......k..ww....',
+             '.........nn.....',
+             '........nn......',
+             '........nn......',
+             '.........nn.....',
+             '..sssssssnn.....',
+             '.sSSSSSSSSn.....',
+             'dSSSSSSSS.......',
+             'dd...SS.........',
+             '.....l.L........',
+             '.....l..L.......',
+             '....l..L........',
+             '....l...........'],
+    'step': ['........kkwwbbB.',
+             '.......k..ww....',
+             '.........nn.....',
+             '.........n......',
+             '.........nn.....',
+             '..........nn....',
+             '...sssssssnn....',
+             '..sSSSSSSSSn....',
+             '.dSSSSSSSS......',
+             '.dd...SS........',
+             '......l.L.......',
+             '.....l..L.......',
+             '.....l.L........',
+             '....l..L........'],
+    'aim': ['................',
+            '................',
+            '................',
+            '........kkwwb...',
+            '.......k..nwbB..',
+            '.........nnn....',
+            '...sssssssnn....',
+            '..sSSSSSSSSn....',
+            '.dSSSSSSSS......',
+            '.dd...SS........',
+            '......l.L.......',
+            '.....l..L.......',
+            '.....l.L........',
+            '....l..L........'],
+    'strike': ['................',
+               '................',
+               '................',
+               '................',
+               '................',
+               '................',
+               '...sssssssnnn...',
+               '..sSSSSSSSnnnn..',
+               '.dSSSSSSSS..nn..',
+               '.dd...SS...knn..',
+               '......l.L..kww..',
+               '.....l..L...wb..',
+               '.....l.L.....b..',
+               '....l..L.....B..'],
 }
-BIRD = {'k': '#221C40', 'w': '#FBEFE4', 'b': '#F0A038', 'n': '#A6A2C4', 'N': '#7C7AA6', 's': '#7E90BC', 'S': '#56689C',
-        'd': '#333C6C', 'l': '#4A3446'}
-PLACE = {True: (4, 57), False: (2, 59)}                # its left column and the row its feet stand in
-STORY = [(0, 'stand'), (7, 'lift'), (9, 'step'), (13, 'aim'), (16, 'strike'), (18, 'aim'), (20, 'step'), (25, 'lift'),
+BIRD = {'k': '#342C56', 'w': '#FFFCF6', 'b': '#D0B868', 'B': '#8C7C5C', 'n': '#E2DEEC', 's': '#A4B6DC', 'S': '#4E639E',
+        'd': '#34406E', 'l': '#4C3A50', 'L': '#6C5472'}
+PLACE = {True: (3, 57), False: (1, 60)}                # its left column and the row its feet stand in
+STORY = [(0, 'stand'), (8, 'lift'), (10, 'step'), (13, 'aim'), (16, 'strike'), (18, 'aim'), (20, 'step'), (25, 'lift'),
          (27, 'stand')]
 
 
@@ -448,10 +480,8 @@ def heron(im, art, p):
     name = [s for a, s in STORY if p >= a][-1]
     rows = HERON[name]
     x0, foot = PLACE[art]
-    for i, j, a in ((4, 1, 0.5), (5, 1, 0.5), (6, 1, 0.5), (3, 3, 0.35), (4, 3, 0.35), (5, 3, 0.35), (6, 3, 0.35),
-                    (7, 3, 0.35)):                     # its own dark broken mirror, in two level dashes
-        if foot + j < N:
-            im[foot + j, x0 + i] += (arr('#4A4684') - im[foot + j, x0 + i]) * a
+    for i in (3, 4, 5, 6):                             # a dash of its own dark mirror, below the feet
+        im[foot + 1, x0 + i] += (arr('#5A4C90') - im[foot + 1, x0 + i]) * 0.4
     for j, r in enumerate(rows):
         for i, ch in enumerate(r):
             if ch in BIRD:
@@ -464,7 +494,7 @@ def ring(im, art, p):
     if not 0 <= u < 9:
         return
     x0, foot = PLACE[art]
-    cx, cy = x0 + 14, foot
+    cx, cy = x0 + 15, foot
     r, h, a = RINGS[u]
     if h == 0:
         cells = {(cx + i, cy): a for i in range(-r, r + 1)}
@@ -478,8 +508,10 @@ def ring(im, art, p):
 
 
 # the ring at each pose: half its width, half its height, its strength
-RINGS = [(1, 0, 0.5), (3, 1, 0.6), (4, 1, 0.6), (5, 1, 0.55), (7, 2, 0.48), (8, 2, 0.40), (9, 2, 0.30), (10, 2, 0.20),
-         (11, 2, 0.10)]
+RINGS = [(1, 0, 0.5), (2, 1, 0.6), (3, 1, 0.6), (3, 1, 0.5), (4, 1, 0.45), (4, 1, 0.38), (5, 1, 0.30), (5, 1, 0.20),
+         (6, 1, 0.10)]
+
+
 LEAF = {True: (49, 33, 56), False: (49, 33, 58)}       # from behind one stone to behind another, along a row
 DRIFT = (3, 30)
 
