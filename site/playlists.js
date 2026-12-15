@@ -64,6 +64,7 @@ export function setupPlaylists({ h, pics, radio, lazyImg, announce, plural, base
         for (const p of playlists) {
           const tl = p.soundtrack ? await radio.soundtrack(p.id) : null;
           if (tl) tls.set(p.id, tl);
+          else asked = null; // not in the file yet: opening a playlist asks again
         }
         renderMeta();
       }).catch((err) => { asked = null; console.warn(err); }) : Promise.resolve();

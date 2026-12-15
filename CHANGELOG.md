@@ -12,6 +12,9 @@
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
   in any one pattern.
+- The site plays a new playlist for returning visitors: the browser's saved copy of
+  `soundtracks.json` and `tunes.json` is checked against the server's before it is used. A
+  load that fails is tried once more by itself, and Try again reads the file again.
 - The design library's public site is https://briochepixels.com. The old GitHub Pages address only
   redirects there, and `--site` in videos prints the new one.
 - `community reply` refuses a reply over 128 characters, which Divoom would cut without an error (it

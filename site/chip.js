@@ -7,9 +7,11 @@
  *
  *   window.Chip = {
  *     tunes()            -> Promise<tune[]>, every tune in tunes.json
- *     load(file)         -> Promise<tune[]>, the tunes in another file of this
+ *     load(file, again)  -> Promise<tune[]>, the tunes in another file of this
  *                           site in tunes.json's shape (soundtracks.json),
  *                           fetched once; play() then knows them too.
+ *                           The browser's copy is checked with the server
+ *                           first; again: true reads the file once more.
  *     play(id, opts)     -> Promise. Call from a click. opts.loops: how many
  *                           times to play the loop before ending (default:
  *                           until stopped). opts.from: the file the tune is
@@ -492,9 +494,12 @@
     });
   }
 
-  function load(file) {
-    if (!state.files[file]) {
-      state.files[file] = fetch(file, { cache: 'force-cache' })
+  // `again` asks the server once more for a file this page has already read.
+  function load(file, again) {
+    if (!state.files[file] || again) {
+      // no-cache: the browser's copy is used only once the server says it is
+      // current, so a returning visitor hears what was added since.
+      state.files[file] = fetch(file, { cache: 'no-cache' })
         .then(function (r) {
           if (!r.ok) throw new Error(file + ': HTTP ' + r.status);
           return r.json();
@@ -502,7 +507,7 @@
         .then(function (doc) {
           // Kept as written; each tune is parsed when it first plays.
           var list = ((doc && doc.tunes) || []).filter(function (t) { return t && t.id; });
-          list.forEach(function (t) { state.raw[t.id] = t; });
+          list.forEach(function (t) { state.raw[t.id] = t; delete state.songs[t.id]; });
           return list;
         })
         .catch(function (e) {
