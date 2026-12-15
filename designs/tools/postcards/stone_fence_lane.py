@@ -272,6 +272,34 @@ EDGE = [(4, 1, 0.6), (3, 0, -0.8), (4, 1, 1.2), (3, 0, 0.2), (3, 1, -0.6), (4, 0
         (3, 0, 0.0), (2, 0, 1.0)]
 
 
+# The face has its own walls: fewer, larger slabs, in courses that fall only gently toward us. For each fence: the row its courses
+# are counted from at the near end, how many rows they rise a column, and the courses from the top down: rows deep (the last one is
+# the dark joint), then the slabs from the near end on: the column each ends at, its tone, whether the joint below it shows.
+WALL = {
+    True: dict(row=47, rise=0.16, courses=[
+        (4, [(6, 0.8, 1), (14, -0.8, 1), (20, 1.0, 1), (27, 0.2, 1)]), (3, [(3, -0.8, 1), (11, 1.4, 1), (17, 0.0, 1), (23, 1.0, 0), (27, -0.4, 1)]),
+        (3, [(4, 1.0, 1), (12, 0.0, 1), (19, -0.8, 1), (27, 0.8, 1)]), (4, [(8, -0.6, 1), (15, 0.6, 1), (27, 0.0, 0)]),
+        (3, [(5, 1.4, 1), (12, -0.2, 1), (27, 0.4, 1)]), (4, [(9, 0.2, 1), (27, 0.8, 1)])]),
+    False: dict(row=40, rise=0.20, courses=[
+        (4, [(5, 0, 1), (11, 1, 1), (17, 0, 1)]), (4, [(4, 1, 1), (8, 0, 1), (13, 1, 1), (17, 0, 0)]), (3, [(6, 0, 1), (11, 1, 0), (17, 0, 1)]),
+        (4, [(3, 1, 0), (9, 0, 1), (17, 1, 1)]), (4, [(7, 1, 1), (17, 0, 0)]), (4, [(4, 0, 0), (17, 1, 1)]), (4, [(6, 1, 1), (17, 0, 1)])]),
+}
+
+
+def laid_stone(left, k, y):
+    """The tone of the face's wall k columns from its near end, at row y."""
+    w = WALL[left]
+    at = y - (w['row'] - int(round(k * w['rise'])))
+    for i, (deep, stones) in enumerate(w['courses']):
+        if at < deep or i == len(w['courses']) - 1:
+            break
+        at -= deep
+    end, tone, below = [q for q in stones if k < q[0] or q is stones[-1]][0]
+    if (below and at == deep - 1) or (k == end - 1 and end < stones[-1][0]):
+        return -2.6 if left else -1.7 if k < 11 else -0.8
+    return tone if left else 1.6 * tone - 0.3
+
+
 def near_fence(C, got, left):
     """Lay the near part of a fence over scene()'s pixels: flat slabs with a dark seam below and at one end, and on top the leaning
     row of stones on edge."""
@@ -301,6 +329,8 @@ def near_fence(C, got, left):
             s = tones[sum(k >= e for e in ends)]
             if (y == b - 1 and k % 13 != 4) or (k in ends and k < 18):
                 s = (-2.4 if k < 16 else -1.6) if left else -0.9
+            if C['laid']:
+                s = laid_stone(left, k, y)
             mat[y, x], tone[y, x], z[y, x], o[y, x], h[y, x] = FACE, s, d, (-HALF if left else HALF), (1 - t) * HIGH
         rise = 0.34 * C['lens'] / d
         top = int(round(head))
@@ -309,7 +339,7 @@ def near_fence(C, got, left):
             i = int(np.clip(np.searchsorted(edges, u, side='right') - 1, 0, len(EDGE) - 1))
             if up > int(round(rise)) + EDGE[i][1] - (1 if rise < 4 else 0) or top - up < 0:
                 continue
-            s = -2.6 if u - edges[i] < 1 else EDGE[i][2] + (0.8 if u - edges[i] >= EDGE[i][0] - 1 else 0)
+            s = (-2.6 if left else -1.6) if u - edges[i] < 1 else EDGE[i][2] + (0.8 if u - edges[i] >= EDGE[i][0] - 1 else 0)
             mat[top - up, x], tone[top - up, x], z[top - up, x], h[top - up, x] = COPE, s, d, HIGH + 0.1
             o[top - up, x] = -HALF if left else HALF
     return got
@@ -351,39 +381,46 @@ def leaves(T, tufts, seed, hidden, high=8.6):
 
 # ---- the cardinal
 
-# Drawn by hand, facing right, feet on the last row but the tail's. R red, L lit red, W wing in shade, K mask, B bill, T tail, F foot
+# Drawn by hand, facing right. R red, L the lighter breast, W wing, K mask, B bill, T tail, F leg. Perched, the legs stand on the
+# last row but one and the tail's end hangs below them.
 BIRD = {
-    'sit': ['..L....',
-            '..RR...',
-            '..RRRK.',
-            '..RRRKB',
-            '..WRRRL',
-            '.WWRRL.',
-            'TWWRR..',
-            'T...F..'],
-    'sing': ['.L.....',
-             '..RR..B',
-             '..RRRK.',
-             '..RRRKB',
-             '..WRRRL',
-             '.WWRRL.',
-             'TWWRR..',
-             'T...F..'],
-    'crouch': ['.......',
-               '..L....',
-               '..RRRK.',
-               '..RRRKB',
-               '.WWRRRL',
-               'TWWRRL.',
-               'T..RR..',
-               '....F..'],
-    'hop': ['...L...',
-            '...RRK.',
-            '..WRRKB',
-            '.WWRRL.',
-            'TWWRR..',
-            'T......',
-            '.......'],
+    'sit': ['...LR....',
+            '....RRR..',
+            '....RRKBB',
+            '...RRRKB.',
+            '..WWRLLL.',
+            '.WWWRLLL.',
+            '.TWWRLL..',
+            'TT..F.F..',
+            'T........'],
+    'sing': ['...LR....',
+             '....RRKBB',
+             '....RRK..',
+             '....RRRB.',
+             '...RRRLL.',
+             '..WWRLLL.',
+             '.WWWRLLL.',
+             '.TWWRLL..',
+             'TT..F.F..',
+             'T........'],
+    'crouch': ['.........',
+               '...LR....',
+               '....RRR..',
+               '....RRKBB',
+               '..WWRRKB.',
+               '.WWWRLLL.',
+               'TTWWRLL..',
+               'T...F.F..',
+               '.........'],
+    'hop': ['...LR....',
+            '....RRR..',
+            '....RRKBB',
+            '..WWRRKB.',
+            '.WWWRLLL.',
+            'TWWWRLL..',
+            'T...F....',
+            '.........',
+            '.........'],
     'up': ['..WW......',
            '..WWW..L..',
            '...WW.RRK.',
@@ -397,7 +434,7 @@ BIRD = {
              '..WW......'],
 }
 RED = dict(R=('ky_lane_red', 5), L=('ky_lane_red', 7.4), W=('ky_lane_red', 3), T=('ky_lane_red', 3), K=('ky_lane_red', -1),
-           F=('ky_lane_red', 0.6))
+           F=('ky_lane_red', 0.4))
 MASK, BILL = '#1C1220', '#F89A2C'
 
 
@@ -417,9 +454,9 @@ PLAN = {
         sky=[(0, 2.6), (8, 4.0), (17, 5.8), (27, 7.8)], warm=(46, 24, 20, 0.8),
         ridges=[('ky_hill', [(0, 24.6), (9, 25.4), (22, 26.6), (34, 24.6), (46, 26.2), (64, 25)], 6.0, 0.4, 30),
                 ('ky_grass', [(0, 28.8), (11, 26.6), (24, 28.4), (33, 29), (44, 27), (64, 29)], 4.6, 0.5, 31)], hedge=30.4,
-        cam=dict(cx=42, hor=31, lens=50, eye=1.88, aside=0.6, bend=(8, 0.02), rise=(9, 24, 1.7), verge=0.4, near=8),
+        cam=dict(cx=42, hor=31, lens=50, eye=1.88, aside=0.6, bend=(8, 0.02), rise=(9, 24, 1.7), verge=0.4, near=8, laid=False),
         bars=[(4.3, 5.5), (7.6, 10.4), (14.5, 40)],
-        behind=[(4, 8, 9, 3.0), (16, 5, 9, 3.2), (27, 2, 7, 3.4), (8, 18, 6, 3.2), (40, 1, 7, 3.0), (50, 4, 9, 2.8), (61, 8, 8, 2.8), (62, 20, 6, 2.8)],
+        behind=[(4, 8, 9, 3.0), (16, 5, 9, 3.2), (27, 2, 7, 3.4), (8, 18, 6, 3.2), (40, 1, 7, 3.0), (50, 4, 9, 2.8), (61, 8, 8, 2.8), (62, 20, 6, 2.8), (55, 10.5, 3.4, 3.4)],
         limbs=[[(20, 24, 2.6), (14, 15, 2.2), (7, 8, 1.6), (2, 4, 1.2)], [(16.5, 38, 5.4), (18.5, 27, 4.4), (22, 15, 3.4), (25, 5, 2.6), (27, -2, 2)],
                [(52.5, 20, 4.4), (58, 10, 3.4), (64, 4, 2.6)], [(50, 15, 4.4), (42, 8, 3.4), (34, 3.5, 2.4), (29, 1, 1.6)],
                [(58, 42, 11), (55.5, 30, 8.6), (51.5, 17, 7), (49, 6, 5.4), (48, -3, 4.4)]],
@@ -432,7 +469,7 @@ PLAN[False] = dict(
     sky=[(0, 2.2), (12, 3.5), (24, 5.3), (36, 7.8)], warm=(46, 34, 20, 0.8),
     ridges=[('ky_hill', [(0, 35), (14, 35), (27, 35.8), (39, 34.7), (52, 35.4), (64, 35)], 6.0, 0.4, 30),
                 ('ky_grass', [(0, 37), (14, 37.6), (25, 35.6), (36, 37.8), (48, 35.8), (64, 37)], 4.6, 0.5, 31)], hedge=39.4,
-    cam=dict(cx=41, hor=40, lens=43, eye=1.88, aside=0.6, bend=(8, 0.02), rise=(9, 24, 1.7), verge=0.4, near=8),
+    cam=dict(cx=41, hor=40, lens=43, eye=1.88, aside=0.6, bend=(8, 0.02), rise=(9, 24, 1.7), verge=0.4, near=8, laid=True),
     bars=[(4.6, 5.9), (7.8, 10.6), (14.5, 40)],
     behind=[(4, 14, 5, 3.0), (2, 22, 6, 3.0), (6, 31, 7, 3.2), (8, 35, 5, 2.8), (1, 35, 5, 2.8), (15, 31, 6.4, 3.0), (22, 32, 5, 3.2),
             (62, 3, 6.4, 2.8), (62, 13, 6, 2.8), (62, 25, 6, 2.8)],
@@ -496,10 +533,10 @@ def song(art):
     a, c, far = P['perch'], P['perch'] + 8, P['far_perch']
 
     def on(pose, x, left=False):
-        return pose, x - (2 if left else 4), perch(art, x), left
+        return pose, x - 4, perch(art, x) + 1, left
     out = [on('sit', a)] * 2 + [on('sing', a)] * 2 + [on('sit', a)] + [on('sing', a)] * 2 + [on('sit', a)] * 2
     for x in (a + 4, c):
-        out += [('hop', x - 6, min(perch(art, x), perch(art, x - 4)) - 1, False), on('sit', x)]
+        out += [('hop', x - 6, min(perch(art, x), perch(art, x - 4)) + 1, False), on('sit', x)]
     out += [on('crouch', c)] + flight(art, c, far, 5) + [on('sit', far)] * 2 + [on('sit', far, True)] + [on('sing', far, True)] * 2
     out += [on('crouch', far, True)] + flight(art, far, a, 6) + [on('sit', a, True)]
     assert len(out) == BEATS, len(out)
