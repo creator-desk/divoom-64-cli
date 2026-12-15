@@ -147,7 +147,9 @@ design to one:
    `"soundtrack-alaska": {"title": "Midnight Sun", "bridge": "postcard"}`.
    The playlist's `soundtrack` names that key. `bridge` names one of the
    sets under the top-level `bridges`; an existing one such as `postcard`
-   or `tide` can be reused.
+   or `tide` can be reused. A test refuses a design held over 40 seconds,
+   which a tune of long patterns can be at a slow tempo: set a faster `bpm`
+   in the entry, as Colorado's has.
 3. `make soundtracks`. It finds Playwright where the install line under
    Checking puts it; `PLAYWRIGHT_MODULES=<node_modules>` names another.
 

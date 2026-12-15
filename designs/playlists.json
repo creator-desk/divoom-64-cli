@@ -251,6 +251,94 @@
     "yukon-river-ice-art",
     "klondike-sternwheeler-art"
    ]
+  },
+  {
+   "id": "colorado",
+   "title": "Colorado",
+   "description": "Colorado at winter's end: the Rockies in snow, red rock, sand dunes and the plains, in animated pixel art.",
+   "soundtrack": "soundtrack-colorado",
+   "designs": [
+    "hanging-lake-art",
+    "great-sand-dunes-art",
+    "mesa-verde-snow-art",
+    "black-canyon-art",
+    "denver-dusk-art",
+    "sandhill-cranes-art",
+    "telluride-gondola-art",
+    "maroon-bells-snow-art",
+    "ouray-ice-art",
+    "aspen-snow-art",
+    "pronghorn-plains-art",
+    "snowplow-pass-art",
+    "animas-steam-train-art",
+    "garden-of-the-gods-art"
+   ]
+  },
+  {
+   "id": "florida",
+   "title": "Florida",
+   "description": "Florida in March: manatee springs, the Everglades, the Keys and the coasts, in animated pixel art.",
+   "soundtrack": "soundtrack-florida",
+   "designs": [
+    "cape-launch-art",
+    "st-augustine-fort-art",
+    "emerald-coast-dunes-art",
+    "dry-tortugas-art",
+    "seven-mile-bridge-art",
+    "manatee-spring-art",
+    "ichetucknee-springs-art",
+    "mangrove-tunnel-art",
+    "orange-blossom-art",
+    "little-havana-art",
+    "sanibel-shells-art",
+    "key-west-sunset-art",
+    "everglades-airboat-art",
+    "art-deco-night-art"
+   ]
+  },
+  {
+   "id": "arizona",
+   "title": "Arizona",
+   "description": "Arizona in spring: the desert in bloom, red rock and the canyon country, in animated pixel art.",
+   "soundtrack": "soundtrack-arizona",
+   "designs": [
+    "flagstaff-dark-sky-art",
+    "route-66-neon-art",
+    "javelinas-art",
+    "chiricahua-hoodoos-art",
+    "jerome-hillside-art",
+    "salt-river-horses-art",
+    "horseshoe-bend-art",
+    "lake-powell-art",
+    "superbloom-saguaro-art",
+    "grand-canyon-snow-art",
+    "petrified-forest-art",
+    "vermilion-cliffs-art",
+    "cathedral-rock-art",
+    "organ-pipe-art"
+   ]
+  },
+  {
+   "id": "utah",
+   "title": "Utah",
+   "description": "Utah in late winter: arches, hoodoos and canyons under snow, and the salt flats, in animated pixel art.",
+   "soundtrack": "soundtrack-utah",
+   "designs": [
+    "zion-narrows-art",
+    "capitol-reef-blossom-art",
+    "antelope-island-bison-art",
+    "delicate-arch-snow-art",
+    "coral-pink-dunes-art",
+    "bryce-hoodoos-snow-art",
+    "bonneville-avocets-art",
+    "wasatch-powder-art",
+    "flaming-gorge-art",
+    "natural-bridges-stars-art",
+    "fisher-towers-art",
+    "goblin-valley-art",
+    "dead-horse-point-art",
+    "mesa-arch-sunrise-art"
+   ]
   }
  ]
 }
