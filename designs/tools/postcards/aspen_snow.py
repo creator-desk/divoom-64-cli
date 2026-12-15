@@ -239,6 +239,10 @@ def sky_stops(art):
     """Top to bottom: the deep high-altitude blue overhead, a saturated cobalt behind the text, a clear pale blue low
     behind the far grove."""
     hz = HZ[art]
+    if art:                                       # a little deeper overhead, beside its darker neighbours
+        return [(0, ramp('co_sky', 0.0)), (10, ramp('co_sky', 0.5)), (20, ramp('co_sky', 1.3)),
+                (26, ramp('co_sky', 2.2)), (32, ramp('co_sky', 2.8)), (hz - 4, ramp('co_sky', 3.3)),
+                (hz, ramp('co_sky', 4.3)), (63, ramp('co_sky', 4.3))]
     return [(0, ramp('co_sky', 1.2)), (10, ramp('co_sky', 1.9)), (20, ramp('co_sky', 2.6)),
             (26, ramp('co_sky', 3.0)), (32, ramp('co_sky', 3.5)), (hz - 4, ramp('co_sky', 3.8)),
             (hz, ramp('co_sky', 4.6)), (63, ramp('co_sky', 4.6))]
@@ -309,7 +313,7 @@ def shadow_amount(art, x, y):
             continue
         across = -rx * uy + ry * ux
         across += 0.5 * (vnoise(along, 0, 5.0, 411 + int(fx * 7)) - 0.5)
-        half = 0.5 * (w + 1.2 * (1 - far)) * (ln + along) / ln
+        half = 0.5 * (w + (2.6 if art else 1.2) * (1 - far)) * (ln + along) / ln
         reach = 26.0 + 60.0 * (1 - far)                 # far trunks' shadows are short in the picture
         fade = 1 - smoothstep((along - 0.7 * reach) / (0.3 * reach))
         a = max(a, smoothstep((half + 0.35 - abs(across)) / 0.9) * fade)
@@ -326,12 +330,17 @@ def snow(art, im, warm):
             s = drift(art, x, y)
             slope = drift(art, x - 1, y) - drift(art, x + 1, y)          # faces toward the sun on the left
             t = 0.3 + 0.26 * u + 0.18 * slope + 0.06 * (s - 0.7)
+            dk = 0.0
+            if art:                               # the art: lit snow lilac-pink, never near-white; deeper shade
+                t, dk = 0.2 + 0.2 * u + 0.15 * slope + 0.05 * (s - 0.7), 0.9
             a = shadow_amount(art, x, y)
             lit = sun_snow(min(0.95, t * (1 - 0.65 * a)))
-            deep = ramp('co_snow', 3.3 + 0.9 * (1 - u) + 0.4 * s)
+            if art:
+                lit = mix(lit, mix(ramp('co_snow', 4.6), ramp('co_alpenglow', 3.2), 0.45), 0.3)
+            deep = ramp('co_snow', 3.3 - dk + 0.9 * (1 - u) + 0.4 * s)
             c = mix(lit, deep, a ** 1.3)
-            litw = mix(sun_snow(min(0.95, t * (1 - 0.65 * a))), ramp('co_alpenglow', 5.6), 0.32)
-            deepw = mix(ramp('co_snow', 2.7 + 0.9 * (1 - u) + 0.4 * s), ramp('co_alpenglow', 1.6), 0.12)
+            litw = mix(lit if art else sun_snow(min(0.95, t * (1 - 0.65 * a))), ramp('co_alpenglow', 5.6), 0.32)
+            deepw = mix(ramp('co_snow', 2.7 - dk + 0.9 * (1 - u) + 0.4 * s), ramp('co_alpenglow', 1.6), 0.12)
             cw = mix(litw, deepw, a ** 1.3)
             cov = min(1.0, y + 1 - hz)
             put(im, x, y, c, cov)
