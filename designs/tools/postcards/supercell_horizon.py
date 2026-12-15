@@ -5,10 +5,10 @@ few turned bands, with three soft heads boiling up on its sunny flank; its base 
 slanting curtain of rain hangs from the far end of the base, and clear glowing sky runs under the cloud and up beside the tower, so it reads as far away. Below lies open wheat, gold
 going bronze toward us. A pale gravel road runs straight to the horizon beneath the storm, with three fence posts for scale.
 
-Something alive. Three small dark birds fly low over the wheat.
+Something alive. A hawk sits on the nearest fence post, 8 px tall.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: quiet. A slow light swells inside the far shoulder of the tower and passes from one band to the next over about two
-seconds, then fades. After a long dark quiet it answers low on the other side. No bolt and no flash. One wave of wind runs through the wheat, and the rain drifts two pixels and back.
+seconds, then fades. After a long dark quiet it answers low on the other side. No bolt and no flash. The hawk looks round, opens its wings, glides low over the wheat and out, comes back and lands, then preens and stretches a wing. One wave of wind runs through the wheat, and the rain drifts two pixels and back.
 
 The face. The same storm is drawn again, wider, so that the anvil is one even plane behind the clock and the date. The light stays below row 28.
 
@@ -218,8 +218,10 @@ def storm(T, P):
         s[here] = step
         owner[on & here] = i
         last = share
+    for step, line in P.get('lines', ()):               # or flutes between hand-laid lines of (column, row), where the text needs an even plane
+        s = np.where(XX >= np.round(np.interp(YY, [y for _, y in line], [x for x, _ in line])), step, s)
     s = np.where(YY < top + 1, s + P['rim'], s)
-    under = on & (np.roll(on, -1, 0) == 0) & (YY < P['neck'])
+    under = on & (np.roll(on, -1, 0) == 0) & (YY < P['neck']) & (not P['balls'])
     s = np.where(under, s - 1, s)
     T.put(on, R, np.clip(s, 0.5, 9.8))
     for i, b in enumerate(P['bands']):
@@ -228,11 +230,16 @@ def storm(T, P):
         w = u + 0.45 * (v - 0.5)                           # the edge between sun and shade slants: the twist
         s = np.where(w < -0.78, light + 1, np.where(w < b[10], light, np.where(w < b[11], mid, shade)))
         rows = z_rows(b)
-        s = s + np.where(v < 1.6 / rows, 1.0, np.where(v > 1 - 1.7 / rows, -2.0 if i < len(P['bands']) - 1 else -1.0, 0))
+        s = s + np.where(v < 1.6 / rows, np.where(P['balls'] & (w < b[10]), 0, 1.0), np.where(v > 1 - 1.7 / rows, -2.0 if i < len(P['bands']) - 1 else -1.0, 0))
         T.put(on, R, np.clip(s, 0.4, 9.6))
         owner[on] = 20 + i
         for cx, cy, r, step in P['billows'].get(i, ()):     # a few soft heads boiling up on the sunny flank
             q = np.hypot(XX - cx, (YY - cy) * 1.1) / r
+            if P['balls']:                              # cream top, peach, rose, mauve foot
+                g = ((XX - cx) * 0.55 + (YY - cy) * 0.84) / r
+                T.put(q <= 1, R, np.where(g < -0.50, step + 1, np.where(g < 0.08, step, np.where(g < 0.55, step - 1.5, step - 3))))
+                owner[q <= 1] = 20 + i
+                continue
             g = (XX - cx) * 0.72 + (YY - cy) * 0.70
             T.put(q <= 1, R, np.where(g < -0.45 * r, step + 1, np.where(g < 0.35 * r, step, step - 2)))
             owner[q <= 1] = 20 + i
@@ -250,6 +257,20 @@ def curtain(P, shift=0.0):
     return (u > 0) & (u < 1) & (YY >= top) & (YY <= low), deep * ease(thick) * thread
 
 
+# one ripe ear of wheat near us, bowed on its stalk; the letters j .. s are steps 0 .. 9 of the wheat's ramp
+EAR = ['...r',
+       '..rq',
+       '..qp',
+       '.qp.',
+       '.p..',
+       '.m..',
+       'm...']
+
+
+def inks(ramp, light=0.0):
+    return {ch: (ramp, i + light) for i, ch in enumerate('jklmnopqrs')}
+
+
 def ground(T, P):
     """Open wheat to the horizon: gold far off, bronze near us, in long level streaks that grow with nearness, then ranks of ears bowed one way."""
     H = P['horizon']
@@ -260,17 +281,8 @@ def ground(T, P):
     s = np.interp(t, np.linspace(0, 1, len(P['wheat'])), P['wheat']) + P['comb'] * streak * np.clip(r / 3, 0.2, 1) * (1 - 0.5 * t)
     T.put(r >= 0, 'ok_wheat', whole(np.clip(s, 1, 9), 1))
     tidy(T.step, r >= 0, 5)
-    rnd = np.random.RandomState(4)
-    for y, gap, tall, light in P['ears']:
-        x = rnd.uniform(0, gap)
-        while x < N:
-            j = int(round(y + 1.3 * math.sin(x / 7.0 + y) + rnd.uniform(-0.5, 0.5)))
-            up = light + rnd.choice([-0.5, 0, 0.5])
-            for i in range(tall):
-                T.dot(x + (1 if i == 0 and tall > 1 else 0), j + i, 'ok_wheat', up - 0.7 * i)
-            for i in range(tall, tall + max(1, tall - 1)):
-                T.dot(x, j + i, 'ok_wheat', P['stalk'])
-            x += gap * rnd.uniform(0.75, 1.3)
+    for x, foot, flip, light in P['ears']:
+        T.sprite(EAR, x, foot, inks('ok_wheat', light), flip=flip)
 
 
 def road(T, P):
@@ -301,7 +313,7 @@ def posts(T, P):
 
 PLAN = {
     True: dict(
-        horizon=48, dark=14, birds=[(12, 49, 2), (19, 51, 1), (3, 51, 3)],
+        horizon=48, dark=14, balls=False,
         sky=[(0, 0.0), (12, 0.6), (22, 1.6), (31, 3.2), (37, 4.4), (42, 6.4), (47, 8.0)], glow=(2, 46, 22, 1.4, 0.5),
         top=[(0, 5), (4, 5), (5, 4), (13, 4), (14, 3), (23, 3), (23.4, 2), (26, 2), (26.4, 1), (34, 1), (34.4, 2), (64, 2)],
         left=[(-6, 0), (-3, 7), (4, 9), (10, 11), (15, 14), (18.5, 18), (20.5, 23), (21, 30)], right=[(130, 0), (84, 8), (64, 14), (56, 18), (51, 23), (50, 30)],
@@ -312,22 +324,24 @@ PLAN = {
                (17, 52, 38.6, 42.6, 0.5, 0.0, 0.0, 2, 1, 0.6, -0.5, 0.3)],
         billows={0: [(20, 24, 3.2, 8)], 1: [(17.5, 30.5, 4.2, 8)], 2: [(13.5, 36.5, 2.6, 7.4)]},
         rain=(37, 54, 41, 47, 0.7, 3.4),
-        wheat=[5.2, 4.8, 4.2, 3.4, 2.7, 2.1], comb=2.0, stalk=2.4, ears=[(57.5, 3.2, 2, 6.2), (61, 4.0, 3, 6.8)], road=(35, 8, 27),
-        posts=[(40, 56, 2), (44, 59, 4), (52, 63, 7)]),
+        wheat=[5.8, 5.4, 4.6, 3.6, 2.7, 2.1], comb=2.0, ears=[(-1, 61, False, 0), (2, 63, False, -1), (5, 62, False, -0.5), (30, 63, False, -0.5), (33, 61, False, 0), (37, 64, False, -1), (44, 63, False, 0), (53, 61, False, -0.5), (56, 64, False, -1), (60, 62, False, 0)], road=(35, 8, 27),
+        posts=[(38, 53, 2), (41, 57, 4), (50, 63, 7)], hawk=(50, 56)),
     False: dict(
-        horizon=50, dark=28, birds=[(12, 51, 2), (19, 53, 1), (3, 53, 3)],
-        sky=[(0, 0.0), (12, 0.4), (22, 1.4), (32, 3.2), (39, 4.2), (44, 6.2), (49, 7.8)], glow=(2, 48, 20, 1.4, 0.5),
+        horizon=52, dark=28, balls=True,
+        sky=[(0, 0.0), (14, 0.5), (25, 1.5), (34, 3.2), (41, 4.0), (46, 6.0), (51, 7.6)], glow=(2, 50, 22, 1.4, 0.5),
         top=[(0, 4), (5, 4), (5.4, 3), (16, 3), (16.4, 2), (46, 2), (46.4, 1), (64, 1)],
-        left=[(-70, 0), (-6, 5), (3, 8), (8, 11), (11.6, 15), (13.6, 20), (14.5, 26), (14, 32)], right=[(150, 0), (96, 8), (65, 17), (59, 21), (55.5, 27), (54, 34)],
-        neck=28, rim=1.0, flutes=[(0.055, 8), (0.76, 7), (0.80, 6), (0.87, 5), (9, 4)],
-        bands=[(12.5, 54, 26, 32, 1.6, 1.4, 1.6, 8, 6, 3, -0.42, 0.06),
-               (9, 56, 31, 38, 2.2, 1.6, 2.0, 8, 5, 2.4, -0.52, -0.05),
-               (6, 58, 36.6, 43, 1.8, 0.8, 1.4, 7, 4, 2, -0.62, -0.20),
-               (11, 55, 41.6, 45, 0.5, 0.0, 0.0, 2, 1, 0.6, -0.5, 0.3)],
-        billows={0: [(12.5, 30, 2.8, 8)], 1: [(10.5, 35, 3.8, 8)], 2: [(7.5, 40, 2.4, 7.4)]},
-        rain=(40, 57, 43, 49, 0.7, 3.4),
-        wheat=[5.2, 4.8, 4.2, 3.4, 2.7, 2.1], comb=2.0, stalk=2.4, ears=[(58.5, 3.2, 2, 6.2), (61.5, 4.0, 3, 6.8)], road=(33, 8, 26),
-        posts=[(38, 58, 2), (42, 61, 4), (50, 65, 7)]),
+        left=[(-70, 0), (-6, 5), (3, 8), (8, 11), (12, 16), (14.6, 21), (15.6, 25), (17.5, 29)], right=[(150, 0), (96, 6), (64, 14), (57, 18), (52.6, 23), (50.6, 28), (50, 34)],
+        neck=29, rim=1.0, flutes=[(9, 8)],
+        lines=[(7, [(-6, 3), (4, 5), (9, 8), (13, 13), (16, 19), (17.4, 26)]), (6, [(56, 2), (51, 8), (48.6, 15), (47.6, 21), (46, 29)]), (5, [(62, 4), (55, 10), (51, 16), (49, 22), (47.5, 29)]),
+               (4, [(66, 7), (58, 13), (52.4, 19), (49.4, 27)])],
+        bands=[(17, 50, 25.6, 32.2, 2.0, 1.8, 2.0, 8, 6, 3, -0.38, 0.10),
+               (14.5, 51.5, 31.2, 39.4, 2.4, 1.8, 2.4, 8, 5, 2.4, -0.50, -0.05),
+               (13.5, 53.6, 38, 45, 2.0, 0.8, 1.6, 7, 4, 2, -0.60, -0.20),
+               (17.6, 51, 43.6, 47, 0.5, 0.0, 0.0, 2, 1, 0.6, -0.5, 0.3)],
+        billows={0: [(24, 30, 3.0, 8), (18.5, 29.5, 3.4, 8)], 1: [(21.5, 37, 3.4, 8), (14.5, 35.6, 4.3, 8)], 2: [(10.5, 41.6, 2.9, 7.4)]},
+        rain=(37, 54, 46, 51, 0.7, 3.4),
+        wheat=[5.6, 5.0, 4.2, 3.4, 2.6, 2.1], comb=2.0, ears=[(-1, 63, False, 0), (2, 64, False, -1), (5, 63, False, -0.5), (29, 64, False, -0.5), (32, 63, False, 0), (36, 65, False, -1), (43, 64, False, 0), (53, 63, False, -0.5), (56, 65, False, -1), (60, 63, False, 0)],
+        road=(33, 8, 26), posts=[(36, 56, 2), (39, 60, 4), (49, 65, 6)], hawk=(49, 59)),
 }
 
 
@@ -351,8 +365,8 @@ def still(art):
 GLOW = {
     True: [(43, 31, 11.0, 1, 0.80, 6.5, 5.5, 6.5), (37, 24, 8.0, 0, 0.50, 7.5, 5.0, 6.0), (33, 36, 10.0, 2, 0.72, 10, 5.5, 5.5),
            (26, 37, 9.0, 2, 0.80, 24, 5.5, 6.0), (30, 31, 8.0, 1, 0.50, 25, 5.0, 5.0)],
-    False: [(46, 34.5, 11.0, 1, 0.80, 6.5, 5.5, 6.5), (33, 40, 11.0, 2, 0.72, 10, 5.5, 5.5),
-            (23, 40, 12.0, 2, 0.85, 24, 5.5, 6.0), (27, 35, 8.0, 1, 0.50, 25, 5.0, 5.0)],
+    False: [(42, 36, 11.0, 1, 0.80, 6.5, 5.5, 6.5), (33, 41, 10.0, 2, 0.72, 10, 5.5, 5.5),
+            (26, 42, 9.5, 2, 0.82, 24, 5.5, 6.0), (30, 36, 8.0, 1, 0.50, 25, 5.0, 5.0)],
 }
 
 
@@ -381,20 +395,37 @@ def gust(p, x):
     return np.cos(np.clip((x + 24 - 5.0 * (p - 4)) / 17, -1, 1) * math.pi / 2) ** 2
 
 
-# a small dark bird low over the wheat, flying left: wings up, wings down
-BIRD = [['k....', '.k.kk', '..k..'],
-        ['.....', '..kk.', 'kkk.k']]
+# the hawk, facing left: k darkest brown, b brown back, a paler head, c cream breast, d its streaks, h the hooked bill, y feet, r rust tail. On the post its feet are on the last row but one
+HAWK = {
+    'rest': ['.aab..', 'ykaab.', 'haacb.', '.ccbbk', '.cdcbk', '.ccdbk', '..ccbk', '..yyrk', '....rr'],
+    'look': ['.baa..', '.baaky', '.bcaah', '.ccbbk', '.cdcbk', '.ccdbk', '..ccbk', '..yyrk', '....rr'],
+    'preen': ['......', '.aab..', 'aakab.', '.yaabk', '.cdcbk', '.ccdbk', '..ccbk', '..yyrk', '....rr'],
+    'stretch': ['.aab......', 'ykaab...bk', 'haacbbbbbk', '.ccbbbbbk.', '.cdcbcdk..', '.ccdbk....', '..ccbk....', '..yyrk....', '....rr....'],
+    'open': ['......kk...', '.....kbb...', '....kbbb...', '.aab.bbb.k.', 'ykaabbb.bb.', 'haacbbbbb..', '.ccdbbbk...', '..ccbbk....', '..yyrr.....', '.....rr....'],
+    'up': ['.......kk', '......kbk', '.....kbb.', '.aa.kbbkb', 'ykabbbbb.', '.cccbbrr.', '...cccrrr'],
+    'glide': ['.......kk..', '......bbk..', '.aa..bbb...', 'ykabbbbbrrr', '.cccbbbbrr.', '....kbbbk..', '.....kbbk..', '......kkk..'],
+}
+HAWK_INK = dict(k='#2C1C34', b='#6E4034', a='#A0623C', c='#FFEBC4', d='#B47850', h='#3C3450', y='#F4B83C', r='#B4502C')
+# the hawk at each pose: (its drawing, turned to the right, columns and rows from its post)
+FLIGHT = {4: ('look', 0, 0, 0), 5: ('look', 0, 0, 0), 6: ('look', 0, 0, 0), 7: ('open', 1, 0, 0), 8: ('up', 1, 3, -1), 9: ('glide', 1, 7, 0), 10: ('glide', 1, 11, 1), 11: ('glide', 1, 15, 1),
+          12: None, 13: None, 14: None, 15: None, 16: None, 17: ('glide', 0, 12, 1), 18: ('glide', 0, 8, 1), 19: ('up', 0, 4, 0), 20: ('open', 0, 0, 0),
+          24: ('preen', 0, 0, 0), 25: ('preen', 0, 0, 0), 27: ('stretch', 0, 0, 0), 28: ('stretch', 0, 0, 0)}
 
 
-def birds(im, p, art):
-    for i, (x, y, off) in enumerate(PLAN[art]['birds']):
-        way = 76
-        a = (x + 12 - round(way * p / BEATS)) % way - 12
-        rows = BIRD[(p + off) // 2 % 2]
-        for j, row in enumerate(rows):
-            for q, ch in enumerate(row):
-                if ch == 'k' and 0 <= a + q < N:
-                    im[y + j, a + q] = rgb('#3A2444')
+def hawk(im, p, art):
+    """The hawk on the nearest post: it looks round, opens its wings, glides low over the wheat and out to the right, comes back and lands."""
+    at = FLIGHT.get(p, ('rest', 0, 0, 0))
+    if at is None:
+        return
+    kind, right, dx, dy = at
+    rows = HAWK[kind]
+    x, y = PLAN[art]['hawk']
+    for j, row in enumerate(rows):
+        for q, ch in enumerate(row):
+            a = x + dx + (2 - q if right else q - 3)
+            b = y + dy + j - (len(rows) - 2)
+            if ch != '.' and 0 <= a < N and 0 <= b < N:
+                im[b, a] = rgb(HAWK_INK[ch])
 
 
 _STILL = {}
@@ -417,7 +448,7 @@ def frame_at(p, art):
     lit = colours('ok_supercell_glow', np.clip(1.5 + 0.25 * A.step + 7.0 * a, 0, 9.9))
     k = np.clip(a * 1.5, 0, 1)[..., None]
     im = im * (1 - k) + lit * k
-    birds(im, p, art)
+    hawk(im, p, art)
     return im
 
 
