@@ -1,8 +1,8 @@
 """mint-julep: Mint Julep, in the Kentucky series.
 
 The picture. Late afternoon on a farmhouse porch. On the broad white rail, near and large, stands a frosted silver cup: a
-straight-sided beaker with a beaded band at rim and foot. A mound of crushed ice stands over its rim, a sprig of mint leans
-out of it to the left and a short silver straw to the right. Frost covers the middle of the cup; the bare silver at rim and foot, and
+straight-sided beaker with a beaded band at rim and foot. Crushed ice fills it from side to side just above the rim, a sprig of mint stands
+in the ice at the left and a short silver straw to the right. Frost covers the middle of the cup; the bare silver at rim and foot, and
 along the track of one old drop, mirrors the green lawn and the warm rail. Beyond the rail, on the porch floor, stand two empty
 rocking chairs, and behind them a green lawn with a dark plank fence and one great tree.
 
@@ -303,32 +303,32 @@ CHAIR = {
             '.......HdHdH',
             '.......HdHdH',
             '.......HdHdH',
-            'HHHH..HdHdH.',
-            'w..HHHHdHdH.',
-            'w....wHHHHH.',
+            'HHHHHHHHdHdH',
+            'w....w.HdHdH',
+            'w....w.HHHHH',
             'HHHHHw...dw.',
-            'ddddHHHHHHw.',
-            '.w..dddddd..',
+            'dddddHHHHHw.',
+            '.w.d.ddddd..',
             '.w.d....w.d.',
             '.w.d....w.d.',
             'ww.d....w.d.',
-            '.www....w.dw',
-            '...wwwwwwww.'],
+            '.ww.....w.d.',
+            '...wwwwwwwww'],
         -1: ['.....HHHHH..',
             '.....HdHdH..',
             '.....HdHdH..',
             '.....HdHdH..',
-            '......HdHdH.',
-            '...HHHHdHdH.',
-            'HHH..wHHHHH.',
-            'w....w...dw.',
-            'w.HHHHHHHHw.',
-            'HHHddddddd..',
-            'dd.d....w.d.',
+            '.....HdHdH..',
+            '.....HdHdH..',
+            'HHHHHHHHHH..',
+            'w...w....dw.',
+            'w....HHHHHw.',
+            'HHHHHddddd..',
+            'dddd....w.d.',
             '.w.d....w.d.',
             '.w.d....w.dw',
-            '.w......w.w.',
-            'wwwwwwwwww..'],
+            '.w.d....w.w.',
+            'wwwwwwwww...'],
     },
     False: {
         0: ['......HHHH..',
@@ -345,28 +345,28 @@ CHAIR = {
             '.wwwwwwwwww.'],
         1: ['.......HHHH.',
             '.......HdHd.',
-            '......HdHd..',
-            '.HH...HdHd..',
-            '.w.HHHHdHd..',
-            '.w...wHHHH..',
-            'HHHHHHHHHH..',
-            'ddd.dddddd..',
+            '.......HdHd.',
+            '.HHHHHHHdHd.',
+            '.w...w.HdHd.',
+            'HHHHHw.HHHH.',
+            'dddddHHHHH..',
+            '.w.d.dddd...',
             '.w.d....wd..',
             'ww.d....wd..',
-            '.ww.....w.w.',
-            '...wwwwwww..'],
+            '.ww.....wd..',
+            '...wwwwwwwww'],
         -1: ['.....HHHH...',
             '.....HdHd...',
-            '......HdHd..',
-            '......HdHd..',
-            '...HHHHdHd..',
-            '.HH..wHHHH..',
-            '.w.HHHHHHH..',
-            'HHHdddddd...',
-            'dd.d....wd..',
+            '.....HdHd...',
+            '.....HdHd...',
+            '.....HdHd...',
+            '.HHHHHHHH...',
+            '.w...HHHHH..',
+            'HHHHHdddd...',
+            'dddd....wd..',
             '.w.d....wd.w',
-            '.w......w.w.',
-            'wwwwwwwwww..'],
+            '.w.d....w.w.',
+            'wwwwwwwww...'],
     },
 }
 
@@ -481,44 +481,35 @@ def bead(T, x, y, size):
 
 # ---- ice, straw and mint
 
-# The crushed ice by hand, its last row just above the front of the rim: k, m hollows, n, p, q facets, w white, g a gold glint;
+# The crushed ice by hand, two staggered ranks of blocks, its last row just above the front of the rim: k, m hollows, n, p, q facets, w white, g a gold glint;
 # 1, 2 and 3 are the pieces that glint, one after another.
 ICE = {
-    True: ['........wwwwp......',
-           '.....wwwqwwwpwww...',
-           '....wwwpnnnmmqwwp..',
-           '....q22pnn1mmqqppm.',
-           '....q22mwww1mqqpmww',
-           '...wpmmwwwwp1mmm33p',
-           '.qqppmnqqqpp1wgp33m',
-           'knnppmknnnpmkqqpnmk',
-           'kkmnmkkmnnmkkmnmmkk'],
-    False: ['.....wwwwp.....',
-            '...wwqwwwpww...',
-            '..wwwpnnmmwwp..',
-            '..q22pn11mqqpm.',
-            '...q2mww1mqpmww',
-            '..ppmwwwwpmm33p',
-            'nqppmqqqppkgp3m',
-            'kmnmkkmnnmkkmmk'],
+    True: ['..qqqq....wwwwn....',
+           '..pppnkmqqpp1nkqqq.',
+           'qqqnpnkqqqqk1nkppnk',
+           'pp2nkwwwwnkqqqqnkqq',
+           'p22nkpppnnkpp33nkpn',
+           'ppnmkppnnmkpgpnmkpm'],
+    False: ['..qqq..wwwn....',
+            '..ppnkqp11nkqq.',
+            'qqnkwwwnkqqqnkq',
+            'p2nkppnnkp33nkp'],
 }
-FACET = dict(k=0.8, m=2.4, n=4.0, p=5.4, q=7.2, w=9.6)
+FACET = dict(k=0.6, m=1.4, n=2.8, p=5.2, q=7.6, w=10.0)
 GLINTS = {'1': 1, '2': 11, '3': 22}   # piece: the pose its glint begins
 
 
-def ice(T, C, p, art):
-    """The mound of crushed ice, standing inside the rim."""
+def ice(T, C, p, art, near=False):
+    """The crushed ice, filling the cup from side to side; near: only the pieces in front of the sprig's foot."""
     cx, top = C['cx'], C['top']
     u = (XX - cx) / (C['rim'] + 2)
     bend = np.sqrt(np.clip(1 - u ** 2, 0, 1)) * C['bow']
     front = np.round(top - C['bow'] + bend)                  # the first row of the rim's near side
-    inside = (np.abs(XX - cx) <= C['rim']) & (YY < front) & (YY >= np.round(top - C['bow'] - 0.6 * bend))
-    T.put(inside, 'ky_julep_silver', 1.4)
     rows = ICE[art]
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             x, y = cx - len(row) // 2 + i, top - len(rows) + j
-            if ch == '.' or y >= front[y, x]:
+            if ch == '.' or y >= front[y, x] or (near and j < len(rows) // 2):
                 continue
             if ch == 'g':
                 T.dot(x, y, 'ky_julep_warm', 8.0)
@@ -576,8 +567,54 @@ def leaf(L, base, angle, long, wide, bend=0.0, light=0.0, seed=0):
     L.put(body, 'ky_leaf', whole(np.where(rim & (mean < 6.5), 1.6, mean), 1))
 
 
+# The face's smaller sprig by hand, still and in the breeze: R rib, L lit half, l and d shaded, k the dark between leaves and the
+# stem. Only its lowest pair of leaves moves, for the rest stands beside the date.
+SPRIG = {
+    False: ['......L.......',
+            '.....lLL......',
+            '....dlRLL.....',
+            '....dlRLL.....',
+            '....ddRLLk....',
+            '.ll.kdRLkLLLL.',
+            'lRLLkkdkLLRRLl',
+            'dlRRLkkLRRLlld',
+            '.dllRRkRLlldd.',
+            '..dddllkdddd..',
+            '..LLkddkk.....',
+            '.LRRLLkkLLLL..',
+            '.dllRlkdRRlll.',
+            '...lllkkdddd..',
+            '......k.......',
+            '......k.......',
+            '......k.......',
+            '......k.......'],
+    True: ['......L.......',
+           '.....lLL......',
+           '....dlRLL.....',
+           '....dlRLL.....',
+           '....ddRLLk....',
+           '.ll.kdRLkLLLL.',
+           'lRLLkkdkLLRRLl',
+           'dlRRLkkLRRLlld',
+           '.dllRRkRLlldd.',
+           '..dddllkdLLl..',
+           '.LL.kddkLRRll.',
+           'LRRLLkkRRlldd.',
+           'dlllRRkdddd...',
+           '..ddddkk......',
+           '......k.......',
+           '......k.......',
+           '......k.......',
+           '......k.......'],
+}
+LEAF = dict(R=8.6, L=7.2, l=5.6, d=3.2, k=1.4)
+
+
 def mint(T, M, sway):
     """The sprig: a curved stem with its leaves in pairs, the farther ones first; sway: 0 still, 1 the breeze at its height."""
+    if 'sprite' in M:
+        T.sprite(SPRIG[sway >= 1], *M['sprite'], {ch: ('ky_leaf', s) for ch, s in LEAF.items()})
+        return
     x0, y0 = M['root']
     U = Tones()
     for v in np.linspace(0, 0.95, 40):
@@ -609,10 +646,10 @@ PLAN = {
         chairs=[(47, 46, -0.7, False), (34, 47, 0.0, True)],
         cup=dict(cx=21, top=31, foot=56, rim=10, base=8, bow=2.4, band=3, frost=(7, 20), old=(26, 11), run=(20, 7, 21)),
         straw=((27, 29), (31, 15)),
-        mint=dict(root=(14, 28), tip=(-4, -13), push=-1.0, turn=-7, leaves=[
-            (0.02, (0, 1), 190, 11, 7.5, -0.6, -1.2), (0.16, (0, 0), 30, 7, 5, 0.4, -1.0),
-            (0.50, (0, 0), 156, 11.5, 8, -0.6, 0.0), (0.55, (0, 0), 34, 11, 8, 0.6, 0.4),
-            (0.90, (0, 1), 102, 10, 7, 0, 0.8)])),
+        mint=dict(root=(17, 29), tip=(-2, -16), push=-1.0, turn=-7, leaves=[
+            (0.34, (0, 0), 168, 9, 6.5, -0.5, -0.8), (0.38, (0, 0), 24, 8.5, 6, 0.6, -0.8),
+            (0.66, (0, 0), 150, 10, 7.5, -0.5, 0.0), (0.70, (0, 0), 36, 10, 7.5, 0.6, 0.4),
+            (0.94, (0, 1), 100, 9.5, 6.5, 0, 0.8)])),
     False: dict(
         sky=[(0, 0.0), (10, 0.6), (20, 2.8), (32, 7.2)], warm=(50, 29, 22, 1.0),
         ridges=[([(0, 27.8), (30, 28.8), (64, 27.8)], 4.6, 0.0, 30)],
@@ -624,10 +661,7 @@ PLAN = {
         chairs=[(47, 49, -0.6, False), (36, 50, 0.0, True)],
         cup=dict(cx=16, top=40, foot=59, rim=8, base=6.4, bow=2.0, band=3, frost=(6, 14), old=(20, 8), run=(15, 6, 15)),
         straw=((21, 39), (24, 30)),
-        mint=dict(root=(10, 38), tip=(-3, -10), push=-0.7, turn=-6, leaves=[
-            (0.02, (0, 1), 190, 8.5, 6, -0.6, -1.2), (0.16, (0, 0), 30, 5.4, 4, 0.4, -1.0),
-            (0.50, (0, 0), 156, 8.8, 6.2, -0.6, 0.0), (0.55, (0, 0), 34, 8.2, 6.2, 0.6, 0.4),
-            (0.90, (0, 1), 104, 8, 5.6, 0, 0.8)])),
+        mint=dict(sprite=(6, 39))),
 }
 
 BREEZE = {14: 0.5, 15: 1, 16: 1, 17: 1, 18: 0.5, 19: 0, 20: 0.5, 21: 0.5, 22: 0}
@@ -680,6 +714,7 @@ def frame_at(p, art):
     straw(T, P['straw'])
     ice(T, P['cup'], p, art)
     mint(T, P['mint'], BREEZE.get(p, 0))
+    ice(T, P['cup'], p, art, near=True)
     im = np.zeros((N, N, 3))
     T.lay(im)
     return im
