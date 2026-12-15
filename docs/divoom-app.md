@@ -364,7 +364,9 @@ that `FileId` as `HeadId`.
 The app's comment box calls `ReportCommentV2` ("report" here means submit;
 `CloudDetailsInputBoxDialog`). A reply to a comment sends that comment's id
 with `AckUserId` 0; a reply to a reply sends the thread's first comment id
-with the replier's user id (`CloudDetailsCommentFragment`).
+with the replier's user id (`CloudDetailsCommentFragment`). Divoom keeps a
+comment's first 128 characters (UTF-16 units, so most emoji count as 2) and
+drops the rest, with no error; `reply` refuses a longer one.
 
 Numbers come as numbers in one answer and strings in another: `AckUserId`
 is a string in a thread and a number in the inbox, and `Date` and
