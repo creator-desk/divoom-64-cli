@@ -110,6 +110,8 @@ COLLECTIONS = [
      "Washington in spring: tulip fields, snowy volcanoes, ferries and mossy forest between the Pacific and the dry east."),
     ("virginia", "Virginia",
      "Virginia in April: bluebells and redbuds, the misty Blue Ridge, rocky rivers and the Chesapeake from dawn to lamplight."),
+    ("tennessee", "Tennessee",
+     "Tennessee in April: Smoky Mountain flowers and creeks, a cave lake, old cypress stumps, neon streets and the Mississippi."),
 ]
 
 MEMBERS = {
@@ -232,6 +234,9 @@ MEMBERS = {
     "virginia": ["great-dismal-swamp", "virginia-bluebells", "norfolk-tugs", "skyline-drive", "tangier-island",
                  "great-falls-potomac", "virginia-vineyard", "mabry-mill", "alexandria-dusk", "richmond-rapids",
                  "chesapeake-oyster-boat", "chincoteague-ponies", "old-rag-summit", "cape-henry-lighthouse"],
+    "tennessee": ["memphis-bridge", "fall-creek-falls", "quilt-porch", "hot-chicken", "chattanooga-incline",
+                  "walking-horses", "roan-mountain-balds", "reelfoot-lake", "smokies-wildflowers", "cades-cove",
+                  "roaring-fork", "underground-lake", "nashville-neon", "recording-studio"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
