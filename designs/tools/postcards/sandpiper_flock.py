@@ -2,18 +2,18 @@
 
 The picture. A clear, silver-gold late afternoon in early May at low tide. Wide wet mudflats run out to the sea, with winding
 channels and shallow pools that hold the colours of the sky. Far off lies a long low shore, and behind it the blue coast mountains
-with snow on their tops. Over it all wheels one enormous flock, a single broad ribbon of birds, packed in its middle and breaking
-up into separate birds at its edges. Where the birds tilt their white undersides to us the flock shines silver; elsewhere we see
-their brown backs. A few sandpipers feed on the mud close by, and show what the birds in the flock are.
+with snow on their tops. Over it all wheels one enormous flock: a long, thin, bending ribbon of separate birds with sky between them all
+the way through. Where the birds tilt their white undersides to us the flock glitters silver; elsewhere we see their warm brown
+backs. A few birds fly clear of it. Some sandpipers feed on the mud close by, and show what the birds in the flock are.
 
-The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the flock is stretched out, silver in its
-middle. It flies on to the right, folds over on itself, comes back below its own tail, and swings up and round again into the shape of
-frame 0. The silver runs through it once from its head to its tail. The tide's thin pale edge creeps a few rows over the flats and
-draws back. The near birds peck, run three steps and stop.
+The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the flock lies across the sky in one long S,
+silver in its middle. It streams on to the right while the ribbon slowly bends, swings and bends back into the shape of frame 0.
+A slanting band of silver runs through it once from its tail to its head. The tide's thin pale edge creeps a few rows over the
+flats and draws back. The near birds peck, run three steps and stop.
 
-How the flock is drawn. Every bird follows one closed path, each at its own distance behind the leaders and to one side of them
-(`Flock`). The packed part is a smooth field of how many birds cover each pixel, cut into flat tones; only the birds that fly
-loose round it are drawn one by one, 1 or 2 px long, along their own steady paths. Nothing inside the flock is noise.
+How the flock is drawn. Every bird is a mark of 2 or 3 px along the line of flight, on a loose lattice laid along a hand-drawn
+middle line (`Flock`). Nothing is filled in under them: the flock is dense only because its birds are close. Most backs are a
+fixed small step of lightness darker than the sky in their row, so a moving bird never counts as a flash.
 
 The face. The same view drawn lower: the clock and the date sit on open sky, the flock flies below them and climbs only at the
 right edge, and nothing at x 10-54 above row 28 changes.
@@ -46,8 +46,10 @@ pk.register_ramps({
     'bc_flats_mount': pk.make_ramp(['#34527E', '#5274A0', '#7C9ABE', '#A4BAD0', '#CAD4D8', '#EADFCE']),
     # snow on them: blue shade to warm white
     'bc_flats_snow': pk.make_ramp(['#7C98C0', '#A2B8D4', '#C8D4E2', '#E8E8E8', '#FAF2E4', '#FFFCF0']),
-    # the flock: brown backs in violet shade (0-3), birds side on (4-6), white undersides (7-10)
-    'bc_flats_bird': pk.make_ramp(['#382C50', '#544264', '#7A6A86', '#B0AABC', '#E2E4EA', '#FFFFFC']),
+    # the flock: warm grey-brown backs, dark to pale
+    'bc_flats_back': pk.make_ramp(['#3C2C28', '#5E4A40', '#82695A', '#A68C7A', '#CDB8A4', '#EADCCA']),
+    # and white undersides: silver (8) to white (10)
+    'bc_flats_bird': pk.make_ramp(['#6E7480', '#8E96A2', '#AEB6C2', '#CCD4DC', '#E8EEF2', '#FFFFFC']),
 })
 
 
@@ -201,140 +203,139 @@ def tide(im, P, p):
 
 # ---- the flock
 
+def lightness(c):
+    """CIE L* of a colour, 0..100."""
+    c = np.asarray(c, float) / 255
+    y = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4) @ np.array([0.2126, 0.7152, 0.0722])
+    return 116 * np.where(y > 216 / 24389, np.cbrt(y), (24389 / 27 * y + 16) / 116) - 16
+
+
+# a bird by the way it flies to the right: its pixels from its head, for a path that is level, climbs or falls
+LEVEL, UP, DOWN = [(0, 0), (-1, 0)], [(0, 0), (-1, 1)], [(0, 0), (-1, -1)]
+CHEVRON = [(0, 0), (-1, -1), (-1, 1)]
+# the birds clear of the ribbon, seen a little from the side: wings up in a shallow V, one wing often the longer
+LOOSE = [[(0, 0), (-1, -1), (1, -1)], [(0, 0), (-1, 0), (-2, -1), (1, -1)], [(0, 0), (-1, -1), (1, 0), (2, -1)]]
+
+
 class Flock:
-    """One flock on a closed path. P['path']: points (x, row, half width of the flock there), laid by hand; P['long']: the flock's
-    length as a share of the path; P['start']: where its leaders are at pose 0; P['silver']: where in the flock, from head (0) to
-    tail (1), the shining band is at pose 0. The leaders go once round the path in a loop, and so does everyone behind."""
+    """One flock: a long ribbon of separate birds, with sky between them everywhere. P['keys']: the ribbon's middle line from tail to
+    head, by hand, at evenly spaced moments of the loop; P['long'] and P['wide']: its length and its greatest width, in pixels.
+    The birds keep a loose lattice, P['gap'] apart along the line and P['lane'] across it, and all fly one pixel forward a pose;
+    in a loop each comes to the place of the one `LAP` ahead of it."""
 
-    def __init__(self, P, count=2400, drawn=400, seed=4):
+    def __init__(self, P):
         self.P = P
-        self.path = smooth_path(P['path'], 2000, closed=True)[:-1]
-        g = np.roll(self.path[:, :2], -8, 0) - np.roll(self.path[:, :2], 8, 0)
-        g /= np.hypot(*g.T)[:, None]
-        self.side = np.stack([-g[:, 1], g[:, 0]], axis=1)
-        self.ahead = g
-        # every bird has a place of its own: u, behind the leaders; v, to the side. They gather in long strands, thick in the middle
-        rnd = np.random.RandomState(seed)
-        u, v = rnd.uniform(0, 1, 20 * count), np.clip(rnd.normal(0, 0.60, 20 * count), -1.9, 1.9)
-        strand = vn(u * 7.0, v * 3.2, 1.0, seed) * (0.5 + 0.5 * vn(u * 16, v * 4, 1.0, seed + 1))
-        # as many as there is room for, and fewer toward both ends, so that head and tail fray out instead of ending in a point
-        keep = rnd.rand(len(u)) < 1.5 * strand * self.profile(u) * np.clip(np.minimum(u / 0.10, (1 - u) / 0.16), 0.15, 1)
-        self.u, self.v = u[keep][:count], v[keep][:count]
-        # the birds drawn one by one: some of these inside the flock, more at its edges, and a few stragglers
-        order = np.argsort(-np.abs(self.v[:count]) + 0.9 * rnd.rand(len(self.v)))
-        edge = order[:int(drawn * 0.6)]
-        inner = order[len(order) // 3:][::7][:drawn - len(edge)]
-        pick = np.concatenate([inner, edge])
-        self.lu, self.lv, self.inner = self.u[pick], self.v[pick], np.arange(len(pick)) < len(inner)
-        self.turn, self.pick = rnd.rand(len(pick)), pick
-        self.low = P['ceiling'][0] + P['ceiling'][1] * rnd.rand(len(self.u))
-        self.unit = None
+        self.lap = int(round(BEATS / P['gap']))          # places a bird gains in a loop
+        self.gap = BEATS / self.lap
 
-    def profile(self, u):
-        """How wide the flock is from its head (0) to its tail (1): a broad shoulder, then a long taper."""
-        return np.interp(u, *zip(*self.P['shape']))
-
-    def at(self, u, v, p):
-        s = (self.P['start'] + p / BEATS - u * self.P['long']) % 1.0
-        i = np.round(s * len(self.path)).astype(int) % len(self.path)
-        q = self.path[i]
-        w = q[:, 2] * self.profile(u)
-        return q[:, 0] + self.side[i, 0] * v * w, q[:, 1] + self.side[i, 1] * v * w, self.ahead[i]
-
-    def shine(self, u, v, p):
-        """How far the birds there turn their undersides to us, 0..1: one band, slanting across the flock, that runs from head to
-        tail once a loop."""
-        lap = 1.9
-        c = (self.P['silver'] + lap * p / BEATS - (u + 0.10 * v) + lap / 2) % lap - lap / 2
-        return ease((0.205 - np.abs(c)) / 0.14)
+    def line(self, p):
+        """The middle line at pose p, a point every quarter pixel, counted from its middle."""
+        keys = np.array(self.P['keys'], float)
+        n = len(keys)
+        t = p / BEATS * n
+        i, u = int(t) % n, ease(t - int(t))
+        pts = keys[i] * (1 - u) + keys[(i + 1) % n] * u
+        q = smooth_path([tuple(v) for v in pts], 600)
+        length = np.hypot(*np.diff(q, axis=0).T).sum()
+        return smooth_path([tuple(v) for v in pts], int(length * 4)), length
 
     def lay(self, im, p, free):
         P = self.P
-        x, y, _ = self.at(self.u, self.v, p)
-        light = self.shine(self.u, self.v, p)
-        here = (y > self.low) | (x > 56) | (x < 8)      # on the face they thin out under the date, at no even line
-        cover, glow = np.zeros((N, N)), np.zeros((N, N))
-        for dy in range(-2, 3):
-            for dx in range(-2, 3):
-                ix, iy = np.round(x).astype(int) + dx, np.round(y).astype(int) + dy
-                w = np.exp(-((ix - x) ** 2 + (iy - y) ** 2) / (2 * 0.72 ** 2))
-                ok = here & (ix >= 0) & (ix < N) & (iy >= 0) & (iy < N)
-                np.add.at(cover, (iy[ok], ix[ok]), w[ok])
-                np.add.at(glow, (iy[ok], ix[ok]), (w * light)[ok])
-        glow = glow / np.maximum(cover, 1e-6)
-        if self.unit is None:
-            self.unit = np.percentile(cover[cover > 1], 75)
-        cover = cover / self.unit
-        # the silver part is cut finer, so that sky shows between the white birds and it never looks like a cloud
-        thin, dense = (cover > P['thin'] + 0.24 * glow) & free, (cover > P['thick']) & free
-        dark, pale = np.where(dense, 2.6, 4.4), np.where(dense, 10.0, 8.0)
-        lay(im, thin, 'bc_flats_bird', whole(dark + (pale - dark) * glow, 2))
-        # the birds drawn one by one, each a short mark along its own flight
-        a = 2 * math.pi * (p / BEATS + self.turn)
-        x, y, go = self.at(self.lu, self.lv + 0.06 * np.cos(a), p)
-        light = self.shine(self.lu, self.lv, p)
-        birds = thin.copy()
-        for i in range(len(x)):
-            if y[i] <= self.low[self.pick[i]] and 8 <= x[i] <= 56:
-                continue
-            for k in range(2):
-                q = int(round(x[i] - k * go[i, 0])), int(round(y[i] - k * go[i, 1]))
-                if not (0 <= q[0] < N and 0 <= q[1] < N and free[q[1], q[0]]):
+        q, length = self.line(p)
+        g = np.gradient(q, axis=0)
+        for _ in range(3):
+            g = (np.roll(g, 6, 0) + g + np.roll(g, -6, 0)) / 3 if len(g) > 40 else g
+        g /= np.maximum(1e-6, np.hypot(*g.T))[:, None]
+        half = P['long'] / 2
+        band = (P['silver'] + 1.45 * p / BEATS) % 1.45 - 0.2      # the silver's place, from tail (0) to head (1)
+        birds = []
+        lanes = int(P['wide'] / P['lane'] / 2) + 1
+        places = int(half / self.gap) + self.lap + 2
+        for j in range(-lanes, lanes + 1):
+            for i in range(-places, places):
+                h = [float(_hash(i % self.lap, j, n)) for n in (1, 2, 3, 4)]
+                s = (i + 0.5 * (j % 2) + 0.36 * (h[0] - 0.5)) * self.gap + p
+                v = (j + 0.36 * (h[1] - 0.5)) * P['lane']
+                u = s / P['long'] + 0.5
+                if not 0 < u < 1 or abs(v) > 0.5 * P['wide'] * float(np.interp(u, *zip(*P['shape']))):
                     continue
-                birds[q[1], q[0]] = True
-                if thin[q[1], q[0]]:
-                    if self.inner[i]:                    # over the flock: a darker back, or a wing's shade on the silver
-                        s = 1.0 + 6.2 * light[i] if dense[q[1], q[0]] else 3.0 + 7.0 * light[i]
-                        im[q[1], q[0]] = colours('bc_flats_bird', whole(np.array(s), 2))
+                birds.append((s, v, u, h[2], h[3], False))
+        for i, (u, v) in enumerate(P['loose']):
+            birds.append(((u - 0.5) * P['long'], v, u, 0.3, i % 3, True))
+        for s, v, u, tone, look, loose in birds:
+            k = int(round(4 * (s + length / 2)))
+            m = min(len(q) - 1, max(0, k))
+            x, y = q[m] + g[m] * (k - m) / 4 + np.array([-g[m, 1], g[m, 0]]) * v
+            x, y = int(round(x)), int(round(y))
+            # on a slope some birds are drawn slanted and some level: all slanted alike, they weave a checkerboard
+            way = 0 if abs(g[m, 1]) < 0.36 + 0.42 * tone else (1 if g[m, 1] < 0 else -1)
+            if loose:
+                shape = LOOSE[int(look)]
+            elif way == 0 and look > 1 - P['chevrons']:
+                shape = CHEVRON
+            else:
+                shape = {0: LEVEL, 1: UP, -1: DOWN}[way]
+            d = abs((u - 0.5) * P['long'] + 0.55 * v - (band - 0.5) * P['long'])     # pixels from the middle of the silver, on a slant
+            for dx, dy in shape:
+                a, b = x + dx, y + dy
+                if not (0 <= a < N and 0 <= b < N and free[b, a]):
+                    continue
+                if d < P['band']:
+                    im[b, a] = colours('bc_flats_bird', np.array(9.8 if d < P['band'] - 1.5 else 8.0))
                 else:
-                    im[q[1], q[0]] = colours('bc_flats_bird', whole(np.array(4.4 + 4.0 * light[i]), 2))
-        # a gap shaped like a small plus gets one more bird in its middle
-        shift = [np.roll(birds, (a, b), (0, 1)) for a in (-1, 1) for b in (-1, 1)]
-        beside = [np.roll(birds, d, axis) for d in (-1, 1) for axis in (0, 1)]
-        lay(im, (np.sum(shift, axis=0) >= 3) & ~np.any(beside, axis=0) & ~birds & free, 'bc_flats_bird', 4.5 + 4.0 * whole(glow, 2))
+                    # a back: warm brown, always the same small distance darker than the sky behind it
+                    im[b, a] = self.back[b, 1 if loose or tone < P['deep'] else 0]
+        return birds
+
+    def tones(self, ground):
+        """The two browns for each row: `soft` and `strong` steps of L* darker than the sky there."""
+        self.sky = ground[:, 2]
+        ramp = colours('bc_flats_back', np.linspace(0, 10, 401))
+        light = lightness(ramp)
+        self.back = np.array([[ramp[np.argmin(np.abs(light - (lightness(c) - d)))] for d in (self.P['soft'], self.P['strong'])]
+                              for c in self.sky])
 
 
 # ---- the sandpipers on the mud, drawn by hand, facing left
 
 # k crown and back, K darker wing, e eye, w white face and breast, W its shade, b bill, l legs, q the far leg
 BIG = {
-    'stand': ['...kkk....',
-              '.bbwekk...',
-              'b..wwkkkk.',
-              '...wwKkKkk',
-              '....wwwKK.',
-              '.....wWW..',
-              '.....l.q..',
-              '.....l.q..'],
-    'peck': ['......kkk.',
-             '....kkKkKk',
-             '..kkwKkKK.',
-             '.wekwwwW..',
-             '.ww...l.q.',
-             '.b....l.q.',
-             'b.....l.q.'],
-    'run': ['...kkk....',
-            '.bbwekk...',
-            'b..wwkkkk.',
-            '...wwKkKkk',
-            '....wwwKK.',
-            '.....wWW..',
-            '....l..q..',
-            '...l....q.'],
-    'pass': ['...kkk....',
-             '.bbwekk...',
-             'b..wwkkkk.',
-             '...wwKkKkk',
-             '....wwwKK.',
-             '.....wWW..',
-             '.....lq...',
-             '.....q.l..'],
+    'stand': ['...kkk......',
+              '..kkekk.....',
+              '.bbwwwkkk...',
+              'b...wwkkKkk.',
+              '....wwwKkKKk',
+              '.....wwwwW..',
+              '......l.q...',
+              '......l.q...'],
+    'peck': ['.......kkk..',
+             '.....kkKkKkk',
+             '..kkkkkKkKK.',
+             '.kkekwwwwW..',
+             '.kwwww.l.q..',
+             '..bw...l.q..',
+             '..b....l.q..',
+             '.b..........'],
+    'run': ['...kkk......',
+            '..kkekk.....',
+            '.bbwwwkkk...',
+            'b...wwkkKkk.',
+            '....wwwKkKKk',
+            '.....wwwwW..',
+            '.....l..q...',
+            '....l....q..'],
+    'pass': ['...kkk......',
+             '..kkekk.....',
+             '.bbwwwkkk...',
+             'b...wwkkKkk.',
+             '....wwwKkKKk',
+             '.....wwwwW..',
+             '......lq....',
+             '......q.l...'],
 }
 SMALL = {
-    'stand': ['..kk...', 'bbekk..', '..wkKkk', '..wwKK.', '...l.q.', '...l.q.'],
-    'peck': ['...kkk.', '..kkKkk', '.ekwwW.', '.w.l.q.', 'b..l.q.'],
-    'run': ['..kk...', 'bbekk..', '..wkKkk', '..wwKK.', '..l..q.', '.l...q.'],
-    'pass': ['..kk...', 'bbekk..', '..wkKkk', '..wwKK.', '...lq..', '...q.l.'],
+    'stand': ['..kk....', '.kekk...', 'bbwwkKk.', '...wwKKk', '...l.q..', '...l.q..'],
+    'peck': ['...kkk..', '.kkkKkk.', 'kekwwW..', '.ww.l.q.', 'b...l.q.'],
 }
 INK = dict(k='#92644C', K='#5A3C44', e='#1C1428', w='#FFF8EC', W='#C8BCC4', b='#241A2C', l='#241A2C', q='#584858')
 
@@ -356,13 +357,13 @@ def wader(im, rows, x, foot, flip, wet):
 
 # each bird's story: (from this pose on, its pose, pixels from its place, facing right)
 STORIES = [
-    [(0, 'stand', 0, 0), (3, 'peck', 0, 0), (5, 'stand', 0, 0), (7, 'peck', 0, 0), (10, 'stand', 0, 0), (18, 'peck', 0, 0), (20, 'stand', 0, 0),
-     (22, 'peck', 0, 0), (25, 'stand', 0, 0)],
+    [(0, 'stand', 0, 0), (1, 'peck', 0, 0), (3, 'stand', 0, 0), (9, 'peck', 0, 0), (12, 'stand', 0, 0), (20, 'peck', 0, 0), (22, 'stand', 0, 0),
+     (24, 'peck', 0, 0), (27, 'stand', 0, 0)],
     [(0, 'peck', 0, 0), (2, 'stand', 0, 0), (4, 'run', -2, 0), (5, 'pass', -4, 0), (6, 'run', -6, 0), (7, 'stand', -7, 0), (9, 'peck', -7, 0),
      (12, 'stand', -7, 0), (14, 'stand', -7, 1), (15, 'run', -5, 1), (16, 'pass', -3, 1), (17, 'run', -1, 1), (18, 'stand', 0, 1), (21, 'stand', 0, 0),
      (30, 'peck', 0, 0)],
     [(0, 'stand', 0, 1), (12, 'peck', 0, 1), (15, 'stand', 0, 1), (27, 'peck', 0, 1), (29, 'stand', 0, 1)],
-    [(0, 'stand', 0, 0), (5, 'peck', 0, 0), (7, 'stand', 0, 0), (16, 'peck', 0, 0), (19, 'stand', 0, 0)],
+    [(0, 'stand', 0, 0), (8, 'peck', 0, 0), (10, 'stand', 0, 0), (21, 'peck', 0, 0), (24, 'stand', 0, 0)],
 ]
 
 PLAN = {
@@ -373,9 +374,11 @@ PLAN = {
         channels=[[(66, 41.6, 0.5), (52, 43, 0.6), (38, 45, 0.8), (27, 47.6, 1.0), (24, 50.6, 1.3), (31, 54, 1.8), (34, 58.4, 2.4), (25, 67, 3.6)],
                   [(25, 48.6, 0.8), (14, 47, 0.6), (6, 45, 0.5), (-4, 44.4, 0.5)]],
         pools=[(42, 12, 24), (43, 16, 21), (45, 56, 63), (48, 46, 58), (49, 50, 63), (50, 54, 61), (55, 0, 5), (56, 0, 8), (57, 0, 4), (62, 8, 14), (63, 5, 17)],
-        path=[(46, 8, 7.0), (55, 10, 6.2), (53.6, 15, 6.2), (41, 20, 7.0), (25, 24.4, 6.4), (11, 24.4, 5.6), (9.6, 20, 5.8), (25, 14.5, 7.4)],
-        shape=[(0, 0.40), (0.07, 0.72), (0.2, 0.94), (0.4, 0.76), (0.58, 0.80), (0.78, 0.54), (0.92, 0.36), (1, 0.28)],
-        thin=0.44, thick=1.04, ceiling=(-9, 0), long=0.45, start=0.055, silver=0.42,
+        keys=[[(3, 22), (14, 25), (26, 20.5), (37, 12.5), (48, 8), (60, 10)], [(4, 18), (15, 23), (27, 22), (39, 15.5), (50, 9), (61, 7)],
+              [(3, 14), (14, 19), (26, 22), (38, 19), (50, 12), (60, 6)], [(3, 18), (14, 21), (26, 20), (38, 15.5), (49, 11), (60, 9)]],
+        long=56, wide=9, gap=2.67, lane=1.75, shape=[(0, 0.15), (0.12, 0.45), (0.35, 0.95), (0.6, 1.0), (0.8, 0.7), (0.93, 0.35), (1, 0.15)],
+        silver=0.70, band=5.0, chevrons=0.25, soft=18.5, strong=26, deep=0.22,
+        loose=[(-0.04, -4), (0.05, -8.5), (0.20, -7), (0.27, -11), (0.47, -10), (0.62, -8.5), (0.70, 10), (0.81, 7), (0.93, 6), (1.05, -2)],
         birds=[('big', 10, 60, 0), ('big', 48, 61, 1), ('small', 39, 51, 2), ('small', 3, 51, 3)]),
     False: dict(
         hor=46, sky=[(0, 1.0), (12, 1.4), (28, 1.9), (36, 2.8), (41, 5.0), (46, 8.8)],
@@ -384,10 +387,11 @@ PLAN = {
         channels=[[(66, 50, 0.5), (52, 51, 0.6), (38, 52.4, 0.7), (28, 54, 0.8), (25, 56, 1.0), (31, 58.4, 1.3), (33, 61, 1.8), (26, 67, 2.6)],
                   [(26, 54.8, 0.7), (14, 53.6, 0.5), (4, 52, 0.5), (-4, 51.6, 0.5)]],
         pools=[(50, 12, 22), (54, 50, 60), (55, 54, 63), (59, 0, 5), (60, 0, 7)],
-        path=[(44, 35.8, 5.2), (53, 32.8, 4.6), (58.6, 27.4, 3.8), (60.6, 31, 4.0), (54, 36.6, 4.6), (41, 39, 5.0), (24, 40.2, 4.8), (10, 39.4, 4.2), (5, 36, 3.8),
-              (11, 34.6, 4.4), (26, 36.6, 5.4)],
-        shape=[(0, 0.40), (0.07, 0.72), (0.2, 0.94), (0.4, 0.76), (0.58, 0.80), (0.78, 0.54), (0.92, 0.36), (1, 0.28)],
-        thin=0.56, thick=1.25, ceiling=(29.2, 3.6), long=0.46, start=0.14, silver=0.50,
+        keys=[[(2, 35), (13, 38.4), (26, 37.6), (39, 34.4), (51, 34), (58.5, 28), (60, 17)], [(3, 38), (14, 38.6), (27, 35.4), (40, 34.2), (52, 36), (59, 29), (60.4, 19)],
+              [(3, 36), (14, 34.6), (27, 35), (40, 37.6), (52, 37), (59, 30), (60, 20)], [(2, 33.6), (13, 35), (26, 37.6), (39, 37.4), (51, 34.6), (58.6, 28), (60.4, 18)]],
+        long=62, wide=6.4, gap=2.67, lane=1.7, shape=[(0, 0.15), (0.12, 0.5), (0.35, 0.95), (0.6, 1.0), (0.8, 0.8), (0.93, 0.5), (1, 0.2)],
+        silver=0.70, band=5.0, chevrons=0.2, soft=18.5, strong=28, deep=0.45,
+        loose=[(-0.03, -2), (0.07, -6.4), (0.15, -4.8), (0.33, -5.2), (0.60, -5.6), (0.67, -4.6), (0.88, 5), (1.05, 1)],
         birds=[('big', 11, 62, 0), ('big', 50, 62, 1), ('small', 35, 57, 2), ('small', 1, 58, 3)]),
 }
 
@@ -404,7 +408,9 @@ def still(art):
         F.hor_row = P['hor']
         F.paint(im)
         shore(im, P['hor'], 6)
-        _STILL[art] = im, F, Flock(P)
+        flock = Flock(P)
+        flock.tones(im)
+        _STILL[art] = im, F, flock
     return _STILL[art]
 
 
