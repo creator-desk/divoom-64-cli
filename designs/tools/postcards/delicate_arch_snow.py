@@ -1,20 +1,22 @@
 """delicate-arch-snow: Delicate Arch, the opener of the Utah series.
 
 The picture. Late afternoon in winter, from the near side of the slickrock bowl. One freestanding arch of red-orange
-sandstone stands huge on the bowl's rim: a lopsided horseshoe with a thick, knobbly top, a stout left leg and a right
-leg pinched to a narrow waist part-way up. The sun is low on the right, so every edge that faces it is gold and the
-left sides turn to violet. Its beds run level across it, harder ones jutting a little. Snow lies in broken runs along
-its top and on its ledges, and in patches on the salmon slickrock, warm white in the sun and blue in the shade. Under
-a deep blue sky the snowy La Sal Mountains stand beside the arch and framed in its opening, behind a low line of red
-mesas, and one snow-capped juniper holds the near corner.
+sandstone stands huge on the bowl's rim. Its left leg is slim: a bulging foot, a narrow waist a little under half-way
+up, then the shoulder. Its right leg is broad, slopes outward all the way down and ends in a wide stepped base. A flat
+slab lies across the top like a cap and overhangs at the right, and the opening is a leaning, pointed oval. The sun is
+low on the right, so every edge that faces it is gold and the left sides turn to violet. Level beds and a few dark
+joints cross the rock. Snow lies in broken runs on the slab, on the ledges and on the stepped base, and in drifts on the
+salmon slickrock, warm white in the sun and blue in the shade. Under a deep blue sky the snowy La Sal Mountains stand
+beside the arch and framed in its opening, behind a low line of red mesas, and one snow-capped juniper holds the near
+corner.
 
-Something alive. A raven comes over the mountains from the left, goes behind the stout leg, appears in the opening,
-and leaves in front of the narrow leg, nearer and larger: it has flown through. While it is away, warmer light climbs
-the arch and eases, spindrift streams off the highest summit, and a pinch of snow slides from a ledge of the left leg
-and later gathers again.
+Something alive. A raven comes over the mountains from the left, goes behind the slim leg, appears in the opening, and
+leaves in front of the broad leg, nearer and larger: it has flown through. While it is away, warmer light climbs the
+arch and eases, spindrift streams off the summit in the opening, and a pinch of snow slides from a ledge of the broad
+leg down to its base and later gathers again.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
-change and the third holds, so there are 32 poses. Frame 0: the raven in the opening, against the snow.
+change and the third holds, so there are 32 poses. Frame 0: the raven in the opening, against the sky.
 
 The face. The arch is drawn again for the lower half, whole, its top at row 28, and the clock and the date sit on
 still sky. The art version fills the panel with it.
@@ -127,8 +129,8 @@ def sky_stops(art):
 
 # ---- the La Sal Mountains and the red mesas before them
 
-SUMMITS = {True: [(-3, 35), (5, 31.5), (11, 35), (20, 33), (29, 28.5), (36, 32.5), (44, 33), (52, 32.5), (58, 29.5), (66, 34)],
-           False: [(-2, 43), (6, 39.5), (13, 43), (22, 45), (31, 43.5), (37, 45.5), (48, 43.5), (56, 38.5), (63, 42)]}
+SUMMITS = {True: [(-3, 35), (5, 31.5), (11, 35), (20, 35), (30, 31), (37, 35), (44, 33), (52, 32.5), (58, 29.5), (66, 34)],
+           False: [(-2, 43), (6, 39.5), (13, 43), (22, 46), (30, 45), (37, 46.5), (48, 43.5), (56, 38.5), (63, 42)]}
 MOUNT_FOOT = {True: 44, False: 51}
 
 
@@ -178,22 +180,31 @@ def mesas(im, art):
 
 # ---- the arch
 
-# its outline, clockwise from the foot of the left leg: outer edge up and over, then the opening back down
-OUTER = {True: [(6.8, 54), (8.6, 50.5), (11.4, 48), (10.2, 44.5), (10.6, 40), (12.8, 36.5), (13.4, 33), (11.2, 29.5),
-                (11.0, 25), (12.8, 21), (12.4, 17.4), (15.2, 12.6), (17.2, 9.4), (20.6, 7.0), (24, 6.8), (27.4, 3.4),
-                (33, 2.6), (37.6, 4.4), (41, 3.6), (45.6, 5.4), (48.4, 9.2), (51.8, 12.4), (52.6, 17.0), (53.4, 21.0),
-                (52.6, 25.4), (51.8, 29), (50.0, 32.6), (48.0, 35.6), (47.2, 38.6), (49.8, 42), (50.2, 46), (53.2, 49.5),
-                (55, 55)],
-         False: [(13.8, 60), (15, 57.4), (17.2, 55.6), (16.4, 52.6), (17.0, 49.4), (18.4, 47), (17.0, 43.6), (17.2, 40.4),
-                 (18.4, 37.6), (18.6, 34.6), (21.4, 31.4), (24.6, 30.4), (27, 28.4), (31, 28.0), (34.4, 29.2),
-                 (37, 28.4), (40.6, 29.4), (43, 32), (45, 34.6), (45.6, 38), (45.4, 41), (44.6, 44.4), (43.0, 47.2),
-                 (42.6, 49.4), (44.2, 52), (44.6, 55), (46.6, 58), (47.5, 60)]}
-INNER = {True: [(42.2, 55), (43.0, 50), (43.8, 46), (42.8, 42), (43.4, 38.5), (42.6, 35), (40.8, 31.5), (41.8, 27),
-                (40.4, 22.4), (37.0, 18.6), (33.6, 17.0), (29, 17.6), (25.4, 20.6), (23.0, 24), (23.8, 28.6), (25.2, 32),
-                (23.2, 36), (23.0, 40), (25.4, 44.6), (25.6, 49), (28, 55)],
-         False: [(38.4, 60), (39, 56), (39.4, 53), (38.8, 50), (39.0, 47.6), (37.8, 45), (38.2, 42), (36.8, 39.6),
-                 (34, 38.0), (30.6, 37.4), (27.4, 38.8), (25.4, 41.6), (25.8, 45), (26.6, 47.4), (25.4, 50.4), (26.4, 54),
-                 (26.4, 57), (28, 60)]}
+# its outline, clockwise from the foot of the left leg: outer edge up and over, then the opening back down. The left leg
+# is slim, a bulging foot under a narrow waist; the right one is broad and slopes outward to a stepped base; a flat slab
+# lies on the shoulder between them and overhangs at the right.
+OUTER = {True: [(7.6, 48.6), (6.4, 45.4), (6.2, 41), (6.8, 37), (8.8, 33.4), (11, 30.4), (10.8, 27.4), (9.8, 24),
+                (11, 19.6), (13.4, 15), (16.8, 10.6), (19.6, 7.4), (19, 3.8), (19.8, 2.8), (27, 2), (35, 3.2),
+                (41.6, 4.4), (42.2, 5.2), (41.8, 8.2), (39.8, 9.2), (42.8, 13), (44.2, 17), (48.2, 19.4),
+                (50.8, 23.5), (51.6, 28), (53, 32.8), (55.4, 35), (56.4, 42), (56.4, 46), (59.6, 46.4),
+                (59.8, 49.6), (62.2, 50.2), (62.6, 55)],
+         False: [(14.1, 56.4), (13.3, 54.4), (13.2, 51.8), (13.6, 49.4), (15.4, 47.2), (16.9, 45.4), (16.7, 43.6),
+                 (16.1, 41.6), (16.9, 39), (18.5, 36.2), (20.7, 33.6), (22.6, 31.6), (22.2, 29.5), (22.7, 28.9),
+                 (27.9, 28.4), (33.2, 29.1), (37.6, 29.8), (38, 30.3), (37.7, 32.1), (36.4, 32.7), (38.4, 35),
+                 (39.3, 37.4), (41.6, 38.8), (43.3, 41.3), (43.9, 44), (44.8, 46.9), (46.4, 48.2), (47.1, 52.4),
+                 (47.1, 54.8), (49.2, 55), (49.3, 57), (50.9, 57.3), (51.2, 60.2)]}
+INNER = {True: [(31.6, 55), (32.2, 51.6), (34.4, 50.4), (34.4, 46), (36, 41), (37.4, 35), (38, 30), (37.2, 25.5),
+                (35.2, 21), (32.4, 17), (29, 14.8), (25.6, 15.6), (22.4, 19), (20, 23.4), (17.8, 27), (17, 29.8),
+                (17.6, 32), (19.6, 35), (20.6, 39), (20, 43.6), (20.2, 49)],
+         False: [(31, 60.2), (31.4, 58.2), (32.8, 57.4), (32.8, 54.8), (33.9, 51.8), (34.8, 48.2), (35.2, 45.2),
+                 (34.7, 42.5), (33.4, 39.8), (31.5, 37.4), (29.2, 36.1), (27, 36.6), (24.8, 38.6), (22.8, 41.2),
+                 (21.4, 43.4), (20.9, 45.1), (21.2, 46.4), (23.6, 48.2), (24.2, 50.6), (23.8, 53.4), (24, 56.6)]}
+# the joints that cross it, as lines of dark: under the slab, at the waist, across the broad leg, above its base
+JOINTS = {True: [[(19, 7), (27, 7), (35, 8), (40, 9)], [(11, 30), (16, 29)], [(36, 22), (41, 20), (47, 20)],
+                 [(37, 34), (45, 33), (53, 34)], [(34, 46), (45, 46), (57, 47)]],
+          False: [[(22, 31), (30, 32), (36, 32)], [(17, 45), (20, 45)], [(34, 40), (40, 39)], [(35, 47), (44, 47)],
+                  [(33, 55), (47, 55)]]}
+FEET = {True: ((26, 46), (64, 52)), False: ((27, 55), (64, 58.5))}     # up to which column, from which row it meets the ground
 SUN = np.array([0.80, -0.36, 0.48])             # toward the sun: low on the right, a little behind us
 
 
@@ -244,7 +255,8 @@ def arch(art, sub=4):
     best = np.full(px.shape, 1e9)
     nx, ny = np.zeros(px.shape), np.zeros(px.shape)
     dense = np.vstack([ring + (np.roll(ring, -1, axis=0) - ring) * t for t in (0, 0.5)])
-    dense = dense[dense[:, 1] < (52 if art else 58.5)]              # the feet are no edge: they meet the rock
+    (split, left), (_, right) = FEET[art]                       # the feet are no edge: they meet the rock
+    dense = dense[dense[:, 1] < np.where(dense[:, 0] < split, left, right)]
     for qx, qy in dense:
         d = (px - qx) ** 2 + (py - qy) ** 2
         m = d < best
@@ -276,6 +288,11 @@ def arch(art, sub=4):
         for x in range(1, N - 1):
             if out_on[y, x] and not (out_on[y, x - 1] or out_on[y, x + 1]):
                 out_on[y, x] = False
+    for path in JOINTS[art]:
+        for a, b in zip(path, path[1:]):
+            for x, y in pk.line(*a, *b):
+                if out_on[y, x]:
+                    out[y, x] = min(out[y, x], max(1.6, out[y, x] - 1.9))
     return out_on, whole(np.clip(out, 0.8, 9.4))
 
 
@@ -297,7 +314,7 @@ LIPS = {True: [[(64, 50.6), (54, 53.6), (42, 56.4), (28, 58.6), (14, 60.6), (0, 
 DRIFTS = {True: [(0, -3, 8, 2.6), (0, 28, 40, 1.8), (0, 57, 66, 1.6), (1, 29, 46, 3.2), (1, 52, 60, 1.4), (2, 0, 10, 2.4)],
           False: [(0, -3, 12, 2.4), (0, 28, 37, 1.5), (0, 50, 60, 1.6), (1, 24, 46, 2.2), (1, 55, 66, 2.6)]}
 # where the feet throw their shadows: the right edge of each, its length to the left
-SHADOWS = {True: [(44, 15), (10, 12)], False: [(39, 10), (15, 12)]}
+SHADOWS = {True: [(35, 14), (8, 10)], False: [(33, 10), (15, 12)]}
 
 
 def ground(im, art):
@@ -333,12 +350,13 @@ def ground(im, art):
 # ---- snow on the arch
 
 # broken runs along its top: first and last column, how deep
-CAPS = {True: [(18, 19, 1), (21, 25, 2), (28, 35, 2), (39, 44, 2), (47, 48, 1), (50, 51, 1)],
-        False: [(21, 23, 1), (26, 32, 1), (36, 39, 1), (42, 42, 1)]}
+CAPS = {True: [(20, 27, 2), (30, 36, 2), (39, 41, 1), (46, 47, 1), (57, 59, 1), (60, 61, 1)],
+        False: [(23, 27, 1), (30, 34, 1), (41, 42, 1), (47, 48, 1)]}
 # runs on its ledges, as the row of each column from the first on; a ledge tilts, steps and thins out
-LEDGES = {True: [(17, [30, 30, 31, 31, 31, 32], 2), (20, [46, 46, 47], 1), (46, [44, 44, 43], 1), (36, [11, 11, 12, 12, 12], 1)],
-          False: [(19, [43, 43, 44, 44], 1), (22, [53, 53, 54], 1)]}
-SLIDE = {True: (17, 22, 31), False: (19, 22, 44)}               # the ledge that lets go: columns, row
+LEDGES = {True: [(39, [20, 20, 21, 21, 21, 22], 2), (15, [34, 34, 35, 35], 1),
+                 (38, [48, 48, 47, 47, 47, 47, 48, 48, 48, 49], 2), (52, [47, 47, 48, 48, 48], 1)],
+          False: [(36, [40, 40, 41, 41], 1), (20, [48, 48, 49], 1), (37, [56, 56, 56, 57, 57, 57], 1)]}
+SLIDE = {True: (39, 44, 21), False: (36, 39, 41)}               # the ledge that lets go: columns, row
 
 
 def snow_on(L, art):
@@ -413,8 +431,8 @@ INK = {'k': '#16132E', 'b': '#38427E', 'n': '#0E0C20'}
 BEAT_OF_WINGS = {'near': ['half', 'up', 'half', 'down'], 'far': ['half', 'up', 'half', 'up']}
 BODY = {'near': {'up': 5, 'half': 4, 'down': 2}, 'far': {'up': 4, 'half': 3}}       # the body's row
 # its way, pose by pose from frame 0: (pose, column of its middle, row of its body)
-WAY = {True: [(-11, -7, 29), (-6, 11, 28), (0, 33, 25), (3, 44, 24), (10, 72, 25)],
-       False: [(-11, -7, 41), (-6, 10, 43), (0, 32, 43), (3, 42, 41), (11, 72, 36)]}
+WAY = {True: [(-9, -7, 28), (0, 27, 26), (11, 72, 25)],
+       False: [(-9, -7, 42), (0, 28, 43), (4, 43, 42), (12, 72, 38)]}
 
 
 def raven(im, art, p, front):
@@ -443,11 +461,11 @@ def climb(p, art):
     return 1.15 * np.where((u > 0) & (u < 1), 0.5 - 0.5 * np.cos(2 * math.pi * u), 0)
 
 
-SUMMIT = {True: (29, 28), False: (31, 43)}
+SUMMIT = {True: (30, 31), False: (30, 45)}
 
 
 def spindrift(im, art, p, hide):
-    """A thin plume off the highest summit, streaming to the left and up, thickening and thinning once a loop."""
+    """A thin plume off the summit in the opening, streaming to the left and up, thickening and thinning once a loop."""
     sx, sy = SUMMIT[art]
     z = 1.0 if art else 0.75
     for x in range(sx - 9, sx + 1):
@@ -468,7 +486,7 @@ def slide(im, art, p):
     """A pinch of snow slips off its ledge, falls down the leg in three loose crumbs and bursts softly at the foot."""
     x0, x1, row = SLIDE[art]
     u = p - LET_GO
-    foot = 49 if art else 57
+    foot = 46 if art else 55
     if u < 0:
         return
     y = row + 1 + (1.2 if art else 1.0) * u + 0.55 * u * u
@@ -498,7 +516,7 @@ JUNIPER = ['.....sss....',
            '...dtt.dd...',
            '....ttd.....',
            '....dtt.....']
-BUSH = {True: (51, 54), False: (54, 54)}                         # its left column and top row
+BUSH = {True: (1, 53), False: (0, 54)}                         # its left column and top row
 
 
 def juniper(im, art):
