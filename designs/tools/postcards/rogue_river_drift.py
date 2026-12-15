@@ -433,32 +433,36 @@ def water_under(im, P, x0, foot, p):
 
 # ---- the osprey
 
-# by hand, flying left (upriver), a little below us: w white, g grey-white shade, k eye stripe and bill, d dark wing, b its brown, l the pale lining at the wrist, f far wing,
-# t tail bar, s silver fish, o its back, e its eye
-_FISH = ['..soooooo..s..',
-         '..sesssssss...',
-         '....sss...s...']
+# by hand, flying left (upriver), seen from the side and a little above: a slim body two pixels deep, the long wings bent at the wrist, and the fish one clear row
+# below on two dark talons, head first. w white, g its shade, k eye stripe, hooked bill and talons, d dark near wing, b its brown edge, f far wing,
+# t tail bar, o the fish's steel-blue back, s its silver belly
+_BODY = ['wkkkwwwwwwtw....',
+         'k.gwwwww..ttw...',
+         '....k..k........',
+         '....oooo........',
+         '...osssso.......']
 OSPREY = {
-    'up': ['............dd',
-           '.ff.......dddd',
-           '.ffff...ddddb.',
-           '..ffff.ddddb..',
-           '...ffflddddb..',
-           '.ww..fldddb...',
-           'wkkkkwwddbw...',
-           'k.wwwwwwwwwwtw',
-           '...gwwwwgg..tw'] + _FISH,
-    'mid': ['..............',
-            '..............',
-            'ff............',
-            'ffff.....dddd.',
-            '..ffff.lddddbd',
-            '.ww..fldddbb..',
-            'wkkkkwwddbw...',
-            'k.wwwwwwwwwwtw',
-            '...gwwwwgg..tw'] + _FISH,
+    'up': ['............dddd',
+           '.fff......ddddd.',
+           'ffff....dddddd..',
+           '..fff..dddd.....',
+           '....ffdddb......',
+           '.www.fddb.......'] + _BODY,
+    'glide': ['................',
+              '...........ddd..',
+              '.fff.....ddddddd',
+              'ffffff.dddd...dd',
+              'f...ffdddb......',
+              '.www.fddb.......'] + _BODY,
 }
-OSPREY_INK = dict(w='#FFF8E8', g='#B8C0D8', k='#1C1834', d='#2C2038', b='#6A4840', l='#D8CCC0', f='#4A3850', t='#5A4450', s='#C4DCEC', o='#4C6C9C', e='#1C1834')
+OSPREY_INK = dict(w='#FFF8E8', g='#B8C0D8', k='#1C1834', d='#2C2038', b='#6A4840', f='#4A3850', t='#6A4840', s='#DCEAF4', o='#34507E')
+
+
+def flight(p):
+    """Where the osprey of the story is at pose p, (pixels right of its place in frame 0, rows up), or None: slow over the open haze, quick and a little
+    higher past the trees. The first one leaves on the left; its look-alike comes in on the right and has reached the first one's place as the loop ends."""
+    return {0: (0, 0), 1: (-2, 0), 2: (-4, 0), 3: (-6, 0), 4: (-9, 1), 5: (-16, 2), 6: (-24, 3), 7: (-32, 4),
+            24: (26, 3), 25: (20, 2), 26: (15, 1), 27: (12, 1), 28: (9, 0), 29: (6, 0), 30: (4, 0), 31: (2, 0)}.get(p)
 
 
 def figure(im, rows, x, foot, ink):
@@ -482,7 +486,7 @@ PLAN = {
                     rock=[(38.5, 2.8, 1.0, 0), (45.5, 3.8, 2.6, .5), (53, 3, 1.2, -.2), (61, 6, 4.2, .8)])],
         water=27, depth=[(27, 6.4), (34, 5.2), (42, 4.4), (52, 3.6), (63, 2.6)], tongue=[(33, 27), (28, 36), (34, 48), (46, 63)], wide=(2, 13),
         rapid=(51, 53.5, 13.5, 6.6), crests=[([(45, 47), (50, 46.4), (56, 48), (61, 48)], 3), ([(40, 50), (46, 50.6), (52, 49.6), (57, 51)], 9), ([(47, 53), (53, 53.8), (58, 53), (64, 54.6)], 0), ([(38, 54), (43, 55.2), (49, 55.6)], 6), ([(45, 58), (51, 57), (56, 58.2), (62, 58)], 12)],
-        boat=(16, 47), bird=(28, 16)),
+        boat=(16, 47), bird=(26, 16), climb=1),
     False: dict(
         art=False, sky=[(0, 1.2), (10, 2.0), (18, 3.3), (24, 5.0), (30, 8.2)],
         ridges=[dict(line=[(8, 25), (20, 27), (30, 26), (40, 27.4), (48, 26), (60, 24)], foot=43, step=5.0, seed=3),
@@ -495,7 +499,7 @@ PLAN = {
                     rock=[(41.5, 2.8, .8, 0), (47.5, 3.6, 2.2, .5), (53.5, 2.8, 1.2, -.2), (61, 5.4, 3.6, .7)])],
         water=41, depth=[(41, 6.4), (45, 5.2), (50, 4.2), (63, 2.8)], tongue=[(33, 41), (28, 47), (34, 54), (44, 63)], wide=(2, 12),
         rapid=(52, 58.5, 13, 5.4), crests=[([(47, 54), (52, 53.4), (57, 54.6), (62, 54.4)], 3), ([(42, 56.6), (48, 57.2), (53, 56.4), (57, 57.4)], 9), ([(48, 60), (54, 60.6), (59, 59.8), (64, 61)], 0), ([(41, 61), (45, 62), (49, 62)], 6)],
-        boat=(14, 57), bird=(26, 39)),
+        boat=(14, 57), bird=(25, 38), climb=0),
 }
 _STILL = {}
 
@@ -542,9 +546,9 @@ def frame_at(p, art):
     im = still(art)[0].copy()
     river(im, P, p)
     riffle(im, P, p)
-    for at in (P['bird'][0] - 4 * p, P['bird'][0] - 4 * (p - BEATS)):       # the next osprey reaches the first one's place as the loop ends
-        if -8 < at < N - 5:
-            figure(im, OSPREY[('up', 'mid')[p // 2 % 2]], at, P['bird'][1], OSPREY_INK)
+    where = flight(p)
+    if where:
+        figure(im, OSPREY['up' if p // 2 % 2 == 0 else 'glide'], P['bird'][0] + where[0], P['bird'][1] - where[1] * P['climb'], OSPREY_INK)
     dx, dy, pitch, oars, rower = act(p)
     x0, foot = P['boat'][0] + dx, P['boat'][1] + dy
     a, b, c, d = OARS[oars]
