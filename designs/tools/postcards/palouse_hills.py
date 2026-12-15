@@ -7,9 +7,10 @@ stands on a swell a third of the way in and throws a long shadow down the slope.
 works the fields. The last hills fade into lilac haze under a pale gold sky with a little evening cloud.
 
 The story, once a loop (48 frames at 200 ms, 32 poses on the shared three-frame beat): the plane comes up from behind a
-ridge on the right, lays a thin pale trail along the shaded slope, banks round over the hills, flies back and sinks
-behind a ridge. The trail settles, widens and fades. Meanwhile one soft ripple of wind runs over the wheat and one
-cloud's shadow slides across the hills. Frame 0: the plane is half-way along its run; the hills are quiet while it is gone.
+ridge on the right, lays a thin pale trail along the shaded slope, banks into a turn toward us, levels out and sinks
+behind the next ridge; later it comes up again where it began. The trail settles, widens and fades. Meanwhile one soft
+ripple of wind runs over the wheat and one cloud's shadow, wider than any one swell, slides across the hills.
+Frame 0: the plane is half-way along its run; the hills are quiet while it is gone.
 
 The face. The same hills, lower and a little flatter, with their crest below row 27. The sky behind the text is pale blue
 to peach, far lighter than the series' dark pair needs, and cloud keeps to the corners. Nothing at x 10-54 above row 28
@@ -17,7 +18,7 @@ moves.
 
 How it is made. `SWELLS` is the land: each swell has a crest line and spurs that run down toward us, and `LIGHT` gives the
 tone from one spur across the hollow to the next. Tones stay in ramp steps, so wind (`wind`) and shade (`cloud_shade`,
-`barn_shade`) move along the wheat's own ramp and never turn grey. The plane is five hand-drawn poses (`PLANE`), each
+`barn_shade`) move along the wheat's own ramp and never turn grey. The plane is three poses of one rigid shape (`PLANE`),
 hidden by whatever swell stands in front of it.
 """
 import os
@@ -274,40 +275,36 @@ def barn_shade(art):
 
 # ---- the crop duster
 
+# One rigid little aeroplane: a straight fuselage nine pixels long, an upright fin, one long wing. The poses were sampled
+# from a small solid (wing, fuselage, tailplane, fin) turned a little toward us, then cleaned by hand.
 PLANE = {
-    'left': ['........y',
-             '..kk...yy',
-             'oyyyyyyyy',
-             '...yyw...',
-             '....yyw..',
-             '.....yyw.'],
-    'rise': ['.....dd..',
-             '....dd..y',
-             '...dd..yy',
-             '..yyyyyy.',
-             'oyyww....'],
-    'round': ['yy..d..',
-              '.yy.dd.',
-              '..yyyd.',
-              '...wyy.',
-              '.....yy'],
-    'fall': ['y......',
-             'yy.k...',
-             '.yyyyyo',
-             '..wyy..',
-             '.wyy...'],
-    'right': ['y.......',
-              'yy..kk..',
-              'yyyyyyyo',
-              '..wyy...',
-              '.wyy....'],
+    'level': ['........y',
+              '.yy.b...y',
+              'gyyyyyyyy',
+              '...wyyy..',
+              '.....wyyy'],
+    'bank25': ['.y.......',
+               '.yy.....y',
+               '..yyb...y',
+               'gyyyyyyyy',
+               '...wyyw..',
+               '.....yy..',
+               '......yy.'],
+    'bank50': ['.y.......',
+               '.yy......',
+               '..y.....y',
+               '..yyb...y',
+               'gyyyyyyyy',
+               '...wyw...',
+               '....yy...',
+               '.....y...',
+               '.....yy..'],
 }
-COAT = {'y': '#FFE06A', 'w': '#E28A2C', 'd': '#8A3E3A', 'k': '#22305C', 'o': '#3A2A48'}
+COAT = {'y': '#FFD84E', 'w': '#CF9030', 'b': '#6C8CB8', 'g': '#8B8D9E'}
 # its flight on the art version's rows: pose, (column, row) of its middle, drawing, the swell that can hide it
-FLIGHT = [(0, 62, 36, 'left', 4), (2, 60, 33, 'left', 4), (5, 53, 25.6, 'left', 4), (14, 36, 23, 'left', 4),
-          (15, 34, 22, 'rise', 4),
-          (17, 30, 20.4, 'rise', 4), (18, 29, 19, 'round', 4), (20, 30, 17, 'round', 3), (21, 33, 16.4, 'fall', 3),
-          (23, 38, 16.4, 'right', 3), (26, 47, 18.4, 'right', 3), (29, 55, 29, 'right', 3), (31, 58, 36, 'right', 3)]
+FLIGHT = [(0, 63, 35, 'level', 4), (3, 59, 27, 'level', 4), (6, 53.5, 23.6, 'level', 4), (14, 40.5, 22.4, 'bank25', 4),
+          (16, 37, 22.8, 'bank50', 4), (18, 34.4, 25.6, 'bank25', 4), (19, 33, 28, 'level', 4), (20, 31.6, 30.6, 'level', 4),
+          (21, 30, 40, 'level', 4), (31, 30, 40, 'level', 4)]
 START = 12                            # poses into its flight at frame 0
 SPRAY = (6, 14)                       # the poses between which it lays its trail
 
@@ -363,15 +360,14 @@ def wind(p):
     return 1.1 * np.where(np.abs(d) < 17, .5 + .5 * np.cos(np.pi * d / 17), 0)
 
 
-def cloud_shade(p):
-    """A cloud's shadow sliding over the hills, in ramp steps: long and flat, once a loop."""
-    lap = 128.0
+def cloud_shade(p, step):
+    """A cloud's shadow sliding over the hills once a loop, in ramp steps: wider than any one swell, with a soft ragged
+    edge. It takes two steps from sunlit wheat and less from shade, so the land's own light shows through."""
+    lap = 132.0
     c = 96 + lap * p / BEATS
-    out = np.zeros((N, N))
-    for dx, y, a, b in ((0, 25.4, 24, 7), (15, 31, 22, 8), (-13, 35, 18, 6)):
-        ex = (XX - c - dx + lap / 2) % lap - lap / 2
-        out = np.maximum(out, 1 - np.hypot(ex / a, (YY - y) / b))
-    return -2.4 * ease(out / .55)
+    ex = (XX - c + .9 * (YY - 28) + lap / 2) % lap - lap / 2
+    d = np.hypot(ex / 33, (YY - 27) / 17) + .5 * (vn(ex, YY, 8, 21) - .5) + .24 * (vn(ex, YY, 3.4, 22) - .5)
+    return -2.0 * ease((1.05 - d) / .6) * np.clip(step / 5.5, .12, 1)
 
 
 def frame_at(p, art):
@@ -381,7 +377,8 @@ def frame_at(p, art):
     cloud(im, P['clouds'], 4)
     ground = G['rank'] >= 0
     green = ground & ~G['soil']
-    step = np.minimum(whole(G['step']), barn_shade(art)) + cloud_shade(p) + np.where(G['soil'], 0, wind(p))
+    step = np.minimum(whole(G['step']), barn_shade(art))
+    step = step + cloud_shade(p, np.maximum(0, step)) + np.where(G['soil'], 0, wind(p))
     for name, on in ((WHEAT, green), (SOIL, ground & G['soil'])):
         im[on] = colours(name, whole(np.clip(step, 0, 10), 2))[on]
     haze = G['haze'] * ground
