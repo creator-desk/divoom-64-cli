@@ -9,8 +9,8 @@ again, long and soft.
 
 The towers are our own: none is a portrait of a real building, and there is no sign anywhere.
 
-Something alive. One tiny round-nosed foot ferry, cream and coral, with warm cabin windows and three passengers, crosses with a
-small wake.
+Something alive. One tiny foot ferry, cream and coral, with a flat roof, warm cabin windows, a raked bow and one passenger in the
+open stern, crosses with a small wake.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The ferry crosses to the right, two pixels a
 pose. As it goes, windows come on one small group at a time, each over a second or more, and their reflections follow; later a
@@ -294,18 +294,16 @@ def strands(im, hor, lights, level, p):
 
 # ---- the ferry: drawn by hand, sailing to the right, its nose round
 
-# R cream roof, r the roof's shade, w cream posts and cabin, g lit windows, a b c three passengers, C coral hull, D its shade,
-# W the cream rail, k the dark waterline, l the lamp at the nose
-FERRY = ['..RRRRRR...',
-         '.RRRRRRRRR.',
-         '.wgwgbggwg.',
-         '.wgwabgcwgw',
-         'WWWWWWWWWWW',
-         'CCCCCCCCCCC',
-         '.DDDDDDDDD.',
-         '..kkkkkkk..']
-FERRY_INK = dict(R='#FFF2DC', w='#EFD6C4', g='#FFC25E', a='#8A3C50', b='#2C5A78', c='#6A3450', W='#FFE6CC', C='#F0705C', D='#B8445C',
-                 k='#2A2450')
+# R cream roof, flat and overhanging, w cream posts and cabin, g lit windows, a b one passenger in the open stern, W the cream
+# rail up to the raked bow, C coral hull, D its shade, k the dark waterline
+FERRY = ['..RRRRRRRRRR..',
+         '.a.wggwggwgw..',
+         '.b.wggwggwgw..',
+         '.b.wwwwwwwwwWW',
+         'CCCCCCCCCCCCC.',
+         'DDDDDDDDDDDD..',
+         'kkkkkkkkkkk...']
+FERRY_INK = dict(R='#FFF2DC', w='#EFD6C4', g='#FFC25E', a='#E8A07C', b='#2E6C9C', W='#FFE6CC', C='#F0705C', D='#B8445C', k='#2A2450')
 
 
 
@@ -316,22 +314,22 @@ def wake(im, x, foot, p, hor):
         if 0 <= q < N and hor <= r < N:
             c = colours(name, np.array(float(step)))
             im[r, q] += (c - im[r, q]) * a
-    for q in range(1, 10):                               # her reflection
+    for q in range(0, 12):                               # her reflection
         on(x + q, foot + 1, 'bc_vancouver_glow', 4.4, 0.75)
         if (q + p // 2) % 5:
             on(x + q, foot + 2, 'bc_vancouver_glow', 7.6, 0.42)
-        if 2 <= q <= 7 and (q + p // 2) % 4 > 1:
+        if 3 <= q <= 10 and (q + p // 2) % 4 > 1:
             on(x + q, foot + 3, 'bc_lamp', 6.4, 0.5)
-    for q, r, a in ((11, 0, 0.8), (10, 0, 0.8), (12, 1, 0.55), (11, 1, 0.45)):
+    for q, r, a in ((12, 0, 0.8), (11, 0, 0.8), (13, 1, 0.55), (12, 1, 0.45)):
         on(x + q, foot + r, 'bc_mist', 7.6, a)
     for n in range(1, 15):                               # the two ripples
         a = 0.75 * (1 - n / 15)
-        on(x + 1 - n, foot - (n > 5) - (n > 11), 'bc_mist', 7.0, a if n % 5 else 0)
-        on(x + 1 - n, foot + 1 + (n > 7), 'bc_mist', 6.4, 0.8 * a if n % 6 else 0)
+        on(x - n, foot - (n > 5) - (n > 11), 'bc_mist', 7.0, a if n % 5 else 0)
+        on(x - n, foot + 1 + (n > 7), 'bc_mist', 6.4, 0.8 * a if n % 6 else 0)
 
 
-# small boats at their moorings under the trees: a hull and one plain stick of a mast
-BOAT_INK = dict(H='#F4E2DC', h='#A894BC', m='#D8C8D4', n='#B8ACC8')
+# small boats at their moorings, bows to the left: a low hull, its dark waterline, one cabin pixel, and on two of them a thin mast
+BOAT_INK = dict(H='#E4D2D6', h='#A894BC', c='#C8B4CC', m='#8E86AC', k='#1C2248')
 
 
 # ---- the plan, for the art version and the face
@@ -371,9 +369,9 @@ PLAN = {
                 dict(x=(52, 57), top=13, west=2, east=2, tone=0.4, bands=[(21, 6, -0.8, -1.3), (32, 4, -0.8, 1.0)]),
                 dict(x=(60, 68), top=25, west=1, east=1, roof='slant', fall=0.34, tone=0.2, bands=[(34, 5, -0.6, -1.3)])],
         trees=[(0, 4), (6, 3), (12, 2.4), (18, 4.2), (25, 2.6), (30, 3.6), (37, 2.4), (44, 3.8), (50, 2.6), (57, 4.4), (64, 3)],
-        boats=[(5, 6, 5, 2), (15, 4, 5, 1), (34, 1, 4, 1), (49, 4, 6, 2)],
+        boats=[(4, 6, 7), (15, 5, 0), (29, 6, 9), (49, 6, 0)],
         lamps=[(2, 41, (2, 2, 2, 1)), (25, 41, (25, 2, 3, 1)), (26, 41, None), (42, 40, (42, 2, 2, 1)), (59, 41, (59, 2, 3, 1))],
-        ferry=(21, 56), groups=GROUPS_ART),
+        ferry=(20, 56), groups=GROUPS_ART),
     False: dict(
         shore=49, sky=[(0, 1.8), (10, 2.4), (20, 3.2), (25, 3.6), (29, 4.6), (34, 5.8), (40, 6.4)],
         line=[(-1, 29), (4, 27), (9, 29.4), (14, 32.6), (19, 30.6), (24, 28.8), (28, 30.4), (33, 34), (38, 33), (43, 30.2), (47, 28.8), (51, 31), (56, 30),
@@ -392,9 +390,9 @@ PLAN = {
                 dict(x=(59, 66), top=15, west=1, east=4, roof='slant', fall=0.5, tone=0.4, bands=[(24, 5, -0.8, -1.4), (36, 4, -0.8, 1.1)]),
                 dict(x=(54, 59), top=34, west=1, east=2, tone=0, roof='left', step=2, wide=2, bands=[(41, 4, -0.7, -1.2)])],
         trees=[(0, 3.6), (6, 2.6), (12, 2.4), (20, 3.6), (27, 2.4), (32, 3.2), (38, 2.4), (45, 3.8), (51, 2.6), (58, 4), (64, 3)],
-        boats=[(9, 6, 5, 1), (25, 7, 5, 2), (45, 1, 4, 1)],
+        boats=[(9, 6, 6), (25, 6, 8), (45, 5, 0)],
         lamps=[(5, 48, (5, 2, 2, 1)), (20, 48, (20, 2, 3, 1)), (21, 48, None), (36, 47, (36, 2, 2, 1)), (55, 48, (55, 2, 3, 1))],
-        ferry=(21, 60), groups=GROUPS_FACE),
+        ferry=(20, 60), groups=GROUPS_FACE),
 }
 
 _STILL = {}
@@ -434,13 +432,12 @@ def frame_at(p, art):
     im = np.zeros((N, N, 3))
     still(art).lay(im)
     shore = P['shore']
-    for x, high, long, mast in P['boats']:
+    for x, long, high in P['boats']:
         for j in range(high):
-            im[shore - 1 - j, x + mast] = rgb(BOAT_INK['m' if j < high - 2 else 'n'])
+            im[shore - 1 - j, x + 1] = rgb(BOAT_INK['m'])
         for i in range(long):
             im[shore, x + i] = rgb(BOAT_INK['H' if i < long - 1 else 'h'])
-        for i in range(1, long - 2):
-            im[shore - 1, x + i + (mast == 1)] = rgb(BOAT_INK['h'])
+        im[shore - 1, x + 3] = rgb(BOAT_INK['c'])
     levels, light = [], [g[3] for g in P['groups']]
     for x, y, below in P['lamps']:                       # lamps on the shore path, always lit
         im[y, x] = colours('bc_lamp', np.array(7.4))
@@ -459,6 +456,9 @@ def frame_at(p, art):
     hor = shore + 1
     im[hor:] = mirror(dry, hor, p, 8)
     strands(im, hor, light, levels + [0.8] * (len(light) - len(levels)), p)
+    for x, long, _ in P['boats']:
+        for i in range(1, long):
+            im[hor, x + i] = rgb(BOAT_INK['k'])
     fx, foot = P['ferry']
     for lap in (-N, 0, N):                               # the ferry, and her sister one panel's width behind
         x = fx + 2 * p + lap
