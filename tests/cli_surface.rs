@@ -3141,7 +3141,9 @@ fn a_profile_is_not_removed_under_a_running_command() {
         .unwrap();
     let lock = dir.join("pixoo/state/profiles-in-use/work.lock");
     let held = || std::fs::File::open(&lock).is_ok_and(|f| f.try_lock().is_err());
-    for _ in 0..200 {
+    // Up to a minute: macOS checks a newly linked build in full before it
+    // starts, and a debug build holds every design, hundreds of megabytes.
+    for _ in 0..1200 {
         if held() {
             break;
         }
