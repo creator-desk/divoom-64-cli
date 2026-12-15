@@ -1595,7 +1595,7 @@ pub enum AuthCmd {
     /// the profile that adopted the earlier sign-in) past every cache and say
     /// whether macOS had to ask (auth-key/v1). The first command to run
     /// after an install; `--no-dialog` says whether a scheduled job could
-    /// read it without anyone at the screen.
+    /// read it without a dialog.
     Key(pk_cli_auth::key::KeyArgs),
 }
 
