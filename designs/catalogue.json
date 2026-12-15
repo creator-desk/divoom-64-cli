@@ -215,6 +215,11 @@
    "id": "utah",
    "title": "Utah",
    "about": "Utah as winter turns to spring: arches, spires and canyons of red rock, with the last snow under deep blue skies."
+  },
+  {
+   "id": "georgia",
+   "title": "Georgia",
+   "about": "Georgia in early spring: blossom, red clay, mountain water, black swamp and the Golden Isles in soft peach morning light."
   }
  ],
  "designs": [
@@ -10445,6 +10450,328 @@
     "title": "Dead Horse Point",
     "description": "A golden eagle circles over the canyon at Dead Horse Point as the sun goes down and the Colorado River shines far below.",
     "gif": "gallery/dead-horse-point-art.gif"
+   }
+  },
+  {
+   "template": "okefenokee-canoe",
+   "title": "Okefenokee",
+   "description": "A red canoe glides over the black water of the Okefenokee Swamp, cypresses mirrored around it, yellow flowers on the lily pads and an alligator's eyes ahead.",
+   "tags": [
+    "georgia",
+    "swamp",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/okefenokee-canoe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "okefenokee-canoe-art",
+    "title": "Okefenokee",
+    "description": "A red canoe glides over the black water of the Okefenokee Swamp, cypresses mirrored around it, yellow flowers on the lily pads and an alligator's eyes ahead.",
+    "gif": "gallery/okefenokee-canoe-art.gif"
+   }
+  },
+  {
+   "template": "tallulah-gorge",
+   "title": "Tallulah Gorge",
+   "description": "A suspension footbridge sways high above Tallulah Gorge, the white river far below and a hawk turning between the walls.",
+   "tags": [
+    "georgia",
+    "tallulahgorge",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/tallulah-gorge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "tallulah-gorge-art",
+    "title": "Tallulah Gorge",
+    "description": "A suspension footbridge sways high above Tallulah Gorge, the white river far below and a hawk turning between the walls.",
+    "gif": "gallery/tallulah-gorge-art.gif"
+   }
+  },
+  {
+   "template": "peach-blossom-orchard",
+   "title": "Peach Blossom",
+   "description": "Rows of peach trees in pink blossom over red Georgia clay at sunrise, bees at work and an old farm truck parked at the row's end.",
+   "tags": [
+    "georgia",
+    "peachblossom",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/peach-blossom-orchard.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "peach-blossom-orchard-art",
+    "title": "Peach Blossom",
+    "description": "Rows of peach trees in pink blossom over red Georgia clay at sunrise, bees at work and an old farm truck parked at the row's end.",
+    "gif": "gallery/peach-blossom-orchard-art.gif"
+   }
+  },
+  {
+   "template": "macon-cherry-blossoms",
+   "title": "Cherry Blossom Creek",
+   "description": "Yoshino cherries in full bloom line a small creek in Macon, petals drifting under a little red footbridge as ducks paddle past.",
+   "tags": [
+    "georgia",
+    "cherryblossom",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/macon-cherry-blossoms.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "macon-cherry-blossoms-art",
+    "title": "Cherry Blossom Creek",
+    "description": "Yoshino cherries in full bloom line a small creek in Macon, petals drifting under a little red footbridge as ducks paddle past.",
+    "gif": "gallery/macon-cherry-blossoms-art.gif"
+   }
+  },
+  {
+   "template": "golden-isles-marsh",
+   "title": "Golden Isles",
+   "description": "A tidal creek curls through the green marsh of Georgia's Golden Isles at golden hour, a wood stork stalking in the shallows and a shrimp boat far out.",
+   "tags": [
+    "georgia",
+    "marsh",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/golden-isles-marsh.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "golden-isles-marsh-art",
+    "title": "Golden Isles",
+    "description": "A tidal creek curls through the green marsh of Georgia's Golden Isles at golden hour, a wood stork stalking in the shallows and a shrimp boat far out.",
+    "gif": "gallery/golden-isles-marsh-art.gif"
+   }
+  },
+  {
+   "template": "atlanta-dogwoods",
+   "title": "Atlanta in Bloom",
+   "description": "White dogwoods bloom around a park lake at dusk as Atlanta's skyline lights up behind and Canada geese swim by.",
+   "tags": [
+    "georgia",
+    "atlanta",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/atlanta-dogwoods.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "atlanta-dogwoods-art",
+    "title": "Atlanta in Bloom",
+    "description": "White dogwoods bloom around a park lake at dusk as Atlanta's skyline lights up behind and Canada geese swim by.",
+    "gif": "gallery/atlanta-dogwoods-art.gif"
+   }
+  },
+  {
+   "template": "amicalola-falls",
+   "title": "Amicalola Falls",
+   "description": "Amicalola Falls tumbles in steps down a wooded mountainside in new green leaf, hikers tiny on the footbridge across it.",
+   "tags": [
+    "georgia",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/amicalola-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "amicalola-falls-art",
+    "title": "Amicalola Falls",
+    "description": "Amicalola Falls tumbles in steps down a wooded mountainside in new green leaf, hikers tiny on the footbridge across it.",
+    "gif": "gallery/amicalola-falls-art.gif"
+   }
+  },
+  {
+   "template": "chattooga-raft",
+   "title": "Chattooga Rapids",
+   "description": "A raft drops through a white rapid on the Chattooga River between mossy boulders, paddles up, spray flying.",
+   "tags": [
+    "georgia",
+    "rafting",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/chattooga-raft.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "chattooga-raft-art",
+    "title": "Chattooga Rapids",
+    "description": "A raft drops through a white rapid on the Chattooga River between mossy boulders, paddles up, spray flying.",
+    "gif": "gallery/chattooga-raft-art.gif"
+   }
+  },
+  {
+   "template": "vidalia-fields",
+   "title": "Onion Country",
+   "description": "A sprinkler swings its long arc over rows of sweet onions near Vidalia in low sun, and a killdeer runs ahead of the falling water.",
+   "tags": [
+    "georgia",
+    "vidalia",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/vidalia-fields.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "vidalia-fields-art",
+    "title": "Onion Country",
+    "description": "A sprinkler swings its long arc over rows of sweet onions near Vidalia in low sun, and a killdeer runs ahead of the falling water.",
+    "gif": "gallery/vidalia-fields-art.gif"
+   }
+  },
+  {
+   "template": "providence-canyon",
+   "title": "Providence Canyon",
+   "description": "A hiker in a red cap walks the sandy floor of Providence Canyon, under clay walls banded orange, pink and white with pines along the rim.",
+   "tags": [
+    "georgia",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/providence-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "providence-canyon-art",
+    "title": "Providence Canyon",
+    "description": "A hiker in a red cap walks the sandy floor of Providence Canyon, under clay walls banded orange, pink and white with pines along the rim.",
+    "gif": "gallery/providence-canyon-art.gif"
+   }
+  },
+  {
+   "template": "cumberland-horses",
+   "title": "Cumberland Island",
+   "description": "Wild horses walk the empty beach of Cumberland Island at low tide, with dunes and live oaks behind them.",
+   "tags": [
+    "georgia",
+    "horses",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/cumberland-horses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "cumberland-horses-art",
+    "title": "Cumberland Island",
+    "description": "Wild horses walk the empty beach of Cumberland Island at low tide, with dunes and live oaks behind them.",
+    "gif": "gallery/cumberland-horses-art.gif"
+   }
+  },
+  {
+   "template": "jekyll-driftwood",
+   "title": "Driftwood Beach",
+   "description": "Bleached fallen oaks lie on Jekyll Island's beach at sunrise while the tide slides between the branches and a sanderling runs ahead of it.",
+   "tags": [
+    "georgia",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/jekyll-driftwood.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "jekyll-driftwood-art",
+    "title": "Driftwood Beach",
+    "description": "Bleached fallen oaks lie on Jekyll Island's beach at sunrise while the tide slides between the branches and a sanderling runs ahead of it.",
+    "gif": "gallery/jekyll-driftwood-art.gif"
+   }
+  },
+  {
+   "template": "tybee-lighthouse",
+   "title": "Tybee Island",
+   "description": "Tybee Island's black and white lighthouse stands over the dunes at sunrise while sea oats bend in the breeze and brown pelicans glide past.",
+   "tags": [
+    "georgia",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/tybee-lighthouse.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "tybee-lighthouse-art",
+    "title": "Tybee Island",
+    "description": "Tybee Island's black and white lighthouse stands over the dunes at sunrise while sea oats bend in the breeze and brown pelicans glide past.",
+    "gif": "gallery/tybee-lighthouse-art.gif"
+   }
+  },
+  {
+   "template": "savannah-azaleas",
+   "title": "Savannah Square",
+   "description": "Live oaks hung with moss arch over a Savannah square, pink azaleas in full bloom around a stone fountain, and a squirrel on the path.",
+   "tags": [
+    "georgia",
+    "savannah",
+    "pixelart"
+   ],
+   "collection": "georgia",
+   "category": "nature",
+   "face_gif": "gallery/savannah-azaleas.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#17103C",
+   "date": "#4A0A38",
+   "art": {
+    "template": "savannah-azaleas-art",
+    "title": "Savannah Square",
+    "description": "Live oaks hung with moss arch over a Savannah square, pink azaleas in full bloom around a stone fountain, and a squirrel on the path.",
+    "gif": "gallery/savannah-azaleas-art.gif"
    }
   }
  ]
