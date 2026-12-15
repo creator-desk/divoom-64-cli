@@ -1,43 +1,42 @@
 """great-sand-dunes: Great Sand Dunes, a design of the Colorado series.
 
-The picture. Late afternoon at the end of winter in the San Luis Valley. The tallest sand dunes in North America rise
-in great smooth golden ridges across the middle of the panel, beneath the jagged, snowy Sangre de Cristo range. The
-dunes are drawn as one terrain seen from the frozen creek bed: each dune a long rounded back rising to one sharp,
-smoothly curving crest, with a steep slip face beyond it. The low sun comes from the left and a little behind, so the
-backs facing it glow warm gold and apricot, deepening smoothly toward their feet, while the slip faces turned away
-are deep amber-umber cooled with the sky's blue. White snow lies in streaks along the shaded lee sides and in the
-hollows, and the crests cast their shadows over the lower ground. The highest dune lifts its summit against the dark,
-forested foothills. Behind them the range stands as one rugged mass of many summits joined by notched ridges, deep in
-snow with rock ribs showing on its shaded faces, its sunward faces pink with alpenglow under a deep high-altitude
-blue sky. In front lies the wide, flat bed of Medano Creek, pale with ice, its sand rippled by the wind in a few long
-soft lines.
+The picture. Late afternoon at the end of winter in the San Luis Valley. The tallest sand dunes in North America fill
+the middle of the panel from edge to edge beneath the jagged, snowy Sangre de Cristo range: ridges of sand stacked in
+depth, each one solid hill with a single sharp crest. A ridge's skyline climbs a rounded shoulder to its peak, and from
+the peak the crest runs down across the ridge's front in a gentle S. The low sun comes from the left, so the back left
+of each crest glows gold and apricot, brightest by the crest and deepening smoothly toward the foot, while the slip
+face right of it is a smooth warm umber, darkest just under the crest and cooled with the sky's blue lower down. Snow
+lies in a few soft patches down the slip faces and in the hollows at the ridges' feet. The nearest dunes are the
+biggest, warmest and most saturated; the far ones, the great dune highest of all, take the pink haze toward the
+range. Behind them the range stands as one rugged mass of summits joined by notched ridges, pink with alpenglow under
+a deep high-altitude blue sky, above dark forested foothills. Along the bottom runs the bed of Medano Creek, pale
+sand under ice with braided threads of clear ice across it.
 
-A small herd of five elk (three cows, a calf and a bull with small antlers) walks in single file along a high crest
-in the middle distance, seen against the bright dunes and the dark foothills beyond: tan bodies, darker necks and
-legs, a pale rump. They are fixed hand-drawn sprites (two walking strides, standing with head raised), never rotated,
-with no eye pixels; the bull's tines are single pixels that never cross.
+A small herd far off on the high crest of the middle ridge: four cows and a bull, dark silhouettes against
+the pale far dunes. They are fixed hand-drawn sprites a few pixels high (two walking strides, standing with the head
+raised), never rotated, with no eye pixels; the bull's antlers are one beam sweeping back from the head, so they never
+cross.
 
-Something alive. The herd walks right along the crest in clean steps, one stride a pose. Early in the loop the last
-cow stops and lifts its head while the others walk on, then catches up. The file walks off the panel's right edge and
-comes back in at the left, so at the end of the loop every elk stands where it stood at frame 0. A plume of sand
-streams off the highest crest on the wind and settles. The sun sinks a little: the light on the dunes warms and the
-shadows lengthen slightly, while the alpenglow on the range warms and eases back.
+Something alive. The herd walks right along the crest in clean steps, with uneven gaps. Early in the loop one
+cow stops and lifts its head while the others walk on, then catches up. At the crest's right end they walk behind the
+near right dune, and they come out again from behind the near left one, so at the end of the loop every elk stands
+where it stood at frame 0. A plume of sand streams off the great dune's peak on the wind and settles. The sun sinks a
+little: the light on the dunes warms and the shade at the ridges' feet creeps up a little, while the alpenglow on the
+range warms and eases back.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the herd strung along the crest's left end, the first
-light. The file walks LOOP columns in a loop, one period of its pattern, so the last pose runs into the first; the
-last cow pauses (PAUSE, HEAD_UP). The plume streams and settles (PLUME); the light warms and eases back (GLOW_RISE,
+light. The file walks LOOP columns in a loop, one period of its pattern, so the last pose runs into the first; one
+cow pauses (PAUSE, HEAD_UP). The plume streams and settles (PLUME); the light warms and eases back (GLOW_RISE,
 GLOW_FALL).
 
-The dunes are a height field (`height`): each dune a crest line with a height along it, a rounded windward back and a
-steep slip face, joined by a smooth maximum. Each version looks at it through its own camera (CAM) and marches every
-column of the panel from near to far (`raycast`), keeping what each sub-pixel sees: so near dunes hide far ones, and
-the light falls on each point by its own slope, with the crests' shadows marched toward the sun. The range is painted in screen space, like the Maroon
-Bells (`range_at`), from a hand-placed skyline and the spurs that run down from its summits.
+The dunes are drawn in screen space (RIDGES, `dune_fields`, `dune_light`): each ridge a skyline with one sharp peak
+and a crest curve from the peak to the foot, sampled 3x3 a pixel. The range is painted in screen space, like the
+Maroon Bells (`range_at`), from a hand-placed skyline and the spurs that run down from its summits.
 
 The Colorado series' ramps (co_sky, co_alpenglow, co_snow, co_rock, co_spruce, co_ice) and warm_snow() and sun_snow()
 are as in maroon_bells_snow.py; this picture adds co_dunes_sand (warm gold, apricot, amber, deep umber), co_dunes_umber
-(the slip faces' shade, umber cooled toward the sky's blue) and co_dunes_elk.
+(the slip faces' shade) and co_dunes_elk.
 
 The face. The clock and the date sit on the still deep-blue sky in the series' warm white and pink pair. The range's
 skyline stays in rows 25-28 between the side columns and rises higher only at the panel's edges; the dunes, the elk's
@@ -349,393 +348,313 @@ def foothills(im, art):
             put(im, x, y, c, a)
 
 
-# ---- the dunes: a height field seen through each version's camera
+# ---- the dunes, in screen space
 
-# each version's camera: the horizon's row, the vertical and horizontal focal lengths, its height over the creek bed
-CAM = {True: dict(hr=30.0, fy=64.0, fx=64.0, h=9.0), False: dict(hr=36.0, fy=48.0, fx=64.0, h=9.0)}
-Z_NEAR, Z_FAR = 11.0, 260.0
-CREEK = 27.5        # the flat creek bed runs out to here, where the dune field begins
+# The dune field is drawn as ridges stacked in depth, far to near, each a solid mass of sand. A ridge's skyline climbs a
+# rounded windward shoulder to one sharp peak and falls away beyond it; from the peak its crest runs down across the
+# ridge's front in a gentle S to its foot. Left of the crest, turned to the low sun, lies the lit back; right of it the
+# slip face, part of the same hill, running down to the foot. Nearer ridges are bigger, warmer and more saturated; far
+# ridges take the pink haze toward the range. Rows are the art version's; the face squeezes the rows above FLOOR into a
+# lower band (`face_row`), so its dunes stay below the clock.
+FLOOR = 57.0
+SQUEEZE = 0.73
 
-# Each dune: a crest line in the ground plane, its height along it, and the widths of its windward back and its slip
-# face as multiples of the height. ('z', points) crests run mainly away from the viewer, their backs on the left
-# (west, toward the sun) and their slip faces on the right; ('x', points) crests run across the view, their backs
-# toward the viewer and their slip faces beyond. points: (along, across, height) on the crest.
-DUNES = [
-    # the great dune: its summit far off, its crest sweeping down toward the viewer in a long S
-    ('z', [(30.0, 4.0, 0.0), (36.0, 0.0, 3.0), (44.0, -4.0, 7.5), (54.0, -5.0, 13.0), (66.0, -1.0, 19.0),
-           (80.0, 6.0, 24.5), (92.0, 12.0, 26.0), (104.0, 18.0, 22.0), (118.0, 26.0, 13.0), (132.0, 34.0, 0.0)],
-     2.4, 1.4),
-    # a second high dune on the right, its back to the low sun
-    ('z', [(40.0, 22.0, 0.0), (48.0, 21.5, 5.0), (60.0, 24.0, 10.5), (72.0, 29.0, 14.0), (86.0, 36.0, 12.5),
-           (100.0, 45.0, 6.0), (112.0, 53.0, 0.0)], 2.2, 1.4),
-    # a high dune on the left, its slip face toward the viewer
-    ('z', [(50.0, -30.0, 0.0), (58.0, -29.0, 4.0), (68.0, -31.0, 8.0), (82.0, -36.0, 10.0), (98.0, -44.0, 7.0),
-           (114.0, -54.0, 0.0)], 2.2, 1.4),
-    # the elk's crest: a long ridge across the middle distance, its back toward the viewer, rising to a high point
-    # left of the middle and falling away gently to the right
-    ('x', [(-32.0, 38.0, 0.0), (-23.0, 37.0, 3.0), (-13.0, 36.0, 5.0), (-4.0, 35.6, 5.7), (5.0, 36.0, 5.3),
-           (14.0, 37.0, 4.0), (23.0, 38.0, 2.6), (32.0, 39.0, 0.0)], 2.6, 1.4),
+# (name, depth 0 far .. 1 near, skyline left of the peak, skyline right of it, the crest from the peak down)
+RIDGES = [
+    ('great dune', 0.0,
+     [(-8, 31.0), (2, 29.0), (10, 26.2), (17, 22.6), (23, 20.0)],
+     [(23, 20.0), (29, 21.8), (36, 24.6), (44, 27.0), (54, 28.2), (72, 29.6)],
+     [(23, 20.0), (27.0, 24.0), (28.2, 28.0), (29.8, 32.0), (33.4, 36.0), (38.0, 40.0)]),
+    ('far right', 0.2,
+     [(26, 33.0), (36, 30.0), (43, 27.0), (49, 24.6), (53, 23.6)],
+     [(53, 23.6), (57, 24.8), (62, 26.6), (72, 28.6)],
+     [(53, 23.6), (55.0, 27.0), (55.5, 30.5), (58.0, 34.0), (62.0, 37.0), (66.0, 40.0)]),
+    ('elk ridge', 0.45,
+     [(-8, 38.5), (2, 36.2), (10, 34.2), (18, 32.8), (27, 31.9), (36, 31.4), (41, 31.2)],
+     [(41, 31.2), (47, 32.2), (54, 34.4), (61, 37.2), (72, 40.5)],
+     [(41, 31.2), (44.0, 34.0), (49.0, 37.0), (56.0, 40.0), (64.0, 43.0), (72.0, 46.0)]),
+    ('near right', 0.7,
+     [(28, 47.0), (36, 43.4), (44, 38.4), (50, 33.8), (55, 30.0), (60, 27.6)],
+     [(60, 27.6), (64, 28.0), (72, 29.6)],
+     [(60, 27.6), (58.6, 33.0), (59.4, 38.0), (62.4, 43.0), (67.0, 48.0)]),
+    ('near left', 1.0,
+     [(-8, 29.0), (0, 27.6), (4, 27.0)],
+     [(4, 27.0), (10, 28.8), (18, 32.4), (28, 37.8), (40, 43.4), (52, 47.2), (72, 50.8)],
+     [(4, 27.0), (9.6, 33.0), (11.8, 40.0), (14.2, 47.0), (18.8, 54.0), (23.0, 62.0)]),
 ]
-ELK_DUNE = 3
-# the creek's ribbons of ice across its bed: (depth, sway, frequency, phase, half-width)
-ICE = [(14.6, 1.2, 0.13, 0.4, 0.4), (21.5, 2.6, 0.075, 2.6, 0.75)]
+ELK_RIDGE = 2
 
 
-def _prep():
+def face_row(y):
+    """The face's row for an art row: the rows above FLOOR squeezed down toward it."""
+    return np.where(y < FLOOR, FLOOR - (FLOOR - y) * SQUEEZE, y)
+
+
+def art_row(y):
+    return np.where(y < FLOOR, FLOOR - (FLOOR - y) / SQUEEZE, y)
+
+
+def cr_curve(pts, n=16):
+    """A Catmull-Rom curve through the points, sampled n times a span."""
+    p = [np.array(q, float) for q in pts]
+    p = [2 * p[0] - p[1]] + p + [2 * p[-1] - p[-2]]
     out = []
-    for axis, pts, wl, wr in DUNES:
-        a = np.array([p[0] for p in pts])
-        c = np.array([p[1] for p in pts])
-        h = np.array([p[2] for p in pts])
-        out.append((axis, a, c, h, wl, wr))
-    return out
+    for i in range(1, len(p) - 2):
+        for t in np.linspace(0, 1, n, endpoint=False):
+            t2, t3 = t * t, t * t * t
+            out.append(0.5 * ((2 * p[i]) + (-p[i - 1] + p[i + 1]) * t
+                              + (2 * p[i - 1] - 5 * p[i] + 4 * p[i + 1] - p[i + 2]) * t2
+                              + (-p[i - 1] + 3 * p[i] - 3 * p[i + 1] + p[i + 2]) * t3))
+    out.append(p[-2])
+    return np.array(out)
 
 
-_DUNES = _prep()
+_RG = {}
 
 
-def _smooth_interp(a, xs, ys):
-    """Catmull-Rom through (xs, ys), held flat beyond the ends."""
-    a = np.clip(a, xs[0], xs[-1])
-    i = np.clip(np.searchsorted(xs, a) - 1, 0, len(xs) - 2)
-    u = (a - xs[i]) / (xs[i + 1] - xs[i])
-    p0 = ys[np.maximum(i - 1, 0)]
-    p1, p2 = ys[i], ys[i + 1]
-    p3 = ys[np.minimum(i + 2, len(xs) - 1)]
-    return 0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u
-                  + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+def ridge_curves(k):
+    """Ridge k's skyline (xs, ys, a sharp corner at the peak) and its crest (ys, xs), sampled."""
+    if k not in _RG:
+        name, depth, left, right, crest = RIDGES[k]
+        a, b = cr_curve(left), cr_curve(right)
+        sky = np.concatenate([a, b[1:]])
+        c = cr_curve(crest)
+        _RG[k] = (sky[:, 0], sky[:, 1], c[:, 1], c[:, 0])
+    return _RG[k]
 
 
-def dune_height(k, x, z):
-    """One dune's height at ground points (x, z): a rounded windward back rising to the crest, a steep, slightly
-    concave slip face falling from it."""
-    axis, a, c, h, wl, wr = _DUNES[k]
-    along, across = (z, x) if axis == 'z' else (x, z)
-    hc = np.maximum(0.0, _smooth_interp(along, a, h))
-    cc = _smooth_interp(along, a, c)
-    s = across - cc                       # > 0 beyond the crest: right of a 'z' crest, behind an 'x' crest
-    out_of = np.maximum(0.0, np.maximum(a[0] - along, along - a[-1]))
-    back = np.clip(-s / np.maximum(wl * hc, 1e-3), 0, None)
-    slip = np.clip(s / np.maximum(wr * hc, 1e-3), 0, None)
-    u = np.minimum(back, 1.0)
-    f_back = 0.6 * (1 - u) ** 2 * (1 + 2 * u) + 0.4 * (1 - u) ** 1.5
-    f_slip = np.clip(1 - slip, 0, 1) ** 1.25
-    f = np.where(s < 0, f_back, f_slip)
-    return np.where(out_of > 0, 0.0, hc * f)
+def skyline(k, x):
+    sx, sy, _, _ = ridge_curves(k)
+    return np.interp(x, sx, sy)
 
 
-def ground(x, z):
-    """The height field: a gently rising sand sheet with the dunes on it, joined by a smooth maximum, so hollows
-    between dunes are rounded and only the crests are sharp."""
-    base = 0.25 * sstep((z - CREEK) / 6.0) + 0.35 * sstep((z - CREEK - 8) / 40.0)
-    k = 0.45
-    acc = np.exp(base / k)
-    for d in range(len(_DUNES)):
-        acc = acc + np.exp(dune_height(d, x, z) / k) - 1.0
-    return k * np.log(acc)
+def crest_x(k, y):
+    """The crest's column at row y, carried on straight past its last point."""
+    _, _, cy, cx = ridge_curves(k)
+    x = np.interp(y, cy, cx)
+    slope = (cx[-1] - cx[-2]) / (cy[-1] - cy[-2])
+    return np.where(y > cy[-1], cx[-1] + (y - cy[-1]) * slope, x)
 
 
-def raycast(art, ss=3):
-    """March every sub-column of the panel from near to far over the ground; for each sub-pixel keep the ground
-    point it sees (x, z), or none (the sky and the range beyond)."""
-    cam = CAM[art]
-    W, H = N * ss, N * ss
-    sx = (np.arange(W) + 0.5) / ss
-    top = np.full(W, H, int)
-    hx = np.full((H, W), np.nan)
-    hz = np.full((H, W), np.nan)
-    z = Z_NEAR
-    while z < Z_FAR:
-        wx = (sx - 32.0) * z / cam['fx']
-        hh = ground(wx, np.full_like(wx, z))
-        sy = cam['hr'] - cam['fy'] * (hh - cam['h']) / z
-        sub = np.clip(np.ceil(sy * ss - 0.5).astype(int), 0, H)
-        for col in np.nonzero(sub < top)[0]:
-            hx[sub[col]:top[col], col] = wx[col]
-            hz[sub[col]:top[col], col] = z
-            top[col] = sub[col]
-        z += max(0.02, 0.006 * z)
-    return hx, hz
+def creek_top(x):
+    """The creek bed's soft wavy edge under the nearest dune."""
+    return 56.4 + 0.8 * np.sin(x * 0.11 + 0.6) + 0.45 * np.sin(x * 0.29 + 2.0)
 
 
-def sun_dir(g):
-    """The sun's direction (toward it) at warmth g: low in the west, on the left and a little behind the viewer,
-    sinking a little as the light warms."""
-    elev = math.radians(17.0 - 3.0 * g)
-    az = math.radians(8.0)          # how far round toward the viewer from straight left
-    return np.array([-math.cos(elev) * math.cos(az), math.sin(elev), -math.cos(elev) * math.sin(az)])
+# the creek's braided ice threads: (row, swing, frequency, phase, width)
+ICE = [(58.6, 1.3, 0.15, 0.3, 0.5), (60.0, 1.2, 0.10, 2.2, 0.42), (61.6, 1.0, 0.21, 4.0, 0.34)]
+
+SS = 3
 
 
-def normals(x, z, e=0.08):
-    hx = (ground(x + e, z) - ground(x - e, z)) / (2 * e)
-    hz = (ground(x, z + e) - ground(x, z - e)) / (2 * e)
-    n = np.stack([-hx, np.ones_like(hx), -hz], axis=-1)
-    return n / np.linalg.norm(n, axis=-1, keepdims=True)
+def dune_fields(art):
+    """Per sub-pixel: which ridge (or -1 for none, len(RIDGES) for the creek) and the static fields the light needs.
+    Kept once per version."""
+    W = N * SS
+    sxs = (np.arange(W) + 0.5) / SS
+    X, Yp = np.meshgrid(sxs, sxs)
+    Y = Yp if art else art_row(Yp)
+    who = np.full(X.shape, -1)
+    for k in range(len(RIDGES)):
+        who = np.where(Y >= skyline(k, X), k, who)
+    creek = Yp >= creek_top(X)
+    who = np.where(creek, len(RIDGES), who)
+    f = dict(X=X, Y=Y, Yp=Yp, who=who)
+    # each ridge's own measures
+    s = np.zeros(X.shape)      # how far down the ridge, 0 on its skyline .. 1 at its foot
+    dc = np.zeros(X.shape)     # distance from the crest, + into the lit back, - into the slip face
+    depth = np.zeros(X.shape)
+    along = np.zeros(X.shape)
+    for k, (name, dp, left, right, crest) in enumerate(RIDGES):
+        m = who == k
+        if not m.any():
+            continue
+        x, y = X[m], Y[m]
+        top = crest[0][1]
+        foot = crest[-1][1]
+        s[m] = np.clip((y - skyline(k, x)) / (foot - top), 0, 1.5)
+        dc[m] = crest_x(k, y) - x
+        depth[m] = dp
+        ang = math.atan2(crest[-1][1] - top, crest[-1][0] - crest[0][0])
+        along[m] = x * math.cos(ang) + y * math.sin(ang)
+    f.update(s=s, dc=dc, depth=depth, along=along)
+    # snow: a few soft irregular patches lying down the lower slip faces and in the hollows at the ridges' feet
+    n1 = nz(along * 0.13 + 3.1 * depth, (X * math.sin(0.6) - Y * math.cos(0.6)) * 0.3, 1.0, 81)
+    n2 = nz(X * 0.12, Y * 0.35 + 7 * depth, 1.0, 82)
+    n3 = nz(X * 0.2, Y * 0.2 + 5 * depth, 1.0, 86)
+    slipsnow = (dc < -1.5) * sstep((s - 0.22) / 0.25) * sstep((n1 - 0.52) / 0.07) * sstep((n3 - 0.35) / 0.15)
+    footsnow = (dc > 0) * sstep((s - 0.86) / 0.08) * sstep((n2 - 0.66) / 0.08)
+    f['snow'] = np.where((who >= 0) & (who < len(RIDGES)), np.maximum(slipsnow, footsnow) * 0.9, 0.0)
+    f['ripn'] = nz(X * 0.1, Y * 0.1, 1.0, 83)
+    f['cn'] = nz(X * 0.08, Yp * 0.5, 1.0, 84)
+    return f
 
 
-def cast_shadow(x, z, h, L):
-    """1 where a point lies in the shadow another dune's crest casts toward the low sun, else 0, softened."""
-    lh = np.array([L[0], L[2]])
-    lh = lh / np.linalg.norm(lh)
-    tan = L[1] / math.hypot(L[0], L[2])
-    sh = np.zeros_like(x)
-    for t in np.arange(0.4, 30.0, 0.5):
-        px, pz = x + lh[0] * t, z + lh[1] * t
-        over = ground(px, pz) - (h + 0.05 + t * tan)
-        sh = np.maximum(sh, np.clip(over / 0.15, 0, 1))
-    return sh
+_DF = {}
 
 
-def dune_shading(art, ss=3):
-    """For each sub-pixel the raycast sees: its ground point, height, normal, how the near crest lies, and the snow
-    on it. Kept once per version; the light is applied per pose."""
-    hx, hz = raycast(art, ss)
-    m = ~np.isnan(hx)
-    x, z = hx[m], hz[m]
-    h = ground(x, z)
-    n = normals(x, z)
-    # hollows: how far a point lies below the mean of the ground round it
-    r = 1.2
-    mean = (ground(x + r, z) + ground(x - r, z) + ground(x, z + r) + ground(x, z - r)) / 4
-    hollow = mean - h
-    # how high up its own dune each point lies, 0 at the foot .. 1 on the crest
-    hs = np.stack([dune_height(k, x, z) for k in range(len(_DUNES))])
-    k = np.argmax(hs, axis=0)
-    hc = np.stack([np.maximum(0.0, _smooth_interp(z if _DUNES[j][0] == 'z' else x, _DUNES[j][1], _DUNES[j][3]))
-                   for j in range(len(_DUNES))])
-    up = np.clip(hs[k, np.arange(len(x))] / np.maximum(hc[k, np.arange(len(x))], 0.5), 0, 1)
-    return dict(mask=m, x=x, z=z, h=h, n=n, hollow=hollow, up=up, which=k, ss=ss)
-
-
-_DS = {}
-
-
-def shading(art):
-    if art not in _DS:
-        _DS[art] = dune_shading(art)
-    return _DS[art]
+def fields(art):
+    if art not in _DF:
+        _DF[art] = dune_fields(art)
+    return _DF[art]
 
 
 def dune_light(art, g):
-    """The dunes' colours and coverage at warmth g. The backs facing the low sun glow gold to apricot, deepening
-    smoothly toward their feet; slip faces and cast shadows fall to deep amber-umber cooled with the sky's blue;
-    snow lies in streaks along the shaded lee sides and in the hollows, blue in shade and pink-cream where the sun
-    reaches; the creek bed in front is pale with ice, rippled in a few long soft lines."""
-    d = shading(art)
-    L = sun_dir(g)
-    x, z, h, n = d['x'], d['z'], d['h'], d['n']
-    direct = np.clip(n @ L, 0, None)
-    # the crests' shadows fall over the dunes, not out across the low sand sheet in front, where a lone soft
-    # shadow reads as a smudge
-    sh = cast_shadow(x, z, h, L) * sstep((h - 0.8) / 0.6)
-    sun = direct * (1 - sh)
-    up = d['up']
-    lit = np.clip(sun / 0.6, 0, 1) * (0.5 + 0.5 * up ** 0.8)
-    tlit = np.clip((sun - 0.01) / 0.045, 0, 1)[:, None]
-    far = np.clip((z - 30) / 120.0, 0, 1)
-    sky_t = np.clip(n[:, 1], 0, 1)
-    # the sand: gold to apricot in the sun, deepening smoothly toward the feet of the backs; in the shade a warm
-    # amber-umber, cooled toward the sky's blue where the face turns up to it and lower down
-    sand_sun = vramp('co_dunes_sand', 2.1 + 4.9 * lit + 0.25 * g + 0.8 * sstep((up - 0.92) / 0.06))
-    sand_sun = sand_sun + (vramp('co_alpenglow', 3.4 + 2.6 * lit) - sand_sun) * (0.16 * g * lit)[:, None]
-    umber = vramp('co_dunes_umber', 1.6 + 2.2 * up + 0.6 * far + 1.2 * (1 - up) ** 3)
-    blue = vramp('co_snow', 1.8 + 1.2 * sky_t + 0.6 * far)
-    shade_c = umber + (blue - umber) * (0.12 + 0.22 * (1 - up))[:, None]
-    # faint wind ripples along the contours of the sunlit backs, a few long soft lines
-    rip = sstep((np.sin(h * 5.2 + 2.2 * nz(x * 0.12, z * 0.12, 1.0, 71) * 3.0) - 0.86) / 0.14)
-    rip *= sstep((lit - 0.35) / 0.3) * (1 - up) * (z > CREEK + 2)
-    sand_sun = sand_sun + (vramp('co_dunes_sand', 1.8 + 5.0 * lit + 0.5 * g) - sand_sun) * (0.55 * rip)[:, None]
-    sand = shade_c + (sand_sun - shade_c) * tlit
-    # snow: a few long streaks lying along the contours of the shaded lee sides, and drifts in the hollow at the
-    # dunes' feet along the creek
-    along = x + z
-    streak = nz(h * 1.1 + 0.9 * nz(along * 0.03, h * 0.2, 1.0, 53), along * 0.035, 1.0, 51)
-    lee = 1 - tlit[:, 0]
-    patchy = sstep((nz(along * 0.05, h * 0.12, 1.0, 55) - 0.25) / 0.18)
-    snow = lee * patchy * sstep((streak - 0.6 + 0.12 * (1 - up)) / 0.05)
-    drift = nz(x * 0.09, z * 0.6, 1.0, 54)
-    foot = (1 - np.clip((z - CREEK - 1.0) / 2.5, 0, 1)) * (z > CREEK + 0.8)
-    snow = np.maximum(snow, foot * lee * sstep((drift - 0.58) / 0.06))
-    snow *= (z > CREEK + 0.8)
-    snow_shade = vramp('co_snow', 6.0 + 1.6 * sky_t)
-    snow_sun = np.array([arr(sun_snow(0.5 + 0.45 * l)) for l in lit])
-    snow_c = snow_shade + (snow_sun - snow_shade) * tlit
-    col = sand + (snow_c - sand) * snow[:, None]
-    # haze toward the range: far dunes take a little of the low sky
-    col = col + (arr(sky_colour(art, 40)) - col) * (0.12 * far)[:, None]
-    # the creek bed: flat wet sand, rippled in a few long soft lines, with braided ribbons of pale ice across it
-    creek = z < CREEK + 1.5
-    if creek.any():
-        cx, cz = x[creek], z[creek]
-        edge = sstep((cz - CREEK + 1.0) / 2.5)
-        ice = np.zeros_like(cx)
-        for z0, amp, f, ph, w in ICE:
-            mid = z0 + amp * np.sin(cx * f + ph) + 0.4 * amp * np.sin(cx * f * 2.3 + 1.7 * ph)
-            wd = w * (0.6 + 0.8 * nz(cx * 0.08, z0, 1.0, 63))
-            ice = np.maximum(ice, sstep((wd - np.abs(cz - mid)) / (0.25 * wd + 0.05) + 0.5))
-        rip = sstep((np.sin(cz * 1.3 + 0.08 * cx + 4.0 * nz(cx * 0.04, cz * 0.15, 1.0, 61)) - 0.9) / 0.1)
-        rip *= sstep((nz(cx * 0.07, cz * 0.3, 1.0, 65) - 0.5) / 0.15)
-        sandc = vramp('co_dunes_sand', 4.0 + 0.4 * g + 0.6 * nz(cx * 0.1, cz * 0.5, 1.0, 64))
-        sandc = sandc + (vramp('co_snow', 5.0 + 0.6 * np.clip((22.0 - cz) / 8.0, 0, 1)) - sandc) * 0.26
-        sandc = sandc + (vramp('co_dunes_sand', 3.0 + 0.4 * g) - sandc) * (0.4 * rip)[:, None]
-        wet = sstep((cz - CREEK + 2.2) / 1.6) * (1 - sstep((cz - CREEK - 0.6) / 0.6))
-        sandc = sandc + (vramp('co_dunes_umber', 3.2) - sandc) * (0.5 * wet)[:, None]
-        icy = vramp('co_ice', 5.0 + 1.2 * ice)
-        icy = icy + (vramp('co_snow', 7.4 + 1.6 * ice) - icy) * 0.55
-        c = sandc + (icy - sandc) * ice[:, None]
-        col[creek] = c + (col[creek] - c) * edge[:, None]
-    # back to the panel: average the sub-pixels
-    ss = d['ss']
-    H = W = N * ss
-    img = np.zeros((H, W, 3))
-    img[d['mask']] = col
-    m = d['mask'].astype(float)
-    cov = m.reshape(N, ss, N, ss).mean(axis=(1, 3))
-    tot = (img * m[..., None]).reshape(N, ss, N, ss, 3).sum(axis=(1, 3))
-    out = tot / np.maximum(m.reshape(N, ss, N, ss).sum(axis=(1, 3)), 1e-6)[..., None]
-    return out, cov
+    """The dunes' and the creek's colours and coverage at warmth g."""
+    f = fields(art)
+    X, Y, Yp, who, s, dc, depth = f['X'], f['Y'], f['Yp'], f['who'], f['s'], f['dc'], f['depth']
+    near = depth
+    # the lit backs: brightest by the crest and high up, deepening smoothly toward the foot; the shade of the hollow
+    # at the foot creeps up a little as the sun sinks
+    dl = np.clip(dc, 0, None)
+    idx = 6.7 - 2.6 * np.clip(s, 0, 1) ** 0.9 - 0.8 * (1 - np.exp(-dl / 16.0)) + 0.5 * np.exp(-dl / 1.2)
+    idx -= 1.1 * sstep((s - (0.84 - 0.14 * g)) / 0.16)
+    idx += 0.25 * g - 0.35 * near
+    rip = sstep((np.sin(Y * 1.4 + X * 0.18 + 5.0 * f['ripn']) - 0.86) / 0.14) * (0.2 + 0.4 * near)
+    idx -= 0.6 * rip * (s > 0.15)
+    lit = vramp('co_dunes_sand', idx)
+    lit = lit + (vramp('co_alpenglow', 4.2 + 1.6 * (1 - s)) - lit) * (0.10 * g + 0.10 * (1 - near))[..., None]
+    # the slip faces: warm amber-umber, darkest just under the crest, lighter and bluer lower down where the sky and
+    # the sand round them light them
+    ds = np.clip(-dc, 0, None)
+    sl = np.clip(s, 0, 1)
+    um = vramp('co_dunes_umber', 3.5 + 1.7 * sl + 0.5 * (1 - np.exp(-ds / 8.0)) - 1.4 * np.exp(-ds / 1.4) - 0.2 * near)
+    blue = vramp('co_snow', 2.6 + 1.6 * sl)
+    slip = um + (blue - um) * (0.10 + 0.18 * sl)[..., None]
+    low = np.maximum(sl, np.clip((Y - 40.0) / 18.0, 0, 1))     # light thrown up from the creek's ice and sand
+    slip = slip + (vramp('co_dunes_sand', 3.4 + 0.4 * g) - slip) * (0.45 * low ** 1.2)[..., None]
+    # the crest's edge, anti-aliased by the sub-pixels
+    t = np.clip(dc + 0.5, 0, 1)[..., None]
+    col = slip + (lit - slip) * t
+    # snow, blue-white in the shade
+    snow = vramp('co_snow', 5.8 + 0.9 * sl)
+    snow = snow + (arr(warm_snow(0.4)) - snow) * 0.2
+    col = col + (snow - col) * f['snow'][..., None]
+    # far ridges take the pink haze of the air toward the range
+    haze = mix(ramp('co_alpenglow', 5.4 + 0.4 * g), sky_colour(art, 36), 0.35)
+    col = col + (arr(haze) - col) * (0.42 * (1 - depth) ** 1.3)[..., None]
+    # the creek bed: pale wet sand under a skin of ice, braided threads of clear ice across it, soft sandy ripples
+    cm = who == len(RIDGES)
+    if cm.any():
+        x, y = X[cm], Yp[cm]
+        sand = vramp('co_dunes_sand', 4.3 + 0.2 * g + 0.6 * f['cn'][cm])
+        sand = sand + (vramp('co_snow', 5.6 + 0.6 * np.clip((y - 57) / 6, 0, 1)) - sand) * 0.36
+        rip = sstep((np.sin(x * 0.7 + y * 2.4 + 4.0 * f['cn'][cm]) - 0.8) / 0.2)
+        sand = sand + (vramp('co_dunes_sand', 3.4) - sand) * (0.22 * rip)[:, None]
+        wet = 1 - sstep((y - creek_top(x)) / 1.0)
+        sand = sand + (vramp('co_dunes_umber', 3.6) - sand) * (0.5 * wet)[:, None]
+        ice = np.zeros_like(x)
+        for r0, amp, fr, ph, w in ICE:
+            mid = r0 + amp * np.sin(x * fr + ph) + 0.35 * amp * np.sin(x * fr * 2.7 + 1.3 * ph)
+            wd = w * (0.5 + 0.9 * nz(x * 0.09, r0, 1.0, 85))
+            ice = np.maximum(ice, sstep((wd - np.abs(y - mid)) / (0.3 * wd + 0.05) + 0.5))
+        icy = vramp('co_ice', 5.0 + 1.0 * ice)
+        icy = icy + (vramp('co_snow', 7.2) - icy) * 0.5
+        col[cm] = sand + (icy - sand) * (0.85 * ice)[:, None]
+    has = (who >= 0).astype(float)
+    tot = (col * has[..., None]).reshape(N, SS, N, SS, 3).sum(axis=(1, 3))
+    cnt = has.reshape(N, SS, N, SS).sum(axis=(1, 3))
+    return tot / np.maximum(cnt, 1e-6)[..., None], cnt / SS / SS
 
 
-def nearest_z(art):
-    """Each pixel's nearest ground depth (for the elk: what stands in front of them)."""
-    d = shading(art)
-    ss = d['ss']
-    zz = np.full(d['mask'].shape, np.inf)
-    zz[d['mask']] = d['z']
-    return zz.reshape(N, ss, N, ss).min(axis=(1, 3)), zz
+_FRONT = {}
+
+
+def front_cover(art):
+    """How much of each pixel the ridges nearer than the elk's ridge, and the creek, cover: the elk walk behind them."""
+    if art not in _FRONT:
+        who = fields(art)['who']
+        _FRONT[art] = (who > ELK_RIDGE).astype(float).reshape(N, SS, N, SS).mean(axis=(1, 3))
+    return _FRONT[art]
+
+
+def elk_row(art, x):
+    """The elk's crest's row at column x."""
+    y = float(skyline(ELK_RIDGE, x))
+    return y if art else float(face_row(y))
 
 
 # ---- the elk
 
-# Fixed hand-drawn sprites, facing right (mirrored for the left), never rotated, with no eye pixels: a dark mane and
-# legs, a darker neck and head, a brown-tan body lit along the back, a pale rump. The bull carries small antlers, a
-# beam leaning back with one short tine, so they never cross. Poses: 'a' mid-stride, 'b' legs passing, 'up' standing
-# with the head raised. The rows' letters: m mane and legs, n neck, h head, b body, B the lit back, r rump, a antler.
-ELK_LEGEND = {'m': ('co_dunes_elk', 0.3), 'n': ('co_dunes_elk', 1.0), 'h': ('co_dunes_elk', 1.6),
-              'b': ('co_dunes_elk', 3.6), 'B': ('co_dunes_elk', 4.6), 'r': ('co_dunes_elk', 6.4),
-              'a': ('co_dunes_elk', 5.4)}
+# Fixed hand-drawn sprites, facing right, never rotated, with no eye pixels: small dark silhouettes far off on the
+# crest, a body two rows deep, long legs, the neck raised from the shoulders' hump and the head held forward. The bull
+# carries antlers, one beam sweeping back from the head, so they never cross. Poses: 'a' striding, 'b' legs passing,
+# 'up' standing with the head raised. Letters: b body and legs, n neck and mane, h head, a antler.
+ELK_LEGEND = {'b': ('co_dunes_elk', 1.5), 'n': ('co_dunes_elk', 0.5), 'h': ('co_dunes_elk', 1.0),
+              'a': ('co_dunes_elk', 4.4)}
 ELK_SPRITES = {
-    'bull_a': ["....a.a..",
-               ".....aa..",
-               "......nhh",
-               "......nn.",
-               "rBBBBBnn.",
-               "rbbbbbbb.",
-               ".mbbbbbm.",
-               ".mm...mm.",
-               "m..m.m..m"],
-    'bull_b': ["....a.a..",
-               ".....aa..",
-               "......nhh",
-               "......nn.",
-               "rBBBBBnn.",
-               "rbbbbbbb.",
-               ".mbbbbbm.",
-               ".m.....m.",
-               ".m.....m."],
-    'bull_up': [".....a.a.",
-                "......aa.",
-                ".......hh",
-                ".......n.",
-                "......nn.",
-                "rBBBBBnn.",
-                "rbbbbbbb.",
-                ".mbbbbbm.",
-                ".m.....m.",
-                ".m.....m."],
-    'cow_a': [".....nhh",
-              ".....nn.",
-              "rBBBBnn.",
-              "rbbbbbb.",
-              ".mbbbbm.",
-              ".m....m.",
-              "m.m..m.m"],
-    'cow_b': [".....nhh",
-              ".....nn.",
-              "rBBBBnn.",
-              "rbbbbbb.",
-              ".mbbbbm.",
-              ".m....m.",
-              ".m....m."],
-    'cow_up': ["......hh",
-               "......n.",
-               ".....nn.",
-               "rBBBBnn.",
-               "rbbbbbb.",
-               ".mbbbbm.",
-               ".m....m.",
-               ".m....m."],
-    'calf_a': ["....nh",
-               "rBBBn.",
-               "rbbbb.",
-               ".m..m.",
-               ".m...m"],
-    'calf_b': ["....nh",
-               "rBBBn.",
-               "rbbbb.",
-               ".m..m.",
-               ".m..m."],
+    'cow_a': ["....nh",
+              "bbbnn.",
+              "bbbb..",
+              "b..b..",
+              "b...b."],
+    'cow_b': ["....nh",
+              "bbbnn.",
+              "bbbb..",
+              ".b.b..",
+              ".b.b.."],
+    'cow_up': [".....h",
+               "....n.",
+               "bbbnn.",
+               "bbbb..",
+               ".b.b..",
+               ".b.b.."],
+    'bull_a': ["...a...",
+               "....aah",
+               ".....n.",
+               "bbbbnn.",
+               "bbbbb..",
+               "b...b..",
+               "b....b."],
+    'bull_b': ["...a...",
+               "....aah",
+               ".....n.",
+               "bbbbnn.",
+               "bbbbb..",
+               ".b..b..",
+               ".b..b.."],
 }
 
 
-def sprite_pixels(name, facing, x0, y0):
-    """A sprite's pixels with its top-left at (x0, y0), mirrored when facing left (-1)."""
-    rows = ELK_SPRITES[name]
-    w = len(rows[0])
+def sprite_pixels(name, x0, y0):
+    """A sprite's pixels with its top-left at (x0, y0)."""
     out = {}
-    for j, row in enumerate(rows):
+    for j, row in enumerate(ELK_SPRITES[name]):
         for i, ch in enumerate(row):
             if ch in ELK_LEGEND:
-                xx = x0 + (i if facing > 0 else w - 1 - i)
-                out[(xx, y0 + j)] = ramp(*ELK_LEGEND[ch])
+                out[(x0 + i, y0 + j)] = ramp(*ELK_LEGEND[ch])
     return out
 
 
-def crest_screen(art, wx):
-    """Where the elk's crest is on screen at ground x: (screen x, screen row of the crest's top, its depth)."""
-    axis, a, c, h, wl, wr = _DUNES[ELK_DUNE]
-    z = float(_smooth_interp(np.array([wx]), a, c)[0])
-    hh = float(ground(np.array([wx]), np.array([z]))[0])
-    cam = CAM[art]
-    return 32.0 + wx * cam['fx'] / z, cam['hr'] - cam['fy'] * (hh - cam['h']) / z, z
-
-
-_CREST_ROW = {}
-
-
-def crest_row(art, sx):
-    """The elk's crest's screen row at screen column sx."""
-    if art not in _CREST_ROW:
-        pts = [crest_screen(art, wx) for wx in np.arange(-40.0, 40.0, 0.25)]
-        _CREST_ROW[art] = (np.array([p[0] for p in pts]), np.array([p[1] for p in pts]))
-    xs, ys = _CREST_ROW[art]
-    return float(np.interp(sx, xs, ys))
-
-
-# The herd, lead first, walking right: (kind, left edge at frame 0, rows below the crest, steps of its own). The calf
-# walks beside the lead cow on the near side, a little lower; the gaps between them are uneven. The last cow is the
-# one that stops and lifts its head.
-HERD = [('cow', 41, 0), ('calf', 35, 2), ('bull', 23, 0), ('cow', 13, 0), ('cow', 2, 0)]
-LOOP = 74                     # the file repeats every LOOP columns and walks exactly that far in a loop
-PAUSE = (9, 11)               # the last cow stands, head raised, over these poses, then catches up
-HEAD_UP = (9, 11)
+# The herd, walking right along the crest: (kind, left edge at frame 0). Frame 0 has four of them strung along the
+# crest's left end, the last just come out from behind the near left dune, and the fifth out of sight behind the near
+# right one; the gaps between them are uneven. They walk LOOP columns a loop, going behind the near right dune and
+# coming out again from behind the near left one, so every pose runs into the next and the last into the first. The
+# fourth, a cow, is the one that stops and lifts its head.
+HERD = [('cow', 45), ('bull', 35), ('cow', 21), ('cow', 10), ('cow', 54)]
+LOOP = 58
+X_HIDE = 2                    # the left edge at which an elk is wholly behind the near left dune
+PAUSER = 3
+PAUSE = (11, 13)              # the pausing cow stands with its head raised over these poses, then catches up
+HEAD_UP = (11, 13)
 
 
 def base_steps():
-    """The columns the herd walks at each pose: 2 or 3, evenly mixed, LOOP in all."""
+    """The columns the herd walks at each pose: 1 or 2, evenly mixed, LOOP in all."""
     return [round((k + 1) * LOOP / BEATS) - round(k * LOOP / BEATS) for k in range(BEATS)]
 
 
 def elk_steps(i):
-    """Elk i's steps at each pose. The last cow stands still through PAUSE, then takes one longer stride every
-    other pose until it has made up the distance."""
+    """Elk i's steps at each pose. The pausing cow stands still through PAUSE, then takes one longer stride on
+    some later poses until it has made up the distance."""
     st = base_steps()
-    if i != len(HERD) - 1:
+    if i != PAUSER:
         return st
     lag = sum(st[p] for p in range(PAUSE[0], PAUSE[1] + 1))
     for p in range(PAUSE[0], PAUSE[1] + 1):
         st[p] = 0
-    short = [p for p in range(PAUSE[1] + 2, BEATS) if st[p] == 2]
+    short = sorted(range(PAUSE[1] + 2, BEATS), key=lambda p: (st[p], p))[:lag]
+    short.sort()
     pick = [short[round(j * (len(short) - 1) / max(1, lag - 1))] for j in range(lag)]
     assert len(set(pick)) == lag, (lag, short)
     for p in pick:
@@ -744,43 +663,46 @@ def elk_steps(i):
 
 
 def elk_state(i, p):
-    """(sprite, left edge, foot row offset) of elk i at pose p."""
-    kind, x0, dy = HERD[i]
+    """(sprite, left edge) of elk i at pose p."""
+    kind, x0 = HERD[i]
     st = elk_steps(i)
     x = x0 + sum(st[:p])
     walked = sum(1 for q in range(p) if st[q] > 0)
-    if st[p - 1 if p else BEATS - 1] == 0 or (i == len(HERD) - 1 and PAUSE[0] <= p <= PAUSE[1]):
-        name = kind + ('_up' if HEAD_UP[0] <= p <= HEAD_UP[1] and kind + '_up' in ELK_SPRITES else '_b')
+    if i == PAUSER and PAUSE[0] <= p <= PAUSE[1]:
+        name = kind + ('_up' if HEAD_UP[0] <= p <= HEAD_UP[1] else '_b')
     else:
         name = kind + ('_a' if (walked + i) % 2 == 0 else '_b')
-    w = len(ELK_SPRITES[name][0])
-    x = (x + w + 1) % LOOP - w - 1
-    return name, x, dy
+    x = (x - X_HIDE) % LOOP + X_HIDE
+    return name, x
 
 
 def herd(im, art, p):
-    """The herd at pose p, back to front: each elk stands with its feet on the crest under its middle."""
-    for i in sorted(range(len(HERD)), key=lambda i: HERD[i][2]):
-        name, x, dy = elk_state(i, p)
+    """The herd at pose p: each elk stands with its feet on the crest under its middle, behind the nearer dunes."""
+    front = front_cover(art)
+    for i in range(len(HERD)):
+        name, x = elk_state(i, p)
         rows = ELK_SPRITES[name]
         w, h = len(rows[0]), len(rows)
-        foot = int(math.floor(crest_row(art, x + w / 2.0) + 0.35)) + dy
-        for (px, py), c in sprite_pixels(name, 1, x, foot - h + 1).items():
-            put(im, px, py, c)
+        foot = int(math.floor(elk_row(art, x + w / 2.0) + 0.3))
+        shown = [((px, py), c, 1.0 - front[py, px]) for (px, py), c in sprite_pixels(name, x, foot - h + 1).items()
+                 if 0 <= px < N and 0 <= py < N and front[py, px] < 0.98]
+        # an elk shows only while at least half of it clears the nearer dunes: a lone dark pixel on a skyline reads
+        # as a dot, and a stub of an elk as a smudge
+        if sum(1 for _, _, a in shown if a > 0.5) < 0.5 * len(sprite_pixels(name, x, 0)):
+            continue
+        for (px, py), c, a in shown:
+            put(im, px, py, c, a)
+
+
+def plume_source(art):
+    """Where the plume leaves the crest: art, the great dune's peak; face, the far right dune's peak, so that it
+    streams out into the right side column below the clock."""
+    k = 0 if art else 1
+    x, y = RIDGES[k][3][0]
+    return x + 0.5, (y if art else float(face_row(y))) + 0.5
 
 
 # ---- the sand plume
-
-def plume_source(art):
-    """Where the plume leaves the crest: art, the great dune's summit; face, the second dune's top, so that it
-    streams out into the right side column below the clock."""
-    k = 0 if art else 1
-    axis, a, c, h, wl, wr = _DUNES[k]
-    i = int(np.argmax(h))
-    z, x, hh = a[i], c[i], h[i]
-    cam = CAM[art]
-    return 32.0 + x * cam['fx'] / z, cam['hr'] - cam['fy'] * (hh - cam['h']) / z
-
 
 def plume(im, art, p):
     """A plume of sand blowing off the crest on the wind: a soft warm veil streaming away to the right and a little
