@@ -339,6 +339,50 @@
     "dead-horse-point-art",
     "mesa-arch-sunrise-art"
    ]
+  },
+  {
+   "id": "georgia",
+   "title": "Georgia",
+   "description": "Georgia in early spring: azaleas in Savannah, cherry blossom in Macon, the mountains and the sea islands, in animated pixel art.",
+   "soundtrack": "soundtrack-georgia",
+   "designs": [
+    "okefenokee-canoe-art",
+    "savannah-azaleas-art",
+    "tallulah-gorge-art",
+    "atlanta-dogwoods-art",
+    "jekyll-driftwood-art",
+    "peach-blossom-orchard-art",
+    "providence-canyon-art",
+    "cumberland-horses-art",
+    "tybee-lighthouse-art",
+    "macon-cherry-blossoms-art",
+    "golden-isles-marsh-art",
+    "vidalia-fields-art",
+    "chattooga-raft-art",
+    "amicalola-falls-art"
+   ]
+  },
+  {
+   "id": "texas",
+   "title": "Texas",
+   "description": "Texas in bluebonnet season: the Hill Country in flower, the river canyons, the desert and the Gulf, in animated pixel art.",
+   "soundtrack": "soundtrack-texas",
+   "designs": [
+    "guadalupe-peak-art",
+    "balmorhea-pool-art",
+    "austin-bats-art",
+    "stock-tank-windmill-art",
+    "galveston-shrimp-boats-art",
+    "palo-duro-canyon-art",
+    "wind-farm-sunset-art",
+    "terlingua-ghost-town-art",
+    "bluebonnets-hill-country-art",
+    "marfa-lights-art",
+    "chisos-window-art",
+    "brisket-smoker-art",
+    "san-antonio-river-walk-art",
+    "santa-elena-canyon-art"
+   ]
   }
  ]
 }
