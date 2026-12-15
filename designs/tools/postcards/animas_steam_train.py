@@ -419,42 +419,60 @@ def spruce_shadow(im, art):
 
 
 def clinging_spruce(im, art):
-    """A narrow snowy spruce clinging to a shelf of the wall above the track, its foot above the stack's reach:
-    drooping boughs of unlike length, their snow lit warm on the left and blue on the right, deep green needles. The
-    face's stands in the right side column."""
+    """A small ragged group of spruce clinging to a shelf of the wall above the track, their feet above the stack's
+    reach: a taller one leaning a little to the right, the one the snow drops from, a shorter one to its left and a
+    small one half behind it on the right. Each is drawn by hand, irregular: a ragged leaning tip, drooping boughs of
+    unlike length, deep green needles lit on the sunward side and snow loads mostly on the left. The face's group,
+    the taller tree and the small one, stands in the right side column."""
     cx, foot = SPRUCE[art]
-    rows = SPRUCE_ROWS
-    h = len(rows)
-    x0 = int(cx) - SPRUCE_TRUNK
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            if ch in SPRUCE_LEGEND:
-                y = int(foot) - h + 1 + j
-                if not art and 10 <= x0 + i <= 54 and y < 28:
-                    continue
-                put(im, x0 + i, y, SPRUCE_LEGEND[ch]())
+    for dx, dfoot, rows in SPRUCE_GROUP if art else SPRUCE_GROUP[::2]:
+        h = len(rows)
+        x0 = int(cx) - SPRUCE_TRUNK + dx
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch in SPRUCE_LEGEND:
+                    y = int(foot) + dfoot - h + 1 + j
+                    if not art and 10 <= x0 + i <= 54 and y < 28:
+                        continue
+                    put(im, x0 + i, y, SPRUCE_LEGEND[ch]())
 
 
-# hand-drawn: narrow, drooping, three uneven loads of snow; s lit snow, S blue snow, m needles toward the sun,
-# n needles in shade, t trunk
-SPRUCE_ROWS = ['....s.....',
-               '...sSn....',
-               '..smnS....',
-               '..mnnnS...',
-               '.ssmnSS...',
-               's.mmnnnS..',
-               '..ssmnSS..',
-               '.sssmnnSS.',
-               's.mmmnnn.S',
-               '..smmnnSS.',
-               '.sssmmnnSS',
-               'ssmmmnnnnS',
-               '..mmmtnnn.',
-               '.....t....']
-SPRUCE_TRUNK = 5
-SPRUCE_LEGEND = {'s': lambda: warm_snow(0.3), 'S': lambda: ramp('co_snow', 7.6),
-                 'm': lambda: ramp('co_spruce', 3.0), 'n': lambda: ramp('co_spruce', 1.6),
-                 't': lambda: ramp('co_spruce', 0.8)}
+# hand-drawn, each irregular and leaning; s lit snow, S blue snow, m needles toward the sun, n needles in shade, t trunk
+SPRUCE_MAIN = ['....n.....',
+               '....nn....',
+               '...mn.....',
+               '...mnS....',
+               '..smnn....',
+               '...mmnnS..',
+               '.ssmn.....',
+               '..mmmnnS..',
+               '.mmmn.....',
+               'ssmmnnnSS.',
+               '..mmmn....',
+               '.smmmnnnS.',
+               'mmm.tnn...',
+               '....t.....']
+SPRUCE_LEFT = ['..n...',
+               '..mn..',
+               '.smn..',
+               '..mnS.',
+               'ssmn..',
+               '.mmnnS',
+               'smmn..',
+               '..tn..']
+SPRUCE_SMALL = ['.n..',
+                '.mn.',
+                'smnS',
+                '.mn.',
+                'smnn',
+                '.t..']
+# (column offset from the main tree's box, foot offset, rows); drawn back to front
+SPRUCE_GROUP = [(7, 1, SPRUCE_SMALL), (-4, 1, SPRUCE_LEFT), (0, 0, SPRUCE_MAIN)]
+SPRUCE_ROWS = SPRUCE_MAIN
+SPRUCE_TRUNK = 4
+SPRUCE_LEGEND = {'s': lambda: warm_snow(0.3), 'S': lambda: ramp('co_snow', 7.0),
+                 'm': lambda: ramp('co_spruce', 4.4), 'n': lambda: ramp('co_spruce', 2.8),
+                 't': lambda: ramp('co_spruce', 1.2)}
 
 
 # ---- the shelf and the track
@@ -484,13 +502,13 @@ def drop_top(art, x):
 
 # ribs of granite down the drop, hand-placed so that no two join: (column at the top, rows below the lip where it
 # starts, length in rows, width at its foot)
-RIBS = [(3.0, 3.0, 8.0, 3.0), (16.0, 1.0, 12.0, 4.6), (36.0, 1.5, 15.0, 7.0), (57.0, 2.5, 11.0, 3.8)]
+RIBS = [(3.0, 4.0, 6.0, 4.0), (16.0, 3.0, 8.0, 6.0), (36.0, 4.0, 10.0, 8.5), (57.0, 4.5, 7.0, 5.0)]
 
 
 def drop(im, art):
     """Below the shelf's lip, the wall drops away steeply to the river: deep snow in cool blue shade, paling up
-    toward the lip, with ribs of granite running down the fall line (down and a little left), each rising to a
-    point from a broad foot, of unlike width and length, lit a little on its sunward (left) edge. The face's drop
+    toward the lip, with ribs of granite running down the fall line (down and a little left), each short and
+    blunt, broad at its foot, its edges ragged, of unlike width and length, lit a little on its sunward (left) edge. The face's drop
     is shorter, and its ribs with it."""
     scale = 1.0 if art else 0.6
     for x in range(N):
@@ -506,7 +524,7 @@ def drop(im, art):
                 if not 0 <= t <= 1:
                     continue
                 cx = rx - 0.38 * (y + 0.5 - top) + 1.1 * (vnoise(y, rx, 2.0, 65) - 0.5)
-                half = 0.5 * wd * t ** 0.5 * (0.6 + 0.8 * vnoise(y, rx, 1.2, 67)) + 0.3
+                half = 0.5 * wd * t ** 0.35 * (0.55 + 0.9 * vnoise(y, rx, 1.0, 67)) + 0.4
                 a = max(0.0, min(1.0, half + 0.5 - abs(x + 0.5 - cx)))
                 if a > 0:
                     sun = x + 0.5 < cx - half + 1.0
@@ -758,8 +776,8 @@ POWDER = 11          # the pose the clump slides (the train is passing under the
 def spruce_clump(art):
     cx, foot = SPRUCE[art]
     x0 = int(cx) - SPRUCE_TRUNK
-    y = int(foot) - len(SPRUCE_ROWS) + 1 + 10
-    return x0 + 9, y          # the drooping tip of the lowest right bough's snow
+    y = int(foot) - len(SPRUCE_ROWS) + 1 + 9
+    return x0 + 8, y          # the drooping tip of the main tree's long right bough
 
 
 def powder(im, art, p):
