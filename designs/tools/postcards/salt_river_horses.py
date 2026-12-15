@@ -1,20 +1,21 @@
 """salt-river-horses: Salt River Horses, in the Arizona series.
 
 The picture. Golden hour on the Salt River below the Goldfield cliffs. The river is broad and shallow and lies across
-the whole foreground, glowing gold where the low sun strikes it and bronze and plum toward the sides. Tall red cliffs
+the whole foreground, glowing gold where the low sun strikes it and blue-violet toward the sides. Tall red cliffs
 stand behind it, orange where their buttresses face the sun and violet-brown where they turn away. Along the far bank
 grow cottonwoods in bright spring green, and a few small saguaros of unlike shapes stand on the stony slope. The sun is
 low behind the left edge of the picture, so every back, crest and crown has a gold rim.
 
 Something alive. A small band of wild horses wades across in two files: a dark brown and a grey farther off, a bay, a
 chestnut mare and her foal nearer to us. They wade to the left in clean steps of whole pixels, their legs under water
-from the knee. The chestnut stops with her head down to drink and then follows; the foal stands and looks while the band
-goes on, then hurries after its mother. Small gold splashes jump at their feet and leave a flat ring. The river's
+from the knee. The chestnut stops in the gold light with her head lowered toward the water and then follows; the foal
+stands and looks while the band goes on, then hurries after its mother. Small gold splashes jump at their feet and
+leave a flat ring. A thin ripple crosses each leg at the waterline, with a faint broken mirror under it. The river's
 light lies in short broken bars, on every second row only, that slide slowly with the current. The cottonwood leaves
 shimmer.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
-change and the third holds, so there are 32 poses. Frame 0: the whole band in the river, the chestnut drinking. Each horse
+change and the third holds, so there are 32 poses. Frame 0: the whole band in the river, heads up. Each horse
 travels LAP columns a loop, out at the left edge and in again at the right, so all are back in their places as the
 loop ends. The horses are fixed hand-drawn sprites, never turned or scaled.
 
@@ -344,12 +345,10 @@ BIG = {
               '....BBBBm.......', '....BBBBBBBBBB..', '.....BBBBBBBBBBt', '.....BBBBBBBBBBt', '.....BBDDDDBBBBt',
               '.....BK....BBB.t', '.....KK.....KK.t', '......K.....K...'],
 }
-BIG['dip'] = ['................'] * 4 + [
-    '.em.............', 'HHmmm...........', 'HHBBmmBBBBBBBB..', 'hH.BBBBBBBBBBBBt', '.....BBBBBBBBBBt', '.....BBDDDDBBBBt',
-    '.....BK....BB.Kt', '.....K.K...K..Kt', '.....K.K...K..K.']
-BIG['drink'] = ['................'] * 6 + [
-    '......BBBBBBBB..', '....mmBBBBBBBBBt', '.e.mBBBBBBBBBBBt', '.HmBBB.DDDDBBBBt', '.HHB..BK...BB.Kt', 'HHH...K.K..K..Kt',
-    'hH....K.K..K..K.']
+# the same standing body with only the neck and head brought down to the chest's height; four columns wider in front
+BIG['low'] = ['....................'] * 3 + [
+    '....e...............', '...HHmm.............', '..HHBBBmm...........', '.HHHBBBBBBBBBBBBBB..', '.hH...BBBBBBBBBBBBBt',
+    '........BBBBBBBBBBBt', '.........BBDDDDBBBBt', '.........BK....BB.Kt', '.........K.K...K..Kt', '....................']
 BIG['stand'] = BIG['walk1'][:10] + ['.....BK....BB.Kt', '.....K.K...K..Kt', '.....K.K...K..K.']
 MID = {
     'walk1': ['..e..........', '.HHm.........', 'HHBBm........', 'hHBBBmm......', '...BBBmm.....', '...BBBBBBBB..',
@@ -367,38 +366,39 @@ COAT = {
     'bay': dict(B='#7E3A22', H='#6C2E20', h='#2A1626', m='#24142A', t='#24142A', e='#3A1C28', D='#4A2028', K='#2A1628'),
     'chestnut': dict(B='#A8502A', H='#984424', h='#4A2026', m='#5E2828', t='#5E2828', e='#7A3424', D='#6C2E2A',
                      K='#6A2E2A'),
-    'grey': dict(B='#8886A6', H='#7C789C', h='#2E2848', m='#342E50', t='#3C3658', e='#342E50', D='#524C74',
+    'grey': dict(B='#74728E', H='#6A6684', h='#241E38', m='#221C36', t='#221C36', e='#221C36', D='#423C5E',
                  K='#3A3454'),
     'dark': dict(B='#4C2A2E', H='#42242C', h='#1E1224', m='#1E1226', t='#1E1226', e='#2A1628', D='#2E1A28',
                  K='#1E1226'),
     'foal': dict(B='#9A4E2C', H='#8A4226', h='#4A2428', m='#4A2428', t='#4A2428', e='#5A2A26', D='#5E2A2A',
                  K='#4A2428'),
 }
-LEGS = {16: 5, 13: 4, 9: 2}          # the column of the front legs, by the sprite's width
+LEGS = {20: 9, 16: 5, 13: 4, 9: 2}          # the column of the front legs, by the sprite's width
 RIM = '#FFD080'
 LAP = 81                  # how far each horse wades in a loop: out at the left edge and in again at the right
 
 
-def paces(first, last, rest):
-    """Pixels moved on arriving at each pose: steps on two of every three poses from `first` to `last`, LAP in all,
-    spread evenly. `rest` (0-2) is which pose of the three is the pause: the horses do not all share one, so only part
-    of the band moves at once."""
-    steps = [p for p in range(first, last + 1) if p % 3 != rest]
+def paces(first, last, rest, pause=()):
+    """Pixels moved on arriving at each pose: steps on two of every three poses from `first` to `last`, none during
+    `pause`, LAP in all, spread evenly. `rest` (0-2) is which pose of the three is skipped: the horses do not all share
+    one, so only part of the band moves at once."""
+    steps = [p for p in range(first, last + 1) if p % 3 != rest and p not in pause]
     out = [0] * BEATS
     for i, p in enumerate(steps):
         out[p] = LAP * (i + 1) // len(steps) - LAP * i // len(steps)
     return out
 
 
-# the bay, the dark brown and the grey wade on; the chestnut drinks first; the foal looks on, then hurries
-BAY, DARK, GREY = paces(1, 29, 2), paces(2, 31, 2), paces(2, 29, 0)
-DRINK, HURRY = paces(3, 29, 1), paces(7, 30, 1)
+LOW = range(5, 9)         # the poses the chestnut stands with her head lowered toward the water
+# the bay, the dark brown and the grey wade on; the chestnut stops with her head low; the foal looks on, then hurries
+BAY, DARK, GREY = paces(1, 29, 2), paces(2, 31, 0), paces(1, 29, 0)
+LINGER, HURRY = paces(1, 30, 1, LOW), paces(7, 30, 1)
 # far file first: (sprites, coat, left column at frame 0, waterline below the bank, paces)
 BAND = {
-    True: [(MID, 'grey', 16, 12, GREY), (MID, 'dark', 41, 11, DARK),
-           (BIG, 'bay', 3, 24, BAY), (BIG, 'chestnut', 28, 25, DRINK), (FOAL, 'foal', 50, 24, HURRY)],
-    False: [(MID, 'grey', 16, 10, GREY), (MID, 'dark', 41, 9, DARK),
-            (BIG, 'bay', 3, 20, BAY), (BIG, 'chestnut', 28, 21, DRINK), (FOAL, 'foal', 50, 20, HURRY)],
+    True: [(BIG, 'grey', 14, 13, GREY), (MID, 'dark', 41, 11, DARK),
+           (BIG, 'bay', 3, 24, BAY), (BIG, 'chestnut', 28, 25, LINGER), (FOAL, 'foal', 50, 24, HURRY)],
+    False: [(BIG, 'grey', 14, 11, GREY), (MID, 'dark', 41, 9, DARK),
+            (BIG, 'bay', 3, 20, BAY), (BIG, 'chestnut', 28, 21, LINGER), (FOAL, 'foal', 50, 20, HURRY)],
 }
 
 
@@ -414,67 +414,68 @@ def gait(pace, p):
 
 def horse_pose(kind, pace, n, p):
     taken, wading = gait(pace, p)
-    if pace is DRINK:
-        if p <= 1:
-            return 'drink'
-        if p in (2, 31):
-            return 'dip'
+    if pace is LINGER and p in LOW:
+        return 'low'
     if not wading:
         return 'stand'
     two = ('run1', 'run2') if kind is FOAL else ('walk1', 'walk2')
     return two[(taken + n) % 2]
 
 
+def toward(im, x, y, c, k):
+    """Mix the pixel at (x, y), if it is on the panel, k of the way to colour c."""
+    if 0 <= x < N and 0 <= y < N:
+        im[y, x] += (arr(c) - im[y, x]) * k
+
+
 def horses(im, art, p):
     for n, (kind, coat, x0, dy, pace) in enumerate(BAND[art]):
-        x, foot = place(x0, pace, p), int(BANK[art]) + dy
-        rows = kind[horse_pose(kind, pace, n, p)]
+        foot = int(BANK[art]) + dy                     # the row where the legs meet the water
+        pose = horse_pose(kind, pace, n, p)
+        rows, pal = kind[pose][:-1], COAT[coat]        # the last row is under water
         w, h = len(rows[0]), len(rows)
+        x = place(x0, pace, p) - (4 if w == 20 else 0)
         leg = LEGS[w]
-        # its dark mirror: broken bars on every second row, shorter as they come toward us
-        for j, (a, b, k) in enumerate([(leg - 1, w - 1, 0.46), (leg + 1, w - 2, 0.34), (leg + 3, w - 4, 0.22)]):
-            if kind is FOAL and j == 2:
-                continue
-            for i in range(a, b):
-                if 0 <= x + i < N and foot + 2 * j < N:
-                    q = im[foot + 2 * j, x + i]
-                    q += (arr(ramp('az_salt_river', 0.8)) - q) * k
+        # its mirror, broken: short bars under the legs, then the body's, on every second row and fainter
+        legs = [i for i in range(leg - 1, w) if rows[-1][i] != '.']
+        for i in legs:
+            toward(im, x + i, foot + 1, pal['K'], 0.34)
+        for i in range(leg, w - 2):
+            toward(im, x + i, foot + 3, pal['B'], 0.34)
         for i in range(leg + 1, w - 2):                # the shade under the belly
             for j in (0, 1, 2):
-                if 0 <= x + i < N:
-                    q = im[foot - j, x + i]
-                    q += (arr(ramp('az_salt_river', 4.2)) - q) * 0.7
-        pal = COAT[coat]
+                toward(im, x + i, foot - j, ramp('az_salt_river', 4.2), 0.7)
+        for i in range(leg - 2, w + 1):                # the waterline: a thin light ripple across each leg
+            near = min(abs(i - q) for q in legs)
+            if near < 2:
+                toward(im, x + i, foot, '#FFD88C', 0.5 if near == 0 else 0.35)
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
-                if ch == '.' or not (0 <= x + i < N and 0 <= foot - h + 1 + j < N):
+                if ch == '.' or not (0 <= x + i < N and 0 <= foot - h + j < N):
                     continue
                 c = arr(pal[ch])
                 above = j == 0 or rows[j - 1][i] == '.'
                 front = i == 0 or row[i - 1] == '.'
-                if above and ch in 'BHmt' and j < h - 4:     # the low sun along the back, crest and brow
+                if above and ch in 'BHmt' and j < h - 3:     # the low sun along the back, crest and brow
                     c = c + (arr(RIM) - c) * (0.72 if ch == 'B' else 0.45 if ch == 'H' else 0.16)
-                elif front and ch in 'BH' and j < h - 3:
-                    c = c + (arr(RIM) - c) * 0.14
-                im[foot - h + 1 + j, x + i] = c
-        splash(im, kind, pace, n, p, x, leg, foot)
+                elif front and ch in 'BH' and j < h - 2:
+                    c = c + (arr(RIM) - c) * 0.07
+                im[foot - h + j, x + i] = c
+        if pose != 'low':
+            splash(im, pace, p, x, leg, foot)
 
 
-def splash(im, kind, pace, n, p, x, leg, foot):
+def splash(im, pace, p, x, leg, foot):
     """Gold drops at the leading foot on every second step, and a flat ring there while the horse pauses."""
-    def dot(dx, dy, k):
-        if 0 <= x + dx < N and 0 <= foot + dy < N:
-            q = im[foot + dy, x + dx]
-            q += (arr('#FFF4C4') - q) * k
     taken, wading = gait(pace, p)
     if not wading or taken % 2:
         return
     if pace[p]:
-        for dx, dy, k in ((leg - 2, 0, 0.9), (leg - 3, -1, 0.8), (leg - 1, -2, 0.6)):
-            dot(dx, dy, k)
+        for dx, dy, k in ((-2, 0, 0.9), (-3, -1, 0.8), (-1, -2, 0.6)):
+            toward(im, x + leg + dx, foot + dy, '#FFF4C4', k)
     else:
-        for dx in range(leg - 3, leg + 2):
-            dot(dx, 1, 0.55 if dx not in (leg - 3, leg + 1) else 0.3)
+        for dx in range(-3, 2):
+            toward(im, x + leg + dx, foot + 1, '#FFF4C4', 0.55 if abs(dx + 1) < 2 else 0.3)
 
 
 # ---- one pose
