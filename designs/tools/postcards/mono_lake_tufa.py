@@ -14,7 +14,7 @@ shuffles and opens its bill. One ring spreads from the place it touched and brea
 closes. The shade creeps a little way up the towers and eases back. The gull lifts off, goes out to the right, and one comes in
 low again, as at the start.
 
-The face. The tallest tower stands in the left side column, the rest of the cluster steps down below the date, and the clock and
+The face. The tallest towers, three unlike broken spires on one mass, stand in the left side column; the rest of the cluster steps down below the date, and the clock and
 the date sit on plain evening sky. Nothing at x 10-54 above row 28 changes.
 
 Text: the series' day and sunset pair. Ramps: ca_mono_sky is safe behind it from step 2.0.
@@ -102,7 +102,8 @@ YY, XX = np.mgrid[0:N, 0:N].astype(float)
 
 def tufa(columns):
     """A cluster of tufa as (mask, step of ca_mono_tufa). columns, far ones first: dict(line=[(row, left edge, right edge)] from the
-    tip to the foot, laid by hand; step: its own light; seed; knob: the mean radius of its knobs). Each column is a pile of round
+    tip to the foot, laid by hand; step: its own light; seed; knob: the mean radius of its knobs; cut:
+    keep to the edges as laid, where round knobs would make a cap). Each column is a pile of round
     knobs on one crooked shaft. A pixel belongs to the knob that stands out furthest there; its tone is the column's own light (cream toward
     the sun on the left, rose, then slate away from it), then the knob's, with a dark pit under some of the knobs."""
     on, step = np.zeros((N, N), bool), np.zeros((N, N))
@@ -133,6 +134,8 @@ def tufa(columns):
             best = np.maximum(best, top)
         shaft = (XX >= a + 0.4) & (XX <= b - 0.4) & (YY >= rows[0] + 1)
         mine = ((best > -9) | shaft) & (YY <= rows[-1]) & (YY >= rows[0] - 1)
+        if col.get('cut'):                               # keep to the hand-laid edges, so that a broken tip stays sharp
+            mine = (XX >= np.round(a)) & (XX <= np.round(b)) & (YY >= rows[0]) & (YY <= rows[-1])
         edge = body + 0.10 + 0.5 * (vn(XX, YY, 3.0, col['seed']) - 0.5)
         side = np.interp(edge, [-0.5, -0.28, 0.0, 0.34, 0.6, 1.1], [3.4, 2.6, 0.4, -2.0, -3.2, -3.8])
         s = col['step'] + side + tone
@@ -154,7 +157,8 @@ PLAN = {
             dict(line=[(33.6, 49.6, 52), (36, 48.4, 54)], step=5.8, seed=6, knob=1.4)]),
         near=dict(foot=39, columns=[
             dict(line=[(16.4, 26.4, 29.4), (18, 25, 30), (20, 25.4, 31.4), (22, 26.6, 30.4), (25, 24.6, 29.6), (29, 25, 31.4), (33, 24, 32), (39, 22, 34)], step=4.6, seed=11),
-            dict(line=[(18, 8.4, 10), (20, 6.6, 11.6), (22.4, 5.4, 12.6), (24.6, 6.2, 13.2), (27, 7.4, 12), (29.4, 5.4, 12.8), (32, 6.6, 13.4), (36, 4, 15), (39, 3, 17)], step=5.6, seed=12),
+            dict(line=[(21, 10.8, 12), (22.6, 10, 13.2), (25, 9.4, 12.6), (28, 9, 13)], step=5.2, seed=19, knob=1.5),
+            dict(line=[(17.4, 5.4, 6.6), (19, 5, 8.4), (21, 5.6, 9.8), (23.4, 4.6, 10.4), (26, 5.6, 11.4), (29, 4.4, 12.6), (32, 5.6, 13.4), (36, 4, 15), (39, 3, 17)], step=6.0, seed=12, knob=1.9),
             dict(line=[(9.4, 17, 18.4), (11, 16.4, 20.4), (12.6, 16, 23), (15, 16.6, 23.4), (17, 17.8, 23), (19, 17.6, 25), (22, 16.4, 25.4), (25, 16.6, 23.6), (28, 15, 24), (31, 15.4, 26), (35, 13.6, 26), (39, 12, 28)], step=6.0, seed=13, knob=2.2),
             dict(line=[(30, 1, 3.6), (32, -0.4, 5.4), (35, 0.6, 6), (39, -2, 8)], step=5.8, seed=14, knob=2.0),
             dict(line=[(30.6, 30.4, 40.4), (33, 30, 41), (36, 31, 41), (39, 28, 44)], step=5.0, seed=15),
@@ -171,8 +175,9 @@ PLAN = {
             dict(line=[(29.6, 56.4, 58), (31, 54.8, 59), (33, 55.4, 58.6), (35, 54, 59), (38, 52.6, 60.6)], step=5.8, seed=5, knob=1.6)]),
         near=dict(foot=41, columns=[
             dict(line=[(30, 16.4, 19), (31.4, 15.4, 20), (33, 16, 21), (34, 16.6, 20.6), (37, 15, 21), (41, 13, 23)], step=4.6, seed=11),
-            dict(line=[(19, 10.6, 12), (21, 9.6, 13.6), (24, 10, 14), (27, 9.4, 13.4), (33, 9, 15), (41, 8, 18)], step=4.4, seed=12),
-            dict(line=[(13.4, 4.6, 6), (15, 3.6, 8.4), (16.6, 2.6, 9.6), (19, 3.8, 9.4), (21, 4.6, 10.4), (23, 4.2, 11.6), (26, 4.2, 13), (29, 4.4, 11.4), (32, 2.6, 12), (36, 1.6, 14), (41, -1, 16)], step=6.0, seed=13, knob=2.2),
+            dict(line=[(21, 0, 1), (22, 0, 2), (23, -1, 3), (25, -1, 3), (26, -1, 2), (27, -1, 3), (29, -1, 4), (31, -2, 7), (41, -3, 9)], step=6.0, seed=17, knob=1.7, cut=True),
+            dict(line=[(18, 12, 12), (19, 11, 13), (20, 11, 13), (22, 10, 14), (23, 10, 13), (24, 10, 13), (25, 9, 14), (27, 9, 14), (28, 9, 13), (31, 8, 14), (34, 8, 15), (41, 7, 18)], step=5.2, seed=13, knob=1.6, cut=True),
+            dict(line=[(14, 7, 8), (15, 7, 9), (16, 6, 9), (18, 6, 9), (19, 7, 10), (21, 7, 10), (22, 6, 10), (24, 6, 9), (25, 7, 9), (26, 6, 10), (28, 5, 10), (30, 5, 11), (33, 3, 11), (41, 0, 13)], step=5.9, seed=13, knob=1.8, cut=True),
             dict(line=[(33.6, 23, 33.4), (36, 22.4, 33.4), (38, 23, 34), (41, 20, 36)], step=5.0, seed=15),
             dict(line=[(37.6, 6, 10), (39, 2, 14), (41, -2, 21)], step=5.6, seed=16, knob=1.8)]),
         ripples=[(45, 38, 63), (56, 15, 29)],
