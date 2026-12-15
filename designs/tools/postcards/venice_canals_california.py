@@ -1,17 +1,18 @@
 """venice-canals-california: a white arched footbridge over a garden canal in Venice, Los Angeles.
 
 The picture. A still evening on the canals of Venice, the neighbourhood in Los Angeles. A small white-railed wooden footbridge
-arches over the water, and its reflection closes the arch into one long pale ring. Behind it stand low cottages in white, aqua
-and blush with pitched roofs, porches and gardens, a few tall thin palms over them, and bougainvillea spilling over low fences. The low sun lies
-gold on the fronts, the first lamps are on in two windows, and the sky goes from apricot to soft blue. All of it is doubled in
-the water in long broken bars. A coral rowing boat and a blue-green one are tied up at the garden steps.
+arches from one garden bank to the other on two stone piers, and beneath it the canal runs away between hedges to a point in the
+haze, the light of the low sky on its water. Behind stand low cottages in white, aqua and blush with pitched roofs, porches and
+gardens, a few tall thin palms over them, and bougainvillea spilling over low fences. The low sun lies gold on the fronts, the first
+lamps are on in two windows, and the sky goes from apricot to soft blue. The water shows it in broken level bars, the bridge only
+faintly, so that the arch is never closed into a ring. A coral rowing boat and a blue-green one are tied up at the garden steps.
 
 Something alive. A mallard leads her five ducklings along the canal.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the family is out on the open water in one
 line. The last duckling falls behind, paddles hard and catches up; they pass the coral boat, which rocks a pixel, and swim out of
 the picture. Two petals drop from the bougainvillea to the water. Then the same family comes out from under the bridge, its rings
-gently breaking the reflection, and swims to the first one's place, so that the loop has no join.
+pushing the broken light aside, and swims to the first one's place, so that the loop has no join.
 
 The face. The same canal, lower and a little smaller, with every roof below row 28 beside and under the date, and the palms in the
 side columns. The clock and the date sit on plain evening sky, and nothing at x 10-54 above row 28 changes.
@@ -49,6 +50,8 @@ pk.register_ramps({
     'ca_canal_roof': pk.make_ramp(['#2A2454', '#46386E', '#6A5280', '#986E84', '#CC9884', '#F8CC98']),
     # bougainvillea: deep plum (0-2), magenta (3-6), pink in the light (7-10)
     'ca_canal_bloom': pk.make_ramp(['#3A1050', '#74186C', '#B82482', '#E84C94', '#FF8CA8', '#FFC8B8']),
+    # what lies far down the canal, in the evening haze: blue-green shade, grey-green, dusty gold
+    'ca_canal_haze': pk.make_ramp(['#22406A', '#38647E', '#648E94', '#A4AEA4', '#E0C4A4', '#FFE2B2']),
     # still canal water with the evening in it: deep teal-blue (0-3), blue (4-5), lilac (6-7), rose and apricot (8-10)
     'ca_canal_water': pk.make_ramp(['#0E2A50', '#1C4A74', '#3C7098', '#7C96BC', '#C8A8BC', '#FFCC9C']),
 })
@@ -143,7 +146,7 @@ class Tones:
 
 
 TRIM, GLASS, LEAF, ROOF = 'ca_row_trim', 'ca_row_glass', 'ca_pine', 'ca_canal_roof'
-BLOOM, WATER, BARK = 'ca_canal_bloom', 'ca_canal_water', 'ca_bark'
+BLOOM, WATER, BARK, HAZE = 'ca_canal_bloom', 'ca_canal_water', 'ca_bark', 'ca_canal_haze'
 
 
 # ---- the gardens
@@ -239,34 +242,65 @@ def arcs(B):
     """The bridge's lines as rows at each column: the rail, the deck and the top of the opening (N where there is none)."""
     t = (np.arange(N) - B['x']) / B['half']
     deck = np.round(B['deck'] + B['rise'] * np.abs(t) ** 1.8)
-    inner = np.clip(1 - t ** 2, 0, 1)
-    hole = np.where(np.abs(t) < 1, np.round(B['water'] - B['open'] * inner ** 0.62), N)
+    hole = np.where(np.abs(t) < 1, np.round(B['spring'] - B['open'] * np.clip(1 - t ** 2, 0, 1) ** 0.62), N)
     return deck - B['rail'], deck, hole
 
 
 def bridge(T, B, pickets=True):
     """The white footbridge: a pale side that thickens toward its feet, with a strip of its shaded underside, upright pickets that end at the
-    deck and under the rail, and one unbroken top rail."""
+    deck and under the rail, and one unbroken top rail. The white stops at the row `spring`, on two square stone piers with a dark
+    waterline, so that the arch stands on land and its curve does not run on into the water."""
     rail, deck, hole = arcs(B)
     for x in range(B['ends'][0], B['ends'][1] + 1):
-        if not 0 <= x < N:
-            continue
         u = (x - B['x']) / B['half']
         sun = 9.4 - 1.0 * ease((u + 0.2) / 1.1)
-        low = int(min(hole[x], B['water'])) - 1
+        low = int(min(hole[x], B['spring'])) - 1
         for y in range(int(deck[x]), low + 1):
             T.dot(x, y, TRIM, sun - (2.6 if y == low else 1.2 if y > deck[x] + 1 else 0))
-        if hole[x] < B['water'] and u > -0.75:           # the underside shows on its far side
-            for y in range(int(hole[x]), min(int(B['water']), int(hole[x]) + (2 if u > 0.45 else 1))):
+        if hole[x] < B['spring'] and u > -0.75:          # the underside shows on its far side
+            for y in range(int(hole[x]), min(B['spring'], int(hole[x]) + (2 if u > 0.45 else 1))):
                 T.dot(x, y, TRIM, 1.4)
         if (x - B['x']) % 3 == 0 and B['ends'][0] < x < B['ends'][1]:
             for y in range(int(rail[x]) + 1, int(deck[x])):
                 T.dot(x, y, TRIM, sun - (3.0 if pickets else 6.0))
         T.dot(x, rail[x], TRIM, sun + 0.4)
     for x in B['ends']:                                  # an end post, one wide
-        if 0 <= x < N:
-            for y in range(int(rail[x]), int(deck[x]) + 2):
-                T.dot(x, y, TRIM, 8.0)
+        for y in range(int(rail[x]), int(deck[x]) + 2):
+            T.dot(x, y, TRIM, 8.0)
+    for x0, x1 in B['piers']:                            # the piers: a lit cap, warm stone, its inner side and foot in shade
+        for y in range(B['spring'], B['water']):
+            for x in range(x0, x1 + 1):
+                inner = x == (x1 if x0 < B['x'] else x0)
+                T.dot(x, y, ROOF, 9.0 if y == B['spring'] else 0.4 if y == B['water'] - 1 else 3.2 if inner else 6.2)
+
+
+# ---- the canal beyond the bridge
+
+def vista(T, V, B):
+    """The canal running away under the bridge to a point at V['at'], right of the arch's middle: two garden banks with a pale stone lip that
+    narrow with distance, hedges that pass into haze, and between them the light of the low sky on the water."""
+    vx, vy = V['at']
+    left, right = B['piers'][0][1] + 1, B['piers'][1][0] - 1
+    for x in range(left, right + 1):
+        u = (vx - x) / (vx - left) if x <= vx else (x - vx) / (right - vx)
+        near = u ** (0.72 if x <= vx else 0.85) * (B['water'] - vy)      # rows its bank stands nearer than the vanishing point
+        edge = int(round(vy + near))
+        for y in range(V['top'], B['water']):
+            if y < edge - 1:
+                far = near < V['haze']
+                s = 4.4 - 0.5 * near if far else 3.0
+                T.dot(x, y, HAZE if far else LEAF, round(s + 1.4 * float(vn(x, y, 1.6, 17)) + (1.2 if y == edge - 2 and not far else 0) - 0.4))
+            elif y == edge - 1:
+                if float(_hash(x // 3, edge, 23)) > 0.3:
+                    T.dot(x, y, ROOF, 5.6 if x <= vx else 7.6)
+                else:
+                    T.dot(x, y, LEAF if near > 3 else HAZE, 4.0)   # leaves hang over the stone here and there
+            elif y < edge + 1 + 0.45 * near:
+                T.dot(x, y, WATER, 2.4 if near > 2 else 4.0)   # the bank's own dark in the water
+            else:
+                T.dot(x, y, WATER, 10.0 - 2.2 * (y - vy) / (B['water'] - vy))
+    for y, x0, x1 in V['bars']:                          # dark level ripples lie across the light
+        T.box(x0, y, x1, y, WATER, 4.4)
 
 
 # ---- the boats, seen at a slant: w pale gunwale, i the inside in shade, t a plank seat, h lit hull, d hull in shade, k the dark waterline
@@ -375,7 +409,7 @@ def ducks(P, p):
         for n, back in enumerate(SPACE):
             s = P['start'] + STEP * p - back - LAP * lap - (lag(p) if n == 5 and not lap else 0)
             q = along(P['way'], s)
-            if q and q[0] <= P['bridge']['x'] + P['bridge']['half'] - (7 if n == 0 else 4):     # not before the whole bird is clear of the bridge's foot
+            if q and q[0] <= P['bridge']['x'] + P['bridge']['half'] - (6 if n == 0 else 3):     # not before the whole bird is clear of the bridge's pier
                 out.append((n == 0, int(round(q[0])), int(round(q[1])), n))
     return sorted(out, key=lambda q: q[2])
 
@@ -384,9 +418,9 @@ def ducks(P, p):
 
 PLAN = {
     True: dict(
-        sky=[(0, 1.3), (6, 2.8), (11, 4.6), (16, 6.6), (22, 8.4), (28, 9.2)], far=36,
+        sky=[(0, 1.3), (6, 2.8), (11, 4.6), (16, 6.6), (22, 8.4), (28, 9.2)], far=40,
         palms=[('mid', 18, 4, 26, 1), ('big', 38, 1, 27, -2), ('far', 45, 8, 24, 0)],
-        back=[(16, 21, 3.4, 5, 3.4), (34, 23, 3.2, 3.4, 3.4), (44, 22, 3, 5, 2.8), (40, 25, 4, 2.6, 3.2), (62, 24, 3, 6, 3.0)],
+        back=[(16, 21, 3.4, 5, 3.4), (34, 23, 3.2, 3.4, 3.4), (45, 22, 2.6, 5, 2.8), (62, 24, 3, 6, 3.0)], gap=(36, 43, 25),
         cottages=[
             dict(x=(-2, 13), base=34, eave=18, peak=10, gable=5, trim=1, paint=TRIM, step=8.0, cut=[
                 (6, 13, 8, 15, GLASS, 1.8), (-2, 22, 15, 22, ROOF, 7.4), (-2, 23, 14, 23, ROOF, 3.0), (2, 25, 7, 28, GLASS, 8.0), (14, 24, 14, 33, TRIM, 8.0), (10, 25, 12, 33, 'ca_canal_aqua', 3.4)]),
@@ -395,20 +429,21 @@ PLAN = {
                 (47, 23, 62, 23, ROOF, 7.4), (48, 24, 62, 24, 'ca_canal_blush', 3.4), (56, 25, 60, 28, GLASS, 8.0), (51, 25, 52, 33, BARK, 2.6), (50, 20, 53, 21, GLASS, 1.8)]),
         ],
         hedge=[(0, 29), (13, 29), (18, 25), (44, 25), (50, 28), (63, 29)], flowers=[(17, 23.4, 2.6, 3.2), (46, 25, 2.4, 2.2)],
-        bridge=dict(x=34, half=17, water=42, open=9, deck=30, rise=6, rail=4, ends=(12, 56)),
-        banks=[dict(side=-1, line=[(0, 46), (8, 44), (16, 42)], high=3, seed=21, tufts=[(1, 36, 4, 3.4, 3.6)], fence=(0, 10, 36), bloom=[(1, 38.2, 3.2, 3.2), (7.6, 38.4, 2.0, 1.6)],
-                    cut=[(9, 42, 11, 42, BARK, 8.4), (9, 43, 11, 43, BARK, 3.0), (10, 44, 14, 44, BARK, 7.8), (10, 45, 14, 45, BARK, 2.0)]),
-               dict(side=1, line=[(52, 42), (58, 43), (63, 45)], high=3, seed=31, tufts=[(57, 38, 3, 2.6, 3.0)], fence=(58, 63, 36), bloom=[(62.6, 38, 2.6, 3)], cut=[])],
-        boats=[('far', 52, 44), ('near', 0, 46)],
-        tips=60, way=[(56, 40), (47, 41), (43, 48), (34, 55), (22, 59), (-12, 60)], start=50,
-        petals=[(11, 38, 19, 60, 14), (9, 38, 27, 61, 17)], deep=(50, 57),
-        shine=[(39, 36, 39), (41, 33, 39), (43, 35, 42), (45, 31, 39), (57, 41, 46), (59, 38, 47), (61, 42, 49), (63, 37, 46)],
-        lamps=[(51, 56, 60), (53, 57, 59), (55, 55, 59)]),
+        bridge=dict(x=34, half=16, spring=41, water=45, open=8, deck=30, rise=6, rail=4, ends=(12, 56), piers=[(13, 19), (49, 55)]),
+        vista=dict(at=(39, 37), top=33, haze=3.4, bars=[(41, 34, 37), (43, 38, 43), (44, 27, 33)]),
+        banks=[dict(side=-1, line=[(0, 48), (6, 47), (12, 45)], high=4, seed=21, tufts=[(1, 37, 4, 3.4, 3.6)], fence=(0, 10, 37), bloom=[(1, 39.2, 3.2, 3.2), (7.6, 39.4, 2.0, 1.6)],
+                    cut=[(8, 45, 12, 45, BARK, 8.2), (8, 46, 12, 46, BARK, 1.6)]),
+               dict(side=1, line=[(56, 45), (59, 46), (63, 47)], high=4, seed=31, tufts=[(57, 39, 3, 2.6, 3.0)], fence=(58, 63, 37), bloom=[(62.6, 39, 2.6, 3)], cut=[])],
+        boats=[('far', 52, 47), ('near', 0, 47)],
+        way=[(54, 43), (46, 44), (43, 50), (35, 56), (23, 60), (-12, 61)], start=49, tips=58, fade=15,
+        petals=[(11, 41, 19, 62, 14), (9, 41, 27, 62, 17)],
+        shine=[(45, 33, 44), (46, 30, 38), (47, 35, 42), (49, 31, 38), (51, 34, 37), (57, 43, 48), (59, 40, 49), (61, 44, 50), (63, 40, 47)],
+        lamps=[(55, 56, 60), (57, 57, 60), (59, 55, 58)]),
 }
 PLAN[False] = dict(
-    sky=[(0, 1.4), (10, 1.75), (20, 3.2), (26, 5.2), (31, 7.6), (35, 9.0)], far=41,
+    sky=[(0, 1.4), (10, 1.75), (20, 3.2), (26, 5.2), (31, 7.6), (35, 9.0)], far=45,
     palms=[('mid', 6, 3, 30, 1), ('big', 59, 2, 30, -1)],
-    back=[(12, 32, 3, 3, 3.4), (28, 32.4, 3, 2.6, 3.4), (36, 33, 5, 3, 3.2), (43, 32, 3, 3, 2.8), (54, 31, 2.6, 3, 3.0), (62, 28, 3, 6, 3.0)],
+    back=[(12, 32, 3, 3, 3.4), (28, 32.4, 3, 2.6, 3.4), (35, 33, 3, 3, 3.2), (44, 32, 2.4, 3, 2.8), (54, 31, 2.6, 3, 3.0), (62, 28, 3, 6, 3.0)], gap=(37, 43, 31),
     cottages=[
         dict(x=(-5, 8), base=39, eave=21, peak=14, gable=2, trim=1, paint=TRIM, step=8.0, cut=[
             (1, 17, 3, 19, GLASS, 1.8), (-2, 25, 9, 25, ROOF, 7.4), (-2, 26, 8, 26, ROOF, 3.0), (0, 28, 3, 31, GLASS, 8.0), (6, 28, 7, 38, 'ca_canal_aqua', 3.4)]),
@@ -418,15 +453,16 @@ PLAN[False] = dict(
             (55, 26, 63, 26, ROOF, 7.4), (56, 27, 63, 27, 'ca_canal_blush', 3.4), (60, 28, 63, 31, GLASS, 8.0), (57, 28, 58, 38, BARK, 2.6), (58, 23, 60, 24, GLASS, 1.8)]),
     ],
     hedge=[(0, 33), (9, 33), (13, 35), (24, 35), (28, 33), (44, 33), (54, 35), (63, 33)], flowers=[(11, 32, 2.2, 3.0), (54, 34, 2.2, 2.2)],
-    bridge=dict(x=34, half=16, water=47, open=7, deck=38, rise=5, rail=4, ends=(13, 55)),
-    banks=[dict(side=-1, line=[(0, 50), (8, 49), (17, 47)], high=3, seed=21, tufts=[(1, 41, 4, 3.0, 3.6)], fence=(0, 10, 41), bloom=[(1, 43, 3.2, 2.8), (7.6, 43, 2.0, 1.4)],
-                cut=[(10, 48, 14, 48, BARK, 7.8), (10, 49, 14, 49, BARK, 2.0)]),
-           dict(side=1, line=[(51, 47), (58, 48), (63, 50)], high=3, seed=31, tufts=[(57, 43, 3, 2.4, 3.0)], fence=(58, 63, 41), bloom=[(62.6, 43, 2.6, 2.8)], cut=[])],
-    boats=[('far', 52, 49), ('near', 0, 50)],
-    tips=64, way=[(56, 45), (47, 46), (44, 52), (36, 58), (22, 61), (-12, 62)], start=50,
-    petals=[(11, 43, 18, 59, 14), (9, 43, 25, 60, 17)], deep=(54, 61),
-    shine=[(43, 35, 39), (45, 33, 41), (47, 36, 42), (49, 32, 40), (61, 40, 48), (63, 37, 45)],
-    lamps=[(57, 59, 63), (59, 61, 63), (61, 58, 62)])
+    bridge=dict(x=34, half=16, spring=46, water=50, open=6, deck=37, rise=5, rail=4, ends=(12, 56), piers=[(13, 19), (49, 55)]),
+    vista=dict(at=(39, 43), top=40, haze=3.2, bars=[(47, 34, 37), (48, 39, 43)]),
+    banks=[dict(side=-1, line=[(0, 53), (6, 52), (12, 50)], high=4, seed=21, tufts=[(1, 42, 4, 3.0, 3.6)], fence=(0, 10, 42), bloom=[(0.6, 44.4, 3.0, 2.6), (7.6, 44, 2.0, 1.4)],
+                cut=[(8, 50, 12, 50, BARK, 8.2), (8, 51, 12, 51, BARK, 1.6)]),
+           dict(side=1, line=[(56, 50), (59, 51), (63, 52)], high=4, seed=31, tufts=[(57, 44, 3, 2.4, 3.0)], fence=(58, 63, 42), bloom=[(62.6, 44, 2.6, 2.8)], cut=[])],
+    boats=[('far', 52, 52), ('near', 0, 51)],
+    way=[(54, 48), (46, 49), (43, 54), (36, 60), (25, 62), (-12, 62)], start=44, tips=64, fade=13,
+    petals=[(11, 46, 18, 61, 14), (9, 46, 25, 62, 17)],
+    shine=[(50, 32, 43), (51, 30, 37), (52, 35, 41), (54, 32, 37), (61, 43, 49), (63, 39, 47)],
+    lamps=[(60, 56, 60), (62, 57, 61)])
 
 _STILL = {}
 
@@ -435,7 +471,7 @@ def still(art):
     if art in _STILL:
         return _STILL[art]
     P = PLAN[art]
-    S, L, F, B, G, R = (Tones() for _ in range(6))
+    S, L, F, B, G, R, V = (Tones() for _ in range(7))
     S.put(YY < N, 'ca_sky', np.interp(YY, *zip(*P['sky'])))
     for q in P['palms']:
         palm(L, *q)
@@ -443,14 +479,17 @@ def still(art):
     for C in P['cottages']:
         cottage(F, C)
     h = np.round(np.interp(XX, *zip(*P['hedge']))) + np.round(1.4 * (vn(XX, 0 * XX, 2.6, 5) - 0.5))      # the gardens on the far bank, down to a pale stone edge
-    F.put((YY >= h) & (YY < P['far']), LEAF, np.round(2.4 + 1.8 * (YY == h) + 1.4 * (vn(XX, YY, 1.5, 6) - 0.5)))
+    F.put((YY >= h) & (YY < P['bridge']['water']), LEAF, np.round(2.4 + 1.8 * (YY == h) + 1.4 * (vn(XX, YY, 1.5, 6) - 0.5)))
+    x0, x1, top = P['gap']                               # the hedge opens over the canal, on far trees in the haze
+    d = YY - top - np.round(1.2 * np.abs(vn(XX, 0 * XX, 1.8, 33) - 0.2))
+    F.put((XX >= x0) & (XX <= x1) & (d >= 0) & (YY < P['bridge']['water']), HAZE, np.round(np.clip(4.4 - 0.3 * d + 1.4 * (vn(XX, YY, 1.6, 34) - 0.5), 2, 6)))
     bloom(F, P['flowers'], 12)
-    F.put(YY == P['far'] - 1, ROOF, 6.4)
+    vista(V, P['vista'], P['bridge'])
     bridge(B, P['bridge'])
     bridge(R, P['bridge'], False)                        # in the water the pickets are only a haze
     for b in P['banks']:
         bank(G, b)
-    _STILL[art] = S, L, F, B, G, R
+    _STILL[art] = S, L, F, B, G, R, V
     return _STILL[art]
 
 
@@ -476,20 +515,22 @@ def mirrored_bloom(T, w):
 
 def frame_at(p, art):
     P = PLAN[art]
-    S, L, F, B, G, R = still(art)
+    S, L, F, B, G, R, V = still(art)
     boats = Tones()
     for kind, x, y in P['boats']:
         boat(boats, kind, x, y + (kind == 'near' and p in (10, 11, 12, 15, 16)))     # the birds' wash lifts and drops it a row
     # what the water shows: the sky, the far bank, the bridge and the near banks, each turned over about its own waterline
-    d = np.clip((YY - P['far']) / (N - P['far']), 0, 1)
-    sky = np.interp(2 * P['far'] - 1 - YY, *zip(*P['sky']))
-    glass = colours(WATER, np.round(np.clip(0.2 + 0.98 * sky - 3.2 * ease((YY - P['deep'][0]) / (P['deep'][1] - P['deep'][0])), 3.2, 9.0) * 2) / 2)
+    bw = P['bridge']['water']
+    d = np.clip((YY - bw) / (N - bw), 0, 1)
+    deep = colours(WATER, np.full((N, N), 2.5))          # calm and dark toward us, so that the birds stand out
+    glass = colours(WATER, np.round(np.interp(YY - bw, [0, 4, 9], [4.6, 3.6, 2.5]) * 2) / 2)
+    x0, x1 = P['bridge']['piers'][0][1], P['bridge']['piers'][1][0]
     foot = np.full(N, 99.0)
     for b in P['banks']:
         xs = np.arange(N)
         on = xs <= b['line'][-1][0] if b['side'] < 0 else xs >= b['line'][0][0]
         foot = np.where(on, np.round(np.interp(xs, *zip(*b['line']))), foot)
-    for T, w, scale, keep in ((L, P['far'], 1.0, 0.45), (F, P['far'], 0.84, 0.84), (R, P['bridge']['water'], 0.80, 0.96), (G, foot, 0.7, 0.84)):
+    for T, w, scale, keep in ((L, P['far'], 1.0, 0.45), (F, P['far'], 0.74, 0.66), (R, bw, 0.64, 0.95), (G, foot, 0.7, 0.8)):
         im, on = mirror(T, w, scale)
         k = keep - 0.16 * d
         if T is F:                                       # no loose scraps: the flowers over the hedge and the roofs' tips stay out
@@ -497,8 +538,17 @@ def frame_at(p, art):
             on = on & (YY < P['tips'])
         if T is F:                                       # dark leaf lets the evening's blue through, and more so toward us
             k = np.where(im.sum(-1) < 300, 0.62 - 0.9 * np.clip((YY - w) / 24, 0, 0.5), k)
+        if T is R:                                       # the bridge lies faint and broken: every second row, gone before the rail
+            k = k * ((YY - bw) % 2 == 0) * np.clip(1.2 - (YY - bw) / P['fade'], 0, 1)
         k = k[..., None]
-        glass = np.where(on[..., None], im * k + np.array(rgb('#4470AC'), float) * (1 - k), glass)
+        glass = np.where(on[..., None], im * k + (glass if T is R else np.array(rgb('#33609A'), float)) * (1 - k), glass)
+    lane = np.full((N, N), 99.0)                         # the birds' way lies in plain dark water
+    for s in range(8, 130):
+        q = along(P['way'], s)
+        if q:
+            lane = np.minimum(lane, np.hypot((XX - q[0] - 2) / 1.3, YY - q[1] + 1))
+    k = np.round(np.clip((6.0 - lane) / 3.0, 0, 1) * 3)[..., None] / 3 * 0.85
+    glass = glass * (1 - k) + deep * k
     flock = ducks(P, p)
     # its long bars: pairs of rows slip a pixel to and fro, more toward us, and dashes of open water lie between
     pair = YY // 2
@@ -509,20 +559,20 @@ def frame_at(p, art):
     src = np.clip(XX + slip, 0, N - 1).astype(int)
     out = glass[YY.astype(int), src]
     dash = vn((XX + slip) * 0.20, YY, 1.1, 9) > 0.80 - 0.10 * d
-    open_ = colours(WATER, np.round(np.interp(YY, [P['far'], 50, 63], [4.0, 3.4, 4.4])))
-    out = np.where((dash & (YY > P['far'] + 2))[..., None], 0.45 * out + 0.55 * open_, out)
+    open_ = colours(WATER, np.round(np.interp(YY, [bw, bw + 6, 63], [4.4, 3.4, 3.0])))
+    out = np.where((dash & (YY > bw))[..., None], 0.45 * out + 0.55 * open_, out)
     for y, x0, x1 in P['shine']:                         # the low sky's gold, broken, under the bridge
         k = int(slip[y, (x0 + x1) // 2])
         for x in range(x0 + k, x1 + k + 1):
             if 0 <= x < N:
-                out[y, x] = colours(WATER, np.array(6.0 if x in (x0 + k, x1 + k) else 7.8))
+                out[y, x] = colours(WATER, np.array(5.6 if x in (x0 + k, x1 + k) else 7.8 if y < bw + 3 else 7.0))
     for y, x0, x1 in P['lamps']:                         # and the lit windows' amber, in long broken bars
         k = int(slip[y, (x0 + x1) // 2])
         for x in range(x0 + k, x1 + k + 1):
             if 0 <= x < N:
                 out[y, x] = colours(GLASS, np.array(6.6 if x == x1 + k else 7.6))
-    above = YY < P['far']
-    for T in (S, L, F):
+    above = YY < bw
+    for T in (S, L, F, V):
         im, on = T.rgb()
         out = np.where((on & above)[..., None], im, out)
     def stand(out, *layers):
@@ -530,7 +580,7 @@ def frame_at(p, art):
             im, on = T.rgb()
             out = np.where(on[..., None], im, out)
         return out
-    under = P['bridge']['water'] + 1                     # birds still under the bridge lie behind it
+    under = bw                     # birds still under the bridge lie behind it
     swim(out, [q for q in flock if q[2] <= under], P)
     out = stand(out, B, G, boats)
     for x0, y0, x1, y1, begin in P['petals']:            # a petal falls, rests on the water, drifts with it and sinks
