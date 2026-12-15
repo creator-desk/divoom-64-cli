@@ -16,12 +16,12 @@ leg, and the near ones carry heavy cushions of snow. Rounded drifts lie along th
 The plow. A big snowplow in the library's own colours, a deep orange-yellow, climbs the lower leg: a dump body heaped
 with snow behind, a cab with one band of small lit windows, a short hood, an angled plow blade in front with a dark
 cutting edge, and a long wing blade along its side. A small amber beacon on the cab's roof turns gently. No lettering,
-numbers, logo or livery, and no driver to be seen. The blade throws a long curving arc of white spray up and out over
-the berm, lit cream on top and blue underneath, which falls onto the slope below and settles. Behind the blade the
+numbers, logo or livery, and no driver to be seen. The blade throws a thick curving fan of white spray up and forward,
+lit cream along its top and blue beneath, which streams down onto the slope ahead. Behind the blade the
 road is cleared to a packed blue-grey lane.
 
 Something alive. The plow climbs the lower leg in clean steps, throwing its spray, and turns at the hairpin out of
-view behind the near spruce on the right; its last spray settles, and the rumble shakes a clump of powder off a spruce bough, which
+view behind the near spruce on the right; the rumble shakes a clump of powder off a spruce bough, which
 sifts down into the tree's blue shadow. A banner of spindrift streams off the main summit in the wind. The clouds drift
 apart and the sun breaks through onto the high snowfield, which warms from cloud-shadow blue to pink-cream and fades
 back as the clouds close again. Wind drifts fresh snow back over the cleared lane, a little at a time, and the plow
@@ -30,9 +30,9 @@ comes again from behind the near spruce on the left.
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the plow partway up the lower leg, its spray arcing. Poses
 0-14 it climbs (front_at(): STEP, three pixels a pose) and passes behind the spruce; poses 15-24 (QUIET) the road is
-empty and quiet while the spray settles, the powder falls (POWDER), the spindrift streams (PLUME), the sun breaks
+empty and quiet while the powder falls (POWDER), the spindrift streams (PLUME), the sun breaks
 through (SUN) and the lane drifts over (REFILL); poses 25-31 the plow comes in again from behind the spruce on the
-left, throwing its spray as it comes. The beacon turns once every four poses (1.2 s),
+left, its spray showing first past the tree. The beacon turns once every four poses (1.2 s),
 a soft rise and fall with no hard blink. Then everything is as in frame 0.
 
 The face. The clock and the date sit on the still deep-blue sky in the series' warm white and pink pair, with no box.
@@ -467,7 +467,7 @@ def slope(im, art):
             h0 = vnoise(x, y, (12.0, 6.0), 401)
             h1 = vnoise(x - 1.5, y - 1.0, (12.0, 6.0), 401)
             lit = smoothstep((h1 - h0) * 7.0 + 0.35)
-            c = mix(ramp('co_snow', 3.8 + 0.7 * vnoise(x, y, 9.0, 402) + 0.6 * smoothstep((40 - y) / 12)), sun_snow(0.3), 0.3 * lit)
+            c = mix(ramp('co_snow', 3.0 + 0.7 * vnoise(x, y, 9.0, 402) + 0.6 * smoothstep((40 - y) / 12)), sun_snow(0.3), 0.3 * lit)
             put(im, x, y, c)
 
 
@@ -547,133 +547,114 @@ def stakes(im, art):
 
 # ---- spruce: narrow, ragged, a little leaning, in groups
 
-# hand-set spruce: tiers from the tip down, each (left reach, right reach, snow on the left, snow on the right) with
-# snow 0 (bare), 1 (a thin cushion) or 2 (a thick one). Long tufts alternate sides, the loads are uneven.
-SPRUCES = {
-    'tall': [(1, 0, 1, 0), (1, 1, 0, 1), (2, 1, 1, 0), (1, 2, 0, 1), (3, 1, 2, 0), (1, 2, 0, 0), (2, 3, 1, 1),
-             (3, 1, 2, 0), (2, 4, 0, 1), (4, 2, 1, 1), (3, 4, 2, 0)],
-    'mid': [(1, 0, 1, 0), (1, 1, 0, 1), (2, 1, 1, 0), (1, 2, 1, 1), (3, 1, 0, 0), (2, 3, 2, 1), (3, 2, 1, 0)],
-    'lean': [(0, 1, 0, 1), (1, 1, 1, 0), (1, 2, 0, 1), (2, 1, 2, 0), (1, 3, 0, 1), (3, 2, 1, 0), (2, 3, 1, 1),
-             (3, 2, 0, 0)],
-    'small': [(1, 0, 1, 0), (1, 1, 0, 1), (2, 1, 1, 0), (1, 2, 1, 1)],
-}
+def spruce(im, cx, foot, height, seed, lean=0.0, sun=0.8, reach=2.0, load=1.0, record=None):
+    """An Engelmann spruce: a narrow, ragged spire of deep green needles, leaning by `lean` columns a row. Its boughs
+    come off the stem at uneven spacings and lengths, each drooping towards its tip, with needles hanging in a ragged
+    fringe beneath. Snow lies in cushions along the tops of some boughs, white to pale blue, heavier on some, none on
+    others (`load` scales how many carry it); on the sunward left a cushion's top is softly warmed as a whole. Needles
+    are lit at their sunward tips. No snow pixel is left on its own: a cushion is at least two pixels. Returns its top
+    row. record: a dict that takes each loaded bough's snow pixels."""
+    rnd = random.Random(seed)
+    top = int(round(foot - height))
+    stem = lambda yy: cx + lean * (foot - yy)
+    green, snow = {}, {}
 
+    def needle(x, y, c):
+        if (x, y) not in snow:
+            green[(x, y)] = c
 
-def spruce(im, cx, foot, kind, seed, lean=0.0, sun=0.8, mirror=False, record=None):
-    """An Engelmann spruce from SPRUCES: a narrow ragged spire of deep green, leaning by `lean` columns a row. Each
-    tier is a cushion of snow along its top (or bare needles where none lies), its dark needles under it, the longer
-    tuft's tip drooping a row lower; the long tufts alternate sides, the loads are uneven. Needles are lit at their
-    sunward tips; snow is lit warm on the left and blue on the right. mirror swaps the tufts' sides (the light stays
-    on the left). Returns its top row. record: a dict that takes each tier's snow pixels."""
-    tiers = SPRUCES[kind]
-    if mirror:
-        tiers = [(r, l, sr, sl) for (l, r, sl, sr) in tiers]
-    rows = [2 + max(sl, sr) for (_, _, sl, sr) in tiers]
-    height = 2 + sum(rows) - len(tiers)
-    top = int(round(foot)) - height + 1
-    stem = lambda yy: int(math.floor(cx + lean * (foot - yy)))
-    px = {}
+    def col(x, y, side, k, ln):
+        tip = k >= ln - 1
+        lit = sun * (2.0 if side < 0 else 0.0) * (0.5 + 0.5 * tip)
+        return ramp('co_spruce', 6.3 + lit + 1.0 * (noise(x, y, seed) - 0.5) - (0.7 if side > 0 else 0.0))
 
-    def paint(x, y, c):
-        px[(x, y)] = c
-    paint(stem(top) + (1 if lean > 0.04 else -1 if lean < -0.04 else 0), top, ramp('co_spruce', 1.4))
-    paint(stem(top + 1), top + 1, ramp('co_spruce', 1.8))
-    y = top + 2
-    for i, (l, r, sl, sr) in enumerate(tiers):
-        th = 1 + max(sl, sr, 1)                           # rows in this tier
-        for j in range(th):
-            x0 = stem(y + j)
-            f = 0.75 + 0.25 * j / (th - 1)                 # a little narrower at the tier's top
-            el, er = int(round(l * f + 0.25)), int(round(r * f + 0.25))
-            for k in range(-el, er + 1):
-                x = x0 + k
-                side = -1 if k < 0 else 1
-                reach = el if k < 0 else er
-                sn = sl if k < 0 else sr
-                edge = abs(k) == reach and k != 0
-                both = k == 0 and j == 0 and sl and sr
-                if both or (sn > j and k != 0 and (j == 0 or abs(k) < reach)):
-                    c = warm_snow(0.15 + 0.25 * (j == 0)) if side < 0 and sun > 0.4 else \
-                        ramp('co_snow', 6.4 + 0.9 * sun - 0.7 * j)
-                    paint(x, y + j, c)
-                    if record is not None:
-                        record.setdefault(i, []).append((x, y + j))
-                    continue
-                lit = 1.0 * sun if side < 0 and edge else 0.0
-                paint(x, y + j, ramp('co_spruce', 1.4 + lit + 0.5 * (noise(x, y + j, seed) - 0.5)
-                                     - (0.45 if k > 0 else 0.0) - 0.2 * j))
-        for side, reach in ((-1, l), (1, r)):                  # the longer tufts' tips droop a row lower
-            if reach >= 2:
-                paint(stem(y + th) + side * reach, y + th, ramp('co_spruce', 0.9 + (0.8 * sun if side < 0 else 0)))
-        y += th
-    for (x, yy), c in px.items():
+    for yy in range(top, int(foot) + 1):                       # the stem and the narrow spire at the top
+        x = int(math.floor(stem(yy) + 0.5))
+        needle(x, yy, ramp('co_spruce', 5.2 + 0.6 * noise(x, yy, seed + 3)))
+        if yy - top >= 3 and noise(0, yy, seed + 5) > 0.45:
+            needle(x - 1 if (yy + seed) % 2 else x + 1, yy, ramp('co_spruce', 5.6))
+    y = top + 3 + rnd.choice((0, 1))
+    i = 0
+    loaded = set()
+    while y < foot - 1:
+        t = (y - top) / max(1.0, foot - top)
+        w = 0.8 + reach * t ** 0.8
+        x0 = stem(y)
+        for side in (-1, 1):
+            ys = y + (1 if side > 0 and rnd.random() < 0.7 else 0)     # the two sides' boughs stagger
+            ln = max(1, int(round(w * rnd.uniform(0.7, 1.15))))
+            droop = rnd.uniform(1.0, 2.2)
+            pts = []
+            for k in range(1, ln + 1):
+                bx = int(math.floor(x0 + side * k + 0.5))
+                by = ys + int(droop * (k / ln) ** 2)
+                pts.append((bx, by))
+                hang = (k < ln * 0.8) + (k < ln * 0.4 and noise(bx, i, seed + 9) > 0.5)
+                for d in range(hang + 1):
+                    needle(bx, by + d, col(bx, by + d, side, k - 1, ln) if d == 0 else
+                           ramp('co_spruce', 5.6 + 0.9 * noise(bx, by + d, seed) - 0.6 * d))
+            for d in range(1, 2):                              # the core between boughs, near the stem
+                needle(int(math.floor(x0 + 0.5)) + side, ys + d, ramp('co_spruce', 5.0 + 0.6 * noise(d, y, seed)))
+            heavy = rnd.random()
+            n = 0 if heavy > 0.25 + 0.5 * load else (1 if heavy < 0.1 else 2 + (ln >= 4 and heavy < 0.35))
+            run = [(bx, by - 1) for (bx, by) in pts]
+            if height <= 24 and i in loaded:
+                continue                                       # a small tree's bough is loaded on one side only
+            if height > 24 and (side < 0 or noise(i, 0, seed + 11) > 0.4) or height <= 24 and ln < 3:
+                run = [(int(math.floor(x0 + 0.5)), ys - 1)] + run       # the cushion lies over the stem too
+            if n == 0 or len(run) < 2:
+                continue
+            cush = list(run)
+            if n >= 2 and len(run) >= 3:                       # a heavy load sags over the bough itself
+                cush += [(bx, by + 1) for (bx, by) in run[1:]]
+            if n >= 3:                                         # and mounds up in the middle
+                cush += [(bx, by - 1) for (bx, by) in run[1:len(run) - 1]]
+            cush = list(dict.fromkeys(cush))
+            warm = 0.4 * sun if side < 0 else 0.0
+            for j, (px_, py_) in enumerate(cush):
+                upper = (px_, py_ - 1) not in cush
+                u = (abs(px_ - x0)) / max(1.0, ln)
+                c = ramp('co_snow', 7.8 - 0.6 * u - (0.0 if upper else 0.8) - (0.5 if side > 0 else 0.0))
+                if upper and warm:
+                    c = mix(c, warm_snow(0.3), warm)
+                snow[(px_, py_)] = c
+                green.pop((px_, py_), None)
+            loaded.add(i)
+            if record is not None:
+                record.setdefault((i, side), []).extend((px_, py_) for (px_, py_) in cush if 0 <= px_ < N and
+                                                        0 <= py_ < N)
+        y += rnd.choice((2, 3, 3, 4)) + (rnd.choice((1, 2, 2)) if height > 24 else 0)
+        i += 1
+    lone = [q for q in snow if not any((q[0] + a, q[1] + b) in snow for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    for q in lone:
+        del snow[q]
+        green[q] = ramp('co_spruce', 5.6)
+    for (x, yy), c in green.items():
+        put(im, x, yy, c)
+    for (x, yy), c in snow.items():
         put(im, x, yy, c)
     return top
 
 
-def big_spruce(im, cx, foot, top, seed, reach, sun=1.0, record=None):
-    """A near Engelmann spruce at the panel's edge, so loaded with snow that it is a narrow column of cushions: long
-    lumpy banks of snow left and right by turns, each sagging at its tip over two or three ragged rows of dark needles,
-    the stem dark between them, and a bowed tip; lit warm on the sunward left, blue on the right."""
-    rnd = random.Random(seed)
-    height = foot - top
-    for y in range(int(top) - 1, N):
-        for x in (int(cx), int(cx) - 1 if y > top + height * 0.5 else None):
-            if x is not None:
-                put(im, x, y, ramp('co_spruce', 0.6))
-    tiers = []
-    side = -1 if seed % 2 else 1
-    y = top + 2.5
-    while y < N + 2:
-        t = min(1.0, (y - top) / height)
-        w = 1.0 + reach * min(1.0, 2.5 * t) ** 0.7
-        main, other = w * rnd.uniform(0.7, 1.1), w * rnd.uniform(0.15, 0.5)
-        tiers.append((y, main, other) if side < 0 else (y, other, main))
-        side = -side if rnd.random() < 0.85 else side
-        y += rnd.uniform(3.0, 4.4) * (0.75 + 0.35 * t)
-    for i, (ty, wl, wr) in enumerate(tiers):
-        thick = 0.9 + 0.6 * min(1.0, (ty - top) / height)
-        for x in range(math.floor(cx - wl - 1), math.ceil(cx + wr) + 2):
-            u = (x + 0.5 - cx) / (wl if x + 0.5 < cx else wr)
-            if abs(u) >= 1.05:
-                continue
-            au = min(1.0, abs(u))
-            sag = 1.3 * au ** 1.7 + 0.7 * (noise(x // 2, i, seed + 1) - 0.5)
-            low = ty + sag
-            stop = low - thick * (1 - au ** 2.4) ** 0.5 - 0.4
-            for yy in range(round(low) + 1, round(low + 2.6 + 1.6 * noise(x, i, seed + 7) - 0.9 * au) + 1):
-                put(im, x, yy, ramp('co_spruce', 1.0 + 0.9 * noise(x, yy, seed) + 0.5 * sun * (u < 0)))
-            for yy in range(round(stop), round(low) + 1):
-                depth = smoothstep((yy - stop) / max(1.5, low - stop))
-                lit = sun * smoothstep((-u + 0.5) / 1.0)
-                cool = ramp('co_snow', 7.0 - 1.8 * depth - 0.8 * au)
-                put(im, x, yy, mix(cool, warm_snow(0.55 - 0.3 * depth), 0.9 * lit), 1.0 if abs(u) < 1.0 else 0.5)
-                if record is not None and 0 <= x < N and 0 <= yy < N:
-                    record.setdefault(i, []).append((x, yy))
-    tx = int(round(cx))
-    for dx, dy, c in ((0, -3, 1.0), (1, -3, 0.7), (-1, -2, 1.0), (0, -2, 1.0), (1, -2, 1.0), (0, -1, 1.0),
-                      (-1, -1, 0.6), (1, -1, 0.8)):
-        put(im, tx + dx, int(top) + dy, warm_snow(0.5) if dx <= 0 and sun > 0.5 else ramp('co_snow', 6.6), c)
-    for dx, dy in ((0, 0), (1, 0), (0, 1)):
-        put(im, tx + dx, int(top) + dy, ramp('co_spruce', 1.1))
-
-
-# (x, foot, height, seed, lean, width, snow, sun) per version: the right group hides the hairpin, the left stands
-# where the upper leg goes over the col, small groups on the slope between the legs
+# (x, foot, height, seed, lean, reach, load, sun, near) per version: two big near spruce on the right hide the hairpin,
+# one stands near on the left where the lower leg comes in, a group above the col on the left, a group on the slope
+# above the lower leg, and one by the hairpin
 GROUPS = {
     True: [
-        ('big', 59.5, 64, 22, 12, 4.4, 0.7), ('big', 66.0, 64, 30, 14, 3.4, 0.5), ('big', 3.0, 64, 36, 17, 4.6, 0.9),
-        ('tree', 53.0, 42.5, 'tall', 13, 0.04, 0.8, False), ('tree', 49.0, 42, 'small', 15, -0.04, 0.8, True),
-        ('tree', 2.0, 37, 'tall', 21, -0.03, 0.9, True), ('tree', 6.5, 36.5, 'lean', 22, 0.08, 0.9, False),
-        ('tree', 10.5, 37, 'small', 24, -0.05, 0.9, False),
-        ('tree', 37.0, 42.5, 'small', 31, 0.05, 0.8, True), ('tree', 40.5, 43.5, 'mid', 32, -0.04, 0.8, False),
-        ('tree', 44.0, 42.0, 'small', 33, 0.03, 0.8, True),
+        (59.5, 66, 44, 12, 0.03, 5.4, 0.75, 0.7, True), (65.5, 66, 36, 14, -0.02, 4.4, 0.65, 0.5, True),
+        (3.0, 66, 30, 17, -0.04, 5.4, 0.75, 0.9, True),
+        (53.0, 43, 19, 13, 0.04, 2.8, 1.0, 0.8, False), (49.5, 42, 11, 15, -0.05, 2.2, 0.8, 0.8, False),
+        (2.0, 37, 23, 21, -0.03, 2.8, 1.0, 0.9, False), (6.5, 37, 16, 22, 0.08, 2.4, 0.7, 0.9, False),
+        (10.5, 37.5, 10, 24, -0.05, 2.0, 0.9, 0.9, False),
+        (37.0, 42.5, 10, 31, 0.05, 2.0, 0.8, 0.8, False), (40.5, 43.5, 15, 32, -0.04, 2.5, 1.0, 0.8, False),
+        (44.0, 42.0, 8, 33, 0.03, 1.9, 0.7, 0.8, False),
     ],
     False: [
-        ('big', 59.5, 64, 34, 12, 3.8, 0.7), ('big', 66.0, 64, 38, 14, 3.0, 0.5), ('big', 3.0, 64, 42, 17, 4.4, 0.9),
-        ('tree', 53.0, 48, 'mid', 13, 0.04, 0.8, False), ('tree', 49.0, 48, 'small', 15, -0.04, 0.8, True),
-        ('tree', 2.0, 45, 'mid', 21, -0.03, 0.9, True), ('tree', 6.5, 44.5, 'small', 22, 0.06, 0.9, False),
-        ('tree', 37.0, 48.5, 'small', 31, 0.05, 0.8, True), ('tree', 40.5, 49.5, 'mid', 32, -0.04, 0.8, False),
+        (59.5, 66, 33, 12, 0.03, 4.6, 0.75, 0.7, True), (65.5, 66, 29, 14, -0.02, 4.0, 0.65, 0.5, True),
+        (3.0, 66, 24, 17, -0.04, 5.0, 0.75, 0.9, True),
+        (53.0, 48, 14, 13, 0.04, 2.4, 1.0, 0.8, False), (49.5, 48, 9, 15, -0.05, 2.0, 0.8, 0.8, False),
+        (2.0, 45, 16, 21, -0.03, 2.4, 1.0, 0.9, False), (6.5, 44.5, 11, 22, 0.06, 2.1, 0.8, 0.9, False),
+        (37.0, 48.5, 9, 31, 0.05, 1.9, 0.8, 0.8, False), (40.5, 49.5, 13, 32, -0.04, 2.3, 1.0, 0.8, False),
     ],
 }
 BOUGH = {}      # the snow pixels of the powder tree's tiers, filled in by groves()
@@ -681,18 +662,12 @@ POWDER_TREE = 0     # the index in GROUPS of the tree the powder drops from
 
 
 def groves(im, art, which):
-    """The spruce groups, back to front ('far': those standing above the lower leg; 'near': the right group's big
-    trees in front of the road)."""
-    for i, g in enumerate(GROUPS[art]):
-        rec = BOUGH.setdefault(art, {}) if i == POWDER_TREE else None
-        if g[0] == 'big':
-            if which == 'near':
-                _, x, foot, top, sd, reach, su = g
-                big_spruce(im, x, foot, top, sd, reach, sun=su, record=rec)
-            continue
-        _, x, foot, kind, sd, lean, su, mirror = g
-        if which == 'far':
-            spruce(im, x, foot, kind, sd, lean, su, mirror, record=rec)
+    """The spruce groups, back to front ('far': those standing on the slope; 'near': the big trees in front of the
+    road)."""
+    for i, (x, foot, h, sd, lean, reach, load, su, near) in enumerate(GROUPS[art]):
+        if near == (which == 'near'):
+            rec = BOUGH.setdefault(art, {}) if i == POWDER_TREE else None
+            spruce(im, x, foot, h, sd, lean, su, reach, load, record=rec)
 
 
 def drifts(im, art):
@@ -764,6 +739,9 @@ def beacon_colour(p):
     return ramp('co_pass_beacon', 4.6 + 3.6 * b), b
 
 
+HIDDEN = 5      # the near spruce at the left hides the road left of this column
+
+
 def plow_pixels(art, p):
     out = {}
     u = lane_clock(p)
@@ -774,7 +752,7 @@ def plow_pixels(art, p):
     bc, _ = beacon_colour(p)
     for i in range(PLOW_LEN):
         x = x_rear + i
-        if not 0 <= x < N:
+        if not HIDDEN <= x < N:                # columns left of HIDDEN are behind the near spruce at the left
             continue
         base = int(math.floor(lower_row(art, x + 0.5)))
         for j in range(PLOW_H):
@@ -808,54 +786,45 @@ YY, XX = np.mgrid[0:N, 0:N] + 0.5
 SPRAY_NOISE = np.array([[vnoise(x, y, 1.8, 501) for x in range(N)] for y in range(N)])
 
 
-# the throws in each moment's spray: (speed forward, speed up, weight), pixels a pose; the highest makes the arc's
-# crest, the lower ones fill the fan beneath it, so it never reads as a hollow arch
-THROWS = [(5.2, -7.2, 1.0), (4.4, -5.2, 0.4)]
-GRAVITY = 1.7
+# the spray's shape, in pixels from the top of the blade: it leaps off the blade to a crest SPRAY_H above it,
+# SPRAY_C ahead, then streams forward and down onto the slope about SPRAY_L ahead; the fan beneath it is filled
+SPRAY_L, SPRAY_H, SPRAY_C = 18.0, 7.0, 4.5
 
 
 def spray_layer(art, p):
-    """The spray at pose p: snow thrown up off the blade's top in a fan, its highest throws curving in a long arc
-    forward and out over the berm, the lower ones filling the fan beneath it. Each moment's throw flies on its own
-    path from where the blade was when it threw it, so the spray trails the plow, widens, thins and falls apart into
-    powder as it goes, and settles after the plow has gone. Returns alpha and how lit."""
-    u = lane_clock(p)
-    clear = np.ones((N, N))
+    """The spray at pose p: a thick fan of snow thrown off the blade, its top curving up to a crest and down onto the
+    slope ahead, filled beneath, densest at the blade and thinning into loose powder at its far end; it travels with
+    the plow (its texture fixed to the blade, so it never flickers) and comes out from behind the spruce at the left
+    before the plow does. Returns alpha and how lit (1 at the fan's top edge, 0 deep inside it)."""
+    alpha = np.zeros((N, N))
     light = np.zeros((N, N))
-    wsum = np.zeros((N, N))
-    for k in range(0, 38):
-        a = k * 0.1                            # the throw's age in poses
-        e = u - a
-        if e < lane_clock(QUIET[1]) - 0.5 or e > QUIET[0] - 0.5:
-            continue
-        bx = front_at(e) - 1.5
-        if bx < 3:                             # the blade is still far behind the spruce at the left
-            continue
-        by = lower_row(art, bx) - 9.0
-        for vx, vy, wt in THROWS:
-            x = bx + (STEP + vx) * a           # the plow's own speed and the throw's
-            y = by + vy * a + GRAVITY * a * a
-            r = 1.25 + 0.5 * a if wt == 1.0 else 1.0 + 0.4 * a
-            s = wt * (1.0 if a < 2.2 else math.exp(-(a - 2.2) / 0.8)) * (0.75 + 0.5 * noise(int(e * 10), int(vy * 10), 503))
-            if wt < 1 and a > 2.0:
-                continue
-            dist = np.sqrt((XX - x) ** 2 + ((YY - y) * 1.2) ** 2) + 1.1 * (SPRAY_NOISE - 0.5)
-            g = np.clip((r - dist) / 1.6 + 0.5, 0, 1)
-            g = g * g * (3 - 2 * g)
-            clear *= 1 - 0.85 * s * g
-            local = np.clip(0.6 + ((y - YY) + 0.3 * (x - XX)) / (1.3 * r), 0, 1) * (0.6 + 0.4 * (vy < -5.0))
-            light += s * g * local
-            wsum += s * g
-    alpha = np.clip(1 - clear, 0, 0.8)
+    u = lane_clock(p)
+    if u >= QUIET[0]:
+        return alpha, light
+    bx = front_at(u) - 1.0
+    by = lower_row(art, bx) - 9.5
+    dx = XX - bx
+    s = np.clip(dx / SPRAY_L, 0, 1.25)
+    q = np.maximum(dx, 0) / SPRAY_C
+    top = by - SPRAY_H * q * np.exp(1 - q) + 0.35 * np.maximum(dx, 0)
+    bottom = by + 2.0 + 0.5 * np.maximum(dx, 0)
+    tex = np.array([[vnoise(x - bx, y - by, 1.6, 503) for x in range(N)] for y in range(N)])
+    inside = (dx > -0.5) & (YY > top - 1.6 * (tex - 0.4)) & (YY < bottom - 1.2 * tex)
+    depth = np.clip((YY - top) / np.maximum(1.0, bottom - top), 0, 1)
+    dens = (1.0 - 0.4 * s) * (1.0 - 0.45 * depth) * (0.8 + 0.4 * tex)
+    dens = np.where(s > 0.85, dens * np.clip((1.25 - s) / 0.4, 0, 1) * (tex > 0.45), dens)
+    alpha = np.where(inside & (XX > HIDDEN), np.clip(dens, 0, 0.9), 0.0)
     alpha = np.round(alpha * 10) / 10
-    return alpha, light / np.maximum(wsum, 1e-6)
+    alpha[alpha < 0.2] = 0
+    light = np.clip(1.0 - (YY - top) / 2.2, 0, 1)
+    return alpha, light
 
 
 def spray(im, art, p):
     alpha, top = spray_layer(art, p)
     t = np.clip(top, 0, 1)[..., None]
-    lo = arr(ramp('co_snow', 5.6))
-    md = arr(ramp('co_snow', 8.8))
+    lo = arr(ramp('co_snow', 7.4))
+    md = arr(ramp('co_snow', 9.0))
     hi = arr(warm_snow(0.18))
     col = np.where(t < 0.35, lo + (md - lo) * (t / 0.35), md + (hi - md) * np.clip((t - 0.35) / 0.4, 0, 1))
     im += (col - im) * alpha[..., None]
@@ -868,7 +837,7 @@ def powder_at(art):
     to fall through the tree's shade below it. Its pixels, the tip's first."""
     backdrop(art)
     lo, hi = (38, 52) if art else (45, 57)
-    banks = {i: px for i, px in BOUGH[art].items() if lo <= sum(y for _, y in px) / len(px) <= hi}
+    banks = {i: px for i, px in BOUGH[art].items() if len(px) >= 4 and lo <= sum(y for _, y in px) / len(px) <= hi}
     i = min(banks, key=lambda k: min(x for x, _ in banks[k]))
     return sorted(set(banks[i]), key=lambda q: (q[0], q[1]))[:5]
 
@@ -882,7 +851,7 @@ def powder(im, art, p):
     for j, (x, y) in enumerate(pix[:4]):
         back = POWDER + 9 + 1.5 * j
         if POWDER <= p < back:
-            put(im, x, y, ramp('co_spruce', 2.4))
+            put(im, x, y, ramp('co_spruce', 5.4))
     if not 0 <= q < 6:
         return
     x0, y0 = pix[0]
