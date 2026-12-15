@@ -8,10 +8,11 @@ rise the snowy Cascades, rose and cream on the sun's side and blue in the shade.
 parted on a rinsed blue sky that turns silver-gold low down.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
-change and the third holds, so there are 32 poses. Four snow geese, white with black wing tips, lift one after another off
-the green field at the left, fly out in front of the firs, turn by the barn, wheel back low over the rows and settle
-where they stood. A soft patch of sun slides across the tulips once. Frame 0: two geese are in the air, a third
-rises and the last still stands; the loop ends as they lift off again.
+change and the third holds, so there are 32 poses. Seven snow geese, white with black wing tips, three near and four
+small and far, lift off the green field at the left almost together. The near ones wheel low over the rows, the far ones
+along the foot of the firs; then they settle where they stood and rest. A soft patch of sun slides across the tulips
+once. Frame 0: the whole flock is in the air, the far four with open wings over the grass and the firs; the loop ends
+just after they lift off again.
 
 The face. The same scene, lower and a little smaller: the peaks keep below the date, the cloud keeps to the corners, and
 nothing at x 10-54 above row 28 moves. The art version comes closer, with a higher range and the cloud right across.
@@ -27,8 +28,9 @@ patch there: afterglow, mist or a gap of sky.
 Ramps: listed with their uses below, shadow (0) to full light (10). Light comes from low on the left (SUN).
 
 Helpers: Tones (a painting kept as ramp and step, so that light can be laid on later), Tones.sprite (a hand-drawn
-sprite of letters), sky, cloud (billows), range_ (a snowy range from a skyline and hand-placed spurs), mist, firs,
-hills, stroke, curve, vn, ease, whole, colours, ramp, arr, beat, and patch (the sliding sun).
+sprite of letters), sky, cloud (billows in the corners), billows (a whole bank, lit from the side), range_ (a snowy
+range from a skyline and hand-placed spurs), mist, firs, hills, stroke, curve, vn, ease, whole, colours, ramp, arr,
+beat, patch (the sliding sun), and flock, marks and geese (birds that keep 2 px apart).
 """
 import math
 import os
@@ -242,6 +244,27 @@ def cloud(im, puffs, seed=0, low=0.0, high=9.0):
         im[on] = colours('wa_cloud', whole(np.clip(s, low, high)))[on]
 
 
+def billows(im, puffs, seed=0, low=2.0, high=9.0):
+    """A bank of rain cloud lit from the side: puffs (x, y, radius across, radius down) melt into one soft form, which is
+    shaded as a whole: pale crowns and shoulders toward the sun, slate-violet bellies, and a level, slightly ragged base
+    a little under the middle of each puff."""
+    fine = 4
+    y, x = (np.mgrid[0:N * fine, 0:N * fine] + 0.5) / fine - 0.5
+    total, base = np.zeros_like(x), np.zeros_like(x)
+    for cx, cy, rx, ry in puffs:
+        bump = 1 - ((x - cx) / rx) ** 2 - (np.minimum(0, y - cy) / ry) ** 2 - (np.maximum(0, y - cy) / (0.5 * ry)) ** 2
+        w = np.exp(10 * np.clip(bump, -3, 1))
+        total, base = total + w, base + w * (cy + 0.5 * ry)
+    high_, base = np.log(total) / 10 + 0.20 * (vn(x, y, 2.8, seed) - 0.5), base / total
+    dy, dx = np.gradient(np.log(total) / 10 * 6.0, 1 / fine)
+    slope = np.sqrt(1 + dx ** 2 + dy ** 2)
+    light = (-dx * -0.62 + -dy * -0.78) / slope
+    tone = 3.3 + 5.6 * light - 1.8 * ease((y - base + 4.5) / 4)
+    part = lambda a: a.reshape(N, fine, N, fine).mean((1, 3))
+    on = part((high_ > 0).astype(float)) > 0.5
+    im[on] = colours('wa_cloud', whole(np.clip(part(tone), low, high)))[on]
+
+
 def range_(im, line, spurs, foot, seed=0, rock=0.5, warm=1.0, rough=0.8):
     """A snowy range. line: its skyline; spurs: ridges that fan down from the summits, each a list of (x, row), lesser
     ones starting part-way down. Snow left of a ridge is in the sun (rose to cream), right of it in blue shade; rock
@@ -295,6 +318,23 @@ def firs(im, trees, foot, base=2.4, seed=3, lit=1.6, name='wa_fir'):
     return im
 
 
+# the geese: size, pose each lifts off at, place in the flock (columns, rows), wing beat offset, where it stands (x, foot row)
+FACE_FLOCK = [('near', 27, -20, -2, 2, 3, 44),
+              ('near', 25.5, -7, -3, 2, 11, 43),
+              ('near', 25.5, 23, 0, 2, 18, 43),
+              ('far', 24.5, -9, -5, 0, 7, 38),
+              ('far', 24, 0, -5, 2, 21, 38),
+              ('far', 23.5, 9, -5, 3, 26, 38),
+              ('far', 24, -16, -7, 2, 31, 38)]
+ART_FLOCK = [('near', 24, -19, -2, 3, 3, 40),
+             ('near', 25, -8, -4, 2, 10, 38),
+             ('near', 25.5, 21, -1, 2, 17, 38),
+             ('far', 24.5, -14, -4, 0, 6, 33),
+             ('far', 24, -4, -3, 2, 19, 32),
+             ('far', 29, 7, -6, 1, 24, 33),
+             ('far', 27, 2, -2, 0, 29, 33)]
+
+
 # ---- the picture's plan, for the art version and the face
 
 R, Y, V = 'wa_tulip_red', 'wa_tulip_yellow', 'wa_tulip_purple'
@@ -310,10 +350,15 @@ PLAN = {
         barn=(38, 39), far=[(0, 4.4), (20, 6.6), (31, 17), (64, 17)],
         firs=[(34, 30, 2), (37, 27, 3), (41, 26, 3), (45, 27, 3), (49, 25, 3), (53, 27, 3), (57, 24, 3), (61, 20, 4), (64, 23, 3), (31, 32, 2)],
         near=[(V, 'L', -2, 52), (R, 'L', 6, 54), (Y, 'M', 23, 55), (Y, 'L', 15, 54), (V, 'M', 41, 56), (V, 'L', 47, 54), (R, 'L', 56, 52)],
-        path=[(17, 39), (22, 37.2), (28, 36.8), (33, 38.5), (36, 44), (31, 48), (23, 48), (17, 45), (17, 39)]),
+        path=[(34.0, 48.3), (36.1, 48.9), (35.2, 49.5), (31.6, 50.0), (26.3, 50.2), (20.7, 50.1), (16.2, 49.8),
+              (14.2, 49.2), (15.1, 48.6), (18.7, 48.1), (24.0, 47.9), (29.6, 48.0), (34.0, 48.3)],
+        farpath=[(17.4, 41.4), (20.3, 41.1), (23.4, 41.2), (25.8, 41.6), (27.0, 42.2), (26.5, 42.9), (24.6, 43.4),
+                 (21.8, 43.6), (18.7, 43.5), (16.2, 43.1), (15.1, 42.5), (15.5, 41.9), (17.4, 41.4)],
+        flock=FACE_FLOCK),
     True: dict(
         sky=[(0, 2.6), (8, 3.8), (16, 5.6), (22, 7.4), (28, 8.6)], low=20,
-        clouds=[(24, -2, 9, -.4), (36, -1, 10, 0), (46, 1, 10, .3), (56, 0, 10, .3), (63, 6, 8, .6), (10, -1, 9, 0), (2, 2, 8, .6)],
+        clouds=[(-1, 5, 8, 4.6), (8, 4.4, 6.4, 5), (17, 4, 6, 2.6), (27, 6, 6, 2.4), (35, 6, 6, 4.4), (43, 6, 6.6, 6.2),
+                (51, 7.4, 7, 3.4), (59, 7.4, 7, 6.4), (66, 8, 6, 5)],
         line=[(0, 17), (6, 14.5), (14, 9), (18, 12.5), (25, 17), (31, 15), (38, 19), (46, 16.5), (53, 13), (58, 15), (64, 18)],
         spurs=[[(14, 8), (15, 15), (12, 28)], [(15, 12), (21, 19), (24, 29)], [(9, 13), (4, 20), (1, 29)],
                [(31, 15), (30, 21), (32, 29)], [(33, 18), (39, 29)], [(25, 18), (26, 29)], [(53, 12), (52, 19), (54, 29)],
@@ -322,7 +367,11 @@ PLAN = {
         barn=(33, 35), far=[(0, 4.4), (18, 6.6), (28, 17), (64, 17)],
         firs=[(29, 23, 2), (33, 19, 3), (37, 18, 3), (41, 19, 3), (46, 17, 3), (50, 19, 3), (54, 18, 3), (58, 16, 3), (62, 11, 4), (26, 26, 2)],
         near=[(V, 'X', -4, 48), (R, 'L', 4, 53), (Y, 'L', 20, 54), (Y, 'X', 11, 50), (V, 'L', 37, 55), (V, 'X', 44, 50), (R, 'X', 55, 48)],
-        path=[(16, 35), (21, 32.4), (26, 32), (29.5, 35), (31, 41), (26, 44.5), (19, 44), (14, 41), (16, 35)]),
+        path=[(34.7, 46.2), (33.6, 46.8), (29.9, 47.2), (24.5, 47.4), (18.9, 47.3), (14.6, 46.9), (12.8, 46.3),
+              (13.8, 45.7), (17.5, 45.3), (22.9, 45.1), (28.5, 45.2), (32.8, 45.6), (34.7, 46.2)],
+        farpath=[(24.3, 35.2), (26.4, 35.7), (27.1, 36.3), (26.1, 36.9), (23.9, 37.3), (20.8, 37.5), (17.9, 37.3),
+                 (15.8, 36.8), (15.1, 36.2), (16.0, 35.6), (18.3, 35.2), (21.3, 35.0), (24.3, 35.2)],
+        flock=ART_FLOCK),
 }
 
 # the field's beds, left to right: (near edge, far edge, flower) in camera heights from the vanishing line
@@ -531,102 +580,153 @@ def barn(T, art, x0, foot):
 # ---- the snow geese
 
 GOOSE = {'w': '#FFFDF6', 'W': '#B9C6E4', 'k': '#141A34', 'o': '#F08A5A', 'l': '#D8795C'}
+# each flying pose: a slim body on a slight diagonal, the neck stretched out, the near wing (white) and the far one (lilac)
 BIRDS = {
-    2: {'up': ['.kk.....',
-               '.kww....',
-               '..wwW...',
-               '...wwWw.',
-               'Wwwwwwwo',
-               '..WWW...'],
-        'half': ['......w.',
-                 'Wwwwwwwo',
-                 '.wwwWW..',
-                 'kkw.....'],
-        'down': ['......w.',
-                 'Wwwwwwwo',
-                 '..wwwW..',
-                 '..ww....',
-                 '.kk.....']},
-    1: {'up': ['.k....',
-               '.kw...',
-               '..wwWw',
-               'Wwwwww',
-               '..WW..'],
-        'half': ['.....w',
-                 'Wwwwww',
-                 '.wwW..',
-                 'kk....'],
-        'down': ['.....w',
-                 'Wwwwww',
-                 '..wwW.',
-                 '..w...',
-                 '.k....']},
-    0: {'sit': ['...w',
-                'wwww',
-                'kww.'],
-        'peck': ['.ww.',
-                 'kwww',
-                 '...w']},
+    'near': [['kk....kk.',
+              '.kw...kW.',
+              '..ww.WW..',
+              '..wwwW.wo',
+              '..wwwww..',
+              'Wwwww....'],
+             ['...kk....',
+              '....kW...',
+              '....WW.wo',
+              '..wwwww..',
+              'Wwwwww...',
+              '..www....',
+              '.kw......',
+              'kk.......'],
+             ['.......wo',
+              '...wwwww.',
+              'Wwwwwww..',
+              '..wwwwWk.',
+              '..www..k.',
+              '.kw......',
+              'kk.......'],
+             ['..kk.....',
+              '...kWW...',
+              '....WW.wo',
+              '..wwwww..',
+              'Wwwwww...',
+              '.www.....',
+              'kkw......']],
+    'far': [['k...k.',
+             '.w.W.o',
+             '.wwww.',
+             'Ww....'],
+            ['..k...',
+             '..Wwwo',
+             'Wwww..',
+             '.w....',
+             'k.....'],
+            ['...wwo',
+             'Wwww..',
+             '.ww.k.',
+             '.k....'],
+            ['.k....',
+             '..Wwwo',
+             'Wwww..',
+             '.w....',
+             'k.....']],
 }
-BEAT = ['up', 'half', 'down', 'half']
-# each goose: poses behind the leader, how far outside the leader's path it flies, where it stands (columns, rows)
-FLOCK = [(0, 0.0, 0, 0), (3.8, 2.5, -6, -2), (6.4, 0.2, -12, 0), (10.0, -1.5, -6, 3)]
-AIR = 20                              # poses a goose is in the air
-START = 7                             # poses into its flight that the leader is at frame 0
+STAND = {'near': ['...wo',
+                  '...w.',
+                  '.www.',
+                  'kwww.',
+                  '..l..'],
+         'far': ['.wo',
+                 'kww',
+                 '.l.']}
+# the first and the last moment of a flight: upright, wings raised, narrow enough to rise between its neighbours
+SPRING = {'near': ['k..k.',
+                   'kw.k.',
+                   '.wWwo',
+                   '.www.',
+                   '.www.',
+                   'W.l..'],
+          'far': ['k.k',
+                  '.wo',
+                  'ww.',
+                  '.l.']}
+AIR = {'near': 17, 'far': 21}         # poses a goose is in the air
+_PATHS = {}
 
 
-def path(P, u):
-    """The wheel over the rows, u 0..1: a closed smooth curve."""
-    pts = np.array(P['path'], float)
-    s = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-    t = np.linspace(0, s[-1], len(s))
-    q = u * s[-1]
-    x = curve(list(zip(s, pts[:, 0])), np.array([q]))[0]
-    y = curve(list(zip(s, pts[:, 1])), np.array([q]))[0]
-    return float(x), float(y)
+def path(pts, u):
+    """The wheel over the rows, u 0..1: a closed smooth curve through pts."""
+    key = tuple(pts)
+    if key not in _PATHS:
+        q = np.array(pts, float)
+        d = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(q, axis=0).T))])
+        t = np.linspace(0, d[-1], 401)
+        _PATHS[key] = list(zip(curve(list(zip(d, q[:, 0])), t).tolist(), curve(list(zip(d, q[:, 1])), t).tolist()))
+    return _PATHS[key][int(round(400 * min(1, max(0, u))))]
 
 
 def flock(P, p):
-    """Where each goose is at pose p: (size, pose, x, y, facing right)."""
+    """Each goose at pose p: (sprite rows, middle x, middle row, facing right, flying). P['flock'] lists the geese:
+    (size, pose it lifts off at, its place in the flock (columns, rows), wing beat offset, x and foot row where it stands).
+    The near geese share one path and the far ones another, so that birds in the air keep their distance."""
     out = []
-    gx, gy = P['path'][0]
-    for i, (lag, off, sx, sy) in enumerate(FLOCK):
-        u = ((p + START - lag) % BEATS) / AIR
+    for size, off, ox, oy, wing, sx, sy in P['flock']:
+        pts = P['path' if size == 'near' else 'farpath']
+        u = ((p - off) % BEATS) / AIR[size]
+        stand = STAND[size]
+        hx, hy = sx, sy - len(stand) // 2
         if u >= 1 or u <= 0:
-            out.append((0, 'peck' if (p + 3 * i) % 8 < 3 else 'sit', gx + sx, gy + sy, i % 2 == 0))
+            out.append((stand, hx, hy, (sx + sy) % 2 == 0, False))
             continue
-        e = 0.5 * u + 0.5 * ease(u)
-        x, y = path(P, e)
-        x2, y2 = path(P, min(1, e + 0.02))
-        x1, y1 = path(P, max(0, e - 0.02))
-        mx, my = np.mean([q[0] for q in P['path'][:-1]]), np.mean([q[1] for q in P['path'][:-1]])
-        d = math.hypot(x - mx, y - my)
-        inair = float(ease(min(u, 1 - u) / 0.32))
-        x += off * inair * (x - mx) / d + (1 - inair) * sx
-        y += off * 0.6 * inair * (y - my) / d + (1 - inair) * sy
-        near = y - P['hor']
-        size = 1 if near < 3 else 2
-        out.append((size, BEAT[int(p + i) % 4], x, y, x2 >= x1))
+        pose = int(p + wing) % 4
+        if min(u, 1 - u) * AIR[size] <= 1.01:
+            out.append((SPRING[size], hx, sy + 1 - (len(SPRING[size]) + 1) // 2 - (size == 'far'), (sx + sy) % 2 == 0, True))
+            continue
+        x, y = path(pts, u)
+        x1, x2 = path(pts, u - 0.04)[0], path(pts, u + 0.04)[0]
+        air = min(1, min(u, 1 - u) / 0.22)
+        air = air * air * (3 - 2 * air)
+        x, y = x + ox, y + oy
+        out.append((BIRDS[size][pose], x * air + hx * (1 - air), y * air + hy * (1 - air), x2 >= x1, True))
     return out
 
 
-def geese(im, P, p):
-    """Lay the flock. Returns the sprites' pixels, so that a check can compare them."""
-    marks = []
-    for size, pose, x, y, right in flock(P, p):
-        rows = BIRDS[size][pose]
-        w, h = len(rows[0]), len(rows)
-        mark = {}
-        for j, row in enumerate(rows):
-            for i, ch in enumerate(row):
-                if ch in GOOSE:
-                    px = int(round(x)) + (i if right else w - 1 - i) - w // 2
-                    py = int(round(y)) + j - h // 2
-                    mark[px, py] = GOOSE[ch]
-                    if 0 <= px < N and 0 <= py < N:
-                        im[py, px] = arr(GOOSE[ch])
-        marks.append(mark)
-    return marks
+def pixels(rows, x, y, right):
+    """A sprite's pixels {(x, y): letter} with its middle at (x, y)."""
+    w, x0, y0 = len(rows[0]), int(round(x)), int(round(y)) - len(rows) // 2
+    return {(x0 + (i if right else w - 1 - i) - w // 2, y0 + j): ch
+            for j, row in enumerate(rows) for i, ch in enumerate(row) if ch != '.'}
+
+
+def marks(P, p, clear=None):
+    """The pixels of each goose at pose p, one {(x, y): letter} a bird. With clear(x, y), the cost of flying over a pixel, a
+    bird in the air gives way by the fewest pixels that leave 2 px of air between all of them."""
+    birds = flock(P, p)
+    out = [pixels(*b[:4]) for b in birds]
+    if clear is None:
+        return out
+    moves = [(math.hypot(dx, 1.3 * dy), dx, dy) for dx in range(-9, 10) for dy in range(-8, 9)]
+    air = [k for k, b in enumerate(birds) if b[4] and b[0] not in SPRING.values()]
+    taken = {(x + i, y + j) for k, m in enumerate(out) if k not in air for x, y in m for i in range(-2, 3) for j in range(-2, 3)}
+    for k in air:
+        best = None
+        for far, dx, dy in sorted(moves):
+            if best and far >= best[0]:
+                break
+            m = {(x + dx, y + dy): ch for (x, y), ch in out[k].items()}
+            cost = far + sum(99 if q in taken else clear(*q) for q in m)
+            if not best or cost < best[0]:
+                best = cost, m
+        if best[0] >= 99:
+            raise ValueError(f'pose {p}: no room for goose {k}')
+        out[k] = best[1]
+        taken |= {(x + i, y + j) for x, y in out[k] for i in range(-2, 3) for j in range(-2, 3)}
+    return out
+
+
+def geese(im, P, p, clear=None):
+    for mark in marks(P, p, clear):
+        for (x, y), ch in mark.items():
+            if 0 <= x < N and 0 <= y < N:
+                im[y, x] = arr(GOOSE[ch])
 
 
 # ---- the patch of sun
@@ -640,14 +740,38 @@ def patch(p):
     return np.where(np.abs(d) < 26, 0.5 + 0.5 * np.cos(np.pi * d / 26), 0.0)
 
 
-_STILL = {}
+_STILL, _OPEN = {}, {}
+
+
+def sky_room(art):
+    """What it costs a goose to fly over a pixel: 99 (never) off the panel, within 2 px of the barn, over the near tulips
+    and, on the face, in the clock's still space; a little over pale mist, where white would be lost."""
+    if art not in _OPEN:
+        back, T, F = still(art)
+        x0, foot = PLAN[art]['barn']
+        barn_ = np.zeros((N + 4, N + 4), bool)
+        for j, row in enumerate(BARN[art]):
+            for i, ch in enumerate(row):
+                if ch != '.':
+                    y, x = foot - len(BARN[art]) + 1 + j, x0 + i
+                    barn_[y:y + 5, x:x + 5] = True
+        cup = np.pad(F.step >= 0, 1)
+        cup = cup[1:-1, 1:-1] | cup[2:, 1:-1] | cup[1:-1, 2:] | cup[1:-1, :-2]
+        pale = (back @ [.299, .587, .114] > 110) & (T.step < 0)
+        shut = barn_[2:-2, 2:-2] | cup | (YY < (22 if art else 28))
+        _OPEN[art] = np.where(shut, 99.0, 2.5 * pale).tolist()
+    room = _OPEN[art]
+    return lambda x, y: room[y][x] if 0 <= x < N and 0 <= y < N else 99
 
 
 def still(art):
     if art not in _STILL:
         P = PLAN[art]
         im = sky(P['sky'], P['low'])
-        cloud(im, P['clouds'], 5)
+        if art:
+            billows(im, P['clouds'], 5)
+        else:
+            cloud(im, P['clouds'], 5)
         range_(im, P['line'], P['spurs'], P['foot'], 3)
         mist(im, P['wood'] - 7, 5.5, 1.0, 7.8, 2)
         far = [(x, P['wood'] - 7 + int(3.4 * vn(x, 0, 4, 8)) + x % 2, 2) for x in range(0, N, 2)]
@@ -679,7 +803,7 @@ def frame_at(p, art, birds=True):
     im[rim] = colours('wa_grass', 1.0 + 0 * XX)[rim]
     F.lay(im, 0.6 * sun)
     if birds:
-        geese(im, P, p)
+        geese(im, P, p, sky_room(art))
     return im
 
 
