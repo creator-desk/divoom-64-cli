@@ -180,23 +180,31 @@ def islet(P):
 
 # ---- people, boards and the dog: drawn by hand
 
-# A surfer from behind, striding away. h hair, H hair with the light on it, s skin, n skin in shade, k wetsuit, m its back seam,
+# A surfer from behind, striding away. h hair, H hair with the light on it, s skin, n skin in shade, k wetsuit,
 # r the rim of afterglow, q the same on the legs, dimmer. Three leg poses: the right foot lifted, both down, the left foot lifted.
-BODY = {14: ['..hh..', '.Hhhh.', '.Hhhh.', '..sn..', '.rkkkk', 'rkkmkk', 'rkrmkk', 'skrmkk', '..rkkk', '.rkkkk'],
-        13: ['..hh..', '.Hhhh.', '.Hhhh.', '..sn..', '.rkkkk', 'rkkmkk', 'rkrmkk', 's.rkkk', '.rkkkk'],
-        12: ['..hh..', '.Hhhh.', '.Hhh..', '.rkkk.', 'rkkmkk', 'rkrmkk', 's.rkkk', '.rkkk.'],
-        11: ['..hh.', '.Hhh.', '.Hhh.', '.rkk.', 'rkmkk', 'rkmkk', 's.rkk', '.rkk.'],
-        10: ['.hh.', 'Hhh.', '.rk.', 'rkkk', 'rkmk', 's.kk', '.rkk'],
-        9: ['.hh.', 'Hhh.', 'rkk.', 'rkmk', 'r.kk', '.rkk']}
+BODY = {12: ['..hh..', '.Hhhh.', '.Hhh..', '.rkkk.', 'rkkkkk', 'k.kkkk', 's.kkkk', '.kkkk.'],
+        9: ['.hh.', 'Hhh.', 'rkkk', '.kkk', '.kkk', '.kkk']}
 LEGS = {6: [['.qk.kk', '.qk.kk', '.qk.nn', '.sn...'], ['.qk.qk', '.qk.qk', '.qk.qk', '.sn.sn'], ['.qk.qk', '.qk.qk', '.nn.qk', '....sn']],
-        5: [['.qk.k', '.qk.n', '.sn..'], ['.qk.k', '.qk.k', '.sn.n'], ['.qk.k', '.nn.k', '....n']],
-        4: [['qk.k', 'qk.n', 's...'], ['qk.k', 'qk.k', 's..n'], ['qk.k', 'n..k', '...n']]}
-SUIT = dict(k='#2A2450', m='#4C4682', r='#F08C64', q='#74406C')
+        5: [['.qk.k', '.qk.n', '.sn..'], ['.qk.k', '.qk.k', '.sn.n'], ['.qk.k', '.nn.k', '....n']]}
+# the two who hold a board at their left side: a plain back, the left arm drawn over the board by surfer(), the right one hanging
+HOLDING = {14: ['..hh..', '.Hhhh.', '.Hhhh.', '..sn..', '.rkkkk', '.kkkkk', '.kkkkk', '.kkk.k', '.kkk.s', '.kkkk.'],
+           13: ['..hh..', '.Hhhh.', '.Hhhh.', '..sn..', '.rkkkk', '.kkkkk', '.kkk.k', '.kkk.s', '.kkkk.'],
+           11: ['..hh.', '.Hhh.', '.Hhh.', '.rkkk', '.kkkk', '.kkkk', '.kkks', '.kkk.'],
+           10: ['.hh.', 'Hhh.', 'rkkk', 'kkkk', '.kkk', '.kkk']}
+# legs for the smallest figures: two clean dark legs with a gap, bare feet (the tallest of the rows left out for the smaller one)
+SMALL_LEGS = [['.k.k', '.k.k', '.k.s', '.s..'], ['.k.k', '.k.k', '.k.k', '.s.s'], ['.k.k', '.k.k', '.s.k', '...s']]
+SUIT = dict(k='#2A2450', r='#F08C64', q='#74406C')
 FOLK = [dict(SUIT, h='#4A2638', H='#C8684C', s='#E8A080', n='#A8607C'),        # dark brown hair
-        dict(SUIT, h='#B4603C', H='#FFC07C', s='#F0B090', n='#B86C80', m='#3E7C90'),   # fair hair, a teal seam
-        dict(SUIT, h='#241A34', H='#8C4650', s='#A86450', n='#70405C', m='#7C4A7C')]   # black hair
+        dict(SUIT, h='#8E4034', H='#FFC07C', s='#F0B090', n='#B86C80'),   # auburn hair
+        dict(SUIT, h='#241A34', H='#8C4650', s='#A86450', n='#70405C')]   # black hair
 # boards: lit edge, body, shaded edge
 BOARDS = [('#FFF8E0', '#F8DCB0', '#B888A0'), ('#FF9C80', '#EC5C58', '#A83A5C'), ('#C8F4D8', '#7CD8B8', '#3E8E98')]
+
+# The upright board, by hand: a pointed nose, widest above the middle, drawn in to a small round tail, leaning 2 px. L lit edge,
+# b body, d shaded edge. By the rows of who holds it.
+UPRIGHT = {14: ['.L...', '.Lb..', 'Lbb..', 'Lbbd.', 'Lbbd.', 'Lbbd.', 'Lbbd.', 'Lbbd.', '.Lbbd', '.Lbbd', '.Lbbd', '.Lbbd', '..Lbd', '..Lbd', '...Lb',
+                '...b.'],
+           11: ['.L..', '.Lb.', 'Lbd.', 'Lbd.', 'Lbd.', 'Lbd.', '.Lbd', '.Lbd', '.Lbd', '.Lbd', '..Lb', '..b.']}
 
 # The dog, running to the right. d coat, D its shade, r light along its back, e ear, w pale muzzle and chest
 DOG = {
@@ -269,7 +277,7 @@ PLAN = {
         sand=[(42, 8.6), (46, 7.2), (50, 5.6), (55, 4.0), (60, 2.8), (64, 1.9)],
         islet=(47, 41, 0.86, 0.66), pines=[('small', 63, 31), ('low', 54, 32)], hill=[(0, 34), (6, 33), (12, 34.4), (18, 35.4), (25, 36.4)],
         shore=43.5, reach=14, lines=(0.7, 1.6),
-        folk=[(8, 61, 11), (20, 59, 10), (30, 56, 9)], step=3, dog=[(39, 60), (51, 54)], clouds=False),
+        folk=[(8, 61, 11), (21, 59, 10), (31, 56, 9)], step=3, dog=[(39, 60), (51, 54)], clouds=False),
 }
 
 # the surfers' walk: steps out from their place at each pose, and the wave's reach, 0..1
@@ -450,23 +458,29 @@ def frame_at(p, art):
 def surfer(F, x, foot, tall, who, legs):
     """One surfer with a board: 0 holds it upright at the left side, 1 under the left arm with its tail up behind the shoulder,
     2 under the right arm with its nose up and forward."""
-    body = BODY[tall]
+    body = (BODY if who == 2 else HOLDING)[tall]
     wide = len(body[0])
-    rows = body + LEGS[wide][legs]
+    rows = body + (SMALL_LEGS[legs][10 - tall:] if wide == 4 else LEGS[wide][legs])
     ink, b = FOLK[who], BOARDS[who]
     top = foot - len(rows) + 1
     w = 4 if tall > 11 else 3
     if who == 0:
-        lay_board(F, x - w + 1, top - 2, tall + 1, 0, b, w)
+        up = UPRIGHT[tall]
+        lay_rows(F, up, x - w, top - 3 + len(up) + (tall < 12), dict(zip('Lbd', b)))
     elif who == 1:
-        lay_board(F, x - w - 2, top + (w > 3), tall - 1, 0.34, b, w)
+        lay_board(F, x - w - 2 - (w < 4), top + (w > 3), tall - 1, 0.34, b, w)
     else:
         lay_board(F, x + wide + 3, top - 1, tall - 1, -0.45, b, w)
     lay_rows(F, rows, x, foot, ink)
     y = top + tall // 2 - 1                               # the arm round the board, and the hand
-    for dx, dy, ch in ((0, 0, 'k'), (1, 1, 's')):
-        q = (x + wide + dx if who == 2 else x - dx), y + dy
-        F[0][q[1], q[0]], F[1][q[1], q[0]] = rgb(ink[ch]), True
+    if who == 2:
+        arm = ((wide, 0, 'k'), (wide + 1, 1, 's'))
+    elif who == 0:
+        arm = ((0, -1, 'r'), (0, 0, 'k'), (-1, 1, 's'))
+    else:
+        arm = ((0, -1, 'r'), (0, 0, 'k'), (-1, 0, 'k'), (-2, 1, 's')) if tall > 10 else ((-1, -1, 'r'), (-1, 0, 'k'), (-2, 0, 'k'), (-3, 1, 's'))
+    for dx, dy, ch in arm:
+        F[0][y + dy, x + dx], F[1][y + dy, x + dx] = rgb(ink[ch]), True
 
 
 _CACHE = {}
