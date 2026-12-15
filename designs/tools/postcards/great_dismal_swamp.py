@@ -231,17 +231,18 @@ def trunk(T, pts, foot, flare, seed=0, light=0.0):
     ys = [q[1] for q in pts]
     cx, w = np.interp(YY, ys, [q[0] for q in pts]), np.interp(YY, ys, [q[2] for q in pts])
     f = np.clip((YY - flare[0]) / (foot - flare[0]), 0, 1)
-    w, cx = w + (flare[1] - w) * (0.42 * f ** 1.6 + 0.58 * f ** 4.5), cx + flare[2] * f ** 2
+    w, cx = w + (flare[1] - w) * (f ** 1.7 if flare[1] < 8 else 0.36 * f ** 1.5 + 0.64 * f ** 5.0), cx + flare[2] * f ** 2
     u = (XX - cx) / (w / 2)
     toes = foot - np.round(flare[1] / 13 * u ** 2 + 0.7 * np.abs(np.sin(2.6 * u + seed))) * (flare[1] > 8)
     on = (np.abs(XX - cx) <= w / 2) & (YY >= ys[0]) & (YY <= toes)
     s = 4.3 + 1.9 * u + light
     ribs = vn(u * 3.6 + 20, YY * 0.07 + seed, 1.0, seed)
-    s = s + (1.4 + 3.4 * f * (flare[1] > 8)) * (ribs - 0.5) * 1.5
+    s = s + (1.4 + 3.4 * f * (flare[1] > 17)) * (ribs - 0.5) * 1.5
     s = np.where((u < -0.62) & (u > -0.86), s - 0.9, s)
     s = np.where((np.abs(u + 0.76) < 0.08) & (f > 0.5) & (flare[1] > 17), s + 1.5, s)
-    for g in (-0.50, 0.02, 0.46):                                     # the deep folds between the buttresses
-        s = np.where((np.abs(u - g - 0.08 * np.sin(seed + 9 * g)) < 0.09) & (f > 0.30 + 0.25 * abs(g)) & (flare[1] > 17), s - 2.3, s)
+    for g in (-0.50, 0.02, 0.46) if flare[1] > 17 else (-0.36, 0.30):                                     # the deep folds between the buttresses
+        s = np.where((np.abs(u - g - 0.08 * np.sin(seed + 9 * g)) < 0.09) & (f > 0.30 + 0.25 * abs(g)) & (flare[1] > 8),
+                     s - 2.3, s)
     s = np.where(YY > toes - 0.5, s - 1.3, s)
     T.put(on, 'va_drummond_bark', whole(np.clip(s, 0.9 if flare[1] > 8 else 3.6, 9.4)))
 
@@ -312,24 +313,25 @@ def lay_mirror(im, P, t, T, slip):
     on, name, step = mirrored(T, t['foot'], P['squash'], slip)
     deep = np.clip((YY - P['shore']) / (63.0 - P['shore']), 0, 1)
     green = on & (name == T.index('va_drummond_leaf'))
-    a = (0.84 + 0.10 * deep)[..., None]
+    a = np.clip(0.50 + 0.022 * (YY - t['foot']) + 0.16 * deep, 0, 0.88)
+    first = on & ~np.roll(on, 1, 0) & (np.floor(XX / 3) % 3 != 1)     # a soft, broken seam where bark meets water
+    a = np.where(first, 0.42, a)[..., None]
     wood = colours('va_drummond_tea', whole(0.6 + 0.62 * step + 0.8 * (1 - deep), 2))
     leaf = colours('va_drummond_mirror', whole(0.8 + 0.85 * step + 1.0 * (1 - deep), 2))
     for m, c in ((on & ~green, wood), (green, leaf)):
         im[m] = (im * (1 - a) + c * a)[m]
 
 
-def shoreline(im, P, t, T):
-    """A thin pale line of sky where the water lies against the foot, open in the middle and running out past the toes."""
-    bark = (T.name == T.index('va_drummond_bark')) & (T.step >= 0)
-    low = np.where(bark.any(0), N - 1 - np.argmax(bark[::-1], 0), -1)
-    xs = np.flatnonzero(low > t['foot'] - 6)
-    pale = colours('va_drummond_lake', np.minimum(9.6, lake(P) + 1.5))
-    a, b, reach = xs[0], xs[-1], 2 + len(xs) // 12
-    mid, y0 = (a + b) / 2, t['foot'] + 1 - (len(xs) > 8)
-    for x in range(a - reach if len(xs) > 8 else b, b + reach + 1):     # one side only of a thin trunk: no crosses
-        y = y0 + (x > mid) * (len(xs) > 8)
-        if 0 <= x < N and abs(x - mid) > 0.22 * (b - a) and y > low[x]:
+def shoreline(im, P, t):
+    """A short broken ripple just off each side of a big foot, hardly lighter than the water there."""
+    x0 = np.interp(t['foot'], [q[1] for q in t['trunk']], [q[0] for q in t['trunk']]) + t['flare'][2]
+    half = t['flare'][1] / 2
+    if half < 6:
+        return
+    pale = colours('va_drummond_lake', whole(lake(P) + 0.6, 2))
+    for x in (x0 - half - 3, x0 - half - 2, x0 + half + 1, x0 + half + 2, x0 + half + 4):
+        x, y = int(round(x)), t['foot'] + (x > x0)
+        if 0 <= x < N:
             im[y, x] = pale[y, x]
 
 
@@ -338,63 +340,83 @@ def shoreline(im, P, t, T):
 def perches(P):
     """A leafy bough reaching in over the water from the left edge, and a dead limb leaning out of it on the right."""
     T = Tones()
-    (bx, by), (sx, sy) = P['bough'], P['snag']
-    limb(T, [(bx - 12, by - 2, 2), (bx - 5, by - 1, 2), (bx + 1, by, 1), (bx + 5, by + 2, 1)], 3.2)
+    bx, by = P['bough']
+    limb(T, [(bx - 15, by - 2, 2), (bx - 5, by - 1, 2), (bx + 1, by, 1), (bx + 5, by + 2, 1)], 3.2)
     for dx, dy, rx, ry in P['sprays']:
         spray(T, bx + dx, by + dy, rx, ry, int(40 + dx), 0.9)
-    limb(T, [(sx + 17, sy - 9, 3), (sx + 10, sy - 5, 3), (sx + 4, sy - 2, 2), (sx - 3, sy + 2, 2)], 4.6)
-    limb(T, [(sx + 11, sy - 6, 1), (sx + 9, sy - 9, 1), (sx + 9, sy - 11, 1)], 5.0)
+    for pts in P['snag']:
+        limb(T, pts, 4.6)
     return T
 
 
-# a prothonotary warbler: golden head and breast, olive back, slate wing and tail, dark eye and bill
-BIRD = {'Y': '#FFE45A', 'y': '#FFC91C', 'a': '#E09A20', 'o': '#8C9434', 'g': '#5E7498', 'd': '#34406A', 'k': '#1E1630'}
-PERCH = ['....yYy.',
-         '...oykyd',
-         '..ooyYy.',
-         '.ggoyy..',
-         'dgggya..',
-         'd..k....']
-FLY = {'up': ['.dg....',
-              '..gg.Y.',
-              'dgoyyyk',
-              '...ya..'],
-       'down': ['.....Y.',
-                'dgoyyyk',
-                '..ggya.',
-                '..dg...']}
+# a prothonotary warbler: golden head and breast, olive nape, slate wing and tail, fine dark bill
+BIRD = {'Y': '#FFE45A', 'y': '#FFC91C', 'a': '#E09A20', 'o': '#8C9434', 'G': '#7F96B8', 'g': '#5E7498', 'd': '#34406A',
+        'k': '#1A1228', 'b': '#2C2238', 'B': '#43344A', 'l': '#33263A'}
+# standing, the toes in the last row but one and LEG columns in, with the tail hanging past the perch
+LEG = 5
+PERCH = ['....oyy...',
+         '...oykybB.',
+         '...oyyy...',
+         '..ggyYyy..',
+         '..gGgyyy..',
+         '.dgGgya...',
+         '.dg..l....',
+         'dd...l....',
+         'd.........']
+FLY = {'up': ['.gg........',
+              '.dgg..d....',
+              '..dGgdoyy..',
+              '...gGyykybB',
+              '.ooyyyyyy..',
+              'ddoyYyya...',
+              'd...ya.....'],
+       'down': ['......oyy..',
+                '.....oykybB',
+                '..oooyyyy..',
+                'ddogGgyYy..',
+                'd..dGggya..',
+                '...dgg.dg..',
+                '..dgg......']}
+
+
+def stand(T, x):
+    """Where a bird's toes touch at column x of the perches: (x, row just above the bark)."""
+    bark = (T.name[:, x] == T.index('va_drummond_bark')) & (T.step[:, x] >= 0)
+    return x, int(np.argmax(bark)) - 1
 
 
 def lerp(a, b, f):
     return a + (b - a) * f
 
 
-def warblers(P, p):
+def warblers(P, T, p):
     """The two birds at pose p: (sprite, left column, lowest row, facing right), far to near. The left one crosses to the
     dead limb; a while later the other crosses back; the first hops along to its place, and all is as it was."""
-    (bx, by), (sx, sy) = P['bough'], P['snag']
-    left, inner, outer = (bx - 7, by - 2), (sx - 1, sy - 3), (sx + 10, sy - 8)
+    left, inner, outer = (stand(T, x) for x in P['toes'])
+
+    def perched(at, right):
+        return PERCH, at[0] - (LEG if right else len(PERCH[0]) - 1 - LEG), at[1] + 1, right
 
     def flight(a, b, f, right, q, arc):
-        x, y = lerp(a[0], b[0], f), lerp(a[1], b[1], f) - 1 + arc * math.sin(math.pi * f)
+        x, y = lerp(a[0], b[0], f) - 5, lerp(a[1], b[1], f) - 1 + arc * math.sin(math.pi * f)
         return FLY['up' if q % 2 else 'down'], int(round(x)), int(round(y)), right
 
     if p < 6:
-        one = (PERCH, *left, True)
+        one = perched(left, True)
     elif p < 13:
-        one = flight(left, inner, (p - 5) / 8, True, p, 2.5)
+        one = flight(left, inner, (p - 5) / 8, True, p, 3.0)
     elif p < 29:
-        one = (PERCH, *inner, p < 15)
+        one = perched(inner, p < 15)
     elif p == 29:
-        one = (FLY['up'], (inner[0] + outer[0]) // 2, min(inner[1], outer[1]) - 2, True)
+        one = flight(inner, outer, 0.5, True, 1, -2.0)
     else:
-        one = (PERCH, *outer, p < 31)
+        one = perched(outer, p < 31)
     if p < 19:
-        two = (PERCH, *outer, 12 < p < 17)
+        two = perched(outer, 12 < p < 17)
     elif p < 27:
-        two = flight(outer, left, (p - 18) / 9, False, p, -5.5)
+        two = flight(outer, left, (p - 18) / 9, False, p, -8.0)
     else:
-        two = (PERCH, *left, p > 28)
+        two = perched(left, p > 28)
     return [one, two]
 
 
@@ -408,16 +430,18 @@ def lay_bird(im, rows, x0, foot, right):
 
 
 PLAN = {
-    True: dict(bough=(9, 55), snag=(46, 60), sprays=[(-8, 3, 4.6, 2.2), (0, 4, 4.4, 2.0)],
+    True: dict(bough=(9, 55), toes=(5, 43, 53),
+                snag=[[(64, 50, 3), (57, 54, 3), (51, 57, 2), (38, 62, 2)]], sprays=[(-8, 3, 4.6, 2.2), (0, 4, 4.4, 2.0)],
         sky=[(0, 1.8), (9, 2.8), (18, 4.2), (26, 5.8), (34, 7.3)], glow=(40, 33, 20), shore=34, squash=0.8,
         woods=[(0, 4.4), (12, 3.6), (26, 3.0), (38, 2.4), (50, 3.2), (64, 5.0)],
         strokes=[(30, 46, 45, 0.8), (40, 63, 50, 1.0), (0, 9, 52, 1.0), (26, 41, 56, 1.0), (44, 55, 59, 0.8)],
         trees=[
             dict(foot=36, trunk=[(4, 28, 1), (4.4, 36, 1.2)], flare=(34, 2, 0), light=0.8, haze=0.35, limbs=[],
                  tufts=[(2.4, 29, 2.2, 1.3), (5.6, 27.4, 2.4, 1.4)]),
-            dict(foot=37, trunk=[(38.4, 19, 1), (39, 28, 1.6), (39.4, 37, 2)], flare=(29, 4, 0.2), light=0.8,
-                 limbs=[[(39, 26, 1), (36, 23, 1)], [(39, 28, 1), (42, 25, 1)]],
-                 tufts=[(35.6, 22.6, 2.4, 1.7), (42, 23.6, 2.2, 1.6), (38.6, 19, 3.2, 2.2)]),
+            dict(foot=37, trunk=[(38, 17, 1), (38.8, 27, 1.6), (39.2, 37, 2)], flare=(27, 4.4, 0.2), light=0.8,
+                 limbs=[[(38, 25, 1), (35, 23, 1)], [(39, 28, 1), (43, 24, 1)]],
+                 behind=[(39, 20, 3.2, 2.4)],
+                 tufts=[(35.2, 22.4, 3.2, 1.8), (43.2, 23.4, 3.0, 1.7), (41.4, 19, 3.4, 2.0), (38, 17.2, 3.2, 1.8)]),
             dict(foot=41, trunk=[(51.4, 6, 1.6), (52, 18, 2.6), (55, 30, 3.8), (55.4, 41, 4.4)], flare=(26, 15, 0.4), seed=2,
                  limbs=[[(52, 18, 2), (48, 14, 1), (46, 12, 1)], [(54, 24, 2), (58, 18, 1), (60, 16, 1)],
                         [(52, 13, 1), (55, 8, 1), (57, 7, 1)], [(54, 27, 1), (50, 24, 1)]],
@@ -430,17 +454,19 @@ PLAN = {
                  behind=[(19, 6, 6, 4), (27, 5, 5, 3.6)],
                  tufts=[(7, 7, 5, 3.2), (13.6, 10, 3.8, 2.4), (33, 7.6, 4.6, 3), (30.4, 17, 3.2, 2), (14, 3.4, 5, 2.8),
                         (23, 2.4, 6, 3), (30.6, 3, 4, 2.4), (12.4, 21.6, 2.8, 1.6)])]),
-    False: dict(bough=(8, 58), snag=(47, 62), sprays=[(-7, 3, 4.6, 2.2), (0, 4, 4.0, 1.8)],
+    False: dict(bough=(13, 59), toes=(11, 36, 47),
+                snag=[[(64, 54, 3), (56, 57, 3), (47, 60, 2), (32, 63, 2)]], sprays=[(-11, 2, 4.6, 2.2), (-3, 3.6, 4.2, 1.8)],
         sky=[(0, 2.1), (4, 2.5), (14, 3.3), (24, 4.7), (32, 6.1), (39, 7.3)], glow=(38, 38, 20), shore=39, squash=0.8,
         woods=[(0, 4.0), (12, 3.6), (26, 3.0), (38, 2.4), (50, 3.2), (64, 4.6)],
         strokes=[(30, 46, 47, 0.8), (40, 63, 52, 1.0), (0, 9, 54, 1.0), (26, 41, 57, 1.0)],
         trees=[
             dict(foot=41, trunk=[(37, 33, 1), (36.6, 41, 1.2)], flare=(39, 2, 0), light=0.8, haze=0.35, limbs=[],
                  tufts=[(39.2, 35.2, 1.8, 1.2), (34.8, 34.2, 1.8, 1.2), (37, 32.2, 2.6, 1.5)]),
-            dict(foot=43, trunk=[(21.6, 29, 1), (22.4, 36, 1.8), (23, 43, 2.2)], flare=(35, 4.6, 0), light=0.6,
-                 limbs=[[(22, 35, 1), (18, 32, 1)], [(22, 36, 1), (26, 33, 1)]],
-                 tufts=[(18.4, 31.8, 2.8, 1.6), (26.4, 32.6, 2.8, 1.6), (22, 29, 3.6, 1.9)]),
-            dict(foot=46, trunk=[(8, 16, 1.6), (7, 26, 2.8), (5.6, 46, 4)], flare=(31, 12, 0), seed=2,
+            dict(foot=43, trunk=[(21.8, 28, 1), (22.2, 35, 1.8), (22.6, 43, 2)], flare=(33, 4.0, 0.5), light=0.6,
+                 limbs=[[(22, 36, 1), (18, 32, 1), (17, 32, 1)], [(22, 37, 1), (27, 33, 1)]],
+                 behind=[(21.6, 30.4, 3.4, 2.2)],
+                 tufts=[(17, 31.6, 3.2, 1.8), (27.2, 32.6, 3.2, 1.7), (24, 29.2, 3.4, 1.8), (20, 28.0, 3.2, 1.6)]),
+            dict(foot=46, trunk=[(8.6, 16, 1.8), (8, 26, 3), (7.4, 46, 4.2)], flare=(27, 15, 0), seed=2,
                  limbs=[[(7, 28, 2), (11, 23, 1)], [(7, 24, 1), (3, 19, 1)]],
                  tufts=[(11, 22, 3, 2), (3, 18, 4, 2.6), (8, 14, 4.4, 2.8)]),
             dict(foot=49, trunk=[(54, 4, 2), (55, 14, 3.4), (53, 30, 4.6), (52, 49, 5.6)], flare=(29, 19, -0.4), seed=5,
@@ -475,18 +501,21 @@ def frame_at(p, art):
     back, trees, near = still(art)
     im = back.copy()
     slip = slips(p)
-    for t, T in trees:
-        lay_mirror(im, P, t, T, slip)
-        shoreline(im, P, t, T)
     for i in (0, 1):                                                  # mist on the far shore, then a thinner, nearer band
         m = whole((0.75, 0.55)[i] * mist(p, P['shore'] + 5 * i, 4.0 - 1.6 * i, 1 + i, 1 - 2 * i), 8)[..., None]
         im = im * (1 - m) + colours('va_sky', 8.6 + 0 * XX) * m
+    before = im.copy()
+    for t, T in trees:
+        lay_mirror(im, P, t, T, slip)
+        shoreline(im, P, t)
+        if 'haze' in t:
+            im = im * (1 - t['haze']) + before * t['haze']
     for t, T in trees:
         before = im.copy()
         T.lay(im)
         im = im * (1 - t.get('haze', 0)) + before * t.get('haze', 0)
     near.lay(im)
-    for bird in warblers(P, p):
+    for bird in warblers(P, near, p):
         lay_bird(im, *bird)
     return im
 
