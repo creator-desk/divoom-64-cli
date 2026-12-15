@@ -500,17 +500,37 @@ def drop_top(art, x):
     return trow(art, x) + 3
 
 
-# ribs of granite down the drop, hand-placed so that no two join: (column at the top, rows below the lip where it
-# starts, length in rows, width at its foot)
-RIBS = [(3.0, 4.0, 6.0, 4.0), (16.0, 3.0, 8.0, 6.0), (36.0, 4.0, 10.0, 8.5), (57.0, 4.5, 7.0, 5.0)]
+# low ledges of granite lying along the drop's contour, hand-placed: (column at the middle, rows below the lip,
+# half length in columns, thickness in rows). Each is far wider than tall, with a level top and ragged ends.
+LEDGES = [(11.0, 4.0, 7.5, 2.2), (33.0, 6.5, 10.0, 2.6), (54.0, 3.5, 6.5, 2.0)]
+
+
+def ledge_at(art, x, y):
+    """Where a pixel sits on a ledge: ('cap', a) on its thin snow cap, ('rock', a, lit) in its granite, ('shade', a)
+    in the soft shadow on the snow under it, or None. The top follows the slope's contour; the lower edge and both
+    ends are ragged, and the thickness thins toward the ends without ever rising in the middle."""
+    scale = 1.0 if art else 0.6
+    for cx, off, half, th in LEDGES:
+        u = (x + 0.5 - cx) / (half * scale + 1.2 * (vnoise(y, cx, 1.5, 81) - 0.5))
+        if abs(u) > 1:
+            continue
+        top = drop_top(art, x) + off * scale
+        thick = th * scale ** 0.5 * (1 - abs(u) ** 3) ** 0.5 + 0.6 * (vnoise(x, cx, 1.7, 82) - 0.5)
+        d = y + 0.5 - top
+        if -1.0 <= d < 0:
+            return ('cap', min(1.0, 1.4 * (1 - abs(u) ** 2)))
+        if 0 <= d < thick:
+            return ('rock', min(1.0, thick - d + 0.3), u < -0.55)
+        if thick <= d < thick + 1.5:
+            return ('shade', 0.45 * (1 - (d - thick) / 1.5) * (1 - abs(u)))
+    return None
 
 
 def drop(im, art):
     """Below the shelf's lip, the wall drops away steeply to the river: deep snow in cool blue shade, paling up
-    toward the lip, with ribs of granite running down the fall line (down and a little left), each short and
-    blunt, broad at its foot, its edges ragged, of unlike width and length, lit a little on its sunward (left) edge. The face's drop
-    is shorter, and its ribs with it."""
-    scale = 1.0 if art else 0.6
+    toward the lip, with two or three low ledges of granite lying across it along the contour, each far wider than
+    tall, under a thin cap of snow, with ragged ends and a soft shadow on the snow beneath. The face's drop is
+    shorter, and its ledges with it."""
     for x in range(N):
         y0 = drop_top(art, x)
         mid, w = river_mid(art, x)
@@ -518,18 +538,14 @@ def drop(im, art):
         for y in range(y0, y1 + 1):
             d = (y - y0) / max(1.0, y1 - y0)
             c = ramp('co_snow', 4.7 + 1.6 * (1 - d) + 0.5 * (vnoise(x * 0.5, y * 0.4, 2.0, 64) - 0.5))
-            for rx, start, ln, wd in RIBS:
-                top = drop_top(art, int(min(63, max(0, rx)))) + start * scale
-                t = (y + 0.5 - top) / (ln * scale)
-                if not 0 <= t <= 1:
-                    continue
-                cx = rx - 0.38 * (y + 0.5 - top) + 1.1 * (vnoise(y, rx, 2.0, 65) - 0.5)
-                half = 0.5 * wd * t ** 0.35 * (0.55 + 0.9 * vnoise(y, rx, 1.0, 67)) + 0.4
-                a = max(0.0, min(1.0, half + 0.5 - abs(x + 0.5 - cx)))
-                if a > 0:
-                    sun = x + 0.5 < cx - half + 1.0
-                    rock = ramp('co_animas_shade', (6.0 if sun else 4.0) + 0.8 * vnoise(x, y, 2, 66))
-                    c = mix(c, rock, a)
+            hit = ledge_at(art, x, y)
+            if hit and hit[0] == 'cap':
+                c = mix(c, ramp('co_snow', 7.4), hit[1])
+            elif hit and hit[0] == 'rock':
+                rock = ramp('co_animas_shade', (5.6 if hit[2] else 4.2) + 0.6 * vnoise(x, y, 2, 66))
+                c = mix(c, rock, hit[1])
+            elif hit and hit[0] == 'shade':
+                c = mix(c, ramp('co_snow', 3.6), hit[1])
             put(im, x, y, c)
 
 
