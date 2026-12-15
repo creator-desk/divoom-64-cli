@@ -211,7 +211,7 @@ def mesa_top(xa):
     return 11.6 + 1.6 * (vnoise(xa, 0, 9.0, 11) - 0.5) + step + 0.4 * (vnoise(xa, 1, 2.5, 18) - 0.5)
 
 
-ARCH_C, ARCH_HW, ARCH_HW_R, ARCH_H = 28.0, 46.0, 38.0, 16.5
+ARCH_C, ARCH_HW, ARCH_HW_R, ARCH_H = 28.0, 46.0, 48.0, 16.5
 
 
 def arch_top(xa):
@@ -221,7 +221,7 @@ def arch_top(xa):
     u = (xa - ARCH_C) / (ARCH_HW if xa < ARCH_C else ARCH_HW_R)
     if abs(u) >= 1:
         return None
-    top = FLOOR_A - ARCH_H * (1 - abs(u) ** 2.6)
+    top = FLOOR_A - ARCH_H * (1 - abs(u) ** 3.6)
     top += 0.5 * (vnoise(xa, 0, 3.0, 16) - 0.5) * min(1.0, 4 * (1 - abs(u)))
     return top if top < FLOOR_A - 0.6 else None
 
@@ -580,43 +580,55 @@ def square_tower(base, warm, sunw, art):
             base[gy, gx], warm[gy, gx], sunw[gy, gx] = arr(c), arr(c), 0.0
 
 
-def bush_pixels(cx, cy, rx, ry, seed):
-    """An irregular rounded bush's pixels: {(x, y): (how far down it 0..1, across it -1..1)}: an oval with a lumpy,
-    unlike outline (a few lobes of its own), never a cone, a hull or a mushroom."""
+# bush profiles: the height of each column, left to right, by width. Every one is a solid mound wider than tall whose
+# top row is at least two pixels wide and whose sides step down a row at a time, so no pixel sticks out as an arm:
+# no plus, cross, T, L, letter or number shapes
+BUSHES = {4: [(2, 3, 3, 2), (1, 2, 2, 2)],
+          5: [(2, 3, 3, 3, 2), (1, 2, 3, 3, 2)],
+          6: [(2, 3, 4, 4, 3, 2), (1, 2, 3, 3, 3, 2)],
+          7: [(2, 3, 3, 4, 4, 3, 2), (1, 2, 3, 3, 3, 2, 2)],
+          8: [(2, 3, 4, 4, 4, 3, 3, 2), (2, 2, 3, 4, 4, 3, 2, 1)]}
+
+
+def bush_pixels(cx, fy, width, seed):
+    """A bush's pixels from BUSHES, its bottom flat on the ground at row fy, mirrored at random:
+    {(x, y): (how far down it 0..1, across it -1..1)}."""
+    rnd = random.Random(seed)
+    prof = list(rnd.choice(BUSHES[width]))
+    if rnd.random() < 0.5:
+        prof = prof[::-1]
+    top = max(prof)
+    x0 = int(round(cx - width / 2))
+    base = int(round(fy)) - 1
     out = {}
-    lobes = [(random.Random(seed + k).uniform(0, 6.3), random.Random(seed + 9 + k).uniform(0.06, 0.16))
-             for k in range(3)]
-    for y in range(int(math.floor(cy - ry - 1)), int(math.ceil(cy + ry + 1)) + 1):
-        for x in range(int(math.floor(cx - rx - 1)), int(math.ceil(cx + rx + 1)) + 1):
-            ang = math.atan2(y + 0.5 - cy, x + 0.5 - cx)
-            r = 1.0 + sum(a * max(0.0, math.cos(ang - th)) ** 4 for th, a in lobes) - 0.08
-            if math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry) <= r:
-                out[(x, y)] = ((y + 0.5 - (cy - ry)) / (2 * ry), (x + 0.5 - cx) / rx)
+    for i, h in enumerate(prof):
+        for k in range(h):
+            out[(x0 + i, base - k)] = (1 - (k + 0.5) / top, (i + 0.5) / width * 2 - 1)
     return out
 
 
 def juniper(base, warm, sunw, art, xa, ya, size, seed, sun=1.0, clip=None):
-    """A juniper or pinyon with its foot at art-space (xa, ya): an irregular, rounded, dark bush, lit a little on its
-    left, darkest at its foot, with a few dabs of snow on its top, more on the sunward side."""
+    """A juniper or pinyon with its foot at art-space (xa, ya): a solid, rounded, dark bush (bush_pixels), lit a
+    little on its left and darkest at its foot, with a short cushion of snow along the sunward part of its top."""
     rnd = random.Random(seed)
     fx, fy = to_px(art, xa, ya)
     k = PLACE[art]['sx']
-    rx = max(1.1, size * rnd.uniform(0.9, 1.15) * k)
-    ry = max(1.0, size * rnd.uniform(0.72, 0.88) * k)
-    cx, cy = fx + rnd.uniform(-0.4, 0.4), fy - ry + 0.4
-    pix = bush_pixels(cx, cy, rx, ry, seed)
+    width = max(4, min(8, int(round(2 * size * rnd.uniform(1.0, 1.25) * k))))
+    pix = bush_pixels(fx, fy, width, seed)
     tops = {}
     for (x, y) in pix:
         tops[x] = min(tops.get(x, 99), y)
+    xs = sorted(tops)
+    snow_cols = set(xs[:max(2, int(len(xs) * 0.55))]) if width > 4 else set()
     for (x, y), (dep, side) in pix.items():
         if not (0 <= x < N and 0 <= y < N) or (clip is not None and not clip(x, y)):
             continue
         lit = max(0.0, 0.4 - side) * (1 - dep)
-        step = 1.5 + 2.6 * sun * lit + 0.9 * (noise(x, y, seed) - 0.5) - 0.8 * dep
+        step = 1.6 + 2.4 * sun * lit + 0.6 * (noise(x, y, seed) - 0.5) - 0.7 * dep
         c = ramp('co_mesa_juniper', step)
         c = mix(c, ramp('co_snow', 1.6), 0.3 * (1 - sun))
         w, sw = c, 0.0
-        if y == tops[x] and side < 0.2 and noise(x // 2, y, seed + 9) > 0.3 and rx > 1.6:
+        if y == tops[x] and x in snow_cols:
             s = sun * smoothstep((0.6 - side) / 1.0)
             c = mix(ramp('co_snow', 6.2), sun_snow(0.74), s)
             w = mix(ramp('co_snow', 6.2), warm_snow(0.75), s)
