@@ -13,12 +13,13 @@ and meets the water where the falls are widest and bend, so that bridge and wate
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): the water slides down all the
 while in soft broken dashes; two hikers on the bridge walk on four steps, stop to look up at the falls, and stroll
-back to where they were, while a third stands by the bank; a bird crosses the valley; the mist over the pool swells
-and thins. Frame 0: the hikers before the white water.
+back to where they were, while a third stands by the bank; on the art version a red-tailed hawk soars across the
+valley; the mist over the pool swells and thins. Frame 0: the hikers before the white water.
 
-The face. The scene is drawn again, with the lip of the falls at row 29, so that the clock and the date sit on open
-sky; the bird, pale here, flies over the woods below them. The art version comes closer: the falls fill it from top to
-foot.
+The face. The scene is drawn again, with a longer, slanting course: the falls start as a pale thread high on the right
+slope, beside the date, and step down to the left and back in four unlike tiers. The clock and the date sit on open
+sky, the water above row 29 stands still, and the hawk stays away, since the sky is the clock's. The art version comes
+closer: the falls fill it from top to foot.
 
 How the water is drawn. Each strand is a smooth run of points with a width (`strands`); a pixel knows how far across
 its strand it lies (`flow`), which gives threads that fan and narrow with the water, and the dashes slide down the
@@ -174,31 +175,31 @@ PLAN = {
                ('ga_leaf', 26, 11.4, 2.5), ('ga_leaf', 22.4, 16, 2.6), ('ga_leaf', 44, 13, 3.0),
                ('ga_oak', 46, 18, 2.6),
                ('ga_leaf', 25, 30.6, 2.9), ('ga_leaf', 23.6, 33.4, 3.2), ('ga_leaf', 27.4, 38, 2.4)],
-        bridge=((4, 48), (58, 42.6)), pool=57, lip=11, bird=(3, -1.0, {'#': '#3A2C4C', 'o': '#3A2C4C'})),
+        bridge=((4, 48), (58, 42.6)), pool=57, lip=11, crest=11, bird=(1, 0.7)),
     False: dict(
         sky=[(0, 3.8), (8, 5.0), (17, 6.6), (26, 8.2), (63, 8.2)],
         ridge=[(0, 25), (14, 27), (22, 25.4), (28, 23.6), (34, 24.6), (42, 26.6), (52, 25.6), (64, 25)],
-        skyline=[(0, 13), (5, 18), (10, 24.6), (18, 28), (28, 28.6), (40, 28), (50, 26.6), (55, 21), (64, 11)],
-        rock=[(28.6, 32, 38), (30.6, 28, 41), (34, 23, 44), (38, 23, 48), (43, 24, 49), (48, 20, 49), (54, 13, 48),
-              (61, 8, 50)],
-        strands=[[(33, 29.6, 2.0), (31.6, 33, 4.0), (30.6, 37, 6)],
-                 [(31.4, 31, 1.4), (30.2, 34, 2.6), (30.6, 38, 3)],
-                 [(36, 28.6, 5), (37.4, 33, 8), (38, 38, 11)],
-                 [(31, 37.6, 2), (34, 38.4, 2.6), (38, 39.2, 3), (43, 40, 3.4)],
-                 [(33.4, 38.6, 3), (32, 42, 3.4), (31, 46, 4), (30, 50, 5)],
-                 [(39.4, 38.6, 9), (39, 42, 11), (37.4, 46, 13), (35, 50, 16), (32, 53.4, 15), (28, 57, 18),
-                  (26, 60.5, 22)]],
-        ledges=[(34, 33, 39, 32), (27, 34, 30, 34), (32, 37, 41, 38), (40, 43, 44, 42), (36, 47, 40, 47),
-                (24, 55, 30, 56),
-                (34, 56, 37, 55)],
-        islands=[(28.4, 44.6, 2.1)], gaps=[(29, 38, 31, 38), (30, 41, 33, 41),
-                 (34, 52, 39, 51), (22, 57, 25, 57)],
-        trees=[('fir', 5, 20, 14), ('fir', 59, 20, 14), ('ga_pink', 15, 35, 0),
-               ('ga_stone', 52, 37, 0), ('ga_leaf', 18.6, 42, 3.0), ('fir', 11, 36, 14),
-               ('ga_pink', 55.6, 42.4, 1), ('ga_leaf', 26, 31, 2.3), ('ga_leaf', 22.6, 34.6, 2.3),
-               ('ga_leaf', 43.4, 31.6, 2.5), ('ga_leaf', 45.6, 42.4, 2.2),
-               ('ga_leaf', 26, 43.6, 2.5), ('ga_leaf', 24.6, 45.4, 2.6)],
-        bridge=((5, 53.4), (58, 48.4)), pool=59, lip=30, bird=(37, -8.5, {'#': '#FFF4E0', 'o': '#9AA8C4'})),
+        skyline=[(0, 13), (5, 18), (10, 24.6), (18, 28), (30, 28.6), (39, 27.6), (44, 24.4), (48, 20), (52, 17),
+                 (57, 14.6), (64, 12)],
+        rock=[(20, 50, 53), (23, 48, 55), (27, 41, 55), (31, 38, 53), (35, 31, 49), (40, 28, 46), (44, 28, 49),
+              (48, 20, 50), (54, 13, 48), (61, 8, 50)],
+        strands=[[(51, 18.6, 3.6), (51, 22, 4.6), (49.8, 27, 6)],
+                 [(50, 27, 2), (46, 28, 2.4), (43, 29, 2.6)],
+                 [(43.6, 28.4, 6), (43.2, 31, 6.6), (41.8, 35.4, 9)],
+                 [(41, 35.6, 2), (37.4, 36.4, 2.2), (34.4, 37.4, 2.6)],
+                 [(34.4, 36.8, 5.6), (34.2, 40, 7), (34.8, 43.4, 8.6)],
+                 [(35, 43.6, 2.2), (39, 44.6, 2.4), (42, 45.6, 2.4)],
+                 [(39.6, 44.6, 8), (38.6, 47.4, 11), (35.6, 50.4, 14), (32, 53.4, 15), (28, 57, 18), (26, 60.5, 22)]],
+        ledges=[(48, 23, 50, 23), (44, 30, 47, 29), (41, 33, 44, 32), (38, 35, 40, 35), (31, 40, 34, 40),
+                (24, 55, 30, 56), (34, 56, 37, 55)],
+        islands=[], gaps=[(34, 52, 39, 51), (22, 57, 25, 57)],
+        trees=[('fir', 5, 20, 14), ('fir', 60, 18, 15), ('ga_pink', 15, 35, 0), ('ga_leaf', 18.6, 42, 3.0),
+               ('fir', 11, 36, 14), ('ga_leaf', 55.4, 20.6, 2.2), ('ga_leaf', 56, 25, 2.6),
+               ('ga_leaf', 45.4, 25.4, 2.0),
+               ('ga_stone', 56.4, 33.6, 0),
+               ('ga_leaf', 51.4, 33, 2.6), ('ga_leaf', 36.6, 31.6, 2.6), ('ga_leaf', 46.8, 39.6, 2.5),
+               ('ga_pink', 55.6, 42.4, 1), ('ga_leaf', 27.6, 37.6, 2.6), ('ga_leaf', 26.6, 43.6, 2.6)],
+        bridge=((5, 53.4), (58, 48.4)), pool=59, lip=30, crest=18, bird=None),
 }
 
 
@@ -298,7 +299,7 @@ def woods(im, art):
             i += 1
             cx, cy, cr = x + rnd.rand(), y + 2.2 * (rnd.rand() - 0.5), r * (0.85 + 0.45 * rnd.rand())
             row = int(np.clip(cy, 0, 63))
-            inside = lo[row] + 0.1 * cr < cx < hi[row] - 0.1 * cr and cy > top + 1
+            inside = lo[row] + 0.1 * cr < cx < hi[row] - 0.1 * cr and cy > P['crest'] + 1
             tone = 1.5 * (rnd.rand() - 0.6)
             dark = rnd.rand() < 0.24
             if cy - cr * 0.7 > float(curve(P['skyline'], cx)) and not inside:
@@ -345,7 +346,7 @@ def shrubs(im, art):
     P = PLAN[art]
     lo, hi = rock_edges(P)
     rnd = np.random.RandomState(31)
-    for i, y in enumerate(np.arange(P['lip'] + 3, 60, 4.4)):
+    for i, y in enumerate(np.arange(P['crest'] + 3, 60, 4.4)):
         near = (y - 10) / 54
         r = 1.8 + 1.2 * near
         for k, edge in enumerate((lo, hi)):
@@ -389,7 +390,8 @@ def flow(art):
     for i, pts in enumerate(P['strands']):
         near, at = np.full((N, N), 9.0), np.zeros((N, N))
         for x, y, w in spline(pts):
-            level = i == 3                                    # the run along the ledge is measured up and down
+            # a run along a ledge is measured up and down, not across
+            level = abs(pts[-1][0] - pts[0][0]) > abs(pts[-1][1] - pts[0][1])
             d = (YY - y if level else XX - x) / (w / 2)
             far = np.maximum(np.abs(d), np.abs(XX - x if level else YY - y) / 0.6)
             at = np.where(far < near, d, at)
@@ -413,6 +415,8 @@ def falls(art, p):
     if art not in _FLOW:
         _FLOW[art] = flow(art)
     side, who, on = _FLOW[art]
+    if not art:
+        p = np.where(YY < 29, 0, p)                           # beside the clock the far water stands still
     wide = np.array([max(q[2] for q in pts) for pts in P['strands']])[who]
     thread = np.floor((side + 1) / 2 * np.maximum(2, wide * 0.62) + 0.9 * vn(XX, YY, 5, 3)) + 17 * who
     s = 6.9 + 4.6 * (vn(thread * 5.0, YY + 9 * _hash(thread, 3.0, 5), 6.0, 51) - 0.5)
@@ -521,21 +525,46 @@ def hikers(im, art, p):
 
 # ---- the bird
 
-BIRD = [['#.....#', '.##.##.', '..o#o..', '....#..'],
-        ['.......', '####...', '..oo###', '...o...']]
+# a red-tailed hawk, seen a little from above as it banks to the right: solid body, short tail, its far wing held up and
+# back, its near wing longer and swept down
+HAWK = {'glide': ['..dd.....',
+                  '...dBB...',
+                  'tt..BBb..',
+                  '.tbbBBBhk',
+                  '...wBB...',
+                  '..wBd....',
+                  '.dd......'],
+        'raised': ['...d.....',
+                   '...dBd...',
+                   'tt..BBb..',
+                   '.tbbBBBhk',
+                   '...wBd...',
+                   '..dd.....'],
+        'spread': ['...ddB...',
+                   'tt..BBb..',
+                   '.tbbBBBhk',
+                   '...wBB...',
+                   '...wBd...',
+                   '..dB.....',
+                   '..d......']}
+PLUMAGE = {'d': '#2A1C30', 'B': '#4E3432', 'b': '#6E4C3E', 'w': '#A87C5C', 't': '#B45C38', 'h': '#7C5844',
+           'k': '#2A1C30'}
+BEAT = ('glide', 'glide', 'glide', 'raised', 'spread', 'glide', 'glide', 'glide', 'glide', 'raised', 'spread', 'glide',
+        'glide')
 
 
 def bird(im, art, p):
-    """A bird crosses the valley once, from the left, gliding and beating its wings: dark on the art version's sky, pale
-    over the face's woods, where the sky belongs to the clock."""
+    """A hawk crosses the valley once, from the left, soaring, with two slow wingbeats. It has the art version's sky; on
+    the face the sky belongs to the clock, so there is none."""
     t = p - 11
-    if not 0 <= t < 13:
+    if PLAN[art]['bird'] is None or not 0 <= t < len(BEAT):
         return
-    y0, rise, coat = PLAN[art]['bird']
-    for j, row in enumerate(BIRD[t % 4 == 3]):
+    y0, dip = PLAN[art]['bird']
+    body = {'glide': 3, 'raised': 3, 'spread': 2}             # the body keeps its line while the wings beat
+    for j, row in enumerate(HAWK[BEAT[t]]):
         for i, ch in enumerate(row):
-            if ch in coat:
-                dot(im, -8 + 6 * t + i, round(y0 + rise * math.sin(t / 7.0)) + j, coat[ch])
+            if ch in PLUMAGE:
+                dot(im, -5 + 6 * t + i, round(y0 + dip * math.sin(t / 4.0)) + 3 - body[BEAT[t]] + j, PLUMAGE[ch])
 
 
 _STILL = {}
