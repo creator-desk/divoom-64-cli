@@ -1,0 +1,39 @@
+{"tunes": [
+ {"id": "animas-steam-train", "title": "Up the Canyon Line", "bpm": 112, "swing": 0,
+  "voices": {
+   "lead": {"wave": "sine", "env": [0.03, 0.25, 0.75, 0.12], "vol": 0.47, "vibrato": 0.2, "echo": 0.2, "pan": 0.1},
+   "bass": {"wave": "triangle", "env": [0.01, 0.12, 0.55, 0.05], "vol": 0.64, "pan": 0.0},
+   "comp": {"wave": "pulse25", "env": "stab", "vol": 0.3, "arp": 30, "echo": 0.1, "pan": -0.3},
+   "pad": {"wave": "pulse12", "env": "pad", "vol": 0.09, "echo": 0.3, "pan": 0.3},
+   "chuff": {"wave": "noise", "vol": 0.28, "pan": -0.1}
+  },
+  "patterns": {
+   "A": {"lead": "- . . . . . . . . . . . . . . . | - . . . . . . . F#5 ~G5 . . . . - . | - . . . . . . . . . . . . . . . | - . . . . . . . C#5 ~D5 . . . . - .",
+          "bass": "G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 - | G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 - | C3 - G3 - C4 - G3 - C3 - G3 - C4 - G3 - | D3 - A3 - D4 - A3 - D3 - A3 - D4 - A3 -",
+          "comp": ". . ?G4:maj - . . ?G4:maj - . . ?G4:maj - . . ?G4:maj - | . . ?G4:maj - . . ?G4:maj - . . ?G4:maj - . . ?G4:maj - | . . ?C4:maj - . . ?C4:maj - . . ?C4:maj - . . ?C4:maj - | . . ?D4:maj - . . ?D4:maj - . . ?D4:maj - . . ?D4:maj -",
+          "pad": "G3:maj . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . - | C3:maj . . . . . . . . . . . . . . - | D3:maj . . . . . . . . . . . . . . -",
+          "chuff": "k . ?h h k . ?h h k . ?h h k . ?h h | k . ?h h k . ?h h k . ?h h k . ?h h | k . ?h h k . ?h h k . ?h h k . ?h h | k . ?h h k . ?h h k . ?h h k . ?h h"},
+   "B": {"lead": "B4 . D5 . G5 . . . F#5 . E5 . D5 . . . | B4 . C5 . D5 . B4 . A4 . . . - . . . | C5 . E5 . G5 . . . A5 . G5 . E5 . . . | F#5 . . . E5 . D5 . A4 . . . . . - . | G5 . F#5 . E5 . B4 . E5 . . . G5 . . . | A5 . . G5 E5 . C5 . E5 . . . D5 . . . | C#5 . E5 . A5 . . . G5 . E5 . C#5 . . . | D5 . . . . . E5 . F#5 . . . A5 . . .",
+          "bass": "G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 - | G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 - | C3 - G3 - C4 - G3 - C3 - G3 - C4 - G3 - | D3 - A3 - D4 - A3 - D3 - A3 - D4 - A3 - | E2 - B2 - E3 - B2 - E2 - B2 - E3 - B2 - | C3 - G3 - C4 - G3 - C3 - G3 - C4 - G3 - | A2 - E3 - A3 - E3 - A2 - E3 - A3 - E3 - | D3 - A3 - D4 - A3 - D3 - A3 - D4 - A3 -",
+          "comp": ". . G4:maj - . . G4:maj - . . G4:maj - . . G4:maj - | . . G4:maj - . . G4:maj - . . G4:maj - . . G4:maj - | . . C4:maj - . . C4:maj - . . C4:maj - . . C4:maj - | . . D4:maj - . . D4:maj - . . D4:maj - . . D4:maj - | . . E4:min - . . E4:min - . . E4:min - . . E4:min - | . . C4:maj - . . C4:maj - . . C4:maj - . . C4:maj - | . . A3:7 - . . A3:7 - . . A3:7 - . . A3:7 - | . . D4:maj - . . D4:maj - . . D4:maj - . . D4:maj -",
+          "pad": "G3:maj . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . - | C3:maj . . . . . . . . . . . . . . - | D3:maj . . . . . . . . . . . . . . - | E3:min . . . . . . . . . . . . . . - | C3:maj . . . . . . . . . . . . . . - | A3:7 . . . . . . . . . . . . . . - | D3:maj . . . . . . . . . . . . . . -",
+          "chuff": "k . ?h h k . ?h h k . ?h h k . ?h ?h | k . ?h h k . ?h h k . ?h h k . ?h ?h | k . ?h h k . ?h h k . ?h h k . ?h ?h | k . ?h h k . ?h h k . ?h h k . ?h ?h | k . ?h h k . ?h h k . ?h h k . ?h ?h | k . ?h h k . ?h h k . ?h h k . ?h ?h | k . ?h h k . ?h h k . ?h h k . ?h ?h | k . ?h h k . ?h h k . ?h h k . ?h ?h"},
+   "C": {"lead": "E5 . . . G5 . . . C6 . . . . . B5 . | B5 . . . A5 . G5 . D5 . . . . . . . | C5 . E5 . A5 . . . G5 . F#5 . E5 . . . | F#5 . . . A5 . . . C6 . . . A5 . . .",
+          "bass": "C3 - G3 - C4 - G3 - C3 - G3 - C4 - G3 - | G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 - | A2 - E3 - A3 - E3 - A2 - E3 - A3 - E3 - | D3 - A3 - C4 - A3 - D3 - A3 - C4 - A3 -",
+          "comp": ". . C4:maj - . . C4:maj - . . C4:maj - . . C4:maj - | . . G4:maj - . . G4:maj - . . G4:maj - . . G4:maj - | . . A3:min - . . A3:min - . . A3:min - . . A3:min - | . . D4:7 - . . D4:7 - . . D4:7 - . . D4:7 -",
+          "pad": "C3:maj . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . - | A3:min7 . . . . . . . . . . . . . . - | D3:7 . . . . . . . . . . . . . . -",
+          "chuff": "k . ?h h k . ?h h k . ?h h k ?h h h | k . ?h h k . ?h h k . ?h h k ?h h h | k . ?h h k . ?h h k . ?h h k ?h h h | k . ?h h k . ?h h k . ?h h k ?h h h"},
+   "E": {"lead": "G5 . D5 . B4 . D5 . G5 . . . B5 . . . | A5 . G5 . E5 . G5 . C6 . . . A5 . . . | G5 . F#5 . E5 . F#5 . A5 . . . F#5 . . . | G5 . . . . . . . - . . . D5 . - .",
+          "bass": "G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 - | C3 - G3 - C4 - G3 - C3 - G3 - C4 - G3 - | D3 - A3 - D4 - A3 - D3 - A3 - D4 - A3 - | G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 -",
+          "comp": ". . G4:maj - . . G4:maj - . . G4:maj - . . G4:maj - | . . C4:maj - . . C4:maj - . . C4:maj - . . C4:maj - | . . D4:maj - . . D4:maj - . . D4:maj - . . D4:maj - | . . G4:maj - . . G4:maj - . . G4:maj - . . G4:maj -",
+          "pad": "G3:maj . . . . . . . . . . . . . . - | C3:maj . . . . . . . . . . . . . . - | D3:maj . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . -",
+          "chuff": "k . ?h h k . ?h h k . ?h h k . ?h h | k . ?h h k . ?h h k . ?h h k . ?h h | k . ?h h k . ?h h k . ?h h k . ?h h | k . ?h h k . ?h h k . ?h h k . ?h h"},
+   "D": {"lead": "- . . . . . . . F#5 ~G5 . . . . - . | - . . . . . . . . . . . . . . . | - . . . . . . . A5 ~B5 . . . . - . | G5 . . . . . . . - . . . . . . .",
+          "bass": "G2 - D3 - G3 - D3 - G2 - D3 - G3 - D3 - | E2 - B2 - E3 - B2 - E2 - B2 - E3 - B2 - | C3 - G3 - C4 - G3 - C3 - G3 - C4 - G3 - | G2 . . . . . - . . . . . . . . .",
+          "comp": ". . ?G4:maj - . . ?G4:maj - . . ?G4:maj - . . ?G4:maj - | . . ?E4:min - . . ?E4:min - . . ?E4:min - . . ?E4:min - | . . ?C4:maj - . . ?C4:maj - . . ?C4:maj - . . ?C4:maj - | . . ?G4:maj - . . ?G4:maj - . . ?G4:maj - . . ?G4:maj -",
+          "pad": "G3:maj . . . . . . . . . . . . . . - | E3:min . . . . . . . . . . . . . . - | C3:maj . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . -",
+          "chuff": "k . . ?h k . . ?h k . . ?h k . . . | k . . ?h k . . ?h k . . ?h k . . . | k . . ?h k . . ?h k . . ?h k . . . | k . . ?h k . . ?h k . . ?h k . . ."}
+  },
+  "intro": [],
+  "order": ["A", "B", "C", "E", "D"]}
+]}

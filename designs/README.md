@@ -1,6 +1,6 @@
 # Designs
 
-399 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+413 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -57,6 +57,7 @@ draws them and says how to change one or make your own.
 - [Québec](#quebec)
 - [Louisiana](#louisiana)
 - [Yukon](#yukon)
+- [Colorado](#colorado)
 - [Florida](#florida)
 - [Playlists](#playlists)
 
@@ -551,6 +552,20 @@ The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns i
 <tr><td align="center" valign="top"><img src="gallery/emerald-lake-ice.gif" width="120" alt="Emerald Lake, clock face"> <img src="gallery/emerald-lake-ice-art.gif" width="120" alt="Emerald Lake, art version"><br><b>Emerald Lake</b><br><code>@emerald-lake-ice</code><br><code>@emerald-lake-ice-art</code></td><td align="center" valign="top"><img src="gallery/kaskawulsh-ski-plane.gif" width="120" alt="Over the Icefield, clock face"> <img src="gallery/kaskawulsh-ski-plane-art.gif" width="120" alt="Over the Icefield, art version"><br><b>Over the Icefield</b><br><code>@kaskawulsh-ski-plane</code><br><code>@kaskawulsh-ski-plane-art</code></td><td align="center" valign="top"><img src="gallery/carcross-dunes.gif" width="120" alt="Carcross Dunes, clock face"> <img src="gallery/carcross-dunes-art.gif" width="120" alt="Carcross Dunes, art version"><br><b>Carcross Dunes</b><br><code>@carcross-dunes</code><br><code>@carcross-dunes-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/hot-springs-frost.gif" width="120" alt="Hot Springs, clock face"> <img src="gallery/hot-springs-frost-art.gif" width="120" alt="Hot Springs, art version"><br><b>Hot Springs</b><br><code>@hot-springs-frost</code><br><code>@hot-springs-frost-art</code></td><td align="center" valign="top"><img src="gallery/dempster-highway.gif" width="120" alt="Dempster Highway, clock face"> <img src="gallery/dempster-highway-art.gif" width="120" alt="Dempster Highway, art version"><br><b>Dempster Highway</b><br><code>@dempster-highway</code><br><code>@dempster-highway-art</code></td><td align="center" valign="top"><img src="gallery/tagish-ice-fishing.gif" width="120" alt="Ice Fishing, clock face"> <img src="gallery/tagish-ice-fishing-art.gif" width="120" alt="Ice Fishing, art version"><br><b>Ice Fishing</b><br><code>@tagish-ice-fishing</code><br><code>@tagish-ice-fishing-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/wood-bison.gif" width="120" alt="Wood Bison, clock face"> <img src="gallery/wood-bison-art.gif" width="120" alt="Wood Bison, art version"><br><b>Wood Bison</b><br><code>@wood-bison</code><br><code>@wood-bison-art</code></td></tr>
+</table>
+
+<a id="colorado"></a>
+
+## Colorado
+
+Colorado in late winter: snowy peaks, frozen canyons and mountain towns in deep blue, alpenglow pink and lamplight.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/hanging-lake.gif" width="120" alt="Hanging Lake, clock face"> <img src="gallery/hanging-lake-art.gif" width="120" alt="Hanging Lake, art version"><br><b>Hanging Lake</b><br><code>@hanging-lake</code><br><code>@hanging-lake-art</code></td><td align="center" valign="top"><img src="gallery/snowplow-pass.gif" width="120" alt="Over the Pass, clock face"> <img src="gallery/snowplow-pass-art.gif" width="120" alt="Over the Pass, art version"><br><b>Over the Pass</b><br><code>@snowplow-pass</code><br><code>@snowplow-pass-art</code></td><td align="center" valign="top"><img src="gallery/ouray-ice.gif" width="120" alt="Ice Park, clock face"> <img src="gallery/ouray-ice-art.gif" width="120" alt="Ice Park, art version"><br><b>Ice Park</b><br><code>@ouray-ice</code><br><code>@ouray-ice-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/telluride-gondola.gif" width="120" alt="Box Canyon Town, clock face"> <img src="gallery/telluride-gondola-art.gif" width="120" alt="Box Canyon Town, art version"><br><b>Box Canyon Town</b><br><code>@telluride-gondola</code><br><code>@telluride-gondola-art</code></td><td align="center" valign="top"><img src="gallery/aspen-snow.gif" width="120" alt="Aspen Grove, clock face"> <img src="gallery/aspen-snow-art.gif" width="120" alt="Aspen Grove, art version"><br><b>Aspen Grove</b><br><code>@aspen-snow</code><br><code>@aspen-snow-art</code></td><td align="center" valign="top"><img src="gallery/pronghorn-plains.gif" width="120" alt="Eastern Plains, clock face"> <img src="gallery/pronghorn-plains-art.gif" width="120" alt="Eastern Plains, art version"><br><b>Eastern Plains</b><br><code>@pronghorn-plains</code><br><code>@pronghorn-plains-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/maroon-bells-snow.gif" width="120" alt="Maroon Bells, clock face"> <img src="gallery/maroon-bells-snow-art.gif" width="120" alt="Maroon Bells, art version"><br><b>Maroon Bells</b><br><code>@maroon-bells-snow</code><br><code>@maroon-bells-snow-art</code></td><td align="center" valign="top"><img src="gallery/garden-of-the-gods.gif" width="120" alt="Garden of the Gods, clock face"> <img src="gallery/garden-of-the-gods-art.gif" width="120" alt="Garden of the Gods, art version"><br><b>Garden of the Gods</b><br><code>@garden-of-the-gods</code><br><code>@garden-of-the-gods-art</code></td><td align="center" valign="top"><img src="gallery/great-sand-dunes.gif" width="120" alt="Great Sand Dunes, clock face"> <img src="gallery/great-sand-dunes-art.gif" width="120" alt="Great Sand Dunes, art version"><br><b>Great Sand Dunes</b><br><code>@great-sand-dunes</code><br><code>@great-sand-dunes-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/animas-steam-train.gif" width="120" alt="Animas Canyon, clock face"> <img src="gallery/animas-steam-train-art.gif" width="120" alt="Animas Canyon, art version"><br><b>Animas Canyon</b><br><code>@animas-steam-train</code><br><code>@animas-steam-train-art</code></td><td align="center" valign="top"><img src="gallery/mesa-verde-snow.gif" width="120" alt="Mesa Verde, clock face"> <img src="gallery/mesa-verde-snow-art.gif" width="120" alt="Mesa Verde, art version"><br><b>Mesa Verde</b><br><code>@mesa-verde-snow</code><br><code>@mesa-verde-snow-art</code></td><td align="center" valign="top"><img src="gallery/sandhill-cranes.gif" width="120" alt="Cranes in the Valley, clock face"> <img src="gallery/sandhill-cranes-art.gif" width="120" alt="Cranes in the Valley, art version"><br><b>Cranes in the Valley</b><br><code>@sandhill-cranes</code><br><code>@sandhill-cranes-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/black-canyon.gif" width="120" alt="Black Canyon, clock face"> <img src="gallery/black-canyon-art.gif" width="120" alt="Black Canyon, art version"><br><b>Black Canyon</b><br><code>@black-canyon</code><br><code>@black-canyon-art</code></td><td align="center" valign="top"><img src="gallery/denver-dusk.gif" width="120" alt="Mile High, clock face"> <img src="gallery/denver-dusk-art.gif" width="120" alt="Mile High, art version"><br><b>Mile High</b><br><code>@denver-dusk</code><br><code>@denver-dusk-art</code></td></tr>
 </table>
 
 <a id="florida"></a>
