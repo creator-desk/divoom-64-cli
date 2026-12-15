@@ -94,6 +94,8 @@ COLLECTIONS = [
      "Louisiana in carnival season: the French Quarter, the bayous and the river in warm gold fading to purple dusk."),
     ("yukon", "Yukon",
      "The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns in blue polar twilight and pink low sun."),
+    ("colorado", "Colorado",
+     "Colorado in late winter: snowy peaks, frozen canyons and mountain towns in deep blue, alpenglow pink and lamplight."),
     ("florida", "Florida",
      "Florida at the end of winter: clear springs, the Keys, the Everglades and the coast in turquoise, coral and gold."),
 ]
@@ -192,6 +194,9 @@ MEMBERS = {
     "yukon": ["aurora-tent", "dawson-ice-fog", "klondike-sternwheeler", "miles-canyon", "kluane-dall-sheep",
               "yukon-river-ice", "emerald-lake-ice", "kaskawulsh-ski-plane", "carcross-dunes", "hot-springs-frost",
               "dempster-highway", "tagish-ice-fishing", "wood-bison"],
+    "colorado": ["hanging-lake", "snowplow-pass", "ouray-ice", "telluride-gondola", "aspen-snow", "pronghorn-plains",
+                 "maroon-bells-snow", "garden-of-the-gods", "great-sand-dunes", "animas-steam-train",
+                 "mesa-verde-snow", "sandhill-cranes", "black-canyon", "denver-dusk"],
     "florida": ["cape-launch", "emerald-coast-dunes", "st-augustine-fort", "art-deco-night", "key-west-sunset",
                 "everglades-airboat", "little-havana", "orange-blossom", "sanibel-shells", "dry-tortugas",
                 "seven-mile-bridge", "manatee-spring", "ichetucknee-springs", "mangrove-tunnel"],

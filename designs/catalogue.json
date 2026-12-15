@@ -197,6 +197,11 @@
    "about": "The Yukon in late winter: aurora nights, frozen rivers and the gold-rush towns in blue polar twilight and pink low sun."
   },
   {
+   "id": "colorado",
+   "title": "Colorado",
+   "about": "Colorado in late winter: snowy peaks, frozen canyons and mountain towns in deep blue, alpenglow pink and lamplight."
+  },
+  {
    "id": "florida",
    "title": "Florida",
    "about": "Florida at the end of winter: clear springs, the Keys, the Everglades and the coast in turquoise, coral and gold."
@@ -9049,6 +9054,328 @@
     "title": "Wood Bison",
     "description": "A small herd of wood bison grazes a snowy meadow by a frozen river along the Alaska Highway at pink dusk, breath steaming in the cold.",
     "gif": "gallery/wood-bison-art.gif"
+   }
+  },
+  {
+   "template": "hanging-lake",
+   "title": "Hanging Lake",
+   "description": "A small turquoise lake behind a rim of cream travertine, under a cliff of frozen waterfalls in a snowy Colorado canyon, a dipper bobbing at the open water.",
+   "tags": [
+    "colorado",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/hanging-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "hanging-lake-art",
+    "title": "Hanging Lake",
+    "description": "A small turquoise lake behind a rim of cream travertine, under a cliff of frozen waterfalls in a snowy Colorado canyon, a dipper bobbing at the open water.",
+    "gif": "gallery/hanging-lake-art.gif"
+   }
+  },
+  {
+   "template": "snowplow-pass",
+   "title": "Over the Pass",
+   "description": "A big orange snowplow climbs the switchbacks of a high Colorado pass after a storm, throwing an arc of snow, as the sun breaks onto the peaks.",
+   "tags": [
+    "colorado",
+    "snowplow",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/snowplow-pass.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "snowplow-pass-art",
+    "title": "Over the Pass",
+    "description": "A big orange snowplow climbs the switchbacks of a high Colorado pass after a storm, throwing an arc of snow, as the sun breaks onto the peaks.",
+    "gif": "gallery/snowplow-pass-art.gif"
+   }
+  },
+  {
+   "template": "ouray-ice",
+   "title": "Ice Park",
+   "description": "Two small climbers on a gorge wall hung with thick blue ice at Ouray, the red rim lit by the sun, a frozen creek below.",
+   "tags": [
+    "colorado",
+    "iceclimbing",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/ouray-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "ouray-ice-art",
+    "title": "Ice Park",
+    "description": "Two small climbers on a gorge wall hung with thick blue ice at Ouray, the red rim lit by the sun, a frozen creek below.",
+    "gif": "gallery/ouray-ice-art.gif"
+   }
+  },
+  {
+   "template": "telluride-gondola",
+   "title": "Box Canyon Town",
+   "description": "A gondola climbs out of a little snowy mining town in a box canyon at dusk, windows lighting one by one under a frozen waterfall and pink canyon walls.",
+   "tags": [
+    "colorado",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/telluride-gondola.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "telluride-gondola-art",
+    "title": "Box Canyon Town",
+    "description": "A gondola climbs out of a little snowy mining town in a box canyon at dusk, windows lighting one by one under a frozen waterfall and pink canyon walls.",
+    "gif": "gallery/telluride-gondola-art.gif"
+   }
+  },
+  {
+   "template": "aspen-snow",
+   "title": "Aspen Grove",
+   "description": "Pale aspen trunks rise from deep snow in late afternoon sun, their long blue shadows across the snow, and a white snowshoe hare hops between them.",
+   "tags": [
+    "colorado",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/aspen-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "aspen-snow-art",
+    "title": "Aspen Grove",
+    "description": "Pale aspen trunks rise from deep snow in late afternoon sun, their long blue shadows across the snow, and a white snowshoe hare hops between them.",
+    "gif": "gallery/aspen-snow-art.gif"
+   }
+  },
+  {
+   "template": "pronghorn-plains",
+   "title": "Eastern Plains",
+   "description": "A small band of pronghorn bolts across the snowy eastern plains of Colorado under a huge morning sky, an old fence far off and the snowy Front Range on the horizon.",
+   "tags": [
+    "colorado",
+    "prairie",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/pronghorn-plains.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "pronghorn-plains-art",
+    "title": "Eastern Plains",
+    "description": "A small band of pronghorn bolts across the snowy eastern plains of Colorado under a huge morning sky, an old fence far off and the snowy Front Range on the horizon.",
+    "gif": "gallery/pronghorn-plains-art.gif"
+   }
+  },
+  {
+   "template": "maroon-bells-snow",
+   "title": "Maroon Bells",
+   "description": "The twin Maroon Bells glow pink above a frozen, snowy Maroon Lake in a spruce valley, a skier's track across the ice and a gray jay on a bough.",
+   "tags": [
+    "colorado",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/maroon-bells-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "maroon-bells-snow-art",
+    "title": "Maroon Bells",
+    "description": "The twin Maroon Bells glow pink above a frozen, snowy Maroon Lake in a spruce valley, a skier's track across the ice and a gray jay on a bough.",
+    "gif": "gallery/maroon-bells-snow-art.gif"
+   }
+  },
+  {
+   "template": "garden-of-the-gods",
+   "title": "Garden of the Gods",
+   "description": "Tall fins of red sandstone stand in fresh snow beneath a bright, snowy Pikes Peak, bighorn sheep climbing a ledge on a clear morning.",
+   "tags": [
+    "colorado",
+    "redrocks",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/garden-of-the-gods.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "garden-of-the-gods-art",
+    "title": "Garden of the Gods",
+    "description": "Tall fins of red sandstone stand in fresh snow beneath a bright, snowy Pikes Peak, bighorn sheep climbing a ledge on a clear morning.",
+    "gif": "gallery/garden-of-the-gods-art.gif"
+   }
+  },
+  {
+   "template": "great-sand-dunes",
+   "title": "Great Sand Dunes",
+   "description": "Huge golden sand dunes streaked with snow beneath the snowy Sangre de Cristo range, a small herd of elk walking along a high crest above the frozen creek.",
+   "tags": [
+    "colorado",
+    "sanddunes",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/great-sand-dunes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "great-sand-dunes-art",
+    "title": "Great Sand Dunes",
+    "description": "Huge golden sand dunes streaked with snow beneath the snowy Sangre de Cristo range, a small herd of elk walking along a high crest above the frozen creek.",
+    "gif": "gallery/great-sand-dunes-art.gif"
+   }
+  },
+  {
+   "template": "animas-steam-train",
+   "title": "Animas Canyon",
+   "description": "A little narrow-gauge steam train climbs a snowy granite canyon wall, its smoke trailing out over the half-frozen river far below.",
+   "tags": [
+    "colorado",
+    "steamtrain",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/animas-steam-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "animas-steam-train-art",
+    "title": "Animas Canyon",
+    "description": "A little narrow-gauge steam train climbs a snowy granite canyon wall, its smoke trailing out over the half-frozen river far below.",
+    "gif": "gallery/animas-steam-train-art.gif"
+   }
+  },
+  {
+   "template": "mesa-verde-snow",
+   "title": "Mesa Verde",
+   "description": "Empty stone cliff dwellings sit in a great sandstone alcove at Mesa Verde, dusted with snow in the late sun, as a raven glides past.",
+   "tags": [
+    "colorado",
+    "mesaverde",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/mesa-verde-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "mesa-verde-snow-art",
+    "title": "Mesa Verde",
+    "description": "Empty stone cliff dwellings sit in a great sandstone alcove at Mesa Verde, dusted with snow in the late sun, as a raven glides past.",
+    "gif": "gallery/mesa-verde-snow-art.gif"
+   }
+  },
+  {
+   "template": "sandhill-cranes",
+   "title": "Cranes in the Valley",
+   "description": "Sandhill cranes glide down at dusk into the flooded fields of the San Luis Valley, the water glowing with the sunset and the snowy Sangre de Cristo range pink behind.",
+   "tags": [
+    "colorado",
+    "cranes",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/sandhill-cranes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "sandhill-cranes-art",
+    "title": "Cranes in the Valley",
+    "description": "Sandhill cranes glide down at dusk into the flooded fields of the San Luis Valley, the water glowing with the sunset and the snowy Sangre de Cristo range pink behind.",
+    "gif": "gallery/sandhill-cranes-art.gif"
+   }
+  },
+  {
+   "template": "black-canyon",
+   "title": "Black Canyon",
+   "description": "The steep walls of the Black Canyon of the Gunnison, one in shade and one in low sun, drop to a thread of river while a peregrine falcon stoops past them.",
+   "tags": [
+    "colorado",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/black-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "black-canyon-art",
+    "title": "Black Canyon",
+    "description": "The steep walls of the Black Canyon of the Gunnison, one in shade and one in low sun, drop to a thread of river while a peregrine falcon stoops past them.",
+    "gif": "gallery/black-canyon-art.gif"
+   }
+  },
+  {
+   "template": "denver-dusk",
+   "title": "Mile High",
+   "description": "A downtown skyline at dusk below the snowy Front Range glowing pink, its windows lighting one by one as a light-rail train glides across the viaduct.",
+   "tags": [
+    "colorado",
+    "city",
+    "pixelart"
+   ],
+   "collection": "colorado",
+   "category": "nature",
+   "face_gif": "gallery/denver-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFC4D6",
+   "art": {
+    "template": "denver-dusk-art",
+    "title": "Mile High",
+    "description": "A downtown skyline at dusk below the snowy Front Range glowing pink, its windows lighting one by one as a light-rail train glides across the viaduct.",
+    "gif": "gallery/denver-dusk-art.gif"
    }
   },
   {
