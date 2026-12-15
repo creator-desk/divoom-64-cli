@@ -332,15 +332,17 @@ def sample_layer(art, pl, ref, fn):
 # its foot's row, the tilt of its bedding, its seed and how hazed it is with distance. The lit face looks toward the
 # viewer and the low sun; the end face, right of the arete, is in shade.
 FINS = {
-    'B': dict(top=[(42.0, 46.0), (42.2, 30.0), (42.8, 25.4), (44.0, 23.0), (45.0, 24.6), (46.2, 22.2), (47.4, 21.6),
-                   (48.2, 24.4), (49.4, 25.4), (50.4, 27.8), (51.2, 29.6), (51.8, 34.0), (52.0, 46.0)],
-              arete=(49.6, 50.4), foot=46.5, dip=0.10, seed=310, haze=0.08, lean=0.17, taper=0.25,
-              grooves=[(44.6, 10.0), (47.8, 14.0), (49.2, 8.0)]),
-    'A': dict(top=[(13.0, 50.0), (13.2, 30.0), (13.8, 26.4), (15.2, 24.6), (16.2, 26.0), (17.4, 19.6), (19.0, 18.4),
-                   (19.8, 20.6), (21.0, 13.0), (22.4, 11.4), (23.0, 13.2), (23.6, 8.0), (24.6, 5.4), (26.0, 4.8),
+    'B': dict(top=[(42.0, 46.0), (42.1, 22.4), (42.8, 21.6), (43.8, 22.4), (44.4, 24.2), (45.2, 23.6), (46.4, 25.4),
+                   (47.2, 27.8), (48.0, 27.2), (49.4, 29.6), (50.4, 32.6), (51.0, 32.2), (51.8, 35.4), (52.0, 46.0)],
+              arete=(49.6, 50.4), foot=46.5, dip=0.10, seed=310, haze=0.08, lean=0.10, taper=0.15,
+              grooves=[(44.2, 10.0), (47.2, 14.0), (50.0, 8.0)]),
+    'A': dict(top=[(13.0, 50.0), (13.2, 36.0), (13.8, 32.0), (15.0, 29.4), (16.6, 27.8), (17.2, 28.6), (17.8, 25.0),
+                   (18.4, 21.0), (19.2, 19.6), (20.2, 19.2), (20.8, 20.4), (21.4, 17.0), (22.0, 13.4), (22.6, 12.2),
+                   (23.2, 12.8), (23.6, 8.0), (24.6, 5.4), (26.0, 4.8),
                    (27.0, 6.4), (27.6, 10.0), (28.0, 16.0), (28.2, 30.0), (28.4, 50.0)],
               arete=(25.6, 26.0), foot=50.5, dip=-0.10, seed=320, haze=0.0, lean=0.08, taper=0.12,
-              grooves=[(16.2, 14.0), (19.8, 22.0), (23.0, 12.0)]),
+              grooves=[(15.4, 14.0), (20.6, 22.0), (22.9, 10.0)],
+              bulges=[(34.0, 1.3, 3.0), (41.5, -0.8, 2.0)]),
     'C': dict(top=[(-30.0, 24.0), (-8.0, 27.4), (-5.0, 28.6), (-2.6, 29.6), (0.0, 29.8), (1.4, 30.6), (3.0, 30.4),
                    (4.4, 31.2), (6.0, 31.6), (7.6, 32.4), (9.4, 33.0), (10.2, 33.4), (10.6, 36.6), (11.8, 37.2),
                    (12.2, 42.0), (12.6, 50.0), (13.0, 60.0)],
@@ -370,6 +372,9 @@ def from_local(k, xl, ya):
     return c + f['lean'] * h + (xl - c) * (1 - f['taper'] * h / 40)
 
 
+# On the face the near fin is only a low, straight, slanting wall running off the left edge.
+FACE_FINS = {'C': dict(FINS['C'], top=[(-30.0, 40.0), (-6.0, 44.0), (4.0, 47.0), (7.4, 48.0), (7.8, 50.0),
+                                       (8.2, 60.0)])}
 FIN_ORDER = ('B', 'A', 'C')         # back to front
 
 
@@ -423,6 +428,7 @@ def fin_at(k, xa, ya):
         return None
     # the sheer ends are not ruled lines: they bulge and step a little, row by row
     x_left, x_right = f['top'][0][0], f['top'][-1][0]
+    x_left -= sum(dx * max(0.0, 1 - ((ya - by) / bh) ** 2) for by, dx, bh in f.get('bulges', ()))
     if xa < x_left + 1.3 * vnoise(ya, 0, 3.0, f['seed'] + 11) or \
             xa > x_right - 1.3 * vnoise(ya, 1, 3.0, f['seed'] + 12):
         return None
@@ -494,6 +500,16 @@ def fins_layer(art):
     """Every fin in one version, back to front: the first light's and the full sun's images, coverage, how much of
     each pixel the great fin owns, its art-space row there, and the mask of the great fin's lit face where nothing
     stands in front of it (where the sheep may show)."""
+    saved = dict(FINS)
+    if not art:
+        FINS.update(FACE_FINS)
+    try:
+        return _fins_layer(art)
+    finally:
+        FINS.update(saved)
+
+
+def _fins_layer(art):
     pl = LAND[art]
     pre, lit = np.zeros((N, N, 3)), np.zeros((N, N, 3))
     cov, share_a, ya_img, face_a = np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N)), np.zeros((N, N))
@@ -711,9 +727,9 @@ def bush_pixels(cx, fy, width, seed):
 
 
 def _bushes():
-    """Junipers and scrub oak in three loose clumps with open snow between them: one at the great fin's foot, one
-    right of the far fin, one in the near right foreground: (xa, ya, size, kind, seed)."""
-    return sorted([(16.6, 51.8, 2.8, 'juniper', 701), (20.8, 51.6, 2.6, 'oak', 702), (23.6, 52.4, 1.9, 'juniper', 703),
+    """Junipers and scrub oak in three loose clumps with open snow between them: one between the fins right of the
+    path, one right of the far fin, one in the near right foreground: (xa, ya, size, kind, seed)."""
+    return sorted([(39.4, 51.4, 2.4, 'juniper', 701), (42.8, 52.4, 2.6, 'oak', 702), (38.4, 53.6, 1.8, 'juniper', 703),
                    (49.6, 49.0, 2.4, 'juniper', 704), (53.4, 48.6, 2.8, 'oak', 705), (57.0, 49.6, 2.0, 'juniper', 706),
                    (45.0, 58.6, 3.4, 'oak', 707), (50.6, 59.4, 3.0, 'juniper', 708)], key=lambda b: b[1])
 
@@ -904,28 +920,30 @@ def birds(im, art, p):
 SHEEP = {
     # facing right, climbing: a cream rump, a dark-brown back, a grey-brown flank, the head raised a row above the
     # back with a 2 px buff horn curled behind it and a pale muzzle, thin legs on the ledge
-    'stand': ['....hD.',
-              'DDDDhDm',
+    'stand': ['....hh.',
+              'DDDDBHm',
               'rBBBBD.',
               'rBBBB..',
               '.l.l.l.'],
-    'step': ['....hD.',
-             'DDDDhDm',
+    'step': ['....hh.',
+             'DDDDBHm',
              'rBBBBD.',
              'rBBBB..',
              'l..l..l'],
 }
 SHEEP_W = 7
-SHEEP_LEGEND = {'h': ('co_redrock_sheep', 6.6), 'm': ('co_redrock_sheep', 8.6), 'D': ('co_redrock_sheep', 1.3),
+SHEEP_LEGEND = {'h': ('co_redrock_sheep', 6.6), 'H': ('co_redrock_sheep', 4.6), 'm': ('co_redrock_sheep', 8.6),
+                'D': ('co_redrock_sheep', 1.3),
                 'B': ('co_redrock_sheep', 3.4), 'r': ('co_redrock_sheep', 9.8), 'l': ('co_redrock_sheep', 0.8)}
-# the ledge they climb across the great fin's lower face: art-space (x, row) at its low left end, and its rise per
-# pixel to the right
-LEDGE = (12.0, 47.6, 0.34)
+# the ledge they climb across the great fin's lower face
+# (art-space column, its row, rise per column); on the face it runs lower, near the fin's foot
+LEDGES = {True: (12.0, 47.6, 0.34), False: (12.0, 49.4, 0.30)}
 
 
 def ledge_row(art, x):
     """The ledge's row (the sheep's feet) at pixel column x in a version."""
     pl = LAND[art]
+    LEDGE = LEDGES[art]
     ex, ey = to_px(pl, LEDGE[0], LEDGE[1], ART_BASE)
     return int(round(ey - LEDGE[2] * (x - ex) / pl['sx'] * pl['sy']))
 
@@ -934,7 +952,7 @@ def sheep_period(art):
     """The sheep walk a loop of column places along the ledge: from hidden round the great fin's near end, across
     its face, to hidden round its far end. Returns (the first place's column, the loop's length, even)."""
     pl = LAND[art]
-    row = LEDGE[1] - 2
+    row = LEDGES[art][1] - 2
     near = to_px(pl, from_local('A', FINS['A']['top'][0][0], row), row, ART_BASE)[0]
     far = to_px(pl, from_local('A', FINS['A']['arete'][1], row), row, ART_BASE)[0]
     x0 = int(math.floor(near)) - SHEEP_W
@@ -967,6 +985,7 @@ def ledge(im, art):
     face_a = fins(art)[5]
     pl = LAND[art]
     x0, L = sheep_period(art)
+    LEDGE = LEDGES[art]
     ex, ey = to_px(pl, LEDGE[0], LEDGE[1], ART_BASE)
     for x in range(x0, x0 + L + SHEEP_W):
         yf = ey - LEDGE[2] * (x + 0.5 - ex) / pl['sx'] * pl['sy'] - 0.5     # the ledge's top, unrounded
