@@ -8,8 +8,8 @@ that faces us is in blue-grey shade, and a soft shadow lies on the water to the 
 concrete with no lane lines. Beyond it the older bridge runs alongside, lower, narrow and rust-stained, with one span
 gone. The water is pale aqua over sand flats, turquoise, and sapphire in a channel that winds under the bridge, with
 seagrass showing through. On the horizon are a small green key with two palms, a white sail, and low trade-wind
-cumulus under a deep clear sky. Frigatebirds hang overhead: long narrow wings bent at the wrist, and a long tail that
-forks at its end. No people, no signs, no lettering.
+cumulus under a deep clear sky. Three frigatebirds hang overhead at different distances, all facing into the wind:
+thin dark gull-wing lines with a slight bend at the wrist. No people, no signs, no lettering.
 
 Something alive. A red car and a blue one creep away along the bridge and dwindle into the thread while a gold van
 comes the other way. Cloud shadows cross the sand flats, then the bridge. The birds hover, tilt one way, then the
@@ -67,8 +67,8 @@ pk.register_ramps({
     'fl_keys_cloud': pk.make_ramp(['#5E9AD8', '#86B6E6', '#B2D2F0', '#DCEAF6', '#F8F8F4', '#FFFEF6']),
     # seagrass seen through a fathom of clear water
     'fl_keys_grass': pk.make_ramp(['#084058', '#0C5666', '#147070', '#2A8C80', '#4CA892']),
-    # the frigatebirds: near-black, a dusky blue where an edge meets the sky
-    'fl_keys_frigate': pk.make_ramp(['#0A0C1C', '#141A34', '#24305A', '#3A5290']),
+    # the frigatebirds: a very dark blue-brown
+    'fl_keys_frigate': pk.make_ramp(['#14121E', '#2A2430', '#403A4C', '#5A5A78']),
 })
 
 
@@ -500,59 +500,35 @@ def vehicles(im, art, p):
 
 # ---- the frigatebirds: hand-drawn poses, never rotated
 
-# K black, k a softer edge. Long narrow wings bent sharply at the wrist, a slim body, a deeply forked tail
+# Thin gull-wing lines, all facing right into the wind: K the wing and body, k a soft wingtip or tail. The nearest has
+# a 2 px body at the dip of its wings and a short tail straight behind it. A tilt lifts one wingtip by a pixel
 BIRDS = {
-    'big': {
-        'level': ['...KK...........',
-                  '..KKKK......KK..',
-                  '.KK..KKK..KKKKK.',
-                  'KK.....KKKKK..KK',
-                  'k......KKKK....k',
-                  '.....KKK........',
-                  '...KKK..........',
-                  '.kK.K...........',
-                  '...k............'],
-        'down': ['..KK............',
-                 '.KKKKK..........',
-                 'KK..KKK.........',
-                 'k.....KKKKK.....',
-                 '......KKKKKKK...',
-                 '....KKK...KKKK..',
-                 '..KKK........KK.',
-                 '.k.K..........k.',
-                 '..k.............'],
-        'up': ['............KK..',
-               '..........KKKKK.',
-               '...KK...KKKK..KK',
-               '.KKKKKKKKKK....k',
-               'KK....KKKK......',
-               'k....KKK........',
-               '...KKK..........',
-               '.kK.K...........',
-               '...k............'],
+    'near': {
+        'level': ['.KK....KK.',
+                  'k..K..K..k',
+                  '..kkKK....'],
+        'left': ['kKK....KK.',
+                 '...K..K..k',
+                 '..kkKK....'],
+        'right': ['.KK....KKk',
+                  'k..K..K...',
+                  '..kkKK....'],
     },
-    'small': {
-        'level': ['...KK.....',
-                  '.KKKKK.KK.',
-                  'KK..KKKKKK',
-                  'k...KKK..k',
-                  '...KK.....',
-                  '.KK.......',
-                  'k.k.......'],
-        'down': ['.KK.......',
-                 'KKKKK.....',
-                 'k..KKKK...',
-                 '....KKKKK.',
-                 '...KK..KKK',
-                 '.KK......k',
-                 'k.k.......'],
-        'up': ['.......KK.',
-               '.KK..KKKKK',
-               'KKKKKKK..k',
-               'k..KKK....',
-               '...KK.....',
-               '.KK.......',
-               'k.k.......'],
+    'mid': {
+        'level': ['.KK.KK.',
+                  'k..K..k'],
+        'left': ['kKK.KK.',
+                 '...K..k'],
+        'right': ['.KK.KKk',
+                  'k..K...'],
+    },
+    'far': {
+        'level': ['KK.KK',
+                  '..K..'],
+        'left': ['KK.K.',
+                 '..K.k'],
+        'right': ['.K.KK',
+                  'k.K..'],
     },
 }
 
@@ -611,10 +587,10 @@ def frame_at(p, art):
 
 
 # each bird: (size, x, y, phase of its hover); on the face they keep to the side columns
-FLOCK = {True: [('big', 6, 2, 0), ('small', 31, 6, 13), ('small', 50, 3, 22)],
-         False: [('small', 0, 9, 0), ('small', 55, 4, 13)]}
-# the hover, by pose: (pose, dx, dy). A long hang, a tilt one way with a small drift, back, and a tilt the other way
-HOVER = [(0, 'level', 0, 0), (9, 'up', 0, -1), (14, 'level', 0, -1), (20, 'down', 0, 0), (25, 'level', 0, 0)]
+FLOCK = {True: [('near', 9, 4, 0), ('mid', 33, 8, 13), ('far', 52, 4, 22)],
+         False: [('near', 0, 10, 0), ('mid', 56, 6, 13), ('far', 4, 3, 22)]}
+# the hover, by pose: (pose, dx, dy). A long hang, a tilt one way with a small lift, back, and a tilt the other way
+HOVER = [(0, 'level', 0, 0), (9, 'right', 0, -1), (14, 'level', 0, -1), (20, 'left', 0, 0), (25, 'level', 0, 0)]
 
 
 def birds(im, art, p):
@@ -623,9 +599,9 @@ def birds(im, art, p):
         for j, row in enumerate(BIRDS[size][pose]):
             for i, ch in enumerate(row):
                 if ch == 'K':
-                    put(im, x + dx + i, y + dy + j, ramp('fl_keys_frigate', 1.5))
+                    put(im, x + dx + i, y + dy + j, ramp('fl_keys_frigate', 3))
                 elif ch == 'k':
-                    put(im, x + dx + i, y + dy + j, ramp('fl_keys_frigate', 6), 0.8)
+                    put(im, x + dx + i, y + dy + j, ramp('fl_keys_frigate', 4), 0.75)
 
 
 _CACHE = {}
