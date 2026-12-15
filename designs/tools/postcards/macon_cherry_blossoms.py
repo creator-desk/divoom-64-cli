@@ -187,7 +187,7 @@ PLAN = {
         creek=[(32, 36, 39), (33, 37, 43), (34, 41, 48), (35, 45, 50), (36, 42, 50), (37, 36, 48), (38, 31, 43),
                (40, 28, 41), (43, 27, 43),
                (46, 25, 45), (49, 17, 47), (52, 7, 47), (55, -2, 46), (59, -6, 43), (63, -9, 39)],
-        bridge=dict(a=(20, 46), b=(47, 43), rail=5, camber=.8),
+        bridge=dict(x=(20, 47), foot=46, rail=5),
         path=[[(46, 43, 2.2), (54, 41.4, 2), (66, 41.6, 2)], [(26, 46, 2), (16, 45, 2), (-2, 44, 1.6)]],
         trees=[
             dict(ramp='ga_macon_far', low=34, seed=3, z=.6, lift=0, wood=[
@@ -213,7 +213,7 @@ PLAN = {
         creek=[(38, 37, 40), (39, 39, 45), (40, 44, 49), (41, 41, 49), (42, 35, 47), (43, 30, 43), (45, 28, 41),
                (48, 28, 43),
                (50, 25, 45), (53, 14, 47), (56, 2, 47), (59, -5, 45), (63, -9, 41)],
-        bridge=dict(a=(20, 50), b=(47, 47), rail=5, camber=.8),
+        bridge=dict(x=(20, 47), foot=50, rail=5),
         path=[[(46, 47, 2), (54, 45.6, 2), (66, 45.8, 2)], [(26, 50, 2), (16, 49, 2), (-2, 48, 1.6)]],
         trees=[
             dict(ramp='ga_macon_far', low=40, seed=3, z=.56, lift=0, wood=[
@@ -227,7 +227,7 @@ PLAN = {
                 ([(58, 40), (56.6, 33), (52.6, 28.4)], 1.6, 1),
                 ([(59.6, 43), (61.6, 34), (60.6, 25), (61.4, 16)], 2.2, 1), ([(61.6, 33), (66, 27)], 1.6, 1)]),
             dict(ramp='ga_macon_bloom', low=43, seed=14, z=1.0, lift=.5,
-                 more=[(6.4, 34, 2, 0), (8.6, 34, 2, .5), (10.4, 37, 1.7, .5)], wood=[
+                 more=[(6.4, 34, 2, 0), (8.6, 34, 2, .5), (10.4, 37, 1.7, .5), (9.8, 39.2, 1.9, .5)], wood=[
                 ([(7, 54), (7.4, 49), (7.6, 44), (10, 39), (15, 34.6), (21, 31.6)], 4.2, 1),
                 ([(13, 36), (16, 32), (20, 28.6)], 1.4, 1), ([(7.6, 44), (4.4, 35), (3, 25), (5, 12)], 2.8, 1),
                 ([(3, 26), (-2, 18)], 1.8, 1),
@@ -365,19 +365,22 @@ def crown(im, tree, wind, near):
 
 # ---- the footbridge
 
+# where the deck steps, in columns from its left end, and how far it then stands above that end: it rises evenly to a
+# long middle and falls again, a pixel at a time, each step between two pickets
+RISE = [(0, 0), (5, 1), (11, 2), (23, 1)]
+
+
 def deck(B, x):
-    """The row of the deck's edge at column x: nearly level, a little higher in the middle."""
-    (ax, ay), (bx, by) = B['a'], B['b']
-    t = min(max((x - ax) / (bx - ax), 0), 1)
-    return int(round(ay + (by - ay) * t - B['camber'] * 4 * t * (1 - t)))
+    """The row of the deck's edge at column x."""
+    return B['foot'] - [up for start, up in RISE if start <= max(x - B['x'][0], 0)][-1]
 
 
 def bridge(im, B):
     """A low park footbridge at a slight slant: the sandy path runs straight on over its planks, between a slim beam
-    in shade and a plain red rail on close, darker pickets. The creek and the lawn show through the rail and daylight lies under
-    the deck: a solid side, wide framed gaps or a dark inside read as a red tram or as lettering. Nothing crosses a
-    picket, so no gap makes a cross."""
-    x0, x1 = B['a'][0], B['b'][0]
+    in shade and one unbroken red rail on close, darker pickets, all of one height. The creek and the lawn show through
+    the rail and daylight lies under the deck: a solid side, wide framed gaps or a dark inside read as a red tram or as
+    lettering. Nothing crosses a picket, so no gap makes a cross."""
+    x0, x1 = B['x']
     for x in range(x0 - 1, x1 + 2):
         y = deck(B, x)
         dot(im, x, y - 2, ramp('ga_clay', 8.6))
@@ -389,14 +392,18 @@ def bridge(im, B):
             for j in range(1, B['rail']):
                 dot(im, x, y - j, ramp('ga_macon_red', 3.6))
         dot(im, x, y - B['rail'], ramp('ga_macon_red', 6.4))
-    for x in (x0, x1):                                          # the end posts stand a little proud of the rail
-        for j in range(B['rail'] + 2):
-            dot(im, x, deck(B, x) - j, ramp('ga_macon_red', 5.2 if 0 < j <= B['rail'] else 2.4 if j == 0 else 7.6))
+    for (start, up), (_, was) in zip(RISE[1:], RISE):           # softer red beside each step: the rail stays one line
+        high, low = B['foot'] - max(up, was) - B['rail'], B['foot'] - min(up, was) - B['rail']
+        side = 1 if up > was else -1                            # toward the higher length
+        edge = x0 + start - (0 if side > 0 else 1)              # the first column of the higher length
+        for n, a in ((0, .85), (1, .45)):
+            dot(im, edge + side * n, low, ramp('ga_macon_red', 5.0), a)
+            dot(im, edge - side * (n + 1), high, ramp('ga_macon_red', 5.0), a)
 
 
 def under(im, B, wet):
     """The bridge's thin shade on the creek and, below open water, its reflection in broken red bars."""
-    x0, x1 = B['a'][0], B['b'][0]
+    x0, x1 = B['x']
     for x in range(x0, x1 + 1):
         y = deck(B, x) + 1
         if wet[y, x]:
@@ -553,35 +560,33 @@ def petals(im, P, art, p):
         dot(im, int(round(x)), int(round(y)), ramp('ga_macon_bloom', 9.6))
 
 
-def small(on, least):
-    """The pixels of on that hang together in groups of fewer than least."""
-    out, seen = np.zeros((N, N), bool), np.zeros((N, N), bool)
-    for y, x in np.argwhere(on):
-        if seen[y, x]:
-            continue
-        group, i = [(y, x)], 0
-        seen[y, x] = True
-        while i < len(group):
-            a, b = group[i]
-            i += 1
-            for c in range(max(0, a - 1), min(N, a + 2)):
-                for d in range(max(0, b - 1), min(N, b + 2)):
-                    if on[c, d] and not seen[c, d]:
-                        seen[c, d] = True
-                        group.append((c, d))
-        if len(group) < least:
-            for a, b in group:
-                out[a, b] = True
-    return out
+def loose(on, foot):
+    """The pixels of on that do not hang together with the trunk's foot (x, y)."""
+    x, y = int(round(foot[0])), int(round(foot[1]))
+    joined = np.zeros((N, N), bool)
+    joined[y - 2:y + 1, x - 2:x + 3] = on[y - 2:y + 1, x - 2:x + 3]
+    while True:
+        wide = np.pad(joined, 1)
+        wide = sum(np.roll(np.roll(wide, i, 0), j, 1) for i in (-1, 0, 1) for j in (-1, 0, 1))[1:-1, 1:-1] > 0
+        if (wide & on == joined).all():
+            return on & ~joined
+        joined = wide & on
 
 
 def bark(tree):
-    """A tree's wood as (picture, mask). Where less than five dark pixels show together through the blossom they take
-    the blossom's shade instead: a lone dark dot in a crown reads as a fault, and one that comes and goes as a blink."""
+    """The wood that shows, as (picture, mask): the trunk and every bough joined to it, with the crown at rest. A dark
+    piece alone in a crown reads as a bird or a hole, so the blossom covers it."""
     im, on = layer(lambda f: wood(f, tree))
-    over = layer(lambda f: crown(f, tree, lambda x, y: 0.0, True))[1]
-    im[on & (small(on & ~over, 5) | over)] = arr(ramp(tree['ramp'], 4.0))
-    return im, on
+    on &= ~layer(lambda f: crown(f, tree, lambda x, y: 0.0, True))[1]
+    return im, on & ~loose(on, tree['wood'][0][0][0])
+
+
+def cherry(im, tree, wind):
+    """One tree: the clusters, a soft shade where boughs run hidden among them, and the bark, which never stirs."""
+    crown(im, tree, wind, False)
+    im[tree['_hidden']] = arr(ramp(tree['ramp'], 4.0))
+    crown(im, tree, wind, True)
+    im[tree['_bark'][1]] = tree['_bark'][0][tree['_bark'][1]]
 
 
 _STILL = {}
@@ -611,7 +616,7 @@ def still(art):
                     dot(im, x, y, ramp('ga_macon_bloom', 4.0 + 4 * rnd.rand()), .9)
         for t in P['trees']:
             t['_sprays'] = sprays(t)
-            t['_bark'] = bark(t)
+            t['_bark'], t['_hidden'] = bark(t), layer(lambda f: wood(f, t))[1]
         _STILL[art] = dict(ground=im, wet=wet)
     return _STILL[art]
 
@@ -619,19 +624,14 @@ def still(art):
 def frame_at(p, art):
     P, L = PLAN[art], still(art)
     im, wind = L['ground'].copy(), breath(p, art)
-
-    def cherry(t):
-        crown(im, t, wind, False)
-        im[t['_bark'][1]] = t['_bark'][0][t['_bark'][1]]
-        crown(im, t, wind, True)
     for t in P['trees'][:3]:
-        cherry(t)
+        cherry(im, t, wind)
     petals(im, P, art, p)
     bridge(im, P['bridge'])
     duck(im, L['wet'], DRAKE, P['drake'], p, 3, 11, 4)
     duck(im, L['wet'], HEN, P['hen'], p, 5, 8, 6)
     for t in P['trees'][3:]:
-        cherry(t)
+        cherry(im, t, wind)
     return im
 
 
