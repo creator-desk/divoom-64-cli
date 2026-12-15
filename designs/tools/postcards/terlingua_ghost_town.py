@@ -122,6 +122,16 @@ WALLS = [
     dict(a=(-3.2, 4.7), b=(-0.85, 4.4), thick=0.45, seed=12, tone=-0.3, rough=1.1, stone=(0.3, 0.17),
          top=[(0, 1.0), (0.75, 1.1), (1.15, 0.92), (1.5, 1.04), (1.85, 0.84), (2.1, 0.5), (2.25, 0.2)], holes=[]),
 ]
+# The face shows the big ruin smaller, so there it is plainer: square ends, level breaks, a square doorway and faint
+# courses, with the lamplit end one clean plane.
+FACE_RUIN = dict(a=(-4.2, 7.55), b=(-1.3, 9.3), thick=0.5, seed=3, tone=0.2, rough=0.0, ragged=0.0, course=0.42,
+                 top=[(0, 4.1), (0.62, 3.6), (1.95, 3.15), (2.5, 2.6), (2.95, 1.95)], holes=[(0.92, 1.86, 0.0, 2.95)])
+
+
+def ruins(art):
+    return WALLS if art else [FACE_RUIN] + WALLS[1:]
+
+
 HOUSE = dict(a=(0.95, 11.3), b=(3.65, 9.35), deep=3.2, high=2.5, window=(0.95, 1.85, 0.95, 1.85),
              door=(2.4, 3.0, 0.0, 1.8))
 # fallen stones at the walls' feet: (x, z, radius)
@@ -138,18 +148,17 @@ def frame_of(a, b):
     return a, d, ln, np.array([d[1], -d[0]]) if d[0] * a[1] - d[1] * a[0] > 0 else np.array([-d[1], d[0]])
 
 
-def inside(i, x, y, z):
-    """Whether points lie in wall i, with their metres along it, and across it from its front."""
-    w = WALLS[i]
+def inside(w, x, y, z):
+    """Whether points lie in wall w, with their metres along it, and across it from its front."""
     a, d, ln, out = frame_of(w['a'], w['b'])
     u = (x - a[0]) * d[0] + (z - a[1]) * d[1]
     v = -((x - a[0]) * out[0] + (z - a[1]) * out[1])
-    rag = 0.10 * (vn(u * 9, y * 0, 1.6, w['seed']) - 0.5)
+    rag = 0.10 * w.get('ragged', 1.0) * (vn(u * 9, y * 0, 1.6, w['seed']) - 0.5)
     starts, highs = [t[0] for t in w['top']], np.array([t[1] for t in w['top']])
     top = highs[np.clip(np.searchsorted(starts, u, side='right') - 1, 0, len(highs) - 1)] + rag
     on = (u >= 0) & (u <= ln) & (v >= 0) & (v <= w['thick']) & (y <= top) & (y >= 0)
     for u0, u1, y0, y1 in w['holes']:
-        e = 0.16 * (vn(y * 5, 0 * y, 1.3, w['seed'] + 4) - 0.5)
+        e = 0.16 * w.get('ragged', 1.0) * (vn(y * 5, 0 * y, 1.3, w['seed'] + 4) - 0.5)
         on &= ~((u > u0 + e) & (u < u1 + e * 0.7) & (y > y0) & (y < y1))
     return on, u, v, top
 
@@ -171,11 +180,11 @@ def stones(x, y, z):
     return on
 
 
-def solid(x, y, z):
+def solid(art, x, y, z):
     """0 for air, 1.. for a wall, then the house's walls, its roof and the fallen stones."""
     kind = np.zeros(np.shape(x), int)
-    for i in range(len(WALLS)):
-        kind[inside(i, x, y, z)[0]] = i + 1
+    for i, w in enumerate(ruins(art)):
+        kind[inside(w, x, y, z)[0]] = i + 1
     walls, roof, _, _ = house(x, y, z)
     n = len(WALLS)
     kind[walls], kind[roof] = n + 1, n + 2
@@ -207,7 +216,7 @@ def look(art):
         down = live & (y <= 0)
         kind[down], depth[down] = 0, z
         live &= ~down
-        k = solid(x, y, z * np.ones((N, N)))
+        k = solid(art, x, y, z * np.ones((N, N)))
         hit = live & (k > 0)
         kind[hit], depth[hit] = k[hit], z
         live &= ~hit
@@ -218,7 +227,7 @@ def look(art):
     return _LOOK[art]
 
 
-def lamp_light(P, normal, kind):
+def lamp_light(art, P, normal):
     """How much lamplight falls on each point, 0..1, with the walls' own shadows."""
     L, out = lamp_at()
     to = L - P
@@ -230,7 +239,7 @@ def lamp_light(P, normal, kind):
     start = P + normal * 0.09
     for t in np.linspace(0.02, 0.97, 70):
         q = start + (L - start) * t
-        dark |= solid(q[..., 0], q[..., 1], q[..., 2]) > 0
+        dark |= solid(art, q[..., 0], q[..., 1], q[..., 2]) > 0
     return np.where(dark, 0, amount)
 
 
@@ -258,11 +267,10 @@ def paint_place(art):
     pebbles = np.select([_hash(XX // 2, YY, 41) > 0.93, _hash((XX + 1) // 2, YY, 43) > 0.93], [0.9, -0.9], 0.0)
     drifts = (0.4 + 1.5 * near) * (vn(x * 1.1, z * 0.55, 0.9, 31) - 0.5)
     base[g] = (2.3 + 0.7 * near + drifts + pebbles * ease(near * 1.6 - 0.6))[g]
-    for i in range(n):
-        w = WALLS[i]
+    for i, w in enumerate(ruins(art)):
         a, d, ln, out = frame_of(w['a'], w['b'])
         on = kind == i + 1
-        _, u, v, top = inside(i, x, y, z)
+        _, u, v, top = inside(w, x, y, z)
         flat = on & (y > top - 0.07)
         side = on & ~flat & (v > 0.05)
         name[on] = ADOBE
@@ -272,6 +280,9 @@ def paint_place(art):
         plaster = ease((vn(u * 1.3, y * 1.3, 1.2, w['seed'] + 9) - 0.62) / 0.06) * (w['a'][1] > 5)
         tone = masonry(u, y, w['seed'], *w.get('stone', (0.36, 0.25)))
         rough = np.select([tone > 0.72, tone < 0.3], [0.9, -0.9], 0.0) * w['rough']
+        if 'course' in w:
+            plaster = 0 * u
+            rough = np.where((np.mod(y, w['course']) < 0.15) & (u < w['holes'][0][1]), -0.5, 0.0)
         s = 2.9 + w['tone'] + 0.5 * np.clip(y / 3, 0, 1) + rough * (1 - plaster) + 0.5 * plaster
         s = np.where(side, 1.4, s)
         s = np.where(flat, 4.7 + 0.6 * w['tone'], s)
@@ -282,14 +293,14 @@ def paint_place(art):
     side = on & (v > 0.05)
     name[on], normal[on], normal[side] = ADOBE, (out[0], 0, out[1]), (d[0], 0, d[1])
     base[on] = (3.5 + 1.5 * (vn(u * 2, y * 2.4, 1.0, 17) - 0.5))[on]
-    base[side] -= 1.9
+    base[side] -= 0.8
     on = kind == n + 2
     name[on], normal[on] = 'tx_limestone', (0, 0.25, 0)
     base[on] = np.where(v > -0.35, 3.2, 1.0)[on]
     on = kind == n + 3
     name[on], normal[on] = ADOBE, (0.2, 0.9, -0.4)
     base[on] = (3.0 + 1.6 * (y > 0.12) - 0.5)[on]
-    lit = lamp_light(P, normal, kind) * (kind >= 0)
+    lit = lamp_light(art, P, normal) * (kind >= 0)
     return dict(kind=kind, depth=depth, P=P, base=base, lit=lit, name=name, u=u, v=v)
 
 
@@ -356,22 +367,24 @@ CREOSOTE = {'a': ['..d...d.', 'c..c.d.c', '.cb.cb.d', '.abcb.b.', '..abab..', '.
 LEAF = {'a': 0.8, 'b': 2.2, 'c': 3.6, 'd': 5.0}
 PLANTS = {True: [('a', 42, 62), ('b', 22, 58), ('b', 59, 59)],
           False: [('b', 44, 63), ('b', 22, 62)]}
-# ocotillo: long bare wands from one root, (reach across, height, bow), some with a red tip left over from spring
-WANDS = [(-9, 16, -2.6, 4.6), (2, 17, .4, 3.0), (-5.6, 22, -1.8, 3.6), (7, 18, 1.5, 3.2), (-2.4, 25, -.8, 5.0),
-         (4.4, 23, 1.2, 4.0)]
-OCOTILLO = {True: (60, 47, 0.95), False: (60, 54, 0.9)}
+# ocotillo: long thin wands from one root, placed by hand as (rows up, columns across). Each is one pixel to a row and
+# clear of its neighbours from the fourth row up, so that the wall and the sky show between them.
+WANDS = [[(0, 0), (4, -4), (8, -6), (13, -8)], [(0, 0), (4, -2), (9, -3.4), (15, -4), (20, -6)],
+         [(0, 0), (8, -1), (17, -1), (24, -2)], [(0, 0), (4, 2), (14, 2), (21, 1.6)],
+         [(0, 0), (4, 4), (8, 4.6), (16, 5), (23, 7)], [(0, 0), (3, 4), (4, 6), (10, 7)]]
+OCOTILLO = {True: (56, 47), False: (56, 54)}
 
 
 def ocotillo(im, art):
-    x0, y0, z = OCOTILLO[art]
-    for reach, high, bow, tone in WANDS:
-        n = int(high * z * 2)
-        for j in range(n + 1):
-            t = j / n
-            x = x0 + reach * z * t ** 1.1 + bow * z * math.sin(math.pi * t)
-            y = y0 - high * z * t
-            if 0 <= round(x) < N:
-                im[int(round(y)), int(round(x))] = arr(ramp('tx_oak', tone) if t < 0.94 else ramp('tx_canyon', 5.5))
+    x0, y0 = OCOTILLO[art]
+    for i, wand in enumerate(WANDS):
+        high = wand[-1][0]
+        for up in range(high + 1):
+            x = x0 + int(math.floor(np.interp(up, *zip(*wand)) + 0.5))
+            if x < N:
+                leaf = (up + 3 * i) % 6 == 3 and up > 5
+                im[y0 - up, x] = arr(ramp('tx_canyon', 5.4) if up >= high - 1 and i != 3
+                                     else ramp('tx_oak', 6.4 if leaf else 5.0))
 
 
 def plants(im, art, near=None):
@@ -392,30 +405,32 @@ def plants(im, art, near=None):
 
 # ---- the fox
 
-FOX = {'g': '#5E5872', 'G': '#3C3654', 'k': '#120F26', 'o': '#8C4440', 'w': '#F4E4D4', 'l': '#2A1F3C'}
+# four flat tones: slate back, rufous flank and legs, white cheek and chest, and dark for the nose and the line along the
+# tail. 'm' is the slate's lit edge, toward the lamp.
+FOX = {'s': '#45426A', 'r': '#96422E', 'w': '#FFF0DC', 'k': '#15112C', 'm': '#8C84AA'}
 POSES = {
-    'a': ['.o.o.........',
-          '.ogg.........',
-          'kwgoGGkk.....',
-          '..wogGGGkkk..',
-          '...oggGGgGGk.',
-          '...l.l..l....',
-          '..l...l..l...'],
-    'b': ['.o.o.........',
-          '.ogg.........',
-          'kwgoGGkk.....',
-          '..wogGGGkkk..',
-          '...oggGGgGkk.',
-          '....ll.l..k..',
-          '....l..ll....'],
-    'stop': ['..o.o.......',
-             '..ogg.......',
-             '.kwgg.......',
-             '...woGkk....',
-             '...wogGGkk..',
-             '...oggGGggkk',
-             '...ll..ll.Gk',
-             '...l....l..k'],
+    'a': ['.s.s........',
+          '.sss........',
+          'kwssmmmm....',
+          '.wwssssskkk.',
+          '..wrrrrrsskk',
+          '..rr..rrssss',
+          '.r..r..r....'],
+    'b': ['.s.s........',
+          '.sss........',
+          'kwssmmmm....',
+          '.wwssssskkk.',
+          '..wrrrrrsskk',
+          '...rr.rrssss',
+          '...r...r....'],
+    'stop': ['.s.s........',
+             '.sss........',
+             'kwss........',
+             '.wwsmmmm....',
+             '..wssssskk..',
+             '..wrrrrrsskk',
+             '...rr.rrssss',
+             '...r...r.ss.'],
 }
 FEET = {True: 52, False: 58}          # the row its feet walk on
 STOP = {True: 26, False: 26}          # the column of its nose while it stands
@@ -460,11 +475,7 @@ def fox(im, art, p):
                 continue
             if place['kind'][y, x] > 0 and place['depth'][y, x] < FOX_Z:
                 continue
-            c = arr(FOX[ch])
-            warm = min(1.0, 5 * float(place['lit'][foot, min(63, max(0, x))]))
-            if ch in 'gGo' and (j == 0 or rows[j - 1][i] == '.'):
-                c = c + (arr('#FFC488') - c) * 0.5 * warm         # the lamp is behind it: a warm rim along its back
-            im[y, x] = c
+            im[y, x] = arr(FOX[ch])
 
 
 _STILL = {}
@@ -507,7 +518,8 @@ def frame_at(p, art):
     step = place['base'] + LAMP * (1 + 0.10 * glow) * place['lit']
     for nm in (GRAVEL, ADOBE, 'tx_limestone'):
         on = place['name'] == nm
-        im[on] = colours(nm, whole(np.clip(step, 0, 9.4)))[on]
+        fine = np.where((place['kind'] == 1) & (not art), whole(step, 2), whole(step))     # faint courses on the face
+        im[on] = colours(nm, np.clip(fine, 0, 9.4))[on]
     window(im, art, place, glow)
     plants(im, art, False)
     fox(im, art, p)
