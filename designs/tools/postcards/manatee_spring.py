@@ -5,17 +5,18 @@ it. Under a clear morning-blue sky a low far bank of bald cypress and cabbage pa
 crowns lit from the left, a pale line of sand at its foot and its greens mirrored softly in the far water. The water
 is crystal clear: pale aqua over white sand in the shallows, turquoise in the run, deepening to sapphire in the boil,
 the round blue hollow where the spring wells up out of a limestone lip. Over the sand floor the sun's light ripples
-in a soft bright net (caustics). Four grey-brown manatees rest and drift at different depths, seen side-on from a
-little above: a broad rounded back, a small low head with a blunt muzzle, a flipper hanging under the chest (the
-far one hidden by the body: two hanging nubs read as legs) and a flat round paddle tail held level. Each casts a
-soft shadow on the sand below it, farther from it the higher it floats: one by the boil, deep and blue; one resting
-in the run; a mother and her calf in the near shallows.
-Banks of eelgrass stream along the run's edges. On the left a bank of cypress and saw palmetto overhangs the water,
-its shade dappled with sun, and a fallen cypress log reaches from it out into the spring. A great blue heron stands
-on the log. No people, no signs, no lettering.
+in a soft bright net (caustics). Four warm brown-grey manatees rest and drift at different depths, seen from above
+at a slight angle: an elongated potato of a body with a darker back edge, a slight narrowing to a broad round
+paddle tail, a rounded blunt head with a pale grey-pink snout, and two short pale flippers angled forward and out.
+One lies straight, two slightly curved, the calf turning toward us. Each casts a soft shadow on the sand below it,
+farther from it the higher it floats: one by the boil, deep and blue; one resting in the run; a mother and her calf
+in the near shallows. Banks of eelgrass stream along the run's edges. On the left a bank of cypress and saw
+palmetto overhangs the water, its shade dappled with sun, and a fallen cypress log reaches from it out into the
+spring. A great blue heron stands on the log: slate body held level, long dark legs, a pale S-neck and a yellow
+dagger bill. No people, no signs, no lettering.
 
 Something alive. The manatee in the run rises slowly to breathe: it loses the water's blue and sharpens as it comes
-up, its shadow falling away behind it on the sand, until it lifts its head and its muzzle breaks the surface in one
+up, its shadow falling away behind it on the sand, until its wet snout breaks the surface in one
 flat ring of ripple; then it sinks back to where it rested. The caustic net shimmers and drifts slowly over the sand,
 the eelgrass sways, the manatee by the boil, the mother and her calf drift a pixel and back, a little group of
 mullet darts across the shallows and back, and the heron stretches its neck up and settles again.
@@ -23,8 +24,9 @@ mullet darts across the shallows and back, and the heron stretches its neck up a
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the manatees at rest, the heron settled. The mullet dart
 out (MULLET_OUT) and the manatee rises (RISE), breathes (BREATH, its ring spreading) and sinks (SINK); the mullet come
-back (MULLET_BACK) and the heron stretches (HERON). Then everything is as in frame 0. The manatees, the mullet and the
-heron are fixed hand-drawn shapes, never rotated, and nothing in them is a dark dot that could read as an eye.
+back (MULLET_BACK) and the heron stretches (HERON). Then everything is as in frame 0. Each manatee is drawn once at
+its own fixed heading and placed by whole pixels; the mullet and the heron are hand-drawn sprites. Nothing turns frame
+by frame, and nothing in them is a dark dot that could read as an eye.
 
 The Florida series' shared look, for the designs that follow. Light: bright aqua water, white sand and pink sunsets,
 a clear morning-blue or a pink-and-coral dusk sky; never grey storms. Clock and date: a warm white clock and a
@@ -94,8 +96,8 @@ pk.register_ramps({
 # ---- this picture's materials
 
 pk.register_ramps({
-    # the manatees: a warm grey-brown hide, from the shaded flank to the wet lit back
-    'fl_manatee': pk.make_ramp(['#2C2C30', '#46423F', '#5E5852', '#78706A', '#948A80', '#B0A89C', '#CEC8BC']),
+    # the manatees: a warm brown-grey hide, from the dark back line and shaded flank to the lit back and flippers
+    'fl_manatee': pk.make_ramp(['#2A221E', '#463A32', '#62544A', '#7E6E60', '#9A8A78', '#B6A794', '#D2C6B2']),
     # the great blue heron: slate-blue wings, blue-grey back, pale grey neck, white face
     'fl_heron': pk.make_ramp(['#1C2236', '#2E3A56', '#4A5874', '#6E7C94', '#98A4B6', '#C8D0DA', '#F6F6F2']),
 })
@@ -257,79 +259,108 @@ def caustic(art, p):
 
 # ---- the manatees: fixed hand-drawn shapes, mirrored for direction, never rotated, placed by whole pixels
 
-# seen side-on from a little above, facing right: the broad rounded back (L, with the light along its top H), the
-# shaded flank and belly (O, o at the edge), a flat round paddle tail held level (T, t at its edge) on a short stock
-# (s), a small low head with a blunt muzzle (m), and a flipper hanging under the chest (f). No eye.
-MANATEE_SPRITES = {
-    'adult': ['......oOOo...',
-              '...ooOLHHLOo.',
-              '.oOOLLLLLLLOo',
-              'TTsOLLLLLLLOLm',
-              'tTToOOOLLOOOLm',
-              '....ooOOOfOo..',
-              '.........f....'],
-    # the same manatee with its head lifted, its muzzle at the surface to breathe
-    'breathe': ['......oOOo..o.',
-                '...ooOLHHLOoLm',
-                '.oOOLLLLLLLOLm',
-                'TTsOLLLLLLLOo.',
-                'tTToOOOLLOOO..',
-                '....ooOOOfo...',
-                '.........f....'],
-    'small': ['......oOOOo..',
-              '...oOLHHHLOo.',
-              'TTsOLLLLLLLOm',
-              'tTtoOOLLLOOLm',
-              '....ooOOOfo..',
-              '.........f...'],
-    'calf': ['...oOOo...',
-             '.oOLHHLOo.',
-             'TsOLLLLLOm',
-             'tt.oOOfOm.',
-             '......f...'],
-}
-# each letter: (how lit, 0 shaded flank .. 1 the light on the back; coverage)
-MANATEE_LEGEND = {'t': (0.30, 0.9), 'T': (0.42, 1.0), 's': (0.38, 1.0), 'o': (0.18, 0.6), 'O': (0.28, 1.0),
-                  'L': (0.55, 1.0), 'H': (0.78, 1.0), 'm': (0.48, 1.0), 'f': (0.22, 0.9)}
+# Each manatee is drawn once, at its own fixed heading and bend, from above at a slight angle, then placed by whole
+# pixels: never turned frame by frame. An elongated potato of a body about 2.5 times as long as wide, a darker line
+# along the back, a slight narrowing to the tail stock and a broad round paddle tail with a darker rim, so it reads
+# as a separate disc; at the other end a rounded blunt head with a pale grey-pink snout patch, and two short pale
+# flipper nubs just behind the head, angled forward and out. No eye.
+
+def manatee_shape(length, half, heading, bend=0.0, squash=0.86, ss=4):
+    """(coverage, colour, nose) for one manatee: coverage 0..1 and colour (rgb) in a square tile, and the snout's
+    tile position."""
+    size = int(length + 7)
+    c0 = size / 2
+    th = math.radians(heading)
+    ca, sa = math.cos(th), math.sin(th)
+    cov = np.zeros((size, size))
+    col = np.zeros((size, size, 3))
+    L = length
+    for j in range(size):
+        for i in range(size):
+            hits = []
+            for q in range(ss):
+                for r in range(ss):
+                    px = i + (r + 0.5) / ss - c0
+                    py = (j + (q + 0.5) / ss - c0) / squash
+                    s = px * ca + py * sa + L / 2                 # along: 0 the tail's end .. L the snout
+                    t = -px * sa + py * ca                        # across
+                    t -= bend * L * ((s / L - 0.5) ** 2 - 0.25)   # a bent spine
+                    near = t * (1 if ca >= 0 else -1)             # + toward the panel's bottom: the shaded flank
+                    kind = None
+                    u = (s - 0.60 * L) / (0.34 * L)
+                    w = half * max(0.0, 1 - u * u) ** 0.5 if abs(u) < 1 else 0.0
+                    if 0.80 * L <= s <= L:                        # the blunt head
+                        hw = half * 0.72 * max(0.0, 1 - ((s - 0.84 * L) / (0.16 * L)) ** 4) ** 0.5
+                        w = max(w, hw) if s < 0.88 * L else hw
+                    if 0.20 * L <= s <= 0.34 * L:                 # the stock, a little narrower
+                        w = max(w, half * 0.50)
+                    if abs(t) < w:
+                        kind = 'body'
+                        if s > L - 1.7 and abs(t) < half * 0.5:
+                            kind = 'snout'
+                        elif near < -(w - 1.0) and 0.30 * L < s < 0.86 * L:
+                            kind = 'back'                         # the back's top edge, darker
+                    pd = math.hypot((s - 0.13 * L) / (0.12 * L + 0.8), t / (half * 0.98))
+                    if kind is None and pd < 1:
+                        kind = 'rim' if pd > 0.7 and s < 0.13 * L else 'paddle'
+                    for side in (-1, 1):                          # flipper nubs, forward and out
+                        fs, ft = s - 0.72 * L, t - side * half * 1.0
+                        fu = fs * 0.75 + side * ft * 0.66
+                        fv = -fs * 0.66 + side * ft * 0.75
+                        if kind is None and math.hypot(fu / 1.5, fv / 0.75) < 1:
+                            kind = 'flipper'
+                    if kind:
+                        lit = min(1.0, max(0.0, 0.62 - 0.42 * near / half - 0.2 * (t / half) ** 2))
+                        hits.append((kind, lit))
+            if not hits:
+                continue
+            cov[j, i] = len(hits) / ss / ss
+            kinds = [k for k, _ in hits]
+            kind = max(set(kinds), key=kinds.count)
+            lit = sum(lv for _, lv in hits) / len(hits)
+            step = {'body': 2.6 + 3.0 * lit, 'back': 1.6, 'paddle': 4.0 + 1.2 * lit, 'rim': 2.4,
+                    'flipper': 6.4, 'snout': 5.6}[kind]
+            c = ramp('fl_manatee', step)
+            if kind == 'snout':
+                c = mix(c, '#D8AEA6', 0.55)
+            col[j, i] = arr(c)
+    cov = np.clip((cov - 0.12) / 0.5, 0, 1)
+    # the snout: the tile position of the head's tip
+    sx = c0 + ca * (L / 2 - 0.6)
+    sy = c0 + sa * (L / 2 - 0.6) * squash
+    return cov, col, (sx, sy)
 
 
-def manatee_grid(m, sprite=None):
-    """A manatee's sprite as (coverage, lit) arrays, mirrored when it faces left."""
-    rows = MANATEE_SPRITES[sprite or m[1]]
-    w = max(len(r) for r in rows)
-    a = np.zeros((len(rows), w))
-    sh = np.zeros((len(rows), w))
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            if ch in MANATEE_LEGEND:
-                sh[j, i], a[j, i] = MANATEE_LEGEND[ch]
-    if m[2] < 0:
-        a, sh = a[:, ::-1], sh[:, ::-1]
-    return a, sh
-
-
-# (name, sprite, facing, rest centre (x, y) by version, depth at rest, the hide's tone)
+# (name, (length, half-width, heading in degrees, bend), rest centre (x, y) by version, depth at rest)
 MANATEES = [
-    ('boil', 'small', -1, {True: (43, 31), False: (42, 38)}, 0.58, 0.0),
-    ('riser', 'adult', 1, {True: (32, 40), False: (31, 45)}, 0.36, 0.3),
-    ('mother', 'adult', -1, {True: (47, 51), False: (48, 53)}, 0.24, 0.6),
-    ('calf', 'calf', -1, {True: (37, 55), False: (37, 58)}, 0.20, 1.0),
+    ('boil', (13.0, 3.1, 192, 0.0), {True: (42, 31), False: (41, 38)}, 0.58),             # straight, by the boil
+    ('riser', (14.0, 3.3, -10, 0.12), {True: (31, 40), False: (31, 45)}, 0.36),           # slightly curved
+    ('mother', (15.0, 3.5, 168, -0.10), {True: (47, 51), False: (48, 53)}, 0.24),         # slightly curved
+    ('calf', (11.0, 2.6, 156, 0.16), {True: (31, 58), False: (31, 59)}, 0.20),            # turning toward us
 ]
 _SHAPES = {}
 
 
 def shape(m, sprite=None):
-    key = (m[0], sprite or m[1])
+    """A manatee's (coverage, colour, snout) tile; 'breathe' wets its snout pale."""
+    key = (m[0], sprite)
     if key not in _SHAPES:
-        _SHAPES[key] = manatee_grid(m, sprite)
+        cov, col, nose = manatee_shape(*m[1])
+        if sprite == 'breathe':
+            col = col.copy()
+            nx, ny = int(nose[0]), int(nose[1])
+            for dy in (-1, 0):
+                for dx in (-1, 0, 1):
+                    if cov[ny + dy, nx + dx] > 0.3:
+                        col[ny + dy, nx + dx] = 0.5 * col[ny + dy, nx + dx] + 0.5 * arr('#F0E2DA')
+        _SHAPES[key] = (cov, col, nose)
     return _SHAPES[key]
 
 
-def manatee_colour(lit, tone, d):
-    """A manatee pixel's colour at depth d: the grey-brown hide, lit on the back, bluer and dimmer the deeper."""
-    c = ramp('fl_manatee', 1.4 + 3.8 * lit + 0.4 * tone)
+def manatee_colour(c, d):
+    """A manatee pixel's colour at depth d: the warm hide, a little bluer and dimmer the deeper it lies."""
     wc, _ = water(d)
-    return mix(c, wc, min(0.62, 0.06 + 0.85 * d))
+    return mix(hexc(c), wc, min(0.5, 0.04 + 0.7 * d))
 
 
 # ---- the story, by pose (32 a loop)
@@ -342,9 +373,9 @@ HERON = (25, 29)                                    # the heron stretches its ne
 def manatee_state(m, art, p):
     """(x, y, depth, sprite) of a manatee at pose p: x, y the centre of its sprite."""
     name = m[0]
-    x, y = m[3][art]
-    d = m[4]
-    sprite = m[1]
+    x, y = m[2][art]
+    d = m[3]
+    sprite = None
     if name == 'riser':
         t = 0.0
         if RISE[0] <= p < RISE[1]:
@@ -624,32 +655,35 @@ def canopy(im, art):
 # ---- the log and the heron
 
 HERON_SPRITES = {
-    # standing on the log, facing right over the water: a dark plume behind a white face, a long yellow bill
-    # forward, a slim S-neck with water between it and the back, the slate body with the wing's dark edge drooping
-    # back, two long legs. No eye pixel.
-    'stand': ['..KWW...',
-              '...WWyY.',
-              '...n....',
-              '..n.....',
-              '..nB....',
-              '.BBBB...',
-              'GGGB....',
-              '..l.l...',
-              '..l.l...'],
-    # the neck stretched up and forward, the head a pixel higher and further out
-    'stretch': ['...KWW..',
-                '....WWyY',
-                '....n...',
-                '...n....',
-                '...n....',
-                '..nB....',
-                '.BBBB...',
-                'GGGB....',
-                '..l.l...',
-                '..l.l...'],
+    # standing on the log, facing right over the water: the slate body held level with the dark wing and tail behind,
+    # a long pale S-neck rising from its front with water between neck and back, a small head with a dark stripe
+    # running back into the plume, a long yellow-orange dagger bill, and long thin dark legs with a gap between.
+    # No eye pixel, and no big white head.
+    'stand': ['...KKw...',
+              '.....wYYY',
+              '.....n...',
+              '....n....',
+              '....n....',
+              'GGBBBn...',
+              '.GBBB....',
+              '...l.l...',
+              '...l.l...',
+              '...l.l...'],
+    # the neck stretched up and forward, the head a row higher and a pixel further out
+    'stretch': ['....KKw...',
+                '......wYYY',
+                '......n...',
+                '.....n....',
+                '....n.....',
+                '....n.....',
+                'GGBBBn....',
+                '.GBBB.....',
+                '...l.l....',
+                '...l.l....',
+                '...l.l....'],
 }
-HERON_LEGEND = {'K': ('fl_heron', 0.6), 'W': ('fl_heron', 10.0), 'n': ('fl_heron', 5.0), 'B': ('fl_heron', 3.6),
-                'G': ('fl_heron', 1.6), 'l': ('fl_heron', 1.0), 'Y': '#F0CC6A', 'y': '#D0A450'}
+HERON_LEGEND = {'K': ('fl_heron', 0.4), 'w': ('fl_heron', 9.0), 'n': ('fl_heron', 8.2), 'B': ('fl_heron', 3.8),
+                'G': ('fl_heron', 2.0), 'l': ('fl_heron', 0.6), 'Y': '#F0B040'}
 
 
 def log_line(art):
@@ -722,7 +756,7 @@ MULLET_PATH = [0, 4, 8, 11]                       # the lead's darts, in pixels 
 
 def mullet_spot(art, p):
     """The group's lead at pose p: resting in the near shallows, darting right in three bursts, and back."""
-    hx, hy = (10, 60) if art else (10, 61)
+    hx, hy = (7, 51) if art else (8, 55)
     a, b = MULLET_OUT
     c, d = MULLET_BACK
     k = 0
@@ -800,7 +834,7 @@ def frame_at(p, art):
     shadow = np.zeros((N, N))
     states = [(m, manatee_state(m, art, p)) for m in MANATEES]
     for m, (x, y, d, spr) in states:
-        a, _ = shape(m, spr)
+        a = shape(m, spr)[0]
         gap = 8.0 * max(0.0, 0.40 - d) + 2.0
         ox, oy = int(round(x + 0.5 * gap)), int(round(y + 0.9 * gap))
         h, w = a.shape
@@ -829,12 +863,12 @@ def frame_at(p, art):
     draw_mullet(im, art, p)
     # the manatees, deepest first
     for m, (x, y, d, spr) in sorted(states, key=lambda t: -t[1][2]):
-        a, sh = shape(m, spr)
+        a, col, _ = shape(m, spr)
         h, w = a.shape
         for j in range(h):
             for i in range(w):
                 if a[j, i] > 0:
-                    put(im, x - w // 2 + i, y - h // 2 + j, manatee_colour(sh[j, i], m[5], d), a[j, i])
+                    put(im, x - w // 2 + i, y - h // 2 + j, manatee_colour(col[j, i], d), a[j, i])
         if m[0] == 'riser' and BREATH[0] <= p < BREATH[1]:
             ring(im, x, y, m, spr, p - BREATH[0])
     # the far water's reflection, then the front: the left bank, the log, the canopy, and the heron
@@ -848,19 +882,17 @@ def ring(im, x, y, m, spr, q):
     """The breath: the muzzle breaks the surface, wet and pale, and one wide flat ring of ripple spreads from it, a
     little over a pixel a pose, fading. A single pale crest, no dark trough: two small rings or a dark middle read
     as glasses or an eye."""
-    a, _ = shape(m, spr)
+    a, _, nose = shape(m, spr)
     h, w = a.shape
     x0, y0 = x - w // 2, y - h // 2
-    nx = x0 + (w - 1 if m[2] > 0 else 0) + 0.5
-    ny = y0 + 1.0
+    nx, ny = x0 + nose[0], y0 + nose[1]
+    fwd = 1 if math.cos(math.radians(m[1][2])) >= 0 else -1
 
     def body(xx, yy):
         return a[yy - y0, xx - x0] if 0 <= yy - y0 < h and 0 <= xx - x0 < w else 0.0
-    put(im, int(nx), int(ny), ramp('fl_manatee', 8.4), 1.0)
-    put(im, int(nx) - m[2], int(ny), ramp('fl_manatee', 7.0), 0.9)
     if q == 0:                       # the first breath: only a soft pale swell round the muzzle
         for dx, dy, a in ((-1, 0, 0.35), (1, 0, 0.5), (0, -1, 0.3), (0, 1, 0.3), (2, 0, 0.25)):
-            put(im, int(nx) + dx * m[2], int(ny) + dy, '#F6FFFD', a)
+            put(im, int(nx) + dx * fwd, int(ny) + dy, '#F6FFFD', a)
         return
     r = 3.2 + 1.3 * q
     fade = 1 - (q - 1) / 4.5
