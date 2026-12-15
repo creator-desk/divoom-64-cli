@@ -235,6 +235,11 @@
    "id": "virginia",
    "title": "Virginia",
    "about": "Virginia in April: bluebells and redbuds, the misty Blue Ridge, rocky rivers and the Chesapeake from dawn to lamplight."
+  },
+  {
+   "id": "tennessee",
+   "title": "Tennessee",
+   "about": "Tennessee in April: Smoky Mountain flowers and creeks, a cave lake, old cypress stumps, neon streets and the Mississippi."
   }
  ],
  "designs": [
@@ -11753,6 +11758,328 @@
     "title": "Cape Henry",
     "description": "The old stone lighthouse and the tall black and white one stand over the dunes at Cape Henry as gulls hang on the wind and container ships cross the horizon.",
     "gif": "gallery/cape-henry-lighthouse-art.gif"
+   }
+  },
+  {
+   "template": "memphis-bridge",
+   "title": "Memphis at Dusk",
+   "description": "Warm lamps follow the two great arches of the bridge at Memphis over the Mississippi at dusk, as a towboat pushes its barges beneath.",
+   "tags": [
+    "tennessee",
+    "memphis",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "creative",
+   "face_gif": "gallery/memphis-bridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "memphis-bridge-art",
+    "title": "Memphis at Dusk",
+    "description": "Warm lamps follow the two great arches of the bridge at Memphis over the Mississippi at dusk, as a towboat pushes its barges beneath.",
+    "gif": "gallery/memphis-bridge-art.gif"
+   }
+  },
+  {
+   "template": "fall-creek-falls",
+   "title": "Fall Creek Falls",
+   "description": "Fall Creek Falls drops in one long white ribbon into a round plunge pool, with rhododendrons on the rim and a rainbow in the spray.",
+   "tags": [
+    "tennessee",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/fall-creek-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "fall-creek-falls-art",
+    "title": "Fall Creek Falls",
+    "description": "Fall Creek Falls drops in one long white ribbon into a round plunge pool, with rhododendrons on the rim and a rainbow in the spray.",
+    "gif": "gallery/fall-creek-falls-art.gif"
+   }
+  },
+  {
+   "template": "quilt-porch",
+   "title": "Quilts on the Line",
+   "description": "Bright patchwork quilts lift in the wind on a line beside a mountain cabin, a dogwood in bloom and a hen strolling under.",
+   "tags": [
+    "tennessee",
+    "quilts",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/quilt-porch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "quilt-porch-art",
+    "title": "Quilts on the Line",
+    "description": "Bright patchwork quilts lift in the wind on a line beside a mountain cabin, a dogwood in bloom and a hen strolling under.",
+    "gif": "gallery/quilt-porch-art.gif"
+   }
+  },
+  {
+   "template": "hot-chicken",
+   "title": "Hot Chicken",
+   "description": "Fiery red hot chicken steams on white bread with pickles, and a tall glass of sweet tea sweats beside the plate.",
+   "tags": [
+    "tennessee",
+    "hotchicken",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "creative",
+   "face_gif": "gallery/hot-chicken.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "hot-chicken-art",
+    "title": "Hot Chicken",
+    "description": "Fiery red hot chicken steams on white bread with pickles, and a tall glass of sweet tea sweats beside the plate.",
+    "gif": "gallery/hot-chicken-art.gif"
+   }
+  },
+  {
+   "template": "chattanooga-incline",
+   "title": "The Incline",
+   "description": "A small railway car climbs the steep track up Lookout Mountain, with Chattanooga and the river's bend far below.",
+   "tags": [
+    "tennessee",
+    "railway",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/chattanooga-incline.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "chattanooga-incline-art",
+    "title": "The Incline",
+    "description": "A small railway car climbs the steep track up Lookout Mountain, with Chattanooga and the river's bend far below.",
+    "gif": "gallery/chattanooga-incline-art.gif"
+   }
+  },
+  {
+   "template": "walking-horses",
+   "title": "Walking Horse Country",
+   "description": "Mares and foals cross a rolling Tennessee pasture at golden hour, past a white fence and a red barn, with swallows low over the grass.",
+   "tags": [
+    "tennessee",
+    "horses",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/walking-horses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "walking-horses-art",
+    "title": "Walking Horse Country",
+    "description": "Mares and foals cross a rolling Tennessee pasture at golden hour, past a white fence and a red barn, with swallows low over the grass.",
+    "gif": "gallery/walking-horses-art.gif"
+   }
+  },
+  {
+   "template": "roan-mountain-balds",
+   "title": "Roan Mountain",
+   "description": "A small tent glows beside the trail on the grassy balds of Roan Mountain at sunset, blue ridges on every side, as the last light slides along the crest.",
+   "tags": [
+    "tennessee",
+    "roanmountain",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/roan-mountain-balds.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "roan-mountain-balds-art",
+    "title": "Roan Mountain",
+    "description": "A small tent glows beside the trail on the grassy balds of Roan Mountain at sunset, blue ridges on every side, as the last light slides along the crest.",
+    "gif": "gallery/roan-mountain-balds-art.gif"
+   }
+  },
+  {
+   "template": "reelfoot-lake",
+   "title": "Reelfoot Lake",
+   "description": "A bald eagle lifts from a snag at sunrise and flies low over Reelfoot Lake, past dark cypress stumps and a flat fishing boat on gold water.",
+   "tags": [
+    "tennessee",
+    "eagle",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/reelfoot-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "reelfoot-lake-art",
+    "title": "Reelfoot Lake",
+    "description": "A bald eagle lifts from a snag at sunrise and flies low over Reelfoot Lake, past dark cypress stumps and a flat fishing boat on gold water.",
+    "gif": "gallery/reelfoot-lake-art.gif"
+   }
+  },
+  {
+   "template": "smokies-wildflowers",
+   "title": "Trillium Creek",
+   "description": "White trillium and violets cover a mossy bank beside a tumbling creek in the Smokies, and a red salamander takes a short walk on a wet stone.",
+   "tags": [
+    "tennessee",
+    "wildflowers",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/smokies-wildflowers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "smokies-wildflowers-art",
+    "title": "Trillium Creek",
+    "description": "White trillium and violets cover a mossy bank beside a tumbling creek in the Smokies, and a red salamander takes a short walk on a wet stone.",
+    "gif": "gallery/smokies-wildflowers-art.gif"
+   }
+  },
+  {
+   "template": "cades-cove",
+   "title": "Cades Cove",
+   "description": "Mist lifts off the green floor of Cades Cove at sunrise as white-tailed deer graze by a log cabin, the Smokies behind.",
+   "tags": [
+    "tennessee",
+    "smokymountains",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/cades-cove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "cades-cove-art",
+    "title": "Cades Cove",
+    "description": "Mist lifts off the green floor of Cades Cove at sunrise as white-tailed deer graze by a log cabin, the Smokies behind.",
+    "gif": "gallery/cades-cove-art.gif"
+   }
+  },
+  {
+   "template": "roaring-fork",
+   "title": "Roaring Fork",
+   "description": "A black bear and her two cubs cross a mossy log over a rushing stream in the Smokies, and one cub stops to look at the water.",
+   "tags": [
+    "tennessee",
+    "bears",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/roaring-fork.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06302E",
+   "date": "#581A08",
+   "art": {
+    "template": "roaring-fork-art",
+    "title": "Roaring Fork",
+    "description": "A black bear and her two cubs cross a mossy log over a rushing stream in the Smokies, and one cub stops to look at the water.",
+    "gif": "gallery/roaring-fork-art.gif"
+   }
+  },
+  {
+   "template": "underground-lake",
+   "title": "Underground Lake",
+   "description": "A small wooden boat with a lantern floats on a glass-clear lake inside a Tennessee cave, and pale trout circle in its light.",
+   "tags": [
+    "tennessee",
+    "cave",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "nature",
+   "face_gif": "gallery/underground-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFEFC4",
+   "date": "#FFBE88",
+   "art": {
+    "template": "underground-lake-art",
+    "title": "Underground Lake",
+    "description": "A small wooden boat with a lantern floats on a glass-clear lake inside a Tennessee cave, and pale trout circle in its light.",
+    "gif": "gallery/underground-lake-art.gif"
+   }
+  },
+  {
+   "template": "nashville-neon",
+   "title": "Nashville Neon",
+   "description": "A neon guitar and a neon cowboy boot glow over a Nashville street after rain, their colours running in the wet road, while a busker plays under an awning.",
+   "tags": [
+    "tennessee",
+    "nashville",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "creative",
+   "face_gif": "gallery/nashville-neon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFEFC4",
+   "date": "#FFBE88",
+   "art": {
+    "template": "nashville-neon-art",
+    "title": "Nashville Neon",
+    "description": "A neon guitar and a neon cowboy boot glow over a Nashville street after rain, their colours running in the wet road, while a busker plays under an awning.",
+    "gif": "gallery/nashville-neon-art.gif"
+   }
+  },
+  {
+   "template": "recording-studio",
+   "title": "Take One",
+   "description": "A small recording studio at night: a big microphone waits in the lamplight, guitars hang on the wall and the reels of a tape machine turn.",
+   "tags": [
+    "tennessee",
+    "music",
+    "pixelart"
+   ],
+   "collection": "tennessee",
+   "category": "creative",
+   "face_gif": "gallery/recording-studio.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFEFC4",
+   "date": "#FFBE88",
+   "art": {
+    "template": "recording-studio-art",
+    "title": "Take One",
+    "description": "A small recording studio at night: a big microphone waits in the lamplight, guitars hang on the wall and the reels of a tape machine turn.",
+    "gif": "gallery/recording-studio-art.gif"
    }
   }
  ]
