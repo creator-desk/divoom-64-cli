@@ -255,9 +255,9 @@ BOAT_INK = dict(R=(RED, 6.4), c=(CREAM, 8.2), d=(CREAM, 3.6), w=(BLUE, 1.6), T=(
                 k=(TIMBER, 0.8), L=(CREAM, 8.6), o=(CORAL, 5.4), e=(CORAL, 3.0))
 
 
-def boat(kind, x, foot, tilt=0, lift=0):
+def boat(kind, x, foot, tilt=0, lift=0, tall=None):
     """The pixels of a boat as {(x, row): (ramp, step)}. tilt: its bow a row down and its stern a row up (1) or the other way (-1), the mast leaning
-    with it; lift: rows the swell raises it."""
+    with it; lift: rows the swell raises it; tall: its mast's rows, if not its own."""
     B, out = BOAT[kind], {}
     rows = B['rows']
     wide = len(rows[0])
@@ -267,6 +267,7 @@ def boat(kind, x, foot, tilt=0, lift=0):
         down = int(round(1.5 * tilt * (0.5 - c / (wide - 1))))
         out[x + c, r + down - lift] = ink
     mx, deck, high = B['mast']
+    high = tall or high
     lean = -tilt
     for h in range(high):
         r = top + deck - 1 - h
@@ -306,25 +307,43 @@ LION = {
              '.lmmmmmmmmmms...',
              'kmmmmmmmmsmms...',
              'kk.sssssskkkk...'],
-    # asleep, chin down, a dip between its shoulder and its head
-    'sleep': ['....lllll........',
-              '.lllmmmmmll......',
-              'lmmmmmmmmmml.lll.',
-              'kmmmmmmmmmmmlmkmn',
-              'kkmmmmmsmmmmmmmnk',
-              '..kssssskkmssnn..'],
-    # nose to the sky, neck stretched, facing left into the sun
-    'nose': ['.k...........',
-             '.nn..........',
-             '.nnl.........',
-             '.lkmm........',
-             '.lmmm........',
-             '.lmmmm.......',
-             'lmmmmmm......',
-             'lmmmmmmmlll..',
-             'lmmmmmmmmmml.',
-             '.smmsmmmmmmmk',
-             '.kkk.sssss.kk'],
+    # the same with its head lifted clear, one long flipper (p) over the edge of the planks
+    'perk': ['..........lll....',
+             '.........llmkmn..',
+             '.........lmmmmnnk',
+             '.........lmmmnn..',
+             '.........lmmm....',
+             '.....lllmmmmm....',
+             '..lllmmmmmmmm....',
+             '.lmmmmmmmmmms....',
+             'kmmmmmmmppmmm....',
+             'kk.ssssssppss....',
+             '..........ppp....',
+             '...........ppp...'],
+    # resting, its neck up and its head level, one flipper over the edge
+    'rest': ['...........lll...',
+             '..........lmmkmn.',
+             '..........lmmmnnk',
+             '....lll...lmmnn..',
+             '.lllmmmllmmmm....',
+             'lmmmmmmmmmmmm....',
+             'kmmmmmmmppmms....',
+             'kk.sssssspps.....',
+             '..........ppp....',
+             '...........ppp...'],
+    # nose to the sky, the neck one long slope, facing left into the sun
+    'nose': ['k..............',
+             'nnl............',
+             '.nnml..........',
+             '..nkmm.........',
+             '..lmmmm........',
+             '...lmmmm.......',
+             '...lmmmmm......',
+             '..lmmmmmmmlll..',
+             '..lmmmmmmmmmml.',
+             '..lmmmmmmmmmmml',
+             '...smmsmmmmmmmk',
+             '...kkk.ssssss.k'],
     # the one on top, sitting up: a thick neck, a deep chest (c, lit from the water) and the foreflippers spread
     'sit': ['.......lnnnk',
             '.....llmmnn.',
@@ -389,7 +408,7 @@ LION = {
              'knmmmw.',
              'wwwwwww'],
 }
-INK = dict(l=8.6, m=5.2, c=7.0, s=3.2, n=8.2, k=0.6, o=0.2)
+INK = dict(l=8.6, m=5.2, c=7.0, s=3.2, n=8.6, p=9.0, k=0.6, o=0.2)
 
 
 
@@ -401,7 +420,7 @@ def lion(out, pose, x, foot, coat=0.0, flip=False, seam=True):
     for j, row in enumerate(rows):
         for i, ch in enumerate(row[::-1] if flip else row):
             if ch != '.':
-                new[x + i, foot - len(rows) + 1 + j] = (WATER, 7.8) if ch == 'w' else (COAT, max(0.0, INK[ch] + (coat if ch in 'lmsc' else 0.3 * coat if ch == 'n' else 0)))
+                new[x + i, foot - len(rows) + 1 + j] = (WATER, 7.8) if ch == 'w' else (COAT, max(0.0, INK[ch] + (coat if ch in 'lmsc' else 0)))
     if seam:
         for (a, r) in new:
             for q in ((a - 1, r), (a + 1, r), (a, r - 1)):
@@ -413,14 +432,14 @@ def lion(out, pose, x, foot, coat=0.0, flip=False, seam=True):
 # the pile, far ones first: (pose, x, rows over the dock, coat, flip, part of the bottom row)
 PLAN = {
     True: dict(
-        hor=27, sky=[(0, 1.6), (8, 3.2), (16, 5.6), (22, 7.6), (27, 9.4)], clouds=[(16, 8, 15, 2.2), (34, 3.5, 10, 1.6), (6, 17, 9, 1.6)],
+        hor=27, sky=[(0, 1.6), (8, 3.2), (16, 5.6), (22, 7.6), (27, 9.4)], clouds=[(16, 8, 15, 2.2), (34, 3.5, 10, 1.6)],
         hills=[(-1, 24.2), (8, 24.2), (12, 25), (22, 25), (28, 26), (40, 25)],
         sea=[(0, 9.0), (3, 8.0), (9, 7.0), (18, 6.0), (36, 4.4)],
         wharf=dict(far=-6, deck=13, foot=13, end=31, gap=0.16, mast=57),
         sheds=[dict(x=(32, 37), tall=6.4, roof=3.0, ramp=BLUE, step=5.0, top=(TIMBER, 6.6), cut=[(33, 34, 0, 4.4, TIMBER, 1.6)]),
                dict(x=(39, 48), tall=7.0, roof=4.6, ramp=CREAM, step=7.2, gable=True, cut=[(42, 45, 0, 5.0, RED, 3.4)]),
                dict(x=(50, 66), tall=8.4, roof=4.6, ramp=RED, step=5.0, top=(TIMBER, 6.8), cut=[(53, 57, 0, 6.2, TIMBER, 1.6)])],
-        boats=[('small', 20, 32, 1), ('white', 1, 38, 4), ('coral', 46, 46, 9)],
+        boats=[('small', 20, 32, 1), ('white', 1, 38, 4), ('coral', 46, 46, 9, 11)],
         dock=(7, 40, 55), swell=[(0, 28), (2, 32), (6, 38), (10, 46), (14, 56), (18, 66)]),
     False: dict(
         hor=39, sky=[(0, 1.8), (10, 2.8), (20, 4.6), (28, 6.0), (34, 7.4), (39, 9.0)], clouds=[],
@@ -430,11 +449,11 @@ PLAN = {
         sheds=[dict(x=(31.6, 37.4), tall=5.0, roof=2.2, ramp=BLUE, step=5.0, top=(TIMBER, 6.6), cut=[(33, 34, 0, 3.6, TIMBER, 1.6)]),
                dict(x=(39.6, 47), tall=4.6, roof=2.0, ramp=CREAM, step=7.2, top=(TIMBER, 6.8), cut=[(42, 44, 0, 3.4, RED, 3.4)]),
                dict(x=(56, 66), tall=7.0, roof=4.0, ramp=RED, step=5.0, top=(TIMBER, 6.8), cut=[(59, 62, 0, 5.2, TIMBER, 1.6)])],
-        boats=[('white', -5, 44, 4), ('coral', 46, 54, 9)],
+        boats=[('white', -5, 44, 4), ('coral', 46, 54, 9, 8)],
         dock=(8, 41, 57), swell=[(0, 40), (5, 47), (10, 54), (14, 59), (18, 67)]),
 }
 # the places of the bottom row: columns from the dock's left end, pose and coat (a wet one dries as it moves along)
-ROW = [(-1, 'lie', -1.4), (8, 'lie', -1.1), (18, 'gaze', -0.7)]
+ROW = [(-2, 'perk', -1.1), (8, 'lie', -1.0), (18, 'gaze', -0.7)]
 # when each of them moves on: its first pose, and the columns it goes at that pose and the next ones
 HAUL, SHOVE = 13, 17
 
@@ -472,12 +491,11 @@ def heap(P, p):
             lion(out, 'lie', x0 + ROW[2][0] + 5, f, ROW[2][2])
     if p >= SHOVE:
         lion(out, mid[1], x0 + mid[0], f, mid[2])
-    lion(out, 'nose', x0 + 2, f - 4 - up(SHOVE), 1.6)
-    lion(out, 'lie', x0 + 11, f - 5 - up(SHOVE + 2), 0.5)
-    lion(out, 'bark' if p in (24, 25, 28, 29) else 'sit', x0 + 9, top - 9 - (SHOVE < p < SHOVE + 3), -1.4)
-    lion(out, 'sleep', x0 + 9, f - late, 1.8)
+    lion(out, 'nose', x0 + 1, f - 3 - up(SHOVE), 1.6)
+    lion(out, 'bark' if p in (24, 25, 28, 29) else 'sit', x0 + 10, top - 7 - (SHOVE < p < SHOVE + 3), -1.4)
+    lion(out, 'rest', x0 + 9, f + 2 - late, 1.8)
     if p < SHOVE:
-        lion(out, mid[1], x0 + mid[0], f, mid[2])
+        lion(out, mid[1], x0 + mid[0], f + 2, mid[2])
     cols = sorted({c for c, _ in out})                           # no water shows through the pile
     for c in cols:
         high = min(y for a, y in out if a == c)
@@ -490,7 +508,7 @@ def heap(P, p):
                 out[c, y] = (COAT, 1.0)
     wet = -2.2
     if p >= SHOVE:                                               # the newcomer, in the first place
-        lion(out, 'lie', x0 + ROW[0][0], f, -1.9 if p < SHOVE + 4 else ROW[0][2])
+        lion(out, 'perk', x0 + ROW[0][0], f + 2, -1.7 if p < SHOVE + 4 else ROW[0][2])
     elif p == SHOVE - 1:
         lion(out, 'lie', x0 + ROW[0][0] - 3, f, wet)
     elif p >= HAUL + 1:
@@ -626,9 +644,9 @@ def frame_at(p, art):
     for band, c, a in ((d == 0, 9.0, 0.75), (d == 1, 3.2, 0.5)):
         m = on & band
         im[m] = im[m] * (1 - a) + colours(WATER, np.array(c)) * a
-    for kind, x, foot, when in P['boats']:
+    for kind, x, foot, when, *tall in P['boats']:             # the coral one's mast ends below the gold gap behind it
         tilt, lift = ROCK[p - when] if 0 <= p - when < len(ROCK) else (0, 0)
-        B = boat(kind, x, foot, tilt, lift)
+        B = boat(kind, x, foot, tilt, lift, *tall)
         mirror(im, B, YY > foot, foot, 26, 0.6, x + 30)
         ink(im, B)
     x0, x1, top = P['dock']
