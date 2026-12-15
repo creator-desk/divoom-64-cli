@@ -3,7 +3,8 @@
 ## 0.2.0 (unreleased)
 
 - Library playlists for the place series: Alaska (17 designs, soundtrack
-  Midnight Sun) and Hawaii (14, Trade Winds), each named after its place.
+  Midnight Sun), Hawaii (14, Trade Winds), Québec (14, Carnival Snow) and
+  Louisiana (14, Second Line), each named after its place.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play

@@ -186,6 +186,50 @@
     "waimea-canyon-art",
     "diamond-head-sunset-art"
    ]
+  },
+  {
+   "id": "quebec",
+   "title": "Québec",
+   "description": "Québec in deep winter: carnival, ice canoes, Old Montréal and the frozen falls, in animated pixel art.",
+   "soundtrack": "soundtrack-quebec",
+   "designs": [
+    "dufferin-slide-art",
+    "petit-champlain-art",
+    "beaver-lake-skate-art",
+    "ile-dorleans-art",
+    "ice-hotel-art",
+    "carnaval-ice-palace-art",
+    "harp-seal-ice-art",
+    "ice-canoe-race-art",
+    "charlevoix-train-art",
+    "montmorency-falls-art",
+    "saguenay-ice-fishing-art",
+    "laurentian-cabin-art",
+    "old-montreal-snow-art",
+    "levis-ferry-art"
+   ]
+  },
+  {
+   "id": "louisiana",
+   "title": "Louisiana",
+   "description": "Louisiana at carnival time: the French Quarter, the bayous, crawfish and the river, in animated pixel art.",
+   "soundtrack": "soundtrack-louisiana",
+   "designs": [
+    "french-quarter-rain-art",
+    "atchafalaya-houseboat-art",
+    "riverboat-dusk-art",
+    "cajun-dance-hall-art",
+    "evangeline-oak-art",
+    "st-charles-streetcar-art",
+    "crawfish-boil-art",
+    "spoonbills-art",
+    "king-cake-art",
+    "beignets-art",
+    "causeway-fog-art",
+    "grand-isle-pelicans-art",
+    "shotgun-houses-art",
+    "jackson-square-art"
+   ]
   }
  ]
 }
