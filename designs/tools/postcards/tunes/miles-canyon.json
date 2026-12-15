@@ -1,0 +1,33 @@
+{"tunes": [
+ {"id": "miles-canyon", "title": "Jade Water Under Basalt", "bpm": 92, "swing": 0.0,
+  "voices": {
+   "flute": {"wave": "sine", "env": [0.06, 0.3, 0.75, 0.5], "vol": 0.38, "vibrato": 0.25, "echo": 0.25, "pan": 0.15},
+   "harp": {"wave": "pulse12", "env": "pluck", "vol": 0.3, "echo": 0.3, "pan": -0.3},
+   "bass": {"wave": "triangle", "env": "bass", "vol": 0.42},
+   "pad": {"wave": "pulse50", "env": "pad", "vol": 0.12, "arp": 40, "pan": 0.3}
+  },
+  "patterns": {
+   "A": {"flute": "B4 . . . . . E5 . G5 . . . . . . . | E5 . . . D5 . . . C5 . . . E5 . . . | D5 . . . . . . . B4 . . . G4 . . . | A4 . . . B4 . . . D5 . . . . . - .",
+         "harp": "E3 B3 E4 G4 B4 G4 E4 B3 E3 B3 E4 G4 B4 G4 E4 B3 | C3 G3 C4 E4 G4 E4 C4 G3 C3 G3 C4 E4 G4 E4 C4 G3 | G2 D3 G3 B3 D4 B3 G3 D3 G2 D3 G3 B3 D4 B3 G3 D3 | D3 A3 D4 F#4 A4 F#4 D4 A3 D3 A3 D4 F#4 A4 F#4 D4 A3",
+         "bass": "E2 . . . . . B2 . . . E3 . B2 . . . | C2 . . . . . G2 . . . C3 . G2 . . . | G1 . . . . . D2 . . . G2 . D2 . . . | D2 . . . . . A2 . . . D3 . A2 . . .",
+         "pad": "E4:min . . . . . . . . . . . . . . - | C4:maj . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . - | D4:maj . . . . . . . . . . . . . . -"},
+   "B": {"flute": "C5 . . . E5 . . . A5 . . . . . . . | G5 . . . . . F#5 . E5 . . . B4 . . . | C5 . . . D5 . . . E5 . . . G5 . . . | F#5 . . . . . . . A5 . . . - . . .",
+         "harp": "A2 E3 A3 C4 E4 C4 A3 E3 A2 E3 A3 C4 E4 C4 A3 E3 | E3 B3 E4 G4 B4 G4 E4 B3 E3 B3 E4 G4 B4 G4 E4 B3 | C3 G3 C4 E4 G4 E4 C4 G3 C3 G3 C4 E4 G4 E4 C4 G3 | D3 A3 D4 F#4 A4 F#4 D4 A3 D3 A3 D4 F#4 A4 F#4 D4 A3",
+         "bass": "A1 . . . . . E2 . . . A2 . E2 . . . | E2 . . . . . B2 . . . E3 . B2 . . . | C2 . . . . . G2 . . . C3 . G2 . . . | D2 . . . . . A2 . . . D3 . A2 . . .",
+         "pad": "A3:min . . . . . . . . . . . . . . - | E4:min . . . . . . . . . . . . . . - | C4:maj . . . . . . . . . . . . . . - | D4:maj . . . . . . . . . . . . . . -"},
+   "A2": {"flute": "B5 . . . . . . . G5 . . . E5 . . . | G5 . . . E5 . . . C5 . . . E5 . . . | D5 . . . G5 . . . B5 . . . A5 . . . | F#5 . . . . . . . D5 . . . B4 . . .",
+         "harp": "E3 B3 E4 G4 B4 G4 E4 B3 E3 B3 E4 G4 B4 G4 E4 B3 | C3 G3 C4 E4 G4 E4 C4 G3 C3 G3 C4 E4 G4 E4 C4 G3 | G2 D3 G3 B3 D4 B3 G3 D3 G2 D3 G3 B3 D4 B3 G3 D3 | B2 F#3 B3 D4 F#4 D4 B3 F#3 B2 F#3 B3 D4 F#4 D4 B3 F#3",
+         "bass": "E2 . . . . . B2 . . . E3 . B2 . . . | C2 . . . . . G2 . . . C3 . G2 . . . | G1 . . . . . D2 . . . G2 . D2 . . . | B1 . . . . . F#2 . . . B2 . F#2 . . .",
+         "pad": "E4:min . . . . . . . . . . . . . . - | C4:maj . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . - | B3:min . . . . . . . . . . . . . . -"},
+   "C": {"flute": "E5 . . . G5 . . . C6 . . . . . . . | B5 . . . A5 . . . F#5 . . . D5 . . . | E5 . . . . . . . B4 . . . G4 . . . | E4 . . . . . . . - . . . . . . .",
+         "harp": "C3 G3 C4 E4 G4 E4 C4 G3 C3 G3 C4 E4 G4 E4 C4 G3 | D3 A3 D4 F#4 A4 F#4 D4 A3 D3 A3 D4 F#4 A4 F#4 D4 A3 | E3 B3 E4 G4 B4 G4 E4 B3 E3 B3 E4 G4 B4 G4 E4 B3 | E3 B3 E4 G4 B4 G4 E4 B3 E3 B3 E4 G4 B4 G4 E4 B3",
+         "bass": "C2 . . . . . G2 . . . C3 . G2 . . . | D2 . . . . . A2 . . . D3 . A2 . . . | E2 . . . . . B2 . . . E3 . B2 . . . | E2 . . . . . B2 . . . E3 . B2 . . .",
+         "pad": "C4:maj . . . . . . . . . . . . . . - | D4:maj . . . . . . . . . . . . . . - | E4:min . . . . . . . . . . . . . . - | E4:min . . . . . . . . . . . . . . -"},
+   "D": {"flute": "A4 . . . C5 . . . E5 . . . . . . . | G5 . . . . . . . E5 . . . C5 . . . | D5 . . . F#5 . . . A5 . . . G5 . . . | E5 . . . . . . . . . . . - . . .",
+         "harp": "A2 E3 A3 C4 E4 C4 A3 E3 A2 E3 A3 C4 E4 C4 A3 E3 | C3 G3 C4 E4 G4 E4 C4 G3 C3 G3 C4 E4 G4 E4 C4 G3 | D3 A3 D4 F#4 A4 F#4 D4 A3 D3 A3 D4 F#4 A4 F#4 D4 A3 | E3 B3 E4 G4 B4 G4 E4 B3 E3 B3 E4 G4 B4 G4 E4 B3",
+         "bass": "A1 . . . . . E2 . . . A2 . E2 . . . | C2 . . . . . G2 . . . C3 . G2 . . . | D2 . . . . . A2 . . . D3 . A2 . . . | E2 . . . . . . . . . . . - . . .",
+         "pad": "A3:min . . . . . . . . . . . . . . - | C4:maj . . . . . . . . . . . . . . - | D4:maj . . . . . . . . . . . . . . - | E4:min . . . . . . . . . . . . . . -"}
+  },
+  "intro": [],
+  "order": ["A", "B", "A2", "C", "D"]}
+]}
