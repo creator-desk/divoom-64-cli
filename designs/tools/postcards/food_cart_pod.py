@@ -331,17 +331,17 @@ PLAN = {
         strings=[((-3, 0), (32, 8), 3.0, 5), ((32, 8), (67, -1), 3.6, 5), ((12, 18), (32, 8), 2.6, 3), ((32, 8), (52, 17), 2.4, 3)],
         inside=[(COOK, 27, 24), (['MM.', 'mm.'], 33, 24), (['a', 'a', 'a'], 36, 24), (['.mM.', 'MMMM', 'mmmm', 'mmmm'], 5, 32), (['M.M.M', 'M.M.M', 'd.M.d', '..d..'], 10, 30), (['ava'], 12, 31), (['a.vv', 'a.vv'], 54, 33)], film=21, clear=(17, 50, 38, 56), puddles=[{58: (24, 35), 59: (18, 43), 60: (14, 46), 61: (17, 42), 62: (27, 48)}, {47: (54, 60), 48: (52, 63), 49: (51, 63), 50: (53, 63), 51: (57, 62)}],
         glints=[(21, 59), (30, 60), (40, 60)], steam=[(6, 12, -3.0, 14, 1.0), (61, 13, -2.0, 14, 0.9)], drip=(57, 33, 49), crumb=(41, 48, 55),
-        table=(19, 42, 42, 45, 54), cap=20, bun=34, food=[(21, 44, BOWL), (35, 44, BOWL)], dog=(23, 55), seat=(43, 56), bench=(43, 50, 53), pale=(31, 52, 11, 4.2, 6.8)),
+        table=(19, 42, 42, 45, 54), warm=[(37, 37, 7, 5.5, 6.0)], cap=20, turned=34, food=[(21, 44, BOWL), (35, 44, BOWL)], dog=(23, 55), seat=(43, 56), bench=(43, 50, 53), pale=(31, 52, 11, 4.2, 6.8)),
     False: dict(
         view=dict(x=0.0, back=24.0, up=9.0, tilt=math.radians(20.6), scale=6.6, col=31.5, row=55.0),
-        carts=[('hut', 0.1, 4.7, 0), ('caravan', -3.45, 2.2, 30), ('box', 3.6, 2.1, -32)], yard=7.4,
+        carts=[('hut', 0.1, 5.9, 0), ('caravan', -3.45, 2.2, 30), ('box', 3.6, 2.1, -32)], yard=7.4,
         sky=[(0, 1.4), (12, 2.2), (25, 3.0), (34, 5.0), (44, 5.6)], halo=1.0,
         roofs=[([(11, 44), (11, 35), (15, 31), (20, 35), (20, 44)], 2.5), ([(42, 44), (42, 36), (54, 36), (54, 44)], 2.5)],
         firs=[dict(line=[(0, 44), (64, 44)], tall=[(0, 30), (8, 22), (14, 13), (50, 12), (56, 20), (64, 29)], step=1.6, seed=4, gap=3.2)],
-        strings=[((-2, 25), (32, 28), 4.0, 5), ((32, 28), (66, 24), 4.5, 5)],
-        inside=[(COOK[1:], 28, 38), (['MM', 'mm'], 33, 38), (['.M.', 'MMM', 'mmm'], 6, 42), (['M.M', 'd.M', '..d'], 10, 39), (['av'], 12, 41)], film=21, clear=(20, 48, 48, 61), puddles=[{56: (54, 60), 57: (52, 62), 58: (53, 63), 59: (56, 61)}, {60: (9, 18), 61: (6, 20), 62: (11, 24)}],
-        glints=[(13, 60)], steam=[(6, 27, -2.0, 16, 0.75), (59, 28, 1.6, 16, 0.75)], drip=(56, 43, 57), crumb=(40, 55, 59),
-        table=(22, 41, 51, 53, 59), cap=24, bun=33, food=[(25, 52, ['.a.', 'www']), (34, 52, ['.v.', 'www'])], dog=(27, 59), seat=(42, 60), bench=(42, 47, 58), pale=(32, 57.2, 9, 3.2, 7.8)),
+        strings=[((-2, 25), (32, 27), 4.0, 5), ((32, 27), (66, 24), 4.5, 5)],
+        inside=[(COOK[1:], 28, 36), (['MM', 'mm'], 33, 36), (['.M.', 'MMM', 'mmm'], 6, 42), (['M.M', 'd.M', '..d'], 10, 39), (['av'], 12, 41)], film=21, clear=(20, 48, 46, 62), puddles=[{56: (54, 60), 57: (52, 62), 58: (53, 63), 59: (56, 61)}, {60: (9, 18), 61: (6, 20), 62: (11, 24)}],
+        glints=[(13, 60)], steam=[(6, 27, -2.0, 16, 0.75), (59, 28, 1.6, 16, 0.75)], drip=(56, 43, 57), crumb=(40, 56, 60),
+        table=(22, 41, 52, 54, 60), warm=[(32, 50, 18, 6.5, 7.4)], cap=22, turned=35, food=[(24, 53, ['.a.', 'www']), (36, 53, ['.v.', 'www'])], dog=(27, 60), seat=(42, 61), bench=(42, 47, 59), pale=(32, 58.2, 9, 3.2, 7.8)),
 }
 
 
@@ -374,13 +374,15 @@ def far_firs(T, line, tall, step, seed, gap=3.2, ramp='or_fir'):
 
 
 # the people, lit by the hatches round them: s skin, e eyes, h hair, g knit cap and G its band, b r y rain jackets with B R Y their shade, j trousers, k boots
-INK = dict(e=('or_pod_dark', 0.6), g=('or_pod_butter', 6.4), G=('or_pod_butter', 4.4), h=('or_pod_dark', 1.4), H=('or_wood', 3.6), b=('or_pod_blue', 5.6), B=('or_pod_blue', 3.0),
+INK = dict(l=('or_pod_skin_a', 2.6), p=('or_pod_cream', 6.6), e=('or_pod_dark', 0.6), g=('or_steel', 6.0), G=('or_steel', 3.6), h=('or_pod_dark', 1.4), H=('or_wood', 3.6), b=('or_pod_blue', 5.6), B=('or_pod_blue', 3.0),
            r=('or_pod_rasp', 6.0), R=('or_pod_rasp', 3.6), y=('or_pod_butter', 7.0), Y=('or_pod_butter', 4.6), j=('or_pod_blue', 2.4), J=('or_pod_blue', 1.2), k=('or_pod_dark', 1.0),
            s=('or_pod_skin_a', 6.6), S=('or_pod_skin_a', 4.6), u=('or_pod_skin_b', 6.2), U=('or_pod_skin_b', 4.4), w=('or_pod_cream', 8.6), o=('or_wood', 6.0))
-CAP = {True: ['...g...', '..ggg..', '.ggggg.', '.GGGGG.', '.sesesS', '.ssssS.', '..sSS..', '.bbBbb.', 'bbbBbbB', 'bbbBbbB'],
-       False: ['..g..', '.ggg.', 'GGGG.', '.seseS', '.sssS.', 'bbBbbB', 'bbBbbB']}
-BUN = {True: ['...hh..', '..hhhh.', '.hhhhhh', '.huuuhh', '.ueueuh', '.uuuuU.', '..uUU..', '.rrRrr.', 'rrrRrrR', 'rrrRrrR'],
-       False: ['..hhh.', '.hhhhh', '.ueueh', '.uuuU.', 'rrRrrR', 'rrRrrR']}
+# the one in the knit cap looks down at the food; the other turns to the cap's wearer
+# the one in the knit cap looks down at the food with lowered lids (l); the other turns to the cap's wearer
+CAP = {True: ['..pp...', '.gggg..', 'gggggg.', 'gggggg.', 'GGGGGG.', '.sssssS', '.slsslS', '..ssSS.', '.bbBbb.', 'bbbBbbB', 'bbbBbbB'],
+       False: ['.pp...', 'gggg..', 'ggggg.', 'GGGGG.', '.ssssS', '.slslS', '..sSS.', 'bbBbbB', 'bbBbbB']}
+TURNED = {True: ['..hhhh.', '.uhhhhh', '.eueuhh', 'uuuuuhh', '..uUU..', '.rRrrr.', 'rrRrrrR', 'rrRrrrR'],
+          False: ['.hhhh.', 'hhhhhh', 'uuuhhh', 'eueuhh', '.uuUh.', 'rRrrrR', 'rRrrrR']}
 # the one at the table's end, from the side, facing left: her arm in three poses
 SEATED = {True: ['..HHHH.', '.HHHHHH', '.sssHHH', '.sesHHH', '.ssssHH', '..sSyY.', '..yyyyY', '..yyyyY', '..yyyyY', '..yyyYY', '.jjjjYY', 'jjjjjj.', 'jJ.....', 'jJ.....', 'kk.....'],
           False: ['.HHH.', '.sHHH', '.ssHH', '..yyY', '.yyyY', '..yyY', 'jjjjY', 'jj...', 'kk...']}
@@ -476,6 +478,8 @@ def still(art):
     s = 1.8 + 6.6 * np.clip(e, 0, 1.15) ** 0.8 + 0.5 * (vn(XX * 0.4, YY, 2.0, 4) - 0.5)
     x, y, rx, ry, glow = P['pale']                                  # the hut's light comes through under the table, behind the dog
     s = np.maximum(s, glow - 4.0 * np.clip(np.hypot((XX - x) / rx, (YY - y) / ry) - 0.75, 0, 2))
+    for a, b, ra, rb, glow in P['warm']:                      # lamplit paving behind the heads
+        s = np.maximum(s, glow - 4.0 * np.clip(np.hypot((XX - a) / ra, (YY - b) / rb) - 0.75, 0, 2))
     T.put(wet, 'or_pod_wet', whole(np.clip(s, 0, 9.2), 1))
     # what the wet ground gives back: each cart's own colour, dark and soft, then its light in broken level dashes
     up = d * np.array([1, 1, -1.0])
@@ -584,8 +588,8 @@ def frame_at(p, art):
     arm, dog, tail = act(p)
     x, foot = P['dog']
     x0, x1, top, edge, _ = P['table']
-    for rows, at in ((CAP[art], P['cap']), (BUN[art], P['bun'])):
-        T.sprite(rows, at, top, INK)
+    for rows, at in ((CAP[art], P['cap']), (TURNED[art], P['turned'])):
+        T.sprite(rows, at, top if art else top - 1, INK)
     # the far legs of the table stand behind the dog
     table(T, P, art)
     for x2, y2, rows in P['food']:
