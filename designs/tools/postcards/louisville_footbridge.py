@@ -8,9 +8,10 @@ or two. The broad deep blue river holds the bridge's colours in long broken dash
 behind a dark line of trees.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): the colours travel once along the
-bridge, from the near bank to the far one, a whole panel at a time, and are back where they began. The cyclists ride away
-from us and pass the dog walker, who is coming toward us. The dog sits down to look at the water, then trots on. Everyone
-who leaves is followed by someone alike, so the loop closes. Frame 0: the near span full of colour and people.
+bridge, from the near bank to the far one, a whole panel at a time, and are back where they began. Everyone crosses the
+same way, away from us, with room between them: a dog walker, whose dog sits down to look at the water and then trots on, a
+stroller, and two cyclists well apart. No one ever covers anyone else. Everyone who leaves is followed by someone alike, so
+the loop closes. Frame 0: a cyclist, the stroller and the dog walker on the near span.
 
 The face. The same bridge, lower, with its highest chord below row 28; the clock and the date sit on plain deep dusk sky.
 
@@ -189,14 +190,15 @@ def line(x0, y0, x1, y1, steep):
 
 
 def members(P):
-    """Every pixel of lit steel, {(x, row): (panel, strength)}, braces first, then uprights, then the chord."""
+    """Every pixel of lit steel, {(x, row): (panel, strength, whether it is a brace)}, braces first, then
+    uprights, then the chord."""
     B, out, n = Bridge(P), {}, 0
     back = lambda q, z: (B.to(q, z)[0] - 3.4 / (1 + P['c'] * q), B.to(q, 0.93 * z)[1])
     for j in range(4):                                   # the near span's far side, dim behind the near one
         h = [P['deck'] + P['rise'] * HUMP[6][j + m] for m in (0, 1)]
         a, b = back(j / 6, h[0]), back((j + 1) / 6, h[1])
         for q in line(*a, *b, abs(b[1] - a[1]) > abs(b[0] - a[0])):
-            out[q] = (j, 0.0)
+            out[q] = (j, 0.0, False)
     for i, k in enumerate(PANELS):
         top = [B.to(i + j / k, P['deck'] + P['rise'] * TALL[i] * HUMP[k][j]) for j in range(k + 1)]
         low = [B.to(i + j / k, P['deck']) for j in range(k + 1)]
@@ -204,21 +206,21 @@ def members(P):
             a, b = (top[j], low[j + 1]) if j < k / 2 else (low[j], top[j + 1])
             if i < 2:
                 for q in line(*a, *b, True):
-                    out[q] = (n + j, (0.70, 0.46)[i])
+                    out[q] = (n + j, (0.70, 0.46)[i], True)
         for j in range(1, k):
             x = int(round(top[j][0]))
             for y in range(int(round(top[j][1])), int(round(low[j][1])) + 1):
-                out[x, y] = (n + j, 0.86 if i < 2 else 0.66)
+                out[x, y] = (n + j, 0.86 if i < 2 else 0.66, False)
                 if i == 0 and j < 3:
-                    out[x + 1, y] = (n + j, 0.50)
+                    out[x + 1, y] = (n + j, 0.50, False)
         for j in range(k):
             a, b = top[j], top[j + 1]
             steep = j in (0, k - 1)
             for x, y in line(*a, *b, steep and abs(b[1] - a[1]) > abs(b[0] - a[0])):
                 if i == 0:
                     under = (x + 1, y) if steep and j == 0 else (x - 1, y) if steep else (x, y + 1)
-                    out[under] = (n + j, 0.62)
-                out[x, y] = (n + j, 1.12 if i < 2 else 0.9)
+                    out[under] = (n + j, 0.62, False)
+                out[x, y] = (n + j, 1.12 if i < 2 else 0.9, False)
         n += k
     return {q: v for q, v in out.items() if 0 <= q[0] < N and 0 <= q[1] < N and q[1] < B.deck_row(q[0])}
 
@@ -325,11 +327,13 @@ def water(im, P, p):
 
 # ---- the people on the walkway, in three sizes
 
-# h hair or helmet, s skin, c coat, d the coat's shade, t trousers, w wheel, b the bicycle's frame; all face right
-CYCLIST = {6: [['...hh..', '...hs..', '..cc...', '.dccsb.', 'wwbtbww', 'ww.t.ww'],
-               ['...hh..', '...hs..', '..cc...', '.dccsb.', 'wwtbbww', 'wwt..ww']],
-           5: [['..hh..', '..cs..', '.dcsb.', 'wwbtww', 'ww..ww'], ['..hh..', '..cs..', '.dcsb.', 'wwtbww', 'ww..ww']],
-           4: [['..hs.', '.cc..', 'wwtww', 'ww.ww'], ['..hs.', '.cc..', 'wwtww', 'ww.ww']]}
+# h hair or helmet, s skin, c coat, d the coat's shade, t trousers, w a wheel's rim, b the bicycle's frame; all face right.
+# A wheel is an open ring with the scene showing through it (g: its corners, half dark, so the small ring looks round), and
+# the rider's leg works in the gap between the two.
+CYCLIST = {6: [['....hh...', '....hs...', '..ccc....', '.dcc.ss..', '..ttbbb..', '.ww.t.ww.', 'w..wtw..w', 'w..w.w..w', '.ww...ww.'],
+               ['....hh...', '....hs...', '..ccc....', '.dcc.ss..', '..ttbbb..', '.ww.t.ww.', 'w..wtw..w', 'w..wtw..w', '.ww...ww.']],
+           5: [['...hh..', '...hs..', '.dccss.', '..tbbb.', 'gwgtgwg', 'w.wtw.w', 'gwg.gwg'],
+               ['...hh..', '...hs..', '.dccss.', '..tbbb.', 'gwgtgwg', 'w.wtw.w', 'gwgtgwg']]}
 WALKER = {6: [['hs', 'cc', 'dc', 'dc', 'tt', 't.'], ['hs', 'cc', 'dc', 'dc', 'tt', '.t']],
           5: [['hs', 'cc', 'dc', 'tt', 't.'], ['hs', 'cc', 'dc', 'tt', '.t']],
           4: [['hs', 'cc', 'dc', 'tt'], ['hs', 'cc', 'dc', 't.']]}
@@ -339,34 +343,42 @@ DOG = {'walk': {6: [['....kk.', 'k...kkn', '.kkkk..', '.k..k..'], ['....kk.', 'k
        'sit': [['...kk..', '...kkn.', '..kkn..', '.kkkk..']]}
 
 
-def sprite(out, rows, x0, foot, ink, flip=False):
+def sprite(out, rows, x0, foot, ink):
     """Lay a hand-drawn sprite into {(x, row): colour}, its last row on row `foot`."""
     for j, row in enumerate(rows):
-        for i, ch in enumerate(row[::-1] if flip else row):
+        for i, ch in enumerate(row):
             x, y = x0 + i, foot - len(rows) + 1 + j
             if ch in ink and 0 <= x < N and 0 <= y < N:
                 out[x, y] = ink[ch]
 
 
-RIDERS = [dict(h='#FFF0D0', s='#F2B48C', c='#E8403C', d='#A82844', t='#241C4C', w='#16143C', b='#F8E0B0'),
-          dict(h='#3CD0C0', s='#9C6248', c='#FFD050', d='#C08A30', t='#2C2450', w='#16143C', b='#F8E0B0')]
+RIDERS = [dict(h='#FFF0D0', s='#F6BC94', c='#E8403C', d='#A82844', t='#5C78D8', w='#1C1848', g='#6A4A88', b='#FFE27A'),
+          dict(h='#3CD0C0', s='#A86C4C', c='#FFD050', d='#C08A30', t='#4C9CB0', w='#1C1848', g='#6A4A88', b='#FF8C9C')]
 STROLLER = dict(h='#3A1C30', s='#E8A880', c='#A8DCFF', d='#6C9CDC', t='#2A2A64')
 DOGGY = dict(h='#2A1830', s='#B87850', c='#2E9C6C', d='#1C6858', t='#221C4C')
 DOGINK = dict(k='#562426', n='#FFE0B4')
 
-# where each is at pose 0 and how far each goes in each pose: to the right, away from us, or to the left
-GO = {'ride': [2, 2, 3, 2] * 8,
-      'walk': [1] * 32,
-      'dog': [2] * 8 + [0] * 7 + [2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 2, 3, 2, 2, 2, 3, 2]}
+# Everyone walks and rides away from us, to the right, in an order that never lets one reach another on the near span: the dog
+# walker, a stroller, then two cyclists well apart, then the next dog walker. How far each goes in each pose of its own lap:
+WAIT = range(8, 14)                    # the poses in which the dog sits and its walker waits
+GO = {'dog': [0 if p in WAIT else 2 for p in range(BEATS)], 'walk': [2] * BEATS, 'ride': [3] * BEATS}
+STARTS = {'dog': [(0, -2)], 'walk': [(9, -2)], 'ride': [(17, -9), (23, -9)]}     # (pose it comes in, column)
+FIRST = 22                             # the pose of that order which is frame 0
 LAST = 52                              # beyond this column a person is too small to draw
 
 
-def far(kind, p):
-    return sum(GO[kind][:p])
+def places(kind, p):
+    """Where each of a kind is at pose p of the loop: (which one, pose of its own lap, column)."""
+    out = []
+    for n, (begin, x) in enumerate(STARTS[kind]):
+        t = (p + FIRST - begin) % BEATS
+        for lap in (0, 1):
+            out.append((n, t, x + sum(GO[kind][:t]) + lap * sum(GO[kind])))
+    return out
 
 
 def size(B, x):
-    w = B.scale(x)
+    w = B.scale(max(x, 0))
     return 6 if w > 0.80 else 5 if w > 0.565 else 4
 
 
@@ -374,26 +386,23 @@ def people(P, p):
     """Everyone on the walkway at pose p, as {(x, row): colour}."""
     B, out = Bridge(P), {}
 
-    def stand(rows, x, ink, flip=False):
-        if x + len(rows[0]) - 1 <= LAST:
+    def stand(rows, x, ink, last=LAST):
+        if x + len(rows[0]) - 1 <= LAST or last < LAST:
             foot = B.deck_row(min(max(x + len(rows[0]) // 2, 0), N - 1)) - 1
-            sprite(out, rows, x, foot, ink, flip)
+            mine = {}
+            sprite(mine, rows, x, foot, ink)
+            out.update({q: c for q, c in mine.items() if q[0] <= last})
 
-    lap = sum(GO['dog'])
-    for start in (36, 36 + lap):
-        x = start - far('dog', p)
-        if -10 < x:
-            waits, sits = 7 <= p <= 14, 9 <= p <= 13
-            stand(WALKER[size(B, max(x, 0))][0 if waits else p % 2], x, DOGGY, True)
-            dog = DOG['sit'][0] if sits else DOG['walk'][6 if size(B, max(x, 0)) > 4 else 4][0 if waits else p % 2]
-            stand(dog, x - 1 - len(dog[0]), DOGINK, True)
-    for start in (7, 39, 71):
-        x = start - far('walk', p)
-        stand(WALKER[size(B, max(x, 0))][far('walk', p) // 2 % 2], x, STROLLER, True)
-    lap = sum(GO['ride'])
-    for n, start in enumerate((19, 10)):
-        for x in (start + far('ride', p), start + far('ride', p) - lap):
-            stand(CYCLIST[size(B, max(x, 0))][p % 2], x, RIDERS[n])
+    for _, t, x in places('dog', p):
+        waits, sits = t in WAIT, t in WAIT[1:-1]
+        stand(WALKER[size(B, x)][0 if waits else t % 2], x, DOGGY)
+        stand(DOG['sit'][0] if sits else DOG['walk'][6 if size(B, x + 4) > 4 else 4][0 if waits else t % 2], x + 3, DOGINK)
+    for _, t, x in places('walk', p):
+        stand(WALKER[size(B, x)][t % 2], x, STROLLER)
+    post = int(B.to(1, 0)[0]) - 2                        # the cyclists leave behind the near span's end post
+    for n, t, x in places('ride', p):
+        if x < post - 2:                                 # once only a scrap of a wheel would show, leave it out
+            stand(CYCLIST[6 if B.scale(max(x, 0)) > 0.72 else 5][t % 2], x, RIDERS[n], post)
     return out
 
 
@@ -406,9 +415,9 @@ def frame_at(p, art):
     water(im, P, p)
     bank(im, P)
     crowd = people(P, p)
-    near = {(x + a, y + b) for x, y in crowd for a, b in ((-1, 0), (1, 0), (0, -1))}
-    for (x, y), (i, strong) in members(P).items():
-        if (x, y) not in near:                           # a pixel of sky round each person keeps them apart from the steel
+    beside = {(x + a, y) for x, y in crowd for a in (-1, 1)}
+    for (x, y), (i, strong, brace) in members(P).items():
+        if not (brace and (x, y) in beside):             # a brace breaks off beside a person; an upright runs on to the deck
             im[y, x] = lit(hue(i, p), strong)
     for x in range(N):                                   # the deck: a warm line of light, lit steel, the girder's shade
         r = B.deck_row(x)
