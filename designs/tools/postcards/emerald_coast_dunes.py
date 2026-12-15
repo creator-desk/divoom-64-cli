@@ -1,19 +1,21 @@
 """emerald-coast-dunes: Emerald Coast, the last design of the Florida series.
 
-The picture. A clear mid-morning on Florida's Emerald Coast, seen from among the dunes. A tall dune of sugar-white sand
-fills the left: a solid hill whose crest line winds down toward us, the slope facing the sea cream in the sun, the
-landward side lilac in its own shade. A second dune on the right, turned from the sun, closes the gateway and lays its
-long shadow across the foreground. Between them opens the Gulf: blue at the horizon, deep green, emerald, pale green
-over the bar, then white where it meets a strip of damp sand. Sea oats grow in clumps on the crests and large in the
-foreground, green stems bending under drooping gold seed heads of uneven height. A small ghost crab sits by its burrow
-in the shade. No people, no buildings, no signs, no fence; the birds are left to the series' other designs.
+The picture. A clear mid-morning on Florida's Emerald Coast, seen from among the dunes. A broad, low dune of sugar-white
+sand rolls across the left: a long rounded back, nowhere steeper than about 30 degrees, easing out into a concave foot.
+The slope facing the sea is cream in the sun, the landward side lilac in its own shade, and the two meet along a soft,
+wavering crest line through warm half-tones. The rounded shoulder of a nearer dune rises on the right, sunlit along its
+back, and fainter dunes lie behind it. Beyond them the Gulf runs unbroken to the panel's edge: blue at the horizon,
+deep green, emerald, pale green over the bar, then white where it meets the sand. Sea oats stand in two clumps, a small
+one on the crest against the sky and a large one in the near corner, green stems bending under drooping gold seed
+heads, with bare, faintly rippled sand between. A small ghost crab sits by its burrow. No people, no buildings, no
+signs, no fence; the birds are left to the series' other designs.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the dunes, the sea oats at rest, the emerald water, the crab
 at home. A gust (GUST) crosses from left to right: each stem leans over as it passes and rises again (`wind`), and fine
-sand streams off the great dune's crest in low streaks (`veil`). As it passes on to the right the crab scuttles down to
-the surf, waits while the wash runs up to its feet, and scuttles home (`crab_at`). Two waves a loop roll in over the bar, run up
-the sand and draw back (`reach`).
+sand streams off the great dune's crest in low streaks (`veil`). As it passes on to the right the crab scuttles over
+to the surf, waits while the wash runs up to its feet, and scuttles home (`crab_at`). Two waves a loop roll in over the
+bar, run up the sand and draw back (`reach`).
 
 How it is drawn. The dunes are drawn in screen space from a skyline and a ridge line (VIEW), sunlit on one side of the
 ridge and shaded on the other, with sand under every crest. Warm cream light, lilac shade and gold-green grasses keep
@@ -23,8 +25,8 @@ hand-drawn sizes with two leg poses each, moved by whole pixels.
 Ramps this design adds to the series' fl_sky: fl_dune_sand, fl_emerald_sea, fl_dune_blade, fl_dune_oat, fl_dune_crab.
 
 The face. The clock and the date sit on the still sky. Above row 28 the dunes do not move, and the only stems that do
-stand in the side columns (x 0-9 and 55-63); the sand veil stays below that row. The art version lifts the horizon and
-brings the great dune and its sea oats higher.
+stand in the left side column (x 0-9); the sand veil stays below that row. The art version lifts the horizon and brings
+the great dune higher, with its sea oats on the summit.
 """
 import math
 import os
@@ -39,7 +41,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'emerald-coast-dunes'
 FRAMES, SPEED = 48, 200
 META = {"title": "Emerald Coast", "category": "nature",
-        "description": "Sea oats nod on tall sugar-white dunes above the emerald Gulf as a breeze passes, and a ghost "
+        "description": "Sea oats nod on rolling sugar-white dunes above the emerald Gulf as a breeze passes, and a ghost "
                        "crab scuttles down to the surf and home again. #florida #beach #pixelart"}
 # the series' pair: a warm white clock and a coral-pink date
 TEXT = ('#FFFAF0', '#FFC6B8')
@@ -48,8 +50,8 @@ pk.register_ramps({
     # the series' clear morning sky (manatee_spring.py)
     'fl_sky': pk.make_ramp(['#0A2C7C', '#1240A0', '#1A58BA', '#2E78CE', '#5A9EDE', '#96C6EC', '#D2EAF6']),
     # sugar sand: mauve and lilac in the shade, a warm blush where the two meet, cream in the sun
-    'fl_dune_sand': pk.make_ramp(['#52508A', '#6A6AA4', '#8482B6', '#A298BC', '#C6B0B6', '#E2D0BA', '#F3E4C8',
-                                  '#FFF4DC']),
+    'fl_dune_sand': pk.make_ramp(['#4A4884', '#5E5E9E', '#7876B2', '#9A90BC', '#C2AEB6', '#DECDB8', '#F2E4CA',
+                                  '#FFF6E4']),
     # the Gulf: blue at the horizon, deep green, emerald, pale green over the bar, the white of its edge
     'fl_emerald_sea': pk.make_ramp(['#0E3E92', '#0A5A90', '#06706E', '#078A62', '#16A86C', '#4CCB8A', '#96E6B2',
                                     '#D8F8D8']),
@@ -130,35 +132,36 @@ def curve(pts, at):
 
 # ---- the layout of each version
 
-# hy: the horizon's row; shore: the water's mean edge; great, far: each dune's skyline (x, row); ridge: the great
-# dune's crest line coming down toward us (row, x), sunlit to its left and shaded to its right; far_ridge likewise;
-# foot: where the far dune meets the beach (x, row); oats: clumps, see OATS
+# hy: the horizon's row; shore: the water's mean edge; great, right: each dune's skyline (x, row), nowhere steeper than
+# about 30 degrees; haze: the fainter dunes behind the right one, the farthest first; ridge: the great dune's crest line
+# winding down toward us (row, x), shaded to its left and sunlit to its right; swale: a shallow hollow down its sunlit
+# face (row, x)
 VIEW = {
     True: dict(
-        hy=26, shore=45.5,
-        great=[(-1, 14), (6, 13), (11, 14), (16, 19), (21, 27), (26, 35), (32, 42), (40, 49), (50, 55), (64, 60)],
-        ridge=[(13, 7), (18, 8), (25, 12), (32, 16), (39, 16.5), (46, 14), (54, 14), (64, 20)],
-        far=[(41, 49), (46, 45), (50, 39.5), (54, 35), (58, 33), (64, 32.5)],
-        far_ridge=[(32, 57), (37, 58.5), (43, 61), (49, 62.5), (56, 66)],
-        foot=[(41, 49), (48, 51), (56, 53), (64, 55)],
-        cast=[(0, 65), (18, 61), (32, 56.5), (48, 53.5), (64, 52)]),
+        hy=26, shore=40.2,
+        great=[(-1, 26), (4, 23.2), (9, 21.2), (14, 20.4), (19, 20.9), (23, 22.4), (27, 24.8), (31, 27.2), (35, 28.9),
+               (39, 30.4), (43, 32.7), (47, 35.5), (51, 38.2), (57, 41.6), (64, 43.8)],
+        ridge=[(19, 17), (24, 18.5), (29, 16), (35, 12), (42, 12), (49, 18), (55, 24), (64, 27)],
+        swale=[(24, 33), (32, 37), (40, 36), (48, 33), (64, 34)],
+        haze=[[(58, 41), (61, 39.6), (64, 39)], [(54, 43.4), (59, 41.6), (64, 40.8)]],
+        right=[(18, 64), (27, 60.6), (35, 56.2), (42, 52.6), (49, 50.4), (55, 49.8), (60, 50), (64, 50.8)]),
     False: dict(
-        hy=31, shore=48.5,
-        great=[(-1, 18), (4, 18), (9, 22), (13, 28), (18, 35), (24, 42), (31, 48), (40, 53), (51, 57), (64, 61)],
-        ridge=[(18, 2), (24, 4), (31, 9), (38, 13.5), (45, 14), (52, 12), (58, 13), (64, 18)],
-        far=[(43, 50), (48, 46), (52, 40.5), (55, 36), (59, 33.5), (64, 33)],
-        far_ridge=[(32, 57.5), (37, 59), (43, 61.5), (49, 63), (55, 66)],
-        cast=[(0, 66), (20, 62), (34, 58.5), (50, 56), (64, 54)],
-        foot=[(44, 50), (51, 52), (58, 54), (64, 56)]),
+        hy=31, shore=44.2,
+        great=[(-1, 30.5), (4, 28), (9, 26.4), (14, 25.8), (19, 26.3), (23, 27.6), (27, 29.8), (31, 32.2), (35, 33.9),
+               (39, 35.4), (43, 37.7), (47, 40.4), (51, 43), (57, 45.8), (64, 47)],
+        ridge=[(25, 17), (30, 18.5), (35, 16), (41, 12), (48, 13.5), (55, 21), (64, 27)],
+        swale=[(30, 33), (38, 37), (46, 36), (54, 33), (64, 34)],
+        haze=[[(58, 43.4), (61, 42), (64, 41.4)], [(54, 46), (59, 44.2), (64, 43.4)]],
+        right=[(24, 64), (32, 60.6), (40, 56.4), (47, 53.2), (53, 51.8), (58, 51.6), (64, 53)]),
 }
 
 
 def sky_stops(art):
     """Deep azure overhead, a strong clear blue behind the clock and date, paling only just above the sea."""
     if art:
-        return [(0, ramp('fl_sky', 0.5)), (10, ramp('fl_sky', 1.2)), (19, ramp('fl_sky', 2.2)), (25, ramp('fl_sky', 5.4)),
+        return [(0, ramp('fl_sky', 0.3)), (10, ramp('fl_sky', 0.9)), (20, ramp('fl_sky', 1.7)), (25, ramp('fl_sky', 4.8)),
                 (63, ramp('fl_sky', 5.4))]
-    return [(0, ramp('fl_sky', 1.2)), (8, ramp('fl_sky', 1.7)), (16, ramp('fl_sky', 2.3)), (25, ramp('fl_sky', 2.9)),
+    return [(0, ramp('fl_sky', 0.9)), (8, ramp('fl_sky', 1.4)), (16, ramp('fl_sky', 2.0)), (25, ramp('fl_sky', 2.6)),
             (28, ramp('fl_sky', 4.4)), (31, ramp('fl_sky', 6.2)), (63, ramp('fl_sky', 6.2))]
 
 
@@ -233,37 +236,36 @@ def beach(im, art, p):
 
 # ---- the dunes
 
-def ripples(steep, seed, wave=3.4):
-    """Faint wind ripples that follow the slope."""
-    t = YY + steep * XX + 2.6 * vn(XX, YY, 9.0, seed)
-    return np.sin(2 * math.pi * t / wave) * (vn(XX, YY, 8.0, seed + 1) > 0.45)
+def ripples(seed, wave=4.8):
+    """Faint wind ripples: long shallow arcs across the slope, in soft patches."""
+    t = YY - 0.16 * XX + 0.006 * (XX - 34) ** 2 + 2.4 * vn(XX, YY, 14.0, seed)
+    return np.sin(2 * math.pi * t / wave) * sstep((vn(XX, YY, 10.0, seed + 1) - 0.4) / 0.3)
 
 
 def dunes(art):
-    """The two dunes as solid hills: (steps of fl_dune_sand, mask) each, the far one first."""
+    """The dunes as solid hills: (steps of fl_dune_sand, mask) each, the farthest first. Where sun and shade meet, the
+    edge is soft and wavering, through the warm half-tones between them."""
     v = VIEW[art]
     x = np.arange(N, dtype=float)
     out = []
-    top, foot = curve(v['far'], x)[None, :], curve(v['foot'], x)[None, :]
-    rx = curve(v['far_ridge'], YY[:, 0])[:, None]
-    lit = sstep((XX - rx) / 2.4 + 0.5)
-    down = np.clip((YY - top) / 22.0, 0, 1)
-    s = lit * (9.1 - 2.0 * down) + (1 - lit) * (1.7 + 1.7 * down)
-    mask = (YY >= np.round(top)) & (YY <= foot) & (XX >= v['far'][0][0])
-    out.append((s + 0.25 * ripples(-0.5, 61), mask))
+    for j, pts in enumerate(v['haze']):                  # faint with distance: half-tones, a little sun on top
+        top = curve(pts, x)[None, :]
+        s = 6.0 + 0.4 * j - 0.4 * (YY - top)
+        out.append((s, (YY >= np.round(top)) & (XX >= pts[0][0])))
+    # the great dune: shaded to the left of its ridge line, sunlit to the right
     top = curve(v['great'], x)[None, :]
-    rx = curve(v['ridge'], YY[:, 0])[:, None]
-    soft = 1.4 + 3.0 * np.clip((YY - 30) / 34.0, 0, 1)
-    lit = sstep((XX - rx) / soft + 0.5)
-    down = np.clip((YY - top) / 34.0, 0, 1)
-    shade = 1.1 + 1.8 * np.clip((rx - XX) / 16.0, 0, 1)
-    s = lit * (9.6 - 2.9 * down) + (1 - lit) * shade
-    # the far dune's long shadow lies across the great dune's foot
-    edge = curve(v['cast'], x)[None, :] + 1.2 * (vn(XX, 0, 6.0, 81) - 0.5)
-    dark = sstep((YY - edge) / 1.6 + 0.5)
-    s = s + (2.7 - 0.9 * np.clip((YY - edge) / 9.0, 0, 1) - s) * dark * (lit > 0.5)
-    s = s + ripples(0.35, 71) * 0.4
-    out.append((s, YY >= np.round(top)))
+    down = np.clip((YY - top) / 30.0, 0, 1)
+    rx = curve(v['ridge'], YY[:, 0])[:, None] + 3.0 * (vn(0, YY, 6.0, 71) - 0.5)
+    lit = sstep((XX - rx) / 7.0 + 0.5)
+    hollow = np.exp(-((XX - curve(v['swale'], YY[:, 0])[:, None]) / 5.0) ** 2) * sstep((YY - top - 3) / 8.0)
+    s = lit * (9.0 - 2.9 * sstep(down * 1.3) - 0.8 * hollow - 0.8 * sstep((XX - 40) / 12.0)) + (1 - lit) * (1.0 + 1.4 * down)
+    out.append((s + ripples(71) * (0.2 + 0.2 * lit), YY >= np.round(top)))
+    # the right one, nearest us: the sun lies over its rounded back, and its near side falls into shade
+    top = curve(v['right'], x)[None, :]
+    back = 1.2 + 0.08 * np.clip(XX - 30, 0, 34) + 2.0 * (vn(XX, 0, 9.0, 64) - 0.5)
+    lit = 1 - sstep((YY - top - back) / 5.0 + 0.3)
+    s = lit * 8.2 + (1 - lit) * 1.8
+    out.append((s + ripples(61) * 0.25, (YY >= np.round(top)) & (XX >= v['right'][0][0])))
     return out
 
 
@@ -271,19 +273,12 @@ def dunes(art):
 
 # a clump: root (x, row), its stems (x offset, height, lean, head length), and the size of the tuft at its root
 OATS = {
-    True: [((18, 23), [(0, 8, 1, 3)], 3),
-           ((12, 15), [(-3, 7, -2, 3), (0, 10, 0, 4), (2, 8, 3, 4)], 4),
-           ((30, 40), [(-2, 5, -3, 3), (0, 9, 0, 4), (1, 5, 4, 3)], 3),
-           ((60, 33), [(-4, 8, -2, 3), (-1, 12, -1, 4), (2, 9, 1, 4)], 5),
-           ((6, 57), [(-4, 22, -2, 6), (-2, 36, -1, 7), (0, 25, 2, 7), (2, 34, 6, 8), (4, 27, 10, 7), (5, 18, 11, 6)], 12),
-           ((17, 66), [(-2, 13, -2, 5), (2, 17, 4, 6)], 9),
-           ((60, 65), [(-4, 11, -5, 5), (0, 17, -3, 6), (2, 12, 1, 4)], 9)],
-    False: [((14, 30), [], 3),
-            ((24, 43), [(-2, 5, -3, 3), (0, 9, 0, 4), (1, 5, 4, 3)], 3),
-            ((61, 34), [(-3, 7, -1, 3), (0, 12, -1, 3)], 4),
-            ((3, 60), [(-4, 33, 0, 5), (-2, 44, 1, 4), (1, 28, 5, 7), (3, 21, 9, 7), (4, 13, 9, 6)], 10),
-            ((16, 66), [(0, 13, 1, 5), (3, 10, 5, 5)], 8),
-            ((60, 65), [(-4, 9, -5, 5), (0, 14, -3, 6), (2, 10, 1, 4)], 8)],
+    True: [((12, 21), [(-3, 6, -3, 3), (-1, 11, -1, 4), (2, 8, 4, 4)], 4),
+           ((8, 64), [(-4, 22, -2, 6), (-2, 33, -1, 7), (0, 25, 3, 7), (2, 29, 8, 7), (4, 20, 11, 6), (6, 11, 13, 5)],
+            18)],
+    False: [((3, 29), [(-2, 7, -1, 3), (0, 12, 0, 4), (1, 6, 3, 3)], 4),
+            ((8, 66), [(-4, 19, -2, 5), (-2, 30, -1, 6), (0, 23, 3, 6), (2, 26, 8, 6), (4, 18, 11, 6), (6, 10, 13, 5)],
+             16)],
 }
 GUST = (3, 11, 13)                    # the pose it enters on the left, poses to cross, poses it takes to pass a stem
 
@@ -316,7 +311,7 @@ def oats(im, art, p):
         for j, (dx, h, lean, head) in enumerate(stems):
             b = wind(cx + dx + lean, p)
             push = b * (0.8 + 0.11 * h)
-            if not art and cx < 32 and cy - h < 30:      # beside the clock: the tall stems keep to the side column
+            if not art and cx < 10 and cy < 30:      # beside the clock: the tall stems keep to the side column
                 push = min(push, 11.0 - (cx + dx + lean) - head)
             path = stem_path(cx + dx, cy, h, lean, push)
             for i, (x, y) in enumerate(path):
@@ -353,8 +348,8 @@ CRAB = {                              # seen from the front, walking sideways: t
 }
 CRAB_LEGEND = {'k': ('fl_dune_crab', 0), 'B': ('fl_dune_crab', 7.4), 'b': ('fl_dune_crab', 4.4),
                'c': ('fl_dune_crab', 5.2), 'l': ('fl_dune_crab', 2.6)}
-HOME = {True: (45, 59), False: (45, 60)}
-SHORE_SPOT = {True: (37, 47), False: (38, 51)}
+HOME = {True: (34, 51), False: (37, 55)}
+SHORE_SPOT = {True: (51, 40), False: (51, 45)}
 
 
 def crab_at(art, p):
@@ -382,7 +377,7 @@ def crab(im, art, p):
 
 # ---- the veil of sand
 
-VEIL = {True: (14, 25), False: (28, 38)}
+VEIL = {True: (22, 29), False: (28, 35)}
 
 
 def veil(im, art, p):
@@ -395,7 +390,7 @@ def veil(im, art, p):
     y0, y1 = VEIL[art]
     top = np.round(curve(VIEW[art]['great'], np.arange(N)))
     for y in range(y0, y1 + 1):
-        x0 = int(np.argmax(top > y))                    # the first column of open air in this row
+        x0 = 18 + int(np.argmax(top[18:] > y))          # the first column of open air beyond the crest
         reach_ = 13 - 0.5 * (y - y0) + 4 * float(_hash(y, 3, 9))
         for i in range(int(reach_)):
             w = (0.35 + 0.65 * float(_hash(y, 1, 23))) * sstep((vn(x0 + i - 1.6 * p + 5 * y, y * 7, 7.0, 51) - 0.2) / 0.4)
