@@ -2,18 +2,19 @@
 
 The picture. From the rim, the land falls away bench after bench. Far tablelands stand against a sky of violet, rose
 and gold; below them a long headland of red rock catches the last sun on the sides that face it, low on the left; and
-under the line where the sun stops, cliff and slope go down by turns through plum into blue-violet. At the bottom the
-Colorado River swings round the headland's foot, one thin bright curve, partly hidden by the benches. In the near
+under the line where the sun stops, cliff and slope go down by turns through plum into blue-violet. At the bottom, in a
+cut of its own, the Colorado River comes out from behind a butte, thin and far, bends back round a low point of land and
+leaves behind our own ledge: a narrow mirror of the evening sky, lavender and rose with one touch of gold. In the near
 corner a ledge of pale sandstone, with a little snow left on it and a twisted juniper leaning over the gulf.
 
 Something alive. A golden eagle sails once round its circle in a loop: across the near side, away to the right, small
 along the far side, and back toward us. Meanwhile the shadow creeps up the headland and eases back, a gleam slides down
 the river, and a breath of wind leans the juniper's clumps, one and then the other.
 
-The canyon is a small height model (`land`): the height of each place follows from how near it is to the river, by a
-stair of cliffs and slopes of unlike height, with side canyons from smooth noise. `look` finds what each third of a
-pixel sees of it from the rim, and `canyon` gives each pixel the one thing it shows most of, in a whole step of a ramp,
-so that the edges stay crisp.
+The canyon is a small height model (`land`): the height of each place follows from how near it is to the valley's lowest
+line, by a stair of cliffs and slopes of unlike height, with side canyons from smooth noise. `look` finds what each third
+of a pixel sees of it from the rim, and `canyon` gives each pixel the one thing it shows most of, in a whole step of a
+ramp, so that the edges stay crisp. The river is laid over it by hand (`COURSE`), with the cut it lies in.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the eagle over the headland, wings spread, coming round.
@@ -47,6 +48,8 @@ pk.register_ramps({
     'ut_juniper': pk.make_ramp(['#0A1E2C', '#14363A', '#235040', '#447048', '#7E9A54', '#C0C878']),
     'ut_far': pk.make_ramp(['#2A2C6C', '#444A94', '#6A70B4', '#9498CC', '#BCBCE0', '#E4DCEE']),
     # this canyon in shade: blue-violet at the bottom, plum on the cliffs, mauve where the sky lights a bench
+    # the river in shade, a mirror of the evening sky: lavender-blue, pale rose, and gold where it faces the sunset
+    'ut_river': pk.make_ramp(['#5C54A0', '#7C74C0', '#A498D8', '#CCB0DC', '#ECC4D0', '#FFD8A8', '#FFE9B4']),
     'ut_gulf': pk.make_ramp(['#1E1848', '#33245E', '#4E3272', '#704482', '#965C92', '#BC7C9E']),
 })
 DAWN_TEXT_MAX = 3.6                         # behind the text the sky stays at or under this step of ut_dawn
@@ -121,18 +124,17 @@ def sky(art):
 # from where it is seen: the row of the horizon, the column ahead, the focal length in pixels, how deep the gulf is drawn
 VIEW = {True: (22.0, 31.0, 62.0, 1.0), False: (40.5, 32.0, 54.0, 0.60)}
 EYE = 1.0
-# the river's way over the plan, (x, z): it comes out of the distance, swings round the foot of a long headland and goes
-RIVER = [(70, 70), (40, 52), (24, 43), (12, 36), (5, 31), (-1, 27.6), (-5.6, 26.4), (-9, 27.8), (-12.5, 32), (-17, 38),
+# the valley's lowest line over the plan, (x, z): it swings round the foot of a long headland (the water itself: COURSE)
+VALLEY = [(70, 70), (40, 52), (24, 43), (12, 36), (5, 31), (-1, 27.6), (-5.6, 26.4), (-9, 27.8), (-12.5, 32), (-17, 38),
          (-34, 43), (-60, 45)]
-WIDE = 0.46
-# the land's height by its nearness to the river: cliff and slope by turns, no two alike
+# the land's height by its nearness to that line: cliff and slope by turns, no two alike
 STAIR = [(0, -15), (0.7, -14.8), (1.7, -13.8), (1.8, -12.2), (3.4, -11.9), (4.9, -10.2), (5.0, -7.6), (7.0, -7.2),
          (8.8, -5.2), (8.9, -4.2), (10.2, -4.0), (11.8, -2.6), (11.95, 0.2), (18, 0.4), (20, 1.4), (20.2, 4.0), (300, 4.2)]
 # the tablelands that stand up behind: from and to (x, z), half as wide as, their tops
 TABLES = [((14, 66), (70, 72), 7.0, 8.4), ((-34, 74), (-30, 75), 2.6, 6.0), ((-70, 84), (-52, 84), 6.0, 4.0)]
 SUN = (-0.90, -0.43)                        # toward the sun over the plan: low on the left, a little behind us
 DUSK = -6.6                                 # the height below which the canyon lies in shadow
-BUTTE = (3.8, 25.0)                         # where a near butte stands
+BUTTE = (5.4, 23.0)                         # where a near butte stands
 SEED = 59
 GRID, SUB = 0.125, 3
 
@@ -150,11 +152,11 @@ def spline(pts, n=10):
 
 
 def land():
-    """The plan: {river: distance to it, h: height, face: 1 where the ground falls toward the sun, steep}."""
+    """The plan: {h: height, face: 1 where the ground falls toward the sun, steep, butte: 1 on the near butte}."""
     gx, gz = np.arange(-70, 70, GRID), np.arange(6, 120, GRID)
     x, z = np.meshgrid(gx, gz)
     d = np.full(x.shape, 1e9)
-    way = spline(RIVER)
+    way = spline(VALLEY)
     for (ax, az), (bx, bz) in zip(way, way[1:]):
         dx, dz = bx - ax, bz - az
         t = np.clip(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz + 1e-9), 0, 1)
@@ -166,9 +168,12 @@ def land():
     o = np.where(d < 1.0, d, np.maximum(o, .85))
     near = (np.interp(z, [0, 12, 17, 21, 24, 26, 28], [7.0, 5.4, 3.8, 2.2, -1.5, -1.2, 60])     # our side stays low
             + 2.4 * (vn(x, z, 4, 95) - .5) + 0.8 * (vn(x, z, 1.5, 78) - .5))
-    # but for one butte on it, which hides the river's way on from the bend
-    butte = 4.6 - 1.25 * np.hypot((x - BUTTE[0]) / 1.7, z - BUTTE[1]) + 1.6 * (vn(x, z, 2.6, 97) - .5)
-    o = np.maximum(np.minimum(o, near), np.where(z < 28, butte, -9))
+    # but for one butte on it, behind which the river comes out
+    butte = 7.2 - 1.25 * np.hypot((x - BUTTE[0]) / 1.7, z - BUTTE[1]) + 1.6 * (vn(x, z, 2.6, 97) - .5)
+    butte = np.where(z < 28, butte, -9)
+    o = np.minimum(o, near)
+    stands = butte > np.maximum(o, .8)
+    o = np.maximum(o, butte)
     h = np.interp(o, [a for a, _ in STAIR], [b for _, b in STAIR])
     for (ax, az), (bx, bz), half, tall in TABLES:
         t = np.clip((x - ax) / (bx - ax), 0, 1)
@@ -178,7 +183,7 @@ def land():
     dz, dx = np.gradient(o, GRID)
     face = (-dx * SUN[0] - dz * SUN[1]) / (np.hypot(dx, dz) + 1e-6)
     hz, hx = np.gradient(h, GRID)
-    return gx, gz, dict(river=d, h=h, face=face, steep=np.hypot(hx, hz))
+    return gx, gz, dict(h=h, face=face, steep=np.hypot(hx, hz), butte=stands * 1.0)
 
 
 _LAND = []
@@ -209,11 +214,10 @@ def look(art):
 
 
 def canyon(art, g, climb=0.0):
-    """The canyon's colours when the shadow has climbed by `climb`: (where it is, where its water is, im). Each pixel takes the one thing it shows
-    most of (water, cliff, slope or bench, in the sun or not), in a whole step of that ramp."""
+    """The canyon's colours when the shadow has climbed by `climb`: (where it is, where the near butte is, im).
+    Each pixel takes the one thing it shows most of (cliff, slope or bench, in the sun or not), in a whole step."""
     h, face = g['h'], g['face']
-    water = g['river'] < WIDE * (1 if art else 1.2)
-    kind = np.select([~g['hit'], water, g['steep'] > 2.2, g['steep'] > .35], [0, 1, 2, 3], 4)     # 2 cliff, 3 slope, 4 bench
+    kind = np.select([~g['hit'], g['steep'] > 2.2, g['steep'] > .35], [0, 2, 3], 4)               # 2 cliff, 3 slope, 4 bench
     line = DUSK + climb + 1.0 * (vn(g['x'], g['z'], 6, 9) - .5)
     line = line + 30 * ((g['z'] < 26.5) | ((g['x'] < -13) & (g['z'] < 40)))           # our own rim shades our side
     sun = ((h > line) & (face > 0.12) & (kind > 1) & (kind < 4)) | ((kind == 4) & (h > line + 1.2))
@@ -221,30 +225,85 @@ def canyon(art, g, climb=0.0):
     up = (h + 15) / 16
     code = kind * 3 + np.where(sun, 2, np.where(rose, 1, 0))
     tone = np.choose(np.minimum(code, 14), [
-        0 * h, 0 * h, 0 * h, 8.4 + 0 * h, 8.4 + 0 * h, 8.4 + 0 * h,
+        0 * h, 0 * h, 0 * h, 0 * h, 0 * h, 0 * h,
         0.4 + 3.6 * up + 1.3 * face, 1.6 + 1.6 * face, 4.8 + 3.4 * face,
         1.8 + 4.4 * up + 1.4 * face, 1.4 + 1.6 * face, 3.6 + 3.0 * face,
         3.6 + 4.6 * up, 3.6 + 4.6 * up, 5.0 + 0 * h])
     cut = lambda a: a.reshape(N, SUB, N, SUB).transpose(0, 2, 1, 3).reshape(N, N, SUB * SUB)        # noqa: E731
     code, tone, z = cut(code), cut(tone), cut(g['z'])
     count = np.stack([(code == k).sum(-1) for k in range(15)], -1)
-    water = count[..., 3:6].sum(-1) >= SUB * SUB / 3           # it is thin: a third of a pixel is enough
-    beside = np.roll(water, 1, 1) | np.roll(water, -1, 1)
-    water &= beside | np.roll(water | beside, 1, 0)             # no lone pixel hooks up at an end of it
-    count[..., 3:6] *= water[..., None]
-    k = np.where(water, 3, count.argmax(-1))
-    same = np.where(water[..., None], code // 3 == 1, code == k[..., None])
+    k = count.argmax(-1)
+    same = code == k[..., None]
     tone, z = (tone * same).sum(-1) / same.sum(-1), (z * same).sum(-1) / same.sum(-1)
     im = colours('ut_gulf', np.round(tone * 2) / 2)
-    for codes, name in (((3,), 'ut_dawn'), ((8,), 'ut_rock'), ((7, 10, 11, 14), 'ut_pink')):
+    for codes, name in (((8,), 'ut_rock'), ((7, 10, 11, 14), 'ut_pink')):
         m = np.isin(k, codes)
         im[m] = colours(name, np.round(tone))[m]
     half = k % 3 == 1                                           # the sun's edge: rose, on its way to violet
     im[half] = im[half] * .7 + arr(ramp('ut_gulf', 3)) * .3
     haze = arr(ramp('ut_dawn', 5.6)) * .55 + arr(ramp('ut_far', 6)) * .45
-    a = np.clip((z - 30) / 75, 0, .62) * np.where(k // 3 == 1, .4, 1)
+    a = np.clip((z - 30) / 75, 0, .62)
     im = im * (1 - a[..., None]) + haze * a[..., None]
-    return k >= 3, k // 3 == 1, im
+    return k >= 3, cut(g['butte']).mean(-1) > .5, im
+
+
+# ---- the river at the bottom of it
+
+# its way over the picture, (column, row, how wide): thin and flat where it comes out from behind the near butte, round the
+# foot of a low point of land on the left, then wider toward us until our own ledge hides it
+COURSE = {True: [(44, 45.4, .9), (37, 46.0, .9), (32, 47.8, 1.0), (27, 48.0, 1.0), (21, 50.4, 1.0), (15.5, 50.4, 1.2),
+                 (10, 52.6, 1.5), (8.4, 55.6, 1.9), (12, 57.6, 1.7), (18, 57.8, 1.8), (23, 59.4, 2.1), (29, 59.6, 2.1),
+                 (34, 61.4, 2.4), (44, 62.8, 2.5)],
+          False: [(41, 52.6, .9), (36, 52.8, .9), (31, 54.4, 1.0), (26, 54.4, 1.0), (20, 55.5, 1.0), (15, 55.5, 1.1),
+                  (9.6, 57.4, 1.5), (9.4, 59.4, 1.8), (14, 60.6, 1.6), (20, 60.4, 1.7), (26, 61.6, 2.0), (33, 61.8, 2.0),
+                  (46, 63.8, 2.2)]}
+# a knoll on the point of land, which hides a little of the far arm: the top row of each column, from the first on
+KNOLL = {True: (21, [49, 48, 48, 47, 48, 48]), False: (22, [54, 53, 53, 54, 54])}
+BANK = '#2C4652'
+
+
+def river(art, butte):
+    """{water: how far along it each of its pixels lies (0..1), under: the cut it lies in, (column, row) to colour}."""
+    way = spline(COURSE[art], 24)
+    run = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(way[:, :2], axis=0).T))])
+    run /= run[-1]
+    sub = (np.arange(5) + .5) / 5
+    at = np.full((N, N), -1.0)
+    for y in range(44, N):
+        for x in range(N):
+            px, py = np.meshgrid(x + sub, y + sub)
+            d = np.hypot(px[..., None] - way[:, 0], py[..., None] - way[:, 1])
+            best = (d - way[:, 2] / 2).argmin(-1)
+            inside = np.take_along_axis(d - way[:, 2] / 2, best[..., None], -1)[..., 0] < 0
+            if inside.mean() >= .42:
+                at[y, x] = run[int(np.median(best[inside]))]
+    x0, tops = KNOLL[art]
+    knoll = {(x0 + i, y): 5.6 if y == top else 3.6 if i < 2 else 1.8
+             for i, top in enumerate(tops) for y in range(top, max(tops) + 3)}
+    for x, y in knoll:
+        at[y, x] = -1
+    turn = run[int(way[:, 0].argmin())]                         # where the bend is: the far arm before it, the near one after
+    at[(at >= 0) & (at < turn) & butte] = -1
+    water, under = at >= 0, {}
+    for y, x in zip(*np.nonzero(water)):
+        far = at[y, x] < turn
+        # above it the wall of the cut: on the far arm a dark cliff; on the near one the point's bank, cliff and rim
+        for up, c in enumerate([0.0] if far else [BANK, BANK if x < 17 else 0.2, 0.2], 1):
+            if not water[y - up, x]:
+                under.setdefault((x, y - up), c)
+            else:
+                break
+        if y + 1 < N and not water[y + 1, x]:
+            under[(x, y + 1)] = 5.0 if far else 4.6            # below it the point's flat top, or the brow of our side
+    for y, x in zip(*np.nonzero(water)):                        # and the outer wall of the bend
+        if x < 14 and not water[y, :x].any():
+            under[(x - 1, y)], under[(x - 2, y)] = 0.0, 0.8
+    for x, y in list(under):                                    # the butte stands in front of the far arm's cut
+        near = max(at[min(N - 1, y + 1), x], at[y - 1, x]) >= turn
+        if water[y, x] or (butte[y, x] and not near):
+            del under[x, y]
+    under.update(knoll)
+    return dict(water=at, under=under)
 
 
 # ---- our rim: a ledge of pale sandstone in the near corner, with a twisted juniper leaning out over the gulf
@@ -430,10 +489,11 @@ def shadow(p):
     return float(ease((p - 5) / 9.0) * (1 - ease((p - 19) / 10.0)))
 
 
-def gleam(art, p):
-    """The light on the river: a soft bright stretch that slides along it, from far upstream to the bend and on."""
-    at = -8 + 66 * float(ease((p - 2) / 26.0))
-    return 1.9 * np.exp(-((XX - at) / 6.0) ** 2)
+def shine(at, p):
+    """The river's tone at the places `at` along it: lavender far off, rose nearer, and one short gleam of gold, which
+    starts on the bend, slides down the near arm, and comes round again along the far one."""
+    g = (0.62 + 1.4 * float(ease(p / BEATS))) % 1.4 - .2
+    return 2.6 + 2.2 * at + 4.4 * np.exp(-((at - g) / .075) ** 2)
 
 
 STIR = {10: 1, 11: 1, 12: 1, 17: 2, 18: 2, 19: 2}              # the poses when a breath of wind leans a clump
@@ -445,7 +505,8 @@ _STILL = {}
 def stills(art):
     if art not in _STILL:
         g = look(art)
-        _STILL[art] = [canyon(art, g, CLIMB * i / (LEVELS - 1)) for i in range(LEVELS)]
+        views = [canyon(art, g, CLIMB * i / (LEVELS - 1)) for i in range(LEVELS)]
+        _STILL[art] = views, river(art, views[0][1])
     return _STILL[art]
 
 
@@ -453,11 +514,14 @@ def frame_at(p, art):
     im = sky(art)
     u = shadow(p) * (LEVELS - 1)
     i = min(int(u), LEVELS - 2)
-    (on, wet, a), (_, _, b) = stills(art)[i], stills(art)[i + 1]
+    views, cut = stills(art)
+    (on, _, a), (_, _, b) = views[i], views[i + 1]
     c = a + (b - a) * (u - i)
     im[on] = c[on]
-    far = np.clip((56 - YY) / 12, 0, 1) if art else np.clip((60 - YY) / 10, 0, 1)
-    im[wet] = colours('ut_dawn', 7.5 - 1.3 * far + gleam(art, p))[wet]
+    for (x, y), tone in cut['under'].items():
+        im[y, x] = arr(tone if isinstance(tone, str) else ramp('ut_gulf', tone))
+    wet = cut['water'] >= 0
+    im[wet] = colours('ut_river', shine(cut['water'], p))[wet]
     rim(im, art)
     juniper(im, art, STIR.get(p, 0))
     eagle(im, art, p)
