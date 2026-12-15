@@ -435,139 +435,173 @@ def still(art, deep):
 # ---- the cranes: fixed hand-drawn sprites, facing right, mirrored for left, never rotated
 
 CRANES = {
-    # near cranes, 9 rows: a small head with its crown, a long neck, the body with its drooping bustle behind, long
-    # legs
-    'stand': ['....hc.',
-              '....hhb',
-              '....n..',
-              '...nn..',
-              '..GGn..',
-              '.LGGgg.',
-              'drrgg..',
-              '.d.k...',
-              '..k.k..'],
-    'feed': ['........',
-             '........',
-             '........',
-             '..GGg...',
-             '.LGGgg..',
-             'drrgg.n.',
-             '.d.k...n',
-             '...k...h',
-             '..k.k..b'],
-    'alert': ['...hc..',
-              '...hhb.',
-              '...n...',
-              '...n...',
-              '..Gn...',
-              '.LGgg..',
-              'drrgg..',
-              '.d.k...',
-              '...kk..'],
-    # the dance: a bow with the wings half raised, a hop with the wings half open and the legs hanging, and the
-    # wings half open on the ground
-    'bow': ['........',
-            '........',
-            '.W......',
-            '.WW.....',
-            '..WGGn..',
-            '.LGGg.n.',
-            'drrg...h',
-            '.d.k...b',
-            '..k.k...'],
+    # near cranes, 13 rows: a small head with a pointed bill and the crown, a long thin S-curved neck rising from the
+    # front of a slim tilted body, the rusty back, and long thin legs with a gap between them
+    'stand': ['....hc..',
+              '....hbb.',
+              '....n...',
+              '...n....',
+              '...n....',
+              '....n...',
+              '.rrGn...',
+              'dGGGGg..',
+              '.dggg...',
+              '..k.k...',
+              '..k.k...',
+              '..k.k...',
+              '.k..k...'],
+    'alert': ['...hc...',
+              '...hbb..',
+              '...n....',
+              '...n....',
+              '....n...',
+              '....n...',
+              '.rrGn...',
+              'dGGGgg..',
+              '.dggg...',
+              '..k.k...',
+              '..k.k...',
+              '..k..k..',
+              '..k..k..'],
+    # feeding: the neck angled forward and down, the bill to the water
+    'feed': ['.........',
+             '.........',
+             '.........',
+             '.........',
+             '.........',
+             '.rrG.....',
+             'dGGGGn...',
+             '.dggg.n..',
+             '..k.k..n.',
+             '..k.k...h',
+             '..k.k...b',
+             '..k.k....',
+             '.k..k....'],
+    # the dance: a bow with the wings lifting, the wings half open, a hop with the legs hanging
+    'bow': ['.........',
+            '.........',
+            '.........',
+            '.........',
+            'WW.......',
+            'WWWG.....',
+            '.WGGGn...',
+            'drggg.n..',
+            '.dgg...n.',
+            '..k.k...h',
+            '..k.k...b',
+            '..k.k....',
+            '.k..k....'],
     'spread': ['.....hc.',
-               '.....hhb',
-               '.W...n..',
-               '.WW..n..',
-               '..WWGn..',
-               '.LGGgg..',
-               'drrgg...',
-               '.d.k....',
-               '...k.k..'],
-    'hop': ['.W...hc.',
-            '.WW..hhb',
-            '..WW.n..',
-            '...WGn..',
-            '.LGGgg..',
-            'drrgg...',
-            '.d.k....',
-            '...kk...',
+               '.....hbb',
+               'WW...n..',
+               'WWW.n...',
+               '.WWWn...',
+               '..WWn...',
+               '.rWGn...',
+               'dGGGGg..',
+               '.dggg...',
+               '..k.k...',
+               '..k.k...',
+               '..k.k...',
+               '.k..k...'],
+    'hop': ['.....hc.',
+            '.....hbb',
+            'WW...n..',
+            'WWW.n...',
+            '.WWWn...',
+            '..WWn...',
+            '.rWGn...',
+            'dGGGGg..',
+            '.dggg...',
+            '..k.k...',
+            '..k..k..',
+            '...k..k.',
             '........'],
     # landing: both wings swept up and back, braking, the body tilted up, the long legs reaching forward
-    'land': ['........',
-             'W.......',
-             'WWW.....',
-             '.WWWW.hc',
-             '..WWLnhb',
-             '..dGGg..',
-             '...k..k.',
-             '...k...k',
-             '........'],
-    'fold': ['........',
-             '........',
-             '.W...hc.',
-             '.WW..hhb',
-             '..WW.n..',
-             '..LGGn..',
-             '.drgg...',
-             '..d.k...',
-             '....kk..'],
-    'walk': ['....hc.',
-             '....hhb',
-             '....n..',
-             '...nn..',
-             '..GGn..',
-             '.LGGgg.',
-             'drrgg..',
-             '.d.k...',
-             '...k.k.'],
-    # gliding in, nearer: the neck stretched forward, the legs dangling behind, the wings raised in a V seen from the
+    'land': ['W........',
+             'WW.......',
+             '.WW......',
+             '.WWW...hc',
+             '..WWW.nhb',
+             '...WWLn..',
+             '..dGGGg..',
+             '...dgg...',
+             '....k.k..',
+             '....k..k.',
+             '.....k..k',
+             '.........',
+             '.........'],
+    'fold': ['.....hc.',
+             '.....hbb',
+             '.....n..',
+             '.W..n...',
+             '.WW.n...',
+             '..WWn...',
+             '.rWGn...',
+             'dGGGGg..',
+             '.dggg...',
+             '..k.k...',
+             '..k.k...',
+             '..k.k...',
+             '.k..k...'],
+    'walk': ['....hc..',
+             '....hbb.',
+             '....n...',
+             '...n....',
+             '...n....',
+             '....n...',
+             '.rrGn...',
+             'dGGGGg..',
+             '.dggg...',
+             '..k.k...',
+             '..k..k..',
+             '.k...k..',
+             '.k....k.'],
+    # gliding in, nearer: the neck stretched forward, the legs trailing, the wings raised back in a V seen from the
     # side, or swept down
-    'glide': ['..W.....',
-              '...WW...',
-              'kLGGgnhb',
-              '.k......'],
-    'glide2': ['kLGGgnhb',
-               '..WWW...',
-               '.WW.....'],
-    # small cranes in the middle distance, 6 rows
-    'm_stand': ['...hb',
-                '...n.',
-                '..Gn.',
-                'dGgg.',
-                '.gg..',
-                '.k.k.'],
-    'm_feed': ['.....',
-               '.....',
-               '.GG..',
-               'dGgn.',
-               '.gg.h',
-               '.k...'],
-    'm_alert': ['..hb.',
-                '..n..',
-                '..n..',
-                'dGg..',
-                '.gg..',
-                '..k..'],
-    'm_glide': ['.W...',
-                '..WW.',
-                'kGgnb'],
-    # far specks, 2-3 rows
-    'f_stand': ['.y',
-                'xx'],
-    'f_tall': ['.y',
-               'yx',
-               'xx'],
-    'f_feed': ['xx.',
-               '.xy'],
-    'f_low': ['yxx'],
-    # the skein, tiny: a shallow uneven V, and a level line
-    's_v': ['x..x',
-            '.xx.'],
-    's_v3': ['x.x',
-             '.x.'],
-    's_line': ['xxxx'],
-    's_line3': ['xxx'],
+    'glide': ['..W.......',
+              '...WW.....',
+              '....WW....',
+              'kkdGGGgnhb'],
+    'glide2': ['kkdGGGgnhb',
+               '....WW....',
+               '...WW.....'],
+    # cranes in the middle distance, 7 rows, upright
+    'm_stand': ['..hb',
+                '..n.',
+                '..n.',
+                '.Gn.',
+                'dgg.',
+                '.k.k',
+                '.k.k'],
+    'm_alert': ['.hb',
+                '.n.',
+                '.n.',
+                'Gn.',
+                'gg.',
+                'k.k',
+                'k.k'],
+    # far cranes: a 2 px upright tick with the head a pixel to one side
+    'f_tick': ['.y',
+               'x.',
+               'x.'],
+    'f_low': ['y.',
+              'x.',
+              'x.'],
+    # the skein: gliding cranes 6-7 px long, the wings bowed or angled, a short neck forward (right) and the legs
+    # trailing behind (left)
+    's_bow': ['..xxx..',
+              '.x...xx',
+              'y......'],
+    's_angle': ['...x...',
+                '.xx.xxx',
+                'y......'],
+    's_bow6': ['..xx..',
+               '.x..xx',
+               'y.....'],
+    's_angle6': ['..x...',
+                 '.x.xxx',
+                 'y.....'],
 }
 
 # each sprite's foot row (how far its feet sit below its top row) and the column of its feet
@@ -642,7 +676,7 @@ def draw_crane(im, art, name, facing, x, foot, kinds, refl=True, water_foot=None
     if refl and kind != 'sky':
         for px, py, ch in pix:
             ry = 2 * wf + 1 - py
-            if 0 <= px < N and 0 <= ry < N and kinds.get((px, ry)) == 'water':
+            if 0 <= px < N and 0 <= ry < N and kinds.get((px, ry)) == 'water' and (ry - wf) % 3 != 0:
                 a = 0.26 * max(0.0, 1 - (ry - wf) / 10.0)
                 put(im, px, ry, lerp(cols[ch], R('co_cranes_water', 1.0), 0.45), a)
     for px, py, ch in pix:
@@ -652,30 +686,26 @@ def draw_crane(im, art, name, facing, x, foot, kinds, refl=True, water_foot=None
 # ---- the standing cranes: (column, depth 0..1, sprite, facing), in loose groups at every depth
 
 def _flock():
+    """The cranes standing in the water, in a few loose groups at different depths with open water between them."""
     out = []
-    # far: loose bands of specks along the far water, uneven in spacing and depth, a clear pixel between neighbours
     rnd = random.Random(7)
-    kinds = ['f_stand', 'f_stand', 'f_tall', 'f_feed', 'f_low']
-    for t0, xs in ((0.05, (1, 6, 12, 16, 22, 28, 33, 45, 50, 56, 61)), (0.13, (3, 9, 18, 25, 31, 39, 47, 53, 59)),
-                   (0.21, (6, 14, 21, 36, 43, 62))):
-        for x in xs:
-            out.append((x + rnd.choice((-1, 0, 0, 1)), t0 + rnd.uniform(-0.02, 0.025), rnd.choice(kinds),
-                        rnd.choice((1, -1))))
-    # the middle distance
-    for x, t, s, f in ((9, 0.31, 'm_stand', 1), (15, 0.34, 'm_feed', 1), (28, 0.37, 'm_stand', -1),
-                       (45, 0.28, 'm_stand', 1), (36, 0.33, 'm_alert', -1), (58, 0.31, 'm_feed', 1),
-                       (2, 0.43, 'm_alert', 1)):
-        out.append((x, t, s, f))
-    # near: two loose groups
-    for x, t, s, f in ((3, 0.78, 'stand', 1), (14, 0.86, 'feed', -1), (23, 0.7, 'alert', -1),
-                       (35, 0.66, 'feed', 1)):
-        out.append((x, t, s, f))
+    # far: two small groups of upright ticks
+    for x, t in ((6, 0.05), (9, 0.11), (14, 0.07), (17, 0.14), (22, 0.06),
+                 (46, 0.1), (50, 0.06), (57, 0.13)):
+        out.append((x, t, rnd.choice(['f_tick', 'f_tick', 'f_low']), rnd.choice((1, -1))))
+    # the middle distance: one loose group
+    for x, t, s_, f in ((26, 0.34, 'm_stand', 1), (33, 0.39, 'm_alert', 1), (36, 0.3, 'm_stand', -1),
+                        (43, 0.36, 'm_stand', 1)):
+        out.append((x, t, s_, f))
+    # near, in the left group with the dancing pair
+    for x, t, s_, f in ((0, 0.68, 'stand', 1), (26, 0.78, 'feed', -1)):
+        out.append((x, t, s_, f))
     return out
 
 
 FLOCK = _flock()
 # the dancing pair, in the near left group: (column, depth, facing)
-DANCERS = [(8, 0.92, 1), (16, 0.95, -1)]
+DANCERS = [(9, 0.96, 1), (16, 0.92, -1)]
 DANCE_SEQ = [('bow', 'stand'), ('spread', 'bow'), ('hop', 'spread'), ('spread', 'hop'), ('hop', 'spread'),
              ('spread', 'bow'), ('stand', 'stand')]
 DANCE_LIFT = {'hop': 2}
@@ -695,18 +725,21 @@ def standing(im, art, p, kinds):
 # ---- the skein: cranes gliding high, descending in stages, landing; and a fresh skein gliding in
 
 # frame 0's skein, each bird's (left column, row of its lowest pixel): art, a long loose line high in the sky with two
-# stragglers below it; face, loose in the two side columns beside the clock
-SKY_A = {True: [(6, 11), (10, 8), (15, 10), (19, 6), (24, 8), (29, 5), (33, 7), (38, 4), (43, 6), (13, 14), (27, 12)],
-         False: [(1, 5), (5, 8), (2, 12), (5, 15), (0, 18), (4, 22), (1, 25), (56, 7), (59, 11), (56, 16), (60, 20)]}
-# each bird's size in the sky (4 or 3 wide), and when it sets off (pose) and how long it glides (poses)
-SKY_SIZE = [4, 4, 3, 4, 3, 4, 4, 3, 4, 3, 4]
-DEPART = {True: [6, 5, 7, 3, 6, 4, 5, 3, 4, 8, 7], False: [9, 8, 7, 6, 5, 4, 3, 3, 5, 7, 9]}
+# stragglers below it; face, a few at uneven heights in the two side columns beside the clock, the rest still above
+# the panel's top edge, gliding into view in turn
+SKY_A = {True: [(2, 12), (9, 8), (16, 13), (21, 5), (28, 9), (34, 4), (40, 8), (46, 3), (51, 7), (10, 17),
+                (31, 15)],
+         False: [(0, 4), (3, 11), (1, 17), (3, 24), (2, -6), (1, -12), (56, 7), (57, 15), (55, 22), (56, -5),
+                 (57, -12)]}
+# each bird's length in the sky (7 or 6), and when it sets off (pose) and how long it glides (poses)
+SKY_SIZE = [7, 7, 6, 7, 6, 7, 7, 6, 7, 6, 7]
+DEPART = {True: [6, 5, 7, 3, 6, 4, 5, 3, 4, 8, 7], False: [9, 7, 5, 3, 11, 13, 4, 6, 8, 10, 12]}
 GLIDE = [11, 11, 10, 10, 11, 11, 10, 11, 10, 9, 10]
 # the three that come in near and land: bird -> (landing column, depth)
 LANDERS = {3: (44, 0.50), 6: (52, 0.84), 8: (57, 0.62)}
 # the far ones settle among the far specks: bird -> the column they aim for
-FAR_AIM = {0: 6, 1: 12, 2: 24, 4: 20, 5: 46, 7: 49, 9: 15, 10: 28}
-FAR_AIM_FACE = {0: 4, 1: 9, 2: 14, 4: 22, 5: 46, 7: 52, 9: 18, 10: 58}
+FAR_AIM = {0: 6, 1: 9, 2: 22, 4: 17, 5: 46, 7: 57, 9: 14, 10: 50}
+FAR_AIM_FACE = {0: 6, 1: 9, 2: 14, 4: 22, 5: 46, 7: 50, 9: 17, 10: 57}
 REENTER = 20                      # the first pose a fresh skein may glide in from the edge
 
 
@@ -746,12 +779,11 @@ def glide_point(art, b, u):
 
 
 def sky_sprite(b, p, art=True):
-    """A tiny bird's shape at pose p: mostly a shallow V, now and then a level line, each bird on its own phase. On
-    the face, where the birds come down the narrow side columns one above another, only the V."""
-    big = SKY_SIZE[b] == 4
-    if art and (p + 2 * b) % 5 == 0:
-        return 's_line' if big else 's_line3'
-    return 's_v' if big else 's_v3'
+    """A gliding crane's shape at pose p: the wings bowed, now and then angled, each bird on its own phase."""
+    big = SKY_SIZE[b] == 7
+    if (p + 2 * b) % 5 == 0:
+        return 's_angle' if big else 's_angle6'
+    return 's_bow' if big else 's_bow6'
 
 
 def skein_states(art, b, p):
@@ -776,15 +808,13 @@ def skein_states(art, b, p):
         x, y = round(x), round(y)
         if b in LANDERS:
             foot = landing(art, b)[1]
-            if u < 0.35:
+            if u < 0.5:
                 out.append((sky_sprite(b, p, art), face, x, y, None))
-            elif u < 0.65:
-                out.append(('m_glide', face, x, y, None))
             else:
                 out.append((('glide' if p % 2 else 'glide2'), face, x, y, (foot if foot - y < 9 else None)))
         else:
             # coming in over the far flock, a level line: a V over a standing bird would make an X
-            out.append(('s_line3' if u > 0.75 else sky_sprite(b, p, art), face, x, y, None))
+            out.append((sky_sprite(b, p, art), face, x, y, None))
         return out
     if b not in LANDERS:
         return out
