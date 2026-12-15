@@ -1,21 +1,24 @@
 """austin-bats: Bats over Austin, for the Texas series.
 
 The picture. A warm summer evening on the lake in Austin. A plain, long, low concrete road bridge on shallow arches goes
-away from us to the left, dark violet against the sunset, its parapet catching the last light. From under its near arch
-a ribbon of bats pours out: small, dense marks over the gold of the arch and the water, then up past the deck and out
-across the bright band of the sky, where it bends once, spreads, and comes nearer, until single bats show their fingered
-wings and ears. Between the dark bats are others farther off, only a little darker than the sky behind them, so that
-the ribbon has depth without turning to smoke. Three small kayaks rock on the lake, and their paddlers look up.
+away from us to the left, dark violet against the sunset, its parapet catching the last light. From the shadow under
+its near arch a ribbon of bats pours out: a tight band of small marks, all heading one way, that crosses the open gold
+sky inside the arch, climbs past the deck and runs out over the bright band of the sunset. There it bends once, spreads,
+and comes nearer, until the largest bats show their wings, each banked at its own slant. Between the dark bats are
+others farther off, only a little darker than the sky behind them, so that the ribbon has depth without turning to
+smoke. Three small kayaks rock on the lake, and their paddlers look up.
 
 The story (48 frames at 200 ms). The stream flows on without a seam: a bat takes two loops from the arch to the edge of
 the panel, with the bat of the next loop one loop behind it. Every bat keeps to one curve (`path`), each with its own
 place across the ribbon, and moves once in three frames. A third of them move on each frame, so that the ribbon is
-always flowing while no pixel is crossed by two bats within three frames. `flock` chooses the bats so that none ever
-touches another once it is clear of the arch, or they would run together into chains.
+always flowing while no pixel is crossed by two bats within three frames. `flock` chooses the bats so that none of the
+dark ones ever touches another, or they would run together into chains, and so that none crosses a pier or drops to the
+shore: a loose cluster round a pier reads as a bush growing on it.
 
 The face. The same scene, lower: the ribbon climbs across the sunset below the date, bends up and leaves through the
-left side column. Nothing at x 10-54 above row 28 moves; `flock` refuses a bat that would. The art version has the
-bridge larger, the ribbon's bend whole in the sky, and three thin drifts of evening cloud.
+left side column, where the glow of the sunset reaches higher so that dark bats still show. Nothing at x 10-54 above row
+28 moves; `flock` refuses a bat that would. The art version has the bridge larger, the ribbon's bend whole in the sky,
+its largest bats, and three thin drifts of evening cloud.
 
 The tx_ ramps and the first helpers are the opener's (bluebonnets_hill_country.py); tx_austin_bridge (dark concrete with
 a lit edge) and tx_austin_shore (hazy trees) are this design's own.
@@ -131,30 +134,32 @@ def curve(pts, x):
 
 PLAN = {
     True: dict(
-        seed=3, second=0.30, wide=([0, .06, .3, .6, 1], [6, 3.4, 3.4, 5.6, 9.5]),
+        seed=3, side=0.0, wide=([0, .3, .5, .65, 1], [1.6, 2.8, 3.4, 5.6, 9.5]),
         sky=[(0, 2.2), (7, 3.6), (13, 5.0), (19, 6.4), (26, 7.6), (34, 8.8), (43, 9.6)],
-        glow=(8, 36), horizon=43, vanish=-10, rise=14.5, drop=6.0,
-        trees=[(0, 37.4), (5, 36.8), (12, 38.6), (22, 40.2), (34, 41), (46, 40), (56, 40.8), (64, 39.6)],
+        glow=(8, 36), horizon=43, vanish=-10, rise=16.5, drop=6.0,
+        trees=[(0, 37.4), (5, 36.8), (12, 38.6), (22, 41), (30, 43), (46, 43.2), (56, 43), (64, 42.6)],
         clouds=[(30, 58, 22, 2, 3), (40, 66, 17, 2, 5), (-4, 12, 12, 2, 8)],
-        path=[(57, 36), (52, 41), (44, 44.6), (36, 41), (29, 31), (18, 26), (10, 20), (14, 12), (28, 9),
-              (44, 9), (56, 4), (70, -6)],
+        path=[(61, 30), (57, 34.4), (50, 37), (43, 35.8), (37, 32.6), (31, 28.4), (20, 24.4), (10, 19), (14, 11.6),
+              (28, 9), (44, 9), (56, 4), (70, -6)],
         kayaks=[('r', 8, 56, 1), ('t', 33, 60, -1), ('y', 46, 54, 1)],
     ),
     False: dict(
-        seed=3, second=0.30, wide=([0, .06, .3, .6, 1], [5, 2.4, 3.4, 4.4, 4]),
+        seed=3, side=1.5, wide=([0, .3, .5, .65, 1], [1.4, 2.3, 2.8, 4.4, 4]),
         sky=[(0, 0.5), (12, 1.8), (24, 3.4), (28, 5.0), (32, 6.6), (38, 8.2), (48, 9.5)],
-        glow=(8, 44), horizon=49, vanish=-10, rise=10.0, drop=4.6,
-        trees=[(0, 44.8), (5, 44.2), (12, 45.8), (22, 47), (34, 47.4), (46, 46.6), (56, 47.2), (64, 46.4)],
+        glow=(8, 44), horizon=50, vanish=-10, rise=13.5, drop=4.6,
+        trees=[(0, 45.4), (5, 44.8), (12, 46.4), (22, 48), (30, 50), (46, 50.2), (56, 50), (64, 49.6)],
         clouds=[],
-        path=[(57, 44), (52, 48), (44, 51), (36, 47.6), (30, 40), (21, 35), (10, 31.4), (4.6, 23), (4.6, 10), (6, -8)],
+        path=[(61, 39), (57, 42.6), (50, 45), (43, 44), (37, 41), (30, 37.4), (21, 34), (10, 30.6), (4.6, 23),
+              (4.6, 10), (6, -8)],
         kayaks=[('r', 6, 58, 1), ('t', 30, 62, -1), ('y', 48, 59, 1)],
     ),
 }
-SPANS = (0.0, 0.50, 1.1, 1.8, 2.6, 3.6)                   # how far off each pier stands, past the nearest
+SPANS = (0.0, 0.82, 1.7, 2.6, 3.5)                        # how far off each pier stands, past the nearest
 
 
 def sky(P):
     s = np.interp(YY, [r for r, _ in P['sky']], [v for _, v in P['sky']])
+    s = s + P['side'] * ease((15 - XX) / 15) * ease((34 - YY) / 10)     # on the face, light behind the bats at the side
     gx, gy = P['glow']
     return s + 1.1 * np.exp(-((XX - gx) / 26) ** 2 - ((YY - gy) / 7.0) ** 2) * ease((YY - gy + 9) / 4)
 
@@ -179,6 +184,7 @@ def bridge(P):
     """The bridge as an array of steps of tx_austin_bridge, -1 where it is open: a deck, shallow arches and piers, going
     away from us to the left."""
     H, out = P['horizon'], np.full((N, N), -1.0)
+    P['middle'], P['piers'] = np.full(N, 99.0), np.zeros((N, N), bool)
     piers = [P['vanish'] + (63.0 + 4 - P['vanish']) / (1 + z) for z in SPANS]
     before = False                                              # whether the column to the left was a pier
     for x in range(int(piers[-1]) - 2, N):
@@ -192,6 +198,9 @@ def bridge(P):
         arch = deck + 0.62 * (H - deck) * (1 - math.sqrt(max(0.0, 1 - (2 * u - 1) ** 2)))
         pier = x - left < half or right - x <= half
         edge, before = pier and not before, pier
+        P['middle'][x] = (top + deck) / 2
+        if pier:
+            P['piers'][int(round(deck)):int(round(foot)) + 1, x] = True
         for y in range(int(round(top)), int(round(foot)) + 1):
             if not (pier or y < arch - 0.5):
                 continue
@@ -215,9 +224,11 @@ def still(art):
     for c in P['clouds']:
         cloud(step, *c)
     im = colours('tx_sky', whole(step, 4))
-    line = np.round(curve(P['trees'], XX) - 1.6 * vn(XX, 0 * XX, 2.3, 4))
+    line = np.minimum(H - 1, np.round(curve(P['trees'], XX) - 1.6 * vn(XX, 0 * XX, 2.3, 4)))
     on = (YY >= line) & (YY < H)
-    im[on] = colours('tx_austin_shore', whole(3.0 + 1.4 * ease((YY - line) / 4) + 1.6 * (vn(XX, YY, 2.2, 9) - 0.5)))[on]
+    shore = 3.0 + 1.4 * ease((YY - line) / 4) + 1.6 * (vn(XX, YY, 2.2, 9) - 0.5)
+    shore = shore + 4.6 * ease((XX - 20) / 10)                  # far off in the haze beyond the near arch
+    im[on] = colours('tx_austin_shore', whole(shore))[on]
     B = bridge(P)
     # the lake: the sky's colours mirrored, gold far off and violet near us, broken by level ripples
     d = np.clip((YY - H) / (63 - H), 0, 1)
@@ -251,26 +262,34 @@ def still(art):
 
 # ---- the bats
 
-# Hand-drawn poses, flying left, never turned by the path: wings up, level and down, one wing nearer than the other.
+# Hand-drawn poses, flying left and mirrored to fly right, never turned by the path. The largest are banked, each pose at
+# a slant of its own: a level, front-on bat with ears would be an emblem.
 # '#': body, 'w': the thin wing, a little lighter where the sun comes through.
-BIG = [['w.......w',
-        'ww.....ww',
-        'www.#.#ww',
-        '.ww####w.',
-        '..w###w..',
-        '....##...'],
-       ['.......ww.',
-        '..#.#.wwww',
-        '..####www.',
-        '.w####w.w.',
-        'wwww#.....',
-        'w.w.......'],
-       ['..#.#....',
+BIG = [['w........',
+        'ww.......',
+        '.www.....',
+        '.www##ww.',
+        '..w####ww',
+        '....#...w'],
+       ['.......ww',
+        '.....wwww',
+        '.##wwwww.',
+        '.####ww..',
+        '.ww##....',
+        'www......',
+        'w........'],
+       ['...##....',
+        '.w####w..',
+        'www##wwww',
+        'w.....www',
+        '.......ww',
+        '........w'],
+       ['.......w.',
+        '......ww.',
+        '.w...www.',
+        '.ww.#www.',
         '..####w..',
-        '.w###wwww',
-        'www#..www',
-        'ww.....w.',
-        'w........']]
+        '.###.....']]
 MID = [['w....w',
         '.w##ww',
         '..##w.'],
@@ -283,8 +302,7 @@ MID = [['w....w',
         'w..ww',
         '....w']]
 SMALL = [['w.w', '.#.'], ['.ww', 'w#.'], ['##.', 'w.w']]
-DOTS = [['##'], ['#.', '.#'], ['##'], ['.##', '#..']]
-SPECKS = [['##'], ['#'], ['##']]
+LEVEL, DOWN, UP = ['##'], ['.#', '#.'], ['#.', '.#']               # far marks, along the way they fly (leftward)
 BAT = {'#': '#150C26', 'w': '#2E1838'}
 
 
@@ -309,8 +327,8 @@ STEPS = 16                            # a bat's steps in a loop, three frames ea
 # stand clear of the next.
 NEAR_ARCH, FAR_END, WHOLE = 'near arch only', 'far end', 'whole'
 FLOCK = [('big', WHOLE)] * 3 + [('mid', WHOLE), ('mid', FAR_END)] * 2 + [('small', WHOLE), ('small', FAR_END)] * 6 + \
-    [('far', FAR_END), ('far', WHOLE)] * 24 + [('far', NEAR_ARCH)] * 30 + \
-    [('speck', WHOLE), ('speck', FAR_END), ('speck', NEAR_ARCH)] * 30
+    [('far', FAR_END), ('far', WHOLE)] * 24 + [('far', NEAR_ARCH)] * 45 + \
+    [('speck', WHOLE), ('speck', FAR_END), ('speck', NEAR_ARCH)] * 45
 
 
 def place(P, b, k):
@@ -323,21 +341,27 @@ def place(P, b, k):
     for lap in range(LAPS):
         u = (lap + b['at'] + n / STEPS) % LAPS
         f = u / LAPS
-        if f < P['second'] and b['from'] == FAR_END or f > P['second'] + 0.05 and b['from'] == NEAR_ARCH:
-            continue
         s = total * (0.48 * f + 0.52 * f * f)                           # quicker as it comes nearer
         i = min(len(path) - 2, int(s))
         x, y = path[i] + (path[i + 1] - path[i]) * (s - i)
         tx, ty = path[min(len(path) - 1, i + 3)] - path[max(0, i - 3)]
         h = math.hypot(tx, ty) or 1.0
+        past = f > 0.6 or f > 0.2 and y < P['middle'][int(min(63, max(0, x)))]              # the deck behind it
+        if b['from'] == FAR_END and not past or b['from'] == NEAR_ARCH and past:
+            continue
         wide = float(np.interp(f, *P['wide']))
-        o = b['off'] * wide + 0.9 * (float(_hash(n % STEPS, b['seed'], 3)) - 0.5) * min(1, 3 * f)
+        o = b['off'] * wide + 0.9 * (float(_hash(n % STEPS, b['seed'], 3)) - 0.5) * min(1, max(0, 5 * f - 2))
         x, y = x - ty / h * o, y + tx / h * o
         size = (0 if f < 0.42 or b['kind'] in ('far', 'speck') else 1 if f < 0.58 or b['kind'] == 'small' else
                 2 if b['kind'] == 'mid' or f < 0.72 else 3)
-        poses = (SPECKS if f < 0.2 or b['kind'] == 'speck' else DOTS, SMALL, MID, BIG)[size]
-        rows = poses[b['seed'] % len(poses)] if size == 0 else poses[(0, 1, 2, 1)[(n + b['seed']) % 4]]
-        out.append((rows, int(round(x - len(rows[0]) / 2)), int(round(y - len(rows) / 2)), -1 if f < 0.24 else size))
+        if size == 0:
+            rows = ['#'] if f < 0.14 else LEVEL if abs(ty) < 0.45 * abs(tx) or f > 0.5 and b['seed'] % 3 else \
+                DOWN if tx * ty < 0 else UP
+        else:
+            rows = BIG[(n + b['seed']) % 4] if size == 3 else (SMALL, MID)[size - 1][(0, 1, 2, 1)[(n + b['seed']) % 4]]
+            if tx > 0:
+                rows = [row[::-1] for row in rows]
+        out.append((rows, int(round(x - len(rows[0]) / 2)), int(round(y - len(rows) / 2)), size, f))
     return out
 
 
@@ -346,23 +370,29 @@ def cells(rows, x0, y0):
 
 
 def flock(P, seed, art):
-    """Choose the bats one by one, the large ones first, so that no bat touches another in any frame of the loop."""
+    """Choose the bats one by one, the large ones first, so that no bat touches another in any frame of the loop, none
+    crosses a pier, and none flies lower than the far shore."""
     r = np.random.RandomState(seed)
     near_us, beyond, out = [set() for _ in range(FRAMES)], [set() for _ in range(FRAMES)], []
+    barred = {(x, y) for y in range(N) for x in range(N)
+              if P['piers'][y, x] or y >= P['horizon'] - 1 or not art and pk.near_calm(x, y)}
     for kind, where in FLOCK:
+        if kind == 'big' and not art:
+            kind = 'mid'                                                # the side column has no room for the largest
         taken = beyond if kind == 'speck' else near_us
         for _ in range(2500):
             b = dict({'from': where}, at=r.rand(), off=r.rand() + r.rand() - 1, kind=kind,
-                     seed=int(r.randint(1000)), turn=len(out) % 3)
+                     seed=len(out) if kind == 'big' else int(r.randint(1000)), turn=len(out) % 3)
             mine = []
             for k in range(FRAMES):
                 own, near = set(), set()
-                for rows, x0, y0, size in place(P, b, k):
+                for rows, x0, y0, size, f in place(P, b, k):
                     c = cells(rows, x0, y0)
                     own |= c
                     near |= {(x + a, y + d) for x, y in c for a in (-1, 0, 1) for d in (-1, 0, 1)
-                             if size > 0 or a * d == 0 and (size == 0 or a == d == 0)}
-                if near & taken[k] or not art and any(pk.near_calm(x, y) for x, y in own):
+                             if size > 0 or a * d == 0}
+                if near & taken[k] or own & barred or (kind == 'speck' and not art and
+                                                       any(y < 27 for x, y in near & near_us[k])):
                     break
                 mine.append(own)
             else:
@@ -376,7 +406,7 @@ def flock(P, seed, art):
 def bats(im, P, k):
     for b in sorted(P['flock'], key=lambda b: b['kind'] != 'speck'):             # the farthest first
         faint = b['kind'] == 'speck'
-        for rows, x0, y0, _ in place(P, b, k):
+        for rows, x0, y0, _, _ in place(P, b, k):
             for j, row in enumerate(rows):
                 for i, ch in enumerate(row):
                     x, y = x0 + i, y0 + j
@@ -433,9 +463,9 @@ def frame_at(k, art):
     P = PLAN[art]
     if art not in _STILL:
         P['line'] = spline(P['path'])
-        P['flock'] = flock(P, P['seed'], art)
         _STILL[art] = still(art)
         P['beyond'] = beyond(_STILL[art][0])
+        P['flock'] = flock(P, P['seed'], art)
     im = _STILL[art][0].copy()
     bats(im, P, k)
     for i, (kind, x, foot, facing) in enumerate(P['kayaks']):
