@@ -1,4 +1,4 @@
-"""klimt-farm-garden: Farm Garden with Sunflowers, the last picture of Artists III: Summer Light.
+"""klimt-farm-garden: Farm Garden with Sunflowers, the seventh picture of Artists III: Summer Light.
 
 After Gustav Klimt, Farm Garden with Sunflowers (1907), drawn by us from the painting's
 composition: never copied, traced or sampled.

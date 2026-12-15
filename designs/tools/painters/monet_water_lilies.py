@@ -1,4 +1,4 @@
-"""monet-water-lilies: Water Lilies, in Artists III: Summer Light.
+"""monet-water-lilies: Water Lilies, the eighth picture of Artists III: Summer Light.
 
 After Claude Monet, Water Lilies (1906), drawn by us from the painting's composition: never copied,
 traced or sampled.

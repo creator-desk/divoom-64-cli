@@ -1,4 +1,4 @@
-"""monet-poppies: Poppies at Argenteuil, the eighth picture of Artists III: Summer Light.
+"""monet-poppies: Poppies at Argenteuil, the ninth and last picture of Artists III: Summer Light.
 
 After Claude Monet, Poppy Field (Argenteuil) (1873), drawn by us from the painting's composition:
 never copied, traced or sampled.
