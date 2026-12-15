@@ -205,6 +205,11 @@
    "id": "florida",
    "title": "Florida",
    "about": "Florida at the end of winter: clear springs, the Keys, the Everglades and the coast in turquoise, coral and gold."
+  },
+  {
+   "id": "arizona",
+   "title": "Arizona",
+   "about": "Arizona in early spring: desert flowers, red rock and deep canyons under gold light, violet dusk and dark starry skies."
   }
  ],
  "designs": [
@@ -9698,6 +9703,329 @@
     "title": "Mangrove Tunnel",
     "description": "A coral kayak glides through a tunnel of arching mangrove roots toward bright turquoise water, sunlight dappling the creek, a small green heron on a root.",
     "gif": "gallery/mangrove-tunnel-art.gif"
+   }
+  },
+  {
+   "template": "flagstaff-dark-sky",
+   "title": "Dark Sky",
+   "description": "The Milky Way leans over ponderosa pines and a starlit meadow near Flagstaff, while an elk grazes and a small town's few lights glow.",
+   "tags": [
+    "arizona",
+    "milkyway",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/flagstaff-dark-sky.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "flagstaff-dark-sky-art",
+    "title": "Dark Sky",
+    "description": "The Milky Way leans over ponderosa pines and a starlit meadow near Flagstaff, while an elk grazes and a small town's few lights glow.",
+    "gif": "gallery/flagstaff-dark-sky-art.gif"
+   }
+  },
+  {
+   "template": "route-66-neon",
+   "title": "Route 66",
+   "description": "Neon signs come on one by one over an old desert main street at dusk as a vintage pickup rolls past.",
+   "tags": [
+    "route66",
+    "arizona",
+    "neon",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "creative",
+   "face_gif": "gallery/route-66-neon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "route-66-neon-art",
+    "title": "Route 66",
+    "description": "Neon signs come on one by one over an old desert main street at dusk as a vintage pickup rolls past.",
+    "gif": "gallery/route-66-neon-art.gif"
+   }
+  },
+  {
+   "template": "grand-canyon-snow",
+   "title": "Snow on the Rim",
+   "description": "Fresh snow lies on the Grand Canyon's south rim above clear red buttes, while a California condor rides the updraft.",
+   "tags": [
+    "arizona",
+    "grandcanyon",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/grand-canyon-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "grand-canyon-snow-art",
+    "title": "Snow on the Rim",
+    "description": "Fresh snow lies on the Grand Canyon's south rim above clear red buttes, while a California condor rides the updraft.",
+    "gif": "gallery/grand-canyon-snow-art.gif"
+   }
+  },
+  {
+   "template": "superbloom-saguaro",
+   "title": "Desert in Bloom",
+   "description": "Saguaros stand over a hillside of orange poppies and purple lupine in the low Arizona sun, while a Gambel's quail family scurries through.",
+   "tags": [
+    "arizona",
+    "saguaro",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/superbloom-saguaro.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "superbloom-saguaro-art",
+    "title": "Desert in Bloom",
+    "description": "Saguaros stand over a hillside of orange poppies and purple lupine in the low Arizona sun, while a Gambel's quail family scurries through.",
+    "gif": "gallery/superbloom-saguaro-art.gif"
+   }
+  },
+  {
+   "template": "salt-river-horses",
+   "title": "Salt River Horses",
+   "description": "Wild horses wade the Salt River at golden hour, past cottonwoods, saguaros and tall red cliffs, the water splashing gold.",
+   "tags": [
+    "arizona",
+    "horses",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/salt-river-horses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "salt-river-horses-art",
+    "title": "Salt River Horses",
+    "description": "Wild horses wade the Salt River at golden hour, past cottonwoods, saguaros and tall red cliffs, the water splashing gold.",
+    "gif": "gallery/salt-river-horses-art.gif"
+   }
+  },
+  {
+   "template": "cathedral-rock",
+   "title": "Cathedral Rock",
+   "description": "Sedona's Cathedral Rock glows red at sunset, mirrored in Oak Creek, while a great blue heron fishes in the shallows.",
+   "tags": [
+    "arizona",
+    "sedona",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/cathedral-rock.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "cathedral-rock-art",
+    "title": "Cathedral Rock",
+    "description": "Sedona's Cathedral Rock glows red at sunset, mirrored in Oak Creek, while a great blue heron fishes in the shallows.",
+    "gif": "gallery/cathedral-rock-art.gif"
+   }
+  },
+  {
+   "template": "organ-pipe",
+   "title": "Organ Pipe",
+   "description": "A great organ pipe cactus stands dark against a red Sonoran Desert sunset while a coyote trots along a sandy wash.",
+   "tags": [
+    "arizona",
+    "cactus",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/organ-pipe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "organ-pipe-art",
+    "title": "Organ Pipe",
+    "description": "A great organ pipe cactus stands dark against a red Sonoran Desert sunset while a coyote trots along a sandy wash.",
+    "gif": "gallery/organ-pipe-art.gif"
+   }
+  },
+  {
+   "template": "javelinas",
+   "title": "Javelinas",
+   "description": "A band of javelinas trots through a garden of prickly pear at dusk as the mountains behind Tucson turn pink.",
+   "tags": [
+    "arizona",
+    "javelina",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/javelinas.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "javelinas-art",
+    "title": "Javelinas",
+    "description": "A band of javelinas trots through a garden of prickly pear at dusk as the mountains behind Tucson turn pink.",
+    "gif": "gallery/javelinas-art.gif"
+   }
+  },
+  {
+   "template": "horseshoe-bend",
+   "title": "Horseshoe Bend",
+   "description": "The Colorado River curls round Horseshoe Bend in emerald green, far below the rim: a tiny raft drifts by and a raven looks on.",
+   "tags": [
+    "arizona",
+    "horseshoebend",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/horseshoe-bend.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "horseshoe-bend-art",
+    "title": "Horseshoe Bend",
+    "description": "The Colorado River curls round Horseshoe Bend in emerald green, far below the rim: a tiny raft drifts by and a raven looks on.",
+    "gif": "gallery/horseshoe-bend-art.gif"
+   }
+  },
+  {
+   "template": "chiricahua-hoodoos",
+   "title": "Chiricahua",
+   "description": "Forests of stacked stone spires fill a valley in the Chiricahua Mountains in late golden light, while a troop of coatis crosses a ledge, tails in the air.",
+   "tags": [
+    "arizona",
+    "coati",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/chiricahua-hoodoos.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "chiricahua-hoodoos-art",
+    "title": "Chiricahua",
+    "description": "Forests of stacked stone spires fill a valley in the Chiricahua Mountains in late golden light, while a troop of coatis crosses a ledge, tails in the air.",
+    "gif": "gallery/chiricahua-hoodoos-art.gif"
+   }
+  },
+  {
+   "template": "vermilion-cliffs",
+   "title": "The Wave",
+   "description": "Bands of cream, coral and deep red sandstone sweep through a trough of rock in the Vermilion Cliffs, while a desert bighorn ram walks along a stripe.",
+   "tags": [
+    "arizona",
+    "bighorn",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/vermilion-cliffs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "vermilion-cliffs-art",
+    "title": "The Wave",
+    "description": "Bands of cream, coral and deep red sandstone sweep through a trough of rock in the Vermilion Cliffs, while a desert bighorn ram walks along a stripe.",
+    "gif": "gallery/vermilion-cliffs-art.gif"
+   }
+  },
+  {
+   "template": "petrified-forest",
+   "title": "Petrified Forest",
+   "description": "A great log of rainbow-coloured petrified wood glints in the low sun before the Painted Desert's banded hills, a raven strolling along it.",
+   "tags": [
+    "arizona",
+    "desert",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/petrified-forest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "petrified-forest-art",
+    "title": "Petrified Forest",
+    "description": "A great log of rainbow-coloured petrified wood glints in the low sun before the Painted Desert's banded hills, a raven strolling along it.",
+    "gif": "gallery/petrified-forest-art.gif"
+   }
+  },
+  {
+   "template": "jerome-hillside",
+   "title": "Jerome",
+   "description": "An old copper town clings to a steep Arizona hillside above the Verde Valley at the end of golden hour, and a burro plods up the switchback road.",
+   "tags": [
+    "arizona",
+    "jerome",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "creative",
+   "face_gif": "gallery/jerome-hillside.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "jerome-hillside-art",
+    "title": "Jerome",
+    "description": "An old copper town clings to a steep Arizona hillside above the Verde Valley at the end of golden hour, and a burro plods up the switchback road.",
+    "gif": "gallery/jerome-hillside-art.gif"
+   }
+  },
+  {
+   "template": "lake-powell",
+   "title": "Lake Powell",
+   "description": "Houseboats lie moored in a red-rock cove on Lake Powell, in still blue-green water, while a great blue heron flies low across it.",
+   "tags": [
+    "arizona",
+    "lakepowell",
+    "pixelart"
+   ],
+   "collection": "arizona",
+   "category": "nature",
+   "face_gif": "gallery/lake-powell.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAF0",
+   "date": "#FFD092",
+   "art": {
+    "template": "lake-powell-art",
+    "title": "Lake Powell",
+    "description": "Houseboats lie moored in a red-rock cove on Lake Powell, in still blue-green water, while a great blue heron flies low across it.",
+    "gif": "gallery/lake-powell-art.gif"
    }
   }
  ]

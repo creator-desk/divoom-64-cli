@@ -98,6 +98,8 @@ COLLECTIONS = [
      "Colorado in late winter: snowy peaks, frozen canyons and mountain towns in deep blue, alpenglow pink and lamplight."),
     ("florida", "Florida",
      "Florida at the end of winter: clear springs, the Keys, the Everglades and the coast in turquoise, coral and gold."),
+    ("arizona", "Arizona",
+     "Arizona in early spring: desert flowers, red rock and deep canyons under gold light, violet dusk and dark starry skies."),
 ]
 
 MEMBERS = {
@@ -200,6 +202,9 @@ MEMBERS = {
     "florida": ["cape-launch", "emerald-coast-dunes", "st-augustine-fort", "art-deco-night", "key-west-sunset",
                 "everglades-airboat", "little-havana", "orange-blossom", "sanibel-shells", "dry-tortugas",
                 "seven-mile-bridge", "manatee-spring", "ichetucknee-springs", "mangrove-tunnel"],
+    "arizona": ["flagstaff-dark-sky", "route-66-neon", "grand-canyon-snow", "superbloom-saguaro", "salt-river-horses",
+                "cathedral-rock", "organ-pipe", "javelinas", "horseshoe-bend", "chiricahua-hoodoos",
+                "vermilion-cliffs", "petrified-forest", "jerome-hillside", "lake-powell"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
