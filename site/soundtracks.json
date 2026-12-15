@@ -3131,5 +3131,298 @@
     "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
    }
   },
-  "intro": ["bridge.in+0"], "order": ["french-quarter-rain.A","french-quarter-rain.B","bridge.to+0","atchafalaya-houseboat.A","atchafalaya-houseboat.B","bridge.to2+0","riverboat-dusk.A","riverboat-dusk.B","bridge.to+0","cajun-dance-hall.A","bridge.to2+0","evangeline-oak.A","evangeline-oak.B","bridge.to+0","st-charles-streetcar.A","bridge.to2+0","crawfish-boil.A","bridge.to+0","spoonbills.A","bridge.to2+0","king-cake.A","bridge.to+0","beignets.A","bridge.to2+2","causeway-fog.A","bridge.to+0","grand-isle-pelicans.A","bridge.to2+0","shotgun-houses.A","shotgun-houses.A2","bridge.to+0","jackson-square.A","jackson-square.A2","bridge.to2+0"]}
+  "intro": ["bridge.in+0"], "order": ["french-quarter-rain.A","french-quarter-rain.B","bridge.to+0","atchafalaya-houseboat.A","atchafalaya-houseboat.B","bridge.to2+0","riverboat-dusk.A","riverboat-dusk.B","bridge.to+0","cajun-dance-hall.A","bridge.to2+0","evangeline-oak.A","evangeline-oak.B","bridge.to+0","st-charles-streetcar.A","bridge.to2+0","crawfish-boil.A","bridge.to+0","spoonbills.A","bridge.to2+0","king-cake.A","bridge.to+0","beignets.A","bridge.to2+2","causeway-fog.A","bridge.to+0","grand-isle-pelicans.A","bridge.to2+0","shotgun-houses.A","shotgun-houses.A2","bridge.to+0","jackson-square.A","jackson-square.A2","bridge.to2+0"]},
+ {"id": "soundtrack-yukon", "title": "Northern Trail", "bpm": 72, "gain": 2.16, "playlist": "yukon", "sections": [{"design":"aurora-tent-art","start":0,"bridge":128},{"design":"miles-canyon-art","start":160,"bridge":288},{"design":"carcross-dunes-art","start":320,"bridge":448},{"design":"kaskawulsh-ski-plane-art","start":480,"bridge":608},{"design":"hot-springs-frost-art","start":640,"bridge":768},{"design":"emerald-lake-ice-art","start":800,"bridge":928},{"design":"dawson-ice-fog-art","start":960,"bridge":1088},{"design":"kluane-dall-sheep-art","start":1120,"bridge":1248},{"design":"tagish-ice-fishing-art","start":1280,"bridge":1408},{"design":"wood-bison-art","start":1440,"bridge":1568},{"design":"dempster-highway-art","start":1600,"bridge":1728},{"design":"yukon-river-ice-art","start":1760,"bridge":1888},{"design":"klondike-sternwheeler-art","start":1920,"bridge":2048}],
+  "voices": {
+   "aurora-tent.lead": {"wave":"triangle","env":[0.22,0.6,0.78,0.9],"vol":0.514,"vibrato":0.32,"echo":0.3,"pan":-0.08},
+   "aurora-tent.pad": {"wave":"pulse12","env":"pad","vol":0.157,"arp":30,"echo":0.45,"pan":0.3},
+   "aurora-tent.drone": {"wave":"saw","env":[0.9,1,0.85,1.2],"vol":0.141,"vibrato":0.05,"pan":0},
+   "aurora-tent.bass": {"wave":"triangle","env":[0.15,0.6,0.6,0.7],"vol":0.414,"pan":-0.15},
+   "aurora-tent.bell": {"wave":"sine","env":"bell","vol":0.456,"echo":0.5,"pan":0.4},
+   "miles-canyon.flute": {"wave":"sine","env":[0.06,0.3,0.75,0.5],"vol":0.32,"vibrato":0.25,"echo":0.25,"pan":0.15},
+   "miles-canyon.harp": {"wave":"pulse12","env":"pluck","vol":0.253,"echo":0.3,"pan":-0.3},
+   "miles-canyon.bass": {"wave":"triangle","env":"bass","vol":0.354},
+   "miles-canyon.pad": {"wave":"pulse50","env":"pad","vol":0.101,"arp":40,"pan":0.3},
+   "carcross-dunes.recorder": {"wave":"triangle","env":[0.04,0.3,0.8,0.22],"vol":0.479,"vibrato":0.18,"echo":0.25,"pan":-0.1,"swing":0.08},
+   "carcross-dunes.pluck": {"wave":"pulse25","env":"pluck","vol":0.201,"echo":0.3,"pan":0.35,"swing":0.08},
+   "carcross-dunes.bass": {"wave":"triangle","env":"bass","vol":0.425,"pan":0,"swing":0.08},
+   "carcross-dunes.wind": {"wave":"pulse12","env":"pad","vol":0.108,"arp":30,"echo":0.5,"pan":-0.35,"swing":0.08},
+   "carcross-dunes.wood": {"wave":"noise","vol":0.216,"pan":0.45,"swing":0.08},
+   "kaskawulsh-ski-plane.lead": {"wave":"pulse25","env":[0.08,0.5,0.75,0.6],"vol":0.35,"vibrato":0.28,"echo":0.35,"pan":-0.1},
+   "kaskawulsh-ski-plane.prop": {"wave":"pulse12","env":"pluck","vol":0.255,"echo":0.2,"pan":0.35},
+   "kaskawulsh-ski-plane.pad": {"wave":"saw","env":"pad","vol":0.104,"arp":18,"echo":0.4,"pan":-0.3},
+   "kaskawulsh-ski-plane.bass": {"wave":"triangle","env":"bass","vol":0.478,"pan":0},
+   "kaskawulsh-ski-plane.drums": {"wave":"noise","vol":0.239,"pan":0.1},
+   "hot-springs-frost.lead": {"wave":"triangle","env":[0.12,0.5,0.75,0.6],"vol":0.4,"vibrato":0.22,"echo":0.3,"pan":-0.1},
+   "hot-springs-frost.keys": {"wave":"sine","env":[0.04,0.9,0.45,0.9],"vol":0.352,"arp":7,"echo":0.25,"pan":0.25},
+   "hot-springs-frost.bass": {"wave":"triangle","env":[0.04,0.6,0.6,0.6],"vol":0.449,"pan":0},
+   "hot-springs-frost.chime": {"wave":"sine","env":"bell","vol":0.288,"echo":0.55,"pan":-0.35},
+   "emerald-lake-ice.celesta": {"wave":"sine","env":"bell","vol":0.548,"echo":0.4,"pan":-0.1},
+   "emerald-lake-ice.pad": {"wave":"pulse12","env":"pad","vol":0.124,"arp":40,"echo":0.5,"pan":0.3},
+   "emerald-lake-ice.bass": {"wave":"triangle","env":[0.4,1,0.7,1.4],"vol":0.495,"pan":0},
+   "emerald-lake-ice.glass": {"wave":"pulse25","env":"pluck","vol":0.159,"echo":0.45,"pan":-0.4},
+   "emerald-lake-ice.chime": {"wave":"sine","env":"bell","vol":0.407,"echo":0.55,"pan":0.5},
+   "dawson-ice-fog.piano": {"wave":"pulse25","env":[0.004,0.55,0.22,0.45],"vol":0.627,"echo":0.22,"pan":0.1,"swing":0.08},
+   "dawson-ice-fog.mandolin": {"wave":"pulse12","env":[0.01,0.2,0.55,0.3],"vol":0.296,"arp":14,"pan":-0.35,"swing":0.08},
+   "dawson-ice-fog.fiddle": {"wave":"saw","env":[0.3,0.4,0.7,0.7],"vol":0.279,"vibrato":0.22,"pan":-0.15,"swing":0.08},
+   "dawson-ice-fog.chords": {"wave":"pulse50","env":[0.004,0.25,0.12,0.3],"vol":0.244,"arp":30,"pan":0.3,"swing":0.08},
+   "dawson-ice-fog.bass": {"wave":"triangle","env":"pluck","vol":0.74,"swing":0.08},
+   "kluane-dall-sheep.horn": {"wave":"pulse50","env":[0.12,0.5,0.8,0.8],"vol":0.327,"vibrato":0.2,"echo":0.35,"pan":-0.1},
+   "kluane-dall-sheep.shimmer": {"wave":"pulse12","env":"pad","vol":0.116,"arp":48,"echo":0.5,"pan":0.35},
+   "kluane-dall-sheep.bass": {"wave":"triangle","env":[0.3,0.9,0.75,1.2],"vol":0.393,"pan":-0.05},
+   "kluane-dall-sheep.harp": {"wave":"pulse25","env":"pluck","vol":0.174,"echo":0.3,"pan":-0.35},
+   "kluane-dall-sheep.bell": {"wave":"sine","env":"bell","vol":0.305,"echo":0.5,"pan":0.45},
+   "tagish-ice-fishing.lead": {"wave":"pulse25","env":[0.06,0.4,0.75,0.45],"vol":0.51,"vibrato":0.28,"echo":0.25,"pan":-0.1,"swing":0.06},
+   "tagish-ice-fishing.strum": {"wave":"pulse12","env":[0.005,0.35,0.25,0.5],"vol":0.528,"arp":22,"echo":0.2,"pan":0.3,"swing":0.06},
+   "tagish-ice-fishing.bass": {"wave":"triangle","env":[0.02,0.5,0.6,0.5],"vol":0.616,"pan":-0.05,"swing":0.06},
+   "tagish-ice-fishing.pizz": {"wave":"pulse50","env":"pluck","vol":0.352,"echo":0.3,"pan":0.4,"swing":0.06},
+   "tagish-ice-fishing.star": {"wave":"sine","env":"bell","vol":0.44,"echo":0.55,"pan":-0.4,"swing":0.06},
+   "wood-bison.horn": {"wave":"pulse50","env":[0.18,0.6,0.78,0.9],"vol":0.275,"vibrato":0.2,"echo":0.3,"pan":-0.1},
+   "wood-bison.drone": {"wave":"triangle","env":"pad","vol":0.186,"arp":30,"echo":0.3,"pan":0.2},
+   "wood-bison.bass": {"wave":"triangle","env":[0.05,0.9,0.7,0.6],"vol":0.34,"pan":0},
+   "wood-bison.drum": {"wave":"noise","vol":0.194,"pan":-0.15},
+   "wood-bison.air": {"wave":"sine","env":"bell","vol":0.243,"echo":0.55,"pan":0.45},
+   "dempster-highway.lead": {"wave":"pulse25","env":[0.03,0.4,0.7,0.35],"vol":0.393,"vibrato":0.22,"echo":0.38,"pan":-0.15,"swing":0.04},
+   "dempster-highway.picks": {"wave":"pulse50","env":"pluck","vol":0.187,"echo":0.3,"pan":0.4,"swing":0.04},
+   "dempster-highway.pad": {"wave":"pulse12","env":"pad","vol":0.187,"arp":40,"echo":0.5,"pan":0.25,"swing":0.04},
+   "dempster-highway.bass": {"wave":"triangle","env":[0.01,0.18,0.6,0.08],"vol":0.524,"pan":0,"swing":0.04},
+   "dempster-highway.drums": {"wave":"noise","vol":0.243,"pan":-0.05,"swing":0.04},
+   "yukon-river-ice.cello": {"wave":"saw","env":[0.14,0.5,0.78,0.7],"vol":0.5,"vibrato":0.22,"echo":0.22,"pan":-0.12},
+   "yukon-river-ice.bass": {"wave":"triangle","env":[0.25,0.8,0.7,1],"vol":0.62,"pan":-0.05},
+   "yukon-river-ice.pad": {"wave":"pulse12","env":"pad","vol":0.16,"arp":18,"echo":0.4,"pan":0.3},
+   "yukon-river-ice.ice": {"wave":"noise","vol":0.3,"pan":0.2},
+   "yukon-river-ice.call": {"wave":"sine","env":"bell","vol":0.42,"echo":0.45,"pan":0.45},
+   "klondike-sternwheeler.lead": {"wave":"pulse25","env":[0.005,0.7,0.32,0.7],"vol":0.744,"vibrato":0.12,"echo":0.28,"pan":-0.1},
+   "klondike-sternwheeler.pad": {"wave":"pulse50","env":[0.5,1,0.75,1],"vol":0.227,"arp":40,"echo":0.3,"pan":0.25},
+   "klondike-sternwheeler.bass": {"wave":"triangle","env":[0.005,0.6,0.25,0.5],"vol":0.787,"pan":-0.15},
+   "klondike-sternwheeler.chime": {"wave":"sine","env":"bell","vol":0.612,"echo":0.5,"pan":0.4},
+   "bridge.lead": {"wave":"sine","env":[0.04,0.5,0.55,0.6],"vol":0.278,"vibrato":0.3,"echo":0.4},
+   "bridge.pad": {"wave":"pulse12","env":"pad","vol":0.061,"arp":6,"pan":-0.3},
+   "bridge.bass": {"wave":"triangle","env":"bass","vol":0.389},
+   "bridge.perc": {"wave":"noise","vol":0.122,"pan":0.3}
+  },
+  "patterns": {
+   "aurora-tent.A": {
+    "aurora-tent.lead": "A4 . . . . . C5 . D5 . . . . . . . | E5 . . . . . . . . . F5 . E5 . . . | D5 . . . . . . . B4 . . . C5 . . . | A4 . . . . . . . . . . . . . - .",
+    "aurora-tent.pad": "D4:min7 . . . . . . . . . . . . . . - | F4:maj7 . . . . . . . . . . . . . . - | G4:add9 . . . . . . . . . . . . . . - | A4:min7 . . . . . . . . . . . . . . -",
+    "aurora-tent.drone": "D2 . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . -",
+    "aurora-tent.bass": "D3 . . . . . . . ?D3 . . . . . . - | F2 . . . . . . . ?F2 . . . . . . - | G2 . . . . . . . ?G2 . . . . . . - | A2 . . . . . . . ?A2 . . . . . . -",
+    "aurora-tent.bell": ". . . . . . . . . . . . ?A6 . . . | . . . . . . . . . . . . . . . . | . . . . . . ?E6 . . . . . . . . . | . . . . . . . . . . ?D6 . . . . ."
+   },
+   "aurora-tent.B": {
+    "aurora-tent.lead": "G4 . . . C5 . . . E5 . . . . . . . | D5 . . . . . . . ~B4 . . . D5 . . . | G5 . . . . . F5 . E5 . . . D5 . . . | E5 . . . . . . . ~A4 . . . . . - .",
+    "aurora-tent.pad": "C4:sus2 . . . . . . . . . . . . . . - | G4:sus4 . . . . . . . . . . . . . . - | E4:min7 . . . . . . . . . . . . . . - | A4:min7 . . . . . . . . . . . . . . -",
+    "aurora-tent.drone": "D2 . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . -",
+    "aurora-tent.bass": "C3 . . . . . . . ?C3 . . . . . . - | G2 . . . . . . . ?G2 . . . . . . - | E2 . . . . . . . ?E2 . . . . . . - | A2 . . . . . . . ?A2 . . . . . . -",
+    "aurora-tent.bell": ". . . . . . . . . . . . . . . . | . . . . ?B6 . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . ?E6 . . . . . ?A6 ."
+   },
+   "miles-canyon.A": {
+    "miles-canyon.flute": "E5 . . . . . A5 . C6 . . . . . . . | A5 . . . G5 . . . F5 . . . A5 . . . | G5 . . . . . . . E5 . . . C5 . . . | D5 . . . E5 . . . G5 . . . . . - .",
+    "miles-canyon.harp": "A3 E4 A4 C5 E5 C5 A4 E4 A3 E4 A4 C5 E5 C5 A4 E4 | F3 C4 F4 A4 C5 A4 F4 C4 F3 C4 F4 A4 C5 A4 F4 C4 | C3 G3 C4 E4 G4 E4 C4 G3 C3 G3 C4 E4 G4 E4 C4 G3 | G3 D4 G4 B4 D5 B4 G4 D4 G3 D4 G4 B4 D5 B4 G4 D4",
+    "miles-canyon.bass": "A2 . . . . . E3 . . . A3 . E3 . . . | F2 . . . . . C3 . . . F3 . C3 . . . | C2 . . . . . G2 . . . C3 . G2 . . . | G2 . . . . . D3 . . . G3 . D3 . . .",
+    "miles-canyon.pad": "A4:min . . . . . . . . . . . . . . - | F4:maj . . . . . . . . . . . . . . - | C4:maj . . . . . . . . . . . . . . - | G4:maj . . . . . . . . . . . . . . -"
+   },
+   "miles-canyon.B": {
+    "miles-canyon.flute": "F5 . . . A5 . . . D6 . . . . . . . | C6 . . . . . B5 . A5 . . . E5 . . . | F5 . . . G5 . . . A5 . . . C6 . . . | B5 . . . . . . . D6 . . . - . . .",
+    "miles-canyon.harp": "D3 A3 D4 F4 A4 F4 D4 A3 D3 A3 D4 F4 A4 F4 D4 A3 | A3 E4 A4 C5 E5 C5 A4 E4 A3 E4 A4 C5 E5 C5 A4 E4 | F3 C4 F4 A4 C5 A4 F4 C4 F3 C4 F4 A4 C5 A4 F4 C4 | G3 D4 G4 B4 D5 B4 G4 D4 G3 D4 G4 B4 D5 B4 G4 D4",
+    "miles-canyon.bass": "D2 . . . . . A2 . . . D3 . A2 . . . | A2 . . . . . E3 . . . A3 . E3 . . . | F2 . . . . . C3 . . . F3 . C3 . . . | G2 . . . . . D3 . . . G3 . D3 . . .",
+    "miles-canyon.pad": "D4:min . . . . . . . . . . . . . . - | A4:min . . . . . . . . . . . . . . - | F4:maj . . . . . . . . . . . . . . - | G4:maj . . . . . . . . . . . . . . -"
+   },
+   "carcross-dunes.A": {
+    "carcross-dunes.recorder": "G5 . C6 . E6 . . D6 C6 . . . G5 . A5 . | C6 . A5 . E5 . . . - . G5 . A5 . B5 . | C6 . . D6 C6 . A5 . F5 . . . A5 . C6 . | D6 . . . . . B5 . G5 . . . . . - .",
+    "carcross-dunes.pluck": "- . ?C5 . - . E5 . - . ?G5 . - . C6 . | - . ?A4 . - . C5 . - . ?E5 . - . C6 . | - . ?F4 . - . A4 . - . ?C5 . - . F5 . | - . ?G4 . - . B4 . - . ?D5 . - . B5 .",
+    "carcross-dunes.bass": "C3 . . - . . ?C4 - G3 . . - . . ?C3 - | A2 . . - . . ?A3 - E3 . . - . . ?A2 - | F2 . . - . . ?F3 - C3 . . - . . ?F2 - | G2 . . - . . ?G3 - D3 . . - . . ?G2 -",
+    "carcross-dunes.wind": "C5:maj . . . . . . . . . . . . . . - | A4:min . . . . . . . . . . . . . . - | F5:maj . . . . . . . . . . . . . . - | G4:maj . . . . . . . . . . . . . . -",
+    "carcross-dunes.wood": "b . . . . . T . . . b . . . . . | . . . . b . . . . . T . . . . . | b . . . . . T . . . b . . . . . | . . . . . . . . b . . . T . . ."
+   },
+   "carcross-dunes.B": {
+    "carcross-dunes.recorder": "F6 . E6 . D6 . . . A5 . C6 . D6 . . . | B5 . . C6 D6 . G5 . B5 . . . . . . . | G6 . E6 . B5 . . . C6 . D6 . E6 . . . | D6 . . . C6 . A5 . G5 . . . . . - .",
+    "carcross-dunes.pluck": "- . ?D5 . - . F5 . - . ?A5 . - . D6 . | - . ?G4 . - . B4 . - . ?D5 . - . B5 . | - . ?E4 . - . G4 . - . ?B4 . - . E5 . | - . ?F4 . - . A4 . - . ?C5 . - . A5 .",
+    "carcross-dunes.bass": "D3 . . - . . ?D4 - A3 . . - . . ?D3 - | G2 . . - . . ?G3 - D3 . . - . . ?G2 - | E2 . . - . . ?E3 - B2 . . - . . ?E2 - | F2 . . - . . ?F3 - C3 . . - . . ?F2 -",
+    "carcross-dunes.wind": "D5:min . . . . . . . . . . . . . . - | G4:maj . . . . . . . . . . . . . . - | E5:min . . . . . . . . . . . . . . - | F5:maj . . . . . . . . . . . . . . -",
+    "carcross-dunes.wood": ". . . . b . . . . . T . . . . . | b . . . . . . . . . b . T . . . | . . . . b . . . . . T . . . . . | b . . . . . . . . . . . . . . ."
+   },
+   "kaskawulsh-ski-plane.A": {
+    "kaskawulsh-ski-plane.lead": "G4 . . . C5 . D5 . E5 . . . . . . . | F#5 . . . . . E5 . D5 . . . A4 . . . | C5 . . . E5 . . . G5 . . . . . . . | F#5 . . . ~D5 . . . . . - . G4 . . .",
+    "kaskawulsh-ski-plane.prop": "C4 . ?G4 . ?D5 . ?G4 . C4 . ?G4 . ?D5 . ?G4 . | D4 . ?A4 . ?F#5 . ?A4 . D4 . ?A4 . ?F#5 . ?A4 . | A3 . ?E4 . ?B4 . ?E4 . A3 . ?E4 . ?B4 . ?E4 . | G3 . ?D4 . ?C5 . ?D4 . G3 . ?D4 . ?C5 . ?D4 .",
+    "kaskawulsh-ski-plane.pad": "C4:maj7 . . . . . . . . . . . . . . - | D4:maj . . . . . . . . . . . . . . - | A3:min7 . . . . . . . . . . . . . . - | G3:sus4 . . . . . . . . . . . . . . -",
+    "kaskawulsh-ski-plane.bass": "C2 . . . . . ?C3 . . . C2 . . . . - | C2 . . . . . ?C3 . . . C2 . . . . - | A1 . . . . . ?A2 . . . A1 . . . . - | G1 . . . . . ?G2 . . . G1 . . . . -",
+    "kaskawulsh-ski-plane.drums": "k . . . . . . . ?k . . . . . . . | k . . . . . . . ?k . . . . . . . | k . ?h . ?h . ?h . k . ?h ?k ?s . ?h . | k . ?h . ?h . ?h . k . ?h . ?s . ?h ."
+   },
+   "kaskawulsh-ski-plane.B": {
+    "kaskawulsh-ski-plane.lead": "A5 . . . . . G5 . E5 . . . F5 . . . | D5 . . . B4 . . . D5 . . . G5 . . . | F#5 . . . . . E5 . B4 . . . D5 . . . | C5 . . . . . . . A4 . . . B4 . . .",
+    "kaskawulsh-ski-plane.prop": "F4 . ?C5 . ?E5 . ?C5 . F4 . ?C5 . ?E5 . ?C5 . | G3 . ?D4 . ?B4 . ?D4 . G3 . ?D4 . ?B4 . ?D4 . | E4 . ?B4 . ?D5 . ?B4 . E4 . ?B4 . ?D5 . ?B4 . | A3 . ?E4 . ?B4 . ?E4 . A3 . ?E4 . ?B4 . ?E4 .",
+    "kaskawulsh-ski-plane.pad": "F3:maj7 . . . . . . . . . . . . . . - | G3:maj . . . . . . . . . . . . . . - | E3:min7 . . . . . . . . . . . . . . - | A3:min7 . . . . . . . . . . . . . . -",
+    "kaskawulsh-ski-plane.bass": "F2 . . . . . ?F3 . . . F2 . . . . - | G1 . . . . . ?G2 . . . G1 . . . . - | E2 . . . . . ?E3 . . . E2 . . . . - | A1 . . . . . ?A2 . . . A1 . . . . -",
+    "kaskawulsh-ski-plane.drums": "k . ?h . ?h . ?h . k . ?h ?k ?s . ?h . | k . ?h . ?h . ?h . k . ?h . ?s . ?h . | k . ?h . ?h . ?h . k . ?h ?k ?s . ?h . | k . ?h . ?h . ?h . k . ?h . ?s . ?h ."
+   },
+   "hot-springs-frost.A": {
+    "hot-springs-frost.lead": "E5 . . . . . G5 . D6 . . . C6 . . . | G5 . . . A5 . . . E5 . . . . . - . | C6 . . . . . A5 . G5 . . . E5 . . . | D5 . . . . . . . . . . . - . . .",
+    "hot-springs-frost.keys": "C4:maj7 . . . . . . . ?C4:maj7 . . . . . . . | F3:maj7 . . . . . . . ?F3:maj7 . . . . . . . | A3:min7 . . . . . . . ?A3:min7 . . . . . . . | G3:sus4 . . . . . . . ?G3:sus4 . . . . . . .",
+    "hot-springs-frost.bass": "C2 . . . . . . . ?G2 . . . . . . - | F2 . . . . . . . ?C3 . . . . . . - | A1 . . . . . . . ?E2 . . . . . . - | G1 . . . . . . . ?D2 . . . . . . -",
+    "hot-springs-frost.chime": ". . . . . . . . . . . . . . . . | . . . . . . . . . . ?G6 . . . . . | . . . . . . . . . . . . . . . . | . . . . . . C7 . . . . . . . . ."
+   },
+   "hot-springs-frost.B": {
+    "hot-springs-frost.lead": "A4 . . . C5 . . . E5 . . . D5 . . . | B4 . . . . . . . G4 . . . . . - . | A4 . C5 . F5 . . . E5 . . . D5 . . . | D5 . . . . . C5 . - . . . . . . .",
+    "hot-springs-frost.keys": "F3:maj7 . . . . . . . ?F3:maj7 . . . . . . . | E3:min7 . . . . . . . ?E3:min7 . . . . . . . | D4:min7 . . . . . . . ?D4:min7 . . . . . . . | G3:sus4 . . . . . . . ?G3:sus4 . . . . . . .",
+    "hot-springs-frost.bass": "F2 . . . . . . . ?C3 . . . . . . - | E2 . . . . . . . ?B2 . . . . . . - | D2 . . . . . . . ?A2 . . . . . . - | G1 . . . . . . . ?D2 . . . . . . -",
+    "hot-springs-frost.chime": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . E6 . . . | . . . . . . . . . . . . . . . ."
+   },
+   "emerald-lake-ice.A": {
+    "emerald-lake-ice.celesta": "A5 . . . . . G5 . E5 . . . . . . . | D5 . . . B5 . . . A5 . . . . . . . | C6 . . . . . A5 . E5 . . . . . . . | G5 . . . F5 . . . C5 . . . . . - .",
+    "emerald-lake-ice.pad": "F4:maj7 . . . . . . . . . . . . . . - | G4:add9 . . . . . . . . . . . . . . - | A4:min . . . . . . . . . . . . . . - | F4:maj7 . . . . . . . . . . . . . . -",
+    "emerald-lake-ice.bass": "F2 . . . . . . . ?C3 . . . . . . - | G2 . . . . . . . ?D3 . . . . . . - | A2 . . . . . . . ?E3 . . . . . . - | F2 . . . . . . . ?C3 . . . . . . -",
+    "emerald-lake-ice.glass": "F4 . . . ?C5 . . . G5 . . . ?A5 . . . | G4 . . . ?D5 . . . A5 . . . ?B5 . . . | A4 . . . ?E5 . . . - . . . . . . . | F4 . . . ?C5 . . . G5 . . . ?A5 . . .",
+    "emerald-lake-ice.chime": ". . . . . . . . . . . . . . ?E7 . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . ?B6 . | . . . . . . . . . . . . . . . ."
+   },
+   "emerald-lake-ice.B": {
+    "emerald-lake-ice.celesta": "D5 . . . . . F5 . A5 . . . . . . . | B5 . . . . . G5 . E5 . . . . . . . | G5 . . . E5 . . . C6 . . . . . . . | B5 . . . . . . . . . . . - . . .",
+    "emerald-lake-ice.pad": "D4:min7 . . . . . . . . . . . . . . - | E4:min . . . . . . . . . . . . . . - | C5:maj . . . . . . . . . . . . . . - | G4:sus4 . . . . . . . . . . . . . . -",
+    "emerald-lake-ice.bass": "D2 . . . . . . . ?A2 . . . . . . - | E2 . . . . . . . ?B2 . . . . . . - | C2 . . . . . . . ?G2 . . . . . . - | G2 . . . . . . . ?D3 . . . . . . -",
+    "emerald-lake-ice.glass": "D4 . . . ?A4 . . . E5 . . . ?F5 . . . | E4 . . . ?B4 . . . - . . . . . . . | C4 . . . ?G4 . . . D5 . . . ?E5 . . . | G4 . . . ?D5 . . . A5 . . . ?C6 . . .",
+    "emerald-lake-ice.chime": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . ?A6 . | . . . . . . . . . . . . . . . . | . . . . . . . . . . ?D7 . . . . ."
+   },
+   "dawson-ice-fog.A": {
+    "dawson-ice-fog.piano": "D5 . . . A4 . B4 . C5 . . . A4 . . . | G4 . . . E4 . . . C5 . B4 . G4 . . . | B4 . . . D5 . C5 . B4 . . . G4 . A4 . | F4 . . . E4 . . . D4 . . . . . - .",
+    "dawson-ice-fog.fiddle": "F4 . . . . . . . . . . . . . . . | E4 . . . . . . . . . . . . . . . | D4 . . . . . . . B3 . . . . . . . | A3 . . . . . . . . . . . - . . .",
+    "dawson-ice-fog.mandolin": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . .",
+    "dawson-ice-fog.chords": ". . . . D3:min . - . . . . . ?D3:min . - . | . . . . C3:maj . - . . . . . ?C3:maj . - . | . . . . G2:maj . - . . . . . ?G2:maj . - . | . . . . D3:min . - . . . . . ?D3:min . - .",
+    "dawson-ice-fog.bass": "D2 . . . . . . . A2 . . . . . . . | C2 . . . . . . . G2 . . . . . . . | G1 . . . . . . . D2 . . . . . . . | D2 . . . . . . . A2 . . . . . . ."
+   },
+   "dawson-ice-fog.B": {
+    "dawson-ice-fog.piano": "A4 . . . A4 . C5 . D5 . . . F5 . . . | E5 . . . C5 . . . A4 . . . C5 . . . | G5 . . . E5 . D5 . C5 . . . E5 . . . | D5 . . . C5 . B4 . A4 . . . . . - .",
+    "dawson-ice-fog.fiddle": "D4 . . . . . . . . . . . . . . . | C4 . . . . . . . F4 . . . . . . . | E4 . . . . . . . G4 . . . . . . . | E4 . . . . . . . . . . . - . . .",
+    "dawson-ice-fog.mandolin": "D4:5 . . . . . . . . . . . . . - . | F3:5 . . . . . . . . . . . . . - . | C4:5 . . . . . . . . . . . . . - . | A3:5 . . . . . . . . . . . . . - .",
+    "dawson-ice-fog.chords": ". . . . D3:min . - . . . . . ?D3:min . - . | . . . . F2:maj . - . . . . . ?F2:maj . - . | . . . . C3:maj . - . . . . . ?C3:maj . - . | . . . . A2:min . - . . . . . ?A2:min . - .",
+    "dawson-ice-fog.bass": "D2 . . . . . . . A2 . . . . . . . | F1 . . . . . . . C2 . . . . . . . | C2 . . . . . . . G2 . . . . . . . | A1 . . . . . . . E2 . . . . . . ."
+   },
+   "kluane-dall-sheep.A": {
+    "kluane-dall-sheep.horn": "C5 . . . . . G4 . G5 . . . . . . . | F5 . . . . . E5 . D5 . . . . . . . | E5 . . . . . C5 . A4 . . . . . . . | F4 . . . A4 . . . C5 . . . . . - .",
+    "kluane-dall-sheep.shimmer": "C5:maj . . . . . . . . . . . . . . - | G4:maj . . . . . . . . . . . . . . - | A4:min . . . . . . . . . . . . . . - | F4:maj7 . . . . . . . . . . . . . . -",
+    "kluane-dall-sheep.bass": "C2 . . . . . . . . . ?G2 . . . . - | G2 . . . . . . . . . ?D3 . . . . - | A1 . . . . . . . . . ?E2 . . . . - | F2 . . . . . . . . . ?C3 . . . . -",
+    "kluane-dall-sheep.harp": "C4 . ?G4 . C5 . ?E5 . G5 . ?C5 . G4 . ?E4 . | G3 . ?D4 . G4 . ?B4 . D5 . ?G4 . D4 . ?B3 . | A3 . ?E4 . A4 . ?C5 . E5 . ?A4 . E4 . ?C4 . | F3 . ?C4 . F4 . ?A4 . C5 . ?F4 . - . . .",
+    "kluane-dall-sheep.bell": ". . . . . . . . . . . . . . . . | . . . . ?E6 . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . ?C7 . . . . . . . . . . ."
+   },
+   "kluane-dall-sheep.B": {
+    "kluane-dall-sheep.horn": "G5 . . . . . . . . . F5 . E5 . . . | C5 . . . . . . . A4 . . . . . . . | D5 . . . . . F5 . A5 . . . . . . . | G5 . . . . . . . . . . . - . . .",
+    "kluane-dall-sheep.shimmer": "C5:maj . . . . . . . . . . . . . . - | F4:maj . . . . . . . . . . . . . . - | D4:min7 . . . . . . . . . . . . . . - | G4:sus4 . . . . . . . . . . . . . . -",
+    "kluane-dall-sheep.bass": "C2 . . . . . . . . . ?G2 . . . . - | F2 . . . . . . . . . ?C3 . . . . - | D2 . . . . . . . . . ?A2 . . . . - | G2 . . . . . . . . . ?D3 . . . . -",
+    "kluane-dall-sheep.harp": "C4 . ?G4 . C5 . ?E5 . G5 . ?C5 . G4 . ?E4 . | F3 . ?C4 . F4 . ?A4 . C5 . ?F4 . C4 . ?A3 . | D3 . ?A3 . D4 . ?F4 . A4 . ?D4 . - . . . | G3 . ?D4 . G4 . ?C5 . D5 . ?G4 . D4 . ?C4 .",
+    "kluane-dall-sheep.bell": ". . . . . . ?G6 . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . ?A6 . . . | . . . . . . . . . . . . . . . ."
+   },
+   "tagish-ice-fishing.A": {
+    "tagish-ice-fishing.lead": "D5 . . . B4 . C5 . A4 . . . G4 . . . | F4 . . . A4 . . . C5 . . . . . - . | E5 . . . . . G5 . F5 . D5 . C5 . . . | D5 . . . . . . . B4 . . . . . - .",
+    "tagish-ice-fishing.strum": "G3:maj . . . ?G3:maj . . . G3:maj . . . ?G3:maj . . - | F3:maj . . . ?F3:maj . . . F3:maj . . . ?F3:maj . . - | C4:maj . . . ?C4:maj . . . C4:maj . . . ?C4:maj . . - | G3:maj . . . ?G3:maj . . . G3:maj . . . ?G3:maj . . -",
+    "tagish-ice-fishing.bass": "G2 . . . . . . . ?D3 . . . . . . - | F2 . . . . . . . ?C3 . . . . . . - | C2 . . . . . . . ?G2 . . . . . . - | G2 . . . . . . . ?D3 . . . . . . -",
+    "tagish-ice-fishing.star": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . ?D7 . . . . ."
+   },
+   "tagish-ice-fishing.B": {
+    "tagish-ice-fishing.lead": "G4 . B4 . D5 . . . F5 . . . E5 . . . | D5 . . . . . C5 . A4 . . . F4 . . . | A4 . . . C5 . F5 . E5 . . . C5 . . . | D5 . . . . . . . G4 . . . . . - .",
+    "tagish-ice-fishing.strum": "G3:maj . . . ?G3:maj . . . G3:maj . . . ?G3:maj . . - | D3:min7 . . . ?D3:min7 . . . D3:min7 . . . ?D3:min7 . . - | F3:maj . . . ?F3:maj . . . F3:maj . . . ?F3:maj . . - | C4:maj . . . ?C4:maj . . . C4:maj . . . ?C4:maj . . -",
+    "tagish-ice-fishing.bass": "G2 . . . . . . . ?D3 . . . . . . - | D2 . . . . . . . ?A2 . . . . . . - | F2 . . . . . . . ?C3 . . . . . . - | C2 . . . . . . . ?G2 . . . . . . -",
+    "tagish-ice-fishing.pizz": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . G5 D5 ?G5 ."
+   },
+   "wood-bison.A": {
+    "wood-bison.horn": "E4 . . . . . . . A4 . . . . . B4 . | C5 . . . . . . . . . . . B4 . . . | A4 . . . . . G4 . E4 . . . . . . . | F4 . . . . . . . E4 . . . . . - .",
+    "wood-bison.drone": "A3:5 . . . . . . . . . . . . . . - | F3:5 . . . . . . . . . . . . . . - | A3:5 . . . . . . . . . . . . . . - | D4:5 . . . . . . . . . . . . . . -",
+    "wood-bison.bass": "A2 . . . . . . . A2 . . . ?E3 . . - | F2 . . . . . . . F2 . . . ?C3 . . - | A2 . . . . . . . A2 . . . ?E3 . . - | D2 . . . . . . . D2 . . . ?A2 . . -",
+    "wood-bison.drum": "t . . . ?t . . . t . . . ?t . . . | t . . . ?t . . . t . . . ?t . . . | t . . . ?t . . . t . . . ?t . . . | t . . . ?t . . . t . . . . . . .",
+    "wood-bison.air": ". . . . . . ?E6 . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . ?A6 . . . . . . . | . . . . . . . . . . . . . . . ."
+   },
+   "wood-bison.B": {
+    "wood-bison.horn": "A4 . . . C5 . . . E5 . . . . . . . | D5 . . . . . C5 . B4 . . . . . . . | C5 . . . A4 . . . G4 . . . . . . . | A4 . . . . . . . . . . . - . . .",
+    "wood-bison.drone": "A3:5 . . . . . . . . . . . . . . - | G3:5 . . . . . . . . . . . . . . - | F3:5 . . . . . . . . . . . . . . - | A3:5 . . . . . . . . . . . . . . -",
+    "wood-bison.bass": "A2 . . . . . . . A2 . . . ?E3 . . - | G2 . . . . . . . G2 . . . ?D3 . . - | F2 . . . . . . . F2 . . . ?C3 . . - | A2 . . . . . . . A2 . . . ?E3 . . -",
+    "wood-bison.drum": "t . . . ?t . . . t . . . ?t . . . | t . . . ?t . . . t . . . ?t . . . | t . . . ?t . . . t . . . ?t . . . | t . . . ?t . . . t . . . . . . .",
+    "wood-bison.air": ". . . . . . . . . . . . . . . . | . . . . . . ?C7 . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . ?G6 . . . . . . . . . . ."
+   },
+   "dempster-highway.A": {
+    "dempster-highway.lead": "A4 . . . . . C5 . D5 . . . . . . . | C5 . . . B4 . . . G4 . . . . . . . | A4 . . . . . F5 . E5 . . . D5 . . . | C5 . . . . . . . . . . . - . . .",
+    "dempster-highway.picks": ". . ?A4 . D5 . . . F5 . ?A4 . . . ?D5 . | . . ?D4 . G4 . . . B4 . ?D4 . . . ?G4 . | . . ?A4 . D5 . . . F5 . ?A4 . . . ?D5 . | . . ?G4 . C5 . . . E5 . ?G4 . . . ?C5 .",
+    "dempster-highway.pad": "D5:min . . . . . . . . . . . . . . - | G4:maj . . . . . . . . . . . . . . - | D5:min . . . . . . . . . . . . . . - | C5:maj . . . . . . . . . . . . . . -",
+    "dempster-highway.bass": "D2 . ?D2 . D2 . ?D2 . D2 . ?D2 . A2 . ?D3 . | G2 . ?G2 . G2 . ?G2 . D3 . ?D3 . G2 . ?G3 . | D2 . ?D2 . D2 . ?D2 . D2 . ?D2 . A2 . ?D3 . | C2 . ?C2 . C2 . ?C2 . G2 . ?G2 . C2 . ?C3 .",
+    "dempster-highway.drums": "k . ?h . ?s . ?h . k . ?h k ?s . ?h . | k . ?h . ?s . ?h ?h k . ?h . ?s . ?h . | k . ?h . ?s . ?h . k . ?h k ?s . ?h . | k . ?h . ?s . ?h ?h k . ?h . ?s . ?h ."
+   },
+   "dempster-highway.A2": {
+    "dempster-highway.lead": "A4 . . . . . C5 . D5 . . . . . F5 . | G5 . . . . . . . E5 . . . D5 . . . | C5 . . . . . D5 . A4 . . . . . . . | D5 . . . . . . . . . . . - . . .",
+    "dempster-highway.picks": ". . ?A4 . D5 . . . F5 . ?A4 . . . ?D5 . | . . ?D4 . G4 . . . B4 . ?D4 . . . ?G4 . | . . ?C5 . F5 . . . A5 . ?C5 . . . ?F5 . | . . ?G4 . C5 . . . E5 . ?G4 . . . ?C5 .",
+    "dempster-highway.pad": "D5:min . . . . . . . . . . . . . . - | G4:maj . . . . . . . . . . . . . . - | F5:maj . . . . . . . . . . . . . . - | C5:maj . . . . . . . . . . . . . . -",
+    "dempster-highway.bass": "D2 . ?D2 . D2 . ?D2 . D2 . ?D2 . A2 . ?D3 . | G2 . ?G2 . G2 . ?G2 . D3 . ?D3 . G2 . ?G3 . | F2 . ?F2 . F2 . ?F2 . F2 . ?F2 . C3 . ?F3 . | C2 . ?C2 . C2 . ?C2 . G2 . ?G2 . C2 . ?C3 .",
+    "dempster-highway.drums": "k . ?h . ?s . ?h . k . ?h k ?s . ?h . | k . ?h . ?s . ?h ?h k . ?h . ?s . ?h . | k . ?h . ?s . ?h . k . ?h k ?s . ?h . | k . ?h . ?s . ?h ?h k . ?h . ?s . ?h ."
+   },
+   "yukon-river-ice.A": {
+    "yukon-river-ice.cello": "E3 . . . . . . . A3 . . . . . C4 . | A3 . . . . . . . G3 . . . F3 . . . | E3 . . . . . . . G3 . . . C4 . . . | D4 . . . . . . . B3 . . . . . - .",
+    "yukon-river-ice.bass": "A1 . . . . . . . ?E2 . . . . . - . | F1 . . . . . . . ?C2 . . . . . - . | C2 . . . . . . . ?G2 . . . . . - . | G1 . . . . . . . ?D2 . . . . . - .",
+    "yukon-river-ice.pad": "A4:min . . . . . . . . . . . . . . - | F4:maj . . . . . . . . . . . . . . - | C5:maj . . . . . . . . . . . . . . - | G4:sus2 . . . . . . . . . . . . . . -",
+    "yukon-river-ice.ice": "O . . . . . . . ?h . . . . . ?h . | . . ?o . . . . . ?h . . . . . . . | O . . . . . . . ?h . . . ?h . . . | . . ?o . . . ?h . . . . . ?h . . ."
+   },
+   "yukon-river-ice.B": {
+    "yukon-river-ice.cello": "F4 . . . . . . . E4 . . . D4 . . . | C4 . . . . . . . . . . . E4 . . . | A4 . . . . . . . G4 . . . F4 . . . | E4 . . . . . . . . . B3 . G#3 . - .",
+    "yukon-river-ice.bass": "D1 . . . . . . . ?A1 . . . . . - . | A1 . . . . . . . ?E2 . . . . . - . | F1 . . . . . . . ?C2 . . . . . - . | E1 . . . . . . . ?B1 . . . . . - .",
+    "yukon-river-ice.pad": "D4:min . . . . . . . . . . . . . . - | A4:min . . . . . . . . . . . . . . - | F4:maj7 . . . . . . . . . . . . . . - | E4:sus4 . . . . . . . . E4:maj . . . . . -",
+    "yukon-river-ice.ice": "C . . . . . . . ?h . . . ?o . . . | . . ?h . . . . . O . . . . . ?h . | . . ?o . . . . . ?h . . . . . . . | O . . . . . ?h . . . ?h . . . . .",
+    "yukon-river-ice.call": ". . . . . . . . . . . . E6 . C6 . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . ."
+   },
+   "klondike-sternwheeler.A": {
+    "klondike-sternwheeler.lead": "E4 . . . . . D4 . C4 . . . G4 . . . | B4 . . . . . . . A4 . G4 . E4 . . . | F4 . . . A4 . . . C5 . . . . . B4 . | A4 . . . . . G4 . D4 . . . . . - .",
+    "klondike-sternwheeler.pad": "C3:maj . . . . . . . . . . . . . . - | E3:min7 . . . . . . . . . . . . . . - | F3:maj7 . . . . . . . . . . . . . . - | G3:sus4 . . . . . . . . . . . . . . -",
+    "klondike-sternwheeler.bass": "C2 . . . . . . . ?G2 . . . . . - . | E2 . . . . . . . ?B2 . . . . . - . | F2 . . . . . . . ?C3 . . . . . - . | G2 . . . . . . . ?D2 . . . . . - .",
+    "klondike-sternwheeler.chime": ". . . . . . . . . . . . ?G6 . . . | . . . . . . . . . . . . . . . . | . . . . . . . . ?C6 . . . . . . . | . . . . . . . . . . . . . . . ."
+   },
+   "klondike-sternwheeler.B": {
+    "klondike-sternwheeler.lead": "A4 . . . . . C5 . B4 . . . A4 . . . | A4 . . . . . . . G4 . . . F4 . . . | G4 . . . E4 . . . B4 . . . G4 . . . | F4 . . . . . . . E4 . . . D4 . - .",
+    "klondike-sternwheeler.pad": "A3:min7 . . . . . . . . . . . . . . - | F3:maj7 . . . . . . . . . . . . . . - | E3:min7 . . . . . . . . . . . . . . - | D3:min7 . . . . . . . . . . . . . . -",
+    "klondike-sternwheeler.bass": "A2 . . . . . . . ?E2 . . . . . - . | F2 . . . . . . . ?C3 . . . . . - . | E2 . . . . . . . ?B2 . . . . . - . | D2 . . . . . . . ?A2 . . . . . - .",
+    "klondike-sternwheeler.chime": ". . . . . . . . . . . . . . . . | . . . . ?A6 . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . ?E6 . . . . ."
+   },
+   "bridge.in+2": {
+    "bridge.lead": "A5 . . . . . . . F#5 . . . D5 . . . | E5 . . . . . . . C#5 . . . . . . -",
+    "bridge.pad": "D4:maj7 . . . . . . . . . . . . . . . | A3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "D2 . . . . . . . . . . . . . . . | A1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to-3": {
+    "bridge.lead": "D5 . . . . . . . B4 . . . F#4 . . . | G#4 . . . . . . . B4 . . . . . . -",
+    "bridge.pad": "B3:min7 . . . . . . . . . . . . . . . | E3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "B1 . . . . . . . . . . . . . . . | E1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to2+0": {
+    "bridge.lead": "A5 . . . . . . . F5 . . . C5 . . . | D5 . . . . . . . G4 . . . . . . -",
+    "bridge.pad": "F3:maj7 . . . . . . . . . . . . . . . | G3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "F1 . . . . . . . . . . . . . . . | G1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to+0": {
+    "bridge.lead": "F5 . . . . . . . D5 . . . A4 . . . | B4 . . . . . . . D5 . . . . . . -",
+    "bridge.pad": "D4:min7 . . . . . . . . . . . . . . . | G3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "D2 . . . . . . . . . . . . . . . | G1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to+5": {
+    "bridge.lead": "A#5 . . . . . . . G5 . . . D5 . . . | E5 . . . . . . . G5 . . . . . . -",
+    "bridge.pad": "G4:min7 . . . . . . . . . . . . . . . | C4:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "G2 . . . . . . . . . . . . . . . | C2 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to2+2": {
+    "bridge.lead": "B5 . . . . . . . G5 . . . D5 . . . | E5 . . . . . . . A4 . . . . . . -",
+    "bridge.pad": "G3:maj7 . . . . . . . . . . . . . . . | A3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "G1 . . . . . . . . . . . . . . . | A1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to2-5": {
+    "bridge.lead": "E5 . . . . . . . C5 . . . G4 . . . | A4 . . . . . . . D4 . . . . . . -",
+    "bridge.pad": "C3:maj7 . . . . . . . . . . . . . . . | D3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "C1 . . . . . . . . . . . . . . . | D1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to+2": {
+    "bridge.lead": "G5 . . . . . . . E5 . . . B4 . . . | C#5 . . . . . . . E5 . . . . . . -",
+    "bridge.pad": "E4:min7 . . . . . . . . . . . . . . . | A3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "E2 . . . . . . . . . . . . . . . | A1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   }
+  },
+  "intro": ["bridge.in+2"], "order": ["aurora-tent.A","aurora-tent.B","bridge.to-3","miles-canyon.A","miles-canyon.B","bridge.to2+0","carcross-dunes.A","carcross-dunes.B","bridge.to+0","kaskawulsh-ski-plane.A","kaskawulsh-ski-plane.B","bridge.to2+0","hot-springs-frost.A","hot-springs-frost.B","bridge.to+5","emerald-lake-ice.A","emerald-lake-ice.B","bridge.to2+2","dawson-ice-fog.A","dawson-ice-fog.B","bridge.to+0","kluane-dall-sheep.A","kluane-dall-sheep.B","bridge.to2-5","tagish-ice-fishing.A","tagish-ice-fishing.B","bridge.to-3","wood-bison.A","wood-bison.B","bridge.to2+2","dempster-highway.A","dempster-highway.A2","bridge.to-3","yukon-river-ice.A","yukon-river-ice.B","bridge.to2+0","klondike-sternwheeler.A","klondike-sternwheeler.B","bridge.to+2"]}
 ]}

@@ -10,7 +10,8 @@
   "soundtrack-alaska": {"title": "Midnight Sun", "bridge": "postcard"},
   "soundtrack-hawaii": {"title": "Trade Winds", "bridge": "tide"},
   "soundtrack-quebec": {"title": "Carnival Snow", "bridge": "hearthside"},
-  "soundtrack-louisiana": {"title": "Second Line", "bridge": "postcard"}
+  "soundtrack-louisiana": {"title": "Second Line", "bridge": "postcard"},
+  "soundtrack-yukon": {"title": "Northern Trail", "bridge": "nocturne"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
