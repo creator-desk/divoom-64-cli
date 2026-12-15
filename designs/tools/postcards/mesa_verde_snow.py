@@ -1,15 +1,16 @@
 """mesa-verde-snow: Mesa Verde, a design of the Colorado series.
 
-The picture. Late afternoon at the end of winter on Mesa Verde, looking across a canyon at its far wall. A great
-alcove is hollowed into the buff sandstone cliff: a wide, shallow arch with an irregular rim, much broader than tall,
-its overhanging roof curving dark above, and on its floor, sheltered under it, a village of small stone rooms. The
-rooms are tan masonry blocks stacked in three uneven tiers that climb toward the back wall, with a round tower and a
-taller square tower among them; small dark doorways and windows, some T-shaped, sit at unlike heights and spacings.
-The dwellings are empty and quiet: the architecture only, no people and no figures. Snow lies on the room tops, on
-the floor's front lip, on short ledges of the cliff, along the flat mesa top with its rounded pinyon and juniper,
-and on the steep slope of snowy juniper that falls away below into the canyon. The late sun comes from the left:
-the cliff face outside the alcove glows warm gold-pink and the front rooms catch it, while the roof and the back of
-the alcove lie in cool shadow. The sky is the deep blue of high altitude. No signs, no lettering.
+The picture. Late afternoon at the end of winter on Mesa Verde, looking across a canyon at its far wall. A long,
+shallow recess is hollowed into the buff sandstone cliff under an overhang: a lens much wider than tall that runs on
+past both edges of the picture. The cliff above overhangs it, so its upper edge is a long, gently curved lip of stone
+lit by the sun, with a dark band of shadow under it, and its back wall recedes in deep cool shade. Its floor is a flat
+ledge, and on it, sheltered, stands an empty village of small stone rooms: tan masonry blocks in three tiers along
+the floor's length, a round tower and a taller square tower rising toward the dark roof, and small plain dark
+openings of unlike sizes, staggered in height, with one T-shaped doorway. The architecture only: no people and no
+figures. Snow lies on the room tops, the floor ledge, short ledges of the cliff and the mesa's uneven top with its
+rounded pinyon and juniper. Below the ledge a snowy slope of rounded dark juniper bushes, thinning downhill, breaks
+over a slanting brink into the canyon, whose far wall lies in shade. The late sun comes from the left; the sky is the
+deep blue of high altitude. No signs, no lettering.
 
 Something alive. A raven glides across the canyon in front of the cliff from the left, banks, calls once with its
 beak open, and glides on out at the right, its shadow sliding over the sunlit cliff beside it. Fine snow sifts off the
@@ -37,7 +38,7 @@ through each version's placement (PLACE); the rooms, trees and junipers are cris
 placement, so the face's smaller village keeps its rooms, towers and doorways.
 
 The face. The clock and the date sit on the still deep-blue sky in the series' warm white and pink pair. The mesa top
-lies at row 27 under them and the alcove below; every change eases to nothing at x 10-54 above row 28 (calm_zone), and
+lies at row 28 under them and the alcove below; every change eases to nothing at x 10-54 above row 28 (calm_zone), and
 the raven crosses below row 28 there, along the cliff above the alcove. The art version shows the cliff larger, the
 mesa top high under a narrow band of sky.
 """
@@ -167,12 +168,11 @@ def env(p, rise, fall):
 # ---- the placement of art-space in each version
 
 FLOOR_A = 44.0                 # the alcove's floor, in art-space rows
-# art-space (xa, ya) -> pixel: x = cx + (xa - cx) * sx, y = base - (FLOOR_A - ya) * sy
 # art-space (xa, ya) -> pixel: x = cx + (xa - cx) * sx, and y through a few (ya, y) knots, piecewise straight: the
 # face keeps the mesa top under the date and draws the cliff above the alcove thinner, the alcove nearly full size
-PLACE = {True: dict(cx=32.0, sx=1.0, sy=1.0, knots=[(-40.0, -37.0), (9.0, 12.0), (44.0, 46.0), (64.0, 65.0)]),
-         False: dict(cx=32.0, sx=0.9, sy=0.84,
-                     knots=[(-40.0, -11.0), (9.0, 28.0), (20.0, 34.6), (44.0, 52.8), (64.0, 64.8)])}
+PLACE = {True: dict(cx=32.0, sx=1.0, sy=1.0, knots=[(-40.0, -40.0), (104.0, 104.0)]),
+         False: dict(cx=32.0, sx=0.96, sy=0.84,
+                     knots=[(-40.0, -16.0), (11.5, 28.4), (26.0, 34.8), (44.0, 52.4), (64.0, 64.6)])}
 
 
 def to_px(art, xa, ya):
@@ -205,53 +205,49 @@ def sky_colour(art, y):
 # ---- the cliff, drawn in art-space
 
 def mesa_top(xa):
-    """The mesa's flat top: the skyline of the snowy ground (the trees stand on it)."""
-    return 9.0 + 0.7 * (vnoise(xa, 0, 7.0, 11) - 0.5)
+    """The mesa's top edge: uneven, with a few low rises and a broken step where the rim has weathered back."""
+    k = math.floor((xa + 40) / 9.0)
+    step = 0.9 * (noise(k, 0, 12) - 0.5)
+    return 11.6 + 1.6 * (vnoise(xa, 0, 9.0, 11) - 0.5) + step + 0.4 * (vnoise(xa, 1, 2.5, 18) - 0.5)
 
 
-ARCH_C = 31.0
-# the alcove's rim, left to right, (column, row) in art-space: a wide, shallow arch, much broader than tall, its
-# top long and nearly level, the right end reaching further than the left; its edge broken where slabs of rock
-# have fallen away, in short pieces with small steps between them
-RIM = [(-2, 46.0), (0.5, 41.5), (2.0, 39.4), (3.0, 36.4), (5.5, 35.6), (6.6, 32.8), (9.5, 31.6), (10.8, 28.6),
-       (13.5, 27.6), (14.6, 25.4), (17.5, 24.6), (18.6, 22.4), (22.5, 21.6), (24, 20.2), (28.5, 19.8),
-       (30, 21.2), (33.5, 20.9), (35, 22.4), (39.5, 22.0), (41, 23.8), (44.5, 23.4), (45.8, 25.4), (49.5, 25.8),
-       (50.6, 28.0), (53.5, 28.4), (54.6, 30.6), (57.5, 31.2), (58.6, 33.6), (61.5, 34.4), (62.6, 37.4),
-       (64.5, 39.8), (66.5, 42.6), (68, 45.0)]
+ARCH_C, ARCH_HW, ARCH_HW_R, ARCH_H = 28.0, 46.0, 38.0, 16.5
 
 
 def arch_top(xa):
-    """The alcove's rim at column xa (art-space row), or None outside it, with a little ragged noise."""
-    if not RIM[0][0] <= xa <= RIM[-1][0]:
+    """The overhang's lip (art-space row) at column xa, or None outside the alcove: a long, gently curved line, higher
+    toward the left and falling slowly to the right, so that the recess is a wide, shallow lens, much wider than tall,
+    running on past both edges of the picture under the cliff."""
+    u = (xa - ARCH_C) / (ARCH_HW if xa < ARCH_C else ARCH_HW_R)
+    if abs(u) >= 1:
         return None
-    for (x0, y0), (x1, y1) in zip(RIM, RIM[1:]):
-        if x0 <= xa <= x1:
-            top = y0 + (y1 - y0) * (xa - x0) / (x1 - x0)
-            break
-    if top >= FLOOR_A:
-        return None
-    return top + 0.4 * (vnoise(xa, 0, 1.5, 16) - 0.5)
+    top = FLOOR_A - ARCH_H * (1 - abs(u) ** 2.6)
+    top += 0.5 * (vnoise(xa, 0, 3.0, 16) - 0.5) * min(1.0, 4 * (1 - abs(u)))
+    return top if top < FLOOR_A - 0.6 else None
 
 
 def roof_depth(xa):
-    """How many rows of the overhang's underside show below the rim: deep at the middle, thin at the ends."""
-    u = (xa - ARCH_C) / 33.0
-    return 2.0 + 6.5 * max(0.0, 1 - u * u) ** 1.2 + 1.0 * (vnoise(xa, 1, 5.0, 14) - 0.5)
+    """How many rows of the overhang's dark underside show below its lip: the shadow band, deepest in the middle."""
+    u = (xa - ARCH_C) / ARCH_HW
+    return 1.6 + 3.0 * max(0.0, 1 - u * u) + 0.8 * (vnoise(xa, 1, 5.0, 14) - 0.5)
 
 
 def shade_line(xa):
     """Inside the alcove the low sun reaches below this row: the front rooms are lit, the roof and back in shade."""
-    return 31.5 + 0.05 * (xa - 32) + 1.6 * (vnoise(xa, 2, 6.0, 41) - 0.5)
+    return 35.5 + 0.04 * (xa - 32) + 1.4 * (vnoise(xa, 2, 6.0, 41) - 0.5)
 
 
-def ledge_bottom(xa):
-    """Where the cliff's foot meets the snowy slope below the alcove's floor: the talus and its snow climb the foot
-    unevenly, higher in a few broad tongues."""
-    return 49.0 + 3.0 * (vnoise(xa, 3, 7.0, 15) - 0.5) + 1.0 * (vnoise(xa, 4, 2.5, 17) - 0.5)
+LEDGE_FRONT = 47.0             # the floor ledge's front face runs from the floor down to here
 
 
-# snow on the cliff's ledges: (row, thickness, length of its pieces, how broken, seed)
-LEDGES = [(14.6, 1.4, 7.0, 0.58, 51), (27.0, 1.3, 4.5, 0.5, 53), (36.0, 1.3, 4.0, 0.5, 54)]
+def canyon_edge(xa):
+    """Where the slope under the ledge breaks over into the canyon, which drops away at a slant: high on the right,
+    low on the left."""
+    return 63.5 - 0.2 * xa + 0.9 * (vnoise(xa, 5, 4.0, 19) - 0.5)
+
+
+# snow on the cliff's ledges above the alcove: (row, thickness, length of its pieces, how broken, seed)
+LEDGES = [(16.8, 1.4, 6.0, 0.55, 51), (21.6, 1.2, 4.5, 0.62, 53)]
 
 
 def stone_colours(xa, ya):
@@ -262,12 +258,11 @@ def stone_colours(xa, ya):
     bed = math.sin(ya * 1.1 + 2.2 * vnoise(xa, 0, 11.0, 23))
     seam = smoothstep((bed - 0.8) / 0.2)
     step = 4.8 + 0.8 * tone - 0.8 * seam
-    # varnish: streaks 1-2 px wide hanging down from the rim, each fading out at its own length
     col = vnoise(xa, 0, 1.6, 24)
-    length = 6 + 26 * vnoise(xa, 1, 2.0, 25)
-    streak = smoothstep((col - 0.7) / 0.08) * (1 - smoothstep((ya - 10 - length) / 4.0))
+    length = 4 + 14 * vnoise(xa, 1, 2.0, 25)
+    streak = smoothstep((col - 0.7) / 0.08) * (1 - smoothstep((ya - 12 - length) / 3.0))
     step -= 1.9 * streak
-    up = 1 - smoothstep((ya - 10) / 34.0)
+    up = 1 - smoothstep((ya - 12) / 34.0)
     base = mix(ramp('co_mesa_stone', step), ramp('co_alpenglow', 4.6), 0.12 + 0.1 * up)
     warm = mix(ramp('co_mesa_stone', step + 0.4), ramp('co_alpenglow', 4.0), 0.3 + 0.1 * up)
     return base, warm
@@ -293,77 +288,97 @@ def cliff_at(xa, ya):
     top = mesa_top(xa)
     if ya < top:
         return None
-    if ya < top + 1.5:                                       # the snowy mesa top, seen edge on
+    if ya < top + 1.3:                                       # the snowy mesa top, seen edge on
         t = 0.62 + 0.2 * (vnoise(xa, 0, 4.0, 31) - 0.5)
         return sun_snow(t), warm_snow(0.72), 0.7, 0.0
     at = arch_top(xa)
     if at is not None and at <= ya < FLOOR_A:
         return alcove_at(xa, ya, at)
-    if at is not None and FLOOR_A <= ya < FLOOR_A + 1.2 and vnoise(xa, 0, 2.5, 34) > 0.3:
-        t = 0.55 + 0.25 * (vnoise(xa, 0, 3.0, 32) - 0.5)       # the floor's front lip, under snow in pieces
-        return sun_snow(t), warm_snow(0.65), 0.6, 0.0
-    bot = ledge_bottom(xa)
-    if ya < bot:                                             # the cliff face
+    if ya < FLOOR_A:                                         # the cliff face above and beside the alcove
         base, warm = stone_colours(xa, ya)
-        if at is not None or RIM[0][0] - 1 < xa < RIM[-1][0] + 1:
-            rows = LEDGES[:1]                    # no ledges inside the arch's span below its rim
-        else:
-            rows = LEDGES
-        s = ledge_snow(xa, ya, rows)
-        if ya < top + 2.6:
-            s = max(s, smoothstep((top + 2.6 - ya) / 0.8))    # the rim's snowy brow
+        s = ledge_snow(xa, ya, LEDGES)
+        if ya < top + 2.4:
+            s = max(s, smoothstep((top + 2.4 - ya) / 0.8))    # the rim's snowy brow
         if s > 0:
             base = mix(base, sun_snow(0.7), s)
             warm = mix(warm, warm_snow(0.75), s)
-        if FLOOR_A <= ya and RIM[0][0] < xa < RIM[-1][0]:     # the floor's ledge shades the rock under it
-            u = smoothstep((FLOOR_A + 2.6 - ya) / 1.6)
-            base = mix(base, mix(ramp('co_mesa_stone', 3.4), ramp('co_snow', 2.4), 0.25), 0.55 * u)
-            warm = mix(warm, mix(ramp('co_mesa_stone', 3.6), ramp('co_snow', 2.4), 0.25), 0.55 * u)
-        # the ledge's own shadow just under each snow patch
-        under = ledge_snow(xa, ya - 1.2, rows) * (1 - s)
+        under = ledge_snow(xa, ya - 1.2, LEDGES) * (1 - s)    # each snow patch's ledge shades the rock under it
         base = mix(base, ramp('co_mesa_stone', 3.0), 0.45 * under)
         warm = mix(warm, ramp('co_mesa_stone', 3.2), 0.45 * under)
+        if at is None:
+            nearest = min(abs(xa - (ARCH_C - ARCH_HW)), abs(xa - (ARCH_C + ARCH_HW_R)))
+            lip = smoothstep((2.0 - nearest) / 1.5) * smoothstep((ya - FLOOR_A + 6) / 3)
+        else:
+            # the overhang's lip, its front face catching the sun: a slab thickest in the middle, broken in places
+            u = abs(xa - ARCH_C) / (ARCH_HW if xa < ARCH_C else ARCH_HW_R)
+            thick = 2.6 - 1.6 * u + 0.8 * (vnoise(xa, 6, 4.0, 26) - 0.5)
+            lip = smoothstep((thick - (at - ya)) / 1.2) * (0.55 + 0.45 * smoothstep((vnoise(xa, 7, 3.0, 27) - 0.3) / 0.3))
+            lip *= 1 - 0.6 * smoothstep((u - 0.6) / 0.3)
+        base = mix(base, ramp('co_mesa_stone', 6.6), 0.75 * lip)
+        warm = mix(warm, mix(ramp('co_mesa_stone', 6.8), ramp('co_alpenglow', 5.0), 0.3), 0.75 * lip)
         return base, warm, 1.0, 1.0 - s
-    return slope_at(xa, ya, bot)
+    if ya < FLOOR_A + 1.1:                                   # the flat floor ledge's top, under snow in pieces
+        if vnoise(xa, 0, 2.5, 34) > 0.28:
+            t = 0.55 + 0.25 * (vnoise(xa, 0, 3.0, 32) - 0.5)
+            return sun_snow(t), warm_snow(0.65), 0.6, 0.0
+    if ya < LEDGE_FRONT:                                     # the ledge's front face, lit, a dark line under it
+        base, warm = stone_colours(xa, ya)
+        base = mix(base, ramp('co_mesa_stone', 6.0), 0.4)
+        warm = mix(warm, ramp('co_mesa_stone', 6.3), 0.4)
+        return base, warm, 0.9, 0.0
+    edge = canyon_edge(xa)
+    if ya < edge:
+        return slope_at(xa, ya, edge)
+    return canyon_at(xa, ya, edge)
 
 
-def slope_at(xa, ya, bot):
-    """The slope: snow, sunlit cream on the left, falling into blue shade toward the canyon on the right and
-    below, with a few long soft drifts slanting down it (the junipers stand on it, drawn after)."""
-    d = ya - bot
-    shade = smoothstep((xa - 30 + 2.0 * d) / 30.0) * 0.7 + 0.3 * smoothstep((d - 9) / 6)
-    t = 0.6 + 0.2 * (vnoise(xa, ya, 5.0, 33) - 0.5) - 0.03 * d
-    snow, swarm = sun_snow(t), warm_snow(0.6)
-    blue = ramp('co_snow', 5.6 - 0.04 * d)
-    c = mix(snow, blue, shade)
-    w = mix(swarm, blue, shade)
-    drift = smoothstep((vnoise(xa * 0.45 + ya * 0.5, ya * 1.6, 3.0, 95) - 0.62) / 0.12)
-    c, w = mix(c, ramp('co_snow', 6.6), 0.35 * drift * (1 - shade)), mix(w, ramp('co_snow', 6.6), 0.35 * drift)
-    if d < 1.2:                                              # the cliff's foot, a blue crease
-        c = mix(c, ramp('co_snow', 5.0), 0.5)
-        w = mix(w, ramp('co_snow', 5.0), 0.5)
-    return c, w, 0.6 * (1 - shade), 0.0
+def slope_at(xa, ya, edge):
+    """The slope under the ledge, falling toward the canyon: snow, sunlit cream on the left, bluer on the right and
+    toward the edge, a band of shadow right under the ledge, and a few long soft drifts slanting down it (the
+    junipers stand on it, drawn after)."""
+    d = ya - LEDGE_FRONT
+    shade = 0.65 * smoothstep((xa - 16) / 34.0) + 0.3 * smoothstep((ya - edge + 6) / 6)
+    t = 0.5 + 0.2 * (vnoise(xa, ya, 5.0, 33) - 0.5)
+    c, w = sun_snow(t), warm_snow(0.6)
+    blue = ramp('co_snow', 5.4)
+    c, w = mix(c, blue, shade), mix(w, blue, shade)
+    drift = smoothstep((vnoise(xa * 0.45 + ya * 0.6, ya * 1.6, 3.0, 95) - 0.62) / 0.12)
+    c, w = mix(c, ramp('co_snow', 6.4), 0.3 * drift), mix(w, ramp('co_snow', 6.4), 0.3 * drift)
+    under = smoothstep((1.6 - d) / 1.2)                      # the ledge's shadow on the snow just under it
+    c, w = mix(c, ramp('co_snow', 3.6), 0.7 * under), mix(w, ramp('co_snow', 3.6), 0.7 * under)
+    if ya > edge - 1.0:                                      # the snowy brink, lit
+        c, w = mix(c, sun_snow(0.7), 0.6), mix(w, warm_snow(0.7), 0.6)
+    return c, w, 0.6 * (1 - shade) * (1 - under), 0.0
+
+
+def canyon_at(xa, ya, edge):
+    """Below the brink the canyon drops away: its far wall in deep cool shade, level beds of sandstone in blue-mauve
+    with a few snowy ledges, hazier and bluer the deeper it goes."""
+    d = ya - edge
+    bed = math.sin(ya * 1.3 + 1.6 * vnoise(xa, 0, 10.0, 96))
+    step = 3.2 + 0.6 * (vnoise(xa, ya, 4.0, 97) - 0.5) - 0.5 * smoothstep((bed - 0.7) / 0.3)
+    step = 4.2 + 0.9 * (vnoise(xa, ya, 4.0, 97) - 0.5) - 1.2 * smoothstep((bed - 0.6) / 0.3)
+    c = mix(ramp('co_mesa_shade', step), ramp('co_snow', 3.0), 0.12 + 0.02 * d)
+    s = smoothstep((-0.75 - bed) / 0.2) * smoothstep((vnoise(xa, ya, 3.0, 98) - 0.45) / 0.1)
+    c = mix(c, ramp('co_snow', 5.6), 0.75 * s)
+    if d < 1.0:
+        c = mix(c, ramp('co_snow', 2.0), 0.6)                # the brink's shadow on the wall below
+    return c, c, 0.0, 0.0
 
 
 def alcove_at(xa, ya, at):
-    """Inside the alcove: the overhang's dark underside curving back from the rim, then the back wall, lighter low
-    down where the light off the snow and the floor reaches it, and the low sun on its foot."""
+    """Inside the alcove: the overhang's dark underside just below its lip, then the back wall receding in deep
+    cool shade, a little lighter low down where the light off the snow reaches it, and the low sun on its foot."""
     d = ya - at
     T = roof_depth(xa)
     if d < T:
-        # the overhang's underside: lit a little by the snow below just inside the lip, darkening as it curves back
-        k = d / T
-        step = 3.0 - 2.2 * smoothstep(k / 0.8) + 0.3 * (vnoise(xa * 0.5, d * 2, 2.0, 36) - 0.5)
-        step += 0.8 * smoothstep((abs(xa - ARCH_C) - 20) / 10.0)
-        c = mix(ramp('co_mesa_shade', step), ramp('co_snow', 2.0), 0.15 * (1 - k))
+        c = ramp('co_mesa_shade', 0.7 + 0.6 * (d / T) + 0.3 * (vnoise(xa * 0.5, d * 2, 2.0, 36) - 0.5))
         return c, c, 0.0, 0.0
     low = smoothstep((ya - (at + T)) / max(4.0, FLOOR_A - at - T))
-    ends = smoothstep((abs(xa - ARCH_C) - 18) / 12.0)          # the ends of the alcove, open to the light
-    c = ramp('co_mesa_shade', 2.2 + 2.0 * low + 1.6 * ends + 0.6 * (vnoise(xa, ya, 3.0, 35) - 0.5))
+    c = ramp('co_mesa_shade', 1.6 + 1.6 * low + 0.6 * (vnoise(xa, ya, 3.0, 35) - 0.5))
     lit = smoothstep((ya - shade_line(xa)) / 1.5 + 0.5)
-    lit = max(lit, 0.8 * smoothstep((10 - xa) / 6.0))            # the low sun reaches into the left end
-    base = mix(c, ramp('co_mesa_stone', 4.4), 0.6 * lit)
-    warm = mix(c, ramp('co_mesa_stone', 4.8), 0.6 * lit)
+    base = mix(c, ramp('co_mesa_stone', 4.0), 0.55 * lit)
+    warm = mix(c, ramp('co_mesa_stone', 4.4), 0.55 * lit)
     return base, warm, 0.4 * lit, 0.0
 
 
@@ -409,34 +424,37 @@ def px_box(art, x0, y0, x1, y1):
     return int(round(a)), int(round(b)), int(round(c)) - 1, int(round(d)) - 1
 
 
-# the village, back to front: (name, x0, x1, top, base) in art-space, and its openings: (column from the left, row
-# from the top, kind). kinds: 'door' 1x2, 'tall' 1x3, 'win' 1x1, 'wide' 2x2, 'T' a T-shaped doorway
+# the village on the alcove's flat floor, back to front in three tiers along its length: (name, x0, x1, top, base)
+# in art-space, and its openings: (column from the left, row from the top, kind). Most openings are small plain
+# dark rectangles of unlike sizes, staggered in height; one is a T-shaped doorway. kinds: 'win' 1x1, 'door' 1x2,
+# 'tall' 1x3, 'wide' 2x2, 'big' 2x3, 'T' a 5 px lintel over a 2 px stem
 ROOMS = [
-    # the back tier, against the back wall, partly in shade
-    ('b1', 13, 19, 31, 38, [(1, 3, 'win')]),
-    ('b2', 26, 33, 29, 38, []),
-    ('b3', 43, 49, 31, 38, [(1, 4, 'win')]),
-    ('b4', 34, 37, 32, 38, []),
-    # the middle tier
-    ('m1', 8, 13, 35, 41, [(3, 2, 'door')]),
-    ('m2', 14, 21, 33, 41, [(5, 2, 'tall')]),
-    ('m3', 27, 35, 33, 41, [(5, 1, 'T')]),
-    ('m4', 42, 50, 33, 41, [(5, 2, 'T')]),
-    ('m5', 51, 55, 35, 41, [(2, 4, 'win')]),
-    # the front tier, low walls on the floor's lip
-    ('f1', 10, 17, 39, 44, [(2, 1, 'door')]),
-    ('f2', 18, 21, 41, 44, []),
-    ('f3', 27, 33, 38, 44, [(1, 2, 'wide')]),
-    ('f4', 34, 37, 40, 44, []),
-    ('f5', 43, 48, 39, 44, [(1, 2, 'door')]),
-    ('f6', 49, 53, 41, 44, []),
+    ('b1', 8, 15, 34, 39, [(5, 2, 'win')]),
+    ('b2', 16, 21, 32, 39, [(2, 3, 'door')]),
+    ('b3', 29, 36, 31, 39, [(1, 2, 'win')]),
+    ('b4', 43, 50, 32, 39, [(5, 4, 'door')]),
+    ('b5', 51, 55, 36, 39, []),
+    ('m1', 5, 11, 37, 42, [(2, 2, 'door')]),
+    ('m2', 12, 19, 35, 42, [(6, 1, 'tall')]),
+    ('m3', 25, 31, 36, 42, [(4, 3, 'wide')]),
+    ('m4', 34, 42, 35, 42, [(1, 3, 'door')]),
+    ('m5', 47, 54, 36, 42, [(5, 3, 'door')]),
+    ('m6', 55, 60, 39, 42, [(3, 1, 'win')]),
+    ('f1', 7, 14, 40, 44, [(5, 1, 'door')]),
+    ('f2', 15, 18, 41, 44, []),
+    ('f3', 25, 32, 39, 44, [(2, 1, 'T')]),
+    ('f4', 33, 36, 41, 44, []),
+    ('f5', 43, 49, 40, 44, [(4, 1, 'wide')]),
+    ('f6', 50, 54, 41, 44, []),
+    ('f7', 55, 58, 42, 44, []),
 ]
 # the round tower and the square tower: (x0, x1, top, base)
-ROUND = (22, 26, 26, 44)
-SQUARE = (38, 41, 24, 41)
+ROUND = (20, 24, 29, 44)
+SQUARE = (38, 41, 28, 42)
 
 OPENINGS = {'door': ['X', 'X'], 'tall': ['X', 'X', 'X'], 'win': ['X'], 'wide': ['XX', 'XX'],
-            'T': ['XXX', 'XXX', '.X.', '.X.']}
+            'big': ['XX', 'XX', 'XX'], 'T': ['XXXXX', 'XXXXX', '.XX..', '.XX..']}
+SLIDE_ROOM = 'f1'
 
 
 def row_scale(art, ya):
@@ -475,7 +493,10 @@ ROOF_SNOW = {}      # the snow cap's pixels of the room the snow slides off, fil
 
 def village(base, warm, sunw, art):
     """The rooms back to front, then the towers in their places among them."""
-    order = ROOMS[:4] + [('round',)] + ROOMS[4:9] + [('square',)] + ROOMS[9:]
+    back = [r for r in ROOMS if r[0][0] == 'b']
+    mid = [r for r in ROOMS if r[0][0] == 'm']
+    front = [r for r in ROOMS if r[0][0] == 'f']
+    order = back + [('round',)] + mid + [('square',)] + front
     for item in order:
         if item[0] == 'round':
             round_tower(base, warm, sunw, art)
@@ -490,7 +511,7 @@ def village(base, warm, sunw, art):
                 lit = room_lit(art, x, y)
                 if y == py0:
                     c, w = snow_cap(lit)
-                    if name == 'f1':
+                    if name == SLIDE_ROOM:
                         ROOF_SNOW.setdefault(art, []).append((x, y))
                 else:
                     c, w = masonry(art, x, y, lit, side=(x == px1 and x1 - x0 > 3), seed=x0)
@@ -559,101 +580,119 @@ def square_tower(base, warm, sunw, art):
             base[gy, gx], warm[gy, gx], sunw[gy, gx] = arr(c), arr(c), 0.0
 
 
-# junipers and pinyon, hand-drawn: a low rounded crown, wider than tall, with a cushion of snow over its top lit on the
-# sunward (left) side; never a cone, no trunk. w lit snow, W shaded snow, g lit green, G green, d dark green
-JUNIPERS = {
-    'xs': ['.ww.',
-           'gGGd'],
-    's': ['.wwW.',
-          'gGGGd',
-          '.Gdd.'],
-    'm': ['..wwW..',
-          '.wwgGW.',
-          'gGGGGdd',
-          '.GGGdd.'],
-    'l': ['...wwW...',
-          '.wwwgGWW.',
-          'wgGGGGGdd',
-          '.gGGGGddd',
-          '..GGd.dd.'],
-    'll': ['.ww...wW.',
-           'wwgGwwGWd',
-           'gGGGGGGdd',
-           '.GGGdGGdd',
-           '..dd..dd.'],
-}
+def bush_pixels(cx, cy, rx, ry, seed):
+    """An irregular rounded bush's pixels: {(x, y): (how far down it 0..1, across it -1..1)}: an oval with a lumpy,
+    unlike outline (a few lobes of its own), never a cone, a hull or a mushroom."""
+    out = {}
+    lobes = [(random.Random(seed + k).uniform(0, 6.3), random.Random(seed + 9 + k).uniform(0.06, 0.16))
+             for k in range(3)]
+    for y in range(int(math.floor(cy - ry - 1)), int(math.ceil(cy + ry + 1)) + 1):
+        for x in range(int(math.floor(cx - rx - 1)), int(math.ceil(cx + rx + 1)) + 1):
+            ang = math.atan2(y + 0.5 - cy, x + 0.5 - cx)
+            r = 1.0 + sum(a * max(0.0, math.cos(ang - th)) ** 4 for th, a in lobes) - 0.08
+            if math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry) <= r:
+                out[(x, y)] = ((y + 0.5 - (cy - ry)) / (2 * ry), (x + 0.5 - cx) / rx)
+    return out
 
 
-def juniper(base, warm, sunw, art, xa, ya, kind, flip, sun=1.0, clip=None):
-    """A juniper or pinyon with its foot's middle at art-space (xa, ya), from JUNIPERS, mirrored by flip (the snow
-    then stays on the sunward side: only the crown's outline is mirrored)."""
-    rows = JUNIPERS[kind]
-    if flip:
-        rows = [r[::-1].replace('W', '#').replace('w', 'W').replace('#', 'w') for r in rows]
-        rows = [r.replace('g', '%').replace('d', 'g').replace('%', 'd') for r in rows]
+def juniper(base, warm, sunw, art, xa, ya, size, seed, sun=1.0, clip=None):
+    """A juniper or pinyon with its foot at art-space (xa, ya): an irregular, rounded, dark bush, lit a little on its
+    left, darkest at its foot, with a few dabs of snow on its top, more on the sunward side."""
+    rnd = random.Random(seed)
     fx, fy = to_px(art, xa, ya)
-    x0, y0 = int(round(fx - len(rows[0]) / 2)), int(round(fy)) - len(rows)
-    for j, row in enumerate(rows):
-        for i, ch in enumerate(row):
-            x, y = x0 + i, y0 + j
-            if ch == '.' or not (0 <= x < N and 0 <= y < N) or (clip is not None and not clip(x, y)):
-                continue
-            if ch in 'wW':
-                lit = sun * (1.0 if ch == 'w' else 0.25)
-                c = mix(ramp('co_snow', 6.4), sun_snow(0.74), lit)
-                w = mix(ramp('co_snow', 6.4), warm_snow(0.75), lit)
-                sw = 0.5 * lit
-            else:
-                step = {'g': 4.4 + 1.0 * sun, 'G': 3.4 + 0.4 * sun, 'd': 2.2}[ch] + 0.5 * (noise(x, y, 77) - 0.5)
-                c = mix(ramp('co_mesa_juniper', step), ramp('co_snow', 2.4), 0.25 * (1 - sun))
-                w, sw = c, 0.0
-            base[y, x], warm[y, x] = arr(c), arr(w)
-            sunw[y, x] = sw
+    k = PLACE[art]['sx']
+    rx = max(1.1, size * rnd.uniform(0.9, 1.15) * k)
+    ry = max(1.0, size * rnd.uniform(0.72, 0.88) * k)
+    cx, cy = fx + rnd.uniform(-0.4, 0.4), fy - ry + 0.4
+    pix = bush_pixels(cx, cy, rx, ry, seed)
+    tops = {}
+    for (x, y) in pix:
+        tops[x] = min(tops.get(x, 99), y)
+    for (x, y), (dep, side) in pix.items():
+        if not (0 <= x < N and 0 <= y < N) or (clip is not None and not clip(x, y)):
+            continue
+        lit = max(0.0, 0.4 - side) * (1 - dep)
+        step = 1.5 + 2.6 * sun * lit + 0.9 * (noise(x, y, seed) - 0.5) - 0.8 * dep
+        c = ramp('co_mesa_juniper', step)
+        c = mix(c, ramp('co_snow', 1.6), 0.3 * (1 - sun))
+        w, sw = c, 0.0
+        if y == tops[x] and side < 0.2 and noise(x // 2, y, seed + 9) > 0.3 and rx > 1.6:
+            s = sun * smoothstep((0.6 - side) / 1.0)
+            c = mix(ramp('co_snow', 6.2), sun_snow(0.74), s)
+            w = mix(ramp('co_snow', 6.2), warm_snow(0.75), s)
+            sw = 0.5 * s
+        base[y, x], warm[y, x] = arr(c), arr(w)
+        sunw[y, x] = sw
 
 
-def tree_shadow(base, warm, art, xa, ya, width, shade):
-    """A juniper's blue shadow on the snow, cast to the right by the low sun: a long low band from its foot."""
+def bush_shadow(base, warm, art, xa, ya, size, shade):
+    """A bush's blue shadow on the snow, cast to the right by the low sun: a short low smear from its foot."""
     fx, fy = to_px(art, xa, ya)
     y = int(round(fy)) - 1
-    for x in range(int(round(fx)), int(round(fx + 1.6 * width)) + 1):
+    ln = 1.5 * size * PLACE[art]['sx']
+    for x in range(int(round(fx)), int(round(fx + ln)) + 2):
         if 0 <= x < N and 0 <= y < N:
-            u = (x - fx) / (1.6 * width)
-            a = 0.5 * (1 - u) * (1 - shade)
-            c = arr(ramp('co_snow', 5.0))
+            xa2, ya2 = to_art(art, x + 0.5, y + 0.5)
+            if not (LEDGE_FRONT < ya2 < canyon_edge(xa2) - 1):
+                continue
+            a = 0.45 * max(0.0, 1 - (x - fx) / (ln + 1)) * (1 - shade)
+            c = arr(ramp('co_snow', 4.6))
             base[y, x] += (c - base[y, x]) * a
             warm[y, x] += (c - warm[y, x]) * a
 
 
-# the mesa top's pinyon and juniper: (xa, kind, flip); rounded clumps of unlike size, some touching, gaps between
-MESA_TREES = [(-7, 'm', 0), (-2.5, 's', 1), (3, 'm', 1), (7.5, 'xs', 0), (12.5, 's', 0), (19, 's', 1),
-              (23.5, 'm', 0), (30, 'xs', 1), (34.5, 's', 0), (38.5, 'xs', 0), (45, 'm', 1), (49.5, 's', 0),
-              (55, 's', 1), (61, 'm', 0), (65.5, 's', 1), (70, 'm', 1)]
-# the slope's junipers below the cliff: (xa, ya of the foot, kind, flip), in loose groups with open snow between
-# them, small just under the cliff and larger toward the viewer
-SLOPE_TREES = [(-6, 53.0, 's', 0), (-1.5, 51.8, 'xs', 1), (3.5, 56.8, 'm', 0), (11, 52.6, 's', 1),
-               (14.5, 60.8, 'l', 0), (6.5, 64.6, 'll', 1), (20.5, 53.8, 's', 0), (25, 57.2, 'm', 1),
-               (31, 64.8, 'l', 1), (34.5, 52.4, 'xs', 0), (40.5, 57.8, 'm', 0), (46.5, 52.8, 's', 1),
-               (52, 56.2, 'm', 1), (57.5, 61.8, 'll', 0), (61.5, 53.4, 's', 0), (67, 57.8, 'm', 1),
-               (71, 52.8, 's', 1), (-7.5, 61.4, 'l', 1), (45, 64.8, 'l', 0), (23.5, 62.2, 's', 1)]
+def _mesa_trees():
+    """The mesa top's pinyon and juniper: rounded bushes of unlike size along the uneven edge, in loose clumps with
+    gaps between: (xa, size, seed)."""
+    rnd = random.Random(611)
+    out, xa = [], -10.0
+    while xa < 74:
+        if vnoise(xa, 0, 6.0, 612) > 0.3:
+            out.append((xa, rnd.uniform(1.1, 2.6), rnd.randint(0, 9999)))
+        xa += rnd.uniform(2.2, 4.6)
+    return out
+
+
+def _slope_trees():
+    """The slope's junipers: irregular rounded dark bushes of unlike size, thinning toward the canyon's brink, a few
+    on the brink itself: (xa, ya of the foot, size, seed)."""
+    rnd = random.Random(808)
+    out = []
+    for _ in range(400):
+        xa, ya = rnd.uniform(-9, 73), rnd.uniform(LEDGE_FRONT + 2.5, 66)
+        edge = canyon_edge(xa)
+        if ya > edge - 0.5:
+            continue
+        t = (ya - LEDGE_FRONT) / max(1.0, edge - LEDGE_FRONT)
+        if rnd.random() > 0.8 * (1 - 0.6 * t):
+            continue
+        size = rnd.uniform(1.4, 3.0) * (0.8 + 0.4 * t)
+        if all(math.hypot(xa - a, (ya - b) * 1.6) > 1.3 * (size + s) for a, b, s, _ in out):
+            out.append((xa, ya, size, rnd.randint(0, 9999)))
+        if len(out) >= 30:
+            break
+    return out
+
+
+MESA_TREES = _mesa_trees()
+SLOPE_TREES = _slope_trees()
 
 
 def trees(base, warm, sunw, art):
     clip = None
     if not art:
         clip = lambda x, y: y >= 26 or x <= 9 or x >= 55          # noqa: E731
-    for xa, kind, flip in MESA_TREES:
-        if not art:
-            px = to_px(art, xa, 0)[0]
-            if 8 < px < 56 and kind != 'm':
-                continue                                       # the face keeps the mesa top under the date quiet
-            kind = 's'
-        juniper(base, warm, sunw, art, xa, mesa_top(xa) + 1.2, kind, flip, sun=1.0, clip=clip)
-    for xa, ya, kind, flip in sorted(SLOPE_TREES, key=lambda t: t[1]):
-        if not art and kind == 'xs':
-            continue
-        shade = smoothstep((xa - 30 + 2.0 * (ya - 49)) / 30.0) * 0.7
-        tree_shadow(base, warm, art, xa, ya, len(JUNIPERS[kind][0]), shade)
-        juniper(base, warm, sunw, art, xa, ya, kind, flip, sun=1 - shade)
+    for xa, size, sd in MESA_TREES:
+        px = to_px(art, xa, 0)[0]
+        if not art and 8 < px < 56:
+            size = min(size, 1.4)                                   # low on the face, under the date
+        juniper(base, warm, sunw, art, xa, mesa_top(xa) + 0.9, size, 400 + sd, sun=1.0, clip=clip)
+    for n, (xa, ya, size, sd) in enumerate(sorted(SLOPE_TREES, key=lambda t: t[1])):
+        if not art and (size < 1.9 or n % 2):
+            continue                                                # the face's shallower slope holds fewer
+        shade = 0.55 * smoothstep((xa - 24) / 34.0)
+        bush_shadow(base, warm, art, xa, ya, size, shade)
+        juniper(base, warm, sunw, art, xa, ya, size, 500 + sd, sun=1 - shade)
 
 
 # ---- the backdrop: everything that never moves, in frame 0's light and in the warm light
@@ -718,7 +757,7 @@ def raven_at(p, art):
         return None
     x = -11 + 86 * q
     if art:
-        y = 15.0 + 2.0 * math.sin(math.pi * q) - 1.0 * q
+        y = 16.0 + 2.0 * math.sin(math.pi * q) - 1.0 * q
     else:
         y = 28.4 + 0.6 * math.sin(math.pi * q)
     return int(round(x)), int(round(y))
@@ -787,11 +826,11 @@ def sift(im, p, art):
     falling about a row a pose and fading as it goes; no grain relights a pixel soon after another leaves it."""
     for s0, xa, fall, drift in SIFTS:
         q = p - s0
-        if not 0 <= q < 9:
+        if not 0 <= q < 6:
             continue
         ya = arch_top(xa) + 0.6 + fall * q
         x, y = to_px(art, xa + drift * q, ya)
-        a = 0.85 * (1 - q / 10.0)
+        a = 0.85 * (1 - q / 7.0)
         put(im, int(x), int(y), ramp('co_snow', 8.6), a)
         if q < 4:
             put(im, int(x), int(y) - 1, ramp('co_snow', 7.4), 0.35 * a)
