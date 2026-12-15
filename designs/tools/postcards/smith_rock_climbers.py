@@ -9,8 +9,9 @@ Something alive. One tiny climber in a blue top and a white helmet is on a thin 
 foot. A river otter swims the bend.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the climber reaches for a hold, the otter is in the middle of the pool.
-The climber makes three moves up, sits back on the rope and is lowered, feet on the rock, to the same hold. Meanwhile the otter swims on up the bend, rolls
-over once, showing a pale belly, and goes behind the juniper; another like it comes in on the left and reaches the first one's place as the loop ends.
+The climber makes three moves up, sits back on the rope and is lowered, feet on the rock, to the same hold. Meanwhile the otter rolls
+over once, showing a pale belly and two paws, swims on and goes behind the near bank; another like it has come in on the left and reaches the first one's place
+as the loop ends.
 
 The face. Plain evening sky lies behind the clock and the date. The main needle stands in the left side column, and the rest of the group tops out below the
 date. Nothing at x 10-54 above row 28 changes.
@@ -318,8 +319,8 @@ PLAN = {
         blades=[(36, 54, 3), (42, 60, 4), (50, 62, 4), (60, 64, 3), (50, 56, 3), (60, 50, 3)],
         juniper=dict(trunk=[(57, 63), (56, 61), (58, 57), (56, 52)], seed=50,
                      clumps=[(54, 56, 3.2, 2.6, 2.6), (61, 55, 3.4, 2.8, 3.4), (57, 52, 2.8, 2.4, 3.6), (53, 60, 3.0, 2.2, 3.0), (62, 60, 3.2, 2.4, 3.8), (58, 56, 3.0, 2.4, 4.2)]),
-        rope=[(22, 3), (24, 14), (26, 30), (28, 45)], climb=33, partner=(28, 45), mirror=6.4, start=19,
-        otter=[(-14, 57), (6, 57.2), (20, 58), (34, 59.4), (54, 61.4)], glints=[(62, 4, 4), (63, 21, 5), (53, 27, 3), (49, 44, 3)]),
+        rope=[(22, 3), (24, 14), (26, 30), (28, 45)], climb=33, partner=(28, 45), mirror=6.4,
+        otter=[(-14, 57), (6, 57.2), (20, 58), (34, 58.8), (60, 59.4)], glints=[(62, 4, 4), (63, 21, 5), (53, 27, 3), (49, 44, 3)]),
 }
 PLAN[False] = dict(
     PLAN[True], sky=[(0, 1.1), (20, 1.3), (28, 2.2), (35, 4.2), (42, 7.2)],
@@ -423,36 +424,38 @@ def climb():
 
 CLIMB = climb()
 
-# ---- the otter, heading right: H head, e ear, m muzzle, l wet light on the back, b back, t tail, c belly, o paw
+# ---- the otter, heading right, in three parts with water between them: a round head, an arched hump of back, the tip of the tail.
+# H head, e ear, k eye, m muzzle and throat, l lit edge of the back, b back, t tail, c belly, o paw
 OTTER = {
-    'swim': ['.......eHH.', '..lllb.HHkm', 'tbbbbbbHHm.'],
-    'side': ['.......eHH.', '..bbbb.HHkm', 'tcccccbHHm.'],
-    'belly': ['...o..o.mm.', '..cccccHmmk', 'tbbcccbHHH.'],
+    'swim': ['..........eHH.', 't...lll..HHkHm', '.t.bbbbb.HHmm.'],
+    'side': ['..........eHH.', 't...bbb..HHkHm', '.t.bcccc.HHmm.'],
+    'belly': ['...o..o....mm.', '...cccc..HHkmH', '.tbcccccb.HHH.'],
 }
-OTTER_INK = dict(H='#42262E', e='#8A5848', m='#E8C09A', l='#9A6648', b='#5C3634', t='#42262E', c='#F0D0A4', o='#42262E', k='#1C1226')
+OTTER_INK = dict(H='#643832', e='#A06A50', k='#140C1C', m='#E0AE84', l='#9A643F', b='#4E2A2E', t='#4E2A2E', c='#F4D8AC', o='#42242C')
 
 
 def swim():
-    """The otter's loop: (columns its nose has gone, drawing) at each pose."""
-    go = list(range(0, 8)) + [8, 8, 9, 9, 10, 10]
-    pose = ['swim'] * 8 + ['side', 'belly', 'belly', 'belly', 'side', 'swim']
-    n = BEATS - len(go)
-    go += [10 + round(22 * (i + 1) / n) for i in range(n)]
-    return list(zip(go, pose + ['swim'] * n))
+    """Both otters at each pose, as (column of the nose, drawing). The first swims on, rolls over and goes behind the near bank; only once the second is wholly in
+    the picture does the first begin to hide, and the second reaches the first one's place as the loop ends."""
+    first = [26, 27, 28, 28, 28, 28, 28, 28, 29, 30, 31, 32, 33] + [33 + round(25 * i / 18) for i in range(1, 20)]
+    pose = ['swim'] * 3 + ['side'] + ['belly'] * 3 + ['side'] + ['swim'] * 24
+    second = [round(np.interp(p, (0, 12, BEATS), (-1, 12, 26))) for p in range(BEATS)]
+    return [((x, what), (y, 'swim')) for x, what, y in zip(first, pose, second)]
 
 
 SWIM = swim()
 
 
 def wake(x, r, long):
-    """The ripples of one otter with its nose at (x, r): two thin lines that part behind it, broken and fading. {(x, row): step of the river's ramp}"""
+    """The ripples of one otter with its nose at (x, r): two thin broken lines that start at the nose, part behind it and fade; none lies between the parts of
+    its body. {(x, row): step of the river's ramp}"""
     out = {}
     for side in (-1, 1):
-        for i in range(7 if side > 0 else 4, long):
-            if (i + (side > 0) * 2) % 7 == 6:
+        for i in range(5 if side < 0 else 2, long):
+            q = x + 1 - i, int(round(r + (1.5 + 0.28 * i if side > 0 else -0.8 - 0.28 * i)))
+            if (i + (side > 0) * 3) % 7 == 6 or (r - 1 <= q[1] <= r + 1 and q[0] <= x):
                 continue
-            q = int(round(x - i + 1)), int(round(r + side * (1.0 + 0.26 * i) + (0.2 if side > 0 else -0.2)))
-            out[q] = 8.4 - 2.2 * i / long
+            out[q] = 8.2 - 1.3 * i / long
     return out
 
 
@@ -474,16 +477,16 @@ def frame_at(p, art):
     im = np.zeros((N, N, 3))
     A.lay(im)
     light = dict(sparkle(P['glints'], p))
-    go, pose = SWIM[p]
-    otters = [(P['start'] + go, pose), (P['start'] - 32 + p, 'swim')]
-    rolled = (p - 10) / 12
+    otters = SWIM[p]
     for x, _ in otters:
-        light.update(wake(x, float(curve(P['otter'], x)), 18))
-    light.update(ring(24, float(curve(P['otter'], 24)), rolled))
+        light.update(wake(x, int(round(float(curve(P['otter'], x)))), 20))
+    light.update(ring(23, float(curve(P['otter'], 23)), (p - 4) / 12))
     for (x, r), a in light.items():
         if 0 <= x < N and 0 <= r < N and wet[r, x]:
             im[r, x] = colours('or_smith_river', np.array(round(2 * a) / 2))
     for x, what in otters:
+        if x > 47:                                          # only the tail's tip would still show
+            continue
         rows = OTTER[what]
         figure(im, rows, x - len(rows[0]) + 1, int(round(float(curve(P['otter'], x)))) + 1, OTTER_INK)
     up, what = CLIMB[p]
