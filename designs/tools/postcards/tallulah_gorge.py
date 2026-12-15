@@ -8,8 +8,8 @@ spurs with bare cliffs cross behind each other, each paler, into a pool of peach
 a small white river comes out of the haze, bends round a spur and runs off below, white water over blue-green pools.
 
 Something alive. A red-tailed hawk turns one full circle below the bridge, between the walls, in eight fixed hand-drawn
-views. Two walkers, one in red and one in yellow, take a few steps along the bridge, stop and look down at it, and
-stroll back. While they are out there the bridge sways twice by a single pixel, as one piece. Glints run down the river.
+views. Two walkers, one in red and one in blue, take a few steps along the bridge, stop and look down at it, and
+stroll back. While they stand there the bridge sways twice by a single pixel, as one piece. Glints run down the river.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the hawk with both wings spread over the haze.
@@ -127,9 +127,9 @@ PLAN = {
         sky=[(0, 3.6), (7, 5.0), (14, 7.0), (20, 8.4), (30, 9.4), (63, 9.4)],
         # skylines, far to near: [(column, row)]; haze 0..1; lit, whether the sun is on it; cliff, its rock's depth in rows.
         # rough: the seed of the river's broken water. bound: the river parts the two nearest, so that each runs down to the water
-        range=[(0, 25), (20, 24), (28, 20.6), (33, 17), (37, 15.4), (41, 17.2), (46, 18.8), (50, 16.4), (54, 15), (64, 16)],
-        ranks=[dict(line=[(0, 19), (16, 22), (21, 25), (25, 31), (30, 37), (36, 43), (42, 70)], haze=.72, lit=1, cliff=7),
-               dict(line=[(26, 70), (33, 44), (38, 37), (42, 30), (47, 25), (53, 22), (64, 20)], haze=.60, lit=0, cliff=6),
+        range=[(0, 33), (20, 34), (25, 33), (28, 33.8), (32, 36), (36, 35), (39, 33), (42, 32.6), (46, 34), (64, 34)],
+        ranks=[dict(line=[(0, 25), (15, 26.4), (21, 29), (25, 33), (30, 38), (36, 43), (42, 70)], haze=.72, lit=1, cliff=7),
+               dict(line=[(26, 70), (33, 44), (38, 38), (42, 33), (47, 29.6), (53, 27.6), (64, 26)], haze=.60, lit=0, cliff=6),
                dict(line=[(0, 26), (14, 29), (19, 34), (23, 40), (28, 44), (34, 47), (64, 49)], haze=.34, lit=1, cliff=7,
                     bound=1),
                dict(line=[(0, 53), (34, 49), (38, 47), (42, 43), (45, 37), (49, 32), (64, 30)], haze=.18, lit=0, cliff=9,
@@ -150,13 +150,13 @@ PLAN = {
                 (62, 63, 3.2, -.6, 'ga_oak')],
         pines=[('tall', -1, 13), ('broad', 54, 14)],
         bridge=dict(x0=14, x1=54, deck=[(14, 21), (34, 27.6), (54, 23.6)], cable=[(14, 12.6), (34, 20.6), (54, 15.6)],
-                    gap=(5.0, 3.4)),
+                    hangers=[(19, .26), (27, .16), (33, .24), (41, .15), (48, .22)]),
         walkers=(22, 28), hawk=(31, 37.2, 8.4, 3.6)),
     False: dict(
         sky=[(0, 4.0), (9, 5.2), (19, 7.0), (28, 8.6), (36, 9.4), (63, 9.4)],
-        range=[(0, 36), (20, 35.6), (28, 32.8), (33, 30), (37, 28.6), (42, 30.4), (46, 31.4), (51, 29.6), (55, 29), (64, 29)],
-        ranks=[dict(line=[(0, 31), (14, 33), (20, 36), (24, 41), (30, 46), (36, 50), (42, 70)], haze=.72, lit=1, cliff=6),
-               dict(line=[(26, 70), (33, 51), (38, 45), (43, 39), (48, 35), (54, 33), (64, 31)], haze=.60, lit=0, cliff=5),
+        range=[(0, 42), (20, 43), (25, 42), (28, 42.6), (32, 44.6), (36, 43.6), (39, 42), (42, 41.6), (46, 43), (64, 43)],
+        ranks=[dict(line=[(0, 36), (14, 37.4), (20, 40), (24, 43), (30, 47), (36, 50), (42, 70)], haze=.72, lit=1, cliff=6),
+               dict(line=[(26, 70), (33, 51), (38, 46), (43, 41.6), (48, 39), (54, 37.6), (64, 36)], haze=.60, lit=0, cliff=5),
                dict(line=[(0, 38), (13, 40), (18, 44), (22, 48), (28, 51), (34, 53), (64, 55)], haze=.34, lit=1, cliff=6,
                     bound=1),
                dict(line=[(0, 57), (34, 54), (38, 52), (43, 48), (47, 43), (52, 40), (64, 38)], haze=.18, lit=0, cliff=7,
@@ -171,11 +171,11 @@ PLAN = {
                 (4, 49, 2.6, .6, 'ga_leaf'), (13.6, 56, 2.4, .6, 'ga_leaf'), (0, 61, 3.2, .4, 'ga_leaf'),
                 (8, 62, 2.8, .2, 'ga_oak'), (14.6, 62.6, 2.6, .5, 'ga_leaf'),
                 (63.6, 13, 3.2, .2, 'ga_oak'), (60.6, 15, 2, .8, 'ga_oak'), (63, 27, 2.4, -.2, 'ga_oak'),
-                (56, 37, 1.8, 0, 'ga_oak'), (61, 43, 2.6, -.4, 'ga_oak'), (53.6, 50, 2, -.2, 'ga_oak'),
+                (57.4, 38.4, 1.8, 0, 'ga_oak'), (61, 43, 2.6, -.4, 'ga_oak'), (53.6, 50, 2, -.2, 'ga_oak'),
                 (62, 55, 2.6, -.4, 'ga_oak'), (54, 61, 2.8, -.4, 'ga_oak'), (47, 63, 2.4, 0, 'ga_oak')],
         pines=[('small', 0, 10), ('slim', 59, 12)],
         bridge=dict(x0=11, x1=56, deck=[(11, 32), (34, 37.4), (56, 34)], cable=[(11, 28), (34, 31.8), (56, 28.6)],
-                    gap=(5.2, 4.0)),
+                    hangers=[(16, .24), (25, .15), (34, .22), (43, .14), (50, .20)]),
         walkers=(20, 26), hawk=(31, 45.6, 8.4, 2.2)),
 }
 
@@ -374,17 +374,13 @@ def parabola(pts, x):
 
 
 def bridge(im, B, dy):
-    """The footbridge: a thin deck with one lit edge, two sagging cables, fine pale hangers, a short post at each end."""
+    """The footbridge: a thin deck with one lit edge, two sagging cables, a few faint hangers, a short post at each end."""
     x0, x1 = B['x0'], B['x1']
     deck = np.round(parabola(B['deck'], XX[0]) + dy).astype(int)
     cable = np.round(parabola(B['cable'], XX[0]) + dy).astype(int)
-    x = x0 + 2.4
-    while x < x1 - 1:
-        c = int(round(x))
+    for c, strong in B['hangers']:                              # a few wires, some catching less light than others
         for y in range(cable[c] + 1, deck[c]):
-            dot(im, c, y, ramp('ga_wood', 3.0), .28)
-        t = (x - x0) / (x1 - x0)
-        x += B['gap'][0] + (B['gap'][1] - B['gap'][0]) * t
+            dot(im, c, y, ramp('ga_wood', 3.0), strong)
     for c in range(x0, x1 + 1):
         dot(im, c, cable[c], ramp('ga_wood', 1.6), .9)
         if c and abs(cable[c] - cable[c - 1]) > 1:
@@ -438,7 +434,7 @@ WALK = {'stand': ['.hf', '.jj', '.jj', '.tt', '.tt'],
         'step': ['.hf', '.jj', '.jj', '.tt', '.t.'],
         'look': ['..hf', '.jj', '.jj', '.tt', '.tt']}
 WALKERS = [{'h': '#3A2030', 'f': '#E0A080', 'j': '#E8503C', 't': '#2C3466'},
-           {'h': '#20162C', 'f': '#8A5444', 'j': '#F2C048', 't': '#33405E'}]
+           {'h': '#20162C', 'f': '#8A5444', 'j': '#1F6FA8', 't': '#33304E'}]
 STEPS = {True: 6, False: 5}
 
 
@@ -449,10 +445,10 @@ def walk(p, n):
         return 0, 'stand', False
     if p < 4 + n:
         return p - 3, 'step' if p % 2 else 'stand', False
-    if p < 22:
-        return n, 'look' if 11 <= p < 20 else 'stand', False
-    if p < 22 + n:
-        return n - (p - 21), 'step' if p % 2 else 'stand', True
+    if p < 23:
+        return n, 'look' if 11 <= p < 21 else 'stand', False
+    if p < 23 + n:
+        return n - (p - 22), 'step' if p % 2 else 'stand', True
     return 0, 'stand', p < 30
 
 
@@ -497,8 +493,8 @@ def hawk(im, P, p):
                 dot(im, x0 + i, y0 + j, PLUME[ch])
 
 
-# how far the bridge has swayed down at each pose, in pixels: two slow swings while the walkers are out on it
-SWAY = {6: .5, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: .5, 16: .5, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: .5}
+# how far the bridge has swayed down at each pose, in pixels: two slow swings while the walkers stand still
+SWAY = {10: .5, 11: 1, 12: 1, 13: 1, 14: .5, 18: .5, 19: 1, 20: 1, 21: 1, 22: .5}
 
 
 def frame_at(p, art):
