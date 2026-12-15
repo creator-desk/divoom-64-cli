@@ -7779,6 +7779,75 @@
    }
   },
   {
+   "template": "klimt-farm-garden",
+   "title": "Farm Garden with Sunflowers",
+   "description": "After Gustav Klimt, Farm Garden with Sunflowers (1907). A breath of wind leans the tall sunflowers, and a pale blue butterfly settles on a flower, opens and closes its wings and lifts off.",
+   "tags": [
+    "klimt",
+    "sunflowers",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/klimt-farm-garden.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "klimt-farm-garden-art",
+    "title": "Farm Garden with Sunflowers",
+    "description": "After Gustav Klimt, Farm Garden with Sunflowers (1907). A breath of wind leans the tall sunflowers, and a pale blue butterfly settles on a flower, opens and closes its wings and lifts off.",
+    "gif": "gallery/klimt-farm-garden-art.gif"
+   }
+  },
+  {
+   "template": "monet-water-lilies",
+   "title": "Water Lilies",
+   "description": "After Claude Monet, Water Lilies (1906). A dragonfly skims in over a pond full of sky and touches the water once, and the lilies rock on its ring.",
+   "tags": [
+    "monet",
+    "art",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/monet-water-lilies.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E0",
+   "date": "#FFDC7C",
+   "art": {
+    "template": "monet-water-lilies-art",
+    "title": "Water Lilies",
+    "description": "After Claude Monet, Water Lilies (1906). A dragonfly skims in over a pond full of sky and touches the water once, and the lilies rock on its ring.",
+    "gif": "gallery/monet-water-lilies-art.gif"
+   }
+  },
+  {
+   "template": "monet-poppies",
+   "title": "Poppies at Argenteuil",
+   "description": "After Claude Monet, Poppy Field (Argenteuil) (1873). A breeze bends the grass and poppies in a wave, a few petals drift off, and the clouds slide by.",
+   "tags": [
+    "monet",
+    "art",
+    "pixelart"
+   ],
+   "collection": "artists-summer-light",
+   "category": "creative",
+   "face_gif": "gallery/monet-poppies.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#16204C",
+   "date": "#74202A",
+   "art": {
+    "template": "monet-poppies-art",
+    "title": "Poppies at Argenteuil",
+    "description": "After Claude Monet, Poppy Field (Argenteuil) (1873). A breeze bends the grass and poppies in a wave, a few petals drift off, and the clouds slide by.",
+    "gif": "gallery/monet-poppies-art.gif"
+   }
+  },
+  {
    "template": "blue-grotto",
    "title": "Blue Grotto",
    "description": "Little rowboats glide over glowing electric-blue water inside a sea cave on Capri, and a rower lies flat to pull his boat in under the low entrance.",
