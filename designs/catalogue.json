@@ -220,6 +220,11 @@
    "id": "georgia",
    "title": "Georgia",
    "about": "Georgia in early spring: blossom, red clay, mountain water, black swamp and the Golden Isles in soft peach morning light."
+  },
+  {
+   "id": "texas",
+   "title": "Texas",
+   "about": "Texas in spring: bluebonnets, canyons, desert and the Gulf under big violet skies, from gold sunrise to starlit plains."
   }
  ],
  "designs": [
@@ -10772,6 +10777,328 @@
     "title": "Savannah Square",
     "description": "Live oaks hung with moss arch over a Savannah square, pink azaleas in full bloom around a stone fountain, and a squirrel on the path.",
     "gif": "gallery/savannah-azaleas-art.gif"
+   }
+  },
+  {
+   "template": "guadalupe-peak",
+   "title": "Guadalupe Mountains",
+   "description": "The limestone prow of El Capitan glows at sunrise above the West Texas desert, with yuccas in bloom and mule deer grazing below.",
+   "tags": [
+    "texas",
+    "desert",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/guadalupe-peak.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "guadalupe-peak-art",
+    "title": "Guadalupe Mountains",
+    "description": "The limestone prow of El Capitan glows at sunrise above the West Texas desert, with yuccas in bloom and mule deer grazing below.",
+    "gif": "gallery/guadalupe-peak-art.gif"
+   }
+  },
+  {
+   "template": "balmorhea-pool",
+   "title": "Desert Spring",
+   "description": "A huge spring-fed pool shines turquoise in the West Texas desert at Balmorhea, with small swimmers on top and schools of little fish over the pale stones below.",
+   "tags": [
+    "texas",
+    "swimming",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/balmorhea-pool.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "balmorhea-pool-art",
+    "title": "Desert Spring",
+    "description": "A huge spring-fed pool shines turquoise in the West Texas desert at Balmorhea, with small swimmers on top and schools of little fish over the pale stones below.",
+    "gif": "gallery/balmorhea-pool-art.gif"
+   }
+  },
+  {
+   "template": "galveston-shrimp-boats",
+   "title": "Galveston Shrimp Boats",
+   "description": "A shrimp boat heads home to Galveston at sunrise with its nets up, laughing gulls in a cloud behind and a dolphin leaping at the bow.",
+   "tags": [
+    "texas",
+    "galveston",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/galveston-shrimp-boats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "galveston-shrimp-boats-art",
+    "title": "Galveston Shrimp Boats",
+    "description": "A shrimp boat heads home to Galveston at sunrise with its nets up, laughing gulls in a cloud behind and a dolphin leaping at the bow.",
+    "gif": "gallery/galveston-shrimp-boats-art.gif"
+   }
+  },
+  {
+   "template": "austin-bats",
+   "title": "Bats over Austin",
+   "description": "A ribbon of bats pours from under a bridge over the lake in Austin at sunset and bends away up the warm sky, while kayakers watch from the water.",
+   "tags": [
+    "texas",
+    "austin",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/austin-bats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "austin-bats-art",
+    "title": "Bats over Austin",
+    "description": "A ribbon of bats pours from under a bridge over the lake in Austin at sunset and bends away up the warm sky, while kayakers watch from the water.",
+    "gif": "gallery/austin-bats-art.gif"
+   }
+  },
+  {
+   "template": "stock-tank-windmill",
+   "title": "Windmill and Stock Tank",
+   "description": "An old steel windmill turns over a stock tank on the Texas plains under a pink sunset sky, where longhorns come to drink.",
+   "tags": [
+    "texas",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/stock-tank-windmill.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "stock-tank-windmill-art",
+    "title": "Windmill and Stock Tank",
+    "description": "An old steel windmill turns over a stock tank on the Texas plains under a pink sunset sky, where longhorns come to drink.",
+    "gif": "gallery/stock-tank-windmill-art.gif"
+   }
+  },
+  {
+   "template": "wind-farm-sunset",
+   "title": "Wind Country",
+   "description": "Tall white wind turbines turn slowly on a West Texas mesa as the sun goes down, and a tractor raises gold dust in the red ploughed fields below.",
+   "tags": [
+    "texas",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/wind-farm-sunset.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "wind-farm-sunset-art",
+    "title": "Wind Country",
+    "description": "Tall white wind turbines turn slowly on a West Texas mesa as the sun goes down, and a tractor raises gold dust in the red ploughed fields below.",
+    "gif": "gallery/wind-farm-sunset-art.gif"
+   }
+  },
+  {
+   "template": "palo-duro-canyon",
+   "title": "Palo Duro Canyon",
+   "description": "The tall banded rock called the Lighthouse stands over the red walls of Palo Duro Canyon in Texas, while longhorns graze on the canyon floor.",
+   "tags": [
+    "texas",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/palo-duro-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "palo-duro-canyon-art",
+    "title": "Palo Duro Canyon",
+    "description": "The tall banded rock called the Lighthouse stands over the red walls of Palo Duro Canyon in Texas, while longhorns graze on the canyon floor.",
+    "gif": "gallery/palo-duro-canyon-art.gif"
+   }
+  },
+  {
+   "template": "terlingua-ghost-town",
+   "title": "Terlingua",
+   "description": "Roofless stone and adobe walls in the Terlingua ghost town at blue hour, with the first stars out, one window lamplit and a grey fox slipping past.",
+   "tags": [
+    "texas",
+    "desert",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/terlingua-ghost-town.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "terlingua-ghost-town-art",
+    "title": "Terlingua",
+    "description": "Roofless stone and adobe walls in the Terlingua ghost town at blue hour, with the first stars out, one window lamplit and a grey fox slipping past.",
+    "gif": "gallery/terlingua-ghost-town-art.gif"
+   }
+  },
+  {
+   "template": "bluebonnets-hill-country",
+   "title": "Bluebonnets",
+   "description": "A Hill Country slope solid with bluebonnets and a few red paintbrush below one old live oak, where a scissor-tailed flycatcher darts from the fence wire.",
+   "tags": [
+    "texas",
+    "bluebonnets",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/bluebonnets-hill-country.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "bluebonnets-hill-country-art",
+    "title": "Bluebonnets",
+    "description": "A Hill Country slope solid with bluebonnets and a few red paintbrush below one old live oak, where a scissor-tailed flycatcher darts from the fence wire.",
+    "gif": "gallery/bluebonnets-hill-country-art.gif"
+   }
+  },
+  {
+   "template": "marfa-lights",
+   "title": "Marfa Lights",
+   "description": "Mysterious lights hover, split and join again over the dark grassland near Marfa, while two people watch from the tailgate of an old pickup.",
+   "tags": [
+    "texas",
+    "nightsky",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/marfa-lights.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "marfa-lights-art",
+    "title": "Marfa Lights",
+    "description": "Mysterious lights hover, split and join again over the dark grassland near Marfa, while two people watch from the tailgate of an old pickup.",
+    "gif": "gallery/marfa-lights-art.gif"
+   }
+  },
+  {
+   "template": "chisos-window",
+   "title": "The Window",
+   "description": "Sunset fills the gap called the Window in Big Bend's Chisos Mountains, while a roadrunner runs along a rock beside the agaves.",
+   "tags": [
+    "texas",
+    "bigbend",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/chisos-window.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "chisos-window-art",
+    "title": "The Window",
+    "description": "Sunset fills the gap called the Window in Big Bend's Chisos Mountains, while a roadrunner runs along a rock beside the agaves.",
+    "gif": "gallery/chisos-window-art.gif"
+   }
+  },
+  {
+   "template": "brisket-smoker",
+   "title": "Low and Slow",
+   "description": "A long steel barbecue pit smokes under a live oak at dawn, its firebox full of glowing coals, with a stack of split oak beside it and a dog waiting.",
+   "tags": [
+    "texas",
+    "barbecue",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/brisket-smoker.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "brisket-smoker-art",
+    "title": "Low and Slow",
+    "description": "A long steel barbecue pit smokes under a live oak at dawn, its firebox full of glowing coals, with a stack of split oak beside it and a dog waiting.",
+    "gif": "gallery/brisket-smoker-art.gif"
+   }
+  },
+  {
+   "template": "san-antonio-river-walk",
+   "title": "River Walk",
+   "description": "An open river boat slides out from under a stone footbridge on San Antonio's River Walk at dusk, and its wake breaks the string lights on the water.",
+   "tags": [
+    "texas",
+    "sanantonio",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "creative",
+   "face_gif": "gallery/san-antonio-river-walk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "san-antonio-river-walk-art",
+    "title": "River Walk",
+    "description": "An open river boat slides out from under a stone footbridge on San Antonio's River Walk at dusk, and its wake breaks the string lights on the water.",
+    "gif": "gallery/san-antonio-river-walk-art.gif"
+   }
+  },
+  {
+   "template": "santa-elena-canyon",
+   "title": "Santa Elena Canyon",
+   "description": "A small yellow canoe drifts between the sheer limestone walls of Santa Elena Canyon on the Rio Grande, with swallows in the strip of sky above.",
+   "tags": [
+    "texas",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "texas",
+   "category": "nature",
+   "face_gif": "gallery/santa-elena-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD080",
+   "art": {
+    "template": "santa-elena-canyon-art",
+    "title": "Santa Elena Canyon",
+    "description": "A small yellow canoe drifts between the sheer limestone walls of Santa Elena Canyon on the Rio Grande, with swallows in the strip of sky above.",
+    "gif": "gallery/santa-elena-canyon-art.gif"
    }
   }
  ]
