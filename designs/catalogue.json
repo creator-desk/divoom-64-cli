@@ -7974,6 +7974,29 @@
    }
   },
   {
+   "template": "burano",
+   "title": "Burano",
+   "description": "Brightly painted fishermen's houses line a canal on the Venetian lagoon, washing stirs on the line and a little wooden boat putters past.",
+   "tags": [
+    "burano",
+    "italy",
+    "pixelart"
+   ],
+   "collection": "islands",
+   "category": "creative",
+   "face_gif": "gallery/burano.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF9E2",
+   "date": "#FFE27A",
+   "art": {
+    "template": "burano-art",
+    "title": "Burano",
+    "description": "Brightly painted fishermen's houses line a canal on the Venetian lagoon, washing stirs on the line and a little wooden boat putters past.",
+    "gif": "gallery/burano-art.gif"
+   }
+  },
+  {
    "template": "humpback-maui",
    "title": "Humpbacks off Maui",
    "description": "A humpback mother blows a gold-lit cloud of mist beside her calf in the channel off Maui, Lānaʻi's ridge behind them in the late sun.",

@@ -219,7 +219,7 @@ MEMBERS = {
     "artists-summer-light": ["woman-with-parasol", "sorolla-seashore", "boating-party", "breezing-up",
                              "wheatfield-cypresses", "open-window-collioure", "klimt-farm-garden",
                              "monet-water-lilies", "monet-poppies"],
-    "islands": ["blue-grotto", "mont-saint-michel"],
+    "islands": ["blue-grotto", "mont-saint-michel", "burano"],
     "hawaii": ["humpback-maui", "haleakala-sunrise", "road-to-hana", "napali-coast", "waimea-canyon",
                "hanalei-taro", "north-shore-surf", "diamond-head-sunset", "hanauma-bay", "rainbow-falls",
                "punaluu-turtles", "manta-night", "kilauea-lava", "lava-ocean-entry"],
