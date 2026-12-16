@@ -391,7 +391,7 @@ def patches(T, C, p):
 
 GULL = {'up': ['k.........', 'gg.....k..', '.gg...gg..', '..gg.gg...', '..wWWWWWWy', '....ww....'],
         'level': ['..........', '..........', 'kggg...gk.', '..ggg.gg..', '..wWWWWWWy', '....ww....'],
-        'down': ['..........', '..........', '..wWWWWWWy', '...gggWw..', '..ggg.....', '.gg.......', '.k........']}
+        'down': ['..........', '..........', '...gggWWWy', '.ggggwWWg.', 'gg...ww.gg', 'k........k', '..........']}        # bowed, both wings showing: one wing alone is a dart
 
 
 def gull(T, C, p):
