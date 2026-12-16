@@ -132,6 +132,8 @@ COLLECTIONS = [
      "South Dakota in June: striped badlands, bison on the prairie, granite needles and a sky full of stars."),
     ("wyoming", "Wyoming",
      "Wyoming at midsummer: the Tetons, Yellowstone's colours, wild horses and high meadows."),
+    ("manitoba", "Manitoba",
+     "Manitoba in July: belugas at Churchill, canola to the horizon, a prairie storm and long evenings."),
 ]
 
 MEMBERS = {
@@ -294,6 +296,10 @@ MEMBERS = {
                  "grand-prismatic", "bighorn-waterfall-switchbacks", "lamar-valley-dawn", "snowy-range-flowers",
                  "thermopolis-terraces", "teton-meadow", "wind-river-alpine-lake", "devils-tower-dusk",
                  "snake-river-bend", "chuckwagon-supper"],
+    "manitoba": ["prairie-thunderstorm", "winnipeg-forks-dusk", "riding-mountain-bison", "lake-winnipeg-beach",
+                 "clover-honey", "hudson-bay-shore", "whiteshell-canoe", "churchill-belugas",
+                 "delta-marsh-grebes", "perogy-supper", "old-pinawa-dam", "canola-horizon", "hecla-lighthouse",
+                 "pisew-falls"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
