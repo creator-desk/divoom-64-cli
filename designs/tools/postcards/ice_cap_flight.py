@@ -8,7 +8,7 @@ The place is invented from what such ice caps have in common.
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The plane flies on past the tall peak and out on the left, its shadow after it, rising and falling over the swells. The ice lies empty while the wind lifts snow smoke
 off a ridge and lets it settle. The plane comes in from the right, dips its near wing over the crevasses and levels out, which is where the loop began. Plane and shadow have both gone well before they come in again.
 
-The face. The horizon lies lower and the plane is smaller, so that the clock and the date stand on plain sky in the series' dark pair. The peaks stand at the sides. Nothing at x 10-54 above row 28 changes.
+The face. The horizon lies lower, so that the clock and the date stand on plain sky in the series' dark pair. The peaks stand at the sides. Nothing at x 10-54 above row 28 changes.
 
 Ramps and helpers are the opener's (narwhal_sound.py); nu_icecap_snow, nu_icecap_blue and nu_icecap_red are this picture's own. nu_cap is too bright for a whole picture of ice: nu_icecap_snow starts at a deep blue and passes through lilac.
 Helpers of its own: swell (a long swell of snow from its crest line and one light curve), crevasse, nunatak, shadow (a tone laid along the ground's own ramps) and smoke."""
@@ -262,110 +262,57 @@ def nunatak(T, outline_, foot, faces, shade, scoop, snow=(), dark=1.8, seed=4):
 # W w the wing's top in the sun and toward its tip; u its shaded edge; o the nose; r R the body, lit and shaded; c the cream stripe; g the windows; f the fin; t the tailplane; k the skis; l their legs; p the soft blur of the propeller
 
 PLANE = {
-    True: {
-        'level': [
-            'WWWW..............',
-            '.WWWWWW.........f.',
-            '...wWWWWW......ff.',
-            '.....wWWWWW...ffR.',
-            '...gggRwWWWWrrrRtt',
-            'p.oggrrRwWWWWrrtt.',
-            'poorrcccRwwWWWW...',
-            'poccccrrrRR.wwWWW.',
-            'porrrRRRR.....uuu.',
-            'k..l....ll........',
-            '.kkkk...l.........',
-            '......k.l.........',
-            '.......kkkkkkk....'],
-        'half': [
-            '.WWW..............',
-            '..WWWW............',
-            '...wWWWW........f.',
-            '....wwWWW......ff.',
-            '.....wwWWWW...ffR.',
-            '...gggRwWWWWrrrRtt',
-            'p.oggrrRwWWWWrrtt.',
-            'poorrcccRwwWWW....',
-            'poccccrrrRwwWWW...',
-            'porrrRRRR..wwWWW..',
-            'k..l....ll...uuu..',
-            '.kkkk...l.........',
-            '......k.l.........',
-            '.......kkkkkkk....'],
-        'dip': [
-            '..WWW.............',
-            '..wWWW............',
-            '...wWWW...........',
-            '....wWWW........f.',
-            '....wwWWW......ff.',
-            '.....wwWWW....ffR.',
-            '...gggRwWWWrrrrRtt',
-            'p.oggrrwwWWWrrrtt.',
-            'poorrcccRwWWWR....',
-            'poccccrrRwwWWW....',
-            'porrrRRRR.wwWWW...',
-            'k..l....llwwWWW...',
-            '.kkkk...l..uwwW...',
-            '......k.l...uu....',
-            '.......kkkkkkk....'],
-    },
-    False: {
-        'level': [
-            '.WWW..........',
-            '..wWWW......f.',
-            '...wwWWW...ff.',
-            '....RwWWWrrRtt',
-            '..oggRwWWWrrt.',
-            'poorrrRwwWW...',
-            'poccccrR.uuu..',
-            'porrRRR.......',
-            'k..l..ll......',
-            '.kkk...l......',
-            '.....k.l......',
-            '......kkkkk...'],
-        'half': [
-            '.WWW..........',
-            '..wWW.........',
-            '...wWWW.....f.',
-            '....wWWW...ff.',
-            '....RwWWWrrRtt',
-            '..oggRwWWrrrt.',
-            'poorrrRwWWW...',
-            'poccccrRwWW...',
-            'porrRRR..uuu..',
-            'k..l..ll......',
-            '.kkk...l......',
-            '.....k.l......',
-            '......kkkkk...'],
-        'dip': [
-            '..WW..........',
-            '..wWW.........',
-            '...wWW........',
-            '...wwWW.....f.',
-            '....wwWW...ff.',
-            '....RwWWrrrRtt',
-            '..oggRwWWrrrt.',
-            'poorrrRwWW....',
-            'poccccrwWWW...',
-            'porrRRR.wWW...',
-            'k..l..ll.uu...',
-            '.kkk...l......',
-            '.....k.l......',
-            '......kkkkk...'],
-    },
+    'level': [
+        'WWWW..............',
+        '.WWWWWW.........f.',
+        '...wWWWWW......ff.',
+        '.....wWWWWW...ffR.',
+        '...gggRwWWWWrrrRtt',
+        'p.oggrrRwWWWWrrtt.',
+        'poorrcccRwwWWWW...',
+        'poccccrrrRR.wwWWW.',
+        'porrrRRRR.....uuu.',
+        'k..l....ll........',
+        '.kkkk...l.........',
+        '......k.l.........',
+        '.......kkkkkkk....'],
+    'half': [
+        '.WWW..............',
+        '..WWWW............',
+        '...wWWWW........f.',
+        '....wwWWW......ff.',
+        '.....wwWWWW...ffR.',
+        '...gggRwWWWWrrrRtt',
+        'p.oggrrRwWWWWrrtt.',
+        'poorrcccRwwWWW....',
+        'poccccrrrRwwWWW...',
+        'porrrRRRR..wwWWW..',
+        'k..l....ll...uuu..',
+        '.kkkk...l.........',
+        '......k.l.........',
+        '.......kkkkkkk....'],
+    'dip': [
+        '..WWW.............',
+        '..wWWW............',
+        '...wWWW...........',
+        '....wWWW........f.',
+        '....wwWWW......ff.',
+        '.....wwWWW....ffR.',
+        '...gggRwWWWrrrrRtt',
+        'p.oggrrwwWWWrrrtt.',
+        'poorrcccRwWWWR....',
+        'poccccrrRwwWWW....',
+        'porrrRRRR.wwWWW...',
+        'k..l....llwwWWW...',
+        '.kkkk...l..uwwW...',
+        '......k.l...uu....',
+        '.......kkkkkkk....'],
 }
 # its shadow: the same slanting shape, laid flat on the snow
 SHADOW = {
-    True: {
-        'level': ['ssss...........', '.sssss.......s.', '...sssss....sss', '.sssssssssssss.', 'ssssssssssss...', '.......sssss...', '.........sssss.', '...........sss.'],
-        'half': ['.sss...........', '..ssss.......s.', '...sssss....sss', '.sssssssssssss.', 'sssssssssss....', '......sssss....', '.......sssss...', '.........sss...'],
-        'dip': ['..sss..........', '..ssss.......s.', '...ssss.....sss', '.sssssssssssss.', 'ssssssssss.....', '.....ssss......', '......ssss.....', '.......sss.....'],
-    },
-    False: {
-        'level': ['sss.........', '.ssss.....s.', '...ssss..sss', '.ssssssssss.', 'sssssssss...', '.....ssss...', '.......ssss.'],
-        'half': ['.ss.........', '..sss.....s.', '..ssss...sss', '.ssssssssss.', 'ssssssss....', '.....sss....', '......sss...'],
-        'dip': ['..ss........', '..sss.....s.', '...sss...sss', '.ssssssssss.', 'sssssss.....', '....sss.....', '.....sss....'],
-    },
+    'level': ['ssss...........', '.sssss.......s.', '...sssss....sss', '.sssssssssssss.', 'ssssssssssss...', '.......sssss...', '.........sssss.', '...........sss.'],
+    'half': ['.sss...........', '..ssss.......s.', '...sssss....sss', '.sssssssssssss.', 'sssssssssss....', '......sssss....', '.......sssss...', '.........sss...'],
+    'dip': ['..sss..........', '..ssss.......s.', '...ssss.....sss', '.sssssssssssss.', 'ssssssssss.....', '.....ssss......', '......ssss.....', '.......sss.....'],
 }
 
 
@@ -433,10 +380,10 @@ def scene(art, p=0):
     T = still(art)
     smoke(T, P['smoke'], p)
     pose, x, foot, sx, sy = flight(p, art)
-    if -len(SHADOW[art][pose][0]) + 4 <= sx <= N - 4:                      # never only a scrap of either at the panel's edge
-        shadow(T, SHADOW[art][pose], sx, sy)
-    if -len(PLANE[art][pose][0]) + 4 <= x <= N - 4:
-        T.sprite(PLANE[art][pose], x, foot, INK)
+    if -len(SHADOW[pose][0]) + 4 <= sx <= N - 4:                      # never only a scrap of either at the panel's edge
+        shadow(T, SHADOW[pose], sx, sy)
+    if -len(PLANE[pose][0]) + 4 <= x <= N - 4:
+        T.sprite(PLANE[pose], x, foot, INK)
     return T
 
 
@@ -475,7 +422,7 @@ PLAN = {
             (((52, 52), (57, 53), (63, 57)), 2.4, 0.5),
         )),
     False: dict(
-        x=25, foot=45, step=4, climb=0.03, off=10, gone=16, ground=((-12, 50), (6, 50), (20, 54), (34, 55), (48, 52), (64, 50), (80, 52)),
+        x=24, foot=45, step=4, climb=0.03, off=11, gone=16, ground=((-12, 50), (6, 50), (20, 54), (34, 55), (48, 52), (64, 50), (80, 52)),
         smoke=((36, 64), ((0, 38), (12, 40), (26, 43), (42, 41), (54, 37), (63, 35.6)), 6.0, (11, 24)),
         sky=[(0, 0.25), (5, 1.0), (19, 1.5), (24, 2.75), (28, 5.5), (32, 8.0)], glow=(-4, 30, 20, 1.2, 0.5),
         swells=(
