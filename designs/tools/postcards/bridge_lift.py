@@ -1,12 +1,12 @@
 """bridge-lift: a steel lift bridge in Portland rises for a sailboat at sunrise, from the Oregon series.
 
-The picture. Sunrise on a calm river in Portland, seen from the near bank beside the road. A vertical-lift bridge stands over the water at a slant: the near
-tower large on the right, the far one little more than half its height on the left, each with one upright leg, one raked leg and a zigzag of braces. The
-truss span between them hangs on cables, level as a lift, high above its road; in each tower the brick-red counterweight has gone down as the span went up.
+The picture. Sunrise on a calm river in Portland, seen from the near bank beside the road. A vertical-lift bridge stands side-on over the water: two matching
+towers, each with one upright leg, one raked leg and a zigzag of braces. The truss span between them, the same on both sides of its middle, hangs on
+cables, level in every pose and level with the road on both banks when it is down; in each tower the brick-red counterweight has gone down as the span went up.
 A small sailboat with a cream mainsail slides beneath. On the road in front two cyclists wait, one foot down, at a lowered striped barrier. Gulls sit on the
-near tower. Behind the river a low bank of dark trees and a few plain buildings with lit windows, and the sun just up: rose and peach low in the sky.
+towers. Behind the river a low bank of dark trees and a few plain buildings with lit windows, and the sun just up: rose and peach low in the sky.
 
-The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the span up, the boat beneath. The boat slides on behind the near
+The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the span up, the boat beneath. The boat slides on behind the right
 tower; the span comes down a pixel a pose, and the counterweights climb. The barrier lifts and the two cyclists ride off onto the
 bridge. The barrier drops, two more like them roll up and put a foot down. The next boat comes in from the left; the span rises, and the boat slides into the
 first one's place.
@@ -194,53 +194,35 @@ def line(T, x0, y0, x1, y1, name, step):
         T.dot(x0 + (x1 - x0) * i / n + 1e-6, y0 + (y1 - y0) * i / n + 1e-6, name, step)
 
 
-class Side:
-    """The bridge seen at a slant: column and row of a place `u` (0 at the near tower .. 1 at the far one) and `h` pixels above the eye, as measured at
-    the near tower."""
-
-    def __init__(self, near, far, ratio, eye):
-        self.near, self.eye, self.k = near, eye, 1 / ratio - 1
-        self.vanish = (far - ratio * near) / (1 - ratio)
-
-    def scale(self, u):
-        return 1 / (1 + self.k * u)
-
-    def at(self, u, h):
-        s = self.scale(u)
-        return self.vanish + (self.near - self.vanish) * s, self.eye - h * s
-
-
-def span(T, S, up, P):
-    """The lift span: a deck with a lit edge and a dark underside, a top chord that rises to the middle, and one zigzag of braces that meet the chords only
-    at their joints. up: pixels above the road, at the near tower."""
-    low = P['road'] + up
-    n = P['panels']
-    joint = [S.at(i / n, low) if i % 2 == 0 else S.at(i / n, low + P['depth'] + P['rise'] * math.sin(math.pi * i / n)) for i in range(n + 1)]
+def span(T, x0, x1, deck, P):
+    """The lift span from column x0 to x1, the same on both sides of its middle: a level deck with a lit edge on row `deck` and a dark underside, a top
+    chord that steps up to the middle, one zigzag of braces that meet the chords only at their joints, and the cabin at the middle."""
+    n, mid = P['panels'], (x0 + x1) // 2
+    cols = [x0 + round((mid - x0) * i / (n // 2)) for i in range(n // 2 + 1)]
+    cols += [x0 + x1 - x for x in reversed(cols[:-1])]
+    rise = P['tops'] + P['tops'][::-1]
+    tops = [(x, deck - h) for x, h in zip(cols[1::2], rise)]
+    joint = [tops[i // 2] if i % 2 else (x, deck) for i, x in enumerate(cols)]
     for i, (a, b) in enumerate(zip(joint, joint[1:])):
-        line(T, round(a[0]), round(a[1]), round(b[0]), round(b[1]), 'or_steel', 2.4 if i % 2 else 6.2)
-    tops, crest = joint[1::2], {}
-    for a, b in zip(tops, tops[1:]):
-        for x in range(round(b[0]), round(a[0]) + 1):
-            y = round(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]))
-            T.dot(x, y, 'or_steel', 8.6)
-            T.dot(x, y + 1, 'or_steel', 2.6)
-            crest[x] = min(y, crest.get(x, N))
-    x0, x1 = round(joint[-1][0]), round(joint[0][0])
+        (xa, ya), (xb, yb) = (a, b) if i < n // 2 else (b, a)            # drawn from the outer end, so the two halves match
+        for q in range(abs(yb - ya) + 1):
+            x = xa + (xb - xa) * q / abs(yb - ya)
+            T.dot(math.floor(x + 0.5) if i < n // 2 else math.ceil(x - 0.5), ya + (q if yb > ya else -q), 'or_steel', 4 if i in (1, 3, 4, 6) else 6.2)
+    for x in range(tops[0][0], mid + 1):
+        y = round(np.interp(x, [a for a, _ in tops], [b for _, b in tops]))
+        for c in (x, x0 + x1 - x):
+            T.dot(c, y, 'or_steel', 7.4)
+            T.dot(c, y + 1, 'or_steel', P['under'])
     for x in range(x0, x1 + 1):
-        y = round(np.interp(x, [joint[-1][0], joint[0][0]], [joint[-1][1], joint[0][1]]))
-        T.dot(x, y, 'or_steel', 9.2)
-        T.dot(x, y + 1, 'or_steel', 1.6)
-    m = S.at(0.5, low + P['depth'] + P['rise'])              # the small plain cabin of the one who works the lift
-    if P['cabin']:
-        x = round(m[0])
-        y = max(crest[x + i] for i in range(-2, 3))
-        for i in range(-2, 3):
-            T.dot(x + i, y - 3, 'or_steel', 7.6)
-            for j in (1, 2):
-                T.dot(x + i, y - j, 'or_steel', 3 if i < 2 else 5)
-        T.dot(x - 1, y - 2, 'or_lamp', 8.4)
-        T.dot(x, y - 2, 'or_lamp', 7.4)
-    return joint
+        T.dot(x, deck, 'or_steel', 8)
+        T.dot(x, deck + 1, 'or_steel', 3)
+    y = deck - P['tops'][-1]                                 # the small plain cabin of the one who works the lift
+    for i in range(-2, 3):
+        T.dot(mid + i, y - 3, 'or_steel', 7.6)
+        for j in (1, 2):
+            T.dot(mid + i, y - j, 'or_steel', 3 if i < 2 else 5)
+    T.dot(mid - 1, y - 2, 'or_lamp', 8.4)
+    T.dot(mid, y - 2, 'or_lamp', 7.4)
 
 
 def tower(T, G, weight, flip=False, air=0.0):
@@ -350,19 +332,21 @@ def barrier(im, post, reach, up):
 PLAN = {
     True: dict(
         eye=44, sky=[(0, 0.6), (12, 2.8), (25, 4.4), (36, 5.8), (43, 7.8)], sun=(42, 42, 4.2), travel=9,
-        side=dict(near=45, far=13, ratio=0.66),
-        span=dict(road=-2, depth=11, rise=3.2, panels=8, cabin=True),
-        near=dict(x=46, top=7, foot=47, head=54, base=61, wide=2, bays=(9, 17, 26, 36, 46), box=(48, 5, 11), sheaves=(47, 53)),
-        far=dict(x=12, top=16, foot=44, head=7, base=2, wide=1, bays=(17, 23, 30, 37, 44), box=(8, 4, 7), sheaves=(7, 11)),
-        weights=(11, 18), gulls=[(53, 4), (44, 4), (8, 13)],
-        river=[(0, 55), (14, 55), (28, 53.4), (40, 51), (50, 47.6), (64, 46.6)],
-        road=[(-1, 54), (14, 54), (28, 52.4), (40, 50), (50, 46.6), (64, 46.4), (64, 49), (59, 50), (55, 53), (49, 58), (41, 64.6), (-1, 64.6)],
-        post=(48, 62), reach=(35, 55), boat=52)}
-PLAN[False] = dict(PLAN[True], sky=[(0, 0.0), (14, 1.2), (26, 3.8), (36, 6.6), (43, 8.4)], travel=8,
-                   side=dict(near=52, far=9, ratio=0.62), span=dict(road=-1.7, depth=7.3, rise=1.4, panels=8, cabin=True),
-                   near=dict(x=53, top=8, foot=47, head=58, base=62, wide=2, bays=(10, 18, 27, 36, 46), box=(55, 3, 9), sheaves=(54, 58)),
-                   far=dict(x=8, top=21, foot=44, head=5, base=1, wide=1, bays=(22, 28, 34, 39, 44), box=(5, 3, 5), sheaves=(4, 7)),
-                   weights=(14, 24), gulls=[(57, 5), (50, 5), (4, 18)])
+        span=dict(panels=8, tops=[10, 13], under=4.6),
+        near=dict(x=49, top=7, foot=47, head=56, base=62, wide=2, bays=(9, 17, 26, 36, 46), box=(51, 5, 11), sheaves=(50, 55)), weight=11,
+        gulls=[(54, 4), (47, 4), (5, 4)],
+        river=[(0, 55), (14, 55), (28, 53.4), (39, 51), (49, 46.4), (64, 46)],
+        road=[(-1, 54), (14, 54), (28, 52.4), (40, 50), (49, 46), (64, 45.6), (64, 49), (59, 50), (55, 53), (49, 58), (41, 64.6), (-1, 64.6)],
+        post=(48, 62), reach=(35, 55), boat=53)}
+PLAN[False] = dict(PLAN[True], sky=[(0, 0.0), (14, 1.2), (26, 3.8), (36, 6.6), (43, 8.4)], travel=6,
+                   span=dict(panels=8, tops=[5, 6], under=5.4),
+                   near=dict(x=53, top=8, foot=47, head=58, base=62, wide=2, bays=(10, 18, 27, 36, 46), box=(55, 3, 9), sheaves=(54, 58)), weight=14,
+                   gulls=[(57, 5), (50, 5), (2, 5)])
+DECK = 46                                                      # the row of the road, and of the deck when it is down
+for _P in PLAN.values():                                       # the far tower is the near one's mirror image, about the span's middle
+    g = _P['near']
+    (bx, bw, bd), flip = g['box'], 62
+    _P['far'] = dict(g, x=flip - g['x'], head=flip - g['head'], base=flip - g['base'], box=(flip - bx - bw + 1, bw, bd), sheaves=[flip - q - 1 for q in g['sheaves']])
 _STILL = {}
 
 
@@ -443,20 +427,20 @@ def rider_at(i, p):
 def boat_at(p):
     """The boat's column at pose p, or None while there is none: it leaves to the right; the next one comes in, waits, and slides on as the span clears."""
     if p <= 8:
-        return (26, 29, 33, 38, 43, 48, 53, 58, 62)[p]
-    come = (-12, -9, -6, -3, 0, 3, 6, 9, 12, 14, 14, 14, 14, 14, 14, 14, 14, 17, 20, 23)
+        return (20, 24, 29, 34, 39, 44, 49, 54, 59)[p]
+    come = (-12, -9, -6, -3, 0, 2, 4, 5, 6, 7, 8, 8, 8, 8, 8, 8, 9, 11, 13, 16)
     return come[p - 12] if p >= 12 else None
 
 
 def lift_at(p, travel):
-    """How many whole pixels the span is up at pose p: down from pose 5 on, up again in the last poses of the loop, one at a time."""
-    return max(0, travel - max(0, p - 4)) if p < 18 else max(0, p - (BEATS - travel))
+    """How many whole pixels the span is up at pose p: down to the road by pose 13, up again in the last poses of the loop, one at a time."""
+    return min(travel, max(0, 13 - p)) if p < 18 else max(0, p - (BEATS - travel))
 
 
 GLINTS = [(45, -4, 9), (47, -2, 6), (48, 3, 4), (49, -5, 5), (51, -3, 4)]          # (row, columns from the sun, length)
 ARM = {13: 0.34, 14: 0.68, 22: 0.68, 23: 0.34}
 GULLS = [{6: 'look', 7: 'look', 8: 'look', 20: 'sit', 21: 'sit', 22: 'sit', 23: 'sit'}, {},
-         {p: 'far low' for p in range(13, 18)}]
+         {p: 'low' for p in range(13, 18)}]
 
 
 def frame_at(p, art):
@@ -469,29 +453,27 @@ def frame_at(p, art):
         for i in range(at, at + long):
             if A.names[A.name[y, i]] == 'or_lift_water':
                 im[y, i] = colours('or_lift_water', np.array(9.2 if 0 < i - at < long - 1 else 7.4))
-    S = Side(eye=P['eye'], **P['side'])
     up = lift_at(p, P['travel'])
     B = Tones()
-    f = P['far']
-    for y in range(47, 51):                                  # the far tower's pier
+    f, g = P['far'], P['near']
+    for y in range(47, 51):                                  # the left tower's pier
         for x in range(f['x'] - 5, f['x'] + 1):
             B.dot(x, y, 'or_basalt', (6 if x == f['x'] else 3.4) if y < 50 else 0.6)
-    tower(B, f, round(P['weights'][1] + 0.62 * up), flip=True, air=0.6)
     for x in range(0, f['x'] + 1):                           # the road on the far bank side
         for j, t in enumerate((7.4, 1.6)):
-            B.dot(x, 45 + j, 'or_steel', t)
-    span(B, S, up, P['span'])
+            B.dot(x, DECK + j, 'or_steel', t)
+    tower(B, f, P['weight'] + up, flip=True)
+    for y in range(g['top'], DECK - up):                     # the cables the span hangs on
+        B.dot(f['x'] + 2, y, 'or_steel', 4.6)
+        B.dot(g['x'] - 2, y, 'or_steel', 4.6)
+    span(B, f['x'] + 1, g['x'] - 1, DECK - up, P['span'])
     B.lay(im)
     b = boat_at(p)
     if b is not None:
         foot = round(P['boat'] - max(0, b - 26) * 0.12)
         figure(im, BOAT, b, foot, SHIP)
     C = Tones()
-    g = P['near']
-    hang = round(S.at(0, P['span']['road'] + up)[1])
-    for y in range(g['top'], hang):
-        C.dot(g['x'] - 2, y, 'or_steel', 4.6)                 # the cables the span hangs on
-    tower(C, g, round(P['weights'][0] + up))
+    tower(C, g, P['weight'] + up)
     C.lay(im)
     F.lay(im)
     for i in (1, 0):
@@ -501,7 +483,7 @@ def frame_at(p, art):
             figure(im, pose, x, foot, LOOKS[i])
     barrier(im, P['post'], P['reach'], ARM.get(p, 1.0 if 14 < p < 22 else 0.0))
     for i, (x, foot) in enumerate(P['gulls']):
-        figure(im, GULL[GULLS[i].get(p, 'far' if i == 2 else 'sit' if i else 'low')], x, foot, GULL_INK, i < 2)
+        figure(im, GULL[GULLS[i].get(p, 'sit' if i else 'low')], x, foot, GULL_INK, i < 2)
     return im
 
 
