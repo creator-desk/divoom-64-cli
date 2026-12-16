@@ -27,7 +27,9 @@
   "soundtrack-oregon": {"title": "Columbia Wind", "bridge": "postcard"},
   "soundtrack-oklahoma": {"title": "Tallgrass", "bridge": "seasons"},
   "soundtrack-new-york": {"title": "Harbour Lights", "bridge": "nocturne"},
-  "soundtrack-newfoundland-labrador": {"title": "Iceberg Alley", "bridge": "anthem"}
+  "soundtrack-newfoundland-labrador": {"title": "Iceberg Alley", "bridge": "anthem"},
+  "soundtrack-nova-scotia": {"title": "Bluenose Reel", "bridge": "tide"},
+  "soundtrack-south-dakota": {"title": "Badlands Bloom", "bridge": "golden"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

@@ -603,6 +603,50 @@
     "cape-st-marys-gannets-art",
     "gros-morne-fjord-art"
    ]
+  },
+  {
+   "id": "nova-scotia",
+   "title": "Nova Scotia",
+   "description": "Nova Scotia in June: lupins, a lighthouse, tall tides and lobster by the sea, in animated pixel art.",
+   "soundtrack": "soundtrack-nova-scotia",
+   "designs": [
+    "lunenburg-waterfront-art",
+    "burntcoat-flowerpots-art",
+    "fundy-low-tide-art",
+    "fiddle-ceilidh-art",
+    "lobster-supper-art",
+    "tidal-bore-rafts-art",
+    "sable-island-horses-art",
+    "lupin-road-art",
+    "peggys-cove-art",
+    "cabot-trail-art",
+    "annapolis-orchards-art",
+    "digby-scallop-boats-art",
+    "kejimkujik-canoe-art",
+    "halifax-ferry-art"
+   ]
+  },
+  {
+   "id": "south-dakota",
+   "title": "South Dakota",
+   "description": "South Dakota in June: the Badlands in flower, bison and prairie dogs, barn owls and the Black Hills, in animated pixel art.",
+   "soundtrack": "soundtrack-south-dakota",
+   "designs": [
+    "badlands-milky-way-art",
+    "jewel-cave-art",
+    "chislic-fair-art",
+    "spearfish-canyon-art",
+    "missouri-river-bluffs-art",
+    "steam-train-hills-art",
+    "custer-bison-road-art",
+    "prairie-dog-town-art",
+    "prairie-barn-owls-art",
+    "badlands-sunrise-art",
+    "glacial-lakes-grebes-art",
+    "sylvan-lake-art",
+    "needles-tunnel-art",
+    "falls-of-the-big-sioux-art"
+   ]
   }
  ]
 }
