@@ -2,7 +2,7 @@
 
 The picture. Clear midday in July. Wide low swells of ground run back to a far line of spruce and a blue hill under big fair-weather clouds. Knee-high blueberry plants cover them in patches of unlike green, with a little
 russet, and never in rows. Boulders left by the ice lie about, pink-grey granite with lit tops and violet sides; the largest, with a slab split off it, rests the eye at mid distance. Two plants near us, larger than the
-rest, carry the first berries: pale green, pink, and a few ripe blue ones with a pale crown. A cedar waxwing sits on the left one. Nobody is about: the harvest starts later.
+rest, carry the first berries: pale green, rose purple, and dusty blue with a pale bloom. A cedar waxwing sits on the left one. Nobody is about: the harvest starts later.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). A cloud's shadow lies on the swell behind the large boulder; it comes on over the boulder and the near plants and leaves at the lower right,
 while a second one rises over the far skyline and comes to lie where the first began, so the loop closes exactly. The waxwing looks up, bends to the plant, takes a berry, tosses it back, swallows and settles. Wind runs over
@@ -56,8 +56,10 @@ pk.register_ramps({
     'me_barrens_red': pk.make_ramp(['#4A1030', '#96203C', '#E0383C', '#F8705C', '#FFB49C']),
     # waxwing, head and breast: plum brown (0-2), cinnamon (3-5), tan (6-7), fawn (8-10)
     'me_waxwing_tan': pk.make_ramp(['#3A1E34', '#74403C', '#B0703E', '#DCA062', '#F6CC96', '#FFF0D0']),
-    # waxwing, back and wing: ink (0-1), slate (2-4), blue grey (5-7), pale (8-10)
-    'me_waxwing_grey': pk.make_ramp(['#10142C', '#2C3454', '#545E84', '#8890B0', '#C0C6DA', '#F4F2F4']),
+    # waxwing, back, wing, mask and bill: ink (0-1), plum grey (2-4), grey brown (5-7), pale (8-10)
+    'me_waxwing_grey': pk.make_ramp(['#10142C', '#3A3448', '#685E6E', '#9A8E96', '#C8BEC0', '#F4F0EC']),
+    # berries half ripe: plum (0-3), rose purple (4-6), pink (7-10)
+    'me_barrens_rose': pk.make_ramp(['#341C4C', '#663070', '#9C4C8E', '#C87CB0', '#E6B4D0', '#FAE6F0']),
     # waxwing, belly and tail tip: olive shade (0-2), gold (3-5), yellow (6-8), pale (9-10)
     'me_waxwing_yellow': pk.make_ramp(['#6C5A30', '#B08A28', '#E8BC30', '#FFDE50', '#FFEE8C', '#FFFAD0']),
 })
@@ -369,19 +371,23 @@ def leaf(T, x, y, kind, step=6.4, ramp='me_meadow'):
         T.dot(q, r, ramp, step + (0.8 if ch == 'h' else -1.2))
 
 
-BERRIES = {'b': ('me_berry', (6.6, 4.6, 2.8), 9.4), 'p': ('me_barrens_russet', (8.2, 7.2, 5.6), 9.4), 'g': ('me_leaf', (8.2, 7.0, 5.2), 5.4)}
+BERRIES = {'b': ('me_berry', (6.2, 4.8, 3.2), 9.6, 1.0), 'p': ('me_barrens_rose', (6.4, 5.0, 3.6), 9.0, 1.6), 'g': ('me_meadow', (9.0, 8.2, 7.0), 10, 4.0)}
 
 
 def berry(T, x, y, kind='b', size=3):
-    """One berry, its upper left corner at (x, y): b ripe blue with a pale crown, p pink, g pale green; 4, 3 or 2 px."""
-    ramp, (hi, mid, low), crown = BERRIES[kind]
-    rows = {4: ['aab.', 'aabb', 'abbc', '.bcc'], 3: ['aab', 'abc', 'bcc'], 2: ['ab', 'bc']}[size]
+    """One berry, its upper left corner at (x, y): b ripe and dusty blue, p half ripe and rose purple, g pale green; 4, 3 or 2 px. A 4 px one is round, with a pixel of bloom, a tiny dark crown and a thin dark edge
+    below and to the right, which keeps it apart from the berry behind."""
+    ramp, tones, bloom, crown = BERRIES[kind]
+    rows = {4: ['.ab.', 'aabb', 'abkc', '.cc.'], 3: ['aab', 'aWc', 'bcc'], 2: ['ab', 'bc']}[size]
+    if size == 4:
+        for i, j in ((4, 1), (4, 2), (3, 3), (1, 4), (2, 4)):
+            T.dot(x + i, y + j, 'me_spruce', 1.4)
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch != '.':
-                T.dot(x + i, y + j, ramp, dict(a=hi, b=mid, c=low)[ch])
-    if size > 2:
-        T.dot(x + 1, y + 1 + (size == 4), ramp, crown)
+                T.dot(x + i, y + j, ramp, dict(zip('abc', tones), k=crown, W=bloom)[ch])
+    if size == 4:
+        T.dot(x + 1, y + 1, ramp, bloom)
 
 
 # the near plants, from the foot of each: stems as (column, row) points; parts, far ones first: ('leaf', column, row, kind, step, ramp) and ('berry', column, row, kind, size)
@@ -390,11 +396,11 @@ SPRIGS = {
     'perch': dict(stems=[[(0, 0), (-1, -8), (0, -15)], [(0, 0), (-7, -7)], [(1, 0), (5, -8), (7, -17)], [(1, 0), (12, -6)]], parts=[
         ('leaf', -10, -11, 'nw', 5.0, M), ('leaf', -6, -5, 'nw', 5.0, M), ('leaf', -9, -5, 'e', 4.8, R), ('leaf', 1, -6, 'ne', 4.8, M), ('leaf', -6, -14, 'nw', 6.2, M), ('leaf', 0, -11, 'ne', 5.6, M),
         ('leaf', 11, -9, 'ne', 5.8, M), ('leaf', 7, -4, 'e', 5.2, M), ('leaf', 1, -15, 'e', 7.0, M), ('leaf', 7, -13, 'e', 6.0, M), ('leaf', 7, -20, 'ne', 6.8, M), ('leaf', -4, -9, 'e', 6.4, M),
-        ('berry', 6, -17, 'b', 2), ('berry', 9, -16, 'p', 2), ('berry', 7, -15, 'b', 2), ('berry', 12, -4, 'g', 3), ('berry', 15, -5, 'b', 3), ('berry', 14, -2, 'b', 3)]),
+        ('berry', 9, -17, 'p', 2), ('berry', 6, -17, 'b', 3), ('berry', 8, -15, 'b', 3), ('berry', 12, -4, 'g', 3), ('berry', 15, -5, 'b', 3), ('berry', 14, -2, 'b', 3)]),
     'near': dict(stems=[[(2, 0), (-5, -7), (-11, -15)], [(2, 0), (0, -10), (1, -18)], [(0, 0), (-12, -4)]], parts=[
         ('leaf', -18, -7, 'NW', 4.8, M), ('leaf', -3, -20, 'NW', 4.8, M), ('leaf', -1, -13, 'NE', 5.2, M), ('leaf', -10, -20, 'N', 6.2, M), ('leaf', -18, -17, 'NW', 6.6, M), ('leaf', -8, -14, 'NE', 6.2, M),
         ('leaf', -5, -6, 'E', 5.4, M), ('leaf', -1, -9, 'NE', 5.0, R),
-        ('berry', -15, -11, 'b', 4), ('berry', -11, -12, 'p', 4), ('berry', -13, -8, 'g', 4), ('berry', -9, -9, 'b', 4), ('berry', -10, -5, 'b', 4)]),
+        ('berry', -12, -13, 'p', 4), ('berry', -8, -13, 'b', 4), ('berry', -15, -11, 'b', 4), ('berry', -5, -11, 'b', 4), ('berry', -17, -8, 'g', 4), ('berry', -12, -9, 'b', 4), ('berry', -8, -9, 'b', 4)]),
 }
 
 
@@ -411,32 +417,37 @@ def sprig(T, name, x, y, bend=0.0):
         (leaf if what == 'leaf' else berry)(T, x + a + push(b), y + b, kind, *rest)
 
 
-# ---- the waxwing, facing right, 13 px from bill to tail. T tan, t tan in shade, b breast, k mask, w the white line under it, g back, G wing, d its dark edge, R the red dot, y belly, Y tail tip, l leg
+# ---- the waxwing, facing right, 14 rows from crest to tail tip. T tan, t the crest, b breast, c its fade into y the belly, m k the mask, w the pale line under it, B bill, g back, G wing, d its dark edge and the tail,
+# R the red dot, Y tail tip, l foot
 BODY = [
-    '....gTTTT....',
-    '...ggGbTT....',
-    '...gGGbbT....',
-    '..gGGGbyy....',
-    '.dGGGRyy.....',
-    '.dGG.yyl.....',
-    'dd...l.......',
+    '....ggTTTT...',
+    '...ggGTTTTT..',
+    '..ggGGTTTTT..',
+    '.ggGGGbTTTT..',
+    '.gGGGGbbbT...',
+    '.dGGGRccb....',
+    'ddGGdyyc.....',
+    'ddd.yyy......',
+    'dd...l.l.....',
     'YY...........']
+# each head: the sprite's row its first row lies on, then its rows; the bill is a lighter grey than the mask and stays on another row or a pixel away from it
 HEADS = {
-    'level': (0, 0, ['...t.........', '....ttTT.....', '.....TTTTT...', '.....Tkkkk...', '.....TTTw....']),
-    'alert': (0, -1, ['....t........', '....ttTT.....', '.....TTTTT...', '.....Tkkkk...', '.....TTTw....', '.....TTTT....']),
-    'down': (0, 0, ['.............', '....ttTT.....', '....tTTTTT...', '.....TTTkkk..', '.....TTTTwkk.']),
-    'reach': (0, 2, ['.............', '....ttt......', '.....ttTTT...', '......TTkk...', '.......TTkk..', '........Tw.k.']),
-    'back': (0, 0, ['..........k..', '....t...kk...', '....tTTkkT...', '.....TTTTw...', '.....TTTT....']),
+    'level': (0, ['....t........', '.....ttTT....', '.....TTTTTT..', '......TmkkT..', '......TTTwwBB', '......TTTT...']),
+    'alert': (-1, ['.....t.......', '.....ttTT....', '.....TTTTTT..', '......TmkkT..', '......TTTwwBB', '......TTTT...', '.....TTTTT...']),
+    'down': (2, ['....t........', '.....ttTTT...', '......TTTTT..', '......TmkkT..', '.......TTwwD.', '........TT..D']),
+    'reach': (4, ['....tt.......', '.....ttTTT...', '......TTTTT..', '.......TmkT..', '.......TTwkT.', '........TTTD.', '...........D.']),
+    'back': (0, ['.........D...', '.......TTD.D.', '......TTTTD..', '.....tTTTkT..', '....t.TmkwT..', '......TTTT...']),
 }
-BIRD_INK = dict(T=('me_waxwing_tan', 6.4), t=('me_waxwing_tan', 4.8), b=('me_waxwing_tan', 7.4), k=('me_waxwing_grey', 0.4), w=('me_waxwing_grey', 9.4), g=('me_waxwing_grey', 6.4), G=('me_waxwing_grey', 4.6),
-                d=('me_waxwing_grey', 2.6), R=('me_barrens_red', 5), y=('me_waxwing_yellow', 7.4), Y=('me_waxwing_yellow', 6.4), l=('me_waxwing_grey', 1.0))
+BIRD_INK = dict(T=('me_waxwing_tan', 6.4), t=('me_waxwing_tan', 4.8), b=('me_waxwing_tan', 7.2), c=('me_waxwing_tan', 8.4), m=('me_waxwing_grey', 3.2), k=('me_waxwing_grey', 0.4), w=('me_waxwing_tan', 8.8),
+                B=('me_waxwing_grey', 5.0), D=('me_waxwing_grey', 2.8), g=('me_waxwing_grey', 5.6), G=('me_waxwing_grey', 4.2), d=('me_waxwing_grey', 2.8), R=('me_barrens_red', 5), y=('me_waxwing_yellow', 8.0), Y=('me_waxwing_yellow', 6.6),
+                l=('me_waxwing_grey', 1.0))
 
 
 def waxwing(T, x, foot, pose='level'):
     """The cedar waxwing, its feet on row `foot`, the first column of the sprite at x: one fixed body and a head drawn for each pose."""
     T.sprite(BODY, x, foot + 1, BIRD_INK)
-    dx, dy, rows = HEADS[pose]
-    T.sprite(rows, x + dx, foot - 11 + dy + len(rows) - 1, BIRD_INK)
+    at, rows = HEADS[pose]
+    T.sprite(rows, x, foot - 13 + at + len(rows), BIRD_INK)
 
 
 # ---- the picture
@@ -497,7 +508,7 @@ def still(art):
 
 # the waxwing's part, pose by pose: the head, and where the berry in or over its bill is, from the sprite's first column and the row of its feet (None: no berry)
 ACT = {3: 'alert', 4: 'alert', 5: 'alert', 9: 'down', 10: 'reach', 11: 'reach', 12: 'down', 13: 'level', 14: 'back', 15: 'back', 16: 'back', 17: 'back', 19: 'alert', 20: 'alert'}
-CARRY = {11: (11, -3), 12: (11, -7), 13: (10, -9), 14: (10, -13), 15: (11, -17), 16: (10, -13)}
+CARRY = {11: (11, -2), 12: (12, -5), 13: (12, -9), 14: (10, -14), 15: (11, -16), 16: (10, -14)}
 # the wind at the two near plants: the poses during which each leans by a pixel
 LEAN = {'near': (4, 5, 6, 7, 15, 16, 17, 18, 25, 26, 27), 'perch': (22, 23, 24, 25, 26, 27)}
 
