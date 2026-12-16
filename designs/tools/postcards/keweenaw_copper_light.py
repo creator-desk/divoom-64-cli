@@ -374,7 +374,6 @@ def road(T, P):
     T.put(np.roll(on, 1, 0) & ~on & (YY > 0), 'mi_keweenaw_rock', 1.2)
     T.put(on, 'mi_keweenaw_road', whole(5.6 + 0.5 * (vn(XX / 6.0, YY, 1.0, 9) > 0.6) + 0.5 * (wide < 4), 2))
     T.put(on & ~np.roll(on, 1, 0), 'mi_keweenaw_road', 7.6)
-    last = -9
     for i in range(len(Q)):
         x, y, w = Q[i]
         if w > 6.3 and x < 53 and run[i] % 1.5 < 0.75:
@@ -399,13 +398,12 @@ AHEAD, TRAVEL = 16, 29                  # the second rider follows this many pos
 def rider_at(P, age):
     """Where a rider is `age` poses after the crest: (column of the middle, wheels' row, size, turned to the left)."""
     Q, run = road_at(P)
-    lo, hi = np.interp(P['ends'][0], -Q[:60 * P['bend'], 0], run[:60 * P['bend']]), None
+    lo = np.interp(P['ends'][0], -Q[:60 * P['bend'], 0], run[:60 * P['bend']])
     far = np.interp(P['ends'][1], Q[60 * P['bend']:, 0], run[60 * P['bend']:])
     at = lo + (far - lo) * age / (TRAVEL - 1)
     i = int(np.searchsorted(run, at))
     i = min(i, len(Q) - 1)
     x, y, w = Q[i]
-    dx = Q[min(i + 5, len(Q) - 1), 0] - Q[max(i - 5, 0), 0]
     left = i < 60 * P['bend']
     size = 4 if w < 2.5 else 6 if w < 3.6 else 8 if w < 5 and left else 'turn' if w < 6.3 else 11
     return x, y + (-0.1 if left else 0.22) * w, size, left
