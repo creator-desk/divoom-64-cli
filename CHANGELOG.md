@@ -14,6 +14,8 @@
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
   in any one pattern.
+- The built-in scenes are stored once in the program. Debug and test builds held two and four copies,
+  and at 613 designs the test program passed 2 GB, where a panic crashes on macOS.
 - The site plays a new playlist for returning visitors: the browser's saved copy of
   `soundtracks.json` and `tunes.json` is checked against the server's before it is used. A
   load that fails is tried once more by itself, and Try again reads the file again.
