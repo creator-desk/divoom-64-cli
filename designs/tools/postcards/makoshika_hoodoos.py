@@ -317,10 +317,10 @@ TOOLS_INK = dict(w=('mt_plank', 3.6), k=('mt_steel', 5.6))
 
 # the nighthawk, flying right. a wing's dark tone, b body, w the white bar, l the paler trailing feathers
 HAWK = {
-    'glide': ['...a............', '...aa...........', '....ww..........', '.....aa.........', '.....aaa........', 'b.....aaaa......', 'bbb....aabbbb...', '.bbbbbbbbbbbbb..', '...b..aaabbb....', '.....aaaa.......', '...aaaa.........', '..ww............', '.aa.............', 'a...............'],
+    'glide': ['.....aa.........', '.......ww.......', '.........aa.....', '..........aaa...', '..........aaa...', 'bb.......aaab...', '.bbbbbbbbbbbbbb.', 'bb..bbbbbbbbbb..', '........aaaa....', '.......aaa......', '.....wwa........', '...aa...........'],
     'up': ['.a..........a...', '.aa........wa...', '..wa.......a....', '...aa.....aa....', '....aaa..aaa....', 'b.....aaaaa.....', 'bbbb..abbbbb....', '..bbbbbbbbbbbb..', '.......bbbb.....'],
     'down': ['b...............', 'bbbb...bbbbbb...', '..bbbbbbbbbbbb..', '......aaabb.....', '.....aaa........', '....aaa.........', '....aa..........', '...wa...........', '...a............', '..a.............'],
-    'small glide': ['...a........', '...wa.......', '....aa......', 'b....aabb...', 'bbbbbbbbbbb.', '....aabbb...', '..aaa.......', '.wa.........', 'a...........'],
+    'small glide': ['...aa.......', '.....wa.....', '.......aa...', 'b......aaa..', '.bbbbbbbbbb.', 'b...bbbbbb..', '......aaa...', '....wa......', '..aa........'],
     'small up': ['.a.......a..', '.wa.....wa..', '..aa...aa...', 'b..aaaaab...', 'bbbbbbbbbbb.', '.....bbbb...'],
     'small down': ['b....bbbb...', 'bbbbbbbbbbb.', '....aabbb...', '...aaa......', '..aa........', '..wa........', '.a..........'],
 }
