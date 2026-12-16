@@ -4,9 +4,9 @@ The picture: early evening, the low sun on the left. The view is cut by the wate
 
 The cut: in the art the waterline is row 27, so that 58% of the picture is under water, because the water is the subject. On the face it is row 41, the highest that keeps both heads, the hills and the rod below row 28, the foot of the sky kept for the text.
 
-Scale: the hull is 48 px for a boat of 4.9 m, 9.8 px to the metre. A seated angler stands 12 px (1.25 m) above the floor, 8 of them in view over the rail. The trout is 16 px from nose to tail: a fish of 1.2 m would be 12 px beside the hull, and this one swims a quarter of the way nearer to us. That is a third of the hull's length.
+Scale: the hull is 48 px for a boat of 4.9 m, 9.8 px to the metre. A seated angler stands 12 px (1.25 m) above the floor, 8 of them in view over the rail. The trout is 24 px from nose to tail and 5 px deep: a fish of 1.2 m would be 12 px beside the hull, so this one swims at half the boat's distance, between us and the boat.
 
-The story, one a loop: the trout passes under the boat at 3 px a pose, its shadow on the stones below it, body and tail swinging through five drawn poses twice a lap. It goes out at the right, is wholly out of view for seven poses and comes in at the left; 32 poses of 3 px are the 96 columns of a lap, so the last pose meets the first. The angler at the stern leans out and points down at it, the one at the bow turns round to look, and both sit back as it leaves. The boat rides a pixel higher while it is away. Bands of sunlight wander over the stones and the sun's path glints. The spoon hangs above the trout's way and is never taken.
+The story, one a loop: the trout passes under the boat at 3 px a pose, its shadow on the near stones, the head steady while the rear body and the tail swing through five drawn poses twice a lap. It goes out at the right, is wholly out of view for five poses and comes in at the left; 32 poses of 3 px are the 96 columns of a lap, so the last pose meets the first. The angler at the stern leans out and points down at it, the one at the bow turns round to look, and both sit back as it leaves. The boat rides a pixel higher while it is away. Bands of sunlight wander over the stones and the sun's path glints. The spoon hangs above the trout's way and is never taken.
 
 The face is the same scene 14 rows lower over a shallower bed (1.7 m against 2.6 m), without the clouds; the sky behind the clock never changes.
 
@@ -252,75 +252,79 @@ def bands(P, p, on_bed):
 
 TROUT = {          # five poses by hand, the head at the right; the first number: rows its top lies above the level pose's
     'glide': (0, [
-        '.......dd.......',
-        'dd...ddddddd....',
-        '.dd.ddsdddsddd..',
-        '..ddsdddsddddedd',
-        '.dd.mmsmmmsmmmmb',
-        'dd...bbbbbbbbb..',
-        '.....wf...fff...',
-        '.........wf.....']),
+        '............dd..........',
+        'd..........dddd.........',
+        'dd...d..dddddddddddd....',
+        '.ddddddddddsddddddsddd..',
+        '..dddmsmmsmmmsmmmtmmemm.',
+        '.dd..mmmmmmmmmmmmmmmmjjj',
+        'dd.....bbbbbbbbbbbbbbbb.',
+        'd....fw...ffw..fffw.....',
+        '...............fw.......']),
     'away': (0, [
-        'dd.....dd.......',
-        '.dd..ddddddd....',
-        '..ddddsdddsddd..',
-        '.dd.sdddsddddedd',
-        'dd..mmsmmmsmmmmb',
-        '.....bbbbbbbbb..',
-        '.....wf...fff...',
-        '.........wf.....']),
+        'd...........dd..........',
+        'dd...d.....dddd.........',
+        '.dddddd.dddddddddddd....',
+        '..dddddddddsddddddsddd..',
+        '.dd.mmsmmsmmmsmmmtmmemm.',
+        'dd...mmmmmmmmmmmmmmmmjjj',
+        'd....fbbbbbbbbbbbbbbbbb.',
+        '.....w....ffw..fffw.....',
+        '...............fw.......']),
     'far': (1, [
-        'd...............',
-        '.dd....dd.......',
-        '..dd.dddddd.....',
-        '.dddddsdddsd....',
-        'd...sdddsdddddd.',
-        '....mmsmmmsddedd',
-        '.....bbbbbbmmmmb',
-        '.....wf...fbbb..',
-        '..........ff....',
-        '.........w......']),
+        '.d......................',
+        '.dd..d......dd..........',
+        '.ddddd.....dddd.........',
+        '..dddddddddddddddddd....',
+        '.ddddddddddsddddddsddd..',
+        '.d..mmsmmsmmmsmmmtmmemm.',
+        '.....mmmmmmmmmmmmmmmmjjj',
+        '.....fbbbbbbbbbbbbbbbbb.',
+        '.....w....ffw..fffw.....',
+        '...............fw.......']),
     'toward': (0, [
-        '.......dd.......',
-        '.....ddddddd....',
-        'dd..ddsdddsddd..',
-        '.dddsdddsddddedd',
-        '..ddmmsmmmsmmmmb',
-        '.dd..bbbbbbbbb..',
-        'dd...wf...fff...',
-        '.........wf.....']),
+        '............dd..........',
+        '...........dddd.........',
+        'd....d.ddddddddddddd....',
+        'dd...ddddddsddddddsddd..',
+        '.ddddmsmmsmmmsmmmtmmemm.',
+        '..ddmmmmmmmmmmmmmmmmmjjj',
+        '.dd..bbbbbbbbbbbbbbbbbb.',
+        'dd...fw...ffw..fffw.....',
+        'd..............fw.......']),
     'near': (0, [
-        '.......dd.......',
-        '.....ddddddddd..',
-        '....ddsdddsddedd',
-        'd..dsdddsddmmmmb',
-        '.dddmmsmmmsbbb..',
-        '..ddbbbbbbb.....',
-        '.dd..wf...ff....',
-        'dd.......wf.....']),
+        '............dd..........',
+        '...........dddd.........',
+        '.......ddddddddddddd....',
+        '.....ddddddsddddddsddd..',
+        '.d..ddsmmsmmmsmmmtmmemm.',
+        '.ddddmmmmmmmmmmmmmmmmjjj',
+        '..ddmmbbbbbbbbbbbbbbbbb.',
+        '.dd..bb...ffw..fffw.....',
+        '.d...fw........fw.......']),
 }
 BEAT = ('away', 'far', 'far', 'far', 'away', 'glide', 'glide', 'glide', 'toward', 'near', 'near', 'near', 'toward', 'glide', 'glide', 'glide')
-SKIN = dict(d=('nt_trout', 1.6), m=('nt_trout', 3.4), s=('nt_trout', 7.0), b=('nt_trout', 8.2), f=('nt_trout', 2.4), w=('nt_trout', 9.6), e=('nt_iron', 0.2))
+SKIN = dict(d=('nt_trout', 1.4), m=('nt_trout', 3.8), s=('nt_trout', 8.0), t=('nt_trout', 6.6), b=('nt_trout', 8.4), j=('nt_trout', 2.0), f=('nt_trout', 2.4), w=('nt_trout', 9.8), e=('nt_iron', 0.2))
 LAP = 96          # columns a loop, 3 a pose
 
 
 def trout_at(p):
-    """The column of its tail at pose p: 3 px a pose, wholly out of view for seven poses."""
+    """The column of its tail at pose p: 3 px a pose, wholly out of view for five poses."""
     return (START + 3 * p + 32) % LAP - 32
 
-START = 24
+START = 17
 
 
 def trout(T, P, p):
     up, rows = TROUT[BEAT[p % len(BEAT)]]
-    if -12 <= trout_at(p) <= 60:          # under four columns in view is a scrap, not a fish
+    if -20 <= trout_at(p) <= 60:          # under four columns in view is a scrap, not a fish
         T.sprite(rows, trout_at(p), P['trout'] - up + len(rows) - 1, SKIN)
 
 
 def shade(P, p):
     """The trout's shadow on the stones, thrown to the right of it and toward us by the low sun: steps to take away."""
-    x, y = trout_at(p) + 8 + 7, P['shadow']
-    d = np.hypot((XX - x) / 8.5, (YY - y - 0.25 * np.sin((XX - x) / 3.0)) / 2.1)
+    x, y = trout_at(p) + 12 + 6, P['shadow']
+    d = np.hypot((XX - x) / 12.5, (YY - y - 0.25 * np.sin((XX - x) / 3.0)) / 2.4)
     return 2.6 * np.clip(1.5 - d * 1.2, 0, 1)
 
 
@@ -434,24 +438,24 @@ def tackle(T, P, up):
 
 def lift_at(p):
     """The boat rides a pixel higher while the trout is away."""
-    return 1 if 14 <= p < 21 else 0
+    return 1 if 15 <= p < 21 else 0
 
 
 PLAN = {
-    True: dict(wl=27, horizon=20, deep=2.6, deeper=0.5, bars=((2, 40, 51, 2.75), (3, 34, 47, 3.5), (6, 20, 27, 4.25), (7, 17, 32, 5.0), (8, 47, 60, 4.0), (9, 52, 63, 4.75)), bed=18, light=1.0, seed=5, boat=6, trout=37, shadow=58, line=6,
+    True: dict(wl=27, horizon=20, deep=2.6, deeper=0.5, bars=((2, 40, 51, 2.75), (3, 34, 47, 3.5), (6, 20, 27, 4.25), (7, 17, 32, 5.0), (8, 47, 60, 4.0), (9, 52, 63, 4.75)), bed=18, light=1.0, seed=5, boat=6, trout=36, shadow=59, line=6,
                sky=[(0, 0.25), (6, 1.0), (12, 2.75), (20, 6.0)], sun=(4, 6), glow=(6.5, 9, 14, 2.2, 0.6),
                water=((0, 2.6), (4, 2.8), (10, 3.6), (18, 4.0), (40, 4.0)),
                hills=((((0, -5), (14, -6.4), (30, -8), (44, -6.6), (64, -5)), 3.2, 3), (((0, -2), (12, -3), (26, -4), (40, -5.6), (54, -5), (64, -6.4)), 1.2, 7)),
                near=((5, 53, 4.5, 4, 5.0, 0), (15, 52, 3.5, 3, 5.6, 1), (24, 53, 5, 3.6, 4.8, 0), (35, 52, 4, 3.4, 5.8, 0), (45, 53, 5.5, 4.4, 5.2, 1), (57, 52, 4, 3.2, 5.2, 0), (64, 53, 3, 3, 5.6, 1),
                      (0, 58, 6, 5, 5.6, 1), (43.5, 59, 3, 3, 4.6, 1), (18.5, 60, 3, 3, 4.8, 0), (12, 58, 6.6, 5.6, 5.2, 0), (25, 59, 5, 5, 6.0, 1), (37, 58, 6.5, 4.8, 5.0, 0), (50, 59, 6.6, 6, 5.8, 0), (62, 58, 4.6, 5, 4.8, 1),
                      (5, 65, 7.6, 6.6, 4.8, 0), (19, 66, 7.6, 6.4, 5.8, 0), (32, 66, 5.4, 5.6, 5.0, 1), (45, 67, 8, 8, 5.2, 0), (59, 66, 7, 7, 5.8, 0))),
-    False: dict(wl=41, horizon=34, deep=1.7, deeper=1.25, bars=(), bed=12, light=1.0, seed=5, boat=6, trout=48, shadow=62, line=3,
+    False: dict(wl=41, horizon=34, deep=1.7, deeper=1.25, bars=(), bed=14, light=1.0, seed=5, boat=6, trout=46, shadow=62, line=3,
                 sky=[(0, 0.25), (4, 1.0), (16, 1.0), (25, 1.0), (29, 1.75), (34, 4.0)], sun=(4, 22), glow=(6.5, 25.5, 12, 3.2, 0.55),
                 water=((0, 2.4), (3, 2.7), (8, 3.5), (12, 3.6), (40, 3.6)),
                 hills=((((0, -5), (14, -5.4), (30, -6), (44, -5.6), (64, -5)), 3.2, 3), (((0, -2), (12, -3), (26, -3.6), (40, -4.6), (54, -4.4), (64, -5.4)), 1.2, 7)),
-                near=((8, 56, 3.2, 2.6, 4.4, 0), (29, 55, 3.6, 2.4, 4.6, 1), (49, 56.4, 4, 3, 4.2, 0), (61, 55, 3, 2.2, 4.6, 0), (19, 57.4, 4.4, 3.2, 4.4, 0), (38, 58, 3.4, 3, 5.0, 1),
-                      (1, 60, 5.6, 5, 5.0, 1), (12, 60.4, 3.2, 3, 4.8, 0), (55, 61, 6.6, 5.6, 4.8, 0), (28, 62, 6.6, 5.4, 4.6, 0), (45, 61, 3, 2.6, 4.8, 1), (18, 63.6, 4.4, 4, 5.0, 1),
-                      (7, 67, 7.4, 6, 4.4, 0), (39, 67, 7.6, 6.8, 4.8, 0), (24, 67.4, 4, 3.4, 4.6, 0), (51, 66, 3.6, 3.4, 4.6, 0), (61, 67.6, 5, 4.6, 5.0, 1))),
+                near=((8, 58, 3.2, 2.6, 4.4, 0), (29, 57, 3.6, 2.4, 4.6, 1), (49, 58.4, 4, 3, 4.2, 0), (61, 57, 3, 2.2, 4.6, 0), (19, 59.4, 4.4, 3.2, 4.4, 0), (38, 60, 3.4, 3, 5.0, 1),
+                      (1, 62, 5.6, 5, 5.0, 1), (12, 62.4, 3.2, 3, 4.8, 0), (55, 63, 6.6, 5.6, 4.8, 0), (28, 64, 6.6, 5.4, 4.6, 0), (45, 63, 3, 2.6, 4.8, 1), (18, 65.6, 4.4, 4, 5.0, 1),
+                      (7, 69, 7.4, 6, 4.4, 0), (39, 69, 7.6, 6.8, 4.8, 0), (24, 69.4, 4, 3.4, 4.6, 0), (51, 68, 3.6, 3.4, 4.6, 0), (61, 69.6, 5, 4.6, 5.0, 1))),
 }
 _STILL = {}
 
