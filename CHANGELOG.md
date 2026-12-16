@@ -10,7 +10,9 @@
   Highway), Washington (14, Evergreen Sound), Virginia (14, Tidewater),
   Tennessee (14, River to Ridge), Kentucky (14, Bluegrass Lane), British
   Columbia (14, Tall Cedars), California (14, Golden Coast), Oregon (14,
-  Columbia Wind) and Oklahoma (14, Tallgrass), each named after its place.
+  Columbia Wind), Oklahoma (14, Tallgrass), New York (14, Harbour
+  Lights) and Newfoundland and Labrador (14, Iceberg Alley), each named
+  after its place.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play

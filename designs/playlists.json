@@ -559,6 +559,50 @@
     "salt-plains-shorebirds-art",
     "tulsa-deco-art"
    ]
+  },
+  {
+   "id": "new-york",
+   "title": "New York",
+   "description": "New York in early June: harbour mornings, Niagara, a green gorge, loons and late-night corner shops, in animated pixel art.",
+   "soundtrack": "soundtrack-new-york",
+   "designs": [
+    "erie-canal-lock-art",
+    "letchworth-gorge-art",
+    "niagara-falls-boat-art",
+    "montauk-light-art",
+    "harbour-ferry-liberty-art",
+    "brooklyn-bridge-dawn-art",
+    "hudson-lighthouse-art",
+    "fire-escape-garden-art",
+    "brownstone-stoop-art",
+    "pizza-slice-window-art",
+    "corner-store-cat-art",
+    "watkins-glen-art",
+    "adirondack-loons-art",
+    "finger-lakes-sail-art"
+   ]
+  },
+  {
+   "id": "newfoundland-labrador",
+   "title": "Newfoundland and Labrador",
+   "description": "Newfoundland and Labrador in June: icebergs, whales, seabird cliffs and painted harbour towns, in animated pixel art.",
+   "soundtrack": "soundtrack-newfoundland-labrador",
+   "designs": [
+    "capelin-roll-art",
+    "torngat-mountains-art",
+    "fishing-stage-art",
+    "kitchen-party-art",
+    "elliston-puffins-art",
+    "tablelands-art",
+    "battle-harbour-art",
+    "trinity-harbour-art",
+    "jellybean-row-art",
+    "cape-spear-sunrise-art",
+    "iceberg-alley-art",
+    "fogo-island-rocks-art",
+    "cape-st-marys-gannets-art",
+    "gros-morne-fjord-art"
+   ]
   }
  ]
 }

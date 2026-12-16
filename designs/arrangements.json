@@ -25,7 +25,9 @@
   "soundtrack-british-columbia": {"title": "Tall Cedars", "bridge": "tide"},
   "soundtrack-california": {"title": "Golden Coast", "bridge": "golden"},
   "soundtrack-oregon": {"title": "Columbia Wind", "bridge": "postcard"},
-  "soundtrack-oklahoma": {"title": "Tallgrass", "bridge": "seasons"}
+  "soundtrack-oklahoma": {"title": "Tallgrass", "bridge": "seasons"},
+  "soundtrack-new-york": {"title": "Harbour Lights", "bridge": "nocturne"},
+  "soundtrack-newfoundland-labrador": {"title": "Iceberg Alley", "bridge": "anthem"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
