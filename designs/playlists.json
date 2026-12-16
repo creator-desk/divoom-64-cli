@@ -647,6 +647,50 @@
     "needles-tunnel-art",
     "falls-of-the-big-sioux-art"
    ]
+  },
+  {
+   "id": "wyoming",
+   "title": "Wyoming",
+   "description": "Wyoming at midsummer: the Tetons, Yellowstone's colours, wild horses and high meadows, in animated pixel art.",
+   "soundtrack": "soundtrack-wyoming",
+   "designs": [
+    "moose-willow-pond-art",
+    "wind-river-alpine-lake-art",
+    "snake-river-bend-art",
+    "chuckwagon-supper-art",
+    "devils-tower-dusk-art",
+    "teton-meadow-art",
+    "snowy-range-flowers-art",
+    "lamar-valley-dawn-art",
+    "thermopolis-terraces-art",
+    "fossil-butte-art",
+    "grand-prismatic-art",
+    "bighorn-waterfall-switchbacks-art",
+    "lower-falls-yellowstone-art",
+    "wild-mustangs-red-desert-art"
+   ]
+  },
+  {
+   "id": "manitoba",
+   "title": "Manitoba",
+   "description": "Manitoba in July: belugas at Churchill, canola to the horizon, a prairie storm and long evenings on the water, in animated pixel art.",
+   "soundtrack": "soundtrack-manitoba",
+   "designs": [
+    "prairie-thunderstorm-art",
+    "winnipeg-forks-dusk-art",
+    "churchill-belugas-art",
+    "pisew-falls-art",
+    "hecla-lighthouse-art",
+    "hudson-bay-shore-art",
+    "delta-marsh-grebes-art",
+    "lake-winnipeg-beach-art",
+    "old-pinawa-dam-art",
+    "clover-honey-art",
+    "perogy-supper-art",
+    "riding-mountain-bison-art",
+    "canola-horizon-art",
+    "whiteshell-canoe-art"
+   ]
   }
  ]
 }
