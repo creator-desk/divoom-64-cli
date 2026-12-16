@@ -384,9 +384,9 @@ SUB = ['..........pppp.......',
        '........JJJjjjj......',
        '.......JggggggGj.....',
        '......JghhhggggGj....',
-       '.KMM.JgghshsggggGj...',
+       '.KMM.JgghssgggggGj...',
        '.KNNPJgghssgaaaggj...',
-       '..PPPjggtsgashsggj...',
+       '..PPPjggtsggassggj...',
        '..PPPjgttttgassggj...',
        '.KMMPjgtttttgsgggjnn.',
        '.KNNPjjttttbbbbgjjNNn',
@@ -396,7 +396,7 @@ SUB = ['..........pppp.......',
        'NNNNNNNNNNNNNNNNNND..',
        '.DDDDDDDDDDDDDDDDD...']
 SUB_POINTS = list(SUB)
-SUB_POINTS[6:9] = ['..PPPjggtsgashsgsj...', '..PPPjgttttgassbbj...', '.KMMPjgtttttgbbbgjnn.']
+SUB_POINTS[6:9] = ['..PPPjggtsggassgsj...', '..PPPjgttttgassbbj...', '.KMMPjgtttttgbbbgjnn.']
 HULL = {'J': ('uw_glow_cyan', 7.6), 'j': ('uw_glow_cyan', 4.6), 'L': ('uw_lamp', 7.0), 'a': ('uw_rust', 4.0), 'g': (AMBER, 6.4), 'G': (AMBER, 7.4), 'h': ('uw_basalt', 1.0), 's': ('uw_skin', 4.4), 't': ('uw_teal', 4.0), 'b': ('uw_fin_coral', 3.6), 'd': ('uw_basalt', 2.6), 'p': ('uw_silver', 5.5), 'P': ('uw_silver', 3.6),
         'M': ('uw_silver', 5.5), 'm': ('uw_silver', 3.4), 'K': ('uw_basalt', 1.5), 'n': ('uw_silver', 5.4), 'N': ('uw_silver', 3.4), 'D': ('uw_silver', 1.6)}
 
