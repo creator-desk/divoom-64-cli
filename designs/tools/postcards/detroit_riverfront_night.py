@@ -388,7 +388,7 @@ UPPER = {
              '...Ttttttdds.G..gGG', '...Tttttt..sgG..gGo', '...Ttttttu..gGG.gG.', '...TttuSsu...gG.gG.', '...TtttsSSsss.GgGo.', '...Ttttuu.sssggGo..', '...ttttttu...ogo...', '...tttttt..........'],
 }
 LEGS = ['...Bbbbbbb', '...Bbbbbbb', '...Bbbcbbb', '...Bbb.bbb', '...Bbb..bb', '...Bbc..bb', '...www..www']
-PLAYER_INK = dict(h=('mi_fur', 0.6), H=('mi_fur', 5.0), s=('mi_skin', 4.4), S=('mi_skin', 5.6), d=('mi_skin', 2.8), l=('mi_skin', 1.8), m=('mi_skin', 3.0), t=('mi_teal', 4.6), T=('mi_teal', 7.2), u=('mi_teal', 2.6),
+PLAYER_INK = dict(h=('mi_fur', 0.6), H=('mi_fur', 2.4), s=('mi_skin', 4.4), S=('mi_skin', 5.6), d=('mi_skin', 2.8), l=('mi_skin', 1.8), m=('mi_skin', 3.0), t=('mi_teal', 4.6), T=('mi_teal', 7.2), u=('mi_teal', 2.6),
                   g=('mi_detroit_gold', 6.0), G=('mi_detroit_gold', 8.0), o=('mi_detroit_gold', 3.4), b=('mi_denim', 2.4), B=('mi_denim', 5.2), c=('mi_denim', 1.0), w=('mi_detroit_cloth', 7.0))
 PHRASE = [(0, 'rest'), (6, 'low'), (13, 'rest'), (15, 'high'), (24, 'rest')]     # one phrase a loop: he leans into it, rises with the horn and settles back
 
