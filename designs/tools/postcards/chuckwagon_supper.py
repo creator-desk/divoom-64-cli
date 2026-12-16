@@ -1,8 +1,8 @@
 """chuckwagon-supper: a trail supper cooking at a canvas wagon below the mountains at dusk, part of the Wyoming series on a 64x64 LED panel.
 
 The picture. A chuckwagon stands a little turned, its back toward the fire. Its white canvas glows from a lantern inside; at its back the tall pantry box is open, with shelves of tins and a pan, and its door is let down as a table
-with a second lantern on it. In front, a black kettle hangs from an iron tripod over a camp fire, steam rising in thin lilac veils lit orange from below. The cook and two friends, in fleece, down vest and knitted hats, stand and
-sit round it. Two horses are tied at the wagon's front, dark against an ember band of sky. Behind are a dark pine belt, a calm blue-violet range and the first stars.
+with a second lantern on it. In front, a black kettle hangs from an iron tripod over a camp fire, steam rising in thin lilac veils lit orange from below. The cook, in a down vest and a plain cap, stands
+beside it and a friend in a fleece sits on a log. Two horses are tied at the wagon's front, dark against an ember band of sky. Behind are a dark pine belt, a calm blue-violet range and the first stars.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The cook lifts the kettle's lid and steam rolls up and glows; the cook stirs, takes a friend's bowl, fills it and hands it back; the friend lifts it and eats.
 Meanwhile a horse tosses its head and swings its tail, and the canvas glow breathes very slightly. The friend holds the same bowl at the start and at the end, so nothing has to be put back.
@@ -377,15 +377,15 @@ FLAMES = [['....o....', '..o.a.r..', '.ra.ya.o.', '.oyaycao.', 'raycccyar', 'oyc
           ['...o.....', '..oa..o..', '.ray.oar.', '.oyyayao.', 'oaycccyar', 'oycccyyao']]
 FIRE_INKS = dict(r=('wy_fire', 2.8), o=('wy_fire', 4.4), a=('wy_fire', 6.2), y=('wy_fire', 7.8), c=('wy_fire', 9.2))
 # the kettle: b black iron, e its blue upper edge, w warm side, h the ember glow on its foot, n the bail
-KETTLE = ['eeeeeeee', '.bbbbbb.', 'ebbbbbbw', 'bbbbbbbw', '.bbhhhw.']
+KETTLE = ['eeeeeeeee', '.bbbbbbb.', 'ebbbbbbbw', 'bbbbbbbbw', '.bbbhhhw.']
 KETTLE_INKS = dict(b=('wy_steel', 0.4), e=('wy_steel', 4.4), w=('wy_fire', 3.4), h=('wy_fire', 4.6), n=('wy_steel', 3.4), k=('wy_steel', 5.4), s=('wy_coat', 5.6))
 
 
 def tripod(T, x, top, foot):
     """An iron tripod: two legs set wide and a third, shorter and off the middle, going back behind the kettle."""
-    for q, r in pk.line(x, top + 5, x + 3, foot - 5):
+    for q, r in pk.line(x, top + 6, x + 3, foot - 5):
         T.dot(q, r, 'wy_steel', 2.4)
-    for a, b, tone in ((x - 8, foot, 0.6), (x + 8, foot - 1, 0.6)):
+    for a, b, tone in ((x - 7, foot, 0.6), (x + 5, foot - 4, 0.6)):
         for q, r in pk.line(x, top, a, b):
             T.dot(q, r, 'wy_steel', tone)
     T.dot(x, top - 1, 'wy_steel', 0.8)
@@ -405,7 +405,7 @@ def hearth(T, x, foot, p, lid=0):
         T.dot(x + q, k + r, 'wy_steel', 3.6)
     T.sprite(KETTLE, x - 4, k, KETTLE_INKS)
     if lid == 0:
-        T.sprite(['...kk...', '.eeeeee.'], x - 4, k - 4, dict(KETTLE_INKS, e=('wy_steel', 2.6)))
+        T.sprite(['...kkk...', '.eeeeeee.'], x - 4, k - 4, dict(KETTLE_INKS, e=('wy_steel', 2.6)))
     # front tongues licking up before the kettle's foot
     for q, r, c in ((-4, 0, 'a'), (-3, 1, 'y'), (4, 0, 'o'), (3, 1, 'a'), (0 + p // 4 % 2, 1, 'c')):
         T.dot(x + q, k + r, *FIRE_INKS[c])
@@ -439,20 +439,37 @@ def steam(T, x, y, p, clear, rise=2.2, life=14, top=0, still=None):
 
 # ---- people
 
-# people of 9 px: h hat, H its lit edge, s face, c coat, C the coat's lit edge, v vest, a sleeve, t jeans, q far leg, o boots, g hand
-COOK = {  # facing left, to the kettle
-    'rest': ['.hh.', 'Hhh.', 'ss..', 'Cvv.', 'Cvva', 'gvva', 'Tt..', 'T.t.', 'o.o.'],
-    'reach': ['.hh.', 'Hhh.', 'ss..', 'aavv', 'Cvvv', '.vvv', 'Tt..', 'T.t.', 'o.o.'],
-    'turn': ['.hh.', '.hhh', '..ss', '.vvc', 'avva', '.vvg', '.tt.', 't.T.', 'o.o.'],
-    'give': ['.hh.', '.hhh', '..ss', '.vvv', 'avvaa', '.vv.', '.tt.', 't.T.', 'o.o.']}
-COOK_INKS = dict(h=('wy_warm', 3.6), H=('wy_warm', 6.4), s=('wy_skin', 7.4), v=('wy_chuck_sage', 3.4), C=('wy_chuck_sage', 7.0), c=('wy_chuck_sage', 4.0), a=('wy_warm', 6.0), g=('wy_skin', 7.0), t=('wy_cool', 2.8), T=('wy_cool', 4.6), o=('wy_coat', 1.0))
-FRIEND = {  # facing left
-    'hold': ['.hh.', 'Hhh.', 'ssh.', 'Ccc.', 'Cccc', '.acc', 'Tt..', 'T.t.', 'o.o.'],
-    'offer': ['.hh.', 'Hhh.', 'ssh.', 'Cccc', 'aacc', '.ccc', 'Tt..', 'T.t.', 'o.o.'],
-    'eat': ['.hh.', 'Hhh.', 'ssh.', 'aacc', 'Cccc', '.ccc', 'Tt..', 'T.t.', 'o.o.']}
-FRIEND_INKS = dict(h=('wy_coat', 1.6), H=('wy_coat', 4.4), s=('wy_skin', 5.2), c=('wy_cool', 4.4), C=('wy_cool', 7.0), a=('wy_cool', 6.2), t=('wy_coat', 2.2), T=('wy_coat', 4.0), o=('wy_coat', 0.8))
-SEATED = ['..hh..', '.Hhh..', '.ss...', '.Ccc..', 'gaccc.', '.Cccc.', 'TTttt.', 'T..lLL', 'oo.lLL']
-SEATED_INKS = dict(h=('wy_cool', 5.0), H=('wy_cool', 7.4), s=('wy_skin', 8.0), c=('wy_pine', 5.0), C=('wy_pine', 7.6), a=('wy_pine', 6.6), g=('wy_steel', 8.4), t=('wy_cool', 2.2), T=('wy_cool', 4.4), o=('wy_coat', 1.0), l=('wy_chuck_wood', 4.0), L=('wy_chuck_wood', 2.4))
+# The two people, at the wagon's own scale: 15 px standing, 10 px seated, heads a quarter of that. Each is a still body for each way of facing, with the arm and what it holds laid over it by joints. The pixel nearest the fire in each row
+# is lit and the last one is in blue shade. c cap, k hair, s face, v vest, a sleeve, t jeans, o shoes; f fleece, h its hood lying on the shoulders, p trousers, l the log
+COOK = {'left': ['.ccc..', 'cccck.', '.sskk.', '.ssk..', '..sv..', '.vvvv.', '.vvvv.', '.vvvv.', '.vvvv.', '.tttt.', '.tttt.', '.tttt.', '.tt.t.', '.t..t.', 'oo.oo.'],
+        'right': ['..ccc.', '.kcccc', '.kkss.', '..kss.', '..vs..', '.vvvv.', '.vvvv.', '.vvvv.', '.vvvv.', '.tttt.', '.tttt.', '.tttt.', '.t.tt.', '.t..t.', '.oo.oo']}
+COOK_INKS = dict(c=('wy_cool', 3.4), k=('wy_coat', 3.4), s=('wy_skin', 7.2), v=('wy_chuck_sage', 3.6), a=('wy_chuck_enamel', 5.6), t=('wy_cool', 3.2), o=('wy_coat', 1.6), g=('wy_skin', 7.6))
+FRIEND = ['....kkk...', '...sskk...', '...sskk...', '....shh...', '...ffffh..', '...ffff...', '...ffff...', 'pppppff...', 'pppp.lll..', 'oo..lllll.']
+FRIEND_INKS = dict(k=('wy_steel', 6.8), s=('wy_skin', 4.6), f=('wy_pine', 4.8), h=('wy_pine', 6.4), p=('wy_coat', 5.6), o=('wy_coat', 0.8), l=('wy_chuck_wood', 3.0), g=('wy_skin', 5.4), a=('wy_pine', 6.4))
+# each arm as shoulder, elbow, hand: columns from the body's first one, rows up from the feet
+ARMS = {'rest': ((3, 8), (4, 6), (2, 5)), 'lift': ((3, 8), (1, 7), (-1, 10)), 'stir0': ((3, 8), (2, 6), (-1, 8)), 'stir1': ((3, 8), (3, 6), (0, 8)), 'dip': ((3, 8), (2, 6), (-1, 8)), 'pour': ((3, 8), (3, 7), (1, 8)), 'give': ((2, 8), (4, 6), (6, 4)),
+        'hold': ((5, 5), (4, 3), (2, 4)), 'offer': ((5, 5), (3, 4), (0, 5)), 'eat': ((5, 5), (4, 4), (2, 6))}
+
+
+def body(T, rows, x, foot, inks_):
+    """A person's still body, its last row on row `foot`: every row's first pixel toward the fire lit, its last in shade."""
+    for j, row in enumerate(rows):
+        on = [i for i, ch in enumerate(row) if ch != '.']
+        for i in on:
+            name, step = inks_[row[i]]
+            T.dot(x + i, foot - len(rows) + 1 + j, name, step + (1.9 if i == on[0] else -1.2 if i == on[-1] and len(on) > 2 else 0))
+
+
+def arm(T, x, foot, pose, inks_):
+    """One sleeve, two pixels deep where it bends, and the hand at its end. Returns the hand's place."""
+    (a, b), (c, d), (e, g) = ((x + q, foot - r) for q, r in ARMS[pose])
+    line = pk.line(a, b, c, d) + pk.line(c, d, e, g)
+    for q, r in line:
+        T.dot(q, r + 1, inks_['a'][0], inks_['a'][1] - 1.6)
+    for q, r in line:
+        T.dot(q, r, *inks_['a'])
+    T.dot(e, g, *inks_['g'])
+    return e, g
 
 
 # ---- the picture
@@ -465,8 +482,8 @@ PLAN = {
         faces=[([(6.6, 8), (8, 15), (6.4, 20), (10, 26), (9, 40), (27, 40), (21, 31), (16, 23), (12, 14), (8, 8)], 4.4), ([(22.4, 15), (24, 21), (22, 27), (28, 34), (28, 40), (56, 40), (44, 33), (30, 22)], 4.4),
                ([(13, 15), (14, 22), (19, 30), (20, 40), (24, 40), (21, 30), (17, 20)], 2.2), ([(2, 16), (4, 24), (0, 31), (3, 40), (-2, 40), (-2, 16)], 1.8), ([(30, 23), (32, 29), (37, 34), (40, 34), (34, 26)], 2.8)],
         belt=[(0, 31), (10, 33), (20, 32), (32, 34), (42, 36), (48, 39), (63, 39)], flats=[(0, 41), (30, 41), (44, 39), (63, 40)],
-        wagon=dict(back=(17, 26, 24, 36, 44), front=(41, 27, 38), hoops=[31, 36], lamp=(29, 32, 9), box=4, table=(6, 2), wheels=[(31, 46, 6.0, 7, 0.06), (40, 45, 4.6, 5, 0.16)]),
-        lantern=(13, 45), fire=(9, 61), cook=(16, 60), friend=(25, 60), seated=(35, 61), horses=[(43, 39), (52, 41)],
+        wagon=dict(back=(19, 28, 24, 36, 44), front=(41, 27, 38), hoops=[32, 37], lamp=(31, 32, 9), box=4, table=(3, 2), wheels=[(33, 46, 6.0, 7, 0.06), (42, 45, 4.6, 5, 0.16)]),
+        lantern=(16, 45), fire=(5, 59), cook=(10, 58), friend=(20, 60), horses=[(43, 39), (52, 41)],
         sage=[('near', 54, 59), ('mid', 45, 54), ('mid', 57, 50), ('far', 50, 46), ('tuft', 44, 62), ('far', 1, 46), ('near', 46, 66)], top=8),
 }
 PLAN[False] = dict(
@@ -476,8 +493,8 @@ PLAN[False] = dict(
     faces=[([(5.6, 15), (7, 21), (5.4, 26), (9, 32), (8, 44), (26, 44), (20, 37), (15, 29), (9, 18)], 4.4), ([(22.4, 25), (24, 30), (22, 34), (28, 44), (54, 44), (42, 37), (28, 29)], 4.4),
            ([(12, 22), (13, 29), (18, 37), (19, 44), (23, 44), (20, 37), (16, 28)], 2.2), ([(2, 21), (4, 29), (0, 36), (3, 44), (-2, 44), (-2, 20)], 1.8)],
     belt=[(0, 35), (10, 37), (20, 36), (32, 37), (42, 39), (48, 41), (63, 41)], flats=[(0, 43), (30, 43), (44, 41), (63, 42)],
-    wagon=dict(back=(17, 25, 30, 39, 46), front=(41, 33, 41), hoops=[31, 36], lamp=(28, 36, 8), box=3, table=(6, 2), wheels=[(30, 48, 5.4, 7, 0.06), (39, 47, 4.2, 5, 0.16)]),
-    lantern=(13, 47), fire=(9, 62), cook=(16, 61), friend=(25, 61), seated=(35, 62), horses=[(43, 41), (52, 43)],
+    wagon=dict(back=(19, 27, 30, 39, 46), front=(41, 33, 41), hoops=[32, 37], lamp=(30, 36, 8), box=3, table=(3, 2), wheels=[(32, 48, 5.4, 7, 0.06), (41, 47, 4.2, 5, 0.16)]),
+    lantern=(16, 47), fire=(5, 61), cook=(10, 60), friend=(20, 61), horses=[(43, 41), (52, 43)],
     sage=[('near', 54, 60), ('mid', 45, 55), ('mid', 57, 51), ('far', 50, 47), ('tuft', 44, 63), ('far', 1, 48)], top=28)
 
 
@@ -486,46 +503,69 @@ def at(p, table):
     return [v for q, v in table if p >= q][-1]
 
 
-COOKING = [(0, 'rest'), (3, 'reach'), (12, 'turn'), (13, 'give'), (14, 'reach'), (17, 'give'), (19, 'reach'), (22, 'rest')]
-LID = [(0, 0), (3, 2), (6, 1), (20, 2), (21, 0)]
-TOOL = [(0, 'down'), (3, None), (6, 'stir0'), (8, 'stir1'), (10, 'stir0'), (12, None), (14, 'dip'), (15, 'pour'), (17, None), (22, 'down')]
-EATING = [(0, 'hold'), (11, 'offer'), (14, 'hold'), (17, 'offer'), (20, 'eat'), (26, 'hold')]
-BOWL = [(0, 'friend'), (13, 'cook'), (18, 'friend')]
+# the story by pose: which way the cook faces, what the cook's arm does, where the lid is (0 on, 1 leaning on the rim, 2 in the hand), what the friend's arm does, who has the bowl, and while it is full
+FACING = [(0, 'left'), (11, 'right'), (14, 'left'), (18, 'right'), (21, 'left')]
+COOKING = [(0, 'rest'), (3, 'lift'), (6, 'stir0'), (8, 'stir1'), (10, 'stir0'), (11, 'give'), (14, 'dip'), (16, 'pour'), (18, 'give'), (21, 'lift'), (23, 'rest')]
+LID = [(0, 0), (3, 2), (6, 1), (21, 2), (23, 0)]
+EATING = [(0, 'hold'), (11, 'offer'), (14, 'hold'), (18, 'offer'), (21, 'hold'), (22, 'eat'), (27, 'hold')]
+BOWL = [(0, 'friend'), (12, 'cook'), (19, 'friend')]
+FULL = [(0, False), (17, True), (25, False)]
 HEADS = [(0, 'up'), (9, 'toss'), (11, 'up'), (23, 'low'), (28, 'up')]
 TAIL = [(0, False), (14, True), (16, False), (18, True), (20, False)]
 
 
-def props(T, P, p):
-    """What the cook and the friend hold: the lid, the ladle and the one enamel bowl that goes from hand to hand."""
+def ladle(T, a, b):
+    """A steel ladle from its handle's end a to its cup at b."""
+    for q, r in pk.line(*a, *b):
+        T.dot(q, r, 'wy_steel', 7.6)
+    T.dot(b[0] - 1, b[1], 'wy_steel', 8.4)
+
+
+def supper(T, P, p):
+    """The cook and the friend, the lid, the ladle and the one enamel bowl that goes from hand to hand and back."""
     fx, ff = P['fire']
-    k = ff - 8                                                                    # the kettle's rim
-    cx, cf = P['cook']
-    lid, tool = at(p, LID), at(p, TOOL)
+    rim = ff - 8
+    (cx, cf), (gx, gf) = P['cook'], P['friend']
+    way, does, lid, eats, who, full = (at(p, t) for t in (FACING, COOKING, LID, EATING, BOWL, FULL))
     if lid == 1:                                                                  # leaning on the far side of the rim
-        for q, r in pk.line(fx - 6, k + 1, fx - 4, k - 2):
+        for q, r in pk.line(fx - 6, rim + 2, fx - 4, rim - 2):
             T.dot(q, r, 'wy_steel', 5.6)
             T.dot(q + 1, r, 'wy_steel', 3.4)
-    elif lid == 2:
-        for q in range(6):
-            T.dot(fx + q, k - 3 - (q < 3), 'wy_steel', 7.2)
-        T.dot(fx + 2, k - 5, 'wy_steel', 8.0)
-        T.dot(cx - 1, cf - 5, 'wy_skin', 7.0)
-    hand = (cx - 1, cf - 5)
-    ends = dict(down=((cx - 1, cf - 3), (cx - 1, cf - 1)), stir0=(hand, (fx + 1, k)), stir1=(hand, (fx - 1, k)), dip=(hand, (fx, k)), pour=(hand, (cx - 3, cf - 6)))
-    if tool:
-        a, b = ends[tool]
-        for q, r in pk.line(*a, *b):
-            T.dot(q, r, 'wy_steel', 5.0 if tool == 'down' else 8.0)
-        T.dot(*a, 'wy_skin', 7.0)
-    who, holds = at(p, BOWL), at(p, EATING)
-    gx, gf = P['friend']
+        if does == 'give':                                                        # the ladle waits in the kettle
+            ladle(T, (fx + 4, rim - 4), (fx + 2, rim))
+    body(T, COOK[way], cx, cf, COOK_INKS)
+    body(T, FRIEND, gx, gf, FRIEND_INKS)
+    if who == 'cook' and does != 'give':
+        bowl(T, cx - 1, cf - 5, full)
+        T.dot(cx + 2, cf - 4, *COOK_INKS['g'])
+    if does.startswith('stir') or does == 'dip':
+        hx, hy = cx + ARMS[does][2][0], cf - ARMS[does][2][1]
+        ladle(T, (hx, hy - 1), (fx + (1 if does == 'stir1' else 3 if does == 'stir0' else 2), rim))
+    elif does == 'pour':
+        ladle(T, (cx + 1, cf - 9), (cx - 1, cf - 7))
+        T.dot(cx - 1, cf - 6, 'wy_fire', 5.0)
+    elif does in ('rest', 'lift'):                                                # the ladle hangs from the other hand
+        ladle(T, (cx + 5, cf - 5), (cx + 5, cf - 3))
+        T.dot(cx + 5, cf - 6, *COOK_INKS['g'])
+    hand = arm(T, cx, cf, does, COOK_INKS)
+    if lid == 2:
+        for q in range(7):
+            T.dot(hand[0] - 5 + q, hand[1] + 1 - (q > 2), 'wy_steel', 7.0 - 1.4 * (q > 4))
+        T.dot(hand[0] - 2, hand[1] - 1, 'wy_steel', 8.4)
+        T.dot(*hand, *COOK_INKS['g'])
+    if who == 'cook' and does == 'give':
+        bowl(T, hand[0] + 1, hand[1] - 1, full)
+    hx, hy = arm(T, gx, gf, eats, FRIEND_INKS)
     if who == 'friend':
-        x, y = {'hold': (gx - 2, gf - 3), 'offer': (gx - 3, gf - 4), 'eat': (gx - 2, gf - 5)}[holds]
-    else:
-        x, y = (cx + 4, cf - 4) if at(p, COOKING) in ('give', 'turn') else (cx - 2, cf - 3)
-    for q in range(3):
-        T.dot(x + q, y, 'wy_chuck_enamel', 8.4 - (q == 2))
-    T.dot(x + 1, y + 1, 'wy_chuck_enamel', 5.0)
+        bowl(T, hx - 3, hy - 1, full)
+
+
+def bowl(T, x, y, full):
+    """A white enamel bowl, 4 by 2 px, with stew showing over its rim when it is full."""
+    for q in range(4):
+        T.dot(x + q, y, *(('wy_fire', 4.6 + q % 2) if full and q in (1, 2) else ('wy_chuck_enamel', 9.0 - 0.8 * (q == 3))))
+    T.dot(x + 1, y + 1, 'wy_chuck_enamel', 7.4)
+    T.dot(x + 2, y + 1, 'wy_chuck_enamel', 6.0)
 
 
 def breathing(p):
@@ -558,12 +598,9 @@ def scene(art, p=0):
     lx, lf = P['lantern']
     clear = np.clip((np.where((YY > lf - 7) & (YY < lf + 4), lx, P['wagon']['back'][0]) - XX) / 2.5, 0, 1)
     steam(T, fx, ff - 9, p, clear, top=P['top'], still=None if art else (YY < 29) & (XX > 8) & (XX < 56))
-    tripod(T, fx, ff - 15, ff + 1)
+    tripod(T, fx, ff - 16, ff + 1)
     hearth(T, fx, ff, p, at(p, LID))
-    T.sprite(SEATED, *P['seated'], SEATED_INKS)
-    T.sprite(FRIEND[at(p, EATING)], *P['friend'], FRIEND_INKS)
-    T.sprite(COOK[at(p, COOKING)], *P['cook'], COOK_INKS)
-    props(T, P, p)
+    supper(T, P, p)
     return T
 
 
