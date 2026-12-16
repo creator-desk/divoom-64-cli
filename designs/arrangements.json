@@ -29,7 +29,9 @@
   "soundtrack-new-york": {"title": "Harbour Lights", "bridge": "nocturne"},
   "soundtrack-newfoundland-labrador": {"title": "Iceberg Alley", "bridge": "anthem"},
   "soundtrack-nova-scotia": {"title": "Bluenose Reel", "bridge": "tide"},
-  "soundtrack-south-dakota": {"title": "Badlands Bloom", "bridge": "golden"}
+  "soundtrack-south-dakota": {"title": "Badlands Bloom", "bridge": "golden"},
+  "soundtrack-wyoming": {"title": "High Meadows", "bridge": "seasons"},
+  "soundtrack-manitoba": {"title": "Prairie Sky", "bridge": "hearthside"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
