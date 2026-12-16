@@ -1,9 +1,9 @@
 """battle-harbour: an arctic fox on the boardwalk of an old fishing station on a bare Labrador island.
 
-The picture. A cold, clear, very early morning, the sun low on the left under a pale green and lemon sky. A broad boardwalk of pale worn planks, with no rail, sweeps in an S from the near left corner over bare rock up
+The picture. A cold, clear, very early morning, the sun low on the left under a pale green and lemon sky. A broad boardwalk of weathered silver-brown planks, with no rail, sweeps in an S from the near left corner over bare rock up
 to three plain white wooden fishing buildings with red trim and dark roofs, each turned its own way, cream to the sun and blue in shade. Low green-gold and wine-red plants grow in the hollows, and long violet shadows
 lie over the stone. Past the buildings is a narrow dark blue harbour with a low far shore, and outside its mouth stand two small icebergs, one tall and split, one low and slanting, pale blue and lilac. A small arctic
-fox, smoky brown with a pale belly and the last of its winter coat on its tail, trots along the planks.
+fox in the last of its white winter coat trots along the planks, its brush as long as its body.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The fox trots up the near planks, stops with one forepaw raised and looks out at the ice; a small piece slides from the tall berg and a
 ring spreads; the fox lifts its nose to sniff and trots on, round both bends, smaller each time, and out of sight behind the second building. Wind crosses the grasses. The fox comes again from the near edge.
@@ -60,10 +60,10 @@ pk.register_ramps({
     'nl_battle_wine': pk.make_ramp(['#30143E', '#5C1C48', '#942E50', '#C85054', '#F09468', '#FFDEA4']),
     # small icebergs in cold morning light: periwinkle shade (0-2), lilac blue (3-5), pale lilac (6-7), lemon white (8-10)
     'nl_battle_ice': pk.make_ramp(['#4A68B8', '#7C98DC', '#A8BCEE', '#D0D0F6', '#EEE8F6', '#FFFCE6']),
-    # the fox: near black (0), dark smoke (1-3), smoky brown (4-6), tan (7), cream of the old winter coat (8-10)
-    'nl_battle_fox': pk.make_ramp(['#140F24', '#463040', '#7A5048', '#AC7C62', '#F0D4B4', '#FFF8E8']),
-    # worn planks: plum (0-2), violet brown (3-4), silver rose (5-6), pale driftwood (7-8), lemon cream (9-10)
-    'nl_battle_plank': pk.make_ramp(['#34265A', '#64527E', '#9C829A', '#D0B0A4', '#F0D8B4', '#FFF6D4']),
+    # the fox's winter coat: near black (0), blue shade (2-5), pale blue (6-7), cream white (9-10)
+    'nl_battle_fox': pk.make_ramp(['#1A1630', '#5C6CB4', '#98AEE4', '#B8C8F2', '#E6EAFA', '#FFFDF4']),
+    # worn planks: plum (0-2), violet brown (3-4), silver brown (5-6), pale driftwood (7-8), lemon cream (9-10)
+    'nl_battle_plank': pk.make_ramp(['#34265A', '#66546A', '#A08C84', '#D0B89E', '#F0D8B4', '#FFF6D4']),
 })
 FINE = ('nl_battle_sky',)          # ramps laid in quarter steps; the others in half steps
 
@@ -289,7 +289,7 @@ def walk(T, G, path, wide=1.12, high=0.2):
     n = np.floor(u / pitch)
     half = wide / 2 * (1 + 0.07 * (_hash(n, 0 * n, 8) - 0.5))        # no two planks quite the same length
     on = (d < half) & (YY > G.v + 2)
-    tone = 6.9 + 1.4 * (_hash(n, 0 * n, 5) - 0.5)
+    tone = 5.3 + 1.1 * (_hash(n, 0 * n, 5) - 0.5)
     seam = (u / pitch - n) * pitch * sc < 1.0
     tone = np.where(seam & (sc > 8.6), tone - np.where(sc > 11.5, 1.6, 1.3), tone)
     for t in range(1, 4):                                   # the near edge: the planks' ends and the dark under them
@@ -332,17 +332,20 @@ def house(T, H):
 
 # ---- what is alive, all drawn by hand
 
-# the fox, facing right, at three sizes: d dark back and ears, b smoky brown, c pale belly, cheek and tail tip, k eye and nose, q far legs
-_HEAD = ['........d.d..', '.......dbbb..', '.......bbkbb.', '.bbb..ddbccck']
-_BODY = ['bbbbbdbbbcc..', 'cbbbbbbbbbc..', 'ccb..bbccbb..']
-_PAW = ['bbbbbdbbbcc..', 'cbbbbbbbbbc..', 'ccb..bbccbbb.', '.....bq..b.b.', '.....bq..b...']
-FOX = {'a': _HEAD + _BODY + ['.....bb..bq..', '....b.q..b.q.'], 'b': _HEAD + _BODY + ['.....bq..b...', '.....qb..b...'],
-       'c': _HEAD + _BODY + ['....qb..bq...', '...q..b.b.q..'], 'd': _HEAD + _BODY + ['.....qb..b...', '.....bq..b...'],
-       'paw': _HEAD + _PAW, 'look': ['.........d.d.', '........dbbb.', '........bkbbk', '.bbb..ddbccc.'] + _PAW, 'sniff': ['.........d..k', '........dbkbc', '........bbcc.', '.bbb..ddbcc..'] + _PAW}
-_MID = ['......d.d', '.....bbkb.', '.bb..dbcck', 'bbbbbbbc..', 'cbbbbbcb..']
-MID = {'a': _MID + ['c..b.q.qb.'], 'b': _MID + ['c...bq.b..']}
-SMALL = {'a': ['.....d.d', '.b..bbbk', 'bbbdbbc.', 'cbbbbbb.', '....b.q.'], 'b': ['.....d.d', '.b..bbbk', 'bbbdbbc.', 'cbbbbbb.', '....qb..']}
-COAT = dict(d=('nl_battle_fox', 1.6), b=('nl_battle_fox', 4.0), c=('nl_battle_fox', 9.0), k=('nl_battle_fox', 0.0), q=('nl_battle_fox', 3.0))
+# the fox, facing right, at three sizes: w white winter coat, s its blue shade, e small round ears, k eye and nose. The brush is as long as the body, low and level behind, clear of the hind legs
+_HEAD = ['........e..e.', '........wwww.', '.......wwwkw.', '.ww.wwwwwwwwk']
+_LOOK = ['........e..e.', '........wwww.', '........wwkw.', '.......wwwwwk', '.ww.wwwwwwww.']
+_SNIFF = ['.......e..e.k', '........wwwww', '........wkww.', '.......wwwww.', '.ww.wwwwwwww.']
+_BODY = ['wwwwwswwwwws.', 'wwwwwwswwws..']
+_PAW = ['wwwwwswwwwws.', 'wwwwwwswwwww.', '.ssss.w..s.ww', '......w..s...']
+FOX = {'a': _HEAD + _BODY + ['.ssss.ws.sw..', '.....w..s..w.'], 'b': _HEAD + _BODY + ['.ssss..w.sw..', '.......w..w..'],
+       'c': _HEAD + _BODY + ['.ssss.sw.ws..', '.....s..w..s.'], 'd': _HEAD + _BODY + ['.ssss..w.ws..', '......w...w..'],
+       'paw': _HEAD + _PAW, 'look': _LOOK + _PAW, 'sniff': _SNIFF + _PAW}
+_MID = ['.....e..e.', '.....wwww.', '.....wwkw.', '.w.wwwwwwk', 'wwwwswwww.', 'wwwwwsws..']
+MID = {'a': _MID + ['.ss.w.s.w.'], 'b': _MID + ['.ss..w.w..']}
+_SMALL = ['....e..e', '....wwkw', '.w.wwwwk', 'wwwswww.']
+SMALL = {'a': _SMALL + ['ss.w.sw.'], 'b': _SMALL + ['ss..ww..']}
+COAT = dict(w=('nl_battle_fox', 10.0), s=('nl_battle_fox', 5.4), e=('nl_battle_fox', 6.6), k=('nl_battle_fox', 0.0))
 
 
 def fox(T, P, p):
@@ -353,15 +356,15 @@ def fox(T, P, p):
     rows = {'big': FOX, 'mid': MID, 'small': SMALL}[size][pose]
     w = max(len(r) for r in rows)
     rows = [r.ljust(w, '.') for r in rows]
-    n = {'big': 9, 'mid': 6, 'small': 4}[size]
-    if 'nl_battle_plank' in T.names:
-        wood, rock_ = T.index('nl_battle_plank'), T.index('nl_battle_rock')
-        for j in (1, 2) if size == 'big' else (1,):
-            for q in range(x - w // 2 + 4 + j, x + w // 2 + n - 3 * j):
-                y = foot + j
-                if 0 <= q < N and 0 <= y < N and T.name[y, q] in (wood, rock_) and T.step[y, q] > 3:
-                    T.step[y, q] -= 2.6
-    T.sprite(rows, x - w // 2, foot, COAT, flip=not right)
+    n = {'big': 5, 'mid': 4, 'small': 2}[size]
+    wood, rock_ = T.index('nl_battle_plank'), T.index('nl_battle_rock')
+    for j, dark in ((1, 2.4), (2, 1.4))[:2 if size == 'big' else 1]:
+        for q in range(x - w // 2 + 1 + j, x - w // 2 + w + n - 3 * j):
+            y = foot + j
+            if 0 <= q < N and 0 <= y < N and T.name[y, q] in (wood, rock_) and T.step[y, q] > 3:
+                T.step[y, q] -= dark
+    coat = COAT if size != 'small' else {c: (r, max(0, v - 1.8)) for c, (r, v) in COAT.items()}          # in the first building's shadow
+    T.sprite(rows, x - w // 2, foot, coat, flip=not right)
 
 
 def ice(T, P, p):
@@ -425,7 +428,7 @@ PLAN = {
                 dict(x=32, base=32.4, s=3.2, wide=3, long=3.6, wall=2.4, roof=1.5, turn=-32, marks=[('nl_red', 5.4, 32, 29, 2, 5), ('nl_roof', 1.0, 28, 28, 2, 2)]),
                 dict(x=47, base=33, s=2.6, wide=2.2, long=2.8, wall=1.8, roof=1.3, turn=56, marks=[])],
         touch=[],
-        trot={0: (23, 57, 'big', 'a', True), 1: (27, 55, 'big', 'b', True), 2: (31, 54, 'big', 'c', True), 3: (31, 54, 'big', 'paw', True), 4: (31, 54, 'big', 'look', True), 5: (31, 54, 'big', 'look', True), 6: (31, 54, 'big', 'look', True), 7: (31, 54, 'big', 'look', True), 8: (31, 54, 'big', 'sniff', True), 9: (31, 54, 'big', 'sniff', True), 10: (31, 54, 'big', 'look', True), 11: (31, 54, 'big', 'paw', True), 12: (35, 52, 'big', 'a', True), 13: (39, 51, 'big', 'b', True), 14: (43, 48, 'big', 'c', True), 15: (43, 45, 'mid', 'b', False), 16: (40, 43, 'mid', 'a', False), 17: (36, 41, 'mid', 'b', False), 18: (31, 40, 'mid', 'a', False), 19: (27, 40, 'mid', 'b', False), 20: (22, 39, 'mid', 'a', False), 21: (18, 37, 'mid', 'b', False), 22: (16, 34, 'small', 'a', True), 23: (20, 32, 'small', 'b', True), 24: (24, 31, 'small', 'a', True), 25: (-5, 61, 'big', 'b', True), 26: (-1, 61, 'big', 'c', True), 27: (3, 61, 'big', 'd', True), 28: (7, 60, 'big', 'a', True), 29: (11, 60, 'big', 'b', True), 30: (16, 59, 'big', 'c', True), 31: (20, 58, 'big', 'd', True)},
+        trot={0: (23, 57, 'big', 'a', True), 1: (27, 55, 'big', 'b', True), 2: (31, 54, 'big', 'c', True), 3: (31, 54, 'big', 'paw', True), 4: (31, 54, 'big', 'look', True), 5: (31, 54, 'big', 'look', True), 6: (31, 54, 'big', 'look', True), 7: (31, 54, 'big', 'look', True), 8: (31, 54, 'big', 'sniff', True), 9: (31, 54, 'big', 'sniff', True), 10: (31, 54, 'big', 'look', True), 11: (31, 54, 'big', 'paw', True), 12: (35, 52, 'big', 'a', True), 13: (39, 51, 'big', 'b', True), 14: (43, 48, 'big', 'c', True), 15: (43, 45, 'mid', 'b', False), 16: (40, 43, 'mid', 'a', False), 17: (36, 41, 'mid', 'b', False), 18: (31, 40, 'mid', 'a', False), 19: (27, 39, 'mid', 'b', False), 20: (22, 38, 'mid', 'a', False), 21: (18, 37, 'mid', 'b', False), 22: (16, 34, 'small', 'a', True), 23: (20, 32, 'small', 'b', True), 24: (24, 31, 'small', 'a', True), 25: (-5, 61, 'big', 'b', True), 26: (-1, 61, 'big', 'c', True), 27: (3, 61, 'big', 'd', True), 28: (7, 60, 'big', 'a', True), 29: (11, 60, 'big', 'b', True), 30: (16, 59, 'big', 'c', True), 31: (20, 58, 'big', 'd', True)},
         drop=(49, 14, 21),
         sedge=[(50, 62, [(0, 5, 1.2, 4), (2, 8, 2, 5), (5, 6, 1.6, 4), (7, 10, 2.6, 5.5), (9, 7, 2, 4.5), (12, 9, 2.4, 5)])]),
     False: dict(art=False,
@@ -449,10 +452,10 @@ PLAN = {
         ground=(20.0, 2.55),
         path=[(-12, 62), (-2, 61), (10, 59.8), (22, 57.6), (34, 54.8), (42, 51.8), (44, 48.8), (38.6, 46.4), (30, 45), (21, 43.8), (17, 42.2), (19.6, 40.5), (25, 39.4), (30, 38.8)],
         houses=[dict(x=8, base=40, s=2.75, wide=3.4, long=4.8, wall=2.6, roof=1.7, turn=28, behind=1, marks=[('nl_red', 4.0, 12, 37, 2, 4), ('nl_roof', 1.0, 7, 36, 2, 2)]),
-                dict(x=31, base=42.6, s=2.9, wide=3, long=3.6, wall=2.3, roof=1.5, turn=-32, marks=[('nl_red', 5.4, 31, 39, 2, 5), ('nl_roof', 1.0, 27, 39, 2, 2)]),
+                dict(x=31, base=40.6, s=2.9, wide=3, long=3.6, wall=2.3, roof=1.5, turn=-32, marks=[('nl_red', 5.4, 31, 37, 2, 5), ('nl_roof', 1.0, 27, 37, 2, 2)]),
                 dict(x=47, base=42.9, s=2.4, wide=2.2, long=2.8, wall=1.7, roof=1.3, turn=56, marks=[])],
         touch=[],
-        trot={0: (23, 60, 'big', 'a', True), 1: (27, 59, 'big', 'b', True), 2: (31, 58, 'big', 'c', True), 3: (31, 58, 'big', 'paw', True), 4: (31, 58, 'big', 'look', True), 5: (31, 58, 'big', 'look', True), 6: (31, 58, 'big', 'look', True), 7: (31, 58, 'big', 'look', True), 8: (31, 58, 'big', 'sniff', True), 9: (31, 58, 'big', 'sniff', True), 10: (31, 58, 'big', 'look', True), 11: (31, 58, 'big', 'paw', True), 12: (35, 57, 'big', 'a', True), 13: (39, 56, 'big', 'b', True), 14: (43, 54, 'big', 'c', True), 15: (44, 52, 'mid', 'b', False), 16: (40, 50, 'mid', 'a', False), 17: (36, 49, 'mid', 'b', False), 18: (32, 48, 'mid', 'a', False), 19: (28, 48, 'mid', 'b', False), 20: (23, 47, 'mid', 'a', False), 21: (19, 46, 'mid', 'b', False), 22: (18, 44, 'small', 'a', True), 23: (22, 42, 'small', 'b', True), 24: (26, 42, 'small', 'a', True), 25: (-5, 63, 'big', 'b', True), 26: (-2, 63, 'big', 'c', True), 27: (3, 63, 'big', 'd', True), 28: (7, 63, 'big', 'a', True), 29: (11, 62, 'big', 'b', True), 30: (15, 61, 'big', 'c', True), 31: (19, 61, 'big', 'd', True)},
+        trot={0: (23, 60, 'big', 'a', True), 1: (27, 59, 'big', 'b', True), 2: (31, 58, 'big', 'c', True), 3: (31, 58, 'big', 'paw', True), 4: (31, 58, 'big', 'look', True), 5: (31, 58, 'big', 'look', True), 6: (31, 58, 'big', 'look', True), 7: (31, 58, 'big', 'look', True), 8: (31, 58, 'big', 'sniff', True), 9: (31, 58, 'big', 'sniff', True), 10: (31, 58, 'big', 'look', True), 11: (31, 58, 'big', 'paw', True), 12: (35, 57, 'big', 'a', True), 13: (39, 56, 'big', 'b', True), 14: (43, 54, 'big', 'c', True), 15: (44, 51, 'mid', 'b', False), 16: (40, 50, 'mid', 'a', False), 17: (36, 49, 'mid', 'b', False), 18: (32, 48, 'mid', 'a', False), 19: (28, 47, 'mid', 'b', False), 20: (23, 47, 'mid', 'a', False), 21: (19, 46, 'mid', 'b', False), 22: (18, 44, 'small', 'a', True), 23: (22, 42, 'small', 'b', True), 24: (26, 42, 'small', 'a', True), 25: (-5, 63, 'big', 'b', True), 26: (-2, 63, 'big', 'c', True), 27: (3, 63, 'big', 'd', True), 28: (7, 63, 'big', 'a', True), 29: (11, 62, 'big', 'b', True), 30: (15, 61, 'big', 'c', True), 31: (19, 61, 'big', 'd', True)},
         drop=(53, 29, 36),
         sedge=[(51, 63, [(0, 4, 1, 4), (2, 7, 2, 5), (5, 5, 1.4, 4), (7, 8, 2.4, 5.5), (9, 6, 1.8, 4.5), (12, 7, 2, 5)])]),
 }
