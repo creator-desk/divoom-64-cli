@@ -155,9 +155,9 @@ def sky(T, stops, glow=None, ramp='nu_day'):
 
 WALK = (['..k.l..k', '.k..l.k.'], ['..k...kl', '..k...k.'])
 HERD = {
-    'bull': (['...a....', '....a...', '..a.a...', '...aa...', '.mm.....', 'mmWnnoo.', '..Wlmmnw', '..Wkllmw'], WALK),
-    'bull low': (['..aa....', '....a...', '...annn.', '.mmWlmnw', 'mm.Wllmw'], WALK),
-    'cow': (['..a.....', '...a....', '.mm.....', 'mmWnnon.', '..Wlmmnw', '...kllm.'], WALK),
+    'bull': (['..aaa...', '.....aa.', '.a...a..', '..aaa...', '.mm.....', 'mmWnnoo.', '..Wlmmnw', '..Wkllmw'], WALK),
+    'bull low': (['..aa....', '....aa..', '.a.annn.', '.mmWlmnw', 'mm.Wllmw'], WALK),
+    'cow': (['..aa....', '...a....', '.mm.....', 'mmWnnon.', '..Wlmmnw', '...kllm.'], WALK),
     'small': (['.a.....', '..a....', 'mm.....', 'mWnnon.', '.Wllmw.'], (['.k.l.k.', 'k..l..k'], ['..k..k.', '..k..k.'])),
     'calf': (['.mm....', 'mmWnno.', '..Wmmw.'], (['..k.lk.', '.k..l.k'], ['..k..k.', '..k..k.'])),
 }
