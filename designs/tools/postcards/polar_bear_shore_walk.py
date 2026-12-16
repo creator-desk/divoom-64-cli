@@ -9,7 +9,7 @@ edge. When both have gone the shore is empty for a moment; then they come in aga
 
 The walk. Every foot lands in one place and keeps it until it is lifted: `track` gives an animal's column in each pose, `paws` works out from it where each foot stands and the marks it leaves, and `animal` lays the legs from the hips to those feet under a body drawn by hand.
 
-The face. The same shore lower down and the bears smaller, so that the clock has plain sky; cloud bars stay at least 2 px from any pixel the digits can light. Nothing at x 10-54 above row 28 changes.
+The face. The same shore lower down with the same bears (6 px is too small for a cub: it was a puppy), so that the clock has plain sky; cloud bars stay at least 2 px from any pixel the digits can light. Nothing at x 10-54 above row 28 changes.
 
 Text: TEXT, the series' dark pair, needs nu_shore_sky at 2.0 or more behind it."""
 import math
@@ -343,40 +343,9 @@ CUB = {
            '.wwwwwww',
            '...wwwww'],
 }
-MOTHER_SMALL = {
-    'walk': ['.......wwwwww.',
-             '...w.wwwwwwwww',
-             '.wwwwwwwwwwwww',
-             'wwewwwwwwwwwww',
-             'kww.wwwwwwwwww'],
-    'lift': ['..w.....www...',
-             '.wwww.wwwwwww.',
-             'wwewwwwwwwwwww',
-             'kwwwwwwwwwwwww',
-             '...wwwwwwwwwww',
-             '....wwwwwwwwww'],
-    'nose': ['kw............',
-             'wwew....www...',
-             '.wwwwwwwwwwww.',
-             '..wwwwwwwwwwww',
-             '...wwwwwwwwwww',
-             '....wwwwwwwwww'],
-}
-CUB_SMALL = {
-    'walk': ['.w.w..',
-             'wwwwww',
-             'wwewww',
-             'kwwwww'],
-    'up': ['.w.w..',
-           'wewww.',
-           'kwwwww',
-           '.wwwww'],
-}
 # legs: rows; for each, near fore, near hind, far fore, far hind: (hip column, width); how far ahead of the hip a foot lands, how far it goes back a pose; poses in a cycle; when each foot lands
 BUILD = {'mother': dict(body=MOTHER, legs=4, hips=((6, 3), (14, 3), (8, 2), (13, 2)), ahead=3, cycle=4, lands=(2, 1, 0, 3)),
-         'mother small': dict(body=MOTHER_SMALL, legs=4, hips=((4, 2), (11, 3), (6, 1), (10, 1)), ahead=3, cycle=4, lands=(2, 1, 0, 3)),
-         'cub': dict(body=CUB, legs=2, hips=((2, 2), (6, 2), (4, 1), (5, 1)), ahead=2, cycle=2, lands=(0, 1, 1, 0)),
-         'cub small': dict(body=CUB_SMALL, legs=2, hips=((1, 1), (3, 2), (2, 1), (4, 1)), ahead=1, cycle=2, lands=(0, 1, 1, 0))}
+         'cub': dict(body=CUB, legs=2, hips=((2, 2), (6, 2), (4, 1), (5, 1)), ahead=2, cycle=2, lands=(0, 1, 1, 0))}
 
 
 def track(start, moves, wide):
@@ -531,7 +500,7 @@ PLAN = {
         ridges=((0, 2.2), (0.18, 2.2), (0.24, 3.2), (0.27, 2.0), (0.42, 2.8), (0.50, 3.8), (0.55, 2.4), (0.80, 2.4), (0.90, 3.4), (0.97, 2.1), (1.4, 2.6)), weed=0.25,
         stones=((3, 62, STONES['long']), (38, 63, STONES['flat']), (21, 61, STONES['chip'])),
         fold=((47, 66), (50, 62.4), (53.4, 57), (55, 53), (57.4, 50), (61, 48), (66, 47), (76, 46.6)),
-        foot=57, mother='mother small', cub='cub small', start=(22, 42),
+        foot=57, mother='mother', cub='cub', start=(22, 44),
     ),
 }
 # the walk, pose by pose: the columns each goes on before the next pose, and what its head does
