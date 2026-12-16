@@ -10,7 +10,7 @@ it flies up at each step: this is the sand that squeaks.
 
 The face. The horizon lies eight rows lower and the bridge nine. The box kite is left out and the others stand in the side columns. Nothing at x 10-54 above row 28 changes.
 
-Helpers to reuse: KIDS with LOOKS (three children of 10 px in twelve poses), ROUND with AHEAD, SPLASH (six hand-drawn ages), bridge, channel, KITES with string, SHUFFLER, dune."""
+Helpers to reuse: KIDS with LOOKS (three children of 12 px in fourteen poses), ROUND with AHEAD, SPLASH (six hand-drawn ages), bridge, channel, KITES with string, SHUFFLER, dune."""
 import math
 import os
 import sys
@@ -369,26 +369,33 @@ def far_people(T, art, p):
         T.sprite(FAR[pose], x, D + y, look[k])
 
 
-# ---- the children. h hair, H a short ponytail (two of them have one), s skin, z skin in shade, t top, c trunks or the lower part of a suit
+# ---- the children, facing left. h hair, g and f fringe (or forehead, under short hair), H ponytail, e eyes, s skin, z skin in shade, t and T shirt (or bare chest), c and d shorts, k and l the knee (shorts on the one in long ones)
 
 KIDS = {
-    'star': ['s..hhh..s', 's.hhhhh.s', '.shsssHs.', '.shsssHs.', '..sttts..', '...ttt...', '...ccc...', '..sscss..', '.ss...ss.', '.z.....s.', '..z...s..'],
-    'frog': ['...hhh...', '...hhh...', 's..sss..s', 'ss.sss.ss', '.sstttss.', '...ttt...', '.sscccss.', 'sss.c.sss', '.zz...zz.', '..s...s..'],
-    'split': ['s........', 's..hhh...', '.s.hhhh..', '.s.sshh.s', '..sssttss', '...ttt...', '...tcc...', '.ssccss..', 'ss....ss.', 's......s.'],
-    'fall': ['s.....s', 's.hhh.s', '.shhhs.', '.ssss..', '..tts..', '..ttt..', '..ccc..', '..s.s..', '.ss.ss.', '.s...s.'],
-    'stand': ['.hhh.', '.sshH', '.sssH', '.ttt.', 'sttts', 'sttts', '.ccc.', '.s.s.', '.s.s.', '.s.s.'],
-    'walk1': ['.hhh.', '.sshH', '.sssH', '.ttt.', 'sttt.', '.ttts', '.ccc.', '.s.z.', 'ss.z.', 's...z'],
-    'walk2': ['.hhh.', '.sshH', '.sssH', '.ttt.', '.ttt.', '.zttz', '.ccc.', '.sz..', '.sz..', '.ss..'],
-    'crouch': ['.hhh..', '.sshH.', '.sssHs', '..ttts', '..ttt.', '.cct..', '.ss...', '..ss..', '.ss...'],
-    'climb': ['..hhh.', '.hhhs.', '..sss.', '..tttss', '.stt...', 's.tt...', '..ccs..', '.ss.ss.', '.s...s.', 'z....s.'],
-    'pop': ['..hhh..', '.hhhhh.', 's.sss.s', '.sttts.'],
-    'swim1': ['...hhh..', '..hhss..', 'sttssss.'],
-    'swim2': ['...hhh.s', '..hhsss.', 'stts....'],
+    # the leaps: a running leap, a straight jump with the feet trailing, a side-on cannonball
+    'runner': ['..s..hhhh...', '..s..gffhHH.', '..ss.eses.HH', '...s.ssss...', '...tttttt.s.', '....ttttttss', '....tttT....', '..ccccdd....', '.kcc..dddl..', '.s......lzz.', 'ss........zz'],
+    'pencil': ['s..hhhh.', 's..gffh.', 's..eses.', 'ss.ssss.', '.s..zz..', '.ttttttT', '..ttttTs', '...cccds', '...cccd.', '...kkll.', '....ssz.', '.....szz'],
+    'ball': ['...hhhh..', '..hhhhhh.', '..eshhhh.', '..ssshtt.', '.cc.ztttT', 'zccssstTT', 'zsssccTTT', '.zzcccdT.', '.zz.ddd..'],
+    # and the falls that follow from them
+    'runner_fall': ['.s.hhhhH.', '.s.gffhHH', '.s.eses.H', '.ssssss..', '..tttttts', '...tttT.s', '...tttT..', '...cccd..', '...cccd..', '...kkl...', '....sz...', '....sz...'],
+    'pencil_fall': ['s..hhhh.', 's..gffh.', 's..eses.', 'ss.ssss.', '.s..zz..', '.ttttttT', '..ttttTs', '...cccds', '...cccd.', '...kkll.', '...sszz.', '...ss...'],
+    'ball_fall': ['..hhhh...', '.hhhhhh..', '.eshhhhh.', '.ssshttt.', 'cc.ztttTT', 'ccssstTTT', 'zsssccTTT', 'zz.cccdT.', '.zz.dd...'],
+    'stand': ['.hhhh.', '.gffhH', '.esesH', '.ssss.', '..zz..', '.ttttT', 'sttTTz', 'sttTTz', '.cccd.', '.cccd.', '.k..l.', '.s..z.'],
+    'walk1': ['.hhhh.', '.gffhH', '.esesH', '.ssss.', '..zz..', '.ttttT', 'stttTz', 's.tTTz', '.cccd.', '.ccdd.', '.k..l.', 's....z'],
+    'walk2': ['.hhhh.', '.gffhH', '.esesH', '.ssss.', '..zz..', '.ttttT', '.tttTz', '.sttTz', '.cccd.', '.cccd.', '..kl..', '..sz..'],
+    'crouch': ['.hhhh...', '.gffhH..', '.esesH..', '.ssss...', '..zttt..', '..tttTz.', '..ttTT.z', '.ccccd..', '..cccd..', '..kk.l..', '.ss.zz..'],
+    'climb': ['..hhhh..', '..gffhH.', '..esesH.', '..ssss..', '...zz...', 's.ttttT.', '.stttTz.', '...tTT.z', '..cccd..', '.ccc.dd.', '.k...l..', 'ss...zz.'],
+    'pop': ['..hhhh..', '..gffhH.', 's.esesHs', '.ssssss.', '..tttT..'],
+    'swim1': ['..hhhhH..', '..seshh..', 'ssssttttT'],
+    'swim2': ['s.hhhhH..', '.sseshh..', '..sstttt.'],
 }
-LOOKS = [dict(h=('pe_fox', 1.6), H=('pe_fox', 1.6), s=('pe_skin', 7.4), z=('pe_skin', 5.8), t=('pe_basin_pink', 5.0), c=('pe_basin_pink', 3.8)),
-         dict(h=('pe_mussel', 0.6), s=('pe_skin', 4.4), z=('pe_skin', 3.0), t=('pe_skin', 3.8), c=('pe_butter', 6.6)),
-         dict(h=('pe_butter', 4.6), H=('pe_butter', 4.0), s=('pe_skin', 8.0), z=('pe_skin', 6.4), t=('pe_blossom', 1.8), c=('pe_blossom', 0.6))]
-TOPS = ('star', 'frog', 'split')       # each child's own leap
+LOOKS = [dict(h=('pe_fox', 1.8), f=('pe_fox', 2.4), g=('pe_fox', 1.8), H=('pe_fox', 1.6), e=('pe_fox', 2.0), s=('pe_skin', 7.6), z=('pe_skin', 6.2), t=('pe_basin_pink', 6.2), T=('pe_basin_pink', 5.0),
+              c=('pe_blue', 1.2), d=('pe_blue', 0.4), k=('pe_skin', 7.6), l=('pe_skin', 6.2)),
+         dict(h=('pe_fox', 1.0), f=('pe_skin', 5.8), g=('pe_skin', 5.8), e=('pe_skin', 2.4), s=('pe_skin', 5.8), z=('pe_skin', 4.8), t=('pe_skin', 6.4), T=('pe_skin', 5.2),
+              c=('pe_butter', 6.8), d=('pe_butter', 5.4), k=('pe_butter', 6.8), l=('pe_butter', 5.4)),
+         dict(h=('pe_butter', 5.4), f=('pe_butter', 5.4), g=('pe_butter', 5.4), H=('pe_butter', 4.4), e=('pe_fox', 2.6), s=('pe_skin', 8.2), z=('pe_skin', 6.8), t=('pe_blossom', 2.6), T=('pe_blossom', 1.6),
+              c=('pe_bay', 4.8), d=('pe_bay', 4.2), k=('pe_skin', 8.2), l=('pe_skin', 6.8))]
+LEAPS = ('runner', 'pencil', 'ball')   # each child's own leap, and the fall that follows from it
 
 LAND = 31                              # the column where they go in
 # one child's whole round in 32 poses: (pose, column of its middle, rows its feet stand above the deck, faces right)
@@ -435,7 +442,7 @@ def rings(T, x, y, age):
 
 def kid(T, x, foot, pose, look, flip=False, below=None):
     """A child, the sprite's middle column at x, feet on row foot; below: the first row hidden by the water."""
-    rows = KIDS[TOPS[look] if pose == 'TOP' else pose]
+    rows = KIDS[{'TOP': LEAPS[look], 'fall': LEAPS[look] + '_fall'}.get(pose, pose)]
     if below is not None:
         cut = max(0, foot - below + 1)
         rows, foot = rows[:len(rows) - cut], foot - cut
@@ -462,7 +469,7 @@ def children(T, art, p):
                 if (q * 3 + a) % 5 > 1:
                     T.dot(x + q, foot + 1, 'pe_basin_channel', 8.4)
         else:
-            up = P['leap'] if up == 9 else up
+            up = P['leap'] + (look == 2) - (look == 1) if up == 9 else up
             kid(T, x, D - 1 - up, pose, look, flip, below=pool if a < 8 else None)
         if a == 4:
             T.sprite(COLLAR, LAND - 5, pool + 1, FOAM)
