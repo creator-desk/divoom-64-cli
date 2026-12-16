@@ -1,8 +1,8 @@
 """Seagrass Meadow: a dugong grazes a sunny seagrass meadow in shallow water, a pale feeding trail winding behind it, small golden fish round its head, and near us a seahorse holding a blade. Eighth of the Below the Surface series, set in the Calamian Islands, Palawan, the Philippines.
 
-The picture: bright turquoise shallows under a rippling surface, and a meadow that goes from pale blue-green far off to separate ribbons near us. The dugong (Dugong dugon) is seen from the side, heading right: a plump warm grey-brown spindle with a small eye, one paddle flipper swept back, a broad muzzle turned down on to the bed, and a forked tail like a dolphin's. Sand hangs at its muzzle. Its trail bends toward us, round at the left and away into the distance. Five young golden trevally (Gnathanodon speciosus), deep yellow with dark bars, keep by its head. At the right a yellow seahorse (Hippocampus kuda) holds a tall blade with its tail.
+The picture: bright turquoise shallows under a rippling surface, and a meadow that goes from pale blue-green far off to separate ribbons near us. The dugong (Dugong dugon) is seen from the side, heading right: a long plump warm grey-brown spindle, highest at the shoulders, shaded in four broad bands that follow its spine, with a small eye, one paddle flipper, a broad muzzle turned down on to the bed, and a forked tail like a dolphin's. Sand hangs at its muzzle. The path it has grazed runs back from there toward us in loose bends, widening as it comes, and leaves at the left: bare sand with ragged grass edges, cropped stems and a few tufts left standing. Five young golden trevally (Gnathanodon speciosus), deep yellow with dark bars, keep by its head. At the right a yellow seahorse (Hippocampus kuda) holds a tall blade with its tail.
 
-Scale: an eye 1.5 to 2 m above the bed and a focal length of 78 px, so things show 78 px to the metre at 1 m. The dugong is 6 m away, 13 px to the metre: 37 px from tail to brow along its length, 2.8 m. The seahorse is about 1 m away, 75 px to the metre: 21 px, 28 cm, near the largest its kind grows. The fish swim a little nearer than the dugong, 7 px, about 40 cm. The trail is drawn 3 to 4 px deep, about 25 to 30 cm, a little wider than the 10 to 25 cm of real ones, so that it shows.
+Scale: an eye 1.5 to 2 m above the bed and a focal length of 78 px, so things show 78 px to the metre at 1 m. The dugong is 5.6 m away, 14 px to the metre: 41 px along its spine, 2.9 m. The seahorse is about 1 m away, 75 px to the metre: 21 px, 28 cm, near the largest its kind grows. The fish swim a little nearer than the dugong, 7 px, about 40 cm. The path is drawn about 4 px deep at the muzzle, 25 to 30 cm, and up to 8 px near us; real ones are 10 to 25 cm wide, so it is drawn wider than life to show.
 
 The story, one a loop: the dugong grazes in its cloud of sand; it lifts its head, breathes out three bubbles while the sand settles, and bends down to the same place, and the sand rises again. The fish dart away from the head as it comes up and gather again. The tail beats slowly, the meadow bows once in a swell, and the seahorse leans with its blade. The dugong keeps its place, so every mover ends in the drawing and at the place it began with: the loop closes by construction, with no second animal, no lengthening trail and nothing to swap at the seam.
 
@@ -169,7 +169,7 @@ TURN = 2 * math.pi / BEATS            # one turn a loop, a pose at a time
 TICKS = FRAMES // 3                   # 16 moves a loop for each group that moves on its own frame of every three
 
 
-# ---- the dugong, 36 px long and so 2.8 m at 13 px to the metre, heading right. Everything is laid out by hand in its own small plan and looked at with 6 x 6 samples to a pixel
+# ---- the dugong, 41 px along its spine and so 2.9 m at 14 px to the metre, heading right. Everything is laid out by hand in its own small plan and looked at with 6 x 6 samples to a pixel
 
 SUB = 6
 
@@ -207,9 +207,9 @@ def curve(points, many=6):
 
 # head: down with the muzzle pressed into the grass, half lifted, and lifted: the circles from the shoulder to the muzzle, then the eye, the nostril and the crease of the mouth
 HEADS = {
-    0: (((28.6, 10.4, 5.5), (32.0, 12.2, 5.2), (34.6, 14.6, 4.8), (36.0, 17.0, 4.4), (36.6, 18.6, 4.0)), (37, 13), (40, 17), ((33, 19), (34, 19), (35, 20))),
-    1: (((28.8, 10.0, 5.5), (32.4, 11.0, 5.2), (35.4, 12.8, 4.8), (37.2, 15.0, 4.5), (38.0, 16.8, 4.2)), (38, 11), (42, 15), ((34, 18), (35, 18), (36, 19))),
-    2: (((29.0, 9.6, 5.5), (32.8, 9.9, 5.2), (36.2, 10.8, 4.8), (38.6, 12.6, 4.5), (39.6, 14.4, 4.2)), (39, 9), (43, 13), ((36, 17), (37, 17), (38, 18))),
+    0: (((27.0, 10.6, 6.2), (31.0, 11.8, 5.7), (34.2, 14.0, 4.8), (36.0, 16.8, 4.4), (36.6, 18.6, 4.0)), (37, 13), (40, 17), ((33, 19), (34, 19), (35, 20))),
+    1: (((27.0, 10.5, 6.2), (31.4, 11.0, 5.7), (35.0, 12.4, 4.8), (37.1, 15.0, 4.4), (38.0, 16.8, 4.1)), (38, 11), (42, 15), ((34, 18), (35, 18), (36, 19))),
+    2: (((27.0, 10.3, 6.2), (31.8, 10.5, 5.7), (35.8, 11.0, 4.8), (38.5, 12.9, 4.4), (39.6, 14.6, 4.1)), (39, 9), (43, 13), ((36, 17), (37, 17), (38, 18))),
 }
 # the broad flat muzzle, a little wider than the head
 MUZZLE = {0: ((32.4, 19.4), (41.0, 18.6), (41.8, 22.4), (32.2, 23.0)), 1: ((34.0, 18.2), (42.2, 16.4), (43.4, 20.2), (34.6, 21.8)), 2: ((36.2, 16.4), (43.8, 13.8), (45.0, 17.8), (37.4, 20.2))}
@@ -223,30 +223,32 @@ def dugong(head, tail):
     y, x = (np.mgrid[0:m * SUB, 0:n * SUB] + 0.5) / SUB
     t = TAILS[tail]
     front, eye, nose, mouth = HEADS[head]
-    body = chain(((5.6, 7.2 + t, 1.2), (9.0, 7.2 + 0.7 * t, 2.1), (13.0, 7.4 + 0.35 * t, 3.5), (18.0, 8.0, 4.9), (24.0, 9.2, 5.6)) + front)
+    body = chain(((5.4, 9.0 + t, 1.3), (8.6, 9.0 + 0.6 * t, 2.1), (12.4, 9.2 + 0.25 * t, 3.6), (17.0, 9.8, 5.0), (22.0, 10.3, 5.9)) + front)
     tone, deep = np.full(x.shape, -1.0), np.full(x.shape, -9.0)
-    for cx, cy, r in body:
+    along = np.gradient(body[:, :2], axis=0)
+    for (cx, cy, r), (ax, ay) in zip(body, along / np.hypot(*along.T)[:, None]):
         dx, dy = (x - cx) / r, (y - cy) / r
         d = dx * dx + dy * dy
         z = np.sqrt(np.clip(1 - d, 0, 1)) * r
         on = (d < 1) & (z > deep)
-        lit = 5.1 - 3.0 * dy + 0.5 * np.sqrt(np.clip(1 - d, 0, 1)) - 0.5 * dx
-        tone[on], deep[on] = lit[on], z[on]
-    # the muzzle's broad flat front
+        across = 0.75 * (dy * ax - dx * ay) + 0.25 * dy          # -1 along the back, 1 along the belly, bending with the spine
+        tone[on], deep[on] = across[on], z[on]
     out = {}
 
-    def lay(on, value):
+    def lay(on, value, bands=None):
         share = on.reshape(m, SUB, n, SUB).mean((1, 3))
         v = np.where(on, value, 0).reshape(m, SUB, n, SUB).mean((1, 3)) / np.maximum(share, 1e-9)
         for j, i in zip(*np.nonzero(share >= 0.5)):
-            out[int(i), int(j)] = float(np.round(v[j, i]))
+            out[int(i), int(j)] = float(np.round(v[j, i])) if bands is None else next(step for end, step in bands if v[j, i] < end)
     # the far fluke, then the body, then the near fluke, which comes toward us, the broad flat muzzle and the near flipper
-    fy = 7.2 + t * 1.25
+    fy = 9.0 + t * 1.25
     lay(inside(curve(((8.6, fy - 1.0), (6.4, fy - 2.2), (3.6, fy - 4.6), (0.8, fy - 5.8), (0.4, fy - 4.2), (2.2, fy - 1.8), (3.8, fy + 0.2))), x, y), 4.0 + 0.25 * (fy - y))
-    lay(tone > -1, tone)
+    lay(deep > -9, tone, ((-0.52, 7.5), (0.02, 6.0), (0.5, 4.5), (9, 3.0)))
     lay(inside(MUZZLE[head], x, y), 6.0 - 0.45 * (y - MUZZLE[head][0][1]))
-    lay(inside(curve(((9.0, fy - 1.2), (6.4, fy - 1.0), (4.0, fy - 0.4), (1.8, fy + 1.6), (0.0, fy + 5.0), (1.6, fy + 5.6), (4.8, fy + 4.4), (7.6, fy + 2.0), (9.4, fy + 0.8))), x, y), 7.4 - 0.45 * (y - fy + 1))
-    lay(inside(curve(((28.6, 12.8), (26.2, 12.2), (23.4, 14.0), (20.0, 16.4), (17.8, 18.8), (18.6, 20.4), (21.6, 20.2), (25.0, 18.6), (28.0, 16.2))), x, y), 3.2 + 1.2 * ((16.2 - 0.62 * (x - 18) + 2.2 - y) > 0))
+    lay(inside(curve(((7.4, fy - 1.0), (6.0, fy - 1.0), (4.0, fy - 0.4), (1.8, fy + 1.6), (0.0, fy + 5.0), (1.6, fy + 5.6), (4.8, fy + 4.4), (7.0, fy + 1.9), (8.0, fy + 0.7))), x, y), 7.4 - 0.45 * (y - fy + 1))
+    paddle = curve(((28.8, 12.6), (26.0, 13.0), (23.2, 15.4), (20.8, 18.0), (19.8, 20.4), (20.8, 22.0), (23.2, 21.8), (26.2, 19.6), (29.0, 16.0)))
+    lay(inside(paddle, x, y), 4.0)
+    lay(inside(paddle, x, y) & ~inside([(a + 1.1, b + 1.1) for a, b in paddle], x, y) & (x + y < 42), 6.5)
     out[eye] = 0.0
     out[nose] = 2.0
     for q in mouth:
@@ -307,7 +309,7 @@ def path_mask(path):
     q = chain(path, 160)
     on = np.zeros((N, N), bool)
     for x, y, r in q:
-        on |= ((XX - x) / (r * 1.5)) ** 2 + ((YY - y) / r) ** 2 < 1
+        on |= ((XX - x) / (r * 1.5)) ** 2 + ((YY - y) / r) ** 2 < 0.65 + 0.7 * vn(XX, YY, 1.7, 31)
     return on
 
 
@@ -348,12 +350,17 @@ def meadow(P, seed=2):
             h1, h2, h3 = (_hash(float(n), float(i), seed + j) for j in (1, 2, 3))
             broad = (2.2 + 0.15 * near) * (0.7 + 0.8 * h1)
             tall = (1.0 + 0.29 * near) * (0.75 + 0.65 * float(vn(x, y * 2.0, 5.0 + 0.25 * near, seed)) * (0.7 + 0.6 * h2))
-            r, c = int(round(y)), int(min(N - 1, max(0, x)))
-            col = bare[:min(r, N - 1) + 1, c]
-            if col.any():
-                tall = min(tall, r - int(np.nonzero(col)[0][-1]) + 0.6 * h3)
-            if tall >= 1:
-                out.append((clump(x, r, tall, broad, 2.9 + 2.9 * float(vn(x, y * 2.2, 7.0 + 0.35 * near, seed + 5)), float(seed * 100 + i * 31 + n), crisp=min(1.0, 0.25 + 0.022 * near)), near < P['haze'], 0.05 * x + 0.10 * y))
+            r = int(round(y))
+            made = []
+            for bx, by, t, lean, tone in clump(x, r, tall, broad, 2.9 + 2.9 * float(vn(x, y * 2.2, 7.0 + 0.35 * near, seed + 5)), float(seed * 100 + i * 31 + n), crisp=min(1.0, 0.25 + 0.022 * near)):
+                a, b = sorted((bx, bx + lean))
+                over = bare[:min(by, N - 1) + 1, int(np.clip(a - 1, 0, N - 1)):int(np.clip(b + 2, 1, N))]
+                if over.any():          # it may overlap the trail's near edge by a tip
+                    t = min(t, by - int(np.nonzero(over.any(1))[0][-1]) + 1.6 * _hash(bx, float(by), seed))
+                if t >= 1:
+                    made.append((bx, by, t, lean, tone))
+            if made:
+                out.append((made, near < P['haze'], 0.05 * x + 0.10 * y))
             x += broad * (0.80 + 0.5 * h3)
             n += 1
         y += 0.8 + 0.12 * near
@@ -361,10 +368,14 @@ def meadow(P, seed=2):
     return out
 
 
-TRAIL = ((39, 23, 1.6), (35, 27, 1.9), (27, 30, 2.2), (16, 30.5, 2.2), (7, 28, 1.9), (4, 23.5, 1.6), (9, 20, 1.3), (13, 17.2, 1.0), (8, 14.8, 0.8), (-2, 13.5, 0.7))          # rows below the meadow's far edge
-# the near plants at the bottom corners, 2 px ribbons: (column, height, how far the tip leans, tone)
-NEAR = (((0, 15, -2, 3.0), (2, 19, 1, 3.0), (6, 12, 3, 3.2), (0, 21, 0, 6.4), (3, 25, 2, 7.0), (6, 16, 3, 5.4), (9, 10, 4, 6.6), (2, 13, -3, 5.6)),
-        ((22, 6, -3, 3.2), (26, 9, 1, 3.0), (23, 8, -2, 5.8), (27, 10, 2, 6.6), (25, 12, 0, 6.8)),
+# the grazed path, from the sand cloud back toward us and out at the left: (column, row below the meadow's far edge, half its depth); the face has fewer rows, so there it leaves sooner
+TRAIL = {True: ((39, 23.5, 1.8), (32, 26, 2.1), (24, 26.8, 2.4), (15, 28.5, 2.8), (10.5, 32, 3.1), (13, 36, 3.5), (8, 40, 4.0), (-6, 42, 4.3)),
+         False: ((39, 23.5, 1.8), (32, 26.2, 2.0), (24, 26.6, 2.4), (17, 27.8, 2.9), (12, 30.2, 3.3), (4, 31.6, 3.8), (-8, 32, 4.2))}
+# tufts left standing in it: (column, row below the far edge, height)
+TUFTS = {True: ((25, 27, 2.6), (12, 32, 4), (9, 41, 5)), False: ((25, 27, 2.6), (5, 34, 3.0))}
+# the near plants along the bottom edge, 2 px ribbons: (column, height, how far the tip leans, tone)
+NEAR = (((31, 12, -3, 3.0), (34, 15, 1, 3.0), (30, 16, -2, 6.4), (33, 20, 1, 7.0), (36, 13, 3, 5.4), (38, 8, 4, 6.4)),
+        ((20, 7, -3, 3.2), (24, 11, 1, 3.0), (21, 10, -2, 5.8), (25, 13, 2, 6.6), (23, 14, 0, 6.8)),
         ((47, 9, -4, 3.2), (52, 15, 1, 3.0), (49, 14, -3, 6.4), (54, 19, -1, 7.0), (56, 11, 1, 5.4)))
 
 
@@ -372,13 +383,13 @@ NEAR = (((0, 15, -2, 3.0), (2, 19, 1, 3.0), (6, 12, 3, 3.2), (0, 21, 0, 6.4), (3
 FISH = (((45, 5), (51, 15), 2, 1), ((50, 12), (42, 25), 1, 1), ((46, 18), (51, 28), 1, 1), ((50, 24), (31, 28), 1, 1), ((42, 28), (40, 32), 1, 1))          # found by a search in which no two come within a pixel of each other, or of the dugong, in any frame
 
 
-def plan(edge, dugong, horse, water, bubbles, short):
-    return dict(short=short, edge=edge, haze=6, depth=5, water=water, trail=tuple((x, edge + y, r) for x, y, r in TRAIL), dugong=dugong, horse=horse, bubbles=bubbles)
+def plan(art, edge, dugong, horse, water, bubbles, short):
+    return dict(short=short, edge=edge, haze=6, depth=5, water=water, trail=tuple((x, edge + y, r) for x, y, r in TRAIL[art]), dugong=dugong, horse=horse, bubbles=bubbles)
 
 
 PLAN = {
-    True: plan(18, (2, 17), (53, 9), [(0, 5.5), (6, 4.25), (12, 3.5), (18, 4.5)], 7, (0.85, 0.85, 1.0)),
-    False: plan(27, (2, 26), (55, 12), [(0, 5.5), (6, 4.25), (14, 3.5), (20, 3.75), (27, 4.75)], 29, (0.5, 0.7, 0.8)),
+    True: plan(True, 18, (2, 17), (53, 9), [(0, 5.5), (6, 4.25), (12, 3.5), (18, 4.5)], 7, (0.8, 0.8, 1.0)),
+    False: plan(False, 27, (2, 26), (55, 12), [(0, 5.5), (6, 4.25), (14, 3.5), (20, 3.75), (27, 4.75)], 29, (0.35, 0.35, 0.8)),
 }
 # the story, move by move (16 a loop): the head's pose, the tail's, and how much sand hangs at the muzzle
 HEAD = (0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0, 0)
@@ -443,16 +454,30 @@ def still(art):
         T = Tones()
         T.put(YY < N, 'uw_shallow', np.interp(YY, [r for r, _ in P['water']], [v for _, v in P['water']]) + 0.5 * (vn(XX, YY * 2.2, 13.0, 4) - 0.5))
         surface(T, P['depth'], 0)
-        ground = YY >= P['edge'] + np.floor(1.9 * vn(XX, 0 * YY, 7.0, 21))
+        ground = YY >= P['edge']
         T.put(ground, 'uw_seagrass', 2.7 + 2.6 * vn(XX + 0.2 * YY, YY * 0.45, 1.6, 12))
-        T.put(ground & (YY < P['edge'] + P['haze']), 'uw_seagrass_far', np.where(YY < P['edge'] + 2, 4.0, 5.0))
+        T.put(ground & (YY < P['edge'] + P['haze']), 'uw_seagrass_far', np.where(YY < P['edge'] + 2, 4.0, 5.0))          # its far edge keeps to one row
         trail = path_mask(P['trail'])
         T.put(trail & ground, 'uw_sand', 6.25)
         T.put(trail & ground & ~np.roll(trail, 1, 0), 'uw_sand', 4.5)          # the furrow's far lip, in shade
         plants = meadow(P)
         blades(T, [q for q in plants if q[1]], 0)
+        stubble(T, trail, art)
         _STILL[art] = T, [q for q in plants if not q[1]]
     return _STILL[art]
+
+
+def stubble(T, trail, art):
+    """What the grazing left: cropped stems two pixels high, thinly strewn over the sand on a jittered lattice, and a few whole tufts."""
+    edge = PLAN[art]['edge']
+    for j in range(N // 3):
+        for i in range(N // 5):
+            x, y = 5 * i + 2 * (j % 2) + int(2.9 * _hash(float(i), float(j), 17)), 3 * j + int(1.9 * _hash(float(i), float(j), 18))
+            if 0 < y < N and x < N - 1 and trail[y - 1:y + 2, max(0, x - 1):x + 2].all() and _hash(float(i), float(j), 19) < 0.6:
+                T.dot(x, y, 'uw_seagrass', 5.5)
+                T.dot(x, y - 1, 'uw_seagrass', 7.0)
+    for i, (x, y, tall) in enumerate(TUFTS[art]):
+        blades(T, [(clump(x, edge + y, tall, 3.0, 6.0, 40.0 + i, crisp=0.6), False, 0.0)], 0)
 
 
 def copy(T):
@@ -489,7 +514,7 @@ def scene(art, k=0):
         T.sprite(TREVALLY['ab'[t % 2]], *fish_at(home, away, t - late, P['edge']), GOLD)
     lay_horse(T, *P['horse'], p)
     im = np.zeros((N, N, 3))
-    T.lay(im, bent_light(p, P['edge'] + 2, strong=1.5), only=('uw_sand', 'uw_seagrass_dugong'))
+    T.lay(im, bent_light(p, P['edge'] + 2, strong=1.5), only=('uw_sand',))
     sand_cloud(im, x + 37, foot, SAND[tick(k, 2) % TICKS], p)
     breath(im, x + 45, y + 11, P['bubbles'], p)
     return im
