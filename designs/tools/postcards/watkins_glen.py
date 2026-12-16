@@ -1,7 +1,7 @@
 """watkins-glen: the stone path behind the waterfall in Watkins Glen. New York series.
 
 The picture. We stand low in the gorge and look up it. Two walls of thin dark layers, worn by the water into smooth shelves and hollows, close in on both sides of a winding slot of pale green leaf light.
-From a ledge on the left a ribbon of water falls clear in front of a deep hollow. The path, warm pale stone with a low parapet, comes in on the left, passes behind the ribbon, climbs a flight of steps
+On the left a stream slides in over a shelf to a notch, bends over the lip, strikes a small ledge and opens into a loose veil in front of a deep hollow. The path, warm pale stone with a low parapet, comes in on the left, passes behind the ribbon, climbs a flight of steps
 and turns out of sight in the light. On the right the stream steps down through round green pools. Ferns and moss hang from the ledges, new leaves catch the sun at the top, one soft shaft falls on the
 steps.
 
@@ -13,7 +13,7 @@ How the loop closes: the water slides 2 px a pose in a run of 16; a walker's lap
 The face. The slot is widened into the clock's ground, plain leaf light in quarter steps, and the ledge, the ribbon and the path are laid out again below it. Nothing at x 10-54 above row 28 changes.
 
 Helpers: plates and wall (layered, water-worn rock from hand-laid lines), pool (round pools in rings of rock), fern, moss, leaves, lay_path (path, steps and parapet from one line), stream and threads
-(falling water), walkers (three sizes along the path), ring and drops.
+(falling water), ribbon (source, lip, ledge, veil with gaps, foot), walkers (three sizes along the path), ring and drops.
 """
 import math
 import os
@@ -318,7 +318,10 @@ PLAN = {
         scoops=[(12, 7, 14, 3, 0.8)],
         base=dict(top=[(0, 50), (12, 46), (26, 43), (36, 38), (42, 33), (50, 34), (64, 40)], lines=[[(0, 56), (12, 52), (24, 48), (42, 40), (64, 44)]], body=[4.4, 3.0]),
         path=[(-3, 49, 5), (4, 46.6, 4), (11, 43, 3.4), (17, 41, 3), (27, 40, 3), (37, 31.8, 2), (44, 27.6, 1.4)], stairs=(27, 38),
-        fall=[(9, 18.4, 20.6), (14, 17.6, 20.8), (22, 17.4, 21.2), (34, 16.8, 21.4), (51, 16.4, 22.4)], pools=[(46, 38.6, 4.6, 1.5, 3, 6, 1), (40, 47, 8, 1.9, 3, 6, 1), (21, 52, 10, 2.4, 2, 5, 1), (45, 59.4, 15, 3.6, 1.4, 4.4, 2)],
+        fall=dict(source=[(5, 7, 10), (6, 8, 13), (7, 10, 16), (8, 13, 18), (9, 16, 20), (10, 17, 21)], leap=[(11, 18, 21), (12, 18, 20), (16, 18, 21), (20, 17, 21), (22, 18, 23)],
+                  ledge=[(22, 12, 20, 6.4), (23, 11, 21, 4.0), (24, 14, 20, 2.4)],
+                  veil=[(23, 19, 24), (25, 20, 24), (28, 20, 25), (31, 19, 25), (35, 19, 26), (39, 18, 26), (41, 18, 25), (44, 19, 25), (46, 18, 26), (48, 18, 27), (50, 17, 26), (51, 16, 26)],
+                  gaps=[(22, 26, 32), (24, 30, 38), (20, 35, 37), (25, 47, 49)], foot=(21.4, 51.6)), pools=[(46, 38.6, 4.6, 1.5, 3, 6, 1), (40, 47, 8, 1.9, 3, 6, 1), (21, 52, 10, 2.4, 2, 5, 1), (45, 59.4, 15, 3.6, 1.4, 4.4, 2)],
         spills=[[(33, 47, 49), (37, 46.4, 49)], [(40, 43, 45), (42, 42.4, 45), (45, 42, 45)], [(49, 36, 38.4), (51, 35, 38.4), (55, 34.4, 38.4)]],
         ferns=[(5, 16, [(-6, 5, 1.6, 3.6), (3, 6, 0.6, 4), (10, 4, 2.6, 5.2)]), (24, 14, [(3, 7, 0.6, 4), (8, 3, 1.6, 5.2)]), (64, 19, [(-9, 9, 1.6, 3.8), (-16, 5, 3, 5.6)]),
                (1, 64, [(15, -2, 4, 4), (12, -8, 4, 5), (3, -13, 1, 4.6), (7, -11, 3, 6)])],
@@ -342,7 +345,10 @@ PLAN = {
         scoops=[],
         base=dict(top=[(0, 54), (12, 51), (26, 49), (36, 44), (42, 39), (50, 40), (64, 46)], lines=[[(0, 60), (12, 57), (24, 53), (42, 46), (64, 50)]], body=[4.4, 3.0]),
         path=[(-3, 53, 4), (4, 51, 3.6), (11, 48.4, 3), (17, 47, 3), (26, 46, 2.6), (36, 38.4, 2), (43, 34.6, 1.4)], stairs=(26, 37),
-        calm=28, fall=[(27, 17.4, 19.6), (32, 16.6, 19.8), (38, 16.4, 20.2), (46, 15.8, 20.4), (56, 15.4, 21.4)], pools=[(46, 43.6, 4.4, 1.4, 3, 6, 1), (40, 51, 7.6, 1.8, 3, 6, 1), (20, 57, 10, 2.2, 2, 5, 1), (46, 61.4, 14, 2.8, 1.4, 4.4, 2)],
+        calm=28, fall=dict(source=[(23, 3, 8), (24, 5, 11), (25, 8, 15), (26, 12, 18), (27, 16, 20)], leap=[(28, 17, 20), (29, 17, 19), (32, 17, 20), (35, 16, 20), (36, 17, 22)],
+                  ledge=[(36, 11, 19, 6.4), (37, 10, 20, 4.0), (38, 13, 19, 2.4)],
+                  veil=[(37, 18, 23), (39, 19, 23), (42, 19, 24), (45, 18, 24), (47, 18, 25), (49, 17, 24), (52, 18, 25), (54, 17, 25), (56, 16, 24)],
+                  gaps=[(21, 39, 42), (23, 43, 49), (19, 46, 48)], foot=(20.4, 56.6)), pools=[(46, 43.6, 4.4, 1.4, 3, 6, 1), (40, 51, 7.6, 1.8, 3, 6, 1), (20, 57, 10, 2.2, 2, 5, 1), (46, 61.4, 14, 2.8, 1.4, 4.4, 2)],
         spills=[[(39, 47, 49), (42, 46.4, 49)], [(44, 43, 45), (46, 42.4, 45), (49, 42, 45)], [(53, 36, 38.4), (55, 35, 38.4), (58, 34.4, 38.4)]],
         ferns=[(4, 30, [(-6, 5, 1.6, 3.6), (3, 6, 0.6, 4), (10, 4, 2.4, 5.2)]), (23, 29, [(3, 6, 0.6, 4), (8, 3, 1.4, 5.2)]), (64, 37, [(-8, 8, 1.4, 3.8), (-14, 4, 2.8, 5.6)]),
                (0, 65, [(13, -2, 3, 4), (9, -7, 3, 5), (3, -9, 1, 6)])],
@@ -427,25 +433,68 @@ def threads(T, on, x0, p, seed, light, ramp='ny_foam'):
     T.put(on, ramp, whole(np.clip(light + 4.0 * (_hash(lane, 1, seed) - 0.5) + 0.9 * wave, 1, 9.6), 2))
 
 
-def stream(T, edges, p, seed, light, foam):
-    """One fall between hand-laid edges, rows of (row, first column, last column); foam: puffs where it lands, each (x and row from the foot's middle, half width, half height, tone)."""
+def stream(T, edges, p, seed, light):
+    """A small spill between hand-laid edges, rows of (row, first column, last column), and the pale water where it lands."""
     rows, lo, hi = zip(*edges)
-    a, b = rows[0], rows[-1]
-    on = (YY >= a) & (YY <= b) & (XX >= np.round(np.interp(YY, rows, lo))) & (XX <= np.round(np.interp(YY, rows, hi)))
+    on = (YY >= rows[0]) & (YY <= rows[-1]) & (XX >= np.round(np.interp(YY, rows, lo))) & (XX <= np.round(np.interp(YY, rows, hi)))
     threads(T, on, math.floor(min(lo)), p, seed, light)
-    c, p = (lo[-1] + hi[-1]) / 2, np.max(p)
-    for i, (dx, dy, rx, ry, tone) in enumerate(foam):
-        breathe = 0.5 * math.sin(2 * math.pi * p / BEATS + 2 * i + seed)
-        T.put(np.hypot((XX - c - dx) / rx, (YY - b - dy) / ry) <= 1, 'ny_watkins_pool' if tone < 4 else 'ny_foam', whole(tone + (3.6 if tone < 4 else 0) + breathe, 2))
+    c, wide = (lo[-1] + hi[-1]) / 2, hi[-1] - lo[-1]
+    breathe = 0.5 * math.sin(2 * math.pi * p / BEATS + seed)
+    T.put(np.hypot((XX - c + 0.35 * wide + 0.5) / (0.8 * wide), (YY - rows[-1] - 1) / 0.5) <= 1, 'ny_watkins_pool', whole(7.0 + breathe, 2))
+
+
+def held(edges):
+    """The mask between hand-laid edges, each (row, first, last column) holding until the next one, so that the two sides never step together more than they are drawn to."""
+    on = np.zeros((N, N), bool)
+    for (y, a, b), y1 in zip(edges, [e[0] for e in edges[1:]] + [edges[-1][0] + 1]):
+        on[y:y1, a:b + 1] = True
     return on
 
 
+def ribbon(T, F, p, calm):
+    """The fall. A stream slides in over the shelf to a notch, bends over the lip, drops in a narrow tongue, strikes a small ledge and is thrown sideways, and opens into a loose veil with gaps in it; where it
+    lands, a low ragged spread of foam and one ring. Returns the mask of the falling water."""
+    q = np.where(YY < calm, 0, p)
+    breathe = math.sin(2 * math.pi * p / BEATS)
+    src, leap, veil = held(F['source']), held(F['leap']), held(F['veil'])
+    for dy, tone in ((1, 1.2), (-1, 6.6)):                 # the bed it has cut: dark under it, a wet mossy bank above
+        side = np.roll(src, dy, 0) & ~src & ~leap
+        T.put(side, 'ny_watkins_rock' if dy > 0 else 'ny_fern', tone - 0.8 * (dy < 0) * (XX % 3 == 0))
+    first = F['source'][0][1]
+    T.put(src, 'ny_foam', whole(np.clip(4.0 + 0.24 * (XX - first) + 0.9 * np.cos(2 * math.pi * (XX - 2 * q) / 16), 1, 8), 2))
+    for y, a, b, tone in F['ledge']:
+        T.put((YY == y) & (XX >= a) & (XX <= b), 'ny_watkins_rock', tone)
+    y, a, _, _ = F['ledge'][0]
+    T.put((YY == y) & (XX >= a + 1) & (XX <= a + 2), 'ny_fern', 5.5)
+    lip = F['leap'][0][0]
+    lane = XX - F['leap'][0][1]
+    wave = np.cos(2 * math.pi * ((YY - 2 * q + np.floor(_hash(lane, 0, 4) * 16)) % 16) / 16)
+    s = 7.6 + np.array([-1.6, 0.8, 0.2, -1.2, -2.0, -2.4, -2.0])[np.clip(lane + 1, 0, 6).astype(int)] + 0.8 * wave + 0.9 * (YY <= lip + 1)
+    T.put(leap, 'ny_foam', whole(np.clip(s, 2, 9.6), 2))
+    for x, y0, y1 in F['gaps']:                            # the dark shows through, each gap a pixel wide and of its own length
+        veil &= ~((XX == x) & (YY >= y0) & (YY <= y1))
+    row0 = F['veil'][0][0]
+    lane = np.clip(XX - min(e[1] for e in F['veil']), 0, 11).astype(int)      # upright threads of unlike tones, the edges thinner and bluer, calmer toward the foot
+    wave = np.cos(2 * math.pi * ((YY - 2 * p + np.floor(_hash(lane, 3, 6) * 16)) % 16) / 16)
+    tone = np.array([4.8, 5.6, 6.8, 8.4, 8.0, 6.0, 7.2, 6.4, 5.0, 4.6, 4.4, 4.2])[lane]
+    low = ease((YY - row0 - 12) / 14)
+    s = tone + low * 0.45 * (6.6 - tone) + 0.9 * wave
+    T.put(veil, 'ny_foam', whole(np.clip(s, 2, 9.4), 2))
+    cx, cy = F['foot']
+    r = np.hypot((XX - cx - 0.8) / 7.4, (YY - cy - 0.6) / 1.9) + 0.75 * (vn(XX / 1.7, YY, 1.5, 31) - 0.5)
+    T.put((r < 1) & (YY > cy - 0.5), 'ny_watkins_pool', whole(8.0 - 2.0 * np.clip(r, 0, 1) + 0.4 * breathe, 2))
+    for i, (dx, dy, rx, ry, tone) in enumerate(((-3.6, -0.2, 2.0, 1.0, 5.2), (4.6, 0.2, 2.6, 0.9, 5.0), (2.4, -1.2, 1.7, 1.3, 6.2), (-1.0, 0.0, 2.2, 1.1, 7.4))):     # low mist, each puff its own size
+        T.put(np.hypot((XX - cx - dx) / rx, (YY - cy - dy) / ry) <= 1, 'ny_foam', whole(tone + 0.5 * math.sin(2 * math.pi * p / BEATS + 2 * i), 2))
+    for a, b, dy, tone in ((-8, -3, 2, 6.4), (-2, 5, 3, 7.0), (6, 9, 2, 6.0)):              # one ring, its near side only
+        T.put((YY == math.floor(cy) + dy) & (XX >= round(cx) + a) & (XX <= round(cx) + b), 'ny_watkins_pool', whole(tone + 0.5 * breathe, 2))
+    return leap | veil
+
+
 def water(T, P, p):
-    """The stream stepping down from pool to pool, then the ribbon in front of the path. Returns the ribbon's mask."""
+    """The stream stepping down from pool to pool, then the fall in front of the path. Returns the fall's mask."""
     for i, edges in enumerate(P['spills']):
-        wide = edges[-1][2] - edges[-1][1]
-        stream(T, edges, p, 20 + i, 6.4, ((-0.35 * wide - 0.5, 1.0, 0.8 * wide, 0.5, 3.4),))
-    return stream(T, P['fall'], np.where(YY < P.get('calm', 0), 0, p), 4, 7.4, ((-3.4, 1.0, 1.8, 0.6, 3.4), (4.8, 1.2, 3.0, 0.7, 2.8), (2.6, 0.0, 1.6, 1.3, 6.6), (-0.6, 0.6, 2.0, 1.0, 7.6)))
+        stream(T, edges, p, 20 + i, 6.4)
+    return ribbon(T, P['fall'], p, P.get('calm', 0))
 
 
 def place(P, q):
@@ -493,7 +542,7 @@ def frame_at(p, art):
     M = Tones()
     walkers(M, P, p)
     over(T, M)
-    ribbon = water(T, P, p)
+    front = water(T, P, p)
     drops(T, P, p)
     im = np.zeros((N, N, 3))
     (x0, y0), (x1, y1), half, up, top = P['shaft']
@@ -503,7 +552,7 @@ def frame_at(p, art):
     T.lay(im, lift=lift, only=('ny_watkins_rock', 'ny_watkins_path', 'ny_fern'))
     dim = np.zeros((N, N, 3))                              # whoever is behind the ribbon shows dimly through it
     M.lay(dim)
-    hid = ribbon & (M.step >= 0)
+    hid = front & (M.step >= 0)
     im[hid] = 0.58 * im[hid] + 0.42 * dim[hid]
     return im
 
