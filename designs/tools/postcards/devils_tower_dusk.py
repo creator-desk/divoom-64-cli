@@ -1,7 +1,7 @@
 """devils-tower-dusk: the fluted column of Devils Tower at dusk, part of the Wyoming series on a 64x64 LED panel.
 
 The picture. One huge flat-topped column of long stone ribs stands on a skirt of broken rock among dark ponderosa pines. The last light, low on the left, gives its left ribs a rose and copper edge; the right side falls into
-blue-violet shade. Below run a low red river bluff with level beds, a reach of the river holding the evening sky, and a pale green prairie dog town with small earth mounds. The sky goes from deep blue through violet to an
+blue-violet shade. Below run a low red river bluff with level beds, a reach of the river holding the evening sky, and a prairie dog town of short warm green grass with small earth mounds, a worn trail and silver sagebrush. The sky goes from deep blue through violet to an
 ember rose at the horizon, with a few first stars far apart. It is a quiet landscape: nobody is on or near the rock.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The last light slides up the ribs toward the top and softly comes back down; meanwhile three more stars come out one after another and fade again, a
@@ -9,7 +9,7 @@ prairie dog stands up and calls, the others look, and one slips into its burrow 
 
 The face. The tower stands in the right side column with its whole flat top in view, its flare spreading below the date. Nothing at x 10-54 above row 28 changes. There the column keeps the sun at all times, and the light climbs only from the skirt of broken rock to the foot of the ribs. The text is the series' dusk pair, light on dark.
 
-Helpers new here: Tower (ribs placed by their share of the width, so that one drawing serves both versions and the ribs flare with the outline), bluff, ponderosa, mound, dog."""
+Helpers new here: Tower (ribs placed by their share of the width, so that one drawing serves both versions and the ribs flare with the outline), bluff, ponderosa, town (short dusk grass in upright tufts), dog."""
 import math
 import os
 import sys
@@ -29,7 +29,7 @@ META = {"title": "Devils Tower", "category": "nature",
 TEXT_DARK = ('#FFF6E0', '#FFC68C')
 SAFE_NIGHT = 5.3                      # the highest step of wy_night that is safe behind TEXT_DARK
 
-# Ramps of 11 steps, shadow (0) to full light (10). The first five are the series' own, from teton_meadow.py.
+# Ramps of 11 steps, shadow (0) to full light (10). Those not named wy_tower_* are the series' own, from teton_meadow.py.
 pk.register_ramps({
     # dusk and night sky: ink blue (0-2), night blue (3-4), blue (5-6), violet (7-8), ember rose (9-10)
     'wy_night': pk.make_ramp(['#08123A', '#12245E', '#244086', '#4C5CAC', '#9478BC', '#F29C94']),
@@ -43,8 +43,10 @@ pk.register_ramps({
     'wy_coat': pk.make_ramp(['#1E143A', '#4C2844', '#8A4840', '#C27C4A', '#EAB47C', '#FFECCC']),
     # the tower's stone at dusk: ink violet (0-1), blue violet (2-3), mauve (4-5), copper rose (6-7), apricot (8), last gold (9-10)
     'wy_tower_stone': pk.make_ramp(['#141848', '#34346E', '#6A5490', '#BC627C', '#F08C66', '#FFD09A']),
-    # short prairie grass at dusk: blue shade (0-2), blue green (3-4), pale green (5-7), straw light (8-10)
-    'wy_tower_grass': pk.make_ramp(['#1A3462', '#265C74', '#468A80', '#7CB48A', '#B8DAA0', '#F4F2C0']),
+    # short prairie grass at dusk: green shade (0-2), warm leaf green (3-4), yellow green (5-6), gold green of the last light (7-8), straw (9-10)
+    'wy_tower_grass': pk.make_ramp(['#1C2E40', '#30533A', '#4A7840', '#7A9E44', '#B8BE58', '#F0DE8C']),
+    # sagebrush and silver leaves: blue shade (0-2), blue green (3-4), silver green (5-7), pale silver (8), sunlit (9-10)
+    'wy_sage': pk.make_ramp(['#24406E', '#3E6A88', '#6494A0', '#96BEB4', '#CADECA', '#FFF6DC']),
     # bare earth of the mounds at dusk: plum (0-2), rose brown (3-5), pale rose sand (6-8), cream (9-10)
     'wy_tower_earth': pk.make_ramp(['#3E2C62', '#785078', '#B48088', '#E2B49C', '#F8DCB8', '#FFF4DC']),
     # a first star coming out of the dusk: the sky's blue (0-2), lilac (4-6), cream (8-10)
@@ -328,12 +330,69 @@ def river(T, top, foot):
     T.put((YY >= top) & (YY <= foot), 'wy_water_evening', whole(6.4 - 2.2 * u + 1.2 * (vn(XX / 5.0, YY * 1.7, 1.0, 4) - 0.5), 2))
 
 
-def town(T, line, seed=8):
-    """The short grass of the prairie dog town, its far edge along line, paler where it has been cropped and darker toward us."""
-    top = np.round(np.interp(XX, *zip(*line)))
-    d = (YY - top) / np.maximum(4, N - top)
-    n = vn(XX * 0.32 + 0.25 * YY, YY, 2.4, seed)
-    T.put(YY >= top, 'wy_tower_grass', whole(5.0 - 1.7 * d + 1.6 * (n - 0.5) + 0.8 * (YY == top), 1))
+# tufts of short prairie grass by hand, small to large: h tips in the last light, l blades, m their shaded side, d the dark foot
+TUFTS = [['l.', 'dm'], ['.l', 'lm'], ['l..', 'lm.', '.dm'], ['..l', 'lm.', 'dmd'], ['.h..', '.l.l', 'lmm.', '.dmd'], ['h...', '.l.h', '.lml', 'dmd.'], ['..h..', 'l.l..', '.lm.l', '.mlm.', '..dmd'], ['.h...', '.l..h', 'm.lm.', '.lmm.', '.ddm.']]
+SAGE = {'near': ['..qr...', '.qpq.q.', 'rpopqqo', '.qooooo', '..nono.'], 'mid': ['.qr..', 'rpoqo', '.nnon'], 'far': ['.qq.', 'qnom']}
+
+
+def town(T, bank, plain, trail, sage, seed=8):
+    """The short grass of the prairie dog town, all of it still. bank: the river's near edge as (column, row) points, kept ragged and dark with blades against the water; plain: (column, row, half width, half height) soft places with
+    few tufts, for the animals; trail: a worn path as (column, row) points, far end first; sage: (kind, column, foot) silver bushes."""
+    top = np.round(np.interp(XX, *zip(*bank)) + 1.6 * (_hash(np.floor(XX / 1.7), 0 * XX, seed) - 0.5))
+    d = np.clip((YY - top) / 11.0, 0, 1)
+    # the ground: a grain of short upright strokes, broken every few rows, over broad uneven patches
+    grain = _hash(XX, np.floor((YY + 5 * _hash(XX, 0 * XX, seed + 1)) / (1.6 + 1.6 * d)), seed + 2) - 0.5
+    patch = vn(XX + 0.7 * YY, YY * 1.3 - 0.4 * XX, 6.5, seed + 3) - 0.5
+    quiet = np.zeros((N, N))
+    for x, y, a, c in plain:
+        quiet = np.maximum(quiet, np.exp(-(((XX - x) / a) ** 2 + ((YY - y) / c) ** 2) ** 2))
+    T.put(YY >= top, 'wy_tower_grass', whole(4.3 - 0.7 * d + 1.6 * patch + 0.8 * grain * (1 - 0.6 * quiet) - 0.7 * quiet, 2))
+    edge = (YY >= top) & (YY <= top + (_hash(XX, 0 * XX, seed + 4) > 0.45))
+    T.put(edge, 'wy_tower_grass', 1.6)
+    for x in range(N):                                                           # blades standing up against the water
+        a, y = float(_hash(float(x), 1.0, seed + 5)), int(top[0, x])
+        if a > 0.66:
+            for q in range(1 + (a > 0.88)):
+                T.dot(x, y - 1 - q, 'wy_tower_grass', 2.0 + q)
+    for (x0, y0), (x1, y1) in zip(trail, trail[1:]):                              # the trail, wider toward us, grass breaking in from its edges
+        for q in range(2 * abs(x1 - x0) + 1):
+            u = q / (2 * abs(x1 - x0))
+            x, y = int(round(x0 + (x1 - x0) * u)), int(round(y0 + (y1 - y0) * u))
+            T.dot(x, y, 'wy_tower_earth', 4.0 + 0.8 * (_hash(float(x), float(y), seed + 6) > 0.6))
+            if _hash(float(x // 2), float(y), seed + 7) > 0.35 and y0 > trail[0][1]:
+                T.dot(x, y + 1, 'wy_tower_earth', 3.0)
+    y, row = float(top.min()) + 2.5, 0
+    while y < N + 3:                                                              # tufts, larger and wider apart toward the foot
+        u = min(1.0, (y - 53) / 11)
+        gap = 3.4 + 3.6 * u
+        for i in range(int(N / gap) + 2):
+            a, b, c, e = (float(_hash(float(i), float(row), seed + q)) for q in (11, 12, 13, 14))
+            x, r = int(round((i + 0.5 * (row % 2) + 1.1 * (a - 0.5)) * gap)), int(round(y + 2.4 * (b - 0.5)))
+            if not (0 <= x < N) or r < top[0, x] + 1 or c < 0.22 or quiet[min(N - 1, r), x] > 0.45:
+                continue
+            kind = TUFTS[min(7, int(2 * min(3, int(3.2 * u + 0.9 * e)) + (a > 0.5)))]
+            if np.any(T.name[max(0, r - 2):min(N, r + 1), x:x + len(kind[0])] == T.index('wy_tower_earth')):
+                continue
+            light = round(1.2 * (b - 0.4), 1)
+            ink = {k: ('wy_tower_grass', v + light) for k, v in dict(h=7.0, l=5.6, m=4.6, d=2.0).items()}
+            if e > 0.86:                                                          # a few seed heads keep the russet of the last light
+                ink['h'], ink['l'] = ('wy_coat', 5.6), ('wy_coat', 4.8)
+            T.sprite(kind, x, r, ink, flip=c > 0.6)
+        y += 1.9 + 1.5 * u
+        row += 1
+    for kind, x, foot in sage:
+        T.sprite(SAGE[kind], x, foot, inks('wy_sage', light=-1.0))
+
+
+def scatter(T, x, foot, wide, seed=3):
+    """Bare earth thrown out round the foot of a mound: a thin broken ring of crumbs that lets the grass in."""
+    for q in range(-2, wide + 2):
+        a = float(_hash(float(x + q), float(foot), seed))
+        side = q < 0 or q >= wide
+        if a > (0.55 if side else 0.4):
+            T.dot(x + q, foot + (0 if side else 1), 'wy_tower_earth', 3.0 + 1.2 * (a > 0.75))
+        if a > 0.8:
+            T.dot(x + q, foot + (-1 if side else 2), 'wy_tower_earth', 3.4)
 
 
 # mounds of bare earth, the burrow's mouth (k) toward one side; letters j to s are steps 0 to 9 of wy_tower_earth
@@ -368,7 +427,8 @@ PLAN = {
         pines=[('far', 20, 37), ('far', 27, 39), ('low', 33, 41), ('far', 45, 38), ('low', 50, 40), ('far', 13, 38), ('far', 9, 37), ('far', 58, 34), ('far', 62, 36), ('far', 17, 35), ('mid', 2, 43), ('tall', 7, 45), ('low', 15, 44), ('mid', 22, 45), ('lean', 41, 45), ('tall', 55, 44), ('mid', 60, 43), ('low', 48, 45)],
         brow=[(0, 42), (10, 42), (11, 43), (14, 43), (15, 44), (17, 43), (27, 43), (28, 45), (31, 46), (33, 45), (43, 45), (44, 47), (47, 47), (48, 46), (56, 46), (57, 48), (63, 49)], bluff=50,
         spurs=[(-3, -8), (15, 12), (31, 34), (47, 44)],
-        river=(51, 53), town=[(0, 54), (12, 53), (26, 54), (38, 52), (50, 51), (63, 51)],
+        river=(51, 53), bank=[(0, 54), (7, 54), (13, 53), (20, 54), (27, 54), (33, 53), (39, 52), (47, 52), (54, 51), (63, 51)],
+        plain=[(18, 55, 6, 5), (36, 60, 8, 4.4), (39, 52, 4, 4), (52, 53, 7, 5)], trail=[(38, 56), (35, 57), (31, 57), (28, 58), (26, 59), (24, 61), (21, 62)], sage=[('near', -2, 60), ('mid', 60, 55), ('near', 58, 63)],
         mounds=[('far', 36, 55), ('mid', 49, 57), ('near', 11, 61)], caller=(17, 58), burrow=(51, 55), feeder=(33, 61), far=(37, 53),
         stars=[(13, 21, 13, 3), (59, 20, 12, 7), (54, 3, 10, 10)], still=[(17, 4, 8.5), (61, 10, 7)]),
 }
@@ -409,7 +469,7 @@ def star(T, x, y, up, start, p):
         T.dot(x, y, 'wy_tower_star', whole(2 + 7.5 * a, 1))
 
 
-def scene(art, p=0):
+def scene(art, p=0, bare=False):
     P = PLAN[art]
     T = Tones()
     sky(T, P['sky'])
@@ -423,8 +483,11 @@ def scene(art, p=0):
         ponderosa(T, x, foot, kind, flip=x % 2 == 0 and kind != 'tall')
     bluff(T, P['brow'], P['bluff'], P['spurs'])
     river(T, *P['river'])
-    town(T, P['town'])
+    town(T, P['bank'], P['plain'], P['trail'], P['sage'])
+    if bare:
+        return T
     for kind, x, foot in P['mounds']:
+        scatter(T, x, foot, len(MOUNDS[kind][-1]))
         T.sprite(MOUNDS[kind], x, foot, inks('wy_tower_earth'))
     uncross(T)
     dog(T, *P['far'], now(FAR, p))
