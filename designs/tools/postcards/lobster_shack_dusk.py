@@ -379,10 +379,10 @@ TRAY = ['...TTTTTTTTTTTTT...',
         '.sttttttttttttttts.',
         '...sssssssssssss...']
 # the lobster, 15 by 6, tail fan at the left: R shell, o its lit back, r the joints, d the dark line under it, f feelers; two open claws, the farther one larger
-LOBSTER = ['...fffff...RRRR',
+LOBSTER = ['......ff...RRRR',
            '........f.RRR..',
            'R.orororoR.RRRR',
-           'RRRrRrRRRR.fff.',
+           'RRRrRrRRRR.ff..',
            'R.RrRrRRRRRR.RR',
            '..dddddd...RRR.']
 # an ear of corn: Y lit, y, g husk
