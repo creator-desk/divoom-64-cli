@@ -1,6 +1,6 @@
 # Designs
 
-613 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+627 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -73,6 +73,7 @@ draws them and says how to change one or make your own.
 - [Oklahoma](#oklahoma)
 - [New York](#new-york)
 - [Newfoundland and Labrador](#newfoundland-labrador)
+- [Nova Scotia](#nova-scotia)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -793,6 +794,20 @@ Newfoundland and Labrador in June: icebergs, whales, seabird cliffs, and painted
 <tr><td align="center" valign="top"><img src="gallery/cape-st-marys-gannets.gif" width="120" alt="Cape St. Mary's, clock face"> <img src="gallery/cape-st-marys-gannets-art.gif" width="120" alt="Cape St. Mary's, art version"><br><b>Cape St. Mary's</b><br><code>@cape-st-marys-gannets</code><br><code>@cape-st-marys-gannets-art</code></td><td align="center" valign="top"><img src="gallery/torngat-mountains.gif" width="120" alt="Torngat Mountains, clock face"> <img src="gallery/torngat-mountains-art.gif" width="120" alt="Torngat Mountains, art version"><br><b>Torngat Mountains</b><br><code>@torngat-mountains</code><br><code>@torngat-mountains-art</code></td></tr>
 </table>
 
+<a id="nova-scotia"></a>
+
+## Nova Scotia
+
+Nova Scotia in June: lupins, lighthouses, the Bay of Fundy's great tides, and lobster by the sea.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/lunenburg-waterfront.gif" width="120" alt="Lunenburg, clock face"> <img src="gallery/lunenburg-waterfront-art.gif" width="120" alt="Lunenburg, art version"><br><b>Lunenburg</b><br><code>@lunenburg-waterfront</code><br><code>@lunenburg-waterfront-art</code></td><td align="center" valign="top"><img src="gallery/lupin-road.gif" width="120" alt="Lupin Road, clock face"> <img src="gallery/lupin-road-art.gif" width="120" alt="Lupin Road, art version"><br><b>Lupin Road</b><br><code>@lupin-road</code><br><code>@lupin-road-art</code></td><td align="center" valign="top"><img src="gallery/peggys-cove.gif" width="120" alt="Peggy's Cove, clock face"> <img src="gallery/peggys-cove-art.gif" width="120" alt="Peggy's Cove, art version"><br><b>Peggy's Cove</b><br><code>@peggys-cove</code><br><code>@peggys-cove-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/fundy-low-tide.gif" width="120" alt="Low Tide, clock face"> <img src="gallery/fundy-low-tide-art.gif" width="120" alt="Low Tide, art version"><br><b>Low Tide</b><br><code>@fundy-low-tide</code><br><code>@fundy-low-tide-art</code></td><td align="center" valign="top"><img src="gallery/cabot-trail.gif" width="120" alt="Cabot Trail, clock face"> <img src="gallery/cabot-trail-art.gif" width="120" alt="Cabot Trail, art version"><br><b>Cabot Trail</b><br><code>@cabot-trail</code><br><code>@cabot-trail-art</code></td><td align="center" valign="top"><img src="gallery/burntcoat-flowerpots.gif" width="120" alt="Burntcoat Head, clock face"> <img src="gallery/burntcoat-flowerpots-art.gif" width="120" alt="Burntcoat Head, art version"><br><b>Burntcoat Head</b><br><code>@burntcoat-flowerpots</code><br><code>@burntcoat-flowerpots-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/annapolis-orchards.gif" width="120" alt="Annapolis Valley, clock face"> <img src="gallery/annapolis-orchards-art.gif" width="120" alt="Annapolis Valley, art version"><br><b>Annapolis Valley</b><br><code>@annapolis-orchards</code><br><code>@annapolis-orchards-art</code></td><td align="center" valign="top"><img src="gallery/fiddle-ceilidh.gif" width="120" alt="Cape Breton Fiddles, clock face"> <img src="gallery/fiddle-ceilidh-art.gif" width="120" alt="Cape Breton Fiddles, art version"><br><b>Cape Breton Fiddles</b><br><code>@fiddle-ceilidh</code><br><code>@fiddle-ceilidh-art</code></td><td align="center" valign="top"><img src="gallery/sable-island-horses.gif" width="120" alt="Sable Island, clock face"> <img src="gallery/sable-island-horses-art.gif" width="120" alt="Sable Island, art version"><br><b>Sable Island</b><br><code>@sable-island-horses</code><br><code>@sable-island-horses-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/tidal-bore-rafts.gif" width="120" alt="Tidal Bore, clock face"> <img src="gallery/tidal-bore-rafts-art.gif" width="120" alt="Tidal Bore, art version"><br><b>Tidal Bore</b><br><code>@tidal-bore-rafts</code><br><code>@tidal-bore-rafts-art</code></td><td align="center" valign="top"><img src="gallery/lobster-supper.gif" width="120" alt="Lobster Supper, clock face"> <img src="gallery/lobster-supper-art.gif" width="120" alt="Lobster Supper, art version"><br><b>Lobster Supper</b><br><code>@lobster-supper</code><br><code>@lobster-supper-art</code></td><td align="center" valign="top"><img src="gallery/digby-scallop-boats.gif" width="120" alt="Digby Scallop Boats, clock face"> <img src="gallery/digby-scallop-boats-art.gif" width="120" alt="Digby Scallop Boats, art version"><br><b>Digby Scallop Boats</b><br><code>@digby-scallop-boats</code><br><code>@digby-scallop-boats-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/halifax-ferry.gif" width="120" alt="Halifax Harbour, clock face"> <img src="gallery/halifax-ferry-art.gif" width="120" alt="Halifax Harbour, art version"><br><b>Halifax Harbour</b><br><code>@halifax-ferry</code><br><code>@halifax-ferry-art</code></td><td align="center" valign="top"><img src="gallery/kejimkujik-canoe.gif" width="120" alt="Kejimkujik, clock face"> <img src="gallery/kejimkujik-canoe-art.gif" width="120" alt="Kejimkujik, art version"><br><b>Kejimkujik</b><br><code>@kejimkujik-canoe</code><br><code>@kejimkujik-canoe-art</code></td></tr>
+</table>
+
 <a id="playlists"></a>
 
 ## Playlists
@@ -937,3 +952,9 @@ Kentucky at the start of May: foals in the bluegrass, race day, caves, arches an
 British Columbia in May: the Pacific coast, old forests, island meadows and sandpipers by the thousand, in animated pixel art.
 
 <img src="gallery/stanley-park-seawall-art.gif" width="48" alt="Stanley Park" title="Stanley Park"> <img src="gallery/howe-sound-art.gif" width="48" alt="Howe Sound" title="Howe Sound"> <img src="gallery/victoria-harbour-art.gif" width="48" alt="Victoria Harbour" title="Victoria Harbour"> <img src="gallery/vancouver-dusk-art.gif" width="48" alt="Vancouver at Dusk" title="Vancouver at Dusk"> <img src="gallery/helmcken-falls-art.gif" width="48" alt="Helmcken Falls" title="Helmcken Falls"> <img src="gallery/gulf-islands-ferry-art.gif" width="48" alt="Active Pass" title="Active Pass"> <img src="gallery/lynn-canyon-bridge-art.gif" width="48" alt="Canyon Footbridge" title="Canyon Footbridge"> <img src="gallery/cathedral-grove-art.gif" width="48" alt="Cathedral Grove" title="Cathedral Grove"> <img src="gallery/tofino-surf-art.gif" width="48" alt="Tofino" title="Tofino"> <img src="gallery/okanagan-vineyard-art.gif" width="48" alt="Okanagan Vineyard" title="Okanagan Vineyard"> <img src="gallery/grizzly-estuary-art.gif" width="48" alt="Grizzly Estuary" title="Grizzly Estuary"> <img src="gallery/haida-gwaii-beach-art.gif" width="48" alt="Haida Gwaii Shore" title="Haida Gwaii Shore"> <img src="gallery/sandpiper-flock-art.gif" width="48" alt="Sandpipers" title="Sandpipers"> <img src="gallery/camas-meadow-art.gif" width="48" alt="Camas Meadow" title="Camas Meadow">
+
+### California
+
+California in May: waterfalls in Yosemite, fog at the Golden Gate, jacarandas and desert stars, in animated pixel art.
+
+<img src="gallery/taco-truck-art.gif" width="48" alt="Taco Truck" title="Taco Truck"> <img src="gallery/venice-canals-california-art.gif" width="48" alt="Venice Canals" title="Venice Canals"> <img src="gallery/emerald-bay-tahoe-art.gif" width="48" alt="Emerald Bay" title="Emerald Bay"> <img src="gallery/channel-islands-fox-art.gif" width="48" alt="Channel Islands" title="Channel Islands"> <img src="gallery/la-jolla-cove-art.gif" width="48" alt="La Jolla Cove" title="La Jolla Cove"> <img src="gallery/yosemite-falls-spring-art.gif" width="48" alt="Yosemite Falls" title="Yosemite Falls"> <img src="gallery/san-francisco-rowhouses-art.gif" width="48" alt="Painted Row" title="Painted Row"> <img src="gallery/golden-gate-fog-art.gif" width="48" alt="Golden Gate" title="Golden Gate"> <img src="gallery/mono-lake-tufa-art.gif" width="48" alt="Mono Lake" title="Mono Lake"> <img src="gallery/jacaranda-street-art.gif" width="48" alt="Jacaranda Street" title="Jacaranda Street"> <img src="gallery/monterey-harbour-art.gif" width="48" alt="Monterey Harbour" title="Monterey Harbour"> <img src="gallery/mount-whitney-dawn-art.gif" width="48" alt="First Light on the Sierra" title="First Light on the Sierra"> <img src="gallery/sequoia-giants-art.gif" width="48" alt="Giant Sequoias" title="Giant Sequoias"> <img src="gallery/joshua-tree-stars-art.gif" width="48" alt="Joshua Tree" title="Joshua Tree">
