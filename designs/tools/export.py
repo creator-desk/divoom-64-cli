@@ -124,6 +124,8 @@ COLLECTIONS = [
      "Oklahoma in late May: big storms, bison on the tallgrass prairie, red canyons, and ripening wheat."),
     ("new-york", "New York",
      "New York in early June: harbour mornings, stoops and fire escapes, gorges, lakes, and lighthouses."),
+    ("newfoundland-labrador", "Newfoundland and Labrador",
+     "Newfoundland and Labrador in June: icebergs, whales, seabird cliffs, and painted harbour towns."),
 ]
 
 MEMBERS = {
@@ -271,6 +273,9 @@ MEMBERS = {
                  "adirondack-loons", "brooklyn-bridge-dawn", "montauk-light", "niagara-falls-boat",
                  "harbour-ferry-liberty", "fire-escape-garden", "watkins-glen", "brownstone-stoop",
                  "pizza-slice-window", "corner-store-cat"],
+    "newfoundland-labrador": ["capelin-roll", "kitchen-party", "fishing-stage", "gros-morne-fjord", "elliston-puffins",
+                 "tablelands", "battle-harbour", "jellybean-row", "trinity-harbour", "cape-spear-sunrise",
+                 "iceberg-alley", "fogo-island-rocks", "cape-st-marys-gannets", "torngat-mountains"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
