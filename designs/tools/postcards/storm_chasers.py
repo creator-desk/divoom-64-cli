@@ -1,8 +1,8 @@
-"""storm-chasers: a red pickup races down a dirt road through windblown wheat as a tornado crosses the field behind it, on a 64x64 LED panel.
+"""storm-chasers: a turquoise pickup races down a dirt road through windblown wheat as a tornado crosses the field behind it, on a 64x64 LED panel.
 
 The picture. A still from a disaster movie that never existed. A wide dark storm cloud roofs the panel, its anvil edge lit gold at the upper right. From its lowered base at the left hangs the tornado: slate blue and violet-grey, tan along the
-side that faces the light, leaning a little, narrow at the foot, where it stands in a skirt of dust. Under the cloud the sky is clear in a strip of sea green, gold and orange along the horizon. A pickup of our own design, red with a cream roof and
-a cream sill, comes toward us and to the right on a pale dirt road, with a plain crate and one small open dish in its bed, a driver, a passenger and a tail of dust.
+side that faces the light, leaning a little, narrow at the foot, where it stands in a skirt of dust. Under the cloud the sky is clear in a strip of sea green, gold and orange along the horizon. A pickup of our own design, turquoise with a cream roof and
+a cream sill, comes toward us and to the right on a pale dirt road, with a spare wheel in its bed, a driver, a passenger and a tail of dust. The far farm's roof is the only red.
 
 The camera travels with the truck, a little ahead of it and to its side. The two heroes then stay whole and well placed in every frame, and the loop closes by construction: the ground, the fence posts and the dust run back down the road by exactly
 four post gaps a loop.
@@ -27,7 +27,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'storm-chasers'
 FRAMES, SPEED = 48, 200
 META = {"title": "Storm Chasers", "category": "creative",
-        "description": "A red pickup races down a dirt road through windblown wheat as a tornado crosses the field behind it and lightning glows inside the storm. #storm #tornado #pixelart"}
+        "description": "A turquoise pickup races down a dirt road through windblown wheat as a tornado crosses the field behind it and lightning glows inside the storm. #storm #tornado #pixelart"}
 # a light pair for a dark cloud: a straw-white clock and an amber date
 TEXT = ('#FFF6DC', '#FFCB6E')
 
@@ -47,9 +47,13 @@ pk.register_ramps({
     'fm_storm_road': pk.make_ramp(['#4E3650', '#80605E', '#B48C70', '#DCB88E', '#F6DEB4', '#FFF4DA']),
     # dust round the funnel's foot: plum (0-2), mauve (3-5), clay (6-7), tan (8-10)
     'fm_storm_murk': pk.make_ramp(['#3E3452', '#6A5468', '#957264', '#C69A74', '#ECC894']),
-    # red paint: wine (0-1), crimson (2-3), red (4-5), vermilion (6-7), orange light (8-10)
+    # the truck's paint: deep sea (0-1), turquoise (3-5), clean aqua (6-8), pale (9-10)
+    'fm_storm_turquoise': pk.make_ramp(['#0E3450', '#127488', '#1AA8AC', '#4CCFC2', '#96E8D2', '#F0FFF2']),
+    # the passenger's sleeve: wine (0-1), coral (4-6), light coral (7-9)
+    'fm_storm_coral': pk.make_ramp(['#5A1638', '#A83244', '#F0583C', '#FF9068', '#FFD0AC']),
+    # the farm's red roof: wine (0-1), crimson (2-3), red (4-5), vermilion (6-7), orange light (8-10)
     'fm_storm_red': pk.make_ramp(['#3A0C2C', '#86162E', '#CC2428', '#F24A30', '#FF8E58', '#FFD4A4']),
-    # cream paint and the crate: slate (0-2), lilac grey (3-5), cream (6-8), white (9-10)
+    # cream paint: slate (0-2), lilac grey (3-5), cream (6-8), white (9-10)
     'fm_storm_cream': pk.make_ramp(['#3E4468', '#76789A', '#B8AEB4', '#EEDCBE', '#FFF6DC']),
     # tyres, window glass, boots: ink (0-2), slate (3-5), glass blue (6-8), pale (9-10)
     'fm_storm_dark': pk.make_ramp(['#15142A', '#2C2C46', '#4C5872', '#7C9CAA', '#C4DCD2']),
@@ -201,7 +205,7 @@ def field(T, C, p):
         wind = np.sin(2 * math.pi * ((g + 0.8 * t) / 16.0 - 2 * p / BEATS) + 1.3 * np.sin(t / 5.0))
         wide = np.sin(2 * math.pi * (XX / 46.0 + (YY - C.horizon) / 12.0 - p / BEATS))
         tone = 5.0 + 5.2 * (comb - 0.5) * np.clip(1.5 - deep / 60, 0.3, 1) + 1.0 * np.clip(wind, -0.6, 1) + 0.7 * wide * np.clip(deep / 40 - 0.3, 0, 1)
-        tone = tone - (0.5 if side == 'near' else 0.0) - 0.8 * ease((YY - 54) / 12) + 0.8 * ease((XX - 20) / 44)
+        tone = tone - (0.75 if side == 'near' else 0.0) - 0.8 * ease((YY - 54) / 12) + 0.8 * ease((XX - 20) / 44)
         T.put(on, 'fm_storm_wheat', whole(np.clip(tone, 3.0 if side == 'far' else 2.0, 8.4), 1))
         if side == 'far':                                                  # the wheat's shaded foot along the verge
             T.put(on & (t > -ROAD - 0.45), 'fm_storm_wheat', 3.0)
@@ -362,9 +366,10 @@ def farm(T, x, foot):
 # ---- the truck
 
 LAMP = dict(L=('fm_storm_lamp', 9.6), l=('fm_storm_lamp', 7.6), o=('fm_storm_lamp', 5.0))
-DISH = ('.WW', 'WWw', 'WWw', 'WW.', '.dd')
+PAINT = 'fm_storm_turquoise'
+SPARE = ('.kkk.', 'krrrk', 'krHrk', 'krrrk')
 # the two in the cab: the driver behind the windscreen, the passenger at the open window, who leans out and points back at the storm
-CREW = dict(h=('fm_storm_skin', 0.4), H=('fm_storm_skin', 5.0), s=('fm_storm_skin', 8.0), S=('fm_storm_skin', 6.4), b=('fm_storm_skin', 4.2), B=('fm_storm_skin', 3.0), t=('fm_storm_clear', 4.6), T=('fm_storm_clear', 6.6), w=('fm_storm_cream', 7.0))
+CREW = dict(h=('fm_storm_skin', 0.4), H=('fm_storm_skin', 5.0), s=('fm_storm_skin', 8.0), S=('fm_storm_skin', 6.4), b=('fm_storm_skin', 4.2), B=('fm_storm_skin', 3.0), t=('fm_storm_coral', 3.5), T=('fm_storm_coral', 5.5), w=('fm_storm_cream', 7.0))
 DRIVER = ('HHH', 'SsH', '.ww')
 PASSENGER = {0: ('hhh', 'hbb', 'TTt'), 1: ('...hhh', '..Tbbh', '.TTTTt'), 2: ('BB.......', '.TT......', '..TT..hhh', '...TTTbbh', '.....TTTt')}
 
@@ -388,7 +393,7 @@ def truck(T, C, p, lift=0, point=0):
     def side(outline, t, ramp, step, up=lift):
         face([(s, t, z) for s, z in outline], ramp, step, up)
 
-    red, cream, dark = 'fm_storm_red', 'fm_storm_cream', 'fm_storm_dark'
+    cream, dark = 'fm_storm_cream', 'fm_storm_dark'
     W = 0.95                                                               # half the body's width
 
     def wheel(s, t, lit):
@@ -403,26 +408,22 @@ def truck(T, C, p, lift=0, point=0):
             side([(s + q * math.cos(a + b), r + q * math.sin(a + b)) for q, b in ((0.34, -0.34), (0.34, 0.10), (0.34, math.pi - 0.34), (0.34, math.pi + 0.10))], t, cream, 6.0, 0)
 
     face([(-2.3, -W - 0.2, 0), (2.2, -W - 0.2, 0), (2.2, W + 0.35, 0), (-2.3, W + 0.35, 0)], 'fm_storm_road', 1.5, 0)      # its shadow
-    # the bed: far wall, dark floor, the crate
+    # the bed: far wall, dark floor
     face([(-2.5, -W, 1.2), (-0.4, -W, 1.2), (-0.4, W, 1.0), (-2.5, W, 1.0)], dark, 1.5)
-    face([(-2.5, -W, 1.2), (-0.4, -W, 1.2), (-0.4, -W, 0.9), (-2.5, -W, 0.9)], red, 2.0)
-    a, b, l, r_, lo, hi = -2.35, -1.62, -0.45, 0.50, 0.9, 1.46
-    face([(a, l, hi), (b, l, hi), (b, r_, hi), (a, r_, hi)], dark, 6.5)
-    face([(b, l, hi), (b, r_, hi), (b, r_, lo), (b, l, lo)], dark, 5.5)
-    face([(a, r_, hi), (b, r_, hi), (b, r_, lo), (a, r_, lo)], dark, 3.5)
+    face([(-2.5, -W, 1.2), (-0.4, -W, 1.2), (-0.4, -W, 0.9), (-2.5, -W, 0.9)], PAINT, 2.0)
     # the cab: windscreen, our side with its window, the cream roof
     face([(1.15, -W + 0.1, 1.05), (1.15, W - 0.02, 1.05), (0.80, W - 0.14, 2.10), (0.80, -W + 0.14, 2.10)], dark, 6.5)
-    side([(-0.42, 1.1), (1.18, 1.1), (0.80, 2.15), (-0.40, 2.15)], W - 0.08, red, 4.0)
+    side([(-0.42, 1.1), (1.18, 1.1), (0.80, 2.15), (-0.40, 2.15)], W - 0.08, PAINT, 4.0)
     side([(-0.20, 1.30), (0.88, 1.30), (0.62, 2.00), (-0.18, 2.00)], W - 0.06, dark, 5.5)
     face([(-0.48, -W + 0.12, 2.28), (0.84, -W + 0.12, 2.28), (0.84, W - 0.08, 2.28), (-0.48, W - 0.08, 2.28)], cream, 8.5)
     side([(-0.48, 2.08), (0.86, 2.08), (0.84, 2.28), (-0.48, 2.28)], W - 0.06, cream, 6.5)
     face([(0.86, -W + 0.12, 2.28), (0.86, W - 0.06, 2.28), (0.86, W - 0.06, 2.10), (0.86, -W + 0.12, 2.10)], cream, 8.0)
     # bonnet, side with its cream sill, front, bumper
-    face([(1.05, -W + 0.03, 1.28), (2.3, -W + 0.05, 1.20), (2.3, W - 0.05, 1.20), (1.05, W, 1.28)], red, 7.5)
-    side([(-2.55, 1.22), (2.3, 1.20), (2.3, 0.52), (-2.55, 0.52)], W, red, 4.5)
-    side([(-2.55, 1.24), (-0.42, 1.24), (-0.42, 1.12), (-2.55, 1.12)], W, red, 7.0)
+    face([(1.05, -W + 0.03, 1.28), (2.3, -W + 0.05, 1.20), (2.3, W - 0.05, 1.20), (1.05, W, 1.28)], PAINT, 7.0)
+    side([(-2.55, 1.22), (2.3, 1.20), (2.3, 0.52), (-2.55, 0.52)], W, PAINT, 4.5)
+    side([(-2.55, 1.24), (-0.42, 1.24), (-0.42, 1.12), (-2.55, 1.12)], W, PAINT, 7.0)
     side([(-2.55, 0.68), (2.3, 0.68), (2.3, 0.50), (-2.55, 0.50)], W, cream, 6.5)
-    face([(2.32, -W, 1.20), (2.32, W, 1.20), (2.32, W, 0.5), (2.32, -W, 0.5)], red, 6.0)
+    face([(2.32, -W, 1.20), (2.32, W, 1.20), (2.32, W, 0.5), (2.32, -W, 0.5)], PAINT, 6.0)
     face([(2.40, -W - 0.02, 0.70), (2.40, W + 0.02, 0.70), (2.40, W + 0.02, 0.46), (2.40, -W - 0.02, 0.46)], cream, 8.0)
     for s in (-1.55, 1.50):
         side([(s + 0.58 * math.cos(a), 0.5 + 0.62 * math.sin(a)) for a in np.linspace(0, math.pi, 12)], W + 0.01, dark, 0.0)
@@ -439,12 +440,12 @@ def truck(T, C, p, lift=0, point=0):
         x, y = C.at(s, t, z)
         return int(math.floor(x)), int(math.floor(y + 0.5)) - lift
 
-    x, y = spot(2.36, W - 0.22, 1.0)                                       # two round lamps, warm, with plain red between them
+    x, y = spot(2.36, W - 0.22, 1.0)                                       # two round lamps, warm, with plain paint between them
     T.sprite(('Ll', 'lo'), x, y, LAMP)
     x, y = spot(2.36, -W + 0.30, 1.0)
     T.sprite(('L', 'l'), x, y, LAMP)
-    x, y = spot(-2.05, 0.0, 1.46)                                           # the dish: a shallow bowl tipped to the sky
-    T.sprite(DISH, x - 3, y, dict(W=(cream, 9.0), w=(cream, 6.5), d=(cream, 4.0)))
+    x, y = spot(-1.75, W, 1.24)                                            # the spare wheel stands in the bed behind our side wall
+    T.sprite(SPARE, x - 2, y - 1, dict(k=(dark, 1.0), r=(dark, 4.5), H=(cream, 7.0)))
     x, y = spot(0.82, -0.36, 1.62)
     T.sprite(DRIVER, x - 1, y + 1, CREW)
     x, y = spot(0.22, W, 1.55)
