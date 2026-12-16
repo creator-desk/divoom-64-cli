@@ -533,7 +533,7 @@ GUEST = {0: [                          # at the cart with a striped bucket
     '..kkkk..',
     '.kkkkkk.',
     '.kkksSk.',
-    '.kkksse.',
+    '.kkkseS.',
     '..kssSS.',
     '...zzs..',
     '..cccc..',
@@ -553,7 +553,7 @@ GUEST = {0: [                          # at the cart with a striped bucket
 
 def audience(T, P, k, lit):
     m, n = P['mid'], P['near']
-    T.sprite(GUEST[0], 10, 31 + m, ink(lit, k=(HAIR, 0.6), s=(SKIN, 3.0), S=(SKIN, 4.4), z=(SKIN, 2.2), e=(HAIR, 0.0), c=(GOLD, 5.8), C=(GOLD, 7.0), j=(TEAL, 4.0), o=(CREAM, 6.0),
+    T.sprite(GUEST[0], 10, 31 + m, ink(lit, k=(HAIR, 0.6), s=(SKIN, 3.8), S=(SKIN, 5.0), z=(SKIN, 2.8), e=(HAIR, 0.0), c=(GOLD, 5.8), C=(GOLD, 7.0), j=(TEAL, 4.0), o=(CREAM, 6.0),
                                               P=(CREAM, 9.4), p=(GOLD, 7.4), Q=(CORAL, 4.6), O=(CREAM, 8.4)))
     T.sprite(BRAID, 19, 36 + m, ink(lit, h=(HAIR, 0.8), H=(HAIR, 2.4), z=(SKIN, 4.4), c=(CREAM, 6.4), x=(CORAL, 4.8), y=(CREAM, 7.4)))
     T.sprite(BLOND, 42, 36 + m, ink(lit, h=(HAIR, 9.0), H=(HAIR, 7.8), s=(SKIN, 6.6), z=(SKIN, 5.0), c=(LILAC, 4.4), x=(TEAL, 4.8), y=(CREAM, 7.4)))
