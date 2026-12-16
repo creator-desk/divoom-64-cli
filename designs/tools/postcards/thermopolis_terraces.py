@@ -4,7 +4,8 @@ The picture. Wide rounded terraces spill from the upper left down to a calm gree
 where the warm water runs. Steam leans off the pools over a low red-brown hill. Behind, a light swinging footbridge crosses the river at a slant from the hill to a red bluff, under a pale blue and peach sky.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The sun warms the lips from rose to gold and softly back, the highest first; small glints slide down the water over the edges; steam climbs and thins; two walkers
-cross the bridge, stop in its middle while it sways by a row, and go on behind the hill; swallows come in low over the river one after another, one leaves a ring, and each climbs away before the next pass.
+cross the bridge, stop in its middle while it sways by a row, and go on behind the hill; swallows sweep one after another through the open sky, each in at
+one edge and out at another or behind the hill, before the next pass.
 
 The face. The same terraces at four fifths of the height, lower down, with plain sky behind the clock. Nothing at x 10-54 above row 28 changes.
 
@@ -241,11 +242,9 @@ PLAN = {
         bluff=[(54, 40), (56, 33), (57, 30.6), (60, 30), (63, 29)], bank=41,
         towers=((35, 27, 17), (57, 30, 13)), sag=6.6, stay=(66, 23), stay2=(30, 23), sway={4: 1, 5: 1, 6: 1, 9: -1, 10: -1, 11: -1, 14: 1, 15: 1}, stop=44, first=24,
         vents=[(6, 17, 6, 15, 1.0), (21, 28, 4.5, 17, 0.9), (33, 37, 3.5, 11, 0.7), (10, 58, 6, 11, 0.75), (28, 50, 4, 9, 0.6)],
-        birds=[(28, [(61, 48, 'down', False), (59, 50, 'up', False), (57, 52, 'down', False), (55, 53, 'up', False), (54, 50, 'down', False), (53, 48, 'turn', True), (55, 47, 'up', True), (58, 48, 'down', True), (61, 47, 'up', True)]),
-               (9, [(61, 51, 'up', False), (59, 54, 'down', False), (57, 57, 'up', False), (56, 54, 'turn', True), (58, 51, 'up', True), (61, 49, 'down', True)]),
-               (18, [(61, 48, 'down', False), (57, 49, 'up', False), (53, 49, 'down', False), (50, 48, 'up', False), (49, 47, 'turn', True), (51, 47, 'down', True), (54, 49, 'up', True), (58, 50, 'down', True), (61, 51, 'up', True)]),
-               (29, [(50, 8, 'far', False), (47, 9, 'far2', False), (44, 9, 'far', False), (41, 8, 'far2', False), (38, 6, 'far', False), (35, 4, 'far2', False), (32, 2, 'far', False)])],
-        rings=[(31, 56, 55)],
+        birds=[(26, [(60, 8, 'swept', False), (57, 7, 'raised', False), (54, 9, 'swept', False), (50, 11, 'banked', False), (46, 13, 'swept', False), (42, 13, 'raised', False), (38, 11, 'swept', False), (35, 9, 'raised', False), (32, 7, 'banked', True), (29, 5, 'swept', False), (26, 2, 'raised', False)]),
+               (4, [(50, 2, 'swept', False), (47, 4, 'banked', False), (43, 7, 'swept', False), (39, 9, 'raised', False), (35, 11, 'swept', False), (31, 12, 'raised', False), (27, 14, 'swept', False), (23, 15, 'banked', False), (19, 17, 'swept', False), (15, 18, 'raised', False), (11, 20, 'swept', False)]),
+               (16, [(30, 2, 'swept', False), (34, 4, 'banked', True), (38, 7, 'swept', False), (42, 9, 'raised', False), (46, 10, 'swept', False), (50, 9, 'raised', False), (54, 8, 'banked', False), (58, 7, 'swept', False), (60, 5, 'raised', False)])],
         path=[(37, [(43, 7, 9)]), (39, [(45, 6, 9), (53, 2, 8)]), (41, [(44, 5, 9), (51, 3, 8.4)]), (43, [(46, 4, 8.4)]), (46, [(45, 2, 7.6)])]),
 }
 
@@ -261,10 +260,9 @@ PLAN[False] = dict(
     glow=(46, 43, 20, 1.2), hill=[(0, 18), (6, 20), (13, 25), (18, 28), (25, 31), (32, 36), (35, 38), (38, 41), (41, 46)], far=[(30, 43), (40, 43), (48, 44), (56, 43), (63, 42)], shore=46,
     bluff=[(54, 50), (56, 44), (57, 41.6), (60, 41), (63, 40)], bank=50, towers=((34, 38, 29), (57, 41, 25)), sag=5.6, stay=(66, 34), stay2=(29, 34),
     vents=[(5, 27, 5, 14, 1.0), (30, 43, 4, 13, 0.95), (9, 60, 6, 9, 0.75), (26, 53, 4, 8, 0.6)],
-    birds=[(28, [(61, 56, 'down', False), (58, 57, 'up', False), (55, 59, 'down', False), (53, 60, 'up', False), (53, 57, 'down', False), (53, 56, 'turn', True), (55, 56, 'up', True), (58, 57, 'down', True), (61, 57, 'up', True)]),
-           (9, [(61, 57, 'up', False), (59, 59, 'down', False), (57, 61, 'up', False), (56, 58, 'turn', True), (58, 57, 'up', True), (61, 56, 'down', True)]),
-           (18, [(61, 56, 'down', False), (58, 57, 'up', False), (55, 57, 'down', False), (53, 57, 'up', False), (52, 56, 'turn', True), (54, 56, 'down', True), (57, 58, 'up', True), (60, 58, 'down', True), (62, 59, 'up', True)])],
-    rings=[(31, 54, 62)],
+    birds=[(28, [(60, 20, 'swept', False), (58, 18, 'banked', True), (57, 15, 'raised', False), (55, 12, 'swept', False), (55, 9, 'raised', False), (56, 6, 'banked', False), (57, 3, 'swept', False), (58, 2, 'raised', False)]),
+           (8, [(57, 2, 'swept', False), (55, 4, 'raised', False), (55, 8, 'banked', False), (55, 12, 'swept', False), (56, 15, 'raised', False), (58, 18, 'swept', False), (60, 20, 'banked', True), (61, 21, 'raised', False)]),
+           (18, [(60, 11, 'swept', False), (58, 13, 'raised', False), (56, 13, 'swept', False), (55, 10, 'raised', False), (56, 7, 'banked', False), (58, 4, 'swept', False)])],
     path=[(47, [(43, 6, 9)]), (49, [(45, 5, 9), (52, 2, 8)]), (51, [(43, 4, 8.6)])])
 
 
@@ -500,30 +498,20 @@ def steamed(im, level):
 
 
 # a swallow of 6 px, facing left: b blue back, w wing, r rust throat, p pale breast, t forked tail
-SWALLOW = {'up': ['.....w', '...ww.', 'bbbb.t', '.rpbt.'], 'down': ['bbbb.t', '.rpbt.', '...ww.', '.....w'], 'turn': ['...w', '.bww', 'bbb.', '.pt.'],
-           'far': ['w..', '.bw'], 'far2': ['.bw', 'w..']}
-SWALLOW_INK = dict(b=('wy_steel', 2.0), w=('wy_steel', 1.0), r=('wy_warm', 2.0), p=('wy_steel', 8.0), t=('wy_steel', 1.6))
+SWALLOW = {'raised': ['w.......w', '.w.....w.', '..wwbww..', '....b....', '...t.t...'], 'swept': ['..ww.ww..', 'ww.bbb.ww', '....b....', '...t.t...'],
+           'banked': ['.......ww', '...bwww..', '.wwb.....', 'w...b....', '...t.t...']}
+SWALLOW_INK = dict(b=('wy_steel', 1.0), w=('wy_steel', 1.4), t=('wy_steel', 1.8))
 
 
 def swallows(T, P, p):
+    """Swallows drawn by their wings: 9 px from tip to tip and 1 px thick, in open sky only, so a hill hides them."""
+    B = Tones()
     for start, path in P['birds']:
         i = (p - start) % BEATS
         if i < len(path):
-            x, y, pose, flip = path[i]
-            T.sprite(SWALLOW[pose], x, y, SWALLOW_INK, flip=flip)
-
-
-RING = [[(0, -1, 2), (0, 1, 2)], [(-1, -1, 3), (-1, 1, 4)], [(-2, -1, 4), (-2, 1, 5)], [(-2, -1, 3), (-3, 2, 6)], [(-3, 2, 4)]]
-
-
-def ring(T, P, p):
-    """The ring a swallow leaves where it dips: a pale near arc and a dark far one, open at its sides."""
-    for start, x, y in P['rings']:
-        i = (p - start) % BEATS
-        if i < len(RING):
-            for dx, dy, long in RING[i]:
-                for q in range(long):
-                    T.dot(x + dx + q, y + dy, 'wy_thermo_river', (6.6 - 0.4 * i) if dy > 0 else 2.4)
+            x, foot, pose, flip = path[i]
+            B.sprite(SWALLOW[pose], x, foot, SWALLOW_INK, flip=flip)
+    over(T, B, T.name == T.index('wy_dawn'))
 
 
 def land(art):
@@ -562,6 +550,7 @@ def scene(art, p=0):
         _STILL[art] = (land(art), S) + stone(S, P['streams'])
     back, S, rock, sun, flow = _STILL[art]
     T = copy(back)
+    swallows(T, P, p)
     bridge(T, P, p)
     for who in (1, 0):
         walker(T, P, p, who)
@@ -573,14 +562,9 @@ def scene(art, p=0):
     rock.step = np.where(rock.step >= 0, np.clip(rock.step + whole(sun * light, 2), 0, 9.8), -1)
     trickle(rock, S, flow, p)
     over(T, rock)
-    ring(T, P, p)
     im = np.zeros((N, N, 3))
     T.lay(im)
-    im = steamed(im, steam(art, p))
-    B = Tones()
-    swallows(B, P, p)
-    B.lay(im)
-    return im
+    return steamed(im, steam(art, p))
 
 
 for P_ in PLAN.values():
