@@ -293,7 +293,7 @@ def stones(P, art):
     """Every stone of the beach, the farthest first, as a dry and a wet tone for each pixel."""
     S = dict(dry=np.full((N, N), -1.0), wet=np.full((N, N), -1.0), kind=np.full((N, N), -1), id=np.full((N, N), -1), names=list(KINDS) + ['mi_hunt_fossil'], next=0)
     H, todo = P['H'], []
-    (hx, hy), (tx, ty), (bx, by) = P['hero'], P['twin'], P['pail']
+    (hx, hy), (tx, ty) = P['hero'], P['twin']
     top = P['field']
     for size, gap in ((0.50, 1.15), (1.0, 1.62)):                       # small ones first, then the large ones that lie on them
         y, i = H + 4.0, 0
