@@ -1,6 +1,6 @@
 """pisew-falls: Pisew Falls twisting down between black spruces in northern Manitoba in long evening light, on a 64x64 LED panel.
 
-The picture. A broad river, dark as tea, slides to a wide ledge and bends over it in amber glass. It falls in three strong sheets, gold and cream at the brow and lilac-blue below, which swing to the right one over the other, strike the rock
+The picture. A calm river in the sky's blue and lilac bends out of the forest to a wide, uneven ledge, with a little tea-brown where it turns over. It falls in three strong sheets, gold and cream at the brow and lilac-blue below, which swing to the right one over the other, strike the rock
 at the right, turn hard and run away to the lower left as broken foam on deep water. Dark wet rock stands between the sheets. Ragged black spruces crowd both banks, their tips in the last sun, and mist leans up the rock
 at the turn. On the near bank two visitors stand at the rail of a boardwalk.
 
@@ -258,10 +258,9 @@ def mesh(stations, ds=0.35):
 RUN = 16                              # pixels from one crest of brightness to the next along a thread; it moves 2 px a pose, so four pass in a loop
 
 
-def sheet(T, where, threads, tones, sides, p=0, wave=1.25, rough=2.2, seed=1, light=0.0, lip=2.6):
+def sheet(T, where, threads, tones, sides, p=0, wave=1.25, rough=2.2, seed=1, light=0.0):
     """One sheet of falling water in threads that run down the flow. tones: (distance along, step) stops; sides: (distance along, steps added at the left edge, at the right edge) stops, which turn one side
-    of the sheet into shade where it passes behind the next; each thread has its own fixed tone (rough) and its own phase of the brightness that slides down it (wave). lip: the first pixels, dark
-    tea-coloured glass bending over the edge."""
+    of the sheet into shade where it passes behind the next; each thread has its own fixed tone (rough) and its own phase of the brightness that slides down it (wave)."""
     s, v = where
     on = s >= 0
     i = np.floor(v * threads)
@@ -271,8 +270,6 @@ def sheet(T, where, threads, tones, sides, p=0, wave=1.25, rough=2.2, seed=1, li
     left, right = np.interp(s, at, [b for _, b, _ in sides]), np.interp(s, at, [c for _, _, c in sides])
     st = np.interp(s, [a for a, _ in tones], [b for _, b in tones]) + left * np.clip(1 - v / 0.45, 0, 1) + right * np.clip((v - 0.6) / 0.4, 0, 1)
     T.put(on, 'mb_pisew_fall', whole(np.clip(st + own + move * np.clip(s / 4, 0, 1) + light, 0.5, 9.5), 1))
-    edge = lip * (0.65 + 0.7 * _hash(i, 0 * i + 2, seed))
-    T.put(on & (s < edge), 'mb_pisew_tea', whole(2.8 + 4.4 * np.clip(s / lip, 0, 1) + 0.5 * own, 1))
 
 
 def rapid(T, where, p, seed=2, light=0.0, stops=((0, 6.8), (8, 6.4), (18, 4.8), (36, 3.4), (70, 2.4))):
@@ -316,14 +313,15 @@ def P_(art):
 
 # the fall, sheet by sheet, far ones first: pairs of (left edge), (right edge) down the flow
 SHEETS = {
-    'right': [((30, 23), (46, 22)), ((31, 27), (48, 26)), ((35, 33), (51, 32)), ((41, 39), (54, 38)), ((45, 45), (55, 43))],
-    'middle': [((16, 24), (31, 23)), ((16, 29), (32, 27)), ((19, 35), (34, 31)), ((29, 40), (41, 35)), ((41, 45), (49, 39)), ((46, 48), (53, 43))],
-    'left': [((3, 26), (17, 24)), ((3, 33), (16, 28)), ((6, 38), (18, 33)), ((17, 43), (27, 38)), ((32, 48), (39, 42)), ((45, 51), (47, 43))],
+    'right': [((30, 24), (47, 26)), ((31.4, 28), (48.6, 29)), ((35, 33), (51, 33)), ((41, 39), (54, 38)), ((45, 45), (55, 43))],
+    'middle': [((16, 23), (31, 24)), ((16, 28.6), (32, 28)), ((19, 35), (34, 31)), ((29, 40), (41, 35)), ((41, 45), (49, 39)), ((46, 48), (53, 43))],
+    'left': [((3, 24.6), (17, 23)), ((3, 33), (16, 28)), ((6, 38), (18, 33)), ((17, 43), (27, 38)), ((32, 48), (39, 42)), ((45, 51), (47, 43))],
     'run': [((42, 43), (55, 41)), ((41, 48), (56, 48)), ((34, 50), (53, 56)), ((20, 52), (43, 62)), ((4, 53), (32, 67)), ((-10, 54), (20, 71))],
 }
 # dark wet rock standing between the sheets: (corners, step)
 WEDGES = {
-    'right': [([(32, 27.6), (34.4, 26.4), (36, 29), (38.4, 33), (41.6, 36.6), (37, 34.6), (34, 31)], 2.0), ([(32, 27.6), (34.4, 26.4), (34.8, 28.6), (34, 30.4)], 4.4)],
+    'right': [],
+    'lip': [([(36, 25.4), (39, 25.4), (40.4, 27), (40, 28.6), (36.6, 28.4)], 3.4), ([(36, 25.4), (39, 25.4), (39, 26.6), (36, 26.6)], 7.4)],
     'middle': [([(13.4, 25.4), (14.6, 22), (17.4, 21), (19.6, 23), (20, 26), (22.4, 29), (25, 31.4), (30, 34.6), (24, 33.6), (19, 31.6), (16, 28.8)], 1.8),
                ([(13.4, 25.4), (14.6, 22), (17, 22.6), (17.4, 26), (19.4, 30), (16, 28.4)], 4.6), ([(14.4, 22.6), (17.4, 21), (19.4, 23), (17, 24)], 6.6)],
     'left': [([(1, 27), (4.6, 28), (4.4, 31), (6.6, 33.6), (6, 36), (9.6, 39), (8, 40), (2, 37)], 2.0), ([(1, 27), (4, 28), (3.6, 31), (1, 32)], 5.0), ([(16, 43), (19, 41.4), (21, 43), (20, 46)], 2.4), ([(16, 43), (19, 41.4), (19, 43.4)], 5.0)],
@@ -335,6 +333,45 @@ BANK = [([(-2, 33), (3, 33), (7, 37), (10, 39.4), (14, 42.4), (19, 44.4), (24, 4
 CLIFF = [([(46, 21), (66, 20), (66, 50), (57, 50), (55, 42), (52, 33), (48, 26)], 2.4),
          ([(47, 22), (53, 21.5), (55, 28), (52, 32), (49, 27)], 6.0), ([(46.6, 22), (50, 21.4), (51.4, 26), (50, 28), (48, 25)], 7.4), ([(53, 21.5), (58, 21), (59, 29), (55, 28)], 4.4), ([(52, 32), (55, 28), (59, 29), (60, 36), (56, 41), (54, 38)], 5.2),
          ([(59, 29), (66, 27), (66, 37), (60, 36)], 3.4), ([(56, 41), (60, 36), (62, 44), (59, 49), (57, 48)], 4.2)]
+
+
+# the river above the fall, seen a little from above: its bank as corners from the far end among the trees, round to the lip; the lip itself, left to right, dips to the right where the water gathers
+RIVER = {True: dict(bank=[(27.5, 16.6), (36.5, 16.6), (35.5, 18), (33, 19), (33, 20), (38, 21), (44, 22.2), (48, 25), (48, 29), (2, 29), (2, 24), (6, 22.4), (12, 21.2), (17, 20.2), (22, 19), (25, 17.8)],
+                    lip=[(2, 25.4), (5, 24.6), (9, 24.2), (14, 23.4), (19, 24), (23, 25.2), (27, 24.8), (31, 25.4), (35, 27), (40, 27.8), (45, 27.4), (49, 26)],
+                    gleams=[(27, 17, 5, 7), (20, 20, 5, 7.5), (8, 23, 3, 7), (24, 22, 3, 6.5), (34, 23, 6, 6.5), (33, 24, 3, 8)], trees=[(33, 18, 2), (22, 19, 2), (15, 21, 3), (40, 22, 3)]),
+         False: dict(bank=[(27, 28.6), (36, 28.6), (34, 29.6), (38, 30.4), (45, 31.6), (47, 33), (47, 37), (6, 37), (5.6, 32.6), (7, 31.8), (14, 30.8), (21, 29.8)],
+                     lip=[(2, 35.6), (4, 35), (5.6, 33), (9, 32.8), (14, 32.2), (19, 32.6), (23, 33.6), (27, 33.2), (31, 33.8), (35, 35), (40, 35.6), (45, 35.2), (49, 34)],
+                     gleams=[(29, 29, 4, 7), (20, 31, 4, 7.5), (35, 32, 5, 6.5), (34, 33, 3, 8)], trees=[(31, 30, 3), (14, 31, 3), (41, 32, 3)])}
+# where the water bends over the lip brown as tea: (first column, columns, rows, step)
+TEA = [(4, 4, 1, 5.4), (9, 4, 2, 5.8), (21, 3, 1, 5.0), (25, 5, 2, 5.6), (34, 4, 1, 5.2), (38, 2, 2, 5.8), (44, 3, 1, 5.0)]
+
+
+def river(T, art):
+    """The calm river coming out of the forest, in the sky's blue and lilac with a few broken gleams, down to an uneven lip with a little clear brown where it bends over."""
+    R = RIVER[art]
+    low = np.round(curve(R['lip'], XX))
+    on = poly(R['bank'], 0.8 * (vn(XX, YY, 2.0, 6) - 0.5)) & (YY <= low)
+    T.put((YY < low) & ~on & (T.name == T.index('mb_pisew_fall')), 'mb_spruce', 1.5)                    # no water stands above the lip
+    top = min(y for _, y in R['bank'])
+    far = np.clip((low - YY) / (9.0 if art else 5.0), 0, 1)
+    tone = 1.2 + 2.4 * far + 2.4 * (vn((XX + 2.5 * YY) / 5.0, YY / 1.4, 1.0, 5) - 0.5)                  # slanting patches, never a band
+    T.put(on, 'mb_evening', whole(np.clip(tone, 0.2, 5.0), 1))
+    shore = on & ~np.roll(on, 1, axis=0)                                                            # the trees' shade under the far bank, in pieces
+    T.put(shore & (vn(XX, YY, 2.6, 8) > 0.42) & (YY > top + 1), 'mb_shield', 5.0)
+    for x, y, long, step in R['gleams']:
+        for q in range(long):
+            if on[y, x + q]:
+                T.dot(x + q, y, 'mb_evening', step)
+    for x, y, long in R['trees']:                                                                    # dark pieces of the trees' mirror
+        for q in range(long):
+            if on[y, x + q]:
+                T.dot(x + q, y, 'mb_shield', 5.5 - q % 2 * 0.5)
+    for x, wide, rows, step in TEA:
+        for q in range(wide):
+            c = int(round(0.96 * (x + q) + 0.5)) if not art else x + q
+            for r in range(rows if art else 1):
+                if r == 0 or 0 < q < wide - 1:
+                    T.dot(c, low[0, c] - r, 'mb_pisew_tea', step + 0.8 - 1.6 * r)
 
 
 # dry grass on the left bank's crest: (column, lowest row, rows, step)
@@ -396,16 +433,17 @@ def vapour(im, art, p):
 PLUMES = [(52, 47, 4.6, 30, 1.0, 0.16, 0.0), (57, 44, 3.6, 22, 0.8, 0.34, 0.35), (46, 48, 4.0, 10, 0.6, -0.1, 0.6), (33, 50, 5, 12, 0.7, -0.5, 0.8)]
 
 
-# an osprey from the side and a little above, flying to the right: a far wing up and back, a longer near one down and back. k dark, d tail, w white
-OSPREY = [['...k.......', '...kkk.....', 'dd..kkkk...', '.dkkkkkkwk.', '...kkkww...', '.kkkk......', 'kk.........'], ['...kk......', 'dd..kkk....', '.dkkkkkkwk.', '..kkkkww...', 'kkkk.......']]
+# an osprey soaring to the right, seen from a little below: long wings bent at the wrist. k dark wing tips and bill, s eye stripe, d the wings' dark edge, b tail, w pale underside and head
+OSPREY = [['..........ddd..', '...ddd...dwwdk.', '..dwwwd.dww..kk', '.kdw..wwww....k', 'kk....wwwwws...', 'k....bbww.wwk..', '....bb.........'],
+          ['...ddd...dddd..', '.ddwwwd.dwwwdkk', 'kk..wwwwww.....', 'k....wwwwws....', '....bbww.wwk...', '...bb..........']]
 
 
 def osprey(T, p):
     """It comes in at the left, crosses the sky once and leaves at the right."""
     t = p - 12
-    if 2 <= t <= 16:                                                        # nothing while only a scrap of it would show
-        x, rows = -10 + 4 * t, OSPREY[(t // 2) % 2]
-        T.sprite(rows, x, len(rows), dict(k=('mb_bison', 0.8), d=('mb_bison', 2.6), w=('mb_pisew_fall', 7.6)))
+    if 2 <= t <= 17:                                                        # nothing while only a scrap of it would show
+        x, rows = -12 + 4 * t, OSPREY[(t // 2) % 2]
+        T.sprite(rows, x, 7, dict(k=('mb_bison', 0.4), s=('mb_bison', 0.4), d=('mb_bison', 2.2), b=('mb_bison', 4.6), w=('mb_pisew_fall', 7.6)))
 
 
 def lay_sky(T, art):
@@ -431,18 +469,12 @@ def scene(art, p=0):
     glow = 0.5 - 0.5 * math.cos(2 * math.pi * p / BEATS)                           # the evening light: once up and back
     lay_sky(T, art)
     # far bank and river
-    y0 = int(round(f(0, 20)[1]))
     if art:
         rank(T, RANK, 14, 20, 3.8, 2 + 2 * glow)
     else:
         rank(T, RANK_FACE, 28, 30, 3.8, 2)          # still: its tips stand beside the date
-    river = poly(g([(-2, 20.4), (66, 20.4), (66, 24), (46, 23), (30, 24), (17, 25), (4, 27), (-2, 27)]))
-    T.put(river, 'mb_pisew_tea', whole(1.6 + 0.9 * (vn(XX / 6.0, YY, 1.0, 5) > 0.5), 1))
-    T.put(river & (YY < y0 + 2), 'mb_shield', 2.6)
-    for x, y, long, ramp, step in ((19, 21, 7, 'mb_evening', 7), (26, 21, 9, 'mb_evening', 5.5), (35, 21, 6, 'mb_evening', 3.5), (8, 22, 6, 'mb_evening', 7.5), (23, 22, 6, 'mb_shield', 6), (33, 22, 11, 'mb_shield', 5), (6, 23, 4, 'mb_shield', 6)):
-        a, b = f(x, y)
-        for q in range(long):
-            T.dot(round(a) + q, b, ramp, step)
+    # the dark shore under the trees
+    T.put((YY > (19 if art else 30)) & (YY < f(0, 28)[1]), 'mb_spruce', whole(1.4 + 1.6 * (vn(XX, YY, 2.0, 11) - 0.5), 1))
     # rock under and round the fall
     T.put(poly(g([(-2, 26), (4, 25), (17, 24), (46, 22), (66, 21), (66, 66), (-2, 66)]), 0.8 * (vn(XX, YY, 2.5, 4) - 0.5)), 'mb_pisew_rock', 1.6)
     # pool
@@ -456,6 +488,9 @@ def scene(art, p=0):
     sheet(T, where(art, 'left'), 7, [(0, 9.4), (7, 8.6), (13, 6.8), (24, 5.4), (44, 6.8)], [(0, 0, -0.4), (12, -1.4, 1.4), (30, -1.6, 2.6), (46, 0, 1)], p, seed=3, light=sun)
     faces(T, WEDGES['left'], f)
     strays(T)
+    river(T, art)
+    faces(T, WEDGES['lip'], f)
+    faces(T, WEDGES['middle'][2:3], f)
     rapid(T, where(art, 'run'), p)
     faces(T, BANK, f)
     for x, y, n, step in GRASS:
