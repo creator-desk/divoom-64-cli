@@ -355,8 +355,10 @@ def tall(T, x, foot, head='level'):
     T.sprite(TALL[head], x, foot - len(TALL_BODY), ink)
 
 
-BAT = {'asleep': ['..kk..', '.kkkk.', 'kmkkmk', 'kmffmk', '.kffk.', '.k..k.'], 'wing': ['..kk..', '.kkkkk', 'kmkkmmk', 'kmffk.k', '.kffk.', '.k..k.']}
-BAT_INKS = dict(k=('sd_hide', 0.6), m=('sd_hide', 2.6), f=('sd_hide', 3.6))
+# hanging head down: a foot on the ledge, two folded wings with a strip of fur between them, the head and its two ears below. e is the wing's edge on the lantern's side
+BAT = {'asleep': ['..k..', '.kkk.', '.kfk.', 'kkfke', 'kkfke', 'kkkke', 'khhhk', '.r.r.'],
+       'wing': ['..k...', '.kkk..', '.kfkk.', 'kkfkke', 'kkfkke', 'kkkkke', 'khhhk.', '.r.r..']}
+BAT_INKS = dict(k=('sd_jewel_rose', 0.5), e=('sd_jewel_rose', 5.0), f=('sd_hide', 3.2), h=('sd_hide', 4.2), r=('sd_hide', 2.8))
 
 
 def stair(T, P, light):
@@ -394,7 +396,7 @@ def rail(T, P, light):
 LOW = [(47, 50, 112, 6, 11, 0.3, 2), (64, 50, 118, 6.4, 13, 0.4, 2), (54, 51, 78, 6, 12, -0.3, 0), (59, 51, 98, 5.4, 10, 0.2, 3), (50, 52, 100, 4.6, 8, 0.4, 3)]
 
 PLAN = {
-    True: dict(stair=(2, 62, 5, 2, 37), rail=7, posts=(6, 21, 36, 58), leader=(38, 47), child=(26, 51), tall=(13, 57), bat=(4, 18), ledge=[(-1, 12), (3, 11), (8, 13), (13, 14), (15, 16), (12, 18), (5, 18), (-1, 19)], niche=((3, 21), (10, 7)),
+    True: dict(stair=(2, 62, 5, 2, 37), rail=7, posts=(6, 21, 36, 58), leader=(38, 47), child=(26, 51), tall=(13, 57), bat=(4, 17), ledge=[(-1, 12), (3, 11), (8, 13), (13, 14), (15, 16), (12, 18), (5, 18), (-1, 19)], niche=((3, 21), (10, 7)),
                hole=(25, 8, 21, 15), seed=25, far=3, drop=[(47.1, 43.0), (56.6, 45.0), (66.3, 42.3), (34.8, 34.0), (22.1, 32.4), (27.3, 40.7), (16.9, 28.9)],
                near=[(24, 41, 128, 6.4, 12, 0.3, 1), (36, 42, 112, 7.4, 14, -0.3, 2), (29, 45, 124, 6.8, 12, 0.3, 3), (36, 46, 100, 5.6, 9, 0.2, 3)], glint=0.42, size=[(4, 8.4), (16, 8.2), (30, 6.4), (60, 4.6)]),
     False: dict(stair=(2, 62, 5, 2, 37), rail=7, posts=(6, 21, 36, 58), leader=(38, 47), child=(26, 51), tall=(13, 57), bat=(2, 32), ledge=[(-1, 27), (3, 26), (7, 28), (9, 30), (6, 32), (-1, 33)], niche=((2, 36), (10, 7)),
@@ -476,13 +478,13 @@ def bat(T, P, p):
     d = 1.6 * (vn(XX, YY, 2.6, 8) - 0.5)
     niche, ledge = P['niche'], P['ledge']
     (x, y), (a, b) = niche
-    T.put(((XX - x) / a) ** 2 + ((YY - y) / b) ** 2 < 1 + 0.5 * d, 'sd_jewel_rock', 4.5)
+    T.put(((XX - x) / a) ** 2 + ((YY - y) / b) ** 2 < 1 + 0.5 * d, 'sd_jewel_rock', 6.0)
     on = poly(ledge)
-    T.put(on, 'sd_jewel_rock', 6.0)
+    T.put(on, 'sd_jewel_rock', 7.25)
     top = on & ~np.roll(on, 1, 0)
-    T.put(top, 'sd_jewel_rock', 7.5)
+    T.put(top, 'sd_jewel_rock', 8.75)
     T.put(on & ~np.roll(on, -1, 0), 'sd_jewel_rock', 2.0)
-    T.sprite(BAT['wing' if p in STIR else 'asleep'], P['bat'][0], P['bat'][1] + 5, BAT_INKS)
+    T.sprite(BAT['wing' if p in STIR else 'asleep'], P['bat'][0], P['bat'][1] + 7, BAT_INKS)
 
 
 def scene(art, p=0):
