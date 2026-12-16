@@ -290,6 +290,11 @@
    "id": "wyoming",
    "title": "Wyoming",
    "about": "Wyoming at midsummer: the Tetons, Yellowstone's colours, wild horses and high meadows."
+  },
+  {
+   "id": "manitoba",
+   "title": "Manitoba",
+   "about": "Manitoba in July: belugas at Churchill, canola to the horizon, a prairie storm and long evenings."
   }
  ],
  "designs": [
@@ -15104,6 +15109,7 @@
    "title": "Yellowstone Canyon",
    "description": "The Lower Falls plunge into Yellowstone's yellow canyon in Wyoming, with a rainbow in the spray and an osprey bringing a stick to the nest on its pinnacle.",
    "tags": [
+    "wyoming",
     "yellowstone",
     "waterfall",
     "pixelart"
@@ -15350,6 +15356,329 @@
     "title": "Chuckwagon Supper",
     "description": "A kettle steams over the fire beside a glowing canvas chuckwagon at dusk in Wyoming, while the cook fills a friend's bowl and two horses wait below the mountains.",
     "gif": "gallery/chuckwagon-supper-art.gif"
+   }
+  },
+  {
+   "template": "prairie-thunderstorm",
+   "title": "Prairie Thunderstorm",
+   "description": "A shelf cloud rolls over the main street of a small prairie town in Manitoba at evening: lights come on, a dog watches from a porch, and lightning glows far back.",
+   "tags": [
+    "manitoba",
+    "prairie",
+    "storm",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/prairie-thunderstorm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF9E2",
+   "date": "#FFDC5E",
+   "art": {
+    "template": "prairie-thunderstorm-art",
+    "title": "Prairie Thunderstorm",
+    "description": "A shelf cloud rolls over the main street of a small prairie town in Manitoba at evening: lights come on, a dog watches from a porch, and lightning glows far back.",
+    "gif": "gallery/prairie-thunderstorm-art.gif"
+   }
+  },
+  {
+   "template": "winnipeg-forks-dusk",
+   "title": "Winnipeg at the Forks",
+   "description": "Two rivers meet at Winnipeg at dusk below a footbridge with one tall white mast, its light climbing the cables while a riverboat and canoes go by and goldeyes jump.",
+   "tags": [
+    "manitoba",
+    "winnipeg",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "creative",
+   "face_gif": "gallery/winnipeg-forks-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF9E2",
+   "date": "#FFDC5E",
+   "art": {
+    "template": "winnipeg-forks-dusk-art",
+    "title": "Winnipeg at the Forks",
+    "description": "Two rivers meet at Winnipeg at dusk below a footbridge with one tall white mast, its light climbing the cables while a riverboat and canoes go by and goldeyes jump.",
+    "gif": "gallery/winnipeg-forks-dusk-art.gif"
+   }
+  },
+  {
+   "template": "riding-mountain-bison",
+   "title": "Riding Mountain",
+   "description": "Bison graze a clearing below the wooded escarpment at Riding Mountain in Manitoba, aspen leaves shake in the wind and a huge thunderhead turns pink in the evening sun.",
+   "tags": [
+    "manitoba",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/riding-mountain-bison.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF9E2",
+   "date": "#FFDC5E",
+   "art": {
+    "template": "riding-mountain-bison-art",
+    "title": "Riding Mountain",
+    "description": "Bison graze a clearing below the wooded escarpment at Riding Mountain in Manitoba, aspen leaves shake in the wind and a huge thunderhead turns pink in the evening sun.",
+    "gif": "gallery/riding-mountain-bison-art.gif"
+   }
+  },
+  {
+   "template": "lake-winnipeg-beach",
+   "title": "Lake Winnipeg",
+   "description": "White pelicans glide low over the waves at a wide sandy beach on Lake Winnipeg as the sun sets, while two people on paddle boards cross the gold water and a weathered boardwalk curves down to the sand.",
+   "tags": [
+    "manitoba",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/lake-winnipeg-beach.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "lake-winnipeg-beach-art",
+    "title": "Lake Winnipeg",
+    "description": "White pelicans glide low over the waves at a wide sandy beach on Lake Winnipeg as the sun sets, while two people on paddle boards cross the gold water and a weathered boardwalk curves down to the sand.",
+    "gif": "gallery/lake-winnipeg-beach-art.gif"
+   }
+  },
+  {
+   "template": "clover-honey",
+   "title": "Clover Honey",
+   "description": "Painted beehives stand in a field of sweet clover beside a white farmhouse in Manitoba. In gold morning light a beekeeper lifts a frame of honey from an open hive while the bees come and go.",
+   "tags": [
+    "manitoba",
+    "bees",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/clover-honey.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "clover-honey-art",
+    "title": "Clover Honey",
+    "description": "Painted beehives stand in a field of sweet clover beside a white farmhouse in Manitoba. In gold morning light a beekeeper lifts a frame of honey from an open hive while the bees come and go.",
+    "gif": "gallery/clover-honey-art.gif"
+   }
+  },
+  {
+   "template": "hudson-bay-shore",
+   "title": "Hudson Bay Shore",
+   "description": "A polar bear wanders among pink fireweed on the smooth rocks of Hudson Bay in Manitoba, stops to sniff the wind, and Arctic terns dive in the calm water under a low sun.",
+   "tags": [
+    "manitoba",
+    "polarbear",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/hudson-bay-shore.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "hudson-bay-shore-art",
+    "title": "Hudson Bay Shore",
+    "description": "A polar bear wanders among pink fireweed on the smooth rocks of Hudson Bay in Manitoba, stops to sniff the wind, and Arctic terns dive in the calm water under a low sun.",
+    "gif": "gallery/hudson-bay-shore-art.gif"
+   }
+  },
+  {
+   "template": "whiteshell-canoe",
+   "title": "Whiteshell",
+   "description": "A red canoe slips through the wild rice on a dark Shield lake in the Whiteshell in Manitoba, past white water lilies, pink granite and a painted turtle on its log.",
+   "tags": [
+    "manitoba",
+    "canoe",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/whiteshell-canoe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "whiteshell-canoe-art",
+    "title": "Whiteshell",
+    "description": "A red canoe slips through the wild rice on a dark Shield lake in the Whiteshell in Manitoba, past white water lilies, pink granite and a painted turtle on its log.",
+    "gif": "gallery/whiteshell-canoe-art.gif"
+   }
+  },
+  {
+   "template": "churchill-belugas",
+   "title": "Churchill Belugas",
+   "description": "White belugas surface and turn under the clear water around a small inflatable and two kayaks in the Churchill River on a pink northern evening, an old stone fort far off.",
+   "tags": [
+    "manitoba",
+    "beluga",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/churchill-belugas.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "churchill-belugas-art",
+    "title": "Churchill Belugas",
+    "description": "White belugas surface and turn under the clear water around a small inflatable and two kayaks in the Churchill River on a pink northern evening, an old stone fort far off.",
+    "gif": "gallery/churchill-belugas-art.gif"
+   }
+  },
+  {
+   "template": "delta-marsh-grebes",
+   "title": "Prairie Marsh",
+   "description": "Sunrise over a huge reed marsh in Manitoba: a yellow-headed blackbird sings on a cattail while a western grebe carries a green reed to its mate on their floating nest.",
+   "tags": [
+    "manitoba",
+    "birds",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/delta-marsh-grebes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "delta-marsh-grebes-art",
+    "title": "Prairie Marsh",
+    "description": "Sunrise over a huge reed marsh in Manitoba: a yellow-headed blackbird sings on a cattail while a western grebe carries a green reed to its mate on their floating nest.",
+    "gif": "gallery/delta-marsh-grebes-art.gif"
+   }
+  },
+  {
+   "template": "perogy-supper",
+   "title": "Perogy Supper",
+   "description": "Perogies fry golden with onions and butter in a cast-iron pan while a pot boils and three cooks fill the trays in a Manitoba hall kitchen.",
+   "tags": [
+    "manitoba",
+    "perogies",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "creative",
+   "face_gif": "gallery/perogy-supper.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "perogy-supper-art",
+    "title": "Perogy Supper",
+    "description": "Perogies fry golden with onions and butter in a cast-iron pan while a pot boils and three cooks fill the trays in a Manitoba hall kitchen.",
+    "gif": "gallery/perogy-supper-art.gif"
+   }
+  },
+  {
+   "template": "old-pinawa-dam",
+   "title": "Old Pinawa Dam",
+   "description": "River water pours through the broken concrete openings of the old dam at Pinawa, Manitoba, with birches and a pine growing on top, swimmers on warm granite and swallows overhead.",
+   "tags": [
+    "manitoba",
+    "river",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/old-pinawa-dam.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF9E2",
+   "date": "#FFDC5E",
+   "art": {
+    "template": "old-pinawa-dam-art",
+    "title": "Old Pinawa Dam",
+    "description": "River water pours through the broken concrete openings of the old dam at Pinawa, Manitoba, with birches and a pine growing on top, swimmers on warm granite and swallows overhead.",
+    "gif": "gallery/old-pinawa-dam-art.gif"
+   }
+  },
+  {
+   "template": "canola-horizon",
+   "title": "Canola Horizon",
+   "description": "A field of canola in full yellow bloom runs to the horizon under a deep blue storm sky in Manitoba, with one old tree, a straight gravel road and bees at the nearest flowers.",
+   "tags": [
+    "manitoba",
+    "prairie",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/canola-horizon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF9E2",
+   "date": "#FFDC5E",
+   "art": {
+    "template": "canola-horizon-art",
+    "title": "Canola Horizon",
+    "description": "A field of canola in full yellow bloom runs to the horizon under a deep blue storm sky in Manitoba, with one old tree, a straight gravel road and bees at the nearest flowers.",
+    "gif": "gallery/canola-horizon-art.gif"
+   }
+  },
+  {
+   "template": "hecla-lighthouse",
+   "title": "Hecla Island",
+   "description": "A small red and white wooden lighthouse stands on a limestone spit at Hecla Island on Lake Winnipeg at dawn, with white pelicans on the rocks and a great blue heron fishing in the shallows.",
+   "tags": [
+    "manitoba",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/hecla-lighthouse.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF9E2",
+   "date": "#FFDC5E",
+   "art": {
+    "template": "hecla-lighthouse-art",
+    "title": "Hecla Island",
+    "description": "A small red and white wooden lighthouse stands on a limestone spit at Hecla Island on Lake Winnipeg at dawn, with white pelicans on the rocks and a great blue heron fishing in the shallows.",
+    "gif": "gallery/hecla-lighthouse-art.gif"
+   }
+  },
+  {
+   "template": "pisew-falls",
+   "title": "Pisew Falls",
+   "description": "Pisew Falls twists down between black spruces in northern Manitoba, gold on its brow and mist at its foot, as two visitors watch from a boardwalk in long evening light.",
+   "tags": [
+    "manitoba",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "manitoba",
+   "category": "nature",
+   "face_gif": "gallery/pisew-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101E5A",
+   "date": "#5C0E34",
+   "art": {
+    "template": "pisew-falls-art",
+    "title": "Pisew Falls",
+    "description": "Pisew Falls twists down between black spruces in northern Manitoba, gold on its brow and mist at its foot, as two visitors watch from a boardwalk in long evening light.",
+    "gif": "gallery/pisew-falls-art.gif"
    }
   }
  ]

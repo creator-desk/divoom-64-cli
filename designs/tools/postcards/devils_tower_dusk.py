@@ -10,7 +10,6 @@ prairie dog stands up and calls, the others look, and one slips into its burrow 
 The face. The tower stands in the right side column with its whole flat top in view, its flare spreading below the date. Nothing at x 10-54 above row 28 changes. There the column keeps the sun at all times, and the light climbs only from the skirt of broken rock to the foot of the ribs. The text is the series' dusk pair, light on dark.
 
 Helpers new here: Tower (ribs placed by their share of the width, so that one drawing serves both versions and the ribs flare with the outline), bluff, ponderosa, town (short dusk grass in upright tufts), dog."""
-import math
 import os
 import sys
 

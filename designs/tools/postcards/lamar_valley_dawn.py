@@ -12,7 +12,6 @@ Helpers: ridge (a long rounded hill in one flat tone with a lit rim), sheet (the
 FAR_COW and CALF, WOLF with its STEPS and PACK, river, tuft, in_fog (an animal whose legs fade into the fog), crossing (where each wolf is).
 
 The wy_* ramps without a place in their name and the helpers Tones, sky, uncross and curve are those of the series' opener, teton_meadow.py."""
-import math
 import os
 import sys
 

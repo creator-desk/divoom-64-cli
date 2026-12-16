@@ -199,7 +199,6 @@ class Terraces:
                     S[new] = off if k else 0.6 * off
                     H[on], L[on] = h, i
                     K[on] = k
-            lip = None
             for j in range(len(zs)):                                        # from far to near
                 if L[j] < 0:
                     continue
