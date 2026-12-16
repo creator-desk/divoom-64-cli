@@ -169,25 +169,25 @@ class Tones:
 
 # ---- the people: hand-drawn, all facing right; those on the right of the fire are turned over, so the fire lights the front of everyone
 
-# letters: h n H hat, its shade and its firelit front; b B its band; p pompom; a hair; g G beard; z s S skin from shade to firelit; e eye; m mouth; c f C jacket, its shade and its firelit front;
+# letters: h n H hat, its shade and its firelit front; b B its band; p pompom; a hair; g G beard; z s S skin from shade to firelit; e eye, i the softer eye of a raised face; m mouth; c f C jacket, its shade and its firelit front;
 # t q T trousers; u U boots; w W mug; k K v chair cloth, its lit edge and its underside; l chair legs
 HEADS = {
     'woman': {
         'level': ['..hhH..', '.nhhhH.', '.nbbbB.', '.aaseS.', 'aaassSS', 'aa.zmS.'],
-        'up': ['.nhhH...', 'nhhhbsS.', 'nhhbsesS', 'nbbaassS', 'aaaazsm.', 'aa..zz..'],
+        'up': ['.hhhH..', 'nhhBsS.', 'nbbsiS.', 'aaassSS', 'aazsmS.', 'aazzs..'],
         'sip': ['..hhH..', '.nhhhH.', '.nbbbB.', '.aaseS.', 'aaassS.', 'aa.zs..'],
     },
     'man': {
         'level': ['..hhH..', '.nhhHH.', '.nbbBB.', '.aaseS.', '.zassSS', '..zsmS.'],
-        'up': ['.nhhH...', 'nhhhbsS.', 'nhhbsesS', 'nbbassSS', '.aazssm.', '...zzs..'],
+        'up': ['.hhhH..', 'nhhBsS.', 'nbbsiS.', '.aassSS', '.azsmS.', '..zzs..'],
     },
     'child': {
         'level': ['..pp...', '.nhhH..', '.hhhHH.', '.bbbBB.', '.aaseS.', '..zssSS', '..zsmS.'],
-        'up': ['pp......', 'pnhhH...', '.nhhbsS.', '.nhbsesS', '.bbassSS', '..azssm.', '....zs..'],
+        'up': ['.pp....', 'nhhH...', 'nhhBsS.', '.bbsiS.', '.aassSS', '..zsmS.', '..zzs..'],
     },
     'elder': {
         'level': ['..hhH..', '.nhhHH.', '.nbbBB.', '.gaseS.', '.gagsSS', '..ggmG.', '...gG..'],
-        'up': ['.nhhH...', 'nhhhbsS.', 'nhhbsesS', 'nbbggsSS', '.ggggmG.', '...ggGG.'],
+        'up': ['.hhhH..', 'nhhBsS.', 'nbbsiS.', '.gassSS', '.gggmG.', '..ggGG.', '..ggG..'],
         'sip': ['..hhH..', '.nhhHH.', '.nbbBB.', '.gaseS.', '.gagsS.', '..ggg..', '...gG..'],
     },
 }
@@ -217,13 +217,13 @@ BODIES = {
 NECK = {('woman', 'hold'): (1, 11), ('woman', 'sip'): (1, 11), ('elder', 'hold'): (1, 11), ('elder', 'sip'): (1, 11), ('child', 'point'): (1, 8), ('child', 'rest'): (1, 8),
         ('man', 'stand'): (0, 15), ('man', 'reach'): (5, 9), ('man', 'lay'): (5, 10)}
 WHO = {
-    'woman': dict(h=('nt_teal_paint', 5.0), n=('nt_teal_paint', 3.0), H=('nt_teal_paint', 6.4), b=('nt_teal_paint', 3.6), B=('nt_teal_paint', 4.6), a=('nt_hair', 0.8), z=('nt_skin', 2.8), s=('nt_skin', 3.8), S=('nt_skin', 5.2), e=('nt_hair', 0.0), m=('nt_skin', 2.6),
+    'woman': dict(h=('nt_teal_paint', 5.0), n=('nt_teal_paint', 3.0), H=('nt_teal_paint', 6.4), b=('nt_teal_paint', 3.6), B=('nt_teal_paint', 4.6), a=('nt_hair', 0.8), z=('nt_skin', 2.8), s=('nt_skin', 3.8), S=('nt_skin', 5.2), e=('nt_hair', 0.0), i=('nt_skin', 0.7), m=('nt_skin', 2.6),
                   c=('nt_yellow_cloth', 4.8), f=('nt_yellow_cloth', 3.2), C=('nt_yellow_cloth', 6.4), t=('nt_blue_cloth', 2.8), q=('nt_blue_cloth', 1.6), T=('nt_blue_cloth', 4.2), k=('nt_blue_paint', 2.6), K=('nt_blue_paint', 4.0), v=('nt_blue_paint', 1.4)),
-    'man': dict(h=('nt_wolf', 6.0), n=('nt_wolf', 3.8), H=('nt_wolf', 7.2), b=('nt_violet_cloth', 2.8), B=('nt_violet_cloth', 4.2), a=('nt_hair', 0.6), z=('nt_skin', 4.6), s=('nt_skin', 6.2), S=('nt_skin', 7.6), e=('nt_hair', 0.6), m=('nt_skin', 4.4),
+    'man': dict(h=('nt_wolf', 6.0), n=('nt_wolf', 3.8), H=('nt_wolf', 7.2), b=('nt_violet_cloth', 2.8), B=('nt_violet_cloth', 4.2), a=('nt_hair', 0.6), z=('nt_skin', 4.6), s=('nt_skin', 6.2), S=('nt_skin', 7.6), e=('nt_hair', 0.6), i=('nt_hair', 3.0), m=('nt_skin', 4.4),
                 c=('nt_violet_cloth', 4.6), f=('nt_violet_cloth', 2.8), C=('nt_violet_cloth', 6.2), t=('nt_iron', 4.0), q=('nt_iron', 2.8), T=('nt_iron', 5.4)),
-    'child': dict(h=('nt_blue_cloth', 5.4), n=('nt_blue_cloth', 3.6), H=('nt_blue_cloth', 6.8), b=('nt_blue_cloth', 3.6), B=('nt_blue_cloth', 4.8), p=('nt_fleece', 5.6), a=('nt_hair', 1.0), z=('nt_skin', 3.8), s=('nt_skin', 5.0), S=('nt_skin', 6.4), e=('nt_hair', 0.2), m=('nt_skin', 3.6),
+    'child': dict(h=('nt_blue_cloth', 5.4), n=('nt_blue_cloth', 3.6), H=('nt_blue_cloth', 6.8), b=('nt_blue_cloth', 3.6), B=('nt_blue_cloth', 4.8), p=('nt_fleece', 5.6), a=('nt_hair', 1.0), z=('nt_skin', 3.8), s=('nt_skin', 5.0), S=('nt_skin', 6.4), e=('nt_hair', 0.2), i=('nt_skin', 1.6), m=('nt_skin', 3.6),
                   c=('nt_watch_pink', 4.4), f=('nt_watch_pink', 2.8), C=('nt_watch_pink', 6.0), t=('nt_blue_cloth', 3.0), q=('nt_blue_cloth', 1.8), T=('nt_blue_cloth', 4.4), k=('nt_yellow_paint', 3.4), K=('nt_yellow_paint', 4.6), v=('nt_yellow_paint', 3.2)),
-    'elder': dict(h=('nt_rust', 5.2), n=('nt_rust', 3.4), H=('nt_rust', 6.4), b=('nt_rust', 3.8), B=('nt_rust', 5.0), a=('nt_grey_hair', 3.0), g=('nt_grey_hair', 4.6), G=('nt_grey_hair', 6.6), z=('nt_skin', 5.8), s=('nt_skin', 7.2), S=('nt_skin', 8.4), e=('nt_hair', 1.2), m=('nt_skin', 5.0),
+    'elder': dict(h=('nt_rust', 5.2), n=('nt_rust', 3.4), H=('nt_rust', 6.4), b=('nt_rust', 3.8), B=('nt_rust', 5.0), a=('nt_grey_hair', 3.0), g=('nt_grey_hair', 4.6), G=('nt_grey_hair', 6.6), z=('nt_skin', 5.8), s=('nt_skin', 7.2), S=('nt_skin', 8.4), e=('nt_hair', 1.2), i=('nt_hair', 3.6), m=('nt_skin', 5.0),
                   c=('nt_blue_cloth', 4.4), f=('nt_blue_cloth', 2.8), C=('nt_blue_cloth', 5.8), t=('nt_peat', 4.4), q=('nt_peat', 3.2), T=('nt_peat', 6.0), k=('nt_red_paint', 2.6), K=('nt_red_paint', 3.8), v=('nt_red_paint', 1.6)),
 }
 KIT = dict(u=('nt_iron', 1.4), U=('nt_bark', 4.8), w=('nt_white', 4.0), W=('nt_white', 6.8), l=('nt_iron', 6.2))
