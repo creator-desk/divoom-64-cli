@@ -260,6 +260,11 @@
    "id": "oregon",
    "title": "Oregon",
    "about": "Oregon in late May: waterfalls, painted hills, volcano lakes, and the wild river canyons."
+  },
+  {
+   "id": "oklahoma",
+   "title": "Oklahoma",
+   "about": "Oklahoma in late May: big storms, bison on the tallgrass prairie, red canyons, and ripening wheat."
   }
  ],
  "designs": [
@@ -13388,6 +13393,328 @@
     "title": "Yaquina Head",
     "description": "The tall white lighthouse at Yaquina Head turns its beam over the sea at dusk, above a rock covered with thousands of murres.",
     "gif": "gallery/yaquina-head-light-art.gif"
+   }
+  },
+  {
+   "template": "black-mesa-stars",
+   "title": "Black Mesa",
+   "description": "The Milky Way climbs over the long flat top of Black Mesa in Oklahoma, one small tent glowing on the grass, a slow meteor.",
+   "tags": [
+    "oklahoma",
+    "milkyway",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/black-mesa-stars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D4ECFF",
+   "date": "#FFBCCE",
+   "art": {
+    "template": "black-mesa-stars-art",
+    "title": "Black Mesa",
+    "description": "The Milky Way climbs over the long flat top of Black Mesa in Oklahoma, one small tent glowing on the grass, a slow meteor.",
+    "gif": "gallery/black-mesa-stars-art.gif"
+   }
+  },
+  {
+   "template": "tulsa-deco",
+   "title": "Tulsa Deco",
+   "description": "Art Deco towers in Tulsa catch the last sun, zigzags and terracotta, pigeons turning round the tallest as the street lamps come on.",
+   "tags": [
+    "oklahoma",
+    "artdeco",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "creative",
+   "face_gif": "gallery/tulsa-deco.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D4ECFF",
+   "date": "#FFBCCE",
+   "art": {
+    "template": "tulsa-deco-art",
+    "title": "Tulsa Deco",
+    "description": "Art Deco towers in Tulsa catch the last sun, zigzags and terracotta, pigeons turning round the tallest as the street lamps come on.",
+    "gif": "gallery/tulsa-deco-art.gif"
+   }
+  },
+  {
+   "template": "rodeo-dusk",
+   "title": "Small-Town Rodeo",
+   "description": "A horse and rider lean hard round a barrel in a small-town rodeo arena at dusk, dust hanging in the floodlights, the wooden bleachers full.",
+   "tags": [
+    "oklahoma",
+    "rodeo",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "creative",
+   "face_gif": "gallery/rodeo-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D4ECFF",
+   "date": "#FFBCCE",
+   "art": {
+    "template": "rodeo-dusk-art",
+    "title": "Small-Town Rodeo",
+    "description": "A horse and rider lean hard round a barrel in a small-town rodeo arena at dusk, dust hanging in the floodlights, the wooden bleachers full.",
+    "gif": "gallery/rodeo-dusk-art.gif"
+   }
+  },
+  {
+   "template": "okc-canal-dusk",
+   "title": "Oklahoma City Canal",
+   "description": "A small water taxi glides along the canal between old brick warehouses in Oklahoma City at dusk, warm lights wound through the trees.",
+   "tags": [
+    "oklahoma",
+    "canal",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "creative",
+   "face_gif": "gallery/okc-canal-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D4ECFF",
+   "date": "#FFBCCE",
+   "art": {
+    "template": "okc-canal-dusk-art",
+    "title": "Oklahoma City Canal",
+    "description": "A small water taxi glides along the canal between old brick warehouses in Oklahoma City at dusk, warm lights wound through the trees.",
+    "gif": "gallery/okc-canal-dusk-art.gif"
+   }
+  },
+  {
+   "template": "natural-falls-hollow",
+   "title": "Ozark Hollow",
+   "description": "A luna moth rests on a mossy trunk in a green hollow of the Ozark foothills in Oklahoma, where a thin waterfall drops into a ferny pool.",
+   "tags": [
+    "oklahoma",
+    "lunamoth",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/natural-falls-hollow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "natural-falls-hollow-art",
+    "title": "Ozark Hollow",
+    "description": "A luna moth rests on a mossy trunk in a green hollow of the Ozark foothills in Oklahoma, where a thin waterfall drops into a ferny pool.",
+    "gif": "gallery/natural-falls-hollow-art.gif"
+   }
+  },
+  {
+   "template": "red-dirt-road",
+   "title": "Red Dirt Road",
+   "description": "A box turtle crosses a wet red dirt road in Oklahoma after the rain, puddles full of sky between green fields.",
+   "tags": [
+    "oklahoma",
+    "turtle",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/red-dirt-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "red-dirt-road-art",
+    "title": "Red Dirt Road",
+    "description": "A box turtle crosses a wet red dirt road in Oklahoma after the rain, puddles full of sky between green fields.",
+    "gif": "gallery/red-dirt-road-art.gif"
+   }
+  },
+  {
+   "template": "tallgrass-bison",
+   "title": "Tallgrass Prairie",
+   "description": "A bison and her rust-red calf graze the flowering tallgrass prairie of Oklahoma at sunrise, dew shining, a meadowlark singing on a stem.",
+   "tags": [
+    "oklahoma",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/tallgrass-bison.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "tallgrass-bison-art",
+    "title": "Tallgrass Prairie",
+    "description": "A bison and her rust-red calf graze the flowering tallgrass prairie of Oklahoma at sunrise, dew shining, a meadowlark singing on a stem.",
+    "gif": "gallery/tallgrass-bison-art.gif"
+   }
+  },
+  {
+   "template": "onion-burger-diner",
+   "title": "Onion Burger",
+   "description": "Onion burgers hiss on a diner griddle at noon: a spatula presses one, cheese melts on the next, and steam fogs the window on a small Oklahoma main street.",
+   "tags": [
+    "oklahoma",
+    "burger",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "creative",
+   "face_gif": "gallery/onion-burger-diner.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "onion-burger-diner-art",
+    "title": "Onion Burger",
+    "description": "Onion burgers hiss on a diner griddle at noon: a spatula presses one, cheese melts on the next, and steam fogs the window on a small Oklahoma main street.",
+    "gif": "gallery/onion-burger-diner-art.gif"
+   }
+  },
+  {
+   "template": "gloss-mountains",
+   "title": "Gloss Mountains",
+   "description": "The red mesas of the Gloss Mountains in Oklahoma glitter with crystal at sunset, a trail of steps climbing one side, a turkey vulture circling.",
+   "tags": [
+    "oklahoma",
+    "mesa",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/gloss-mountains.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "gloss-mountains-art",
+    "title": "Gloss Mountains",
+    "description": "The red mesas of the Gloss Mountains in Oklahoma glitter with crystal at sunset, a trail of steps climbing one side, a turkey vulture circling.",
+    "gif": "gallery/gloss-mountains-art.gif"
+   }
+  },
+  {
+   "template": "wichita-mountains-longhorns",
+   "title": "Wichita Mountains",
+   "description": "Longhorns rest by a small lake among the worn pink granite of the Wichita Mountains in Oklahoma, a collared lizard on a boulder.",
+   "tags": [
+    "oklahoma",
+    "longhorn",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/wichita-mountains-longhorns.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "wichita-mountains-longhorns-art",
+    "title": "Wichita Mountains",
+    "description": "Longhorns rest by a small lake among the worn pink granite of the Wichita Mountains in Oklahoma, a collared lizard on a boulder.",
+    "gif": "gallery/wichita-mountains-longhorns-art.gif"
+   }
+  },
+  {
+   "template": "salt-plains-shorebirds",
+   "title": "Great Salt Plains",
+   "description": "Avocets and black-necked stilts feed at dawn on the flooded white flats of the Great Salt Plains in Oklahoma as the last storm cloud leaves.",
+   "tags": [
+    "oklahoma",
+    "avocet",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/salt-plains-shorebirds.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "salt-plains-shorebirds-art",
+    "title": "Great Salt Plains",
+    "description": "Avocets and black-necked stilts feed at dawn on the flooded white flats of the Great Salt Plains in Oklahoma as the last storm cloud leaves.",
+    "gif": "gallery/salt-plains-shorebirds-art.gif"
+   }
+  },
+  {
+   "template": "supercell-horizon",
+   "title": "Supercell",
+   "description": "A lone supercell stands far off over open Oklahoma wheat at sunset, lit peach and violet, lightning glowing slowly inside it, a gravel road running to it.",
+   "tags": [
+    "storm",
+    "oklahoma",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/supercell-horizon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "supercell-horizon-art",
+    "title": "Supercell",
+    "description": "A lone supercell stands far off over open Oklahoma wheat at sunset, lit peach and violet, lightning glowing slowly inside it, a gravel road running to it.",
+    "gif": "gallery/supercell-horizon-art.gif"
+   }
+  },
+  {
+   "template": "wheat-elevator",
+   "title": "Wheat Country",
+   "description": "A tall white grain elevator stands over ripe Oklahoma wheat while the wind runs through it in waves, a pickup raises dust on a dirt road and a scissor-tailed flycatcher loops from its post.",
+   "tags": [
+    "oklahoma",
+    "wheat",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/wheat-elevator.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "wheat-elevator-art",
+    "title": "Wheat Country",
+    "description": "A tall white grain elevator stands over ripe Oklahoma wheat while the wind runs through it in waves, a pickup raises dust on a dirt road and a scissor-tailed flycatcher loops from its post.",
+    "gif": "gallery/wheat-elevator-art.gif"
+   }
+  },
+  {
+   "template": "turner-falls",
+   "title": "Turner Falls",
+   "description": "Swimmers float in a blue-green pool below a wide waterfall on mossy travertine in the Arbuckle Mountains of Oklahoma, dragonflies over the reeds.",
+   "tags": [
+    "oklahoma",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "oklahoma",
+   "category": "nature",
+   "face_gif": "gallery/turner-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B3A22",
+   "date": "#6A0E1C",
+   "art": {
+    "template": "turner-falls-art",
+    "title": "Turner Falls",
+    "description": "Swimmers float in a blue-green pool below a wide waterfall on mossy travertine in the Arbuckle Mountains of Oklahoma, dragonflies over the reeds.",
+    "gif": "gallery/turner-falls-art.gif"
    }
   }
  ]
