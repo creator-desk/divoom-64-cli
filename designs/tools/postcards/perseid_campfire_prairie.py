@@ -318,7 +318,7 @@ PROPPED = {
 }
 # on their backs, faces up, knees bent; the one on the left has the head to the right and an elbow out behind it, the other lifts an arm to point later
 FLAT = {
-    'right': ['..k..k.', '.kkkkk.', '.kkekke', 'kkkkkbr', 'kmkmkkr', 'kkmkmkr', '.kmkkr.', '..fkf..'],
+    'right': ['..........TT.....', '.........tTTT....', '..ss....ttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
     'raise': ['...SS............', '....s............', '....cC....TT.....', '.....cC..tTTT....', '..ss..cCttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
     'lift': ['..........TT.....', '....sS...tTTT....', '..ss.cCcttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
     'left': ['.....TT..........', '....TTTt.........', '...TTtttt....ss..', '..TTt.tttCC.Sesh.', '.TTt..tCCCCsSsshh', '.TT...ccccccsshhh', 'uuu....cccccc.hh.'],
