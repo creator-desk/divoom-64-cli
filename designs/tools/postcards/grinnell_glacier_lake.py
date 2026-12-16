@@ -66,6 +66,8 @@ pk.register_ramps({
     'mt_grinnell_stone': pk.make_ramp(['#1E1A3C', '#443858', '#786474', '#AA948E', '#DAC4AC', '#FFF2D6']),
     # hoary marmot: near-black brown (0-1), umber (2-3), grizzled brown-grey (4-5), silver (6-8), white (9-10)
     'mt_grinnell_fur': pk.make_ramp(['#180E22', '#44303C', '#86706E', '#B8ACAC', '#E4DEDA', '#FFFFF8']),
+    # its face, back, rump and tail: ink brown (0-1), umber (2-3), grey-brown (4-5), tan (6-7), pale (8-10)
+    'mt_grinnell_brown': pk.make_ramp(['#20142A', '#4A363A', '#7C5E54', '#A88A76', '#D2B8A0', '#F6E8D6']),
 })
 FINE = ('mt_day',)                    # laid in quarter steps; the others in half steps
 
@@ -356,17 +358,18 @@ def moraine(T, crest, blocks, seed=4):
 
 # ---- the marmot and the hikers
 
-# the hoary marmot, facing left, its feet on the last row: n nose, m white muzzle, e eye, k dark cap, o ear, s silver front, S its grizzled grey, g grey-brown back, D forearm, p black paws, r brown rump, t rust tail, T its dark end
+# the hoary marmot, facing left, its feet on the last row, on the hikers' own scale as nearly as the panel allows: f grey-brown face, m its one pale muzzle pixel, e eye, k small dark cap, s silver shoulder, S grizzled grey, g brown back,
+# p dark paws, r brown rump, t rust tail, T its dark end
 MARMOT = {
-    'up': ['...kko.....', '.mkkkkg....', 'mmekkSg....', 'nmssSSgg...', '..ssSSgg...', '.DssSSggg..', '.pDsSSggrr.', '..ssSSgrrrt', '..sSSggrrtt', '.ppp.pprttT'],
-    'call': ['.n.kko.....', 'mmmkkkg....', '.pmekkg....', '..mssSgg...', '..ssSSgg...', '.DssSSggg..', '.pDsSSggrr.', '..ssSSgrrrt', '..sSSggrrtt', '.ppp.pprttT'],
-    'look': ['...okk.....', '..gkkkkkm..', '..gSkkemm..', '..sSSssmn..', '..ssSSg....', '.DssSSggg..', '.pDsSSggrr.', '..ssSSgrrrt', '..sSSggrrtt', '.ppp.pprttT'],
-    'half': ['...kko......', '.mkkkkgg....', 'mmekkSSgg...', 'nmssSSSggg..', '..ssSSSggrrt', '..DsSSggrrtt', '..pp.ppprttT'],
-    'low': ['...kko.ggg....', '.mkkkkSSSggg..', 'mmekkSSSSSggr.', 'nmssSSSSSggrrr', '...DsSSggrrrtt', '...pp.pppp.ttT'],
-    'nose': ['........gg....', '...kkoSSSggg..', '.mkkkkSSSSggr.', 'mmekkSSSSggrrr', 'nmsDsSSggrrrtt', '...pp.pppp.ttT'],
+    'up': ['..fkk....', '.fefkg...', '.mffsg...', '..sssSg..', '.pSssSgr.', '..SSSgrrt', '.pp.pp.tT'],
+    'call': ['.mfkk....', '.ffekg...', '..ffsg...', '..sssSg..', '.pSssSgr.', '..SSSgrrt', '.pp.pp.tT'],
+    'look': ['...kkf...', '..gkfef..', '..gsffm..', '..sssSg..', '.pSssSgr.', '..SSSgrrt', '.pp.pp.tT'],
+    'half': ['..fkkg....', '.fefkssg..', '.mffssSgr.', '..pSsSgrrt', '..pp.pp.tT'],
+    'low': ['..fkksgg.', '.fefksSgr', '.mffsSgrt', '..pp.pp.T'],
+    'nose': ['.....sgg.', '..fkksSgr', '.fefksSgt', '.mfpp.ppT'],
 }
-FUR = dict(n=('mt_grinnell_fur', 0.2), p=('mt_grinnell_fur', 0.8), k=('mt_grinnell_fur', 2.0), e=('mt_grinnell_fur', 0.0), m=('mt_grinnell_fur', 9.2), o=('mt_grinnell_fur', 4.6), s=('mt_grinnell_fur', 7.4), S=('mt_grinnell_fur', 6.0), g=('mt_grinnell_fur', 4.2), D=('mt_grinnell_fur', 3.6),
-           r=('mt_bison', 4.0), t=('mt_bison', 5.4), T=('mt_bison', 2.0))
+FUR = dict(k=('mt_grinnell_fur', 2.2), e=('mt_grinnell_fur', 0.0), f=('mt_grinnell_brown', 4.8), m=('mt_grinnell_fur', 7.8), s=('mt_grinnell_fur', 7.0), S=('mt_grinnell_fur', 5.4), g=('mt_grinnell_brown', 4.0), p=('mt_grinnell_fur', 0.8), r=('mt_grinnell_brown', 3.2),
+           t=('mt_grinnell_brown', 4.4), T=('mt_grinnell_brown', 1.4))
 # what it does, pose by pose
 ACT = ['up'] * 3 + ['call'] * 5 + ['up'] + ['look'] * 4 + ['up'] + ['half'] + ['low'] * 3 + ['nose'] * 4 + ['low'] * 2 + ['nose'] * 2 + ['low'] * 2 + ['half'] + ['up'] * 3
 
@@ -410,10 +413,10 @@ PLAN = {
         dirt=([(8, 29), (12, 24.6), (17, 24), (16, 26), (14, 29)], [(46, 29), (47, 23), (49, 18), (52, 20), (52, 29)]), front=26, lake=28,
         falls=([(21, 11, 1), (21, 15, 1), (20, 16, 1), (20, 22, 1)], [(57, 8, 1), (57, 13, 1), (58.6, 14, 1), (58.6, 24, 1)]),
         floes=(('far', 25, 30), ('nub', 46, 31), ('chip', 33, 34), ('berg', 50, 41), ('tilt', 27, 41), ('bit', 57, 47), ('slab', 29, 52), ('nub', 7, 33)), tips=6, ring=(36.5, 51.0),
-        crest2=[(-2, 48), (5, 49), (11, 50), (17, 51), (21, 54), (25, 58), (30, 60), (36, 61), (41, 59), (46, 56), (51, 54), (57, 52), (66, 50)],
-        blocks=((-2, 50, 8, 3, 1, 5.0), (8, 51, 6, 3, -1, 5.4), (59, 51, 7, 5, -1, 3.2), (16, 53, 6, 3, 1, 4.6), (4, 54, 9, 4, 1, 5.6), (-3, 57, 8, 5, 1, 4.8), (14, 57, 7, 4, -1, 5.0), (24, 60, 7, 4, 1, 5.4), (7, 60, 9, 4, -1, 4.6), (34, 61, 6, 3, 0, 4.8),
-                (43, 59, 19, 5, 0, 5.6)),
-        people=dict(A=(6, 51), B=(0, 50), C=(16, 53)), marmot=(48, 59)),
+        crest2=[(-2, 48), (5, 49), (11, 50), (17, 51), (21, 54), (25, 58), (30, 60), (36, 61), (41, 62), (51, 62), (54, 59), (57, 56), (60, 54), (66, 52)],
+        blocks=((-2, 50, 8, 3, 1, 5.0), (8, 51, 6, 3, -1, 5.4), (60, 54, 7, 5, -1, 3.2), (16, 53, 6, 3, 1, 4.6), (4, 54, 9, 4, 1, 5.6), (-3, 57, 8, 5, 1, 4.8), (14, 57, 7, 4, -1, 5.0), (24, 60, 7, 4, 1, 5.4), (7, 60, 9, 4, -1, 4.6), (34, 61, 6, 3, 0, 4.8),
+                (43, 61, 17, 4, 0, 5.6)),
+        people=dict(A=(6, 51), B=(0, 50), C=(16, 53)), marmot=(46, 61)),
     False: dict(
         sky=[(0, 1.25), (4, 1.75), (14, 2.25), (20, 3.25), (25, 5.5), (29, 8.0), (33, 9.25)],
         crest=[(-2, 19), (1, 18), (3, 16), (5, 17), (7, 20), (9, 21), (11, 25), (14, 28), (19, 29.6), (25, 30.6), (33, 31), (40, 30), (46, 28.6), (49, 27), (51, 23), (53, 17), (55, 11), (57, 7), (59, 6), (61, 8), (66, 8)],
@@ -426,9 +429,9 @@ PLAN = {
         dirt=([(9, 42), (13, 37.6), (17, 37.4), (16, 39), (14, 42)], [(47, 42), (48, 37), (50, 34), (53, 35), (53, 42)]), front=39, lake=41,
         falls=([(13, 29, 1), (13, 32, 1), (12, 33, 1), (12, 37, 1)], [(61, 13, 1), (61, 22, 1), (60, 23, 1), (60, 35, 1)]),
         floes=(('far', 17, 43), ('nub', 33, 44), ('chip', 24, 47), ('berg', 44, 50), ('flat', 22, 53), ('bit', 57, 47), ('slab', 29, 59)), tips=6, ring=(36.5, 58.0),
-        crest2=[(-2, 55), (5, 55), (11, 56), (17, 58), (21, 60), (25, 62), (30, 65), (40, 65), (45, 62), (49, 60), (57, 58), (66, 57)],
-        blocks=((-2, 56, 8, 3, 1, 5.0), (8, 57, 6, 3, -1, 5.4), (59, 57, 7, 5, -1, 3.2), (16, 59, 6, 3, 1, 4.6), (4, 60, 9, 4, 1, 5.6), (-3, 62, 8, 5, 1, 4.8), (14, 62, 8, 4, -1, 5.0), (44, 62, 19, 4, 0, 5.6)),
-        people=dict(A=(6, 57), B=(0, 56), C=(17, 60)), marmot=(48, 62)),
+        crest2=[(-2, 55), (5, 55), (11, 56), (17, 58), (21, 60), (25, 62), (30, 65), (40, 65), (51, 63), (54, 60), (57, 58), (60, 57), (66, 55)],
+        blocks=((-2, 56, 8, 3, 1, 5.0), (8, 57, 6, 3, -1, 5.4), (60, 57, 7, 5, -1, 3.2), (16, 59, 6, 3, 1, 4.6), (4, 60, 9, 4, 1, 5.6), (-3, 62, 8, 5, 1, 4.8), (14, 62, 8, 4, -1, 5.0), (43, 62, 17, 4, 0, 5.6)),
+        people=dict(A=(6, 57), B=(0, 56), C=(17, 60)), marmot=(46, 62)),
 }
 
 
