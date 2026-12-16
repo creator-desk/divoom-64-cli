@@ -1,9 +1,9 @@
 """oyster-tongers-bay: Oyster Bay, flat dories on a glassy Prince Edward Island bay at dawn, for a 64x64 LED panel.
 
-The picture. A small flat-bottomed dory in worn mint paint lies on still water. One person in a yellow life jacket and green waders stands in it and works a pair of long oyster tongs, two thin shafts pinned together low
-down with a rake and basket at the foot; they make a narrow V that meets under the water. Between the two people a culling board lies across the rails with a heap of grey oysters, a few of them showing a pale inside, and
+The picture. A small flat-bottomed dory in worn mint paint lies on still water. One person in a yellow life jacket and green waders stands in it and works a pair of long oyster tongs, two honey-coloured wooden shafts pinned together low
+down with two small toothed iron rakes at the foot; they make a narrow V that meets under the water. Between the two people a culling board lies across the rails with a heap of grey oysters, a few of them showing a pale inside, and
 the second person, in a red life jacket, sorts them. Two more dories work farther off, smaller and bluer. The lilac, rose and peach of the sky lie in the water as broad broken bands; a low dark green shore on a brick-red
-bank ends in a point, with thin mist at its foot. Dark floats on the oyster lines run away on the right and close together towards the horizon. A great blue heron stands in the shallows on the left.
+bank ends in a point, with thin mist at its foot. Two lines of small slate floats run away on the right towards one far point. A great blue heron stands in the shallows on the left.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The tongs open and close twice on the bed and bite; the weight sets the dory a row lower, her reflection with her; the rake comes up streaming with
 oysters, swings over the board and opens; the empty tongs go down again. The sorter picks three oysters over and puts them down behind the rail. Rings spread where the rake leaves and enters the water. At the end the heron
@@ -165,8 +165,8 @@ def sky(T, stops, glow=None, ramp='pe_day'):
 
 # H the horizon's row; wl the near dory's waterline; x0 its bow; line the column where the buoy lines meet
 PLAN = {
-    True: dict(H=17, wl=47, x0=14, meet=46, sky=[(0, 0.5), (5, 2.25), (9, 4.5), (13, 6.75), (17, 9.0)], heron=(2, 60), far=((0, 29, 'mid'), (48, 22, 'far'))),
-    False: dict(H=30, wl=56, x0=14, meet=46, sky=[(0, 1.5), (6, 2.0), (14, 3.5), (21, 5.25), (26, 7.0), (30, 9.0)], heron=(2, 62), far=((0, 40, 'mid'), (48, 35, 'far'))),
+    True: dict(H=17, wl=47, x0=14, meet=46, sky=[(0, 0.5), (5, 2.25), (9, 4.5), (13, 6.75), (17, 9.0)], heron=(2, 60), far=((2, 29, 'mid'), (48, 25, 'far'))),
+    False: dict(H=30, wl=56, x0=14, meet=46, sky=[(0, 1.5), (6, 2.0), (14, 3.5), (21, 5.25), (26, 7.0), (30, 9.0)], heron=(2, 62), far=((2, 41, 'mid'), (48, 38, 'far'))),
 }
 
 
@@ -210,7 +210,7 @@ def shore(T, P):
         for j in range(1 + (x > 56)):
             T.dot(x, H - 1 - j, 'pe_oyster_bay', 3.8 + 0.6 * j)
     for x in range(44):                                                                   # the shore in the water, broken
-        for d in range(1 if x < 18 else 3 if 27 < x < 41 else 6):          # plain water behind the second dory and the tongs
+        for d in range(1 if x < 18 else 2 if 17 < x < 46 else 6):          # plain water behind the second dory and the tongs
             if float(vn(x / 5.0, d * 1.3, 1.0, 31)) > 0.16 + 0.13 * d:
                 T.dot(x, H + d, 'pe_field' if d > 1 else 'pe_cliff', 1.8 if d > 1 else 2.4)
     for a, b, y in ((0, 13, 0), (9, 24, 1), (21, 34, 0), (30, 47, 1), (41, 58, 0)):          # thin mist, in level pieces
@@ -218,30 +218,23 @@ def shore(T, P):
             T.dot(x, H + y, 'pe_oyster_sky', 5.0 if a < x < b - 1 else 4.0)
 
 
-# the lines of floats: columns to the right of the meeting place for each row down, and where along it the first float lies
-LINES = [(0.34, 8.0), (0.78, 8.8), (1.45, 7.6)]
+# the two lines of floats: columns to the right of the meeting place for each row down
+LINES = (0.30, 0.82)
 
 
 def floats(T, P):
-    """Rows of small dark floats on the oyster lines, closing together towards the horizon, each low in the water, its top catching the light, over its own short reflection; the line itself is a faint darker thread."""
-    water = T.index('pe_oyster_bay')
-    for side, d in LINES:
-        for k in range(int(d), N - P['H']):
-            x, y = int(round(P['meet'] + side * k)) + 1, P['H'] + k
-            if x < N and T.name[y, x] == water:
-                T.step[y, x] = max(0, T.step[y, x] - 0.8)
+    """Two rows of small floats on the oyster lines, running to one far point: a slate a few steps under the water's own tone, 1 px far off and 2 px near us with one paler pixel on top."""
+    was = T.step.copy()
+    for side in LINES:
+        d = 11.0
         while P['H'] + d < N - 1:
             x, y = int(round(P['meet'] + side * d)), int(round(P['H'] + d))
-            wide = 4 if d > 28 else 3 if d > 17 else 2
-            for a in range(wide):
-                T.dot(x + a, y, 'pe_mussel', 1.0)
-            if d > 17:
-                for a in range(wide // 4, wide // 4 + 2):
-                    T.dot(x + a, y - 1, 'pe_mussel', 4.6)
-            if d > 17:
-                for a in range(1, wide):
-                    T.dot(x + a, y + 2, 'pe_mussel', 3.0)
-            d *= 1.27
+            if x + 1 < N:
+                for a in range(2 if d > 15 else 1):
+                    T.dot(x + a, y, 'pe_oyster_bay', max(0.5, was[y, x] - 2.4))
+                if d > 15:
+                    T.dot(x, y - 1, 'pe_oyster_bay', min(8.0, was[y - 1, x] + 1.7))
+            d += max(2.0, 0.13 * d)
 
 
 # ---- the near dory
@@ -253,11 +246,11 @@ TONGER = {
              'CCcshh..',
              '.sessh..',
              '.sssz...',
-             '..lvvl..',
-             '.vvkvVl.',
-             '.vvkvVl.',
-             '.vvkvVl.',
-             '.vvkvV..',
+             '..vvvv..',
+             '.vvkvvV.',
+             '.vvkvvV.',
+             '.vvkvvV.',
+             '.vvkvvV.',
              '.wwwwW..',
              '.wwwwW..',
              '.wwwWW..',
@@ -269,10 +262,10 @@ TONGER = {
              '..CCcshh',
              '...sessh',
              '...sssz.',
-             '...lvvl.',
-             '..vvkvVl',
-             '..vvkvVl',
-             '..vvkvVl',
+             '...vvvv.',
+             '..vvkvvV',
+             '..vvkvvV',
+             '..vvkvvV',
              '..vvkvV.',
              '.wwwwW..',
              '.wwwwW..',
@@ -281,34 +274,24 @@ TONGER = {
              '.ww.WW..',
              '.ww.WW..'],
 }
-TONGER_INK = dict(c=('pe_blue', 2.6), C=('pe_blue', 1.2), h=('pe_fox', 1.2), s=('pe_skin', 7.4), z=('pe_skin', 5.8), e=('pe_fox', 0.6), v=('pe_butter', 5.6), V=('pe_butter', 3.6), k=('pe_blue', 2.0),
-                  l=('pe_white', 4.6), L=('pe_white', 2.6), w=('pe_field', 2.8), W=('pe_field', 1.4))
+TONGER_INK = dict(c=('pe_blue', 2.6), C=('pe_blue', 1.2), h=('pe_fox', 1.2), s=('pe_skin', 7.4), z=('pe_skin', 5.8), e=('pe_fox', 1.4), v=('pe_butter', 5.6), V=('pe_butter', 3.6), k=('pe_blue', 2.0),
+                  l=('pe_white', 6.6), L=('pe_white', 3.6), w=('pe_field', 2.8), W=('pe_field', 1.4))
 SORTER = {
-    'sort': ['..ccc..',
-             '.ccccc.',
-             '.hhssCC',
-             '.hsses.',
-             '..zsss.',
-             '.vvvv..',
-             'lVvkvv.',
-             'lVvkvv.',
-             '.Vvvv..',
-             '.wwwwww',
-             '.wwwwww'],
-    'look': ['.ccc...',
-             'ccccc..',
-             'hhssCC.',
-             'hsses..',
-             '.zsss..',
-             '.vvvv..',
-             'lVvkvv.',
-             'lVvkvv.',
-             '.Vvvv..',
-             '.wwwwww',
-             '.wwwwww'],
+    'sort': ['..cccc..',
+             '.cccccc.',
+             '.cccCCCC',
+             '.zssses.',
+             '.hsssps.',
+             '..zsss..',
+             '...zz...',
+             '.vvvvv..',
+             'vvvkvvv.',
+             'Vvvkvvv.',
+             '.Vvvvv..',
+             '.wwwwww.'],
 }
-SORTER_INK = dict(c=('pe_marram', 7.0), C=('pe_marram', 4.6), h=('pe_mussel', 0.8), s=('pe_skin', 5.0), z=('pe_skin', 3.8), e=('pe_mussel', 0.0), v=('pe_berry', 5.4), V=('pe_berry', 3.4), k=('pe_mussel', 2.0),
-                  l=('pe_blue', 3.4), L=('pe_blue', 2.0), w=('pe_mussel', 4.4), W=('pe_mussel', 2.6))
+SORTER_INK = dict(c=('pe_marram', 7.0), C=('pe_marram', 5.0), h=('pe_fox', 1.6), s=('pe_skin', 6.4), z=('pe_skin', 5.2), p=('pe_skin', 7.6), e=('pe_fox', 1.4), v=('pe_berry', 5.4), V=('pe_berry', 3.4), k=('pe_mussel', 3.0),
+                  l=('pe_blue', 4.6), L=('pe_blue', 3.0), w=('pe_mussel', 4.4))
 
 
 def seg(T, a, b, name, step):
@@ -370,7 +353,7 @@ REST = (20, 14, -1, 8, 32, 'work', 0)
 SHUT = (20, 14, -1, 4, 32, 'work', 0)
 WORK = [REST, REST, REST, SHUT, SHUT, SHUT, REST, REST, REST, SHUT, SHUT, SHUT,
         (20, 10, 0, 3, 28, 'work', 1), (20, 6, 1, 2, 26, 'back', 1), (20, 2, 2, 2, 23, 'back', 1), (20, -2, 3, 2, 20, 'back', 1), (18, -5, 3, 2, 17, 'work', 1), (14, -6, 5, 2, 16, 'over', 1),
-        (14, -6, 5, 5, 16, 'over', 0), (14, -7, 5, 5, 15, 'over', 0), (18, -4, 3, 3, 18, 'work', 2), (20, 1, 2, 3, 23, 'work', 2), (20, 6, 1, 5, 26, 'work', 2), (20, 10, 0, 7, 28, 'work', 2)]
+        (14, -6, 5, 5, 16, 'over', 0), (14, -7, 5, 5, 15, 'over', 0), (18, -4, 3, 3, 18, 'work', 2), (20, 1, 2, 3, 23, 'work', 2), (20, 3, 1, 5, 26, 'work', 2), (20, 6, 0, 7, 28, 'work', 2)]
 WORK += [REST] * (BEATS - len(WORK))
 
 
@@ -378,35 +361,41 @@ def tongs_at(p, x0, r):
     """(rake column, rake row, left top, right top) in panel pixels."""
     x, y, lean, wide, high = WORK[p][:5]
     bx, by = x0 + x + 0.5, r + y
-    return bx, by, (bx + lean - wide / 2, by - high), (bx + lean + wide / 2, by - high)
+    top = max(by - high, r - 18)                                                        # the tops stay on the water, under the far shore
+    return bx, by, (bx + lean - wide / 2, top), (bx + lean + wide / 2, top)
 
 
-def tongs(T, p, x0, r, hold=False):
-    """Two long shafts pinned together low down, with a small rake and basket on each; what is under water is left out."""
+def pole_at(top, pin, y):
+    """The column of a shaft's light side at a row."""
+    return math.floor(top[0] + (pin[0] - top[0]) * (y - top[1]) / max(1, pin[1] - top[1]))
+
+
+# the rake by state: K iron, t its teeth; open and shut empty, and full
+RAKE = {
+    'open': ['...KK...', 'KKK..KKK', 'K......K', 'KKt..tKK', 'K......K', 'KKt..tKK'],
+    'shut': ['...KK...', '.KK..KK.', '.K....K.', '.KK..KK.', '.K....K.', '.KK..KK.'],
+    'full': ['...KK...', '..KoKp..', '.KpoOoK.', '.KoOpoOK', '..KKKK..'],
+}
+
+
+def tongs(T, p, x0, r):
+    """Two long wooden shafts pinned together low down, honey with a darker edge, and at the foot two small facing iron rakes; what is under water is left out."""
     bx, by, left, right = tongs_at(p, x0, r)
     wide, full = WORK[p][3], WORK[p][6]
     low = r + 8                                                                         # the water where they go in, a little nearer than the hull
     pin = (bx, by - 4)
-    for top, step in ((right, 1.4), (left, 0.6)):
-        n = int(pin[1] - top[1])
-        for i in range(n + 1):
-            y = top[1] + i
-            if y <= low:
-                T.dot(math.floor(top[0] + (pin[0] - top[0]) * i / max(1, n)), y, 'pe_wood', step)
-    if full == 0 and wide > 3:
-        rows = ['...KK...', '.KKKKKK.', 'KgK..KgK', 'KgK..KgK', '.KK..KK.']
-    elif full == 1:
-        rows = ['...KK...', '..KoKpK.', '.KpoOoOK', '.KoOpoOK', '..KKKK..']
-    else:
-        rows = ['...KK...', '..KKKK..', '.KgKgKK.', '.KgKgKK.', '..KKKK..']
-    x = math.floor(bx) - 3
+    for edge in (True, False):
+        for top, step in ((left, 7.0), (right, 6.4)):
+            for y in range(int(top[1]), min(low, int(pin[1])) + 1):
+                T.dot(pole_at(top, pin, y) + edge, y, 'pe_hay', 1.6 if edge else step)
+    rows = RAKE['full' if full == 1 else 'open' if wide > 3 else 'shut']
     for j, row in enumerate(rows):
         y = by - 4 + j
         if y <= low:
             for i, ch in enumerate(row):
-                ink = dict(K=('pe_mussel', 0.8), g=('pe_mussel', 5.2), t=('pe_mussel', 2.0), **SHELL).get(ch)
+                ink = dict(K=('pe_mussel', 1.0), t=('pe_mussel', 1.0), **SHELL).get(ch)
                 if ink:
-                    T.dot(x + i, y, *ink)
+                    T.dot(math.floor(bx) - 3 + i, y, *ink)
 
 
 def tonger(T, p, x0, r):
@@ -414,19 +403,35 @@ def tonger(T, p, x0, r):
     T.sprite(TONGER['back' if pose == 'back' else 'work'], x0 + 24 - 4 * (pose == 'over'), r, TONGER_INK)
 
 
-def arms(T, p, x0, r):
+def sleeve(T, joints, ink, shade):
+    """An arm two rows deep through shoulder, elbow and wrist."""
+    for lower, c in ((1, shade), (0, ink)):
+        for a, b in zip(joints, joints[1:]):
+            seg(T, (a[0], a[1] + lower), (b[0], b[1] + lower), *c)
+
+
+def grips(p, x0, r):
+    """Where the far hand holds the left shaft and the near hand the right one."""
     bx, by, left, right = tongs_at(p, x0, r)
-    pose = WORK[p][5]
-    sx = x0 + 24 + (3 if pose == 'back' else -2 if pose == 'over' else 2)
-    for top, row, lower, name, st in ((left, r - (14 if pose == 'over' else 11), 1, 'l', -1.4), (right, r - (12 if pose == 'over' else 8), 0, 'l', 0)):
-        u = (row - top[1]) / max(1, (by - 4 - top[1]))
-        hx = math.floor(top[0] + (bx - top[0]) * u)
-        sh = (sx, r - 9)
-        el = ((sh[0] + hx) / 2 + 0.5, max(sh[1], row) + 1)
-        for a, b in ((sh, el), (el, (hx + 1, row))):
-            seg(T, a, b, TONGER_INK['l'][0], TONGER_INK['l'][1] + st)
-        T.dot(hx, row, 'pe_skin', 7.2 + st * 0.7)
-        T.dot(hx + 1, row, 'pe_skin', 6.0 + st * 0.7)
+    pin = (bx, by - 4)
+    row = min(r - 7, pin[1] - 2)
+    return (pole_at(left, pin, row - 2), row - 2), (pole_at(right, pin, row), row)
+
+
+def arms(T, p, x0, r, near):
+    """One arm of the tonger, from the shoulder to the hand on its shaft."""
+    far_hand, near_hand = grips(p, x0, r)
+    x = x0 + 24 + (2 if WORK[p][5] == 'back' else -4 if WORK[p][5] == 'over' else 0)
+    hand = near_hand if near else far_hand
+    sh = (x + 5, r - 9) if near else (x + 1, r - 10)
+    elbow = (x + 3, max(r - 7, hand[1])) if near else ((sh[0] + hand[0]) // 2 + 1, max(r - 8, hand[1]))
+    sleeve(T, (sh, elbow, (hand[0] + 2, hand[1])), TONGER_INK['l'], TONGER_INK['L'])
+
+
+def hands(T, p, x0, r):
+    for (x, y), s in zip(grips(p, x0, r), (6.6, 7.6)):
+        for a, b, c in ((0, 0, 0), (1, 0, 0), (0, 1, -1.2), (1, 1, -1.2)):
+            T.dot(x + a, y + b, 'pe_skin', s + c)
 
 
 # the sorter's hands by pose: the near hand's place from the bow and the rail, and what it holds
@@ -437,16 +442,13 @@ HEAPS = [0] * 18 + [1] * 5 + [0] * 9          # the fresh oysters land, and the 
 
 
 def sorter(T, p, x0, r):
-    pose = 'look' if 13 <= p <= 19 else 'sort'
-    T.sprite(SORTER[pose], x0 + 2, r - 1, SORTER_INK)
+    T.sprite(SORTER['sort'], x0 + 2, r - 1, SORTER_INK)
 
 
 def sorting_arm(T, p, x0, r):
     (hx, hy), held = SORT[p]
-    sh = (x0 + 5, r - 6)
-    el = ((sh[0] + x0 + hx) / 2, r - 3)
-    seg(T, sh, el, *SORTER_INK['l']), seg(T, el, (x0 + hx - 1, r + hy), *SORTER_INK['l'])
-    T.dot(x0 + hx, r + hy, *SORTER_INK['s'])
+    sleeve(T, ((x0 + 4, r - 5), ((x0 + 4 + x0 + hx) // 2, r - 4), (x0 + hx - 1, r + hy)), SORTER_INK['l'], SORTER_INK['L'])
+    T.dot(x0 + hx, r + hy, *SORTER_INK['p']), T.dot(x0 + hx, r + hy + 1, *SORTER_INK['s'])
     if held:
         T.dot(x0 + hx + 1, r + hy, *SHELL['p']), T.dot(x0 + hx + 1, r + hy - 1, *SHELL['O'])
 
@@ -454,8 +456,8 @@ def sorting_arm(T, p, x0, r):
 def dory(p, P):
     """The near dory and its two people, as a painting of its own, so that the water can mirror it."""
     T = Tones()
-    x0, r = P['x0'], P['wl'] - 6 + (12 <= p <= 23)                                        # the weight of the catch sets her a row lower
-    who = P['wl'] - 6 + (14 <= p <= 22)                                                   # the two on board follow a pose later
+    x0, r = P['x0'], P['wl'] - 6 + (11 <= p <= 24)                                        # the weight of the catch sets her a row lower
+    who = P['wl'] - 6 + (12 <= p <= 23)                                                   # the two on board follow a pose later
     hull_inside(T, x0, r)
     sorter(T, p, x0, who)
     tonger(T, p, x0, who)
@@ -466,8 +468,10 @@ def dory(p, P):
     board_front = [(x0 + 10 + i, r) for i in range(9)]
     for x, y in board_front:
         T.dot(x, y, 'pe_hay', 3.0)
+    arms(T, p, x0, P['wl'] - 6, near=False)
+    arms(T, p, x0, P['wl'] - 6, near=True)
     tongs(T, p, x0, P['wl'] - 6)
-    arms(T, p, x0, P['wl'] - 6)
+    hands(T, p, x0, P['wl'] - 6)
     return T
 
 
@@ -488,32 +492,33 @@ def reflect(im, D, wl, p, deep=15, squash=1.45):
                 im[y, x] = im[y, x] * (0.25 + 0.4 * u) + own[up, c] * (0.75 - 0.4 * u)
 
 
-# ---- the farther dories: h cap, s skin, v jacket, u other jacket, w waders, r rail, b hull, B its foot, P tongs, o heap
+# ---- the farther dories: h cap, s skin, v top, w waders, r rail, b hull, B its foot, P tongs
 FAR = {
-    'mid': ['P...P...........',
-            '.P..P..hh.......',
-            '.P..P..hs.......',
-            '.P.Psssvvv.hh...',
-            '..PP...vvv..sh..',
-            'r.PP...vv..uuu..',
-            'rr.P...wwoouw...',
-            '.rrrrrrrrrrrrrrr',
-            '.bbbbbbbbbbbbbb.',
-            '..BBBBBBBBBBBB..'],
-    'far': ['.....h..P',
-            '.....vsP.',
-            '.....vP..',
-            'r....w...',
-            'rrrrrrrr.',
-            '.BBBBBB..'],
+    'mid': ['......hh....',
+            '......ss....',
+            'P..P.vvvV...',
+            'P..P.vvvV...',
+            '.P.PsvvvV...',
+            '.P.P..vV....',
+            '..PP..ww....',
+            'r.PP..ww....',
+            'rrrrrrrrrrrr',
+            '.bbbbbbbbbb.',
+            '..BBBBBBBB..'],
+    'far': ['....hh..',
+            '....ss..',
+            '...vvvv.',
+            '...vvvv.',
+            'r...ww..',
+            'rrrrrrrr',
+            '.BBBBBB.'],
 }
 
 
 def far_dory(T, x, wl, kind):
-    k = 0.0 if kind == 'mid' else 1.6
-    T.sprite(FAR[kind], x, wl - 1, dict(h=('pe_mussel', 2.6 + k), s=('pe_skin', 5.6), v=('pe_berry', 4.4 + k), u=('pe_butter', 4.6), w=('pe_mussel', 3.2 + k), r=('pe_white', 4.0), b=('pe_blue', 3.8 + k / 2), B=('pe_blue', 1.6 + k),
-                                         P=('pe_mussel', 2.0 + k), o=('pe_oyster_shell', 5.0)))
-    for d, a, b in ((0, 2, 13), (1, 4, 12), (2, 1, 6), (2, 8, 14), (3, 5, 10), (5, 6, 9)) if kind == 'mid' else ((0, 1, 7), (1, 2, 5), (2, 4, 7)):          # its reflection, in level pieces
+    k = 0.0 if kind == 'mid' else 1.2
+    T.sprite(FAR[kind], x, wl - 1, dict(h=('pe_mussel', 2.6 + k), s=('pe_skin', 6.4), v=('pe_berry', 4.4) if kind == 'mid' else ('pe_blue', 2.6), V=('pe_berry', 2.8), w=('pe_mussel', 3.4 + k), r=('pe_white', 4.0), b=('pe_blue', 3.8), B=('pe_blue', 1.6 + k), P=('pe_hay', 8.0)))
+    for d, a, b in ((0, 2, 10), (1, 3, 9), (2, 1, 6), (3, 4, 9)) if kind == 'mid' else ((0, 1, 7), (1, 2, 6)):          # its reflection, in level pieces
         for i in range(a, b):
             T.dot(x + i, wl + d, 'pe_oyster_bay', (1.6 if d == 0 else 3.0 + 0.2 * d) + k * 0.6)
 
