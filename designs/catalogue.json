@@ -285,6 +285,11 @@
    "id": "south-dakota",
    "title": "South Dakota",
    "about": "South Dakota in June: striped badlands, bison on the prairie, granite needles and a sky full of stars."
+  },
+  {
+   "id": "wyoming",
+   "title": "Wyoming",
+   "about": "Wyoming at midsummer: the Tetons, Yellowstone's colours, wild horses and high meadows."
   }
  ],
  "designs": [
@@ -15023,6 +15028,328 @@
     "title": "Bison on the Road",
     "description": "Bison stroll across a park road in the Black Hills of South Dakota while a short line of cars waits: a bull, a cow and a calf that trots to catch up.",
     "gif": "gallery/custer-bison-road-art.gif"
+   }
+  },
+  {
+   "template": "moose-willow-pond",
+   "title": "Moose Pond",
+   "description": "A moose and her calf wade a willow pond in Wyoming on a pink evening, rings spreading round them, while a beaver swims home to its lodge.",
+   "tags": [
+    "wyoming",
+    "moose",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/moose-willow-pond.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "moose-willow-pond-art",
+    "title": "Moose Pond",
+    "description": "A moose and her calf wade a willow pond in Wyoming on a pink evening, rings spreading round them, while a beaver swims home to its lodge.",
+    "gif": "gallery/moose-willow-pond-art.gif"
+   }
+  },
+  {
+   "template": "wild-mustangs-red-desert",
+   "title": "Red Desert Mustangs",
+   "description": "A band of wild mustangs gallops across Wyoming's Red Desert at golden hour, in a long low cloud of sunlit dust, with painted buttes behind.",
+   "tags": [
+    "wyoming",
+    "wildhorses",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/wild-mustangs-red-desert.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "wild-mustangs-red-desert-art",
+    "title": "Red Desert Mustangs",
+    "description": "A band of wild mustangs gallops across Wyoming's Red Desert at golden hour, in a long low cloud of sunlit dust, with painted buttes behind.",
+    "gif": "gallery/wild-mustangs-red-desert-art.gif"
+   }
+  },
+  {
+   "template": "fossil-butte",
+   "title": "Fossil Lake",
+   "description": "A digger brushes a fossil fish clean in the pale stone layers of an ancient lake in Wyoming, and for a moment the old water ripples back.",
+   "tags": [
+    "wyoming",
+    "fossils",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/fossil-butte.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "fossil-butte-art",
+    "title": "Fossil Lake",
+    "description": "A digger brushes a fossil fish clean in the pale stone layers of an ancient lake in Wyoming, and for a moment the old water ripples back.",
+    "gif": "gallery/fossil-butte-art.gif"
+   }
+  },
+  {
+   "template": "lower-falls-yellowstone",
+   "title": "Yellowstone Canyon",
+   "description": "The Lower Falls plunge into Yellowstone's yellow canyon in Wyoming, with a rainbow in the spray and an osprey bringing a stick to the nest on its pinnacle.",
+   "tags": [
+    "yellowstone",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/lower-falls-yellowstone.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "lower-falls-yellowstone-art",
+    "title": "Yellowstone Canyon",
+    "description": "The Lower Falls plunge into Yellowstone's yellow canyon in Wyoming, with a rainbow in the spray and an osprey bringing a stick to the nest on its pinnacle.",
+    "gif": "gallery/lower-falls-yellowstone-art.gif"
+   }
+  },
+  {
+   "template": "grand-prismatic",
+   "title": "Grand Prismatic Spring",
+   "description": "Steam drifts over the giant blue, green and orange hot spring of Yellowstone in Wyoming while tiny visitors stroll along the boardwalk.",
+   "tags": [
+    "wyoming",
+    "yellowstone",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/grand-prismatic.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "grand-prismatic-art",
+    "title": "Grand Prismatic Spring",
+    "description": "Steam drifts over the giant blue, green and orange hot spring of Yellowstone in Wyoming while tiny visitors stroll along the boardwalk.",
+    "gif": "gallery/grand-prismatic-art.gif"
+   }
+  },
+  {
+   "template": "bighorn-waterfall-switchbacks",
+   "title": "Bighorn Mountains",
+   "description": "A small camper van winds down the switchbacks of Wyoming's green Bighorn Mountains, over a waterfall and past grazing elk and wildflowers.",
+   "tags": [
+    "wyoming",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/bighorn-waterfall-switchbacks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "bighorn-waterfall-switchbacks-art",
+    "title": "Bighorn Mountains",
+    "description": "A small camper van winds down the switchbacks of Wyoming's green Bighorn Mountains, over a waterfall and past grazing elk and wildflowers.",
+    "gif": "gallery/bighorn-waterfall-switchbacks-art.gif"
+   }
+  },
+  {
+   "template": "lamar-valley-dawn",
+   "title": "Lamar Valley",
+   "description": "Dawn fog slides along the Lamar River in Wyoming as a bison herd grazes in the silver sagebrush and a line of wolves trots along the far ridge.",
+   "tags": [
+    "wyoming",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/lamar-valley-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "lamar-valley-dawn-art",
+    "title": "Lamar Valley",
+    "description": "Dawn fog slides along the Lamar River in Wyoming as a bison herd grazes in the silver sagebrush and a line of wolves trots along the far ridge.",
+    "gif": "gallery/lamar-valley-dawn-art.gif"
+   }
+  },
+  {
+   "template": "snowy-range-flowers",
+   "title": "Snowy Range",
+   "description": "Red paintbrush and blue columbine nod beside a clear blue lake under the snowy wall of the Snowy Range in Wyoming, where a marmot whistles and a hummingbird drops by.",
+   "tags": [
+    "wyoming",
+    "wildflowers",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/snowy-range-flowers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "snowy-range-flowers-art",
+    "title": "Snowy Range",
+    "description": "Red paintbrush and blue columbine nod beside a clear blue lake under the snowy wall of the Snowy Range in Wyoming, where a marmot whistles and a hummingbird drops by.",
+    "gif": "gallery/snowy-range-flowers-art.gif"
+   }
+  },
+  {
+   "template": "thermopolis-terraces",
+   "title": "Hot Springs Terraces",
+   "description": "Steam lifts off terraces of cream and green travertine above a Wyoming river at sunrise, as walkers cross a swinging footbridge and swallows dip over the water.",
+   "tags": [
+    "wyoming",
+    "hotsprings",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/thermopolis-terraces.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "thermopolis-terraces-art",
+    "title": "Hot Springs Terraces",
+    "description": "Steam lifts off terraces of cream and green travertine above a Wyoming river at sunrise, as walkers cross a swinging footbridge and swallows dip over the water.",
+    "gif": "gallery/thermopolis-terraces-art.gif"
+   }
+  },
+  {
+   "template": "teton-meadow",
+   "title": "Teton Meadow",
+   "description": "Pink first light slides down the Tetons in Wyoming over a meadow of yellow balsamroot and blue lupine, an old log barn and a grazing pronghorn.",
+   "tags": [
+    "wyoming",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/teton-meadow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "teton-meadow-art",
+    "title": "Teton Meadow",
+    "description": "Pink first light slides down the Tetons in Wyoming over a meadow of yellow balsamroot and blue lupine, an old log barn and a grazing pronghorn.",
+    "gif": "gallery/teton-meadow-art.gif"
+   }
+  },
+  {
+   "template": "wind-river-alpine-lake",
+   "title": "Wind River Range",
+   "description": "Last light glows coral on granite towers and in the still lake below them, high in Wyoming's Wind River Range. A small tent is lit, a trout rises and an angler casts.",
+   "tags": [
+    "wyoming",
+    "camping",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/wind-river-alpine-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E1C52",
+   "date": "#520C3A",
+   "art": {
+    "template": "wind-river-alpine-lake-art",
+    "title": "Wind River Range",
+    "description": "Last light glows coral on granite towers and in the still lake below them, high in Wyoming's Wind River Range. A small tent is lit, a trout rises and an angler casts.",
+    "gif": "gallery/wind-river-alpine-lake-art.gif"
+   }
+  },
+  {
+   "template": "devils-tower-dusk",
+   "title": "Devils Tower",
+   "description": "The last light climbs the stone ribs of Devils Tower in Wyoming as the first stars come out over dark pines, a red river bluff and a prairie dog town.",
+   "tags": [
+    "wyoming",
+    "nationalparks",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/devils-tower-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFC68C",
+   "art": {
+    "template": "devils-tower-dusk-art",
+    "title": "Devils Tower",
+    "description": "The last light climbs the stone ribs of Devils Tower in Wyoming as the first stars come out over dark pines, a red river bluff and a prairie dog town.",
+    "gif": "gallery/devils-tower-dusk-art.gif"
+   }
+  },
+  {
+   "template": "snake-river-bend",
+   "title": "Snake River Bend",
+   "description": "The Snake River winds silver below the Tetons in Wyoming at dusk: mist lies over the bends, a raft drifts by and a bald eagle on a snag watches it go.",
+   "tags": [
+    "wyoming",
+    "river",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/snake-river-bend.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFC68C",
+   "art": {
+    "template": "snake-river-bend-art",
+    "title": "Snake River Bend",
+    "description": "The Snake River winds silver below the Tetons in Wyoming at dusk: mist lies over the bends, a raft drifts by and a bald eagle on a snag watches it go.",
+    "gif": "gallery/snake-river-bend-art.gif"
+   }
+  },
+  {
+   "template": "chuckwagon-supper",
+   "title": "Chuckwagon Supper",
+   "description": "A kettle steams over the fire beside a glowing canvas chuckwagon at dusk in Wyoming, while the cook fills a friend's bowl and two horses wait below the mountains.",
+   "tags": [
+    "wyoming",
+    "campfire",
+    "pixelart"
+   ],
+   "collection": "wyoming",
+   "category": "nature",
+   "face_gif": "gallery/chuckwagon-supper.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFC68C",
+   "art": {
+    "template": "chuckwagon-supper-art",
+    "title": "Chuckwagon Supper",
+    "description": "A kettle steams over the fire beside a glowing canvas chuckwagon at dusk in Wyoming, while the cook fills a friend's bowl and two horses wait below the mountains.",
+    "gif": "gallery/chuckwagon-supper-art.gif"
    }
   }
  ]

@@ -9,7 +9,6 @@ nearly clear: the first car's side lights glow softly and it creeps forward two 
 The walk. Every step moves an animal three pixels, and a hoof on the ground keeps its own pixels while the body passes over it. The animals take turns on the three-frame beat, so that no step changes much at once.
 
 The face. The hills, the cars and the animals are a little smaller and lie below the date; pines rise in the side columns. Nothing at x 10-54 above row 28 changes."""
-import math
 import os
 import sys
 
@@ -279,10 +278,12 @@ def walker(T, A, x, foot, step, rest=False):
             q = (step + at) % 4
             dx, up = A['reach'][q], int(q in A['air'] and not rest)
             tone = key[A['near'] if near else A['far']]
+            was = None
             for y in range(top + row, foot + 1 - up):
                 u = (y - top - row) / max(1, foot - top - row)
                 bend = int(round(dx * u)) + (1 if up and u > 0.3 else 0)
-                was = bend if y == top + row else was
+                if was is None:
+                    was = bend
                 if A['wide'] == 1 and bend != was:               # a thin leg stays joined where it leans
                     T.dot(x + col + bend, y - 1, *tone)
                 was = bend

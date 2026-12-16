@@ -130,6 +130,8 @@ COLLECTIONS = [
      "Nova Scotia in June: lupins, lighthouses, the Bay of Fundy's great tides, and lobster by the sea."),
     ("south-dakota", "South Dakota",
      "South Dakota in June: striped badlands, bison on the prairie, granite needles and a sky full of stars."),
+    ("wyoming", "Wyoming",
+     "Wyoming at midsummer: the Tetons, Yellowstone's colours, wild horses and high meadows."),
 ]
 
 MEMBERS = {
@@ -288,6 +290,10 @@ MEMBERS = {
                  "sylvan-lake", "missouri-river-bluffs", "spearfish-canyon", "glacial-lakes-grebes",
                  "badlands-sunrise", "prairie-barn-owls", "prairie-dog-town", "steam-train-hills",
                  "custer-bison-road"],
+    "wyoming": ["moose-willow-pond", "wild-mustangs-red-desert", "fossil-butte", "lower-falls-yellowstone",
+                 "grand-prismatic", "bighorn-waterfall-switchbacks", "lamar-valley-dawn", "snowy-range-flowers",
+                 "thermopolis-terraces", "teton-meadow", "wind-river-alpine-lake", "devils-tower-dusk",
+                 "snake-river-bend", "chuckwagon-supper"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
