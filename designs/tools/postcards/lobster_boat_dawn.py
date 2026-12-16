@@ -717,7 +717,7 @@ def scene(art, p=0):
     for a, b in ((1, -14), (0, -19)):
         trap(S, x0 + a, wl + b, STACKED_INK)
     boat(S, x0, wl, float(swell(p, 24)))
-    line(S, x0 + 24, wl - 22, x0 + 22, wl - 30, 'me_gull', 6.4)
+    line(S, x0 + 24, wl - 20, x0 + 22, wl - 30, 'me_gull', 6.4)
     at, rail, pose = trap_at(p), wl - 8, pose_at(p)
     tx = x0 + 14
     block = (x0 + 22, wl - 18)
@@ -757,7 +757,7 @@ def scene(art, p=0):
         for q in range(long):
             T.dot(bx + a + q + int(round(0.8 * lean * (i % 2))), by + b, name, step)
     buoy(T, bx, by, int(round(1.4 * lean)))
-    gull(T, x0 + 27, wl - 22, 'look' if 15 <= p <= 19 else 'rest')
+    gull(T, x0 + 27, wl - 21, 'look' if 15 <= p <= 19 else 'rest')
     if art:                                                         # one gull glides past, 3 px a pose: 96 px, one loop
         x = (15 - 3 * p + 14) % 96 - 14
         if -9 < x < 60:                                             # never a scrap of wing at the panel's edge
