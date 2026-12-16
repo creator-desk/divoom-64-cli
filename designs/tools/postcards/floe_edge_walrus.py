@@ -623,7 +623,7 @@ def splash(T, x, water, age):
 
 # ---- the guillemots: K black, k blue black, W the white wing patch, b the bill, r the red feet
 BIRDS = {
-    'stand': ['.KK.', 'bKK.', '.KWk', '.KKkk', '..r.'],
+    'stand': ['.KK...', 'bKKWWk', '.KKKkk', '..r.r.'],
     'float': ['.KK..', 'bKKWk', '.kkkk'],
     'up': ['.......kk', '.....kkk.', '....kWkk.', '.KK.kWk..', 'bKKKKKKKk', '...KKKrr.'],
     'far up': ['.....kk', '...kWk.', 'bKKKWKk', '..KKKrr'],
