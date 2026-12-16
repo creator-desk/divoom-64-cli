@@ -1,7 +1,7 @@
 """north-cape-turbines: the point of North Cape late in the day, from the Prince Edward Island series on a 64x64 LED panel.
 
 The picture. A low cape of red sandstone with a green top comes in from the right and narrows to a tip. A small white eight-sided lighthouse with a red lantern stands near its edge, and two wind turbines of no real model rise
-far above it, the farther one smaller and paler. From the tip the rock goes on as one low reef in two broad steps toward us, where three harbour seals lie, silver and dark grey; one more looks out of the water of the cove. Off the tip two
+far above it, the farther one smaller and paler. From the tip the rock goes on as one low reef of wet, duller rock in broken shelves toward us, with seaweed along its waterline and two shallow pools, where three harbour seals lie, silver and dark grey; one more looks out of the water of the cove. Off the tip two
 tides meet: blue water beyond, greener water on our side, and between them a wandering seam of foam.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Each rotor makes a third of a turn, at its own phase, so that it ends as it began. The seam snakes a little and back, and wavelets leap one after
@@ -12,7 +12,7 @@ The face. The horizon lies seven rows lower and the land falls away to the right
 The turbines. Three blades 120 degrees apart, laid by coverage at a sixth of a pixel and then cut to whole pixels. `turned` hurries each rotor past the poses where a blade stands in line with the tower, so that none is an
 upright Y, star or cross; a smaller rotor steps further. The middle one, of about 6 px, keeps to the slants in CLEAR.
 
-Ramps `pe_*` and Tones, sky, cloud, cliff, turf, poly, uncross and along are the opener's (red_cliffs_cavendish.py). New here: the pe_cape_* ramps, rotor, turned, hurried and turbine, LIGHT, Seam, tides and foam, ledge, SEAL."""
+Ramps `pe_*` and Tones, sky, cloud, cliff, turf, poly, uncross and along are the opener's (red_cliffs_cavendish.py). New here: the pe_cape_* ramps, rotor, turned, hurried and turbine, LIGHT, Seam, tides and foam, reef, SEAL."""
 import math
 import os
 import sys
@@ -48,6 +48,8 @@ pk.register_ramps({
     'pe_cape_steel': pk.make_ramp(['#4A68AC', '#7A94CC', '#AEBEE2', '#DCE0EE', '#FFF4E2', '#FFFFF8']),
     # a harbour seal's grey coat: ink (0-1), slate (2-4), silver (5-7), wet shine (8-10)
     'pe_cape_silver': pk.make_ramp(['#161832', '#343C5E', '#64708E', '#9CAAC0', '#D6DEE6', '#FFFFF4']),
+    # wet seaweed: ink brown (0-2), brown olive (3-5), olive (6-8), straw (9-10)
+    'pe_cape_weed': pk.make_ramp(['#1C1826', '#34301E', '#545020', '#7C7A30', '#AEAE58', '#E2DE9C']),
 })
 FINE = ('pe_day',)                     # ramps laid in quarter steps; the others in half steps
 
@@ -430,29 +432,61 @@ def held(pts, x):
     return ys[np.clip(np.searchsorted(xs, x, side='right') - 1, 0, len(xs) - 1)]
 
 
-def ledge(T, back, foot, last, light=0.0, side=2, seed=3):
-    """One broad step of the reef: a calm flat top in two close tones, a sunlit lip and a darker side. back, foot: the far edge of its top and its waterline as stepped (column, row) points, the first point its left end,
-    `last` its last column; side: rows of shaded rock under the lip, the lowest wet."""
-    a, z = held(back, XX), held(foot, XX)
-    under = np.vstack([T.name[:1], T.name[:-1]]) == T.index('pe_cliff')
-    on = (XX >= back[0][0]) & (XX <= last) & (YY >= a) & (YY <= z)
-    T.put(on, 'pe_cliff', np.where(vn(XX, YY * 3.0, 11.0, seed) > 0.60, 5.0, 5.5) + light)
-    T.put(on & (YY == a) & under, 'pe_cliff', 2.6)                         # the shade at the foot of the rock behind
-    T.put(on & (YY == z - side) & (YY > a), 'pe_cliff', 7.0 + light)
-    T.put(on & (YY > z - side), 'pe_cliff', 3.0)
-    T.put(on & (YY == z), 'pe_cliff', 1.4)
-    edge = on & (YY > z - side - 1)
-    T.put(edge & (_hash(XX, 0 * XX, seed) > 0.86), 'pe_cliff', 1.8)        # a few upright breaks in the side, none in the top
+def reef(T, R, calm=(), seed=3):
+    """The low reef of wet red rock, hand-laid in stepped points. R: back, its ragged upper edge; foot, its waterline; last, its last column; inlets, the pixels (row, first and last column) of narrow tongues of water cut in
+    from the front; step, the broken ledge that slants across it from the upper shelf to the lower, as (column, its last row, rows high); beds, long soft patches of tone along the layers (column, row, half length, half
+    height, steps); end, the broken ledge down to its seaward step
+    (row, first and last column); glow, the sunlit patch round the silver seal; pools, (row, first and last column) of shallow water left on top. calm: boxes round the seals that no patch enters."""
+    s, a, z = 'pe_cliff', held(R['back'], XX), held(R['foot'], XX)
+    on = (XX >= R['back'][0][0]) & (XX <= R['last']) & (YY >= a) & (YY <= z)
+    for y, x0, x1 in R['inlets']:
+        on[y, x0:x1 + 1] = False
+    above = np.vstack([np.zeros((1, N), bool), on[:-1]])
+    edge = held([q[:2] for q in R['step']], XX)
+    high = held([(q[0], q[2]) for q in R['step']], XX)
+    ledge = on & (XX >= R['step'][0][0]) & (XX <= R['step_last']) & (YY <= edge) & (YY > edge - high)
+    lower = (XX > R['step_last']) | ((XX >= R['step'][0][0]) & (YY > edge))
+    free = np.ones((N, N), bool)
+    for x0, y0, x1, y1 in calm:
+        free[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = False
+    tone = np.where(lower, 4.0, 4.5)
+    x, y, rx, ry = R['glow']
+    tone = np.where((((XX - x + 0.45 * (YY - y)) / rx) ** 2 + ((YY - y) / ry) ** 2 < 1.2) & ~lower, 5.0, tone)
+    for y, x0, _ in R['end']:                                                               # the seaward end lies a step lower
+        tone = np.where((YY == y) & (XX < x0), 4.0, tone)
+    for x, y, rx, ry, q in R['beds']:
+        tone = np.where((((XX - x) / rx) ** 2 + ((YY - y - 0.08 * (XX - x)) / ry) ** 2 < 1) & free, tone + q, tone)
+    T.put(on, s, tone)
+    for y, x0, x1 in R['end']:
+        T.put(on & (YY == y) & (XX >= x0) & (XX <= x1), s, 2.2)
+    T.put(on & ~above, s, np.where(vn(XX, 0 * XX, 2.2, seed) > 0.30, 6.0, 4.5))               # the sun along the upper rim, broken
+    T.put(ledge, s, np.where(YY == edge, 1.4, 2.2))
+    tall = 1 + (vn(XX, 0 * XX, 3.0, seed + 1) > 0.4)                                         # the side over the water, 2 or 3 rows with the wet one
+    side = np.zeros((N, N), bool)
+    for k in (1, 2, 3):
+        gone = np.zeros((N, N), bool)
+        gone[:-k] = on[:-k] & ~on[k:]
+        side |= gone & (k <= tall) & above
+    T.put(side, s, 2.2)
+    wet = np.zeros((N, N), bool)
+    wet[:-1] = on[:-1] & ~on[1:]
+    T.put(wet & above, s, 1.2)
+    weed = vn(XX, 0 * XX, 2.3, seed + 6)                                                     # seaweed hanging in ragged strips at the waterline
+    T.put(wet & above & (weed > 0.46), 'pe_cape_weed', 2.0)
+    up = np.vstack([wet[1:], np.zeros((1, N), bool)])
+    T.put(up & side & (weed > 0.60), 'pe_cape_weed', 4.4)
+    for y, x0, x1 in R['pools']:
+        T.put((YY == y) & (XX >= x0) & (XX <= x1), 'pe_sea', np.where(XX == x1, 6.4, 5.0))
     return on
 
 
 def lap(T, rock, p, seed=5):
-    """The clean foam edge at the foot of the reef: one row of white water that brightens and dims softly."""
+    """The foam at the foot of the reef: one row of white water, broken here and there, that brightens and dims softly."""
     low = np.zeros((N, N), bool)
     low[1:] = rock[:-1] & ~rock[1:]
     low &= np.isin(T.name, [T.index('pe_sea'), T.index('pe_cape_green')])
     a = np.sin(2 * math.pi * (p / BEATS + vn(XX, 0 * XX, 9.0, seed) * 2))
-    T.put(low, 'pe_white', whole(7.6 + 1.2 * a, 1))
+    T.put(low & (vn(XX, 0 * XX, 2.6, seed + 2) > 0.34), 'pe_white', whole(7.0 + 1.2 * a, 1))
 
 
 # ---- the harbour seals
@@ -505,31 +539,37 @@ PLAN = {
         clouds=[([(4, 17, 6), (12, 19, 4), (-1, 13, 5), (18, 21, 2)], 22), ([(29.5, 6.6, 2.4), (21.5, 6.8, 2.2), (25.5, 5.6, 3.2)], 7)],
         seam=[(22, 44.4, 0.7), (17, 45.6, 0.8), (13, 48.6, 0.9), (14, 52, 1.0), (8, 53, 1.1), (3, 54.4, 1.2), (4, 58.4, 1.3), (-1, 60.6, 1.4), (-8, 60, 1.4)],
         close=[(-30, 58), (-30, -5), (70, -5), (70, 34), (33, 40)],
-        land=[(20, 43.4, 44.4, 5.4), (24, 42.6, 45.5, 6.6), (30, 42, 46.8, 3.6), (33, 42, 47, 6.8), (42, 43, 48.4, 5.8), (46, 43.4, 49, 3.4), (49, 43.8, 49.6, 6.8), (58, 45, 51.4, 5.8), (64, 46, 53, 6.6)],
+        land=[(20, 43.4, 44.4, 5.4), (24, 42.6, 45.5, 6.6), (30, 42, 47.6, 3.6), (33, 42, 48.4, 6.8), (42, 43, 49.4, 5.8), (46, 43.4, 49, 3.4), (49, 43.8, 49.6, 6.8), (58, 45, 51.4, 5.8), (64, 46, 53, 6.6)],
         back=[(20, 43), (24, 41), (28, 38), (34, 34), (42, 31), (53, 29.5), (64, 28.5)],
         light=(31, 40), near=(55, 43, 30, 12.6, 20.0), view=(0.86, 0.26),
         far=[(37, 33, 16, 6.8, 78.0, 7.6)],
-        rocks=[([(25, 59), (38, 53), (54, 55)], [(25, 62), (29, 66), (54, 62)], 56, -1.0),
-               ([(8, 53), (11, 48), (19, 47), (34, 48), (39, 50)], [(8, 56), (12, 58), (24, 59), (31, 60), (37, 59)], 41, 0.5)],
-        seals=[(28, 55, 'banana', 'silver', False), (43, 60, 'rest', 'dark', True)],
-        slider=(15, 54), sea=(2, 54), look=(58, 59)),
+        reef=dict(back=[(1, 59), (3, 57), (8, 55), (9, 51), (11, 49), (13, 48), (15, 49), (19, 47), (21, 49), (24, 48), (30, 50), (34, 49), (37, 51), (42, 52), (45, 53), (48, 52), (51, 54), (54, 57), (56, 59)],
+                  foot=[(1, 59), (3, 60), (8, 62), (14, 61), (19, 62), (24, 61), (27, 64), (30, 67), (53, 63), (55, 62)], last=57, inlets=[(62, 21, 25), (61, 23, 27), (60, 25, 27)],
+                  step=[(28, 63, 1), (31, 63, 2), (35, 62, 2), (38, 60, 2), (40, 58, 3), (42, 56, 2), (43, 55, 2)], step_last=44, glow=(32.5, 55, 9.0, 6.0),
+                  beds=[(20, 49.6, 10, 1.3, 1.0), (7, 58.6, 6, 0.9, 1.0), (40, 61.6, 4, 1.3, 1.0), (41, 52.8, 5, 1.4, -1.0), (51, 54.4, 5, 1.3, 1.0)],
+                  end=[(56, 8, 9), (57, 9, 9), (58, 9, 13), (59, 13, 14), (60, 14, 19)], pools=[(49, 25, 29), (54, 46, 49)]),
+        seals=[(28, 57, 'banana', 'silver', False), (44, 61, 'rest', 'dark', True)],
+        slider=(15, 56), sea=(2, 54), look=(58, 59)),
     False: dict(
         H=33, sky=[(0, 0.5), (4, 0.8), (16, 1.0), (24, 1.5), (32, 4.5)],
         clouds=[([(3, 27, 4), (9, 29, 3), (-1, 25, 4), (14, 30, 2)], 31)],
         seam=[(20, 46.4, 0.7), (15, 47.6, 0.8), (11, 50, 0.9), (11.5, 53.4, 1.0), (6, 54.4, 1.1), (2, 56, 1.2), (3, 59.6, 1.3), (-2, 61.6, 1.4), (-8, 61, 1.4)],
         close=[(-30, 59), (-30, -5), (70, -5), (70, 40), (31, 43)],
-        land=[(18, 45.4, 46.4, 5.4), (22, 44.6, 46.6, 6.6), (28, 44, 47.6, 3.6), (31, 44, 48, 6.8), (40, 45, 50, 5.8), (44, 46, 51, 3.4), (47, 47, 52, 6.8), (56, 51, 56, 5.8), (64, 55, 60, 6.6)],
+        land=[(18, 45.4, 46.4, 5.4), (22, 44.6, 47.5, 6.6), (28, 44, 49, 3.6), (31, 44, 49.6, 6.8), (40, 45, 50, 5.8), (44, 46, 51, 3.4), (47, 47, 52, 6.8), (56, 51, 56, 5.8), (64, 55, 60, 6.6)],
         back=[(18, 45), (22, 43), (26, 40.4), (32, 38), (40, 37.4), (52, 37.6), (64, 38.6)],
         light=(29, 42), near=(57, 51, 15, 8.2, 22.0), view=(0.86, 0.26),
         far=[(40, 44, 9, 6.2, 78.0, 7.6)],
-        rocks=[([(22, 59), (36, 54), (51, 56)], [(22, 63), (26, 67), (51, 63)], 53, -1.0),
-               ([(6, 54), (9, 49), (17, 48), (32, 49), (37, 51)], [(6, 57), (10, 59), (21, 60), (28, 61), (35, 60)], 39, 0.5)],
-        seals=[(26, 56, 'banana', 'silver', False), (41, 60, 'rest', 'dark', True)],
-        slider=(13, 55), sea=(1, 55), look=(56, 62)),
+        reef=dict(back=[(0, 60), (2, 58), (6, 56), (7, 52), (9, 50), (11, 49), (13, 50), (16, 49), (20, 50), (23, 49), (28, 51), (32, 50), (35, 52), (40, 53), (43, 52), (46, 53), (49, 55), (52, 58), (54, 60)],
+                  foot=[(0, 60), (2, 61), (7, 62), (10, 63), (14, 62), (25, 65), (28, 67), (51, 63), (53, 62)], last=55, inlets=[(62, 19, 24), (61, 21, 25), (60, 24, 25)],
+                  step=[(26, 64, 2), (30, 63, 1), (33, 62, 2), (36, 60, 2), (38, 58, 3), (40, 56, 2), (41, 55, 2)], step_last=42, glow=(30.5, 56, 9.0, 6.0),
+                  beds=[(18, 50.6, 10, 1.3, 1.0), (5, 59.6, 6, 0.9, 1.0), (37.5, 61.6, 4, 1.3, 1.0), (39, 54, 5, 1.4, -1.0), (49, 55.4, 5, 1.3, 1.0)],
+                  end=[(57, 6, 7), (58, 7, 7), (59, 7, 11), (60, 11, 12), (61, 12, 17)], pools=[(50, 23, 27), (54, 43, 46)]),
+        seals=[(26, 58, 'banana', 'silver', False), (41, 61, 'rest', 'dark', True)],
+        slider=(13, 57), sea=(1, 55), look=(56, 62)),
 }
 # the seal that slips off the reef and hauls out again in the same place, at each pose of the loop: (pose, turned to the right, columns and rows from where it lies); 'sea': its head shows in the foam instead
-SLIDE = ([('banana', False, 0, 0)] * 4 + [('lean', False, 0, 0), ('lean', False, -2, 0), ('slide', False, -5, 1), ('dive', False, -11, 2)] + [None] * 2 + [('sea', False, 0, 0)] * 5 + [('sea', True, 0, 0)] * 5
-         + [None] * 2 + [('haul', True, -9, 2), ('haul', True, -7, 1)] + [('up', True, -3, 0)] + [('up', True, 0, 0)] * 3 + [('up', False, 0, 0)] * 2 + [('banana', False, 0, 0)] * 2)
+SLIDE = ([('banana', False, 0, 0)] * 4 + [('lean', False, 0, 0), ('lean', False, -2, 0), ('slide', False, -5, 1), ('dive', False, -11, -1)] + [None] * 2 + [('sea', False, 0, 0)] * 5 + [('sea', True, 0, 0)] * 5
+         + [None] * 2 + [('haul', True, -9, 0), ('haul', True, -6, 0)] + [('up', True, -3, 0)] + [('up', True, 0, 0)] * 3 + [('up', False, 0, 0)] * 2 + [('banana', False, 0, 0)] * 2)
 # small moves of the others: (the pose a seal lies in, pose of the loop) -> what it does then
 MOVES = {('banana', p): 'up' for p in range(11, 19)}
 LEAPS = [(10, 1), (19, 5), (29, 9), (39, 13), (24, 17), (14, 21), (34, 24)]
@@ -563,10 +603,8 @@ def scene(art, p=0):
     x, foot, high, r, deg = P['near']
     turbine(T, x, foot, high, r, turned(deg, p, r), 9.4, near=True, view=P['view'])
     T.sprite(LIGHT if art else LIGHT[:9] + LIGHT[10:12] + LIGHT[13:], P['light'][0] - 3, P['light'][1], LIGHT_INK)
-    rock = np.zeros((N, N), bool)
-    for i, q in enumerate(P['rocks']):
-        rock |= ledge(T, *q, seed=20 + i)
-    lap(T, rock, p)
+    calm = [(x - 3, y - 7, x + 12, y + 3) for x, y in [q[:2] for q in P['seals']] + [P['slider']]]
+    lap(T, reef(T, P['reef'], calm), p)
     for x, y, pose, look, flip in P['seals']:
         seal(T, x, y, MOVES.get((pose, p), pose), look, flip)
     if SLIDE[p]:
