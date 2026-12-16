@@ -1,7 +1,7 @@
 """lobster-shack-dusk: supper at a lobster shack on a wharf at blue dusk, for the Maine series on a 64x64 LED panel.
 
 The picture. A weathered, silver-shingled shack stands on a plank wharf, lit from inside: its wide serving window pours butter-yellow light over the counter and the shingles, with someone cooking behind it. Painted buoys hang
-on the wall and two steel pots steam outside. One string of warm bulbs runs from post to post, a gull standing on the farther one. At two picnic tables five people eat and talk: corn, and a small red lobster on an enamel tray.
+on the wall and two steel pots steam outside. One string of warm bulbs runs from post to post, a gull standing on the farther one. At two picnic tables five people eat and talk: corn, and a red lobster on an enamel platter.
 Behind lie a quiet harbour with a moored boat, low spruce islands and a last band of apricot and lilac; the lamps lie on the water in broken bars.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Steam climbs from the pots and over the roof. The bulbs sway a pixel together and back, the boat's bow lifts once, someone at the far table drinks, the
@@ -197,24 +197,24 @@ def far_shore(T, foot, outline, step):
             T.dot(x, foot - 1 - j, 'me_spruce', step + (0.6 if j == 0 else 0))
 
 
-BOAT = ['....wwww........',
-        '....wggw........',
-        '....wggww......w',
-        'w...wwwww....www',
-        'wwwwwwwwwwwwwwwb',
-        'bbbbbbbbbbbbbbb.',
-        '.kkkkkkkkkkkkk..']
+BOAT = ['......RRRRR....',
+        '.......wggw....',
+        '.......wggw..RR',
+        'RRRRRRRwwwwRRRw',
+        'bbbbbbbbbbbbbb.',
+        'wwwwwwwwwwwww..',
+        'kkkkkkkkkkkk...']
 
 
 def boat(T, x, foot, rows, rise=0):
-    """The moored boat, 16 px, bow to the right, a lamp on in her cabin and its light under her. rise: 1 lifts the bow a row, the middle stays."""
-    ink = dict(w=('me_white', 5.0), b=('me_teal', 3.6), k=('me_red', 1.4), g=('me_lamp', 7.6))
+    """The moored lobster boat, 15 px, the opener's small: low flat stern at the left, high bow at the right, the wheelhouse forward of the middle with a lamp on, and a short reflection. rise: 1 lifts the bow a row, the middle stays."""
+    ink = dict(R=('me_white', 7.6), w=('me_white', 4.8), b=('me_teal', 3.6), k=('me_red', 1.4), g=('me_lamp', 7.6))
     n, w = len(rows), len(rows[0])
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch in ink:
-                T.dot(x + i, foot - n + 1 + j - (rise if i >= w * 0.66 and j < n - 2 else 0), *ink[ch])
-    for a, y, long, name, step in ((1, 1, w - 3, 'me_shack_sea', 2.4), (w // 4, 2, w // 4, 'me_shack_gleam', 5.5)):
+                T.dot(x + i, foot - n + 1 + j - (rise if i >= 11 and j < n - 2 else 0), *ink[ch])
+    for a, y, long, name, step in ((0, 1, w - 3, 'me_shack_sea', 1.6), (2, 2, w - 8, 'me_shack_sea', 6.4), (7, 2, 3, 'me_shack_gleam', 6.0)):
         for q in range(long):
             T.dot(x + a + q, foot + y, name, step)
 
@@ -352,63 +352,83 @@ def gleams(T, marks, p):
 
 # ---- the picnic tables and the people at them
 
-# the big table, seen from its long side, a little from above: p paper, P its far edge, e the board's lit edge, u its underside, b the near bench, B its shade, l leg, k the dark under it
-TABLE = ['PPPPPPPPPPPPPPPPPPPPP',
-         'ppppppppppppppppppppp',
-         'ppppppppppppppppppppp',
-         'ppppppppppppppppppppp',
-         'ppppppppppppppppppppp',
-         'eeeeeeeeeeeeeeeeeeeee',
-         'kklkkkkkkkkkkkkkkklkk',
-         'bbbbbbbbbbbbbbbbbbbbb',
-         '.lB.............lB...',
-         '.lB.............lB...']
-# the supper on it: t the enamel tray, R o r d the lobster with its tail fan and two open claws, y Y g corn
-SUPPER = ['.......ttttttttoRto.',
-          '.....ootttttrtRRRRtt',
-          'gYyY.trRRdRRRRrrtttt',
-          'YyYyg.oorrdrrrtrRRto',
-          'gyYyYg.trttrtttrRRRR']
-# the far table, end on, between two people
-TABLE_2 = ['eeeee', 'ukkku', '.l.l.', '.l.l.', '.l.l.']
+# the near table, seen a little from above, so its far edge is shorter: w its boards, W the far edge, v the seams, e the lit front edge, k the dark under it, l leg
+TABLE = ['...WWWWWWWWWWWWWWWWWWWWWW...',
+         '...wwwwwwwwwwwwwwwwwwwwww...',
+         '..vvvvvvvvvvvvvvvvvvvvvvvv..',
+         '..wwwwwwwwwwwwwwwwwwwwwwww..',
+         '..wwwwwwwwwwwwwwwwwwwwwwww..',
+         '.vvvvvvvvvvvvvvvvvvvvvvvvvv.',
+         '.wwwwwwwwwwwwwwwwwwwwwwwwww.',
+         '.wwwwwwwwwwwwwwwwwwwwwwwwww.',
+         'vvvvvvvvvvvvvvvvvvvvvvvvvvvv',
+         'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+         'wwwwwwwwwwwwwwwwwwwwwwwwwwww',
+         'eeeeeeeeeeeeeeeeeeeeeeeeeeee',
+         '.llkkkkkkkkkkkkkkkkkkkkkkll.',
+         '.ll......................ll.']
+# the enamel platter, 19 by 10: t its floor, T the rim, s the rim in shade
+TRAY = ['...TTTTTTTTTTTTT...',
+        '.TttttttttttttttTT.',
+        'TtttttttttttttttttT',
+        'ttttttttttttttttttt',
+        'ttttttttttttttttttt',
+        'ttttttttttttttttttt',
+        'ttttttttttttttttttt',
+        'sttttttttttttttttts',
+        '.sttttttttttttttts.',
+        '...sssssssssssss...']
+# the lobster, 15 by 6, tail fan at the left: R shell, o its lit back, r the joints, d the dark line under it, f feelers; two open claws, the farther one larger
+LOBSTER = ['...fffff...RRRR',
+           '........f.RRR..',
+           'R.orororoR.RRRR',
+           'RRRrRrRRRR.fff.',
+           'R.RrRrRRRRRR.RR',
+           '..dddddd...RRR.']
+# an ear of corn: Y lit, y, g husk
+EAR = ['yYyY', 'gyYy']
+# the far table, end on, between two people: one leg in the middle
+TABLE_2 = ['eeeee', 'uuuuu', '.ll..', '.ll..', '.ll..']
 
-# h hair, s skin, e eye, m mouth, c clothes, C lit, d in shade, t leg, T leg lit, b bench, l its leg; y Y corn, w a cup, n an eyelid
+# h hair, s skin, e eye, m smile, c clothes, C lit, d in shade, t leg, T leg lit, b bench, l its leg; y Y corn, w a cup
 CORN_EATER = {
-    'bite': ['.hhhh..', '.hhsss.', '.hhsesY', '..sssyY', '.cCcss.', 'cCccs..', 'cccsc..', 'cdccc..'],
-    'chew': ['.hhhh..', '.hhsss.', '.hhses.', '..sms..', '.cCcsyY', 'cCccsYs', 'cccss..', 'cdccc..'],
+    'bite': ['.hhhh..', 'hhhhss.', 'hhsses.', '.hssssY', '..sssyY', '.cCcss.', 'cCcccs.', 'cdcccc.', 'cdcccc.'],
+    'chew': ['.hhhh..', 'hhhhss.', 'hhsses.', '.hsssss', '..sss..', '.cCc.yY', 'cCccsyY', 'cdccss.', 'cdcccc.'],
 }
 LAUGHER = {
-    'sit': ['.hhhh.', 'hhsssh', 'hseseh', 'hhsmsh', 'hcCCch', 'cCcccd', 'csccsd', '.cwwd.'],
-    'laugh': ['hhhh...', 'hsssh.s', 'hnsnhss', 'hssshs.', 'hsmmcc.', 'cCCcc..', 'csccd..', '.cccd..'],
+    'sit': ['.hhhh...', 'hhhhhh..', 'hssssh..', 'sesses..', 'hssssh..', 'hsmssh..', 'cCCccc..', 'cCcccd..', 'csccsd..'],
+    'laugh': ['.hhhh..ss', 'hssssh.ss', 'sesses.c', 'hssssh.c', 'hsmssh.c', '.ssss.cc', 'cCCcccc.', 'cCcccd..', 'cscccd..'],
 }
-LISTENER = {'sit': ['..hhh..', '.sshhh.', '.seshh.', '.smss..', '..cCcc.', '.scCccd', '.sscccd', '...cccd']}
-LEFT = {'sit': ['.hhh...', 'hhhss..', 'hhses..', 'h.sms..', '.cCc...', 'cCccs..', 'ccccss.', 'dcctTT.', 'bbbb.t.', '.l...t.', '.l...t.']}
+LISTENER = {'sit': ['..hhh.', '.shhhh', 'sssshh', 'sesshh', 'ssssh.', '.sss..', '.cCcc.', 'scCccd', 'ssccdd']}
+LEFT = {'sit': ['.hhh..', 'hhhs..', 'hhses.', 'hssss.', '.ss...', 'cCc...', 'cCcss.', 'ccc...', 'cctTT.', 'bbbbT.', '.l..T.', '.l..T.']}
 RIGHT = {
-    'sit': ['....hhh.', '...sshhh', '...eshhh', '...sshh.', '....cCc.', '..sscCcc', '....sccc', '..TTtccd', '..t.bbbb', '..t...l.', '..t...l.'],
-    'sip': ['....hhh.', '...sshhh', '...eshhh', '..wsshh.', '..wscCc.', '...sscCc', '.....ccc', '..TTtccd', '..t.bbbb', '..t...l.', '..t...l.'],
+    'sit': ['..hhh.', '..shhh', '.seshh', '.ssssh', '..sshh', '...cCc', '.sscCc', '...ccc', '.TTtcc', '.Tbbbb', '.T..l.', '.T..l.'],
+    'sip': ['..hhh.', '..shhh', '.seshh', 'wssssh', 'wsssh.', '.sscCc', '...cCc', '...ccc', '.TTtcc', '.Tbbbb', '.T..l.', '.T..l.'],
 }
 
 
-def look(hair, skin, cloth, legs=('me_berry', 2.4)):
+def look(hair, skin, cloth, eye, legs=('me_berry', 5.0)):
     (hn, hs), (cn, cs) = hair, cloth
-    return dict(h=(hn, hs), s=('me_skin', skin), e=('me_moose', 1.6), m=('me_red', 3.0), n=('me_skin', skin - 2.4), c=(cn, cs), C=(cn, cs + 1.5), d=(cn, cs - 1.8), t=legs, T=(legs[0], legs[1] + 1.6), b=('me_wood', 5.6), l=('me_wood', 2.6),
+    return dict(h=(hn, hs), s=('me_skin', skin), e=('me_moose', eye), m=('me_shack_warm', 5.2), c=(cn, cs), C=(cn, cs + 1.5), d=(cn, cs - 1.8), t=legs, T=(legs[0], legs[1] + 1.2), b=('me_wood', 6.4), l=('me_wood', 1.6),
                 y=('me_shack_corn', 4.6), Y=('me_shack_corn', 7.4), w=('me_white', 8.0))
 
 
 def tables(T, P, poses):
-    """The far table with two people across it, then the near one with three behind it and their supper on pale paper."""
-    wood = dict(e=('me_wood', 7.4), u=('me_wood', 3.0), k=('me_wood', 1.0), l=('me_wood', 3.4))
+    """The far table with two people across it, then the near one with three behind it, a lobster on a tray and three ears of corn."""
     x, y = P['far_table']
-    T.sprite(LEFT['sit'], x, y, look(('me_weed', 5.0), 7.6, ('me_berry', 6.4), ('me_wood', 3.0)))
-    T.sprite(RIGHT[poses[2]], x + 7, y, look(('me_moose', 1.0), 5.0, ('me_oilskin', 7.0)))
-    T.sprite(TABLE_2, x + 5, y, wood)
+    T.sprite(TABLE_2, x + 4, y, dict(e=('me_wood', 8.0), u=('me_wood', 3.0), l=('me_wood', 1.4)))
+    T.sprite(LEFT['sit'], x, y, look(('me_weed', 2.6), 7.6, ('me_teal', 5.0), 4.6))
+    T.sprite(RIGHT[poses[2]], x + 6, y, look(('me_moose', 1.0), 5.0, ('me_oilskin', 7.0), 2.4, ('me_canvas', 3.4)))
     x, y = P['table']
-    T.sprite(CORN_EATER[poses[0]], x, y - 10, look(('me_moose', 0.8), 7.4, ('me_oilskin', 4.4)))
-    T.sprite(LAUGHER[poses[1]], x + 7, y - 10, look(('me_moose', 4.4), 8.2, ('me_lily', 6.0)))
-    T.sprite(LISTENER['sit'], x + 13, y - 10, look(('me_moose', 0.4), 4.2, ('me_canvas', 6.6)))
-    T.sprite(TABLE, x, y, dict(P=('me_canvas', 6.4), p=('me_canvas', 8.0), e=('me_wood', 6.8), u=('me_wood', 2.4), k=('me_wood', 0.8), b=('me_wood', 5.4), B=('me_wood', 2.0), l=('me_wood', 3.8)))
-    T.sprite(SUPPER, x, y - 5, dict(t=('me_white', 6.6), R=('me_shack_shell', 6.0), o=('me_shack_shell', 7.4), r=('me_shack_shell', 4.4), d=('me_shack_shell', 2.0), y=('me_shack_corn', 4.6), Y=('me_shack_corn', 7.4),
-                                    g=('me_lily', 5.0)))
+    back = y - len(TABLE)
+    T.sprite(CORN_EATER[poses[0]], x + 4, back, look(('me_moose', 0.8), 7.4, ('me_berry', 5.0), 3.6))
+    T.sprite(LAUGHER[poses[1]], x + 12, back, look(('me_moose', 3.6), 8.2, ('me_lily', 6.0), 4.6))
+    T.sprite(LISTENER['sit'], x + 21, back, look(('me_moose', 0.4), 4.6, ('me_canvas', 6.6), 2.2))
+    T.sprite(TABLE, x, y, dict(W=('me_wood', 7.4), w=('me_wood', 6.2), v=('me_wood', 5.4), e=('me_wood', 8.0), k=('me_wood', 0.8), l=('me_wood', 3.4)))
+    T.sprite(TRAY, x + 7, back + 10, dict(T=('me_white', 8.0), t=('me_white', 6.2), s=('me_white', 3.4)))
+    T.sprite(LOBSTER, x + 9, back + 8, dict(R=('me_shack_shell', 5.6), o=('me_shack_shell', 7.4), r=('me_shack_shell', 3.4), d=('me_shack_shell', 1.6), f=('me_shack_shell', 8.4)))
+    for i, foot in enumerate((3, 6, 9)):
+        T.sprite(EAR, x + 3 - i, back + foot, dict(y=('me_shack_corn', 4.6), Y=('me_shack_corn', 7.6), g=('me_lily', 4.6)))
 
 
 # ---- bulbs and the post
@@ -443,7 +463,7 @@ def posts(T, P):
             T.dot(x + 1, r, 'me_wood', 1.6)
 
 
-GULL = {'rest': ['.WW.....', 'yWe.....', '.WWgg...', '..WgggdK', '..wwwww.', '....ll..'], 'look': ['..WW....', '..eWy...', '.WWgg...', '..WgggdK', '..wwwww.', '....ll..']}
+GULL = {'rest': ['.WW.....', 'yWe.....', '.WWgg...', '..WgggdK', '..wwwww.', '.....ll.'], 'look': ['..WW....', '..eWy...', '.WWgg...', '..WgggdK', '..wwwww.', '.....ll.']}
 GULL_INK = dict(W=('me_gull', 8.4), w=('me_gull', 6.6), g=('me_gull', 5.4), d=('me_gull', 4.2), K=('me_gull', 0.6), y=('me_oilskin', 6.0), e=('me_gull', 0.6), l=('me_skin', 6.0))
 
 
@@ -468,17 +488,17 @@ PLAN = {
     True: dict(
         sky=[(0, 1.0), (6, 2.0), (12, 4.0), (17, 6.6), (20, 9.4)], sea=21, boat=(41, 25, BOAT),
         shores=[(20, [(30, 4), (34, 3.2), (37, 3.6), (41, 2), (43, 1.2), (46, 0)], 2.2), (21, [(48, 0), (51, 2), (56, 4), (60, 3), (64, 4)], 1.2)],
-        foot=48, peak=(13, 14), left=(-4, 25), right=(36, 27), corner=32, window=(9, 31, 23, 38), buoys=[(10, 21, T_, W_), (16, 22, R_, W_), (22, 23, Y_, T_), (27, 30, T_, Y_)],
+        foot=48, peak=(13, 14), left=(-4, 25), right=(36, 27), corner=32, window=(9, 31, 23, 38), buoys=[(10, 21, T_, W_), (16, 22, R_, W_), (22, 23, Y_, T_), (28, 26, T_, Y_)],
         pots=[(1, 51, POT), (12, 50, KETTLE)], steam=[(5, 40, 8, 0.1), (16, 43, 24, 0.1)], deck=(47, 55), wet=(60,),
-        table=(28, 53), far_table=(49, 48), string=((0, 2), (60, 9), 5), post_feet=(49, 48), bulbs=(5, 12, 19, 26, 33, 40, 47, 54), gull=(56, 8),
+        table=(20, 54), far_table=(48, 51), string=((0, 2), (61, 9), 5), post_feet=(49, 48), bulbs=(5, 12, 19, 26, 33, 40, 47, 54), gull=(56, 8),
         gleams=[(9, 57, 8, 7.5), (8, 59, 7, 6.5), (9, 61, 6, 6.0), (12, 63, 5, 5.0), (33, 58, 5, 5.0), (44, 59, 6, 5.5), (46, 62, 4, 4.5), (57, 58, 4, 4.5), (31, 61, 4, 4.0)],
         lane=[(44, 29, 4, 5.0), (47, 31, 3, 4.5), (45, 33, 3, 4.0)]),
     False: dict(
-        sky=[(0, 1.25), (12, 2.5), (22, 3.25), (24, 3.5), (25, 5.0), (27, 7.5), (29, 9.4)], sea=30, boat=(42, 39, BOAT),
+        sky=[(0, 1.25), (12, 2.5), (22, 3.25), (24, 3.5), (25, 5.0), (27, 7.5), (29, 9.4)], sea=30, boat=(45, 38, BOAT),
         shores=[(29, [(22, 2), (28, 3), (32, 2.4), (36, 2), (41, 1.2), (44, 0)], 2.2), (30, [(48, 0), (51, 2), (55, 4), (60, 3), (64, 4)], 1.2)],
-        foot=53, peak=(6, 23), left=(-4, 28), right=(36, 35), corner=32, window=(9, 38, 23, 44), buoys=[(10, 29, T_, W_), (16, 30, R_, W_), (22, 31, Y_, T_), (26, 37, T_, Y_)],
+        foot=53, peak=(6, 23), left=(-4, 28), right=(36, 35), corner=32, window=(9, 38, 23, 44), buoys=[(10, 29, T_, W_), (16, 30, R_, W_), (21, 30, Y_, T_), (29, 33, T_, Y_)],
         pots=[(1, 56, POT), (12, 55, KETTLE)], steam=[(5, 45, 14, 0.0), (16, 48, 29, 0.05)], deck=(52, 59), wet=(62,),
-        table=(28, 58), far_table=(49, 53), string=((34, 27), (60, 22), 4), post_feet=(53, 53), bulbs=(38, 44, 50, 56), gull=(56, 21),
+        table=(20, 58), far_table=(48, 55), string=((25, 26), (61, 22), 5), post_feet=(29, 53), bulbs=(32, 38, 44, 50, 56), gull=(56, 21),
         gleams=[(9, 61, 8, 7.5), (8, 63, 6, 6.5), (33, 62, 5, 5.0), (44, 63, 6, 5.5), (57, 62, 4, 4.5)],
         lane=[]),
 }
