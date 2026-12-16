@@ -275,11 +275,11 @@ BOAT_INK = dict(W=('nu_white', 6.4), w=('nu_white', 3.4), b=('nu_steel', 0.8), c
 
 
 def sailing_boat(T, x, water, mast=15):
-    """She lies on the row `water`, her left column at x: a bare mast that leans a little aft, no spreaders, a boom on its after side only that slopes to the stern, and one thin stay to the bow."""
+    """She lies on the row `water`, her left column at x: a bare upright mast in one column (a lean of 3 px in 15 rows looks broken in three), no spreaders, a boom on its after side only that slopes to the stern."""
     T.sprite(BOAT, x, water, BOAT_INK)
     deck = water - 3
     for j in range(mast):
-        T.dot(x + 8 - math.floor(3.0 * j / mast), deck - 1 - j, 'nu_white', 5.6)
+        T.dot(x + 8, deck - 1 - j, 'nu_white', 5.6)
 
 
 PEOPLE = {
