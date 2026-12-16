@@ -1,8 +1,8 @@
 """lake-winnipeg-beach: white pelicans glide low over the waves of Lake Winnipeg at sunset, for the Manitoba series on a 64x64 LED panel.
 
 The picture. A lake as wide as a sea under a long yellow sunset, the sun low on the left and partly set, its broken gold path lying across the water. Three long, low, clean rollers come in to a wide beach, each with a lit
-green-gold front, a dark blue hollow and a thin broken crest of cream, and the last one slides up the sand as a thin sheet that holds the colours of the sky. Five white pelicans with black wing tips and orange bills glide
-in a loose line over the second wave. Two people on paddle boards stand dark against the gold on the calm water beyond. On the rose and gold sand lie a driftwood log and beach grass, and a weathered boardwalk with no rail
+green-gold front, a dark blue hollow and a thin broken crest of cream, and the last one slides up the sand as a thin sheet that holds the colours of the sky. Three white pelicans on long black-edged wings, with
+orange bills, glide in a loose line over the trough behind the second wave. Two people on paddle boards, one in a coral top and one in teal, cross the calm water beyond, lit down the side toward the sun. On the rose and gold sand lie a driftwood log and beach grass, and a weathered boardwalk with no rail
 curves in from the lower right corner.
 
 The story, once a loop (48 frames at 200 ms). The pelicans fly on and out at the left, the waves have the lake to themselves for a moment, and the line comes in again from the right to its first place. Each
@@ -37,6 +37,8 @@ pk.register_ramps({
     'mb_evening': pk.make_ramp(['#3C66C4', '#7C98DE', '#BCB8E0', '#F6C4B8', '#FFD884', '#FFEE9C']),
     # big lake in low sun: deep blue (0-1), blue (2-3), periwinkle (4-5), rose (6-7), peach (8), gold (9-10)
     'mb_lake': pk.make_ramp(['#24468E', '#4672C0', '#8694D8', '#D8A2C6', '#FFC09A', '#FFE8A4']),
+    # river water: deep teal blue (0-2), teal (3-4), green blue (5-6), pale jade (7-8), cream shine (9-10)
+    'mb_river': pk.make_ramp(['#103458', '#185C7C', '#328A9C', '#6CB8B8', '#B4DECC', '#FCF6D6']),
     # beach sand: violet shade (0-2), rose (3-4), tan rose (5), gold sand (6-7), pale (8-10)
     'mb_sand': pk.make_ramp(['#664C86', '#A67292', '#DE9E88', '#FACC92', '#FFE6B2', '#FFF8DE']),
     # planks, docks, bark: plum (0-1), violet brown (2-3), warm brown (4-5), honey (6-7), sunlit (8-10)
@@ -47,6 +49,8 @@ pk.register_ramps({
     'mb_mist': pk.make_ramp(['#5070BC', '#80A0DC', '#AEC8EE', '#D6E0F4', '#F6ECEC', '#FFFCF0']),
     # bison, dark fur, dark hair: ink brown (0-1), dark brown (2-3), russet (4-5), tan (6-7), buff (8-10)
     'mb_bison': pk.make_ramp(['#1C123C', '#4A2644', '#864840', '#BE7C48', '#EAB678', '#FFE8C0']),
+    # skin, every tone: deep brown (1-3), brown (4-5), tan (6-7), fair (8-9)
+    'mb_skin': pk.make_ramp(['#38182E', '#6C3434', '#A65C3C', '#DA9062', '#FAC098', '#FFE8D2']),
     # plain warm cloth: wine (0-1), brick (2-3), red orange (4-5), orange (6), apricot (7-8), cream (9-10)
     'mb_warm': pk.make_ramp(['#40143C', '#8E2C42', '#D6543C', '#F8944C', '#FFCE8C', '#FFF4DA']),
     # a wave with the low sun behind it: navy (0-1), deep blue (2-3), sea green (4-5), green gold (6-7), gold (8), cream (9-10)
@@ -304,29 +308,32 @@ GRASS_INK = dict(t=('mb_winnipeg_grass', 8.0), g=('mb_winnipeg_grass', 5.0), d=(
 
 # ---- pelicans and paddlers
 
-# white pelicans gliding toward the left, seen a little from above: w white, c lilac shade, k black wing ends, o bill, O pouch
+# white pelicans gliding toward the left, seen a little from above, the wings held out on one long shallow slant about twice as long as the body: w white, c the far wing in shade, s the seam under the body, k black rear edge and
+# wing ends, o bill, O pouch
 PELICAN = {
-    'near': {'up': ['..........kk..', '.........ckk..', '...ww...cck...', '...wwwwccc....', 'ooooowwwwwwcc.', '..OO.wwwww....', '.......wwwkk..', '.........kkkk.'],
-             'glide': ['..............', '..........ckkk', '...ww...ccck..', '...wwwwccc....', 'ooooowwwwwwcc.', '..OO.wwwwww...', '.......wwwwwkk', '..........kkk.'],
-             'down': ['..............', '...ww.........', '...wwwwwcccc..', 'ooooowwwwwwwcc', '..OO.wwwww....', '......wwww....', '......wwkk....', '.......kk.....'],
-             'flat': ['..............', '..............', '...ww....cckkk', '...wwwwcccc...', 'ooooowwwwwwcc.', '..OO.wwwwwwwkk', '.........wkkk.', '..............']},
-    'mid': {'up': ['........kk.', '..ww...ckk.', '..wwwwcck..', 'oooowwwwcc.', '.OO.wwww...', '......wwkk.', '.......kkkk', '...........'],
-            'glide': ['...........', '..ww....ckk', '..wwwwccck.', 'oooowwwwcc.', '.OO.wwwww..', '......wwwkk', '........kkk', '...........'],
-            'flat': ['...........', '..ww.......', '..wwwwcckkk', 'oooowwwwcc.', '.OO.wwwwwkk', '.......kkk.', '...........', '...........'],
-            'down': ['...........', '..ww.......', '..wwwwccc..', 'oooowwwwwcc', '.OO.wwww...', '.....www...', '.....wkk...', '......k....']},
-    'far': {'up': ['......kk.', '.ww..ckk.', '.wwwcc...', 'ooowwwcc.', '.O.www...', '....wwkk.', '......kk.'],
-            'glide': ['.........', '.ww...ckk', '.wwwccc..', 'ooowwwcc.', '.O.www...', '.....wwkk', '.........'],
-            'flat': ['.........', '.ww......', '.wwwcckk.', 'ooowwwcc.', '.O.wwwkkk', '.........', '.........'],
-            'down': ['.........', '.ww......', '.wwwwcc..', 'ooowwwwcc', '.O.www...', '....wk...', '....k....']},
+    'near': {'glide': ['...............kkk', '...........ccccckk', '.....ww..ccckk....', '.....wwwccck......', 'ooooowwwwwwwwwcc..', '..OO..swwwwss.....', '.....wwwwk........', '...wwwwkk.........', '.wwwkkk...........', 'kkkk..............'],
+             'flat': ['............cckkkk', '.....ww..cccccck..', '.....wwwccck......', 'ooooowwwwwwwwwcc..', '..OO..swwwwss.....', '....wwwwwk........', '.wwwwwkkk.........', 'wwkkkk............'],
+             'up': ['..............kk..', '.............ckk..', '............cck...', '.....ww...ccck....', '.....wwwccck......', 'ooooowwwwwwwwwcc..', '..OO..swwwwss.....', '.....wwwwk........', '...wwwkk..........', '..kkk.............'],
+             'down': ['.....ww...........', '.....wwwcccc......', 'ooooowwwwwwcckkc..', '..OO..swwwwscckk..', '.....wwwwk...ckk..', '....wwwwk.....k...', '....wwkk..........', '....kk............']},
+    'mid': {'glide': ['............kkk', '.........cccckk', '....ww.ccckk...', '....wwwcck.....', 'oooowwwwwwwcc..', '.OO..swwwss....', '....wwwwk......', '..wwwwkk.......', 'wwkkk..........'],
+            'flat': ['..........ckkkk', '....ww.ccccck..', '....wwwcck.....', 'oooowwwwwwwcc..', '.OO..swwwss....', '...wwwwk.......', 'wwwwkkk........', 'kkk............'],
+            'up': ['...........kk..', '..........ckk..', '.........cck...', '....ww..cck....', '....wwwcck.....', 'oooowwwwwwwcc..', '.OO..swwwss....', '....wwwk.......', '..wwkk.........', '..kk...........'],
+            'down': ['....ww.........', '....wwwccc.....', 'oooowwwwwcckk..', '.OO..swwwsckk..', '....wwwk...kk..', '...wwwk........', '...kkk.........']},
+    'far': {'glide': ['..........kk', '.......ccckk', '...ww.cck...', '...wwwck....', 'ooowwwwwwc..', '.O..swws....', '...wwwk.....', '.wwwkk......', 'wkk.........'],
+            'flat': ['........ckkk', '...ww.ccck..', '...wwwck....', 'ooowwwwwwc..', '.O..swws....', '..wwwk......', 'wwwkk.......', 'kk..........'],
+            'up': ['.........kk.', '........ckk.', '...ww..ck...', '...wwwck....', 'ooowwwwwwc..', '.O..swws....', '...wwk......', '..wkk.......'],
+            'down': ['...ww.......', '...wwwcc....', 'ooowwwwcckk.', '.O..swwsckk.', '...wwk...k..', '..wwk.......', '..kk........']},
 }
-PELICAN_INK = dict(w=('mb_winnipeg_feather', 8.6), c=('mb_winnipeg_feather', 4.4), k=('mb_bison', 0.0), o=('mb_lamp', 5.4), O=('mb_warm', 3.8))
-BEATING = ['up', 'glide', 'down', 'down', 'flat', 'up', 'flat']          # one slow beat and a half, then a glide
+PELICAN_INK = dict(w=('mb_winnipeg_feather', 8.6), c=('mb_winnipeg_feather', 4.6), s=('mb_winnipeg_feather', 3.0), k=('mb_bison', 0.0), o=('mb_lamp', 5.4), O=('mb_warm', 3.8))
+WINGBEAT = ['up', 'flat', 'down', 'flat']                  # one slow beat; the rest is gliding
 
-PADDLER = {'reach': ['...kk...', '...kk.p.', '..kkkk..', '..kkp...', '..kp....', '..pkk...', '.pk..k..', 'p.k..k..', 'bbbbbbbb'],
-           'pull': ['...kk...', '...kk...', '.pkkk...', '.pkkkk..', '.p.kk...', 'p..kk...', 'p..k.k..', 'p.k..k..', 'bbbbbbbb']}
-PADDLER_SMALL = {'reach': ['..kk..', '..kk.p', '..kkp.', '..kp..', '..pk..', '.pk.k.', 'bbbbbb'], 'pull': ['..kk..', '..kk..', '.pkkk.', '.pkk..', 'p.kk..', 'p.k.k.', 'bbbbbb']}
-PADDLER_INK = dict(k=('mb_bison', 0.4), p=('mb_wood', 3.4), b=('mb_bison', 1.0))
-
+# people standing on paddle boards, facing the sun at the left: f face, h hair, n neck, r rim of sunlight, t top, d the top's shade, l legs, p paddle, e its blade, b board
+PADDLER = {'reach': ['....fh.....', '....fh..p..', '.....n.p...', '...rttp....', '...rtp.....', '....pd.....', '...pld.....', '..plll.....', '.p.r.l.....', 'e..r.l.....', 'ebbbbbbbbbb'],
+           'pull': ['.....fh....', '.....fh....', '...p..n....', '...ptttd...', '...p.rtd...', '..p..rd....', '..p..rl....', '..p..ll....', '.e..r.l....', '.e..r.l....', '.bbbbbbbbbb']}
+PADDLER_SMALL = {'reach': ['...fh....', '...fh..p.', '....n.p..', '..rttp...', '..rtp....', '...pd....', '..pll....', '.er.l....', 'ebbbbbbbb'],
+                 'pull': ['....fh...', '....fh...', '..p..n...', '..pttd...', '..p.rd...', '.p..rl...', '.p..ll...', '.e.r.l...', '.bbbbbbbb']}
+PADDLER_INK = [dict(f=('mb_skin', 4.2), h=('mb_bison', 0.4), n=('mb_skin', 3.4), r=('mb_lamp', 7.2), t=('mb_warm', 4.2), d=('mb_warm', 2.2), l=('mb_bison', 0.6), p=('mb_wood', 2.6), e=('mb_wood', 1.0), b=('mb_wood', 7.2)),
+               dict(f=('mb_skin', 5.0), h=('mb_bison', 1.6), n=('mb_skin', 4.2), r=('mb_lamp', 7.2), t=('mb_river', 3.6), d=('mb_river', 1.6), l=('mb_bison', 0.6), p=('mb_wood', 2.6), e=('mb_wood', 1.0), b=('mb_wood', 7.2))]
 # the paddlers by step, 16 a loop: how many columns they have gone toward the sun, and the drawing; a few strokes out and a slow drift back. The second is three steps ahead, so the two never move at once
 STROKES = [(0, 'reach')] * 2 + [(1, 'pull')] * 2 + [(2, 'reach')] * 2 + [(3, 'pull')] * 2 + [(4, 'reach')] * 2 + [(3, 'reach')] * 2 + [(2, 'reach')] * 2 + [(1, 'reach')] * 2
 RUN = [(0, 1.0), (4, 0.94), (9, 0.6), (14, 0.2), (18, 0.0), (21, 0.1), (25, 0.5), (29, 0.9), (32, 1.0)]          # how far up the sand the sheet lies, by pose
@@ -342,8 +349,8 @@ PLAN = {
         dips=[(2, 9, 61, 4.6), (4, 14, 62, 4.2), (26, 36, 60, 5.2), (29, 35, 61, 4.6), (19, 25, 54, 5.6)],
         walk=[(51, 44, 2.6), (53, 43.4, 3.1), (55, 43.8, 3.7), (57, 45.4, 4.4), (59, 48, 5.1), (61, 51.5, 5.9), (64, 57.5, 7)], log=(7, 61),
         grass=[(54, 56, 'tall'), (58, 60, 'low')],
-        birds=[(1, 37, 'near', 12), (17, 35, 'mid', 5), (30, 38, 'mid', 22), (43, 34, 'far', 9), (53, 37, 'far', 16)],
-        paddlers=[(24, 25, PADDLER), (38, 22, PADDLER_SMALL)]),
+        order=(2, 0, 1), birds=[(1, 34, 'near', 12), (23, 34, 'mid', 3), (44, 36, 'far', 5)], sink=[(0, 0), (8, 0), (10, -5), (13, -1), (15, -1), (16, 0)],
+        paddlers=[(21, 25, PADDLER), (37, 22, PADDLER_SMALL)]),
     False: dict(
         top=30, sky=[(0, 1.0), (3, 2.0), (16, 2.0), (23, 3.0), (26, 4.75), (29, 7.25)], sun=(5.0, 28.0, 4.6),
         streaks=[],
@@ -354,21 +361,28 @@ PLAN = {
         dips=[(3, 11, 62, 4.6), (26, 34, 61, 5.0)],
         walk=[(56, 48, 2.5), (58, 48, 3.1), (60, 49.6, 3.8), (62, 52.4, 4.6), (64, 56, 5.4)], log=(3, 62),
         grass=[(55, 61, 'tall')],
-        birds=[(1, 46, 'near', 12), (17, 45, 'mid', 5), (30, 48, 'mid', 22), (43, 44, 'far', 9), (53, 47, 'far', 16)],
-        paddlers=[(19, 36, PADDLER_SMALL), (32, 35, PADDLER_SMALL)]),
+        order=(1, 0, 2), birds=[(2, 45, 'near', 12), (23, 45, 'mid', 3), (44, 45, 'far', 5)], sink=[(0, 0), (8, 0), (10, -5), (16, 0)],
+        paddlers=[(15, 36, PADDLER_SMALL), (29, 36, PADDLER_SMALL)]),
 }
 
 
 def pelicans(T, P, k):
-    """The line of pelicans in frame k: the two leaders move on odd frames and the others on even ones, 6 columns at a time, over a lap of 144 columns, so that the whole line is off the panel for about a second."""
+    """The line of pelicans in frame k: one bird of the three moves in each frame (order: how many frames ahead each is), 8 columns at a time, over a lap of 128, so that the whole line is off the panel for a while. They come in high and sink with the wave they follow,
+    so they stay over the trough behind it."""
     for n, (x0, foot, size, turn) in enumerate(P['birds']):
-        step = (k + (n < 2)) // 2
-        x = (x0 - 6 * step + 14) % 144 - 14
-        q = (step - turn) % 24
-        if not -len(PELICAN[size]['glide'][0]) + 5 <= x <= N - 6:              # no scrap of a bird at the panel's edges
+        step = (k + P['order'][n]) // 3
+        x = (x0 - 8 * step + 18) % 128 - 18
+        wide = len(PELICAN[size]['glide'][0])
+        if not 6 - wide <= x <= N - 7:              # no scrap of a bird at the panel's edges
             continue
-        pose = BEATING[q] if q < len(BEATING) else 'flat' if n % 2 else 'glide'
-        T.sprite(PELICAN[size][pose], x, foot, PELICAN_INK)
+        q = (step - turn) % 16
+        pose = WINGBEAT[q] if q < len(WINGBEAT) else 'flat' if (q // 4 + n) % 2 else 'glide'
+        rows, y = PELICAN[size][pose], foot + int(round(np.interp(step % 16, *zip(*P['sink']))))
+        ink = {(x + q, y - len(rows) + 1 + j) for j, row in enumerate(rows) for q, ch in enumerate(row) if ch != '.'}
+        near = {(c + i, r + j) for c, r in ink for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1))}
+        for c, r in {p for p in near - ink if p[1] > P['paddlers'][0][1]}:
+            T.dot(c, r, 'mb_lake', 2.0)             # plain water round the bird, so no gold glint joins its wings
+        T.sprite(rows, x, y, PELICAN_INK)
 
 
 def scene(art, k=0):
@@ -394,9 +408,9 @@ def scene(art, k=0):
     uncross(T)
     for n, (x, y, rows) in enumerate(P['paddlers']):
         dx, pose = STROKES[((k + 1) // 3 + 3 * n) % 16]
-        for q in range(len(rows[pose][-1])):
-            T.dot(x - dx + q, y + 1, 'mb_lake', 3.2)
-        T.sprite(rows[pose], x - dx, y, PADDLER_INK)
+        for q in range(2, len(rows[pose][-1]) - 1):
+            T.dot(x - dx + q, y + 1, 'mb_lake', 2.4)
+        T.sprite(rows[pose], x - dx, y, PADDLER_INK[n])
     pelicans(T, P, k)
     return T
 
