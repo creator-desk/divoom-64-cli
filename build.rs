@@ -20,7 +20,9 @@ fn scenes() {
         .filter(|p| p.extension().is_some_and(|x| x == "json"))
         .collect();
     files.sort();
-    let mut out = String::from("/// The built-in designs: (name, scene JSON), from src/render/scenes/.\npub const SCENES: &[(&str, &str)] = &[\n");
+    // A static, not a const: every use of a const may store its own copy of the
+    // scenes (hundreds of MB), and past 2 GB a panic crashes on macOS.
+    let mut out = String::from("/// The built-in designs: (name, scene JSON), from src/render/scenes/.\npub static SCENES: &[(&str, &str)] = &[\n");
     for p in files {
         let name = p
             .file_stem()
