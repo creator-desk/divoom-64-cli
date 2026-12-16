@@ -2,7 +2,7 @@
 
 The picture. A clear cool day in June. On the left a huge flat-topped mountain of bare rust-orange rock, a piece of the Earth's mantle: one long level top, a few low buttresses, the last snow in the gullies between
 them, and broad smooth fans of scree below, with nothing growing on it. On the right, across one valley, ordinary hills thick with green. A cold stream marks the line between the two and winds down to us over small
-steps of white water, orange stones on one bank and dark moss on the other. Four pitcher plant jugs stand in the moss with two nodding dark red flowers, and one hiker in a blue jacket is on the stony path.
+steps of white water, orange stones on one bank and dark moss on the other. Three pitcher plant jugs, two tall and one small, stand in the moss under one nodding dark red flower, and one hiker in a blue jacket is on the stony path.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The hiker looks up at the mountain, then walks on and passes behind the great boulder. A cloud's shadow slides slowly over the bare slope,
 across the valley and over the green hills. A bee visits a flower and goes. The hiker's next stretch of path begins at the left, and they stop at the same place and look up.
@@ -177,6 +177,22 @@ def inks(ramp, light=0.0, **more):
     return dict({ch: (ramp, i + light) for i, ch in enumerate('jklmnopqrs')}, **more)
 
 
+def trace(pts, ease_=True):
+    """The pixels of a thin line through (x, row) points, once each and in order, with no doubled corners."""
+    P = np.array(pts, float)
+    at = np.concatenate([[0], np.cumsum(np.hypot(np.diff(P[:, 0]), np.diff(P[:, 1])))])
+    s = np.linspace(0, at[-1], int(at[-1] * 12) + 2)
+    f = curve if ease_ else lambda p, q: np.interp(q, [i for i, _ in p], [j for _, j in p])
+    xs, ys = f(list(zip(at, P[:, 0])), s), f(list(zip(at, P[:, 1])), s)
+    out = []
+    for q in zip(np.floor(xs + 0.5).astype(int).tolist(), np.floor(ys + 0.5).astype(int).tolist()):
+        if not out or out[-1] != q:
+            out.append(q)
+            while len(out) > 2 and abs(out[-1][0] - out[-3][0]) == 1 and abs(out[-1][1] - out[-3][1]) == 1:
+                out.pop(-2)
+    return out
+
+
 def sky(T, stops, glow=None, ramp='nl_sky'):
     """The sky: stops of (row, step of the ramp); glow: (x, row, reach, lift, how flat it lies) round a low sun."""
     s = np.interp(YY, [r for r, _ in stops], [v for _, v in stops])
@@ -261,13 +277,13 @@ def stone(T, x, y, rx, ry, lean=0.0, power=2.6, ramp='nl_table_rock', tilt=0.3, 
     T.put(on, ramp, whole(np.clip(light, 0.8, 9.5), 2))
 
 
-# a pitcher plant's jugs, drawn by hand, their feet drawn in toward the plant's heart: g body, l its lit side, d its shade, r wine-red veins, o the open mouth, m the rolled lip, h the hood standing up behind it.
-# One or two veins in the hood and one on the body, or they are strawberries; the mouth one row deep over a pale lip, or it is an eye
-JUGS = {'left': ['.hhh...', 'hhhrh..', 'hhrhhh.', '.ooood.', '.mmmmd.', '.lgrgd.', '..lgrgd', '..lggd.', '...lgd.'],
-        'mid': ['.hh.hh.', 'hhhhrhh', 'hhhrhhh', '.ooood.', '.mmmmd.', '.lgggd.', 'lggrggd', '.lgrgd.', '..lgd..'],
-        'right': ['..hhh..', '.hhhrhh', '.hhrhhh', '.ooood.', '.mmmmd.', 'lgggrd.', 'lggrgd.', '.lggd..', '.lgd...'],
-        'small': ['.hrh.', 'hhhhh', '.ood.', '.mmd.', 'lgggd', '.lgd.']}
-JUG_INKS = dict(g=('nl_green', 6.0), l=('nl_green', 8.2), d=('nl_green', 4.0), r=('nl_red', 3.4), o=('nl_red', 1.4), m=('nl_green', 9.4), h=('nl_green', 7.2))
+# a pitcher plant's jugs, drawn by hand, seen a little from above: a narrow foot curving outward into a swelling body, a waist, the open mouth, and the hood flaring up behind it. Each is one form, lime toward
+# the sun to wine red away from it: l, g, n, r, w from light to shade; h hood, v its veins, e its lime rim, o the mouth, m the pale lip on the mouth's front edge only
+JUGS = {'tall': ['....eeh.', '..eeghhr', '.eeghvhr', '..eghvhr', '..eoooor', '..mooor.', '...mmr..', '...lgr..', '..lggnr.', '..lggnrw', '..lggnw.', '.lggrw..', '.lgrw...', '.lrw....'],
+        'left': ['.eeh....', 'eeghhr..', 'egvhhhr.', '.egvhr..', '.eooor..', '.mooor..', '..mmr...', '..lggnr.', '...lgnrw', '....lgrw', '.....lrw'],
+        'small': ['.eh..', 'eghhr', '.eoor', '.mor.', '.lgr.', '.lgnw', '..lrw']}
+JUG_INKS = dict(l=('nl_green', 8.4), g=('nl_green', 6.4), n=('nl_table_rock', 4.6), r=('nl_red', 2.8), w=('nl_red', 1.4), h=('nl_red', 3.2), v=('nl_red', 1.4), e=('nl_green', 7.8), o=('nl_red', 0.8),
+                m=('nl_green', 9.6))
 # its nodding flower, hanging under the crook of the stem: e the lit cap, r petals, d their shade
 FLOWER = ['.ee..', 'eerr.', 'errrd', 'rrrdd', 'rd.d.']
 FLOWER_INKS = dict(e=('nl_red', 5.6), r=('nl_red', 3.6), d=('nl_red', 1.6))
@@ -313,8 +329,8 @@ PLAN = {
 STREAM = [(47, 39, 1.0), (44, 41, 1.0), (48, 43, 1.6), (45, 46, 2.6), (39, 48.6, 3.6), (37.4, 52, 4.6), (33, 56, 6.4), (25, 59.4, 8.6), (17, 63, 11), (10, 69, 14)]
 FALLS = (12.5, 21.0, 33.0)                                  # where along it the water drops over a step
 PATH = [(-2, 47.4), (10, 47.6), (22, 47.6), (30, 47.4), (38, 44), (43, 41)]
-PLANTS = [('small', 52, 52), ('left', 41, 60), ('right', 56, 60), ('mid', 48, 63)]
-FLOWERS = [(50, 57, 40, 1), (62, 57, 45, -1)]                 # a stem: its column, its foot, its top row, the side its flower hangs on
+PLANTS = [('small', 40, 59), ('tall', 52, 62), ('left', 46, 63)]          # the two big ones lean apart from one foot, their mouths at unlike heights
+STEM = [(60, 63), (61, 58), (62, 53), (62, 48), (61.4, 44), (60, 41.6), (58, 41), (57, 42)]      # the flower's bare stem, clear of the jugs, bending over
 GAIT = ('apart', 'pass')
 _STILL = {}
 
@@ -327,7 +343,7 @@ def ground(T):
     patch = vn(XX / 2.2, YY, 2.6, 21)
     T.put(near & bare, 'nl_table_rock', whole(4.5 + 0.8 * (patch > 0.64) - 0.8 * (patch < 0.26) + 0.8 * (YY < 44) - 0.4 * (YY > 52), 2))
     moss = vn(XX / 1.8, YY, 2.4, 31)
-    T.put(near & ~bare, 'nl_green', whole(np.interp(YY, [40, 44, 52, 63], [6.6, 4.4, 2.6, 1.6]) + 0.6 * (moss > 0.6) - 0.6 * (moss < 0.3), 2))
+    T.put(near & ~bare, 'nl_green', whole(np.interp(YY, [40, 44, 52, 63], [6.6, 4.4, 2.6, 1.6]) + 0.6 * ((moss > 0.6) * 1.0 - (moss < 0.3)) * (YY < 50), 2))
     row = curve(PATH, XX)                                    # the stony path, widening toward us
     half = np.interp(XX, [0, 30, 43], [1.1, 0.7, 0.4])
     T.put(near & bare & (np.abs(YY - row - 0.4) <= half + 0.7 * (vn(XX, YY, 2.0, 8) - 0.5)), 'nl_table_rock', 8.5)
@@ -384,8 +400,6 @@ def stones(T):
     """The near stones, laid over the hiker: the great one hides them while one walk gives way to the next."""
     for a in ((12, 51, 2.0, 1.4), (23, 51.4, 2.6, 1.8), (4, 53.2, 2.4, 1.8)):
         stone(T, *a)
-    stone(T, 50.6, 44.6, 1.8, 1.4)
-    stone(T, 43.4, 49.4, 2.0, 1.4, 0.3)
     stone(T, 36.4, 59.6, 2.8, 2.0, 0.4)
     stone(T, 17, 56, 3.6, 2.8, 0.6, tilt=-0.4)
     stone(T, 8, 59, 5.6, 4.8, 0.8, tilt=0.5, turn=0.1)
@@ -409,7 +423,7 @@ def hiker_at(p):
     return 13, 'stand' if p < 30 else 'up'
 
 
-BEES = {10: (62, 37), 11: (60, 39), 12: (57, 40), 13: (55, 42), 14: (55, 42), 15: (55, 42), 16: (55, 42), 17: (57, 41), 18: (60, 39), 19: (62, 36)}
+BEES = {10: (62, 37), 11: (59, 36), 12: (55, 37), 13: (51, 40), 14: (51, 43), 15: (51, 43), 16: (51, 43), 17: (51, 39), 18: (55, 36), 19: (60, 35)}
 
 
 def shade_of(p, art):
@@ -435,12 +449,9 @@ def frame_at(p, art):
         x, pose = at
         T.sprite(HIKER[pose], x - 2, int(round(float(curve(PATH, x)))) + 1, HIKER_INKS)
     stones(T)
-    for x, foot, top, side in FLOWERS:
-        for y in range(top, foot + 1):
-            T.dot(x, y, 'nl_green', 7.6)
-        for q in (1, 2, 3):
-            T.dot(x + side * q, top - 1, 'nl_green', 8.2)
-        T.sprite(FLOWER, x + (1 if side > 0 else -5), top + 4, FLOWER_INKS, flip=side < 0)
+    for x, y in trace(STEM):
+        T.dot(x, y, 'nl_red', 2.4)
+    T.sprite(FLOWER, 55, 47, FLOWER_INKS)
     for name, x, foot in PLANTS:
         T.sprite(JUGS[name], x, foot, JUG_INKS)
     if p in BEES:
