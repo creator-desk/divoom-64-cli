@@ -61,6 +61,8 @@ pk.register_ramps({
     'mt_ghost_hill': pk.make_ramp(['#4A2C5C', '#8A5660', '#C08458', '#E8B062', '#FAD88E', '#FFF2C4']),
     # dry tumbleweed: ink plum (0-1), brown (2-3), tan (4-5), straw gold (6-7), pale straw (8-10)
     'mt_ghost_weed': pk.make_ramp(['#3C1C40', '#70383C', '#B07048', '#E4AC5E', '#FFE29A', '#FFF6D0']),
+    # the tumbleweed's dry twigs: plum (0-1), umber (2-3), brown (4-5), dull tan (6-7), straw (8-10)
+    'mt_ghost_twig': pk.make_ramp(['#2C1A36', '#553234', '#83563C', '#B98C56', '#D8B67C', '#E8D2A0']),
 })
 FINE = ('mt_day',)                     # ramps laid in quarter steps; the others in half steps
 
@@ -301,9 +303,17 @@ CAT = dict(k=('mt_bison', 0.6), e=('mt_ghost_teal', 8.6), t=('mt_bison', 0.6))
 LOOK = 'lllllll' + 'aa' + 'rrrrrrrrr' + 'a' + 'lllllllllllll'
 TAIL = 'dddddddddd' + 'cccccc' + 'dddddddddddddddd'
 
-# the tumbleweed, 9 px, in two drawings an eighth of a turn apart; quarter turns of them make the other six: l the near twigs, d the far ones in shade, a dot is a gap with the street showing through
-WEED = (['...lll.l.', '.llddll..', 'l.dlll.ll', 'ldl..dldl', 'll.lddlll', 'l.l..dldl', '.dldll.l.', 'l.lddlll.', '..ll.l...'],
-        ['.l.lll...', '..lddll.l', 'lld.lddl.', '.dllddlll', 'ldl.dl.dl', 'ld.ldd.ll', '.lldl.ll.', '.lld.lldl', 'l..lll...'])
+# the tumbleweed: curved twigs on a disc of radius 1 that turns, the far ones first; each is (its points as (angle in degrees clockwise from the right, radius), n near or f far)
+TWIGS = (([(3, 0.84), (100, 0.58), (139, 1.02)], 'f'),
+         ([(215, 0.76), (290, 0.27), (352, 0.32), (77, 0.97)], 'f'),
+         ([(271, 0.60), (5, 0.33), (57, 0.40), (107, 0.65)], 'f'),
+         ([(119, 0.74), (149, 0.86), (140, 0.99), (172, 1.00), (207, 1.00), (193, 1.25)], 'n'),
+         ([(191, 0.84), (212, 0.96), (208, 1.01), (246, 1.02), (300, 1.00), (286, 1.25)], 'n'),
+         ([(300, 0.98), (308, 1.01), (324, 0.96), (333, 1.02), (319, 1.00), (25, 1.25)], 'n'),
+         ([(36, 0.86), (20, 1.00), (48, 1.00), (78, 0.98), (103, 1.00), (92, 1.25)], 'n'),
+         ([(133, 1.25), (136, 0.95), (239, 0.30), (237, 0.34), (332, 0.97)], 'n'),
+         ([(357, 0.69), (78, 0.38), (105, 0.49)], 'n'))
+TWIG_TAN, TWIG_DARK = 7.1, 2.0
 # its way along the street, pose by pose: (columns from where it rests, rows above the ground, eighths of a turn); None while it is out of the picture
 WAY = [(0, 0, 0)] * 4 + [(1, 0, 0), (3, 0, 1), (7, 1, 2), (12, 2, 3), (17, 1, 4), (22, 0, 5), (27, 3, 6), (32, 5, 7), (37, 4, 8), (42, 1, 9), (47, 0, 10), (52, 2, 11)] + [None] * 4 \
     + [(-21, 1, 2), (-17, 3, 3), (-12, 3, 4), (-8, 0, 5), (-4, 0, 6), (-1, 0, 7), (1, 0, 8), (0, 0, 8)] + [(0, 0, 8)] * 4
@@ -325,21 +335,36 @@ def shutter(T, x, top, foot, width):
             T.dot(x + i if width > 0 else x - 1 - i, y, 'mt_ghost_silver', {3: 6.0, 2: 5.0, 1: 7.2, -2: 3.6}[width] - 1.5 * ((y - top) % 3 == 2) - 1.2 * (y == foot))
 
 
+def tangle(turn):
+    """The tumbleweed after so many eighths of a turn: {(column, row) from its middle: its step}. One set of twigs turns, so their ends travel round; the whole stays a little wider than tall, and its light stays at the upper left."""
+    out = {}
+    for points, depth in TWIGS:
+        a = np.unwrap(np.radians([p[0] for p in points])) + math.radians(45 * turn)
+        t, u, r = np.linspace(0, len(points) - 1, 160), np.arange(len(points)), np.array([p[1] for p in points])
+        line = []
+        for x, y in zip(np.round(np.interp(t, u, r * np.cos(a)) * 4.6).astype(int), np.round(np.interp(t, u, r * np.sin(a)) * 3.7).astype(int)):
+            if not line or (x, y) != line[-1]:
+                line.append((int(x), int(y)))
+            if len(line) > 2 and max(abs(line[-1][0] - line[-3][0]), abs(line[-1][1] - line[-3][1])) == 1:
+                del line[-2]                                           # no corners: a twig is one pixel thick
+        for x, y in line:
+            out[x, y] = TWIG_DARK if depth == 'f' or x + 2.4 * y > 4.6 else TWIG_TAN
+    return out
+
+
 def weed(T, x, foot, at):
     """The tumbleweed, its middle column x where it rests, the ground's row `foot`; at: one entry of WAY."""
     if at is None:
         return
     dx, up, turn = at
-    for i in range(-4 + up // 2, 5 - up // 2):                         # its shadow on the street, to the right, thinner as it leaves the ground
+    half = 4 - (up + 1) // 2                                           # its soft shadow on the street, to the right, smaller and paler as it leaves the ground
+    for i in range(-half, half + 1):
         for y in (foot, foot + 1) if up < 2 else (foot + 1,):
             if 0 <= x + dx + i + 1 + (y > foot) < N:
-                T.dot(x + dx + i + 1 + (y > foot), y, 'mt_ghost_dust', 1.8 if up < 3 else 2.6)
-    rows = np.rot90(np.array([list(r) for r in WEED[turn % 2]]), -(turn // 2))
-    for j in range(9):
-        for i in range(9):
-            if rows[j, i] != '.':
-                side_ = i + j                                          # the light stays on the left while the ball turns
-                T.dot(x + dx - 4 + i, foot - up - 8 + j, 'mt_ghost_weed', 2.2 if rows[j, i] == 'd' else 8.0 if side_ < 8 else 6.2 if side_ < 12 else 4.8)
+                T.dot(x + dx + i + 1 + (y > foot), y, 'mt_ghost_dust', (1.9 if up < 3 else 2.5) + 0.9 * (abs(i) == half))
+    for (i, j), step in tangle(turn % 8).items():
+        if 0 <= x + dx + i < N:
+            T.dot(x + dx + i, foot - up - 4 + j, 'mt_ghost_twig', step)
 
 
 def dust(T, p, top):
@@ -351,6 +376,8 @@ def dust(T, p, top):
             a = wide * (0.45 + 0.75 * t)
             d = np.hypot((XX - x - drift * (p - born)) / a, (YY - (N - 1 - up - 1.6 * t)) / (1.8 + 2.4 * t))
             k = np.maximum(k, math.sin(math.pi * (0.08 + 0.92 * t)) * np.clip(1.25 - d - 0.5 * (vn(XX - drift * (p - born), YY * 1.6, 3.2, born) - 0.4), 0, 1))
+    if WAY[p]:                                                         # thinner right behind the tumbleweed, so that its twigs stay clear
+        k = k * np.clip((np.hypot((XX - WEED_AT - WAY[p][0]) / 1.2, YY - (N - 6 - WAY[p][1])) - 3.5) / 4.0, 0.25, 1)
     k = np.round(np.clip(k * 1.25, 0, 1) * 3)
     k = np.where(YY >= top, k, 0)
     on = T.name == T.index('mt_ghost_dust')
