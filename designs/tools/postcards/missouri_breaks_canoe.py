@@ -3,7 +3,7 @@
 The picture. A clear, bright afternoon in the Upper Missouri River Breaks. A long bluff of white sandstone climbs to the right: upright flutes, ivory in the sun and slate lilac in shade, dark clefts of unlike length, broken ledges, thin brown
 beds, an alcove, and slabs of dark sandstone left on a pillar that stands apart and on a buttress. Dry slopes of grass and sagebrush run down from its foot to a broad, slow, green-blue river, where the white wall lies in broken level bands.
 Two open canoes glide along it: a red one near us and a smaller yellow one beyond, two people in each in life jackets, caps and a sun hat. A yellow tent stands under two cottonwoods on the near bank, with a third canoe drawn up beside it (in the
-art version), and a bighorn ram stands on the rim.
+art version), and a small bighorn ram stands with a ewe on the grassy rim.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The canoes glide to the left with one slow stroke and a long rest, four times a loop. The near one slides behind the cottonwoods and the tent and off the edge, the far
 one after it; the ram lowers its head to the grass. Each canoe comes in again at the right only after it has gone, on the same lap, and the ram looks up to watch. The white bands in the water waver once, and a breath of wind crosses the leaves.
@@ -23,7 +23,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'missouri-breaks-canoe'
 FRAMES, SPEED = 48, 200
 META = {"title": "White Cliffs", "category": "nature",
-        "description": "Two canoes drift past the white sandstone cliffs of the Upper Missouri in Montana, a tent under the cottonwoods on the bank and a bighorn sheep watching from the rim. "
+        "description": "Two canoes drift past the white sandstone cliffs of the Upper Missouri in Montana, a tent under the cottonwoods on the bank and bighorn sheep watching from the rim. "
                        "#montana #canoe #pixelart"}
 # the Montana series' dark pair, for pale skies: a clock in deep mountain blue and a date in dark rust
 TEXT = ('#08244A', '#561804')
@@ -368,29 +368,18 @@ def canoe(T, x, y, kind, stroke='rest', other='rest'):
 
 # ---- the bighorn
 
-# a ram, 9 x 7 px, facing left: B its brown back in the sun, b its side, d its belly and far legs, f its face, C the thick curled horn, c the gap in the curl, s the muzzle, W the white rump and stockings
-SHEEP = {'up': ['..CCC....',
-                '.ffcCC...',
-                'sff.CCBB.',
-                '..CCBBBBW',
-                '...bbbbbW',
-                '...b.d.b.',
-                '...W.d.W.'],
-         'low': ['.........',
-                 '..CCC....',
-                 '.ffcCCBB.',
-                 'sff.CCBBW',
-                 '..CCbbbbW',
-                 '...b.d.b.',
-                 '...W.d.W.'],
-         'down': ['.........',
-                  '.........',
-                  '....BBBB.',
-                  '...CCBBBW',
-                  '..CcCCbbW',
-                  '.ffCC.db.',
-                  'sff.W..W.']}
-SHEEP_INK = dict(B=('mt_bison', 4.8), b=('mt_bison', 3.4), d=('mt_bison', 1.8), f=('mt_bison', 4.2), C=('mt_breaks_cap', 8.8), c=('mt_bison', 1.2), s=('mt_breaks_cap', 8.0), W=('mt_white', 8.4))
+# a ram, 6 x 4 px, facing left, on the scale of the far canoe's people: B its dark back, b its side and legs, f its face, c the dark gap in the curl, C the pale curled horn, W the white rump
+SHEEP = {'up': ['.CC...',
+                'fcCBB.',
+                '.CbbbW',
+                '..b.b.'],
+         'down': ['......',
+                  '..BBB.',
+                  '.CCbbW',
+                  'fCb.b.']}
+# the ewe beside it, 4 x 3 px, without the curl; in the art she looks up while the ram grazes; on the face, where she stands beside the date, she keeps still
+EWE = {'up': ['f...', 'bBBW', '.b.b'], 'down': ['....', '.BBW', 'fb.b']}
+SHEEP_INK = dict(B=('mt_bison', 3.8), b=('mt_bison', 2.6), f=('mt_bison', 3.2), c=('mt_bison', 0.8), C=('mt_breaks_cap', 8.8), W=('mt_white', 8.4))
 
 
 # ---- the bank, the cottonwoods, the camp
@@ -439,15 +428,15 @@ PLAN = {
         sky=[(0, 0.25), (7, 1.0), (14, 2.25), (22, 3.5), (28, 5.0), (33, 7.0)], shore=37,
         far=[(-1, 28), (5, 27), (9, 28), (13, 27), (16, 29), (26, 28), (34, 30), (40, 30)],
         top=[(34, 14), (38, 10), (42, 8.6), (47, 10), (50, 12)],
-        rim=[(28, 18), (30, 17), (31, 16), (32, 14), (37, 13), (38, 11), (46, 10), (46, 11), (49, 11), (49, 8), (55, 7), (56, 5), (64, 4)], foot=[(28, 32), (34, 32), (46, 33), (64, 34)],
+        rim=[(28, 18), (30, 17), (31, 16), (32, 14), (35, 13), (36, 10), (46, 10), (46, 11), (49, 11), (49, 8), (55, 7), (56, 5), (64, 4)], foot=[(28, 32), (34, 32), (46, 33), (64, 34)],
         faces=((28, 0, 8.8), (30, 0.03, 3.2), (32, -0.02, 9.4), (34, 0.03, 7.0), (36, 0.02, 3.6), (38, -0.02, 9.0), (39.5, 0, 9.8), (42, 0.04, 6.4), (44, 0.06, 3.0), (49, -0.06, 8.8), (50.5, -0.03, 9.8), (53, 0.03, 7.2), (55, 0.03, 3.4), (57, -0.02, 9.2),
                (60, 0.04, 6.6), (62, 0.02, 3.0)),
         ledges=((0.16, 0.6, 0.9), (0.40, 0.7, 0.9), (0.66, 0.6, 1.0), (0.88, 0.7, 0.8)), hollows=(([(39, 29), (38.6, 25), (40, 23), (43, 22.2), (44.6, 24.4), (44.2, 28), (42, 29)], 3.2),), beds=((0.13, 0.55),),
         cracks=((((34, 18), (34, 25)), 4.4), (((40, 20), (41, 30)), 4.0), (((45, 12), (46, 22), (47, 33)), 1.0), (((52, 14), (52, 19)), 4.6), (((55.6, 9), (56, 18)), 1.2), (((31, 19), (31, 29)), 1.4), (((59, 17), (59, 27)), 4.0)),
         pillars=(dict(shape=[(21.4, 19), (25.6, 19), (25.6, 22), (26.6, 23), (26.6, 27), (28.6, 28), (28.6, 33), (17.4, 33), (18.6, 29), (20.4, 28), (20.4, 24), (21.4, 23)], faces=((16, 0, 9.4), (22.6, 0.0, 7.0), (24, 0.06, 3.4)), cap=((20, 23, 17), (20, 26, 18), (21, 26, 19))),),
-        caps=((50, 52, 6, 1), (49, 53, 7, 1)), slope=[(0, 32), (8, 33), (18, 31), (24, 32), (28, 29.5), (33, 32), (37, 29.5), (43, 32), (48, 29), (54, 33), (58, 31), (64, 32)],
+        caps=((50, 52, 6, 1), (49, 53, 7, 1)), turf=((35, 38, 10, 5.6), (38, 47, 9, 4.6)), slope=[(0, 32), (8, 33), (18, 31), (24, 32), (28, 29.5), (33, 32), (37, 29.5), (43, 32), (48, 29), (54, 33), (58, 31), (64, 32)],
         bushes=((24, 35, 4), (33, 37, 3), (38, 34, 3), (46, 36, 5), (57, 35, 4), (62, 37, 4)),
-        near=(25, 51), distant=(46, 42), sheep=(38, 8),
+        near=(25, 51), distant=(46, 42), sheep=(37, 8), ewe=(44, 8),
         bank=[(0, 57), (12, 57), (20, 58.6), (33, 59.4), (40, 61), (46, 63), (50, 65)], tent=(6, 60),
         trees=(([[(15, 60, 2), (15, 50, 2), (16, 42, 2), (14, 34, 1)], [(16, 43, 1), (18, 38, 1), (19, 35, 1)]], ((19, 34, 3.6, 2.8), (11, 33, 4.4, 3.4), (15, 29, 4.6, 3.4))),
                ([[(3.6, 61, 3), (3.6, 50, 3), (2, 40, 3), (3, 30, 2), (4, 22, 1)], [(2, 42, 2), (7, 33, 1), (9, 26, 1)]], ((1, 28, 4, 3), (6, 30, 4, 3), (-1, 32, 5, 4), (9, 25, 5.5, 4), (1, 22, 6, 5), (7, 17, 5.5, 4.5), (0, 12, 6, 5))))),
@@ -455,14 +444,14 @@ PLAN = {
         sky=[(0, 1.0), (4, 1.75), (14, 2.25), (24, 3.25), (31, 4.5), (38, 7.0)], shore=43,
         far=[(-1, 35), (5, 34), (9, 35), (13, 34), (16, 36), (26, 35), (34, 37), (40, 37)],
         top=[(49, 18), (51, 14), (54, 13), (55, 13)],
-        rim=[(25, 30), (27, 29), (28, 27), (34, 26), (40, 26), (40, 25), (45, 25), (46, 21), (49, 20), (50, 16), (54, 15), (54, 12), (57, 11), (64, 11)], foot=[(25, 39), (34, 39), (46, 39.6), (64, 40)],
+        rim=[(25, 30), (27, 29), (28, 27), (34, 26), (40, 26), (40, 25), (45, 25), (46, 21), (49, 20), (48, 16), (49, 13), (61, 12), (61, 11), (64, 11)], foot=[(25, 39), (34, 39), (46, 39.6), (64, 40)],
         faces=((25, 0, 8.8), (27, 0.03, 3.2), (29, -0.02, 9.4), (31, 0.03, 7.0), (33, 0.02, 3.6), (35, -0.02, 9.0), (37, 0, 9.8), (39.5, 0.04, 6.4), (41, 0.06, 3.0), (45.5, -0.05, 8.8), (47, -0.03, 9.8), (50, 0.03, 6.8), (52, 0.03, 3.4), (55, -0.02, 9.4), (58, 0.02, 7.0), (60, 0.02, 3.0), (62, -0.01, 9.0)),
         ledges=((0.16, 0.6, 0.9), (0.40, 0.7, 0.9), (0.66, 0.6, 1.0), (0.88, 0.7, 0.8)), hollows=(), beds=((0.13, 0.55),),
         cracks=((((42, 27), (43, 33), (43, 39)), 1.0), (((60, 12), (60, 24)), 1.2), (((53, 20), (53, 33)), 1.4), (((37, 29), (37, 36)), 4.0), (((28, 31), (28, 37)), 1.4), (((48, 25), (48, 32)), 4.4), (((57, 26), (57, 36)), 4.4)),
         pillars=(dict(shape=[(18.4, 29), (22.6, 29), (22.6, 32), (23.6, 33), (23.6, 36), (25.6, 37), (25.6, 41), (14.4, 41), (15.6, 38), (17.4, 37), (17.4, 34), (18.4, 33)], faces=((13, 0, 9.4), (19.6, 0.0, 7.0), (21, 0.06, 3.4)), cap=((17, 20, 27), (17, 23, 28), (18, 23, 29))),),
-        caps=((47, 49, 19, 1), (46, 49, 20, 1)), slope=[(0, 38), (8, 39), (18, 38), (24, 39), (29, 37), (33, 39), (38, 37), (43, 39), (48, 36.5), (54, 39), (58, 37), (64, 38)],
+        caps=((47, 49, 19, 1), (46, 49, 20, 1)), turf=((49, 50, 13, 5.6), (51, 60, 12, 4.6), (61, 63, 11, 5.2)), slope=[(0, 38), (8, 39), (18, 38), (24, 39), (29, 37), (33, 39), (38, 37), (43, 39), (48, 36.5), (54, 39), (58, 37), (64, 38)],
         bushes=((24, 41, 4), (33, 43, 3), (38, 40, 3), (46, 42, 5), (57, 41, 4), (62, 43, 4)),
-        near=(25, 56), distant=(46, 48), sheep=(55, 10),
+        near=(25, 56), distant=(46, 48), sheep=(55, 11), ewe=(50, 11),
         bank=[(0, 60), (10, 60), (18, 61), (25, 62.5), (30, 65)], tent=(6, 62),
         trees=(([[(15, 63, 2), (15, 55, 2), (16, 48, 2), (14, 41, 1)], [(16, 49, 1), (18, 44, 1), (19, 41, 1)]], ((18, 41, 3.2, 2.6), (11, 40, 4.2, 3.2), (14, 36.6, 4, 3))),
                ([[(3.6, 63, 3), (3.6, 55, 3), (2, 46, 3), (3, 38, 2), (4, 32, 1)], [(2, 47, 2), (6, 40, 1), (8, 34, 1)]], ((0, 36, 4, 3), (5, 38, 3.6, 2.6), (-1, 40, 5, 4), (7, 33, 4.6, 3.6), (1, 31, 5, 4), (5, 26, 4.2, 4), (-1, 21, 5, 4))))),
@@ -481,6 +470,10 @@ def land(P):
         pillar(T, **q)
     bluff(T, P['rim'], P['foot'], P['faces'], P['ledges'], P['hollows'], P['cracks'], P['beds'])
     slabs(T, P['caps'])
+    for a, b, y, s in P['turf']:                                                    # dry grass over brown earth, where the sheep stand
+        for x in range(a, b + 1):
+            T.dot(x, y, 'mt_breaks_sage', s)
+            T.dot(x, y + 1, 'mt_breaks_cap', 4.4 - 1.2 * (x % 3 == 0))
     slope(T, P['slope'], shore)
     bushes(T, P['bushes'])
     return T
@@ -511,7 +504,7 @@ def canoe_at(x, kind, p):
 
 def ram(p):
     """The bighorn: it watches the canoes, lowers its head to the grass while the near one is away, and looks up again when that comes back."""
-    return 'up' if p < 12 or p > 22 else 'low' if p in (12, 22) else 'down'
+    return 'down' if 12 <= p <= 22 else 'up'
 
 
 _STILL = {}
@@ -562,6 +555,7 @@ def scene(art, p=0):
     over(T, A)
     river(T, L, P['shore'], p)
     T.sprite(SHEEP[ram(p)], P['sheep'][0], P['sheep'][1], SHEEP_INK)
+    T.sprite(EWE['up' if not art or 11 <= p <= 23 else 'down'], P['ewe'][0], P['ewe'][1], SHEEP_INK)
     for kind, (x0, y) in (('far', P['distant']), ('near', P['near'])):
         x, beat_ = canoe_at(x0, kind, p)
         long, deep = (20, 3) if kind == 'near' else (14, 2)
