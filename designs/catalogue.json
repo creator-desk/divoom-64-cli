@@ -265,6 +265,11 @@
    "id": "oklahoma",
    "title": "Oklahoma",
    "about": "Oklahoma in late May: big storms, bison on the tallgrass prairie, red canyons, and ripening wheat."
+  },
+  {
+   "id": "new-york",
+   "title": "New York",
+   "about": "New York in early June: harbour mornings, stoops and fire escapes, gorges, lakes, and lighthouses."
   }
  ],
  "designs": [
@@ -13715,6 +13720,328 @@
     "title": "Turner Falls",
     "description": "Swimmers float in a blue-green pool below a wide waterfall on mossy travertine in the Arbuckle Mountains of Oklahoma, dragonflies over the reeds.",
     "gif": "gallery/turner-falls-art.gif"
+   }
+  },
+  {
+   "template": "erie-canal-lock",
+   "title": "Erie Canal",
+   "description": "A little blue cruiser waits in an old stone lock on the Erie Canal as the wooden gates swing open, a cyclist and a small dog watching from the towpath.",
+   "tags": [
+    "newyork",
+    "canal",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "creative",
+   "face_gif": "gallery/erie-canal-lock.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "erie-canal-lock-art",
+    "title": "Erie Canal",
+    "description": "A little blue cruiser waits in an old stone lock on the Erie Canal as the wooden gates swing open, a cyclist and a small dog watching from the towpath.",
+    "gif": "gallery/erie-canal-lock-art.gif"
+   }
+  },
+  {
+   "template": "letchworth-gorge",
+   "title": "Letchworth Gorge",
+   "description": "A little freight train crosses the high arch over a thundering waterfall in Letchworth's deep green gorge, while a hot air balloon hangs far above.",
+   "tags": [
+    "newyork",
+    "letchworth",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "nature",
+   "face_gif": "gallery/letchworth-gorge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "letchworth-gorge-art",
+    "title": "Letchworth Gorge",
+    "description": "A little freight train crosses the high arch over a thundering waterfall in Letchworth's deep green gorge, while a hot air balloon hangs far above.",
+    "gif": "gallery/letchworth-gorge-art.gif"
+   }
+  },
+  {
+   "template": "finger-lakes-sail",
+   "title": "Finger Lakes",
+   "description": "Sailboats lean into a June breeze on a long blue Finger Lake, cloud shadows sliding over the vineyards, the green hills and a red barn.",
+   "tags": [
+    "newyork",
+    "fingerlakes",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "nature",
+   "face_gif": "gallery/finger-lakes-sail.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "finger-lakes-sail-art",
+    "title": "Finger Lakes",
+    "description": "Sailboats lean into a June breeze on a long blue Finger Lake, cloud shadows sliding over the vineyards, the green hills and a red barn.",
+    "gif": "gallery/finger-lakes-sail-art.gif"
+   }
+  },
+  {
+   "template": "hudson-lighthouse",
+   "title": "Hudson River Lighthouse",
+   "description": "A little brick lighthouse stands alone in the Hudson River at sunset, the Catskills blue behind it, as a tug pushes a gravel barge past.",
+   "tags": [
+    "newyork",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "nature",
+   "face_gif": "gallery/hudson-lighthouse.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "hudson-lighthouse-art",
+    "title": "Hudson River Lighthouse",
+    "description": "A little brick lighthouse stands alone in the Hudson River at sunset, the Catskills blue behind it, as a tug pushes a gravel barge past.",
+    "gif": "gallery/hudson-lighthouse-art.gif"
+   }
+  },
+  {
+   "template": "adirondack-loons",
+   "title": "Adirondack Morning",
+   "description": "A loon carries her chick across a misty Adirondack lake at dawn, past dark pines, a log lean-to with a small campfire and a red canoe pulled up on the stones.",
+   "tags": [
+    "newyork",
+    "loon",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "nature",
+   "face_gif": "gallery/adirondack-loons.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "adirondack-loons-art",
+    "title": "Adirondack Morning",
+    "description": "A loon carries her chick across a misty Adirondack lake at dawn, past dark pines, a log lean-to with a small campfire and a red canoe pulled up on the stones.",
+    "gif": "gallery/adirondack-loons-art.gif"
+   }
+  },
+  {
+   "template": "brooklyn-bridge-dawn",
+   "title": "Brooklyn Bridge",
+   "description": "Sunrise through the great stone arches of the Brooklyn Bridge, early cyclists and a runner on the walkway, a little red tug chugging by below.",
+   "tags": [
+    "newyork",
+    "brooklyn",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "creative",
+   "face_gif": "gallery/brooklyn-bridge-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "brooklyn-bridge-dawn-art",
+    "title": "Brooklyn Bridge",
+    "description": "Sunrise through the great stone arches of the Brooklyn Bridge, early cyclists and a runner on the walkway, a little red tug chugging by below.",
+    "gif": "gallery/brooklyn-bridge-dawn-art.gif"
+   }
+  },
+  {
+   "template": "montauk-light",
+   "title": "Montauk Point",
+   "description": "First light at Montauk Point: a wave bursts on the boulders below the red and white lighthouse while three anglers fish from the rocks.",
+   "tags": [
+    "newyork",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "nature",
+   "face_gif": "gallery/montauk-light.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "montauk-light-art",
+    "title": "Montauk Point",
+    "description": "First light at Montauk Point: a wave bursts on the boulders below the red and white lighthouse while three anglers fish from the rocks.",
+    "gif": "gallery/montauk-light-art.gif"
+   }
+  },
+  {
+   "template": "niagara-falls-boat",
+   "title": "Niagara Falls",
+   "description": "A little boat full of yellow ponchos noses into the spray under the great curve of Niagara Falls, gulls wheeling, a rainbow across the gorge.",
+   "tags": [
+    "newyork",
+    "niagarafalls",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "nature",
+   "face_gif": "gallery/niagara-falls-boat.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "niagara-falls-boat-art",
+    "title": "Niagara Falls",
+    "description": "A little boat full of yellow ponchos noses into the spray under the great curve of Niagara Falls, gulls wheeling, a rainbow across the gorge.",
+    "gif": "gallery/niagara-falls-boat-art.gif"
+   }
+  },
+  {
+   "template": "harbour-ferry-liberty",
+   "title": "New York Harbour",
+   "description": "Sunset over New York Harbour: a lit ferry crosses past the Statue of Liberty with gulls wheeling behind it, and her torch glows.",
+   "tags": [
+    "newyork",
+    "statueofliberty",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "creative",
+   "face_gif": "gallery/harbour-ferry-liberty.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "harbour-ferry-liberty-art",
+    "title": "New York Harbour",
+    "description": "Sunset over New York Harbour: a lit ferry crosses past the Statue of Liberty with gulls wheeling behind it, and her torch glows.",
+    "gif": "gallery/harbour-ferry-liberty-art.gif"
+   }
+  },
+  {
+   "template": "fire-escape-garden",
+   "title": "Fire Escape Garden",
+   "description": "Golden hour on a New York fire escape crowded with tomato plants and basil, laundry swaying between the buildings and pigeons wheeling over the roofs.",
+   "tags": [
+    "newyork",
+    "garden",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "creative",
+   "face_gif": "gallery/fire-escape-garden.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "fire-escape-garden-art",
+    "title": "Fire Escape Garden",
+    "description": "Golden hour on a New York fire escape crowded with tomato plants and basil, laundry swaying between the buildings and pigeons wheeling over the roofs.",
+    "gif": "gallery/fire-escape-garden-art.gif"
+   }
+  },
+  {
+   "template": "watkins-glen",
+   "title": "Watkins Glen",
+   "description": "A stone path climbs through the narrow curves of Watkins Glen and slips behind a ribbon of falling water, ferns dripping, green light on wet rock.",
+   "tags": [
+    "newyork",
+    "watkinsglen",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "nature",
+   "face_gif": "gallery/watkins-glen.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#43102A",
+   "date": "#062C3C",
+   "art": {
+    "template": "watkins-glen-art",
+    "title": "Watkins Glen",
+    "description": "A stone path climbs through the narrow curves of Watkins Glen and slips behind a ribbon of falling water, ferns dripping, green light on wet rock.",
+    "gif": "gallery/watkins-glen-art.gif"
+   }
+  },
+  {
+   "template": "brownstone-stoop",
+   "title": "Brownstone Stoop",
+   "description": "A June afternoon on a brownstone stoop: two neighbours talking on the steps, a child's chalk drawings on the pavement, a cat on the post.",
+   "tags": [
+    "newyork",
+    "brooklyn",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "creative",
+   "face_gif": "gallery/brownstone-stoop.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#CFF7E4",
+   "date": "#FFCB86",
+   "art": {
+    "template": "brownstone-stoop-art",
+    "title": "Brownstone Stoop",
+    "description": "A June afternoon on a brownstone stoop: two neighbours talking on the steps, a child's chalk drawings on the pavement, a cat on the post.",
+    "gif": "gallery/brownstone-stoop-art.gif"
+   }
+  },
+  {
+   "template": "pizza-slice-window",
+   "title": "A Slice to Go",
+   "description": "A pizza window at night: a huge folded slice lifts off its paper plate, the cheese stretches, and the oven glows behind.",
+   "tags": [
+    "newyork",
+    "pizza",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "creative",
+   "face_gif": "gallery/pizza-slice-window.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#CFF7E4",
+   "date": "#FFCB86",
+   "art": {
+    "template": "pizza-slice-window-art",
+    "title": "A Slice to Go",
+    "description": "A pizza window at night: a huge folded slice lifts off its paper plate, the cheese stretches, and the oven glows behind.",
+    "gif": "gallery/pizza-slice-window-art.gif"
+   }
+  },
+  {
+   "template": "corner-store-cat",
+   "title": "Corner Store Cat",
+   "description": "Rain on the pavement, fruit and flowers stacked under the awning, and a tabby cat fast asleep on the newspapers outside a little lit corner store.",
+   "tags": [
+    "newyork",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "new-york",
+   "category": "creative",
+   "face_gif": "gallery/corner-store-cat.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#CFF7E4",
+   "date": "#FFCB86",
+   "art": {
+    "template": "corner-store-cat-art",
+    "title": "Corner Store Cat",
+    "description": "Rain on the pavement, fruit and flowers stacked under the awning, and a tabby cat fast asleep on the newspapers outside a little lit corner store.",
+    "gif": "gallery/corner-store-cat-art.gif"
    }
   }
  ]
