@@ -407,8 +407,8 @@ RING = ['...hhh....',
         '.h..ss....',
         '.rsccccsr.',
         'rrsccccsrr',
-        'RrrssszrrR',
-        '.RRszszRR.',
+        'RrrrrrrrrR',
+        '.RRrrrrRR.',
         '...RRRR...']
 RING_INK = dict(e=('mi_fur', 0.4), h=('mi_fur', 1.0), s=('mi_skin', 4.8), z=('mi_skin', 3.8), c=('mi_butter', 6.4), r=('mi_bloom', 6.4), R=('mi_bloom', 4.2))
 
