@@ -237,7 +237,7 @@ def water(T, P, art, p):
     s = np.interp(q, [0, 4, 12, 20, N - top], [3.4, 4.0, 3.4, 4.6, 5.4]) + 0.9 * np.where(vn(XX / 9.0, YY / 1.3, 1.0, 3) > 0.62, 1, np.where(vn(XX / 8.0, YY / 1.3, 1.0, 8) > 0.66, -0.9, 0))
     T.put(q >= 0, 'me_dock_lake', whole(s, 2))
     for x in range(N):                                                              # the dark shore upside down, broken toward us
-        h = np.interp(x, [0, 12, 26, 36, 44, 63], [9, 9, 7, 4, 2, 2])
+        h = np.interp(x, [0, 11, 16, 26, 36, 44, 63], [4, 4, 8, 7, 4, 2, 2])   # short at the left, where the loon swims on open water
         for j in range(int(h)):
             if float(vn(x / 5.0, j * 1.7, 1.0, 11)) > 0.18 + 0.5 * j / h:
                 T.dot(x, top + j, 'me_dock_lake', 1.2 + 0.12 * j)
@@ -245,7 +245,7 @@ def water(T, P, art, p):
 
 # hand-laid bars of golden light: (row below the shore, first column, length, step)
 FAR_GOLD = [(0, 55, 6, 8.4), (1, 48, 5, 6.8), (2, 57, 7, 9.0), (3, 50, 6, 7.4), (4, 56, 5, 7.8), (5, 47, 4, 6.2), (6, 59, 5, 8.2), (8, 49, 4, 6.4), (10, 57, 6, 7.4), (12, 50, 3, 6.6),
-            (5, 24, 5, 5.0), (8, 30, 5, 5.2), (10, 1, 6, 5.6), (12, 5, 5, 5.0)]
+            (5, 24, 5, 5.0), (8, 30, 5, 5.2), (14, 1, 6, 5.6), (13, 8, 5, 5.0)]
 NEAR_GOLD = [(-5, 0, 5, 6.0), (-2, 1, 6, 7.0), (0, 0, 4, 7.6), (2, 1, 7, 7.8), (3, 27, 8, 6.6), (5, 53, 11, 8.6), (5, 11, 7, 6.4), (6, 0, 6, 8.2), (6, 38, 8, 7.4), (7, 17, 9, 7.6), (8, 5, 8, 8.4), (8, 58, 6, 9.0), (9, 30, 9, 8.2), (10, 14, 8, 8.6), (10, 46, 9, 8.6)]
 
 def gold(T, marks, row, p):
@@ -322,8 +322,8 @@ def ladder(T, P):
             T.dot(x, y, 'me_wood', 7.0)
 
 
-LOON = ['.kk...', 'kkk...', '.wkdkk', '.wwkdk']
-LOON_INK = dict(k=('me_gull', 0.8), d=('me_gull', 5.0), w=('me_gull', 9.6))
+LOON = ['....kk..', '....kkbb', '.kdkk...', 'kkkdkkw.', '.kkkkw..']
+LOON_INK = dict(k=('me_gull', 0.8), d=('me_gull', 5.4), b=('me_gull', 7.6), w=('me_gull', 9.6))
 
 
 # ---- the children and the grown-up. h hair, H hair in the sun, s skin, S skin in the sun, z skin in shade, c top, C top in the sun, w shorts, W shorts in the sun, m mouth
@@ -375,7 +375,12 @@ AHEAD = (0, 14, 23)                    # how far round each child is in frame 0:
 
 # the splash: how far it reaches at each angle from the water, left to right, when fully grown; unlike tongues
 REACH = [(0, 8.0), (14, 6.2), (30, 9.4), (44, 6.6), (58, 10.6), (72, 7.0), (88, 9.0), (101, 6.6), (116, 11.0), (130, 6.8), (146, 9.0), (162, 6.0), (180, 7.6)]
+REACH_LOW = [(0, 8.0), (14, 6.0), (28, 8.6), (42, 6.0), (54, 7.6), (64, 11.8), (74, 7.2), (88, 7.6), (101, 6.0), (114, 8.4), (126, 6.0), (138, 6.6), (152, 10.4), (165, 5.8), (180, 7.6)]      # on the face, lower in the panel
 GROWN = (0.45, 0.68, 0.86, 0.90, 0.80, 0.54, 0.28)
+
+# the first foam, a low ragged collar round a child going in: w bright, f soft, e thin edge
+COLLAR = ['.w...........', '.wf..........', 'w.ffw.....fw.', 'effwfwwwwfwwe', '...ffw.wwf...']
+COLLAR_INK = dict(w=('me_foam', 9.0), f=('me_foam', 7.4), e=('me_foam', 5.4))
 
 
 def splash(T, x, y, age):
@@ -384,7 +389,7 @@ def splash(T, x, y, age):
         return
     dx, up = XX - x, y - YY + 0.4
     a, rr = np.degrees(np.arctan2(up, -dx)), np.hypot(dx, up * (0.95 if age < 4 else 1.25))
-    reach = np.interp(a, *zip(*REACH)) * GROWN[age] * (0.94 + 0.12 * _hash(XX, YY, 7))
+    reach = np.interp(a, *zip(*(REACH if y < 58 else REACH_LOW))) * GROWN[age] * (0.94 + 0.12 * _hash(XX, YY, 7))
     on = (up >= 0) & (rr < reach)
     u = rr / np.maximum(reach, 0.1)
     s = np.select([u > 0.78, u > 0.45], [9.0, 7.4], 5.4) - 0.5 * (dx < -1) - (0.5 * max(0, age - 3))
@@ -429,12 +434,10 @@ def scene(art, p=0):
     gold(T, FAR_GOLD, P['shore'], p)
     stones(T, P)
     gold(T, NEAR_GOLD, P['pool'], p)
-    for y, a, b, st in ((3, 2, 6, 4.4), (4, 0, 9, 5.0), (5, 0, 11, 5.6), (6, 0, 9, 5.6), (7, 0, 12, 5.6), (8, 2, 10, 5.0), (9, 0, 6, 4.6)):      # a patch of brighter water round the loon
+    T.sprite(LOON, 2, P['shore'] + 9, LOON_INK)
+    for y, a, b in ((10, 3, 8), (11, 4, 5), (11, 6, 8)):                            # its short dark reflection
         for x in range(a, b):
-            T.dot(x, P['shore'] + y, 'me_dock_lake', st)
-    T.sprite(LOON, 1, P['shore'] + 7, LOON_INK)
-    for x in range(2, 8):
-        T.dot(x, P['shore'] + 8, 'me_dock_lake', 2.0)
+            T.dot(x, P['shore'] + y, 'me_dock_lake', 1.4)
     at = [(p + a) % BEATS for a in AHEAD]
     for a in at:
         rings(T, 15, pool + 1, a - 6)
@@ -444,6 +447,8 @@ def scene(art, p=0):
     for look, a in sorted(enumerate(at), key=lambda i: i[1] < 13):                  # those in the water and in the air go in front
         now = ROUND[a]
         splash(T, 15, pool + 1, a - 5 if a > 5 else -1)
+        if a == 5:
+            T.sprite(COLLAR, 9, pool + 2, COLLAR_INK)
         if now:
             pose, x, up, flip = now
             up = int(round(up * P['leap'])) if up > 2 else up                        # the leap is higher in the art version
@@ -456,7 +461,6 @@ def scene(art, p=0):
                 y = d - now[2] + 1 + (y + 2 * a) % 6
                 if y < pool:
                     T.dot(31 + q, y, 'me_foam', 5.0)
-        splash(T, 15, pool + 1, a - 5 if a == 5 else -1)
     wave = 25 <= p <= 29
     T.sprite(WAVING if wave else ADULT, 42 if wave else 43, d + 8, ADULT_INK)
     for x in (43, 44, 46, 47, 49, 50):                                              # the water round the feet
