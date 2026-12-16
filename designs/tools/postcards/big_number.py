@@ -163,10 +163,10 @@ def between(old, new):
 # Heads, 5 px wide. h H hair and hair in the light, s S z skin, lit, shaded, e eye, m mouth, c C b cap, lit, peak. Facing right unless it says front or back; the light comes from the left.
 HEADS = {
     'cap': dict(front=['.CCc.', 'CCccc', 'bbbbb', 'hesez', 'hSssz', '.smz.'], right=['.CCc..', 'CCccc.', 'hhbbbb', 'hhses.', 'hSssz.', '.ssz..'], back=['.CCc.', 'CCccc', 'ccccc', 'Hhhhh', 'Hhhhh', '.Hh..']),
-    'bun': dict(front=['.HHh.', 'HHhhh', 'Hesez', 'hSssh', '.smz.'], right=['.HHh.', 'HHhhh', 'hhses', 'HhSsz', '.hsz.'], back=['.HHh.', 'HHhhh', 'HhHhh', 'hhhhh', '.hhz.']),
+    'bun': dict(front=['.HHh.', 'HHhhh', 'Hesez', 'sSssz', '.sSz.'], right=['.HHh.', 'HHhhh', 'hhses', 'HhSsz', '.hsz.'], back=['.HHh.', 'HHhhh', 'HhHhh', 'hhhhh', '.hhz.']),
     'crop': dict(front=['.HHh.', 'HHhhh', 'hesez', 'sSssz', '.smz.'], right=['.HHh.', 'HHhhh', 'hhses', 'hSssz', '.ssz.'], back=['.HHh.', 'HHhhh', 'Hhhhh', 'hhhhz', '.szz.']),
     'round': dict(front=['.HHh.', 'HhhhH', 'seses', 'SSssz', '.smz.'], right=['.HHh.', 'HHhhh', 'hsses', 'SSssz', '.ssz.'], back=['.HHh.', 'HHhhh', 'hhhhh', 'shhhz', '.szz.']),
-    'afro': dict(front=['.HHhh.', 'HHhhhh', 'Hesesh', 'hSsszh', '.hsmz.'], right=['.HHhh.', 'HHhhhh', 'Hhhses', 'hhSssz', '.hssz.'], back=['.HHhh.', 'HHhhhh', 'HHhhhh', 'hhhhhh', '.hszh.']),
+    'afro': dict(front=['.HHhh.', 'HHhhhh', 'Hesesh', 'hSsszh', '.hsSz.'], right=['.HHhh.', 'HHhhhh', 'Hhhses', 'hhSssz', '.hssz.'], back=['.HHhh.', 'HHhhhh', 'HHhhhh', 'hhhhhh', '.hszh.']),
 }
 OUTFITS = [
     dict(who='courier', skin=8.0, head='cap', hair=(HAIR, 4.8), cap=(BLUE, 5.2), top=(BLUE, 5.0), sleeve=(BLUE, 5.0), leg=(IRON, 2.6), shoe=(CREAM, 8.0), strap=(YELLOW, 6.0), big=0.95),
@@ -224,7 +224,7 @@ def face_on(out, look, J, x=0.0, up=0.0):
     if view == 'left':
         rows = [r[::-1] for r in rows]
     s, (hn, hs) = look['skin'], look['hair']
-    ink = dict(h=(hn, hs), H=(hn, hs + 1.4), s=(SKIN, s), S=(SKIN, s + 0.9), z=(SKIN, s - 0.9), e=(SKIN, max(0.6 if s < 3.3 else 1.0, s - 4.4)), m=(SKIN, s - 1.2))
+    ink = dict(h=(hn, hs), H=(hn, hs + 1.4), s=(SKIN, s), S=(SKIN, s + 0.9), z=(SKIN, s - 0.9), e=(SKIN, max(0.6 if s < 3.3 else 1.0, s - 4.4)), m=(SKIN, s - 0.6))
     if 'cap' in look:
         n, c = look['cap']
         ink.update(c=(n, c), C=(n, c + 1.6), b=(n, c - 2.4))
