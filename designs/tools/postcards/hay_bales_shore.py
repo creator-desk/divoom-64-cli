@@ -364,7 +364,7 @@ def verge(T, edge, first, lean):
         T.dot(x - (lean(x) if up > 1 else 0), row[x] - up, ramp, step)
 
 
-FLOWERS = [(26, 1, 'pe_butter', 6.4), (33, 1, 'pe_butter', 6.6), (45, 1, 'pe_butter', 6.4), (49, 1, 'pe_blossom', 9.0), (50, 1, 'pe_blossom', 7.4), (54, 3, 'pe_berry', 7.2), (54, 2, 'pe_berry', 5.8), (57, 1, 'pe_blossom', 9.0)]
+FLOWERS = [(26, 1, 'pe_butter', 6.4), (33, 1, 'pe_butter', 6.6), (45, 1, 'pe_butter', 6.4), (50, 1, 'pe_butter', 7.0), (54, 2, 'pe_butter', 6.4), (59, 1, 'pe_butter', 7.0)]
 
 
 BARN = ['...rrrrrrrrr..',
@@ -399,14 +399,14 @@ HARRIER = {
              '......ubbbho.',
              '..tttWbbbbbok',
              '......yyy....'],
-    'hang': ['k..........k.',
-             'kb........bk.',
-             '.bbb....bbb..',
-             '..bbbb.bbb...',
-             '....ubbbb....',
-             '....ubbbho...',
-             '.tttWbbbbok..',
-             '.tkt..yy.....'],
+    'hang': ['kk...........',
+             '.kbb.......kk',
+             '..bbbb...bbk.',
+             '....bbbbbbb..',
+             '......ubbbho.',
+             '..tttWbbbbbok',
+             '.ttt...yy....',
+             '.............'],
     'drop': ['kk......',
              '.bbk....',
              '..bbb...',
