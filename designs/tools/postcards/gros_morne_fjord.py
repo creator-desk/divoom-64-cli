@@ -2,8 +2,9 @@
 
 The picture. A summer's day on a freshwater fjord cut into a flat plateau, the sun on the left. The left walls stand in deep blue-violet shade, the right walls face the sun in warm slate and rosy stone; their flat
 green tops overlap one behind another to the place where the water bends away, and the sky is a notch between them. Two thin falls drop from the rim of the shaded walls, a white thread at first, then a veil that
-leans with the breeze and fades out long before the water. Heath clings to cracks, a steep fan of grown-over rubble stands at the sunlit wall's foot. On the dark still water a white open-topped tour boat, nine
-pixels long, with three passengers as dots of colour, a long soft V behind it and broken reflections of the sunlit stone ahead.
+leans with the breeze and fades out long before the water. Heath clings to cracks, a steep fan of grown-over rubble stands at the sunlit wall's foot. The water lies flat: a level far end, shores that come toward
+us in level steps, and level bands from pale to deep blue, with a lane of sky between the violet of the one wall and rosy pieces of the other. On it a white open-topped tour boat, nine
+pixels long, with three passengers as dots of colour and a long soft V behind it.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat): the boat crosses slowly from shade to sun; the veils sway once; a patch of brighter sun drifts along the sunlit walls from the bend
 toward us; one gull turns against the shade.
@@ -63,6 +64,8 @@ pk.register_ramps({
     'nl_fjord_mist': pk.make_ramp(['#2C3A78', '#4860A0', '#7896C8', '#A8C6E2', '#DCEEF6', '#FFFFFC']),
     # still dark water with the walls in it: ink (0-1), deep blue (2-4), slate blue (5-6), lilac rose (7-8), pale (9-10)
     'nl_fjord_water': pk.make_ramp(['#0C1A40', '#163462', '#245684', '#4E80A8', '#98A8C4', '#F0D8CC']),
+    # the lane of sky in the water: deep blue (0-2), mid blue (3-5), pale blue (6-8), the far end's shine (9-10)
+    'nl_fjord_lane': pk.make_ramp(['#163462', '#245684', '#3C74AE', '#6CA0D4', '#A0C8EA', '#D4E8F4']),
 })
 FINE = ('nl_sky',)                    # ramps laid in quarter steps; the others in half steps
 
@@ -312,15 +315,18 @@ def boat(T, x, y, p):
     T.sprite(BOAT, x, y, BOAT_INKS)
 
 
-def wake(T, x, y, long=30):
+def wake(T, x, y, wet, long=30):
     """The long soft V behind the boat: two thin arms that part slowly, brightest at the stern, and a short thread of foam between them."""
     for i in range(1, long):
         light = 1 - i / long
         up, down = int(round(0.13 * i)), int(round(0.22 * i))
         for row, lift in ((y - up, 4.8 * light), (y + down, 5.4 * light)):
             q = x - i
-            if 0 <= q < N and 0 <= row < N and T.names[T.name[row, q]] == 'nl_fjord_water':
-                T.step[row, q] = min(9.5, T.step[row, q] + lift)
+            if 0 <= q < N and 0 <= row < N and wet[row, q] and lift > 0.8:
+                if T.names[T.name[row, q]] == 'nl_fjord_lane':
+                    T.step[row, q] = min(9.5, T.step[row, q] + 0.9 * lift)
+                else:
+                    T.dot(q, row, 'nl_fjord_water', 3.2 + lift)
         if i < 6:
             T.dot(x - i, y, 'nl_fjord_water', 9.4 - 0.6 * i)
 
@@ -353,26 +359,27 @@ PLAN = {
             dict(outline=[(20, 56), (20, 23), (27, 22.6), (33, 23.4), (37, 22.8), (46, 24), (46, 56)], ramp='nl_fjord_shade', base=7.8, rough=0.8, seed=4,
                  ribs=[([(28, 22), (29, 44)], 8.4), ([(31, 22), (30, 44)], 7.4), ([(34, 22), (35, 44)], 8.2), ([(38, 22), (38, 44)], 7.6)]),
             # the third headland on the right, far off in the sun
-            dict(outline=[(33, 56), (34.6, 40), (36, 33), (36.6, 26), (38, 21.6), (48, 20.6), (48, 56)], ramp='nl_fjord_sun', base=5.2, rough=0.8, seed=5,
-                 ribs=[([(37, 21), (36, 44)], 6.6), ([(39, 21), (38, 44)], 5.2), ([(41, 21), (39.6, 44)], 4.2)]),
+            dict(outline=[(41, 56), (40.6, 42), (39.6, 36), (39, 30), (38.6, 25), (39.6, 21.6), (48, 20.6), (48, 56)], ramp='nl_fjord_sun', base=5.2, rough=0.8, seed=5,
+                 ribs=[([(38, 21), (39, 44)], 6.6), ([(41, 21), (41.4, 44)], 5.0)]),
             # the second headland on the right, in the sun
-            dict(outline=[(37, 56), (39, 44), (40.6, 35), (41.4, 30), (42, 20), (43, 15.4), (45, 13.8), (52, 13.4), (64, 13), (64, 56)], ramp='nl_fjord_sun', base=6.4, rough=1.2, seed=6, cap=(1, 5.0, 15),
-                 ribs=[([(42, 14), (41, 30), (39, 45)], 7.4), ([(44, 14), (43, 45)], 5.6), ([(46, 14), (45, 28), (43.4, 45)], 4.0)], heath=[(41, 28, 5, 0.5, 4.2), (40, 37, 5, 0.4, 3.8)]),
+            dict(outline=[(43, 56), (42.6, 44), (42, 35), (42, 30), (42.4, 20), (43, 15.4), (45, 13.8), (52, 13.4), (64, 13), (64, 56)], ramp='nl_fjord_sun', base=6.4, rough=1.2, seed=6, cap=(1, 5.0, 15),
+                 ribs=[([(42, 14), (42, 45)], 7.4), ([(44.6, 14), (44, 45)], 5.6), ([(46, 14), (45.6, 28), (45, 45)], 4.0)], heath=[(42, 28, 4, 0.5, 4.2)]),
             # the second headland on the left, in shade
-            dict(outline=[(0, 56), (0, 11), (20, 11.4), (27, 12), (28.6, 14), (29, 24), (30.6, 33), (31.4, 40), (34, 45.4), (34, 56)], ramp='nl_fjord_shade', base=4.6, rough=1.2, seed=8, cap=(1, 2.8, 13),
+            dict(outline=[(0, 56), (0, 11), (20, 11.4), (27, 12), (28.6, 14), (28.6, 24), (29, 33), (29.4, 40), (30, 44), (30, 56)], ramp='nl_fjord_shade', base=4.6, rough=1.2, seed=8, cap=(1, 2.8, 13),
                  ribs=[([(20, 13), (23, 45)], 4.2), ([(23.6, 13), (25.6, 45)], 5.2), ([(27, 12), (28.6, 30), (30, 45)], 6.4)], heath=[(27, 24, 4, 0.5, 2.6)]),
             # the great wall on the right, in full sun
-            dict(outline=[(40, 58), (45, 40), (46, 33), (46.4, 27), (47.6, 21), (47.4, 12), (48.6, 5), (50.4, 2.6), (56, 2.2), (64, 1.6), (64, 58)], ramp='nl_fjord_sun', base=7.4, rough=2.0, seed=12, cap=(1, 6.2, 3),
+            dict(outline=[(47, 58), (46.6, 40), (46.4, 33), (46.4, 27), (47.6, 21), (47.4, 12), (48.6, 5), (50.4, 2.6), (56, 2.2), (64, 1.6), (64, 58)], ramp='nl_fjord_sun', base=7.4, rough=2.0, seed=12, cap=(1, 6.2, 3),
                  ribs=[([(48, 2), (47, 20), (44, 50)], 8.2), ([(50, 2), (50.6, 12), (49, 24), (48, 50)], 6.2), ([(52.4, 2), (53, 14), (51, 30), (50, 50)], 8.2), ([(56.4, 2), (56, 20), (54, 34), (54, 50)], 3.4),
                        ([(58, 2), (58.6, 12), (57, 26), (56, 50)], 6.2), ([(60, 2), (61, 14), (60, 30), (60, 50)], 8.2), ([(63, 2), (63, 50)], 5.4)],
                  heath=[(52, 17, 4, 0.5, 5.0), (58, 12, 6, 0.6, 5.0), (46, 26, 9, 0.35, 5.0), (57, 31, 4, 0.5, 4.8), (61, 35, 3, 0.4, 4.8)]),
             # the great wall on the left, in deep shade
-            dict(outline=[(0, 58), (0, 3.4), (7, 3.6), (8, 4.6), (9.6, 4.6), (10.4, 3.8), (16, 4.4), (19.4, 5), (21, 7), (21.6, 12), (21.4, 19), (23, 28), (23.4, 36), (25.6, 43), (29, 50), (29, 58)], ramp='nl_fjord_shade', base=2.4,
+            dict(outline=[(0, 58), (0, 3.4), (7, 3.6), (8, 4.6), (9.6, 4.6), (10.4, 3.8), (16, 4.4), (19.4, 5), (21, 7), (21.6, 12), (21.4, 19), (23, 28), (23.4, 36), (24, 43), (24, 58)], ramp='nl_fjord_shade', base=2.4,
                  rough=1.5, seed=21, cap=(1, 3.0, 6),
                  ribs=[([(2, 4), (3, 52)], 3.2), ([(5.6, 4), (5, 28), (6, 52)], 1.8), ([(14, 4), (15, 28), (16, 52)], 2.8), ([(17, 4), (18.6, 28), (21, 52)], 2.0), ([(19.4, 4), (21, 28), (24, 52)], 4.2)],
                  heath=[(0, 13, 5, 0.5, 2.2), (14, 14, 7, 0.45, 2.4), (15, 29, 8, 0.4, 2.2), (0, 35, 6, 0.4, 2.0)])],
-        fans=[([(40.6, 48.4), (45, 42), (50, 35.6), (54, 40), (59, 43), (64, 45), (64, 54), (52, 52)], 4.6) + RIGHT_FAN, ([(0, 46), (7, 44.4), (13, 47), (19, 44.6), (24, 46), (28, 48.8), (14, 52), (0, 54)], 1.8) + LEFT_FAN],
-        shore=[(0, 53), (27, 48), (33, 44.6), (38, 44.6), (42, 48.4), (64, 53)],
+        fans=[([(41, 45), (46, 43.4), (50, 36), (54, 40), (59, 42.6), (64, 44), (64, 58), (41, 58)], 4.6) + RIGHT_FAN, ([(0, 45), (7, 44), (13, 46), (19, 44.4), (23, 44.6), (26, 43.2), (29, 44.4), (30, 45.4), (30, 58), (0, 58)], 1.8) + LEFT_FAN],
+        shore=[(0, 24, 48), (24, 30, 46), (30, 41, 44), (41, 48, 45), (48, 64, 49)],
+        tongues=[([(0, 47), (5, 48), (10, 50), (14, 51), (14, 53), (0, 53)], 2.2) + LEFT_FAN, ([(64, 47.6), (60, 48.6), (56, 50), (53, 51), (53, 52), (64, 52)], 5.0) + RIGHT_FAN],
         falls=[dict(at=(9, 4), long=39, wide=5.0, lean=5.0, sway=1.6, phase=0.0, seed=35, ramp='nl_fjord_mist', jog=([0, 5, 6, 12, 13, 64], [0, 0, 1, 1, 0, 0]), source=[(-1, 0, 6), (-2, 0, 4)], on=5),
                dict(at=(25, 12), long=24, wide=2.2, lean=1.6, sway=1.0, phase=0.4, seed=71, ramp='nl_fjord_mist', jog=([0, 7, 8, 64], [0, 0, 1, 1]), source=[(-1, 0, 6)], on=3)],
         boat=(27, 58), gull=(22, 41, 3, 2)),
@@ -382,27 +389,63 @@ PLAN = {
         walls=[
             dict(outline=[(16, 56), (16, 31.4), (24, 31), (31, 31.6), (37, 31), (46, 32), (46, 56)], ramp='nl_fjord_shade', base=7.8, rough=0.8, seed=4,
                  ribs=[([(28, 30), (29, 44)], 8.4), ([(31, 30), (30, 44)], 7.4), ([(34, 30), (35, 44)], 8.2), ([(38, 30), (38, 44)], 7.6)]),
-            dict(outline=[(33, 56), (34.4, 42), (35.6, 37), (36, 33), (37.4, 29), (48, 28.4), (48, 56)], ramp='nl_fjord_sun', base=5.2, rough=0.8, seed=5,
-                 ribs=[([(37, 28), (35.6, 44)], 6.6), ([(39, 28), (37.6, 44)], 5.2), ([(41, 28), (39.6, 44)], 4.2)]),
-            dict(outline=[(37, 56), (39, 44), (40.4, 38), (41, 32), (42, 28), (43.6, 26.4), (52, 26), (64, 26), (64, 56)], ramp='nl_fjord_sun', base=6.4, rough=1.2, seed=6, cap=(1, 5.0, 27),
-                 ribs=[([(42, 26), (41, 34), (39, 45)], 7.4), ([(44, 26), (43, 45)], 5.6), ([(46, 26), (45, 34), (43.4, 45)], 4.0)], heath=[(40, 38, 5, 0.4, 3.8)]),
-            dict(outline=[(0, 56), (0, 26), (16, 26), (23, 26.4), (25, 28), (25.6, 33), (28, 38), (30, 42), (33, 45.4), (33, 56)], ramp='nl_fjord_shade', base=4.6, rough=1.2, seed=8, cap=(1, 2.8, 27),
+            dict(outline=[(41, 56), (40.6, 42), (39.6, 37), (39, 33), (39.6, 29), (48, 28.4), (48, 56)], ramp='nl_fjord_sun', base=5.2, rough=0.8, seed=5,
+                 ribs=[([(38, 28), (39, 44)], 6.6), ([(41, 28), (41.4, 44)], 5.0)]),
+            dict(outline=[(43, 56), (42.6, 44), (42, 38), (42, 32), (42.4, 28), (43.6, 26.4), (52, 26), (64, 26), (64, 56)], ramp='nl_fjord_sun', base=6.4, rough=1.2, seed=6, cap=(1, 5.0, 27),
+                 ribs=[([(42, 26), (42, 45)], 7.4), ([(44.6, 26), (44, 45)], 5.6), ([(46, 26), (45.4, 45)], 4.0)]),
+            dict(outline=[(0, 56), (0, 26), (16, 26), (23, 26.4), (25, 28), (25.6, 33), (27, 38), (29, 42), (30, 44), (30, 56)], ramp='nl_fjord_shade', base=4.6, rough=1.2, seed=8, cap=(1, 2.8, 27),
                  ribs=[([(17, 26), (21, 45)], 4.2), ([(20.6, 26), (24, 45)], 5.2), ([(23.4, 26), (26, 38), (29, 45)], 6.4)], heath=[(22, 36, 4, 0.5, 2.6)]),
-            dict(outline=[(40, 58), (45, 41), (46.4, 33), (47.4, 27), (48.6, 21), (48.4, 14), (49.6, 7), (51.4, 4), (57, 3.4), (64, 2.8), (64, 58)], ramp='nl_fjord_sun', base=7.4, rough=2.0, seed=12, cap=(1, 6.2, 5),
+            dict(outline=[(47, 58), (46.6, 41), (46.6, 33), (47.4, 27), (48.6, 21), (48.4, 14), (49.6, 7), (51.4, 4), (57, 3.4), (64, 2.8), (64, 58)], ramp='nl_fjord_sun', base=7.4, rough=2.0, seed=12, cap=(1, 6.2, 5),
                  ribs=[([(49, 2), (48, 20), (44, 50)], 8.2), ([(51, 2), (51.6, 12), (50, 24), (48, 50)], 6.2), ([(53.4, 2), (54, 14), (52, 30), (50, 50)], 8.2), ([(57.4, 2), (57, 20), (55, 34), (54, 50)], 3.4),
                        ([(59, 2), (59.6, 12), (58, 26), (56, 50)], 6.2), ([(61, 2), (62, 14), (61, 30), (60, 50)], 8.2)],
                  heath=[(48, 14, 5, 0.5, 5.0), (58, 12, 6, 0.6, 5.0), (47, 29, 5, 0.35, 5.0), (57, 31, 4, 0.5, 4.8), (61, 35, 3, 0.4, 4.8)]),
-            dict(outline=[(0, 58), (0, 3.4), (4, 3.6), (5, 4.6), (6.6, 4.6), (7.4, 3.8), (11, 4.4), (14, 5), (15.4, 7), (16, 12), (15.6, 19), (17.4, 28), (18.4, 36), (21.6, 43), (27, 50), (27, 58)], ramp='nl_fjord_shade', base=2.4,
+            dict(outline=[(0, 58), (0, 3.4), (4, 3.6), (5, 4.6), (6.6, 4.6), (7.4, 3.8), (11, 4.4), (14, 5), (15.4, 7), (16, 12), (15.6, 19), (17.4, 28), (18.4, 36), (21, 41), (24, 46), (24, 58)], ramp='nl_fjord_shade', base=2.4,
                  rough=1.5, seed=21, cap=(1, 3.0, 6),
                  ribs=[([(2, 4), (3, 52)], 1.8), ([(9, 4), (10.4, 28), (12, 52)], 2.8), ([(11.6, 4), (13, 28), (17, 52)], 2.0), ([(14, 4), (15.4, 28), (20, 52)], 4.2)],
                  heath=[(9, 14, 7, 0.45, 2.4), (11, 29, 8, 0.4, 2.2), (0, 35, 5, 0.4, 2.0)])],
-        fans=[([(40.6, 48.4), (45, 42), (50, 36.6), (54, 40), (59, 43), (64, 45), (64, 54), (52, 52)], 4.6) + RIGHT_FAN, ([(0, 46), (7, 44.4), (13, 47), (18, 44.6), (22, 46), (28, 48.8), (14, 52), (0, 54)], 1.8) + LEFT_FAN],
-        shore=[(0, 53), (27, 48), (33, 44.6), (38, 44.6), (42, 48.4), (64, 53)],
+        fans=[([(41, 45), (46, 43.4), (50, 36), (54, 40), (59, 42.6), (64, 44), (64, 58), (41, 58)], 4.6) + RIGHT_FAN, ([(0, 45), (7, 44), (13, 46), (19, 44.4), (23, 44.6), (26, 43.2), (29, 44.4), (30, 45.4), (30, 58), (0, 58)], 1.8) + LEFT_FAN],
+        shore=[(0, 24, 48), (24, 30, 46), (30, 41, 44), (41, 48, 45), (48, 64, 49)],
+        tongues=[([(0, 47), (5, 48), (10, 50), (14, 51), (14, 53), (0, 53)], 2.2) + LEFT_FAN, ([(64, 47.6), (60, 48.6), (56, 50), (53, 51), (53, 52), (64, 52)], 5.0) + RIGHT_FAN],
         falls=[dict(at=(5, 4), long=39, wide=4.6, lean=5.0, sway=1.6, phase=0.0, seed=35, ramp='nl_fjord_mist', jog=([0, 5, 6, 12, 13, 64], [0, 0, 1, 1, 0, 0]), source=[(-1, 0, 6), (-2, 0, 4)], on=5),
                dict(at=(22, 26), long=16, wide=2.0, lean=2.4, sway=1.0, phase=0.4, seed=73, ramp='nl_fjord_mist', jog=([0, 5, 6, 64], [0, 0, 1, 1]), source=[(-1, 0, 6)], on=3)],
         boat=(27, 58), gull=(17, 42, 3, 2)),
 }
 _STILL = {}
+
+
+BANDS = [(44, 9.4), (45, 8.4), (46, 7.4), (48, 6.2), (50, 5.0), (53, 4.0), (56, 3.2), (60, 2.4)]       # the sky in the water: (first row, step), pale far off and deep toward us
+GLINTS = [(46, 25, 30), (48, 15, 19), (48, 20, 24), (53, 1, 6), (53, 8, 14)]
+
+
+def water(T, wet, shore):
+    """Flat water in level bands, pale at the far end and darker toward us, every edge in it a level dash. On the left the shaded wall as deep violet, on the right deep blue with rosy pieces of the sunlit wall,
+    thinning toward us, and between them one lane of reflected sky."""
+    for y in range(min(s[2] for s in shore), N):
+        far = (y - 44) / 19                                # 0 at the far end, 1 at the panel's edge
+        jog = 3 * (_hash(float(y), 1.0, 5) - 0.5) * min(1, far * 5)
+        left, right = round(29.6 - 5 * far + jog), round(41.2 + 1.0 * far + 1.4 * jog)
+        for x in range(N):
+            if not wet[y, x]:
+                continue
+            slab = _hash(float((x + 3 * (y * 7 % 5)) // 7), float(y), 8)
+            row = y + (1 if slab > 0.72 and y > 47 else 0)
+            lane = [v for r, v in BANDS if r <= row][-1]
+            if left <= x < right:
+                T.dot(x, y, 'nl_fjord_lane', lane)
+            elif x < left:
+                if slab > 0.74 and y % 2:
+                    T.dot(x, y, 'nl_fjord_lane', whole(3.0 - 2.6 * far, 2))
+                else:
+                    T.dot(x, y, 'nl_fjord_shade', whole(2.2 - 1.8 * min(1, far * 1.3) + (0.8 if slab < 0.3 else 0), 2))
+            else:
+                piece = _hash(float((x + 2 * (y * 5 % 7)) // 4), float(y), 14)
+                T.dot(x, y, 'nl_fjord_water', whole(4.8 - 2.8 * min(1, far * 1.4) + (0.8 if slab > 0.6 else 0), 2))
+                if y % 2 and piece < 0.74 - 0.42 * far:
+                    T.dot(x, y, 'nl_fjord_sun', whole(4.6 - 1.4 * far + (0.6 if piece < 0.25 else 0), 2))
+    for y, a, b in GLINTS:                                 # where rock meets water, a thin broken line of light: level, and only on the shaded side
+        for x in range(a, b):
+            if wet[y, x]:
+                T.dot(x, y, 'nl_fjord_lane', 6.0 if y < 48 else 4.6)
 
 
 def still(art):
@@ -414,36 +457,24 @@ def still(art):
     masks = [wall(A, W) for W in P['walls']]
     for fan in P['fans']:
         rubble(A, *fan)
-    line = np.round(np.interp(XX[0], *zip(*P['shore'])))
+    for x0, x1, row in P['shore']:
+        A.name[(XX >= x0) & (XX < x1) & (YY >= row)] = -1
+    wet = A.name < 0
+    A.step[wet] = -1
     B = Tones()
     over(B, A)
-    im = np.zeros((N, N, 3))
-    A.lay(im)
-    g = im @ np.array([0.299, 0.587, 0.114]) / 255
-    for x in range(N):
-        for y in range(int(line[x]), N):
-            d = y - int(line[x])
-            q = min(N - 1, max(0, x + (int(round(1.2 * math.sin(y // 2 * 2.1))) if d > 1 else 0)))
-            up = max(0, int(line[q]) - 1 - int(round(d * 3.0)))
-            name = A.names[A.name[up, q]]
-            s = 1.0 + 5.6 * max(0.0, g[up, q] - 0.2)
-            broken = _hash(float((x + 3 * (y % 5)) // 5), float(y), 3) < 0.42
-            if d == 0:
-                s = 0.6
-            elif broken and y % 2:
-                s = s * 0.55
-            if name == 'nl_fjord_sun' and d > 1 and y % 2 == 0 and not broken:
-                B.dot(x, y, name, whole(0.5 + 0.42 * A.step[up, q], 2))
-            else:
-                B.dot(x, y, 'nl_fjord_water', whole(s, 2))
+    water(B, wet, P['shore'])
+    for tongue in P['tongues']:                            # low spits in front, level at the water, with water to be seen behind their tips
+        rubble(B, *tongue)
+        wet &= ~poly(tongue[0])
     uncross(B)
-    _STILL[art] = B, [m & ~np.any(masks[i + 1:] + [m & False], axis=0) for i, m in enumerate(masks)]
+    _STILL[art] = B, wet, [m & ~np.any(masks[i + 1:] + [m & False], axis=0) for i, m in enumerate(masks)]
     return _STILL[art]
 
 
 def frame_at(p, art):
     P = PLAN[art]
-    A, masks = still(art)
+    A, wet, masks = still(art)
     T = Tones()
     over(T, A)
     T.step = np.where((T.name == T.index('nl_fjord_sun')) & (YY < 50), np.minimum(9.8, T.step + sunlight(P, p, P['free'])), T.step)
@@ -453,7 +484,7 @@ def frame_at(p, art):
     gull(T, P['gull'], p)
     x, y = P['boat']
     for lap in (-N, 0, N):
-        wake(T, x + lap + 2 * p, y)
+        wake(T, x + lap + 2 * p, y, wet)
     for lap in (-N, 0, N):
         boat(T, x + lap + 2 * p, y, p)
     im = np.zeros((N, N, 3))
