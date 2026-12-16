@@ -9,7 +9,6 @@ head, shakes it twice and grazes again; the calf walks to its mother and back; a
 The face. The cloud climbs the right side column and runs out below the date, so the text has plain storm-blue sky and the series' light pair. Nothing at x 10-54 above row 28 changes: there the deeper pink fades out.
 
 Helpers of its own: lobe and thunderhead (the cloud), blush (how pink each head is, two ramps equally bright), escarpment, meadow, shadow, aspen with shimmer, bison."""
-import math
 import os
 import sys
 

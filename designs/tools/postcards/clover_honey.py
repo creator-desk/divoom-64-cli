@@ -12,7 +12,6 @@ The face. The horizon is nine rows lower, the figures a little smaller, and the 
 How it is made. Everything is kept as ramp and step (Tones), so shade and wind move along each material's own ramp. Helpers: hive (a box hive at a slight angle, any size, with or without its lid), clover and spray (a field
 of sweet clover from haze to separate sprays), sprig and low (near plants by hand), keeper, comb and arms (the beekeeper and the frame by POSES), smoker, bee_at, poplar, house. Tones, sky, breath, uncross and the mb_ ramps
 without `honey` come from canola_horizon.py, the opener of the series."""
-import math
 import os
 import sys
 
