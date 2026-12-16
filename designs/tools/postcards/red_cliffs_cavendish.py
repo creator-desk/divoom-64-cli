@@ -2,10 +2,10 @@
 
 The picture. A wall of red sandstone some 8 m high runs away from us on the left, laid down in thin level beds and broken by upright faces, undercut at its foot; thick mint and deep green grass with a few daisies hangs
 over its edge, and a sandy path comes to it. Below lies a small cove of rose-cream sand with fallen blocks; the water goes from lilac over the red sand to clear blue. A stack of the same rock stands a little offshore
-with five small double-crested cormorants on its steps, one with its wings half open to dry. Six bathers: two wade hand in hand, one swims, one floats, one lies on a towel and a child runs. Cream clouds lie low over the sea.
+with three small double-crested cormorants on its steps, one with a wing held out to dry. Six bathers: two wade hand in hand, one swims, one floats, one lies on a towel and a child runs. Cream clouds lie low over the sea.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Two small waves run up the sand and slide back, and the sand they wetted dries. The child waits for the second one, runs in, jumps it and wades
-back. The drying cormorant folds its wings and opens them again, and two others turn their heads. The shadow of a small cloud slides along the cliff and is gone.
+back. The drying cormorant folds its wing and opens it again, and another turns its head. The shadow of a small cloud slides along the cliff and is gone.
 
 The face. The horizon lies ten rows lower. Nothing at x 10-54 above row 28 changes; the cloud's shadow comes in softly below that.
 
@@ -488,22 +488,19 @@ def beach(T, S, light=0.0, ramp='pe_sand', seed=8):
 
 # ---- cormorants
 
-# feet on the last row. k black, b blue-black back, y the slate bill, w a wing held out, v its drooping tip
+# facing left, feet on the last row. k the black head and neck, b the dark breast, w the paler back and wing, v the wing's edge, y the slate bill, o the orange throat
 CORMORANT = {
-    'upright': ['..ky', '.bk.', 'bbk.', '.bb.'],
-    'look': ['.yk.', '.bk.', 'bbk.', '.bb.'],
-    'tall': ['..ky', '..k.', '.bk.', 'bbk.', '.bb.'],
-    'back': ['.yk.', '..k.', '.bk.', 'bbk.', '.bb.'],
-    'rest': ['..ky', 'bbk.', '.bb.'],
-    'dry': ['....ky', '.w..k.', 'wwwbkw', 'w.vbkv', '...bb.'],
-    'half': ['....ky', '....k.', '.wwbkw', '..vbk.', '...bb.'],
-    'fold': ['....ky', '...bk.', '..bbk.', '...bb.'],
+    'upright': ['yok..', '..k..', '.bkw.', '.bww.', '..bwv'],
+    'look': ['..koy', '..k..', '.bkw.', '.bww.', '..bwv'],
+    'rest': ['yok..', '.bkww', '..bbv'],
+    'dry': ['yok...ww', '..k.wwv.', '.bkwwv..', '.bww....', '..bb....'],
+    'half': ['yok...', '..k.ww', '.bkwwv', '.bww..', '..bb..'],
 }
-CORMORANT_INK = dict(k=('pe_mussel', 0.8), b=('pe_mussel', 2.4), y=('pe_mussel', 5.0), w=('pe_mussel', 3.4), v=('pe_mussel', 2.4))
+CORMORANT_INK = dict(k=('pe_mussel', 0.8), b=('pe_mussel', 2.0), w=('pe_mussel', 4.2), v=('pe_mussel', 3.0), y=('pe_mussel', 5.0), o=('pe_butter', 4.2))
 
 
 def cormorant(T, x, foot, pose='upright', flip=False, light=0.0):
-    """A double-crested cormorant beside people of 6 px: 4 px upright, 5 with its neck stretched or its wings out, its feet on row foot: poses of CORMORANT."""
+    """A double-crested cormorant beside people of 6 px: 5 px upright or with a wing out, 3 at rest, its feet on row foot: poses of CORMORANT."""
     T.sprite(CORMORANT[pose], x, foot, CORMORANT_INK, flip=flip, light=light)
 
 
@@ -820,11 +817,9 @@ def scene(art, p=0):
                 T.dot(x, y, 'pe_cliff', 4.0 if a < -4 else 6.6)
     for x, y, g_, s_ in ((-4, level[2], 'pe_grass', 6.4), (-3, level[2], 'pe_grass', 4.4), (0, level[3], 'pe_grass', 6.0), (4, level[3], 'pe_grass', 6.4), (5, level[3], 'pe_grass', 7.4), (-5, level[1], 'pe_grass', 4.4)):
         T.dot(sx + x, y, g_, s_)
-    cormorant(T, sx - 5, level[2] - 1, 'half' if p in (12, 13, 26, 27) else 'fold' if 14 <= p <= 25 else 'dry')
-    cormorant(T, sx + 1, level[3] - 1, 'look' if 4 <= p <= 9 else 'upright', flip=True)
-    cormorant(T, sx + 5, level[3] - 1, 'tall', flip=True)
-    cormorant(T, sx - 9, level[1] - 1, 'back' if 17 <= p <= 22 else 'tall', flip=True)
-    cormorant(T, sx - 12, level[0] - 1, 'rest', flip=True)
+    cormorant(T, sx, level[3] - 1, 'half' if p in (12, 13, 26, 27) else 'upright' if 14 <= p <= 25 else 'dry')
+    cormorant(T, sx - 6, level[2] - 1, 'look' if 4 <= p <= 9 else 'upright')
+    cormorant(T, sx - 13, level[0] - 1, 'rest')
     heave = math.sin(2 * math.pi * (2 * p / BEATS))
     x, y = spot(35, 3.65)                                                                 # two wade hand in hand
     swimmer(T, x, y, 'wade', suit=('pe_bay', 6.4), skin=6.4)
