@@ -3,17 +3,17 @@
 The picture. Dusk, the afterglow low on the left: ink blue and violet over rose and amber, the sea lilac and steel. One great curve sweeps across the panel, the front of a wave sliding up a pebble beach,
 and behind it the dark water is full of small silver fish, each slim, with a blue-green back, a bright belly and a forked tail. Foam is lilac and rose, never white, so that nothing but the fish is silver.
 On the stones a netter in a yellow jacket lifts a round dip net on a long handle, a neighbour in red holds a bucket, a child points out to sea and someone in blue bends to the stones; a lantern on a flat
-stone warms the pebbles. Close behind the breaker a whale's long dark back lies in the water, with one soft blow.
+stone warms the pebbles. Close behind the breaker a whale lies in the water: one smooth low arch with a small hooked fin, and one soft blow.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the wave at its highest, the net just lifted full. The net swings to the bucket and empties; the wave draws back and
-takes most of the fish with it, and the rest lie in a bright band on the stones, flipping over now and then; the whale's back arches and sinks. The wave comes again over the band, the whale rises and
-blows, the net dips in the water's edge and comes up full.
+takes most of the fish with it, and the rest lie in a bright band on the stones, flipping over now and then; the whale rolls forward under its fin, lifts its tail and slides under. The wave comes again over the band, the
+whale comes up head first and blows, the net dips in the water's edge and comes up full.
 
 How the loop closes: every part is a function of the pose alone, and the wave, the net and the whale each end where they began.
 
 Nothing twinkles: a fish keeps its light and only changes place or drawing, once in four poses or more, a quarter of the shoal at a time.
 
-The face. Clock and date lie on plain dusk sky in the series' dusk pair, TEXT_DARK; the whale's blow stays left of x 10, and nothing at x 10-54 above row 28 changes.
+The face. Clock and date lie on plain dusk sky in the series' dusk pair, TEXT_DARK; the whale's blow stays under it, and nothing at x 10-54 above row 28 changes.
 
 Helpers of its own: edge and reach (the wave's front between two hand-laid lines), swash, breaker, pebbles, shoal (where each fish is), net, lantern (its light laid as steps of nl_lamplit), whale.
 """
@@ -334,7 +334,8 @@ def swash(T, P, p):
     s = np.where(u < 11, 3.4, np.where(u < 13, 4.0, 4.6))
     T.put(wet, 'nl_sea_dusk', s)
     lace = 12 + np.round(2.4 * vn(XX, 0 * XX, 9.0, 21))
-    T.put(wet & (np.abs(u - lace) < 1) & (vn(XX, u, 4.0, 23) > 0.38), 'nl_capelin_foam', 3.0)
+    if P is PLAN[True]:
+        T.put(wet & (np.abs(u - lace) < 1) & (vn(XX, u, 4.0, 23) > 0.38), 'nl_capelin_foam', 3.0)
     front = 1 + (vn(XX, 0 * XX, 4.0, 31) > 0.5)
     T.put(wet & (u <= front), 'nl_capelin_foam', whole(8.0 - 1.8 * u, 2))
     T.put((u == -1), 'nl_rock', 0.6)                                    # the dark wet line ahead of the foam
@@ -342,36 +343,26 @@ def swash(T, P, p):
 
 # ---- the capelin, drawn by hand: b back, w belly, s silver side, e eye, t tail
 
-BIG = {'level': ['.ebb.t', 'wwwwwt', '.sss.t'],
+FISH = {'level': ['.ebb.t', 'wwwwwt', '.sss.t'],
        'arch': ['.ebb..', 'wwwwb.', '.ss.wt', '....tt'],
        'up': ['....be', '..bbww', '.bwws.', 'tws...', 'tt....'],
-       'down': ['eb....', 'wwbb..', '.swwb.', '...swt', '....tt'],
-       'leap': ['.be.', '.bww', '.bww', 'bww.', '.s..', 'ttt.']}
-SMALL = {'level': ['.eb.t', 'wwwwt', '.ss.t'],
-         'arch': ['.eb..', 'wwwb.', '.s.wt', '...tt'],
-         'up': ['...be', '.bbww', 'twws.', 'tt...'],
-         'down': ['eb...', 'wwbb.', '.swwt', '...tt'],
-         'leap': ['.eb', 'bww', 'bww', '.s.', 'tt.']}
+       'down': ['eb....', 'wwbb..', '.swwb.', '...swt', '....tt']}
 FISH_INKS = {'b': ('nl_capelin_fish', 3.8), 'w': ('nl_capelin_fish', 9.0), 's': ('nl_capelin_fish', 5.4), 'e': ('nl_capelin_fish', 0.6), 't': ('nl_capelin_fish', 6.2)}
 DEEP_INKS = {'b': ('nl_capelin_fish', 2.0), 'w': ('nl_capelin_fish', 4.6), 's': ('nl_capelin_fish', 4.0), 'e': ('nl_capelin_fish', 2.0), 't': ('nl_capelin_fish', 3.0)}
 
 # the fish in the wave's lip: (column, rows behind the front, pose, facing right); they go back with the wave. Those under DEPTH rows back are still under water, dim and blue.
 LIP = {
-    True: [(25, 10, 'up', 1), (46, 8, 'leap', 0), (20, 7, 'level', 0), (12, 7, 'up', 1), (-3, 7, 'level', 1), (4, 8, 'up', 1),
-           (53, 7, 'up', 0), (60, 10, 'leap', 0), (39, 10, 'up', 0), (32, 16, 'down', 0), (17, 14, 'arch', 1)],
-    False: [(15, 9, 'level', 0), (56, 10, 'leap', 0), (45, 9, 'up', 0), (27, 11, 'down', 0), (9, 9, 'down', 1), (21, 7, 'level', 1),
-           (60, 8, 'up', 0), (39, 7, 'up', 0), (50, 9, 'leap', 1), (3, 16, 'arch', 0), (33, 14, 'up', 0)]}
+    True: [(18, 9, 'level', 0), (-1, 9, 'up', 0), (48, 9, 'level', 0), (56, 8, 'arch', 1), (10, 9, 'down', 0), (26, 9, 'arch', 0), (41, 9, 'down', 1), (33, 15, 'arch', 0)],
+    False: [(6, 8, 'down', 1), (18, 9, 'level', 1), (26, 9, 'up', 1), (41, 7, 'arch', 1), (57, 7, 'up', 0)]}
 DEPTH = 11
 # the fish the wave leaves lying on the stones until it comes again
 LEFT = {
-    True: [(-1, 4, 'level', 0), (4, 2, 'level', 1), (11, 3, 'level', 0), (18, 2, 'level', 1), (25, 2, 'level', 1), (27, 4, 'down', 0),
-           (43, 3, 'up', 0), (50, 3, 'level', 0)],
-    False: [(-3, 4, 'up', 0), (1, 2, 'level', 0), (8, 2, 'level', 0), (15, 2, 'down', 1), (24, 2, 'level', 1), (29, 3, 'up', 1),
-           (42, 2, 'up', 0), (60, 4, 'up', 0)]}
+    True: [(50, 2, 'level', 0), (6, 2, 'up', 0), (1, 3, 'up', 0), (19, 2, 'up', 1), (26, 3, 'up', 1), (11, 2, 'arch', 0), (42, 2, 'up', 0)],
+    False: [(-2, 2, 'down', 0), (9, 2, 'level', 0), (17, 2, 'up', 0), (25, 2, 'down', 0), (49, 2, 'level', 1)]}
 
 
-def fish(T, art, x, foot, pose, flip, ink=FISH_INKS):
-    rows = (BIG if art else SMALL)[pose]
+def fish(T, x, foot, pose, flip, ink=FISH_INKS):
+    rows = FISH[pose]
     T.sprite(rows, x, foot, ink, flip=bool(flip))
 
 
@@ -385,7 +376,7 @@ def shoal(P, art, p):
         e = edge(P, reach(q))
         m = min(N - 1, x + 3)
         row = int(e[m]) - min(back, int(e[m] - top[m]) - (7 if back > DEPTH else 8))
-        turn = {'level': 'arch', 'up': 'level', 'down': 'level', 'leap': 'up', 'arch': 'level'}[pose] if (q // 4 + i) % 4 == 2 else pose
+        turn = {'level': 'arch', 'up': 'level', 'down': 'level', 'arch': 'level'}[pose] if (q // 4 + i) % 4 == 2 else pose
         out.append((x, row, turn, flip, DEEP_INKS if back > DEPTH else FISH_INKS))
     e = edge(P, 1.0)
     for i, (x, back, pose, flip) in enumerate(LEFT[art]):
@@ -394,45 +385,60 @@ def shoal(P, art, p):
     return out
 
 
-# ---- the whale: k back, r the light along it, one row inside the outline so that the outline stays dark
+# ---- the whale
 
-WHALE = {
-    True: {'head': ['....kkk....', '..kkkkkkk..', 'kkkkkkkkkkk'],
-           'half': ['......kkkk........', '...kkkkkkkkkk.....', '.kkkrrrrrkkkkkkk..', 'kkkkkkkkkkkkkkkkkk'],
-           'long': ['..........kkkkkk............', '......kkkkkkkkkkkkk..kk.....', '...kkkkrrrrrrrrkkkkkkkkk....', '.kkkkrrkkkkkkkkkkkkkkkkkkk..', 'kkkkkkkkkkkkkkkkkkkkkkkkkkkk'],
-           'roll': ['.......kkkkkkk.....k....', '....kkkkkkkkkkkk..kk....', '..kkkkrrrrrrkkkkkkkkk...', '.kkkrrkkkkkkkkkkkkkkkk..', 'kkkkkkkkkkkkkkkkkkkkkkkk'],
-           'fin': ['...kkkk..k....', '.kkkkkkkkkk...', 'kkkkkkkkkkkkk.', 'kkkkkkkkkkkkkk'],
-           'low': ['...kkkkk..', 'kkkkkkkkkk']},
-    False: {'head': ['..kkkk..', 'kkkkkkkk'],
-            'half': ['....kkkk......', '.kkkrrrkkkkk..', 'kkkkkkkkkkkkkk'],
-            'long': ['.......kkkkk..........', '....kkkkkkkkkk..kk....', '.kkkkrrrrrrkkkkkkkkk..', 'kkkkkkkkkkkkkkkkkkkkkk'],
-            'roll': ['.....kkkkkk........', '..kkkkkkkkkk..kk...', '.kkkrrrrkkkkkkkkk..', 'kkkkkkkkkkkkkkkkkkk'],
-            'fin': ['..kkk.k..', '.kkkkkkk.', 'kkkkkkkkk'],
-            'low': ['..kkk..', 'kkkkkkk']}}
-# pose of the loop: (drawing, columns from its place); it glides to the left all the while it is up
-ROLL = {24: ('head', 6), 25: ('head', 6), 26: ('half', 4), 27: ('half', 4), 28: ('long', 2), 29: ('long', 2), 30: ('long', 2), 31: ('long', 1), 0: ('long', 1), 1: ('long', 1), 2: ('long', 0), 3: ('long', 0), 4: ('long', 0),
-        5: ('long', -1), 6: ('roll', 0), 7: ('roll', 0), 8: ('roll', 0), 9: ('roll', -1), 10: ('roll', -1), 11: ('roll', -1), 12: ('roll', -2), 13: ('fin', 5), 14: ('fin', 5), 15: ('low', 5), 16: ('low', 5)}
-BLOW = {27: ['...q.....', '...r.....'], 28: ['..qq.....', '..qrq....', '...r.....', '...r.....'], 29: ['..qq.q...', '.qqrrq...', '..rrrqq..', '..qrrq...', '...rq....', '...r.....'],
-        30: ['..qq.....', '.qqrqqq..', '.qrrrrqq.', '..rrrrq..', '..qrrq...', '...rrq...', '...r.....', '...r.....'], 31: ['..qqq....', '.qqrrqqq.', '.qrrrrrqq', '..qrrrqq.', '..qrrrq..', '...rrq...', '...rr....', '...r.....'],
-        2: ['...pp.q..', '..pqqqqp.', '.pqqqqqq.', '..pqqqqp.', '...qqqp..', '...pq....'], 3: ['...p..pp.', '..ppqqpp.', '..pqqqp.p', '...ppqp..', '....p....'], 4: ['....o.pp.', '...oopo..', '..o.ooo.o']}
-BLOW[0] = BLOW[1] = BLOW[31]
+# the back by pose of the loop: (column of its head, length, height, how far back the fin stands or None). It comes up head first, rolls forward so that the fin travels along it, and is followed by the tail.
+BACK = {26: (1, 13, 3, None), 27: (1, 17, 4, None), 28: (1, 21, 4, None), 29: (1, 25, 5, 0.64), 30: (1, 27, 5, 0.67), 31: (1, 27, 5, 0.67), 0: (1, 27, 5, 0.67), 1: (1, 27, 5, 0.64), 2: (1, 27, 5, 0.6), 3: (2, 25, 5, 0.55),
+        4: (3, 23, 5, 0.5), 5: (4, 21, 4, 0.45), 6: (5, 18, 4, 0.4), 7: (6, 15, 3, 0.36)}
+# how far in from the head and from the tail end each row of the arch begins, as shares of its length, from the water up
+ARCH = {3: ((0, 0.12, 0.28), (0, 0.17, 0.38)), 4: ((0, 0.07, 0.17, 0.31), (0, 0.11, 0.24, 0.41)), 5: ((0, 0.05, 0.12, 0.22, 0.35), (0, 0.08, 0.18, 0.3, 0.45))}
+FIN = {True: ['..kk', '.kk.', 'kkk.'], False: ['.kk', 'kk.']}
+# the tail: two unlike flukes with a notch between them
+TAIL = {'half': ['kk.....kk', '.kkk.kkk.', '...kkk...', '...kkk...'], 'up': ['kk.....kk', 'kkkk.kkk.', '.kkkkkkk.', '...kkk...', '...kkk...', '..kkkk...'], 'tip': ['kkk...kkk', '.kkk.kkk.', '..kkkkk..', '...kkk...']}
+FLUKES = {8: 'half', 9: 'up', 10: 'up', 11: 'up', 12: 'up', 13: 'tip'}
+# its breath, by pose: (drawing, column and rows up from the blowhole): it widens steadily from a narrow foot and leans, then drifts off and thins
+BREATH = {26: (['.rq', '.s.', '.s.'], 1, -1, 0), 27: (['.rr.q.', 'rssrrq', '.rssr.', '..ss..', '..s...'], -1, 0, 0), 28: (['..rq.q..', '.rssrrq.', 'qrrssrq.', '..rssr..', '...ss...', '..ss....', '..s.....'], -1, 0, 0),
+          29: (['...rq.q..', '.qrssrq..', 'qrrrssrrq', '.rrssrr.q', '..rssrq..', '..ssr....', '..ss.....', '..s......'], -1, 0, 0), 31: (['...rrq.q.', '.qrssrrq.', 'qrrsssrrq', '.qrrssr.q', '..rrsrq..', '..rsr....', '..rs.....', '..r......'], -1, 0, 0.2),
+          2: (['..qr.rqq.', '.qrrsrrq.', 'q.rrsrr.q', '..qrrrq..', '...rrq...'], -1, 2, 0.7), 3: (['...qr.qq..', '.qrrqrrq.q', '..qrrrq.q.', '....qrq...'], 0, 3, 1.3), 4: (['..qq..qq..', '.q.qqq..q.', '....qq.q..'], 1, 4, 2.0)}
+BREATH[30] = BREATH[29]
+BREATH[0] = BREATH[1] = BREATH[31]
 
 
 def whale(T, P, art, p):
-    x, foot = P['whale']
-    if p in ROLL:
-        name, dx = ROLL[p]
-        rows = WHALE[art][name]
-        T.sprite(rows, x + dx, foot, {'k': ('nl_roof', 0.8), 'r': ('nl_roof', 4.0)})
-        long = len(rows[0])
-        for i in range(-2, long + 2 if long > 12 else 0):                                   # bright water where it parts, a broken dark gleam below
-            if _hash(float((i + 40) // 3), 3.0, 5) > 0.35:
-                T.dot(x + dx + i, foot + 1, 'nl_sea_dusk', 8.4)
-            if 2 < i < long - 2 and _hash(float((i + 40) // 4), 8.0, 5) > 0.4:
-                T.dot(x + dx + i, foot + 2, 'nl_sea_dusk', 3.6)
-    if p in BLOW:
-        rows = BLOW[p] if art or len(BLOW[p]) < 6 else BLOW[p][:3] + BLOW[p][5:]
-        T.sprite(rows, x + (1 if art else 0), foot - (3 if art else 3), inks('nl_white', light=-2.0))
+    """A humpback close behind the breaker: one smooth low arch, a small hooked fin that travels along it as the whale rolls, and the tail, which lifts and slides under."""
+    x0, foot = P['whale']
+    size = 1.0 if art else 0.8
+    ink = {'k': ('nl_roof', 0.8), 'r': ('nl_capelin_foam', 3.4)}
+    lines = []
+    if p in BACK:
+        head, long, high, fin = BACK[p]
+        head, long, high = x0 + int(round(head * size)), int(round(long * size)), high if art or high < 5 else high - 1
+        tall = {}
+        for j, (front, rear) in enumerate(zip(*ARCH[high])):
+            for q in range(head + int(round(front * long)), head + long - int(round(rear * long))):
+                T.dot(q, foot - j, 'nl_roof', 0.8)
+                tall[q] = j
+        for q in tall:                                                  # the last light along the top, on the side of the afterglow, a row inside the outline
+            if tall[q] > 1 and q < head + 0.55 * long:
+                T.dot(q, foot - tall[q] + 1, *ink['r'])
+        if fin is not None:
+            q = head + int(round(fin * long))
+            T.sprite(FIN[art and high > 4], q - 1, foot - tall[q] - (0 if art and high > 4 else 1), ink)
+        lines = [(head - 3, 0, 3), (head + long, 0, 4), (head + 1, 1, 5), (head + long // 2, 1, 6), (head + long - 3, 1, 3)]
+    elif p in FLUKES:
+        rows = TAIL[FLUKES[p]]
+        T.sprite(rows, x0 + int(round(8 * size)), foot, ink)
+        m = x0 + int(round(8 * size)) + 4
+        lines = [(m - 7, 0, 4), (m + 3, 0, 5), (m - 4, 1, 3), (m + 1, 1, 4)]
+    elif p in (14, 15, 16):                                             # the smooth patch it leaves
+        m = x0 + int(round(8 * size)) + 4
+        lines = [(m - 5, 0, 4), (m + 1, 0, 5)][:17 - p]
+    for q, j, long in lines:
+        for i in range(long):
+            T.dot(int(round(q)) + i, foot + j, 'nl_sea_dusk', 8.4)
+    if p in BREATH:
+        rows, dx, up, fade = BREATH[p]
+        T.sprite(rows, x0 + (2 if art else 1) + dx, foot - 3 - up, inks('nl_white', light=-2.0 - fade))
 
 
 # ---- people: h hair, s skin, c coat, d its shade, t trousers, u far leg, b boot, k far boot
@@ -522,7 +528,7 @@ def frame_at(p, art):
     swash(T, P, p)
     lantern(T, art)
     for one in shoal(P, art, p):
-        fish(T, art, *one)
+        fish(T, *one)
     people(T, art, p)
     im = np.zeros((N, N, 3))
     T.lay(im)
