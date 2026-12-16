@@ -394,12 +394,20 @@ def moose(T, x, foot, pose='up', weed=0):
         T.sprite(hang, x, foot - 20 + down + len(rows) - 2 + len(hang), MOOSE_INK)
 
 
-def wade(T, x, foot, down):
-    """What stands in the water: a short pale ripple across each leg, the dark coat broken up below it, and the same round the muzzle while it is under."""
-    for c, long, row, step in ((10, 5, 1, 4.6), (19, 5, 1, 4.6), (11, 4, 2, 0.4), (20, 4, 2, 0.4), (12, 9, 4, 0.5), (9, 5, 5, 0.6), (15, 6, 6, 0.4)) + (((0, 2, 1, 5.0), (6, 3, 1, 5.0), (2, 4, 1, 0.6), (1, 4, 2, 0.4)) if down else ()):
+# the moose in the water, as (first column, length, rows below his waterline, ramp, step): broken pale ripples where each pair of legs goes in, hiding the sprite's last row, so that he stands in the lake and not on it
+WATERLINE = [(10, 2, 0, 'me_moosehead_water', 5.6), (13, 3, 0, 'me_moosehead_water', 5.6), (18, 3, 0, 'me_moosehead_water', 5.6), (22, 2, 0, 'me_moosehead_water', 5.6)]
+# and his legs turned over below it, dark and broken
+LEGS_MIRROR = [(c + a, long, row, name, step) for c in (11, 20) for a, long, row, name, step in (
+    (0, 1, 1, 'me_moosehead_water', 0.0), (2, 1, 1, 'me_moosehead_water', 0.0), (1, 1, 2, 'me_moose', 1.4), (3, 1, 2, 'me_moosehead_water', 0.0), (0, 2, 3, 'me_moosehead_water', 0.0), (2, 1, 3, 'me_moose', 1.0), (0, 1, 4, 'me_moosehead_water', 0.0))]
+MUZZLE_LINE = [(0, 2, 0, 'me_moosehead_water', 5.0), (6, 3, 0, 'me_moosehead_water', 5.0), (2, 4, 0, 'me_moosehead_water', 0.6), (1, 4, 1, 'me_moosehead_water', 0.4)]
+
+
+def wade(T, x, foot, marks):
+    """Lay the marks of WATERLINE, LEGS_MIRROR or MUZZLE_LINE for a moose whose sprite starts at column x and ends on row `foot`."""
+    for c, long, row, name, step in marks:
         for q in range(x + c, x + c + long):
             if 0 <= q < N and foot + row < N:
-                T.dot(q, foot + row, 'me_moosehead_water', step)
+                T.dot(q, foot + row, name, step)
 
 
 DROPS = [(2, 0), (5, 3), (3, 6)]                                  # water running off the weed: (column, the pose at which each drop lets go)
@@ -441,13 +449,13 @@ CANOE_MIRROR = [(1, 6, 0, 'me_moosehead_water', 2.6), (9, 5, 0, 'me_moosehead_wa
 PLAN = {
     True: dict(sky=[(0, 1.0), (7, 2.4), (13, 4.0), (19, 6.0), (24, 8.0), (29, 9.2)], top=30, tall=17, sun=(56, 21), moose=(38, 54), canoe=(7, 43),
                water=[(0, 8.8), (4, 7.6), (8, 6.6), (13, 5.4), (18, 4.2), (23, 2.6), (28, 1.5), (34, 0.8)],
-               pads=[(24, 46, 'tiny', 0, 0), (30, 47, 'tiny', 1, 1), (1, 47, 'tiny', 1, 0), (6, 49, 'small', 0, 0), (52, 53, 'small', 0, 1), (19, 50, 'small', 1, 1), (25, 53, 'mid', 0, 0), (-3, 54, 'mid', 0, 1), (8, 56, 'wide', 0, 0),
-                     (56, 57, 'mid', 0, 1), (46, 59, 'wide', 0, 1), (21, 61, 'big', 0, 0), (36, 62, 'mid', 1, 1), (2, 62, 'mid', 1, 0), (57, 63, 'big', 0, 0), (12, 64, 'slit', 0, 1)],
+               pads=[(24, 46, 'tiny', 0, 0), (30, 47, 'tiny', 1, 1), (1, 47, 'tiny', 1, 0), (6, 49, 'small', 0, 0), (19, 50, 'small', 1, 1), (25, 53, 'mid', 0, 0), (-3, 54, 'mid', 0, 1), (8, 56, 'wide', 0, 0),
+                     (21, 61, 'big', 0, 0), (36, 62, 'mid', 1, 1), (2, 62, 'mid', 1, 0), (47, 63, 'wide', 0, 1), (60, 62, 'mid', 0, 0), (12, 64, 'slit', 0, 1)],
                flowers=[(22, 47, 'bud'), (13, 53, 'yellow'), (27, 57, 'white'), (5, 60, 'bud')]),
     False: dict(sky=[(0, 1.4), (6, 1.8), (14, 2.4), (22, 3.2), (27, 5.0), (32, 7.4), (37, 9.2)], top=37, tall=12, sun=(57, 29), moose=(38, 59), canoe=(7, 49),
                 water=[(0, 8.8), (3, 7.8), (6, 6.6), (10, 5.4), (15, 4.2), (19, 2.8), (23, 1.5), (27, 0.8)],
-                pads=[(25, 51, 'tiny', 0, 0), (1, 52, 'tiny', 1, 0), (6, 54, 'small', 0, 0), (52, 58, 'small', 0, 1), (20, 55, 'small', 1, 1), (26, 58, 'mid', 0, 0), (-3, 59, 'mid', 0, 1), (8, 60, 'wide', 0, 0),
-                      (56, 62, 'mid', 0, 1), (46, 64, 'wide', 0, 1), (21, 65, 'big', 0, 0), (2, 65, 'mid', 1, 0)],
+                pads=[(25, 51, 'tiny', 0, 0), (1, 52, 'tiny', 1, 0), (6, 54, 'small', 0, 0), (20, 55, 'small', 1, 1), (26, 58, 'mid', 0, 0), (-3, 59, 'mid', 0, 1), (8, 60, 'wide', 0, 0),
+                      (36, 65, 'mid', 1, 1), (21, 65, 'big', 0, 0), (2, 65, 'mid', 1, 0)],
                 flowers=[(23, 52, 'bud'), (13, 57, 'yellow'), (27, 61, 'white')]),
 }
 
@@ -482,8 +490,8 @@ def scene(art, p=0):
     cx, cy = P['canoe']
     pose, weed = moose_at(p)
     if 17 <= p <= 27:
-        ripple(B, mx + 4, my + 1, p - 17)
-    wade(B, mx, my, pose == 'down')
+        ripple(B, mx + 4, my, p - 17)
+    wade(B, mx, my, LEGS_MIRROR)
     ripple(B, cx + 2, cy + 1, p - 12, 0.6)
     for x, y, kind, tone, flip in P['pads']:
         pad(T, x, y, kind, tone, flip)
@@ -496,6 +504,7 @@ def scene(art, p=0):
     if pose == 'up' and weed > 1 or pose == 'mid' and weed:
         drip(T, mx + 1, my - 6 + (4 if pose == 'mid' else 0), my + 1, p, weed)
     moose(T, mx, my, pose, weed)
+    wade(T, mx, my, WATERLINE + (MUZZLE_LINE if pose == 'down' else []))
     return B, T
 
 
