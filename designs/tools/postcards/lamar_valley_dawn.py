@@ -1,15 +1,15 @@
 """lamar-valley-dawn: dawn fog on the Lamar River in Wyoming, a bison herd grazing in it and a line of wolves small on the far ridge.
 
-The picture. A wide open valley in layers: a sheet of low fog lies along the winding river and glows gold and rose where the light reaches it; long rounded ridges step back behind it in blue and violet under a pale gold
-and rose sky. Dark bison with high shoulders and low heads stand in silver sagebrush near us, others knee-deep in the fog so that only their backs show. Five wolves, six pixels long, trot along the skyline.
+The picture. A wide open valley in layers: one soft sheet of low fog lies along the winding river, lilac blue in the shade and pearl where the light reaches it, and the ridge's foot, the far bison and the banks show through it; long rounded ridges step back behind it in blue and violet under a pale gold
+and rose sky. Dark bison with high shoulders and low heads stand in silver sagebrush near us, others in the fog, their legs fading into it. Five wolves, eight pixels long, trot along the skyline.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The wolves pass one behind another behind the shoulder of a nearer hill. The fog slides slowly along the river and thins, showing the bending
 water, a cow and her tan calf, then closes again. The wolves come back only as a new crossing, from the panel's edge; a near bison lifts its head toward the ridge, its breath showing in the cold, and grazes again.
 
 The face. Even dawn sky lies behind the clock; the wolves' ridge is at row 34, below the still space.
 
-Helpers: ridge (a long rounded hill in one flat tone with a lit rim), fog (low banks of overlapping domes, each moving to the place and the size of the next once a loop; thin= opens a hole in it), bison (laid) with BULL, COW, MID, FAR,
-FAR_COW and CALF, WOLF with its STEPS and PACK, river, tuft, wisp (the fog round an animal's legs), crossing (where each wolf is).
+Helpers: ridge (a long rounded hill in one flat tone with a lit rim), sheet (the fog as a thickness and a tone, its edges passing through the strengths of VEIL) and veiled (a picture seen through it), bison (laid) with BULL, COW, MID, FAR,
+FAR_COW and CALF, WOLF with its STEPS and PACK, river, tuft, in_fog (an animal whose legs fade into the fog), crossing (where each wolf is).
 
 The wy_* ramps without a place in their name and the helpers Tones, sky, uncross and curve are those of the series' opener, teton_meadow.py."""
 import math
@@ -46,8 +46,8 @@ pk.register_ramps({
     'wy_coat': pk.make_ramp(['#1E143A', '#4C2844', '#8A4840', '#C27C4A', '#EAB47C', '#FFECCC']),
     # far ridges at dawn: indigo (0-1), slate violet (2-3), periwinkle (4-5), lilac (6-7), rose haze (8-10)
     'wy_lamar_ridge': pk.make_ramp(['#262C6A', '#424E98', '#6A78C0', '#9A9CD6', '#CCB6DE', '#F6D2D6']),
-    # fog with the first sun on it: blue shade (0-1), lilac blue (2-3), lilac (4-5), rose (6-7), gold (8), cream (9-10)
-    'wy_lamar_fog': pk.make_ramp(['#5C70BA', '#8292D2', '#AEA6DE', '#E8B2CE', '#FFD2AA', '#FFF2D0']),
+    # fog at dawn: blue shade (0-1), lilac blue (2-4), pearl (5-7), a breath of rose (8), warm white where the sun catches it (9-10)
+    'wy_lamar_fog': pk.make_ramp(['#869ADA', '#9FAEE4', '#B7C1EC', '#D0D0F0', '#E8DCEC', '#FFF2E4']),
     # grass and sagebrush flat at dawn: blue shade (0-1), blue green (2-3), silver green (4-6), pale (7-8), gold (9-10)
     'wy_lamar_flat': pk.make_ramp(['#22386C', '#2F6080', '#4E8494', '#82ACA8', '#C2D4B4', '#FFEDB6']),
 })
@@ -225,10 +225,12 @@ FAR = {'graze': ['...qr.', '.ppon.', 'ooonnl', 'n.m.ml']}
 # the cow that the fog uncovers, 8 px, and her calf, tan
 FAR_COW = ['...qrq..', '.qponn..', 'qpoonnm.', 'ooonnmlH', 'n.nn.mlk', 'm.n.m.lk']
 CALF = ['....o..', '.pqopo.', 'pooonpn', 'noooo.m', 'n.n.n..', 'm.m.m..']
-# one wolf, 6 by 5 px, trotting to the right: one ear above a level head and back, a hanging tail, long legs in four drawings, so that each animal is in another step. w its coat, d the darker tail and muzzle
-WOLF = ['....w.', '.wwwwd', 'dwwww.']
-STEPS = [['.w..w.', 'w...w.'], ['..w.w.', '..w..w'], ['.w.w..', '.w..w.'], ['.w..w.', '..w.w.']]
-PACK = [(0, 0.6, 0), (9, 3.4, 2), (17, 1.0, 1), (27, 2.4, 3), (35, 0.2, 2)]          # for each: pixels behind the leader, step of wy_rock, its place in the trot
+# one wolf, 8 by 5 px, trotting to the right: the head carried just below the back and pushed forward, a dark muzzle of 2 px, one soft ear pixel at the back of the head, a deep chest and tucked belly, a tail hanging back on a slant, and four
+# drawings of its legs, so that each animal is in another step. w coat, d muzzle, t tail, e ear, b belly
+WOLF = ['.....e..', '..wwwww.', 'ttwbwwdd']
+STEPS = [['t.w..w..', '..w...w.'], ['t.w..w..', '...w..w.'], ['t.w.w...', '..w..w..'], ['t.w..w..', '..w.w...']]
+WOLF_INK = dict(w=0, d=-0.8, t=-0.4, e=1.6, b=1.2)          # steps of wy_rock added to each animal's own
+PACK = [(0, 0.6, 0), (11, 3.2, 2), (20, 1.0, 1), (31, 2.4, 3), (41, 0.4, 2)]          # for each: pixels behind the leader, step of wy_rock, its place in the trot
 
 
 def laid(T, body, x, foot, heads=None, pose=None, flip=False, light=0.0, foggy=0):
@@ -268,39 +270,53 @@ def swap(p):
     return p // 2 / (BEATS // 2)
 
 
-def fog(T, lanes, p, thin=None, seed=5, light=0.0, deep=3.0):
-    """Low fog, far lanes first. lanes: (row of its foot, pixels between two domes, half width, height, step of its crest). Once a loop each dome moves to the place and the size of the next one.
-    thin(x, row): 0 to 1, how far the fog is gone there. Each dome is pale gold on its crest and falls through rose and lilac to blue below; a thin one shrinks."""
+def slide(x, y, sx, sy, p, seed, far=16):
+    """Smooth noise stretched sx across and sy down, sliding `far` pixels to the right once a loop: two copies `far` apart are passed from one to the other, so that the loop closes."""
     u = swap(p)
-    for n, (foot, gap, half, tall, crest) in enumerate(lanes):
-        def form(i):
-            a, b, c = (float(_hash(float(i), float(n), seed + q)) for q in (1, 2, 3))
-            return np.array([(i + 0.5 * (n % 2) + 0.4 * (a - 0.5)) * gap, half * (0.8 + 0.5 * b), tall * (0.6 + 0.8 * c), 1.2 * (a - 0.5)])
-        for i in sorted(range(-3, int(N / gap) + 3), key=lambda i: (i * 7) % 5):
-            x, a, b, dy = form(i) * (1 - u) + form(i + 1) * u
-            x, y = round(x), foot + dy
-            k = 1 - (thin(x, y) if thin else 0)
-            if k < 0.15:
-                continue
-            a, b = a * (0.45 + 0.55 * k), b * (0.25 + 0.75 * k)
-            v = (XX - x) / a
-            bow = np.sqrt(np.clip(1 - v * v, 0, 1))
-            top = np.round(y - b * bow + 0.7 * (vn(XX - x, 0 * XX, 2.8, seed + i % 3) - 0.5))
-            low = np.round(y + deep * bow * k)
-            d = YY - top
-            warm = light + np.clip((34 - x) / 34, -0.9, 1.0) - 1.1 * np.abs(v) ** 2.5
-            T.put((np.abs(v) < 1) & (d >= 0) & (YY <= low), 'wy_lamar_fog', whole(np.clip(np.interp(d, range(7), (crest, crest - 1.8, crest - 3.0, crest - 4.0, crest - 4.8, crest - 5.4, crest - 5.8)) + warm - 0.9 * v - 0.4, 1.6, 9.4), 1))
+    return (1 - u) * vn((x - far * u) / sx, y / sy, 1.0, seed) + u * vn((x - far * u + far) / sx, y / sy, 1.0, seed)
 
 
-def wisp(T, x, foot, wide, tall, p, n=0):
-    """The fog round an animal's legs: two unlike low heaps, rising and falling by a row once a loop."""
-    up = 0.5 * math.sin(2 * math.pi * (swap(p) + 0.37 * n))
-    for q, (dx, a, b) in enumerate(((-0.22, 0.46, 1.0), (0.30, 0.40, 0.7))):
-        cx, a, b = x + (0.5 + dx) * wide, a * wide, b * tall + up
-        v = (XX - cx) / a
-        bow = np.sqrt(np.clip(1 - v * v, 0, 1))
-        top = np.round(foot + 1 - b * bow)
-        T.put((np.abs(v) < 1) & (YY >= top) & (YY <= foot + 0.7 * bow), 'wy_lamar_fog', whole(7.0 - 1.4 * (YY - top) - 1.2 * np.abs(v) ** 3 + 0.5 * np.clip((34 - cx) / 30, -1, 1), 1))
+VEIL = (0.0, 0.22, 0.44, 0.66, 0.85, 1.0)          # the strengths of the fog, from clear to closed
+
+
+def strength(a):
+    """Round a thickness to the strengths of VEIL."""
+    v = np.array(VEIL)
+    return v[np.abs(np.clip(a, 0, 1)[..., None] - v).argmin(-1)]
+
+
+def sheet(P, p, gap):
+    """The fog at pose p as (thickness, step of wy_lamar_fog, how far it has opened at each pixel): one soft level sheet. Its upper and lower edges wander over the whole panel and thin out through every strength of VEIL, the steps broken by noise stretched level.
+    gap: how far it is open, 0 to 1. Its body is lilac blue; each of the few long layers (row, lift, part of the panel it fills) is pearl along its upper side and sinks into the shade below."""
+    top, foot = P['fog']
+    rag = slide(XX, YY, 7.0, 1.0, p, 31) - 0.5
+    roll = 3.4 * (slide(XX, 0 * YY, 26.0, 1.0, p, 32) - 0.5)
+    a = np.minimum((YY - top - roll + 3.0 * rag) / 5.5, (foot + 0.6 * roll - YY + 3.0 * rag) / 3.6)
+    hx, hy, ha, hb = P['hole']
+    far = np.hypot((XX - hx) / ha, (YY - hy) / hb)
+    open_ = gap * ease(1.75 - 1.15 * far + 0.9 * rag)
+    a = np.clip(a, 0, 1) - 1.25 * open_
+    tone = 2.6 + 1.2 * (slide(XX, YY, 24.0, 5.0, p, 33) - 0.5) - 1.0 * np.clip((XX - 20) / 44, 0, 1)
+    for n, (row, up, mid, wide) in enumerate(P['layers']):
+        line = row + 3.0 * (slide(XX, 0 * YY, 30.0, 1.0, p, 40 + n) - 0.5) + 1.6 * (slide(XX, YY, 6.0, 1.0, p, 50 + n) - 0.5)
+        d = YY - line
+        tone = tone + up * ease((d + 1.5) / 2.5) * (1 - ease((d - 1.0) / 6.0)) * np.exp(-((XX - mid) / wide) ** 2)
+    return strength(a), np.clip(whole(tone, 2), 0.5, 8.5), open_
+
+
+def veiled(im, a, tone):
+    """The picture im seen through fog of thickness a: each pixel passes to the fog's own tint, which is clean at every strength."""
+    return im * (1 - a[..., None]) + colours('wy_lamar_fog', tone) * a[..., None]
+
+
+def in_fog(im, T, foot, deep, p, air, open_, n=0):
+    """Lay an animal (a painting of it alone) into the fog: it stands clear at the back and its legs fade out downward over `deep` rows, through the same strengths, the steps broken. air: the fog before the whole of it; where the sheet has opened (open_) it stands clear."""
+    on = T.step >= 0
+    own = im.copy()
+    T.lay(own)
+    rag = slide(XX, YY, 3.0, 1.0, p, 60 + n) - 0.5
+    a = strength(np.maximum(air, np.clip((YY - foot + deep + 1.4 * rag) / deep, 0, 0.9)) * (1 - np.clip(1.1 * open_, 0, 1)))
+    im[on] = (own * (1 - a[..., None]) + im * a[..., None])[on]
 
 
 # sagebrush near us, small tufts of unlike shape: L lit silver, l silver green, d shade
@@ -319,8 +335,8 @@ PLAN = {
         far=[(0, 20), (12, 18), (26, 18.6), (40, 20.4), (63, 23)], near_hill=[(38, 33), (44, 27), (50, 19.5), (56, 14), (63, 11.5)], low_hill=[(0, 24), (10, 25), (22, 28.5), (36, 32), (48, 34)],
         floor=30, flat=[(0, 47), (14, 48), (30, 49), (46, 48), (63, 47)], shoulder=49,
         river=[(70, 35, 4, 0.5), (50, 35.4, 5, 0.6), (34, 38, 3, 1.0), (40, 43, 5, 1.4), (58, 44.6, 6, 1.5), (72, 45, 6, 1.5)],
-        fog=[(33, 19, 11, 3.2, 8.0), (38, 23, 13, 4.6, 8.0), (44, 20, 12, 5.0, 7.8), (48, 14, 8.5, 2.4, 6.6)], hole=(36, 40, 25, 8.5),
-        bull=(4, 61), cow=(39, 59), mids=[('stand', 24, 49, False, 0, 2), ('stand', 3, 47, True, 0, 2), ('graze', 52, 49, True, 1, 2)], far_one=('graze', 48, 37, False), calf=(22, 41), mother=(13, 40),
+        fog=(28.0, 50.0), layers=[(33, 3.4, 14, 34), (38.5, 3.2, 46, 26), (44, 2.6, 12, 30)], sun=[(11, 34, 6), (41, 39, 4)], hole=(36, 40, 25, 8.5),
+        bull=(4, 61), cow=(39, 59), mids=[('stand', 24, 49, False, 0, 4.0), ('stand', 3, 47, True, 0, 4.0), ('graze', 52, 49, True, 1, 4.0)], far_one=('graze', 48, 37, False), calf=(22, 41), mother=(13, 40),
         tufts=[(3, 29, 54, 1), (4, 0, 52, 0), (1, 55, 56, 1), (5, 18, 55, 0), (0, 25, 60, 0), (1, -2, 58, 0), (2, 15, 64, 0), (0, 55, 65, 1), (3, 33, 65, 0), (4, 38, 62, 0), (4, 52, 61, 0)]),
 }
 PLAN[False] = dict(
@@ -328,11 +344,11 @@ PLAN[False] = dict(
     far=[(0, 35), (12, 33.4), (26, 33.8), (40, 35), (63, 37)], near_hill=[(40, 43), (46, 39), (51, 33.5), (57, 28), (63, 25.5)], low_hill=[(0, 38), (10, 38.8), (22, 41), (36, 43), (48, 45)],
     floor=41, flat=[(0, 54), (14, 55), (30, 56), (46, 55), (63, 54)], shoulder=50,
     river=[(70, 43, 4, 0.5), (50, 43.4, 5, 0.6), (34, 46, 3, 1.0), (40, 50, 5, 1.3), (58, 51.6, 6, 1.4), (72, 52, 6, 1.4)],
-    fog=[(43, 19, 11, 2.4, 8.0), (47, 23, 13, 4.0, 8.0), (52, 20, 12, 4.4, 7.8), (54.5, 14, 8.5, 2.2, 6.6)], hole=(36, 48, 25, 7.5),
-    bull=(4, 63), cow=(41, 63), mids=[('stand', 25, 56, False, 0, 2), ('stand', 1, 53, True, 0, 2), ('graze', 53, 54, True, 1, 2)], far_one=('graze', 48, 46, False), calf=(22, 48), mother=(13, 47),
+    fog=(36.5, 57.0), layers=[(43, 3.4, 14, 34), (47.5, 3.2, 46, 26), (52.5, 2.6, 12, 30)], sun=[(11, 44, 6), (41, 48, 4)], hole=(36, 48, 25, 7.5),
+    bull=(4, 63), cow=(41, 63), mids=[('stand', 25, 56, False, 0, 4.0), ('stand', 1, 53, True, 0, 4.0), ('graze', 53, 54, True, 1, 4.0)], far_one=('graze', 48, 46, False), calf=(22, 48), mother=(13, 47),
     tufts=[(3, 28, 59, 1), (1, 17, 60, 0), (1, 56, 59, 1), (5, 32, 62, 0), (2, 18, 65, 0), (0, 56, 66, 1), (3, 35, 65, 0), (4, -1, 57, 0)])
 
-LAP, PACE, LEAD = 96, 3, 43          # the wolves' lap in pixels, their pixels a pose, the leader's column at pose 0
+LAP, PACE, LEAD = 96, 3, 40          # the wolves' lap in pixels, their pixels a pose, the leader's column at pose 0
 THIN = [(0, 0), (2, 0), (9, 1), (14, 1), (21, 0), (32, 0)]          # how far the fog is open, by pose
 HEAD = [(0, 'graze'), (18, 'half'), (19, 'up'), (28, 'half'), (29, 'graze')]
 DEW = [(3, 1), (11, 4), (18, 0), (24, 5), (29, 3), (7, 2), (14, 6), (21, 7)]          # the pose at which a drop of dew is brightest, and the tuft it hangs on
@@ -345,46 +361,38 @@ def crossing(p, shoulder):
     out = []
     for back, tone, at in PACK:
         x = (LEAD - back + PACE * p + 8) % LAP - 8
-        if -4 < x < shoulder:
+        if -5 < x < shoulder:
             out.append((x, tone, (p + at) % 4))
     return out
 
 
-def scene(art, p=0):
+def land(art, p):
+    """What the fog lies on: the sky and the wolves, the ridges, the flat with its river, and the calf."""
     P = PLAN[art]
     T = Tones()
     sky(T, P['sky'])
     far = np.round(curve(P['far'], XX))[0]
     for x, tone, step in crossing(p, P['shoulder']):
-        rows = WOLF + STEPS[step]
-        T.sprite(rows, x, int(far[max(0, x):x + 6].max()) - 1, dict(w=('wy_rock', tone), d=('wy_rock', max(0, tone - 1))))
+        ink = {k: ('wy_rock', max(0, tone + q)) for k, q in WOLF_INK.items()}
+        T.sprite(WOLF + STEPS[step], x, int(far[max(0, x + 2):x + 7].max()) - 1, ink)
     ridge(T, P['far'], 3.8, 1.0, 2, foot=2.0)
     ridge(T, P['near_hill'], 1.8, 1.5, 4, foot=2.4, deep=20)
     ridge(T, P['low_hill'], 2.6, 1.2, 6, foot=1.6)
-    T.put(YY >= P['floor'] + 4, 'wy_lamar_flat', whole(3.6 + 1.4 * (vn(XX * 0.3, YY, 2.6, 8) - 0.5), 1))
-    river(T, P['river'])
-    hx, hy, ha, hb = P['hole']
-    open_ = float(np.interp(p // 2 * 2, *zip(*THIN)))
-
-    def thin(x, y):
-        return open_ * float(ease(1.8 - 1.2 * math.hypot((x - hx) / ha, (y - hy) / hb)))
-    lanes = P['fog']
-    fog(T, lanes[:1], p, thin)
-    fog(T, lanes[1:2], p, thin, seed=6)
-    kind, x, y, flip = P['far_one']
-    laid(T, FAR[kind], x, y, flip=flip, light=0.4)
-    wisp(T, x - 2, y, 10, 1.6, p, 3)
-    T.sprite(FAR_COW, *P['mother'], inks('wy_coat', -0.9, H=('wy_coat', 7.0)))
-    if open_ > 0.2:
-        T.sprite(CALF, *P['calf'], inks('wy_coat', 0.8, n=('wy_coat', 2.4), m=('wy_coat', 3.0)))
-    fog(T, lanes[2:3], p, thin, seed=7)
     top = np.round(curve(P['flat'], XX) + 1.6 * (vn(XX, 0 * XX, 3.5, 3) - 0.5))
     d = (YY - top) / (N - top)
+    T.put(YY >= P['floor'] + 4, 'wy_lamar_flat', whole(3.6 + 1.4 * (vn(XX * 0.3, YY, 2.6, 8) - 0.5), 1))
     T.put(YY >= top, 'wy_lamar_flat', whole(6.2 - 2.4 * d + 1.6 * (vn(XX * 0.35, YY * 1.2, 2.6, 9) - 0.5), 1))
-    fog(T, lanes[3:], p, None, seed=9, deep=2.2)
-    for n, (kind, x, y, flip, light, deep) in enumerate(P['mids']):
-        laid(T, MID[kind], x, y, flip=flip, light=0.4 * light)
-        wisp(T, x - 2, y, len(MID[kind][0]) + 4, deep, p, n)
+    river(T, P['river'])
+    if np.interp(p // 2 * 2, *zip(*THIN)) > 0.1:                       # lost in the fog until it opens
+        T.sprite(CALF, *P['calf'], inks('wy_coat', 0.8, n=('wy_coat', 2.4), m=('wy_coat', 3.0)))
+    uncross(T)
+    return T
+
+
+def near(art, p, T):
+    """What stands before the fog, drawn on the land T and then lifted off it: the sagebrush with its dew, and the two near bison."""
+    P = PLAN[art]
+    step, name = T.step.copy(), T.name.copy()
     for kind, x, y, flip in P['tufts']:
         tuft(T, kind, x, y, bool(flip))
     for at, n in DEW:
@@ -402,17 +410,35 @@ def scene(art, p=0):
         k = BREATH[p]
         T.sprite(PUFFS[k], P['cow'][0] - 1 - (k + 1) // 2 - len(PUFFS[k][0]), P['cow'][1] - 4 - k // 2, dict(a=('wy_cloud', 9.0), b=('wy_cloud', 7.0)))
     uncross(T)
+    T.name[(T.step == step) & (T.name == name)] = -1
     return T
 
 
 def shade(T, x, foot, wide):
-    on = (np.abs(YY - foot) < 1) & (XX >= x - 1) & (XX < x + wide + 2) & (T.step >= 0)
+    on = (np.abs(YY - foot) < 1) & (XX >= x - 1) & (XX < x + wide + 2)
     T.put(on & (YY == foot), 'wy_lamar_flat', 2.4)
 
 
-def frame_at(p, art):
+def frame_at(p, art, herd=True):
+    P = PLAN[art]
     im = np.zeros((N, N, 3))
-    scene(art, p).lay(im)
+    ground = land(art, p)
+    ground.lay(im)
+    gap = float(np.interp(p // 2 * 2, *zip(*THIN)))
+    a, tone, open_ = sheet(P, p, gap)
+    for x, y, long in P['sun']:                       # the few short stretches where the sun catches the fog
+        tone = np.where((YY == y) & (np.abs(XX - x - 16 * (swap(p) if swap(p) < 0.5 else swap(p) - 1)) < long) & (a > 0.8), np.minimum(tone + 2, 9), tone)
+    im = veiled(im, a, tone)
+    if not herd:
+        return im
+    kind, x, y, flip = P['far_one']
+    stand = [(FAR[kind], x, y, flip, 0.4, 3.0, 0.44), (FAR_COW, *P['mother'], False, 0.0, 4.0, 0.22)]
+    stand += [(MID[kind], x, y, flip, 0.4 * light, deep, 0.0) for kind, x, y, flip, light, deep in P['mids']]
+    for n, (rows, x, y, flip, light, deep, air) in enumerate(stand):
+        T = Tones()
+        laid(T, rows, x, y, flip=flip, light=light)
+        in_fog(im, T, y, deep, p, air, open_, n)
+    near(art, p, ground).lay(im)
     return im
 
 
