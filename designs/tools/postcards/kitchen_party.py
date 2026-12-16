@@ -172,8 +172,20 @@ FIDDLE = ['..FF.FF', 'DDFFFFF', 'S.ff.ff', 'JJ.....', '.JJJ...']
 # the bow arm out and in: the bow keeps one slant and slides along itself, ending on the strings
 BOWS = [(6, 6, ['W......', '.WW....', '...WW..', '.....WS', '....JJJ', '...JJJ.']),
         (6, 6, ['W....', '.WSS.', '.JJJJ', '..JJ.'])]
-# the pair of spoons, parted, and together on the knee
-SPOONS = [(0, 7, ['VVV.....', 'VVVvv...', '.....vSS', '.....vSS', 'MMMvv...', 'MMM.....']), (0, 9, ['VVV.....', 'VVVvvvSS', '.MMMvvSS', '.MMM....'])]
+# the pair of spoons in one fist, with the other hand held flat above them: fanned in a narrow sideways V over the thigh, and closed flat on the knee.
+# G glint, V lit steel, v steel, M the bowl's shaded half
+SPOONS = [(0, 4, ['..SSSJJ..',
+                  '.....JJJ.',
+                  '.GV......',
+                  'VMMv.....',
+                  '....vvSS.',
+                  '......SSJ',
+                  '.GVvvvSJJ',
+                  'MMM......']),
+          (0, 8, ['..SSSJJ..',
+                  '.....JJJ.',
+                  '.GV...SS.',
+                  'VMMvvvSSJ'])]
 
 
 def fiddler(p):
@@ -185,14 +197,14 @@ def accordion(p):
     w = (1, 2, 3, 4, 5, 4, 3, 2)[(p + 4) % 8]
     folds = ''.join('Bb'[i % 2] for i in range(w))
     x = 8 - (w + 6) // 2
-    box = [a + folds + b for a, b in (('RRR', 'RRR'), ('RCR', 'RVR'), ('RRR', 'RVR'), ('RCR', 'RVR'), ('RRR', 'RVR'), ('RCR', 'RVR'), ('rrr', 'rrr'))]
+    box = [a + folds + b for a, b in (('RRR', 'RRR'), ('RCR', 'RUR'), ('RRR', 'RUR'), ('RCR', 'RUR'), ('RRR', 'RUR'), ('RCR', 'RUR'), ('rrr', 'rrr'))]
     arm = ['J', 'J', 'J', 'S', 'S']
     return stack(16, 20, (3, 6, TORSO), (3, 12, FRONT), (5, 0, HEADS['beard']), (x, 7, box), (x - 1, 7, arm), (x + w + 6, 7, arm))
 
 
 def spoons(p):
     x, y, pair = SPOONS[p % 2]
-    return stack(16, 20, (3, 6, TORSO), (1, 12, SIDE + FOOT[p % 2]), (5, 0, HEADS['tail']), (x, y, pair), (7, 9, ['.JJJJ', 'JJJJJ']))
+    return stack(18, 20, (5, 6, TORSO), (3, 12, SIDE + FOOT[p % 2]), (7, 0, HEADS['tail']), (x, y, pair))
 
 
 WOMAN = ['...HHHH.....', '..HHHHHH....', '..HHHSSS....', '..HHHSES....', '..H.SSSS....', '.....tt.....']
@@ -207,7 +219,7 @@ def cloth(hair, skin, top, legs, shoe=('nl_roof', 0.5)):
     """A figure's legend."""
     a, b = ('nl_skin', skin), lambda c, d: (c[0], max(0, c[1] - d))
     return {'H': hair, 'h': b(hair, 1.0), 'S': a, 't': b(a, 1.5), 'E': b(a, 6), 'J': top, 'j': b(top, 1.5), 'N': legs, 'n': b(legs, 1.5), 'K': shoe, 'k': b(shoe, 0.5),
-            'F': ('nl_lamp', 5.6), 'f': ('nl_lamp', 3.6), 'D': ('nl_skin', 1.5), 'W': ('nl_white', 9.5), 'V': ('nl_white', 7), 'M': ('nl_white', 3.5), 'v': ('nl_roof', 7.6),
+            'F': ('nl_lamp', 5.6), 'f': ('nl_lamp', 3.6), 'D': ('nl_skin', 1.5), 'W': ('nl_white', 9.5), 'U': ('nl_white', 7), 'G': ('nl_white', 9), 'V': ('nl_roof', 8), 'M': ('nl_roof', 5.6), 'v': ('nl_roof', 7.6),
             'R': ('nl_red', 6), 'r': ('nl_red', 4), 'B': ('nl_white', 8.5), 'b': ('nl_roof', 3.5), 'C': ('nl_lamp', 8), 'w': b(top, 2)}
 
 
@@ -349,7 +361,8 @@ def bench(T, P):
     y = P['seat']
     T.box(P['bench'], y, 63, y, 'nl_wood', 4.5)
     T.box(P['bench'], y + 1, 63, y + 2, 'nl_wood', 2.0)
-    for x in (P['bench'] + 1, 47, 61):
+    T.box(47, P['floor'], 56, y + 5, 'nl_wood', 0.8)       # a dark locker under the seat, so the spoons show
+    for x in (P['bench'] + 1, 61):
         T.box(x, y + 3, x + 1, y + 5, 'nl_wood', 1.0)
 
 
@@ -358,10 +371,10 @@ def bench(T, P):
 PLAN = {
     True: dict(face=False, wall=2.2, plain=0, rail=30, floor=44, lamp=(44, 13), glow=4.4, reach=17.0, pool=(33, 55), stove=0, plate=31, feet=47, spout=(14, 25), lean=0.15,
                window=(20, 9, 30, 24), far=(27, 18), shelf=(53, 24, [(54, 'nl_red', 6), (59, 'nl_white', 7)]), cat=(2, 54), bench=35, seat=46, band=52, drop=dict(fiddler=(), accordion=(), spoons=()), drop2=(),
-               at=(21, 33, 50), ring=(25, 60, 5.5, 2.5)),
+               at=(21, 33, 49), ring=(25, 60, 5.5, 2.5)),
     False: dict(face=True, wall=2.2, plain=25, rail=36, floor=47, lamp=(46, 31), glow=3.6, reach=11.0, pool=(33, 57), stove=-2, plate=37, feet=50, spout=(3, 31), lean=0.22,
-                window=(17, 28, 27, 38), far=(24, 33), shelf=(56, 26, [(57, 'nl_red', -6), (60, 'nl_white', -7)]), cat=(1, 56), bench=35, seat=49, band=54, drop=dict(fiddler=(10, 13, 17), accordion=(8, 13, 17), spoons=(6, 14, 17)), drop2=(5, 10),
-                at=(21, 33, 50), ring=(24, 61, 5.5, 2.0)),
+                window=(17, 28, 27, 38), far=(24, 33), shelf=(56, 26, [(57, 'nl_red', -6), (60, 'nl_white', -7)]), cat=(1, 56), bench=35, seat=49, band=54, drop=dict(fiddler=(10, 13, 17), accordion=(8, 13, 17), spoons=(13, 16, 17)), drop2=(5, 10),
+                at=(21, 33, 49), ring=(24, 61, 5.5, 2.0)),
 }
 
 
