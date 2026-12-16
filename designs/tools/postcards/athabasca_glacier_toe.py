@@ -335,13 +335,13 @@ def thread(T, pts, p, seed=1, light=0.0):
 # ---- who is there
 
 RAVEN = {
-    'sit': ['....KKK.', '...KKKKB', '..KKKK..', '.KKKKK..', 'KKKK....', 'K..l.l..'],
-    'crouch': ['........', '.....KKB', '..KKKKK.', 'KKKKKK..', 'KK......', '..l.l...'],
-    'up': ['K..........K', 'KKK......KK.', '.KKKK..KKK..', '...KKKKKKKB.', '....KKKKK...', '..KKKK......', '..KK........'],
-    'mid': ['KKK.......KK', '.KKKKKKKKKK.', '....KKKKKKB.', '...KKKK.....', '..KK........'],
-    'down': ['KKK..KKKKKB.', '..KKKKKKKK..', '....KKKKK...', '...KKKK.....', '..KKKK......', '..KK........', '.K..........'],
+    'sit': ['....KKK..', '...KKKKBB', '...KKKKb.', '..KKKKK..', '.KKKKKK..', 'KKKKKK...', 'KK.l.l...'],
+    'crouch': ['.........', '....KKK..', '..KKKKKBB', '.KKKKKKb.', 'KKKKKKK..', 'KKKKKK...', 'K..l.l...'],
+    'up': ['KKK.........', '.KKKK.......', '.KKKKK......', '..KKKKK.....', '...KKKK.KK..', 'KKKKKKKKKKBB', 'KK.KKKKKb...'],
+    'mid': ['KKK.........', '.KKKKK......', '..KKKKK.KK..', 'KKKKKKKKKKBB', 'KK.KKKKKb...'],
+    'down': ['KK......KK..', 'KKKKKKKKKKBB', '...KKKKKb...', '...KKKK.....', '..KKKK......', '.KKKK.......', 'KKK.........'],
 }
-RAVEN_INK = dict(K=('ab_steel', 0.3), k=('ab_steel', 1.4), s=('ab_steel', 4.2), B=('ab_steel', 2.6), l=('ab_steel', 1.0))
+RAVEN_INK = dict(K=('ab_steel', 0.3), k=('ab_steel', 1.4), s=('ab_steel', 4.2), B=('ab_steel', 2.6), b=('ab_steel', 1.4), l=('ab_steel', 1.0))
 
 WALKERS = {
     'back': ['hh', 'cd', 'cd', 'tt', 'tq'],
