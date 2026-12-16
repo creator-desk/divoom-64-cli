@@ -8,8 +8,9 @@
   Country), Florida (14, Gulf Breeze), Arizona (14, Desert Bloom), Utah (14,
   Canyon Snow), Georgia (14, Azalea Morning), Texas (14, Bluebonnet
   Highway), Washington (14, Evergreen Sound), Virginia (14, Tidewater),
-  Tennessee (14, River to Ridge), Kentucky (14, Bluegrass Lane) and British
-  Columbia (14, Tall Cedars), each named after its place.
+  Tennessee (14, River to Ridge), Kentucky (14, Bluegrass Lane), British
+  Columbia (14, Tall Cedars) and California (14, Golden Coast), each named
+  after its place.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
