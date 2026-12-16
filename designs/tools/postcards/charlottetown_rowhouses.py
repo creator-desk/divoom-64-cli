@@ -31,6 +31,8 @@ SAFE_DUSK = 3.5
 pk.register_ramps({
     # blue-dusk sky: night blue (0-1), dusk blue (2-4), periwinkle (5-6), mallow pink (7-8), rose clay (9-10)
     'pe_dusk': pk.make_ramp(['#121C54', '#223888', '#3E5CB4', '#7680CC', '#CC92C0', '#FFB49E']),
+    # dark calm bay and the light stirred up in it: ink (0-2), blue black (3-4), deep teal (5), glowing blue-green (6-8), mint white (9-10)
+    'pe_bay': pk.make_ramp(['#040C24', '#081E42', '#0C3C62', '#108A98', '#38D8C4', '#D8FFE8']),
     # white paint, most of it in shade, foam and sails: blue (0-2), pale blue (3-5), cool white (6-7), warm white (8-10)
     'pe_white': pk.make_ramp(['#4A72B8', '#7E9ED8', '#B2CAEC', '#DCE6F4', '#FFF6E6', '#FFFFF8']),
     # strawberries, red paint and red cloth: wine (0-1), dark red (2-3), berry red (4-5), coral (6-7), pale (8-10)
@@ -275,7 +277,7 @@ def chimney(T, x, y0, y1, w=3):
 # ---- the street
 
 def lamp(T, p, name, x, top, foot, big=True):
-    """A plain street lamp: a lantern on a post with no arm. big: 4 px wide with a dark cap and a 2 px post; else 2 px wide."""
+    """A plain street lamp: a lantern on a post with no arm (the far one's foot is behind the hedge). big: 4 px wide with a dark cap and a 2 px post; else 2 px wide."""
     b = burn(name, p)
     ink = ('pe_mussel', 2.0)
     if big:
@@ -285,7 +287,7 @@ def lamp(T, p, name, x, top, foot, big=True):
         T.put(box(x - 1, top + 2, x + 2, top + 5), 'pe_town_glass', 1.6 + 6.0 * b)
         T.put(box(x, top + 2, x + 1, top + 4), 'pe_town_glass', 2.4 + 7.4 * b)
         T.put(box(x, top + 6, x + 1, top + 6), *ink)
-        T.put(box(x - 1, foot - 1, x + 2, foot), ink[0], ink[1] + 0.8 * (XX > x))
+        T.put(box(x - 1, foot - 1, x + 1, foot), ink[0], ink[1] + 0.8 * (XX > x))
     else:
         T.put(box(x, top + 3, x, foot), ink[0], 3.0)
         T.put(box(x, top, x + 1, top + 2), 'pe_town_glass', 2.0 + 7.2 * b + 0.6 * b * (YY == top + 1))
@@ -332,84 +334,61 @@ def chestnut(T, P, gust):
 
 # ---- the bicycle and the people
 
-# o tyre, f frame, k saddle and grips, c crank
-BICYCLE = ['..........kkk...',
-           '..kkk......f....',
-           '....f......f....',
+# o tyre, f frame, k saddle and its post, g handlebar and stem
+BICYCLE = ['............gg..',
+           '...kkk.....g..g.',
+           '....k......g....',
            '....ffffffff....',
-           '.oooof....ffooo.',
-           'o....of.ffo.f..o',
-           'o....offf.o.f..o',
-           'o....ocf..o....o',
-           'o....o....o....o',
-           '.oooo......oooo.']
+           '..ooff....ffoo..',
+           '.o.fo.f..f.of.o.',
+           'o..f.of.f.o.f..o',
+           'o....o.ff.o....o',
+           '.o..o..f...o..o.',
+           '..oo........oo..']
 
 
 def bicycle(T, x, foot):
-    """A plain bicycle of 16 x 10 px, two equal open wheels, leaning at the wall."""
-    T.sprite(BICYCLE, x, foot, dict(o=('pe_mussel', 1.0), f=('pe_white', 7.2), k=('pe_mussel', 0.6), c=('pe_mussel', 1.6)))
+    """A plain bicycle of 16 x 10 px in thin lines, the street showing through: two equal open wheels and an aqua diamond frame, leaning at the wall."""
+    T.sprite(BICYCLE, x, foot, dict(o=('pe_mussel', 1.0), f=('pe_bay', 8.2), k=('pe_mussel', 0.6), g=('pe_bay', 8.2)))
 
 
-# h hair, s skin, e eye, c top, d its shade, t trousers, q far leg, u shoe, a watering can, b its shade
-GARDENER = {
-    'pour': ['..hhhh.bb...',
-             '.hhhss.aaa..',
-             '.hhses.aaabb',
-             '.hhsss.saa..',
-             '...ss.ss....',
-             '..cccss.....',
-             '.ccccc......',
-             '.cccd.......',
-             '..ccd.......',
-             '..ttq.......',
-             '..ttq.......',
-             '..uu.u......'],
-    'lift': ['..hhhh......',
-             '.hhhss......',
-             '.hhses.....b',
-             '.hhsss.aaab.',
-             '...ss.saab..',
-             '..ccss.aab..',
-             '.ccccs......',
-             '.cccd.......',
-             '..ccd.......',
-             '..ttq.......',
-             '..ttq.......',
-             '..uu.u......'],
-    'hold': ['..hhhh......',
-             '.hhhss......',
-             '.hhses......',
-             '.hhsss......',
-             '...ss.......',
-             '..cccs....b.',
-             '.ccccsaaab..',
-             '.cccdssaab..',
-             '..ccd.aab...',
-             '..ttq.......',
-             '..ttq.......',
-             '..uu.u......'],
-}
-GARDENER_INK = dict(h=('pe_fox', 1.6), s=('pe_skin', 7.6), e=('pe_fox', 0.0), c=('pe_berry', 5.2), d=('pe_berry', 3.4), t=('pe_blue', 2.8), q=('pe_blue', 1.8), u=('pe_white', 7.0), a=('pe_blue', 6.0), b=('pe_blue', 4.2))
+# the door with its light above is 2.1 m: 12 px in the art version, 10 on the face; so someone standing by it is 9 px, or 8 without the row in brackets
+# h hair, s skin, e eye, c top, d its shade, t trousers, q far leg, u shoe, m mug
+GARDENER = ['.hhh', 'hhes', 'hhss', '.ccc', 'dccc', '(dcc', '.ttq', '.t.q', '.u.u']
+GARDENER_INK = dict(h=('pe_fox', 1.6), s=('pe_skin', 7.6), e=('pe_fox', 0.0), c=('pe_butter', 6.6), d=('pe_butter', 4.8), t=('pe_blue', 2.8), q=('pe_blue', 1.8), u=('pe_white', 7.0))
+# the watering can: a body of 4 x 3 px, an open handle over it, a thin spout rising in front
+CAN = ['.kk...', 'k..k..', 'aaaa.k', 'aaaak.', 'bbbb..']
+CAN_INK = dict(k=('pe_berry', 4.6), a=('pe_berry', 5.6), b=('pe_berry', 4.2))
 NEIGHBOUR = {
-    'level': ['..hhh..', '.hhhhh.', '.sshhh.', '.eshhh.', '.sssh..', '..scc..', '.dcccc.', 'ssdccc.', '.ttttcc', '.tqttt.', '.tq....', 'uuu....'],
-    'up': ['..hhh..', '.sshhh.', '.eshhh.', 'sssshh.', '..ssh..', '..scc..', '.dcccc.', 'ssdccc.', '.ttttcc', '.tqttt.', '.tq....', 'uuu....'],
+    'level': ['..hhh.', '..sehh', '..sshh', '...ccc', 'mm.ccc', 'mmsscc', '.ttttt', '.t....', '.t....', 'uu....'],
+    'up': ['..shh.', '..ehhh', '..sshh', '...ccc', 'mm.ccc', 'mmsscc', '.ttttt', '.t....', '.t....', 'uu....'],
 }
-NEIGHBOUR_INK = dict(h=('pe_fox', 0.8), s=('pe_skin', 6.2), e=('pe_fox', 0.0), c=('pe_white', 7.6), d=('pe_white', 5.2), t=('pe_blue', 3.4), q=('pe_blue', 2.2), u=('pe_town_trim', 7.0))
+NEIGHBOUR_INK = dict(h=('pe_fox', 0.8), s=('pe_skin', 6.6), e=('pe_fox', 0.0), c=('pe_town_bloom', 4.6), t=('pe_blue', 3.2), u=('pe_white', 7.4), m=('pe_blue', 7.6))
+
+
+def gardener(T, x, top, pose, short=False):
+    """Someone watering the flowers, the top of the head on row `top`: pour (the can held up, its spout over the box), lift, or hold (the can hanging at the knee). short: 8 px instead of 9."""
+    rows = [r.replace('(', '.') for r in GARDENER if not (short and '(' in r)]
+    T.sprite(rows, x, top + len(rows) - 1, GARDENER_INK)
+    can, arm = {'pour': (-4, ((4, 3), (4, 2), (5, 1))), 'lift': (0, ((4, 3), (5, 1))), 'hold': (2 if short else 3, ((4, 4), (5, 3 if short else 4)))}[pose]
+    T.sprite(CAN, x + 5, top + can + 4, CAN_INK)
+    for a, r in arm:
+        T.dot(x + a, top + r, *(GARDENER_INK['c'] if r == 3 and pose != 'hold' else GARDENER_INK['s']))
 
 
 # the columns are the same in both versions; the rows are set by hand for each. up, down: (first row of glass, its height, the box's top edge); door: (first row, height); lamps: (column, top, foot)
 PLAN = {
     True: dict(
         sky=[(0, 1.0), (10, 2.75), (20, 4.75), (30, 7.0), (42, 8.25)], foot=52, ridge=12, eaves=20, dormer=9, attic=(14, 4), chimney=(23, 7, 12), up=(24, 6, 32), down=(39, 6, 47), door=(39, 10), gable=7, peep=12,
-        brick=8, far_house=(31, 36, 50), near=(43, 27, 57), far=(7, 33, 51), bike=60, gardener=54, neighbour=53, reach=15,
+        brick=8, far_house=(31, 36, 50), near=(42, 27, 57), far=(7, 33, 43), bike=60, gardener=45, neighbour=54, reach=15,
         trunk=[(53, 57, 9), (55, 53, 6.5), (56, 44, 5), (56, 30, 5), (54, 16, 5), (50, 6, 4)],
         crown=[(58, 5, 15, 14, 1.4), (46, 3, 9, 8, 1.4), (61, 18, 6, 7, 1.0)],
-        fans=[(43, -4, 'b', 2.2, False), (53, -3, 'a', 2.2, True), (36, 0, 'b', 3.2, False), (48, 2, 'b', 2.8, True), (57, 5, 'a', 2.8, False), (40, 7, 'a', 4.4, False), (51, 10, 'a', 4.2, True),
+        fans=[(43, -4, 'b', 2.2, False), (53, -3, 'a', 2.2, True), (36, 0, 'b', 3.2, False), (48, 2, 'b', 2.8, True), (57, 5, 'a', 2.8, False), (39, 7, 'a', 4.4, False), (51, 10, 'a', 4.2, True),
               (60, 13, 'b', 3.6, False), (47, 15, 'c', 5.2, False), (55, 18, 'b', 4.6, False), (61, 23, 'c', 4.6, False)],
         husks=[(53, 18), (43, 14)]),
     False: dict(
         sky=[(0, 1.0), (14, 2.5), (24, 3.5), (28, 5.0), (36, 7.25), (46, 8.25)], foot=57, ridge=26, eaves=32, dormer=25, attic=(29, 2), chimney=(11, 21, 26), up=(35, 4, 41), down=(46, 5, 53), door=(46, 8), gable=25, peep=29,
-        brick=28, far_house=(36, 40, 55), near=(43, 37, 61), far=(7, 43, 56), bike=62, gardener=60, neighbour=58, reach=12,
+        brick=28, far_house=(36, 40, 55), near=(42, 37, 61), far=(7, 43, 47), bike=62, gardener=51, neighbour=59, reach=12,
         trunk=[(54, 61, 8), (56, 58, 6), (57, 48, 4.5), (57, 34, 4.5), (56, 20, 4), (55, 12, 4)],
         crown=[(61, 11, 13, 12, 1.4), (59, 24, 8, 6, 1.2)],
         fans=[(51, 0, 'b', 2.2, False), (58, 1, 'a', 2.4, True), (48, 7, 'b', 3.4, False), (56, 9, 'a', 3.0, False), (49, 14, 'a', 4.2, False), (58, 17, 'b', 3.8, True), (50, 22, 'b', 4.6, False), (58, 25, 'a', 4.4, False)],
@@ -500,21 +479,21 @@ def scene(art, p=0):
     lamp(T, p, 'far', *P['far'], big=False)
     chestnut(T, P, breeze(p, art))
     lamp(T, p, 'near', *P['near'])
-    bicycle(T, 47, P['bike'])
+    bicycle(T, 46, P['bike'])
     T.sprite(NEIGHBOUR['up' if 12 <= p <= 23 else 'level'], 23, P['neighbour'], NEIGHBOUR_INK)
     pose = 'lift' if p in (4, 14) else 'hold' if 5 <= p <= 13 else 'pour'
-    T.sprite(GARDENER[pose], -1, P['gardener'], GARDENER_INK)
+    gardener(T, 1, P['gardener'], pose, short=not art)
     uncross(T)
     x, y = P['near'][:2]
     lift = pool(p, 'near', x + 0.5, y + 3, P['reach'], P['foot']) + pool(p, 'far', P['far'][0] + 0.5, P['far'][1] + 1, 7, P['foot'], 2.4)
     if not art:
         lift = lift * np.clip((YY - 28) / 4, 0, 1)                                           # on the face nothing above row 28 changes
     lift = np.where(T.name == T.index('pe_town_leaf'), 0.6 * lift, lift)
-    still = [T.index(n) for n in T.names if n in ('pe_town_glass', 'pe_dusk', 'pe_mussel')]
+    still = [T.index(n) for n in T.names if n in ('pe_town_glass', 'pe_dusk', 'pe_mussel', 'pe_bay')]
     T.step = np.where(np.isin(T.name, still), T.step, np.minimum(T.step + lift, np.maximum(T.step, 8.6)))
     if pose == 'pour' and p not in (3, 15):                                                  # the water
-        for a, r, s in ((11, 2, 7.6), (12, 3, 9.4), (12, 4, 8.0)):
-            T.dot(a, P['gardener'] - 11 + r, 'pe_blue', s)
+        for a, r, s in ((12, -1, 8.6), (12, 0, 9.4), (13, 1, 8.6)):
+            T.dot(a, P['gardener'] + r, 'pe_blue', s)
     moth(T, p, x + 0.5, y + 3)
     return T
 
