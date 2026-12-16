@@ -1,7 +1,7 @@
 """erie-canal-lock: a small cruiser waits in an old stone lock on the Erie Canal while the gates open.
 
 The picture. Late on a June afternoon, from just behind and above the lock, looking along it. Two walls of big limestone blocks run toward a pair of heavy wooden gates: the right one in warm sun, the
-left one in violet shade, both mossy at the waterline. The gates stand ajar and through the gap the canal runs on, gold and green, under trees to a small hump of hills. A blue cruiser with a cream
+left one in violet shade, both mossy at the waterline. The gates stand ajar and through the gap the canal runs on, carrying the sky's blue and rose, and slips behind the trees below a small hump of hills. A blue cruiser with a cream
 cabin lies in the chamber, one person at the tiller and one holding the rope. On the towpath a cyclist has stopped, with a small dog; a white lock-keeper's hut stands across the water.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: the gates ajar. They swing wide, the boat noses forward 3 px, the cyclist waves and the dog looks up at him; the boat
@@ -75,6 +75,8 @@ pk.register_ramps({
     'ny_barn': pk.make_ramp(['#361242', '#70203E', '#AC2E3A', '#D8503C', '#F4905C', '#FFD8A4']),
     # canal water: deep bottle green (0-2), green (3-5), olive gold (6-7), sunlit gold (8-10)
     'ny_erie_water': pk.make_ramp(['#0C2C48', '#14505C', '#2C7C64', '#84A85C', '#ECCC74', '#FFF2B8']),
+    # the canal beyond the gates, the sky lying in it: bottle green (0), blue (2), pale blue-lilac (4-6), rose (8), apricot (10)
+    'ny_erie_sky': pk.make_ramp(['#22706C', '#4C8CAC', '#90B0E0', '#BCB8E4', '#F0BCC6', '#FFD2A6']),
     # limestone in shade: blue-violet (0-3), lilac stone (4-7), pale lilac (8-10)
     'ny_erie_shade': pk.make_ramp(['#1E2454', '#343C78', '#545C98', '#7C80B4', '#A8A4CC', '#D8CCE0']),
 })
@@ -251,10 +253,10 @@ EYE, TOP = 5.2, 3.0                   # the eye and the top of the walls above t
 LEFT, RIGHT = -2.7, 2.8             # the two walls
 LENS = 100.0
 PLAN = {
-    True: dict(vx=24.0, hy=19, bend=8, tip=0.45, gate=4.5, sky=[(0, 1.25), (6, 2.5), (10, 4.5), (14, 6.75), (18, 8.75)],
+    True: dict(vx=24.0, hy=19, tip=0.45, gate=4.5, sky=[(0, 1.25), (6, 2.5), (10, 4.5), (14, 6.75), (18, 8.75)],
                boat=(0.2, 7.8), cyclist=(51, 36), dog=(42, 34), hut=(1, 27), size='big',
                hills=[(0, 17), (14, 17), (21, 14.6), (27, 13), (33, 14.4), (40, 17), (64, 17)]),
-    False: dict(vx=26.0, hy=29, bend=6, tip=0.4, gate=3.8, sky=[(0, 0.75), (8, 1.25), (15, 2.25), (20, 3.75), (24, 5.75), (29, 8.25)],
+    False: dict(vx=26.0, hy=29, tip=0.4, gate=3.8, sky=[(0, 0.75), (8, 1.25), (15, 2.25), (20, 3.75), (24, 5.75), (29, 8.25)],
                 boat=(0.2, 6.4), cyclist=(52, 44), dog=(43, 42), hut=(0, 36), size='small',
                 hills=[(0, 28), (16, 28), (23, 26.6), (28, 25.4), (34, 26.6), (41, 28), (64, 28)]),
 }
@@ -281,25 +283,18 @@ def land(T, art):
               whole(np.clip(step + 1.7 * (x * SUN[0] - 0.75 * y) + 1.8 * (vn(XX, YY, 2.0, 30 + i) - 0.5), 1, 8.5)))
     a = P['vx'] + g * LEFT, P['vx'] + g * RIGHT
     T.put(YY > hy + 1, 'ny_grass', whole(np.clip(5.2 + 1.2 * (vn(XX, YY * 2.2, 5.0, 4) - 0.5) + 0.05 * (YY - hy), 3, 8)))
-    # the canal beyond the gates
+    # the canal beyond the gates: flat water that carries the sky, sweeping level behind the trees on the left
     foot = hy + g * (EYE - TOP)
-    u = np.clip((YY - hy - 1) / (foot - hy - 1), 0, 1)
-    mid = vx + (a[0] + a[1] - 2 * vx) / 2 * u - P['bend'] * (1 - u) ** 1.6 + 0.35 * P['bend'] * np.sin(math.pi * u)        # it winds away behind the trees on the left
-    half = 2.5 + ((a[1] - a[0]) / 2 - 1.5) * u ** 1.5
-    l, r = mid - half, mid + half
-    on = (YY > hy) & (YY <= hy + g * EYE + 2) & (XX >= np.round(l)) & (XX <= np.round(r))
-    m = (XX - l) / np.maximum(1, r - l)
-    far = np.clip((YY - hy - 1) / (foot - hy), 0, 1.6)
-    # the trees lie in it, ragged and dark along the banks, the low sky between them: gold at the bend, olive and then green toward the gates
-    shade = np.minimum(m * 1.15, 1 - m) < 0.17 + 0.10 * far + 0.16 * (vn(XX, YY, 2.2, 12) - 0.5)
-    s = np.where(shade, 3.2 - 0.4 * far, np.where(YY <= hy + 2, 8.6, np.maximum(4.2, 6.6 - 2.0 * far)))
-    T.put(on, 'ny_erie_water', whole(s, 2))
-    for dx, dy, long in P['glints']:
-        for i in range(long):
-            x = int(round(mid[hy + dy, 0])) + dx + i
-            T.dot(x, hy + dy, 'ny_erie_water', 8.4)
-    T.put(on & (YY > hy + 1) & (YY <= foot) & (XX <= np.round(l)), 'ny_forest', 4.4)
-    T.put(on & (YY > hy + 1) & (YY <= foot) & (XX >= np.round(r)), 'ny_leaf', 3.6)
+    l, r = (np.round(curve(P[k], YY)) for k in ('left', 'right'))
+    l, r = np.where(YY > foot, a[0], l), np.where(YY > foot, a[1], r)
+    woods = (T.name == T.index('ny_leaf')) & (YY <= hy + 2) & (XX < P['woods'])
+    on = (YY > hy) & (YY <= hy + g * EYE + 2) & (XX >= l) & (XX <= r) & ~woods
+    T.put(on, 'ny_erie_sky', whole(np.interp(YY - hy, *zip(*P['mirror'])), 2))
+    for dy, x0, x1, up in P['streaks']:                                # long level streaks, each running out from a bank
+        T.put(on & (YY == hy + dy) & (XX >= x0) & (XX <= x1), 'ny_erie_sky', np.interp(dy, *zip(*P['mirror'])) + up)
+    # the trees of the left bank lie in it, their tops ragged
+    deep = P['dark'] * np.clip((YY - hy) / 4, P['near'], 1) + 5.0 * (_hash(0 * YY, YY, 4) - 0.6)
+    T.put(on & (XX < l + deep) & (YY <= foot + 3), 'ny_forest', whole(3.4 + 0.8 * (vn(XX, YY * 2, 3.0, 8) > 0.5), 2))
 
 
 def leaning(T, art):
@@ -383,7 +378,7 @@ def water(T, art, p):
     on = (s >= P['gate'] * 0.93) & (X >= LEFT) & (X <= RIGHT)
     m = (X - LEFT) / (RIGHT - LEFT)
     t = 3.0 + 1.6 * m - 2.0 * (m < 0.13) + np.where(YY % 2 == 0, 0.5, 0) * (vn(XX / 6, YY, 1.0, 7) > 0.45)
-    t = t + 3.0 * np.exp(-((m - 0.46) / 0.16) ** 2) * np.clip((s.max() * 0.9 - s) / (s.max() * 0.9 - P['gate']), 0, 1)
+    t = t + 1.0 * np.exp(-((m - 0.46) / 0.16) ** 2) * np.clip((s.max() * 0.9 - s) / (s.max() * 0.9 - P['gate']), 0, 1)
     for cx, cz, r, turn in P['swirls']:
         dx, dz = X - cx, (Z - cz) * 0.55
         d = np.hypot(dx, dz)
@@ -615,9 +610,13 @@ for a in PLAN:
         [(63, 14, 6, 6, 2.6), (57, 12, 6, 5, 3.4), (53, 16, 4, 3, 4.4), (61, 20, 4, 2.6, 3.4)]
     PLAN[a]['leaks'] = [(4, 1.3, 0), (45, 0.85, 3)] if a else [(7, 1.3, 0), (45, 0.85, 3)]
     PLAN[a]['post'] = (6, 31) if a else (9, 42)
-    PLAN[a]['glints'] = [(0, 4, 4), (-4, 6, 3), (2, 7, 5), (-2, 9, 4), (1, 12, 3), (-3, 14, 4)] if a else [(0, 3, 3), (-2, 5, 4), (1, 8, 3), (-2, 10, 3)]
     PLAN[a]['swirls'] = [(-1.75, 15.6, 0.8, 1), (2.0, 13.6, 0.75, -1)]
 PLAN[True]['trees'] = [(-7, 4, 5, 4.4), (5, 3.4, 4, 4.4), (-8, 5, 5, 4.2), (8.5, 6, 6, 4.6), (-13, 8, 8, 4.0), (14, 9, 8, 4.4), (-20, 12, 11, 3.6), (21, 7, 9, 4.2), (29, 10, 11, 3.4), (37, 7.5, 11, 3.6)]
+# the canal's two banks as (row, column), the bend's far end first; what its water mirrors by rows below the horizon; streaks (row, from, to, steps added)
+PLAN[True].update(left=[(20, 12), (22, 13), (25, 13), (29, 11.9)], right=[(20, 25), (21, 30), (22, 34), (24, 39), (26, 42), (29, 44)], woods=19, dark=4.5, near=0.3,
+                  mirror=[(1, 9.5), (2, 8.0), (3, 6.5), (5, 5.0), (8, 4.5), (11, 4.0), (14, 1.5), (17, 0.5), (24, 0)], streaks=[(4, 25, 50, 1.5), (6, 12, 27, 1.0), (10, 24, 29, 1.0)])
+PLAN[False].update(left=[(30, 9), (37, 9)], right=[(30, 28), (31, 35), (32, 39), (34, 42), (36, 43.5), (38, 44)], woods=20, dark=8, near=0.8,
+                   mirror=[(1, 9.5), (2, 7.5), (3, 6.0), (5, 5.0), (8, 4.5), (9, 4.0), (11, 1.5), (14, 0.5), (20, 0)], streaks=[(3, 27, 50, 1.5), (6, 12, 28, 1.0)])
 # on the face they stay low under the date
 PLAN[False]['trees'] = [(-5, 3, 4, 4.4), (4.5, 3, 4, 4.4), (-8.5, 4.4, 5, 4.2), (8, 4.5, 6, 4.6), (-13, 6.5, 6, 4.0), (12, 3.4, 5, 3.8), (17, 4.6, 7, 4.4), (-18, 9, 8, 3.6), (22.5, 3.6, 6, 3.6), (28, 6.4, 8, 4.2), (36, 8, 9, 3.4)]
 
