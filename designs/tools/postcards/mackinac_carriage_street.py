@@ -13,9 +13,8 @@ bench leaves, the first nose has not yet come in, so nothing is seen twice. What
 
 The face. The same fronts, lower and simpler, with their roofs under the date; only the outer blue one is taller. Nothing at x 10-54 above row 28 changes.
 
-Helpers worth copying: horse (HORSE, FORE, HIND: a walk of four poses at 4 px a pose, hooves planted), carriage (CARRIAGE, WHEEL: three spokes, never a cross), cyclist (BIKE, RIDER, LEGS, DOG), window, geraniums, basket, awning,
+Helpers worth copying: horse (HORSE, FORE, HIND: a walk of four poses at 4 px a pose, hooves planted), carriage (CARRIAGE, WHEEL: four slanted spokes, the same in every pose, never an upright cross or a star), cyclist (BIKE, RIDER, LEGS, DOG), window, geraniums, basket, awning,
 shop, gable, balcony."""
-import math
 import os
 import sys
 
@@ -235,9 +234,7 @@ CARRIAGE = ['.CCCCCCCCCCCCCCCC..',
             'RRRPPPPRPPPPRPPPPR.',
             'RRRRRRRRRRRRRRRRRR.',
             '.kkkkkkkkkkkkkkkk..']
-WHEEL = [['..www..', '.w.s.w.', 'w..s..w', 'w..o..w', 'w.s.s.w', '.w...w.', '..www..'],
-         ['..www..', '.ws..w.', 'w.s...w', 'w..oscw', 'w..s..w', '.w.s.w.', '..www..'],
-         ['..www..', '.w..sw.', 'w...s.w', 'wcso..w', 'w..s..w', '.w..sw.', '..www..']]
+WHEEL = ['..www..', '.w...w.', 'w.s.s.w', 'w..o..w', 'w.s.s.w', '.w...w.', '..www..']
 # the driver and two passengers, all facing left: g cap or hat, h hair, s skin, z skin in shade, a shirt, A its shade, l legs, x rucksack
 DRIVER = ['..ggg..', '.gggg..', '..ssh..', '..szh..', '...aaA.', '.ssaaA.', '.llaaA.', '.llll..']
 RIDER_HAT = ['..gg..', '.gggg.', '..sh..', '..sh..', '.aaA..', '.aaAx.', '.aaAx.']
@@ -280,7 +277,7 @@ def carriage(T, x, foot, p):
         T.sprite(who, x0 + at - 1, top + 9 + (who is DRIVER), ink)
     T.sprite(CARRIAGE, x0, top + len(CARRIAGE) - 1, dict(C=('mi_mackinac_butter', 8.6), y=('mi_mackinac_butter', 6.6), p=('mi_mackinac_white', 5.4), R=('mi_red', 4.6), P=('mi_butter', 3.8), k=('mi_red', 1.8), t=('mi_red', 3.6)))
     for at in (1, 10):
-        T.sprite(WHEEL[p % 3], x0 + at, foot, dict(w=('mi_red', 3.6), s=('mi_red', 5.6), c=('mi_red', 5.6), o=('mi_red', 3.6)))
+        T.sprite(WHEEL, x0 + at, foot, dict(w=('mi_red', 3.6), s=('mi_red', 5.0), o=('mi_red', 3.0)))
 
 
 # ---- the cyclist with the dog, drawn by hand, riding to the right
