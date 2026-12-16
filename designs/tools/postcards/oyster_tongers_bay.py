@@ -370,10 +370,10 @@ def pole_at(top, pin, y):
     return math.floor(top[0] + (pin[0] - top[0]) * (y - top[1]) / max(1, pin[1] - top[1]))
 
 
-# the rake by state: K iron, t its teeth; open and shut empty, and full
+# the rake by state: K iron, t its lit inner edge; two curved claws, open and half shut (level teeth spelled a letter), and full
 RAKE = {
-    'open': ['...KK...', 'KKK..KKK', 'K......K', 'KKt..tKK', 'K......K', 'KKt..tKK'],
-    'shut': ['...KK...', '.KK..KK.', '.K....K.', '.KK..KK.', '.K....K.', '.KK..KK.'],
+    'open': ['...KK...', '..KKKK..', '.KKt.KK.', 'KKt...KK', 'Kt....tK', '.Kt..tK.'],
+    'shut': ['...KK...', '..KKKK..', '.KKt.KK.', '.Kt...K.', '.KK.tKK.', '..K..K..'],
     'full': ['...KK...', '..KoKp..', '.KpoOoK.', '.KoOpoOK', '..KKKK..'],
 }
 
@@ -393,7 +393,7 @@ def tongs(T, p, x0, r):
         y = by - 4 + j
         if y <= low:
             for i, ch in enumerate(row):
-                ink = dict(K=('pe_mussel', 1.0), t=('pe_mussel', 1.0), **SHELL).get(ch)
+                ink = dict(K=('pe_mussel', 1.0), t=('pe_mussel', 4.6), **SHELL).get(ch)
                 if ink:
                     T.dot(math.floor(bx) - 3 + i, y, *ink)
 
