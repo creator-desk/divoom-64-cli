@@ -2,9 +2,9 @@
 
 The picture. Four stout working boats of no real model lie side by side, their high round bows toward us and a little to the left: white, turquoise, red and yellow, each a little nearer than the last. Each has a
 white wheelhouse with one wide dark window, a lamp on its front edge, a leaning pole and a steel frame aft like an upside-down U. Behind them a dark timber wharf and a low hill with a few lit windows, under the last
-rose and lilac of the evening. The lamps, three gold and one green, lay long broken columns of light on violet-blue water, and a harbour seal's head looks up between two of them.
+rose and lilac of the evening. The lamps, three gold and one green, lay long broken columns of light on violet-blue water, and a harbour seal's round silver head looks up between two of them.
 
-The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The seal looks one way, then the other, and slips under; one ring spreads and bends the lights it crosses. The lamp and the window of
+The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The seal looks at us, one way, then the other, and slips under, her eyes last; one ring spreads and bends the lights it crosses. The lamp and the window of
 the white boat come on, a gull settles on her roof, rests and flies off, and the lamp goes out. The boats sink by a row and rise again, one after another, and the seal comes up where she was.
 
 The face. The same boats smaller and lower, the hill highest at the left, so that the clock and the date lie on plain dusk sky; the two poles that stand higher are in the side columns. Nothing at x 10-54 above
@@ -38,8 +38,6 @@ pk.register_ramps({
     'ns_night': pk.make_ramp(['#0C1238', '#1A2264', '#303A90', '#5860B4', '#9484CC', '#E8A8C4']),
     # sea at dusk and by night: ink (0-2), blue violet (3-4), violet (5-6), lilac shine (7-8), apricot shine (9-10)
     'ns_sea_dusk': pk.make_ramp(['#0C1840', '#1C2E6C', '#364E98', '#6C74B8', '#B898C8', '#FFC8A8']),
-    # weathered shingle: violet (0-2), silver violet (3-5), silver (6-7), sunlit (8-10)
-    'ns_shingle': pk.make_ramp(['#2C2858', '#544C80', '#8678A8', '#B4A4C0', '#E4CCCC', '#FFF2DA']),
     # red paint: wine (0-2), barn red (3-4), clear red (5-6), coral (7-8), sunlit edge (9-10)
     'ns_red': pk.make_ramp(['#440E3E', '#8E1A40', '#D62A3A', '#F85844', '#FFA078', '#FFE2C0']),
     # ochre paint: plum brown (0-1), ochre (2-4), gold ochre (5-6), yellow (7-8), pale (9-10)
@@ -64,6 +62,8 @@ pk.register_ramps({
     'ns_digby_gleam': pk.make_ramp(['#28306C', '#6C4080', '#C8646C', '#F89C4C', '#FFD070', '#FFF4C0']),
     # a steel frame at dusk: navy (0-2), slate blue (3-5), pale steel (6-8), lamplit (9-10)
     'ns_digby_steel': pk.make_ramp(['#20265C', '#3C4684', '#6A76B4', '#9CA8D4', '#D4D4E8', '#FFF0DC']),
+    # a seal's silver coat at dusk: navy (0-1), slate (2-3), blue grey (4-5), silver (6-7), pale muzzle (8-10)
+    'ns_digby_seal': pk.make_ramp(['#141A40', '#36447A', '#6478A4', '#94A6C4', '#CCD2E0', '#FFF6E4']),
 })
 FINE = ('ns_night',)                     # laid in quarter steps; the others in half steps
 
@@ -212,7 +212,7 @@ PLAN = {
                dict(x=9, stem=45, w=23, h=15, hull='ns_digby_teal', tall=0.66, pane=3, mast=13, lean=3),
                dict(x=25, stem=48, w=23, h=16, hull='ns_red', mast=11, lean=-3),
                dict(x=42, stem=51, w=24, h=16, hull='ns_ochre', tall=0.5, mast=14, lean=3)],
-        seal=(22, 59)),
+        seal=(21, 60)),
     False: dict(
         sky=[(0, 1.25), (12, 2.5), (20, 4.0), (24, 4.75), (25, 6.0), (27, 8.5), (29, 10)],
         hill=[(-1, 24), (10, 25), (20, 26.4), (34, 28), (46, 29.4), (56, 30), (64, 29.4)], wharf=(33, 46),
@@ -223,7 +223,7 @@ PLAN = {
                dict(x=9, stem=49, w=20, h=12, hull='ns_digby_teal', tall=0.66, pane=3, mast=0, lean=3),
                dict(x=25, stem=51, w=20, h=12, hull='ns_red', mast=0, lean=-3),
                dict(x=41, stem=53, w=23, h=13, hull='ns_ochre', tall=0.5, mast=18, lean=3)],
-        seal=(22, 61)),
+        seal=(21, 61)),
 }
 PAINT = {'ns_digby_white': (3.0, 6.0), 'ns_digby_teal': (2.6, 5.2), 'ns_red': (2.4, 4.8), 'ns_ochre': (2.4, 5.6)}
 LAMPS = ['ns_lamp', 'ns_digby_green', 'ns_lamp', 'ns_lamp']
@@ -299,6 +299,8 @@ def slip(p, seed=0, reach=1.0):
 def lights(T, P, lamps, p, glows):
     """What the boats and their lamps lay on the water."""
     sl = slip(p)
+    x0, y0 = P['seal']
+    calm = np.hypot((XX - x0 - 3.5) / (4.5 + CLEAR), (YY - y0 + 3) / (3.5 + CLEAR)) < 1        # no light reaches the plain water round the seal
     for b, (lx, _), ramp, glow in zip(P['boats'], lamps, GLEAM, glows):
         stem = b['x'] + round(0.40 * b['w'])
         far, near = PAINT[b['hull']]
@@ -307,28 +309,36 @@ def lights(T, P, lamps, p, glows):
             for a, n in marks:
                 for q in range(stem + a, stem + a + n):
                     c = q + (sl[y] if j > 1 else 0) if y < N else -1
-                    if 0 <= c < N and T.names[T.name[y, c]] == 'ns_sea_dusk':
+                    if 0 <= c < N and not calm[y, c] and T.names[T.name[y, c]] == 'ns_sea_dusk':
                         T.dot(c, y, b['hull'], (far if q < stem else near) - 1.4 - 0.22 * j)
         for j, marks in enumerate(COLUMN):
             y = b['stem'] + 1 + j
             if y >= N or glow <= 0:
                 continue
             for a, n, st in marks:
-                for q in range(lx + a, lx + a + n):
-                    if st > 4 or not (abs(y - P['seal'][1] + 2) < 5 and abs(q + sl[y] - P['seal'][0] - 3) < 7):       # no dim scraps round the seal
-                        T.dot(q + sl[y], y, ramp, 2 + (st - 2) * glow)
+                c, away = lx + a + sl[y], -1 if lx < x0 else 1
+                if st <= 4 and calm[y, max(0, c):c + n].any():
+                    continue
+                while calm[y, max(0, c):c + n].any():               # a bright piece makes way for her, whole
+                    c += away
+                for q in range(c, c + n):
+                    T.dot(q, y, ramp, 2 + (st - 2) * glow)
 
 
-# a harbour seal's head, 6 px, looking to the left, k slate crown, g its lit edge, m pale muzzle, n nose, e eye, w a whisker spot
-SEAL = ['..ggg..', '.gkkkg.', '.kekkkk', 'nmmkkkk', 'mmwkkkk', '.kkkkkk']
-SEAL_INKS = dict(g=('ns_roof', 6.4), k=('ns_roof', 1.8), e=('ns_roof', 0.0), m=('ns_shingle', 7.0), w=('ns_shingle', 5.4), n=('ns_roof', 0.0))
-SHEEN = {-6: (0, 6), -5: (-2, 10), -4: (-1, 9), -3: (-2, 9), -2: (-2, 11), -1: (-2, 10), 0: (-2, 11), 1: (1, 6)}        # the calm patch of sky in the water round her, which fades when she has gone: {row: (first column, length)}
-RIPPLE = [[(-2, 2), (7, 2)], [(-4, 3), (8, 3)], [(-6, 3), (10, 3)]]        # the V she makes, pieces of (columns from her, length)
-# the story, in poses of the loop: how many rows of her are under water; where she looks; the ring she leaves; the white boat's lamp; the gull; which boat dips when
-UNDER = {8: 2, 9: 4, 27: 4, 28: 2}
+# a harbour seal's head, 8 px wide, round and silver grey, looking at us, to the left and to the right: the outline and the freckles stay, the eyes and the muzzle move.
+# s coat, g its lilac rim from the lamps, f freckle, d shade, e eye, n nose, m pale muzzle
+SEAL = {'us': ['..gggg..', '.ssfsss.', 'sfssssfs', 'sesssses', 'ssmnnmss', 'smmmmmms', '.dmmmmd.'],
+        'left': ['..gggg..', '.ssfsss.', 'sfssssfs', 'sesssess', 'smnnmsss', 'mmmmmmss', '.mmmmsd.'],
+        'right': ['..gggg..', '.ssfsss.', 'sfssssfs', 'ssessses', 'sssmnnms', 'ssmmmmmm', '.dsmmmm.']}
+SEAL_INKS = dict(g=('ns_sea_dusk', 7.6), s=('ns_digby_seal', 5.0), d=('ns_digby_seal', 3.2), f=('ns_digby_seal', 3.4), e=('ns_digby_seal', 0.0), n=('ns_digby_seal', 0.0), m=('ns_digby_seal', 8.0))
+# the water closing round her neck, a little wider than the head: {rows below her chin: pieces of (columns from her, length, step)}; dark only under the chin
+NECK = {0: [(-2, 2, 6.5), (8, 2, 6.5)], 1: [(1, 6, 1.8), (-1, 2, 6.5), (7, 2, 6.5)], 2: [(0, 7, 5.0)]}
+CLEAR = 3                                                   # columns of plain water kept free on both sides of her
+# the story, in poses of the loop: how many rows of her are under water (her eyes go last); where she looks; the ring she leaves; the white boat's lamp; the gull; which boat dips when
+UNDER = {8: 2, 9: 3, 27: 3, 28: 1}
 GONE = range(10, 27)
-RIGHT = range(4, 10)
-RING = (9, 19)
+LOOK = {2: 'left', 3: 'left', 4: 'left', 5: 'right', 6: 'right', 7: 'right'}
+RING = (10, 20)
 LIT = {11: 0.35, 12: 0.7, 24: 0.7, 25: 0.35, **{q: 1.0 for q in range(13, 24)}}
 DIPS = [range(6, 9), range(2, 5), range(12, 15), range(19, 22)]
 # a gull: k dark tip, g wing grey, w white, y bill; then (drawing, columns and rows from its perch) by pose
@@ -347,20 +357,17 @@ def ring(p, x, y):
     reach = b * np.sqrt(np.clip(1 - ((XX - x) / a) ** 2, 0, 1))
     crest = (np.abs(XX - x) < 0.9 * a) & ((YY == np.round(y + reach)) | (YY == np.round(y - reach)))
     near = np.abs(np.hypot((XX - x) / a, (YY - y) / b) - 1) < 1.2 / b
-    return crest * (1 - ease((t - 5) / 5)), np.where(near, np.where((YY.astype(int) % 2) == 0, 2, -1), 0) * (t < 8)
+    return crest * (1 - ease((t - 5) / 5)), np.where(near, np.where((YY.astype(int) % 2) == 0, 1, -1), 0) * (t < 8)
 
 
 def seal(T, x, y, p):
-    under = UNDER.get(p, 0)
-    flip = p in RIGHT
-    rows = SEAL[:len(SEAL) - under]
-    T.sprite(rows, x, y, SEAL_INKS, flip=flip)
-    for j, marks in enumerate(RIPPLE[:3 - under // 2]):
-        for a, n in marks:
+    """The seal's head, her chin on row y; she sinks straight down."""
+    rows = SEAL[LOOK.get(p, 'us')]
+    for j, marks in NECK.items():
+        for a, n, step in marks:
             for q in range(x + a, x + a + n):
-                T.dot(q, y + j, 'ns_sea_dusk', 7.0 - 0.9 * j)
-    for q in range(x + 1, x + 7):
-        T.dot(q, y + 1, 'ns_sea_dusk', 1.0)
+                T.dot(q, y + j, 'ns_sea_dusk', step)
+    T.sprite(rows[:len(rows) - UNDER.get(p, 0)], x, y, SEAL_INKS)
 
 
 def water(T, P):
@@ -400,19 +407,18 @@ def frame_at(p, art):
         _STILL[art] = background(P)
     W = Tones()                                             # the water with its lights, then the ring bends it
     over(W, _STILL[art])
-    for j, (a, n) in SHEEN.items():
-        for q in range(a, a + n):
-            W.dot(P['seal'][0] + q, P['seal'][1] + j, 'ns_sea_dusk', 5.5 if p < 9 or p > 28 else 5.0 if p in (9, 10, 11, 26, 27, 28) else 4.0)
     glows = [LIT.get(p, 0.0), 1.0, 1.0, 1.0]
     fleet = Tones()
     lamps = [boat(fleet, lamp=LAMPS[i], glow=glows[i], dip=int(p in DIPS[i]), **dict(b, pane=3 if i == 0 and glows[0] > 0.6 else b.get('pane', 0))) for i, b in enumerate(P['boats'])]
     lights(W, P, lamps, p, glows)
     x, y = P['seal']
-    crest, bend = ring(p, x + 3, y - 1)
+    crest, bend = ring(p, x + 3.5, y)
     wet = YY > P['boats'][1]['stem'] + 2
     col = np.clip(XX.astype(int) + np.where(wet, bend, 0), 0, N - 1)
     W.step, W.name = np.take_along_axis(W.step, col, 1), np.take_along_axis(W.name, col, 1)
     W.step = np.where(wet & (crest > 0.1), np.minimum(9, W.step + 2.6 * crest), W.step)
+    if RING[0] <= p < RING[1]:
+        uncross(W)                                          # bent lights may leave a small plus
     if p not in GONE:
         seal(W, x, y, p)
     T = W
