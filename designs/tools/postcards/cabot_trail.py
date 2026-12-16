@@ -247,6 +247,8 @@ pk.register_ramps({
     'ns_cabot_mid': pk.make_ramp(['#38509A', '#3C6C9A', '#489288', '#7CB87C', '#BCD890', '#F2F0B8']),
     # the third one
     'ns_cabot_far': pk.make_ramp(['#6C8CCC', '#7098CC', '#80B0CA', '#A2CAC6', '#C8DED0', '#EEF2DC']),
+    # the whales: deep blue-violet (0-3), wet light (5-7)
+    'ns_cabot_whale': pk.make_ramp(['#181A50', '#242A68', '#30447E', '#5A6CB0', '#98AEDC', '#DCE8F8']),
     # the moose: black-brown (0-2), brown (3-5), tan of the velvet and the legs (6-8), sunlit edge (9-10)
     'ns_cabot_moose': pk.make_ramp(['#1E1230', '#3E2230', '#6C4034', '#A06E4C', '#DCAE7C', '#FFE6BC']),
 })
@@ -357,15 +359,20 @@ CAR = [(5.2, ['.wwww..', '.gwggl.', 'rrrrrrl', 'dkkdkkd'], ['.www.', '.ggg.', 'r
        (3.1, ['.ww..', 'rrrrl', '.kdk.'], ['ww.', 'rrl', 'k.k']),
        (2.5, ['.dd.', 'rrrl'], ['dd', 'rr']),
        (0, ['dd.', 'rrl'], ['d.', 'rr'])]
-# a pilot whale swimming to the left: a low rounded back and a hooked fin leaning back; m the edge that melts into the water, s a light along the back. Its drawing rising or sinking, then at the surface
-WHALE = {'big': (['....kk.', '.mkkkmm.'], ['....kk...', '...kk....', '.sskkkk..', 'mkkkkkkkm']),
-         'mid': (['...kk.', '.mkkm.'], ['...kk...', '..kk....', 'sskkkkkm']),
-         'small': (['..kk', '.mm.'], ['...k..', 'sskkkm'])}
-WHALE_INKS = dict(k=('ns_roof', 1.0), m=('ns_sea', 1.0), s=('ns_roof', 4.2))
-# the pod of each version, unevenly spaced: drawing, its column and row when it rises, the pose in which it rises
-POD = {True: [('big', 48, 40, 26), ('mid', 57, 35, 22), ('small', 50, 31, 29), ('mid', 59, 43, 19), ('small', 60, 28, 5)],
-       False: [('big', 47, 43, 26), ('mid', 57, 40, 22), ('small', 50, 37, 29), ('small', 60, 36, 5)]}
-UP = 18                               # poses a whale stays at the surface
+# a pilot whale seen from high up, swimming left and away from us, so that its body lies on a slant, the tail lowest: k the wet back, h the light along its top, m where it slides under, o the paler water round it
+WHALE = {'nose': ['.oo..', 'ohko.', 'omkmo', '..oo.'],
+         'fore': ['.hhk.....', 'hkkkk..kk', 'okkkmmkkm', '.ooo.ooo.'],
+         'back': ['....kk...', '.hhkk....', 'hkkkkkm..', 'ommmkkkkm', '..ooo.oo.'],
+         'sink': ['...kk...', '.ohkkm..', '..omkkkm', '...oooo.'],
+         'tail': ['kk..k.', '.kkkk.', '..kk..', '.omkoo', '..ooo.'],
+         'last': ['......', 'kk.kk.', '.mkmoo', '.oooo.'],
+         'slick': ['.ooo..', 'o...oo', '.ooo..']}
+WHALE_INKS = dict(k=('ns_cabot_whale', 2.0), h=('ns_cabot_whale', 6.0), m=('ns_cabot_whale', 4.0))
+# what a whale shows at each pose after it begins to rise: the round forehead first, then the back rolling over, then the flukes
+MOMENTS = ['nose'] + ['fore'] * 4 + ['back'] * 11 + ['sink'] * 2 + ['tail'] * 3 + ['last', 'slick']
+# the pod of each version, close together on one slanting path: the column and lowest row of each whale where it rises, and the pose in which it rises. One at least is always up
+POD = {True: [(55, 43, 30), (51, 38, 25), (56, 31, 20), (49, 31, 14)],
+       False: [(50, 44, 28), (58, 39, 22), (51, 38, 14)]}
 
 
 # the road by hand: (column, row, width) in the art version's rows, from the near left edge round two bends to the second headland's nose; then its thread on the third
@@ -479,23 +486,23 @@ def still(art):
     return A
 
 
-def whale(T, name, x, row, age):
-    """A whale `age` poses after it began to rise: it goes left, a pixel every third pose, breathes out once, and sinks."""
-    low, full = WHALE[name]
-    x -= age // 3
-    rows = low if age < 1 or age >= UP - 2 else full
-    T.sprite(rows, x, row, WHALE_INKS)
-    if 1 <= age <= 8:                                     # the breath: a small leaning fan ahead of the fin, widening from one pixel, silver and never white, or whale and breath make a sailing boat
-        step = [7.0, 8.0, 8.6, 8.6, 8.2, 7.6, 6.8, 6.0][age - 1]
-        head = row - (2 if name != 'small' else 1)
-        tuft = [(0, 0), (0, -1), (-1, -1), (-1, -2), (0, -2), (-2, -2)][:[1, 3, 6, 6, 6, 6, 6, 6][age - 1]]
-        for i, (q, r) in enumerate(tuft if name != 'small' else tuft[:3]):
-            if age < 6 or i > 0:
-                T.dot(x + q, head + r, 'ns_sea', step - (1.2 if i in (3, 5) else 0))
-    if 1 <= age < UP - 1:                                 # a broken light where the back parts the water
-        for q in range(1, len(full[-1])):
-            if q != 3:
-                T.dot(x + q, row + 1, 'ns_sea', 6.2)
+def whale(T, x, row, age):
+    """A whale `age` poses after it began to rise: it goes left and away along its slanting path, a pixel every third pose, breathes out once, rolls and goes under, flukes last."""
+    if age >= len(MOMENTS):
+        return
+    x, row, rows = x - age // 3, row - age // 9, WHALE[MOMENTS[age]]
+    foot = row + (1 if MOMENTS[age] in ('tail', 'last') else 0)
+    T.sprite(rows, x, foot, WHALE_INKS)
+    sea_ = T.name == T.index('ns_sea')
+    for j, line in enumerate(rows):
+        for i, ch in enumerate(line):
+            q, r = x + i, foot - len(rows) + 1 + j
+            if ch == 'o' and 0 <= q < N and 0 <= r < N and sea_[r, q]:
+                T.dot(q, r, 'ns_sea', T.step[r, q] + 1.4)
+    if 2 <= age <= 7:                                     # the breath: a low soft tuft over the forehead, silver and never white
+        step = [7.0, 7.6, 7.6, 7.2, 6.6, 6.0][age - 2]
+        for q, up in ([(2, 0)], [(2, 0), (1, 1), (2, 1)], [(2, 0), (1, 1), (2, 1), (3, 1)], [(1, 1), (2, 1), (3, 1), (2, 2)], [(1, 1), (2, 1), (2, 2)], [(1, 1), (2, 2)])[age - 2]:
+            T.dot(x + q + age // 3 - 1, row - 5 - up, 'ns_sea', step - 0.7 * (q == 1))
 
 
 def drive():
@@ -572,10 +579,8 @@ def frame_at(p, art):
     T = Tones()
     over(T, still(art))
     dashes(T, [(int(round(f(r))), m, k) for r, m, k in GLINTS], p, swell=0.7)
-    for name, x, row, born in POD[art]:
-        age = (p - born) % BEATS
-        if age < UP:
-            whale(T, name, x, row, age)
+    for x, row, born in POD[art]:
+        whale(T, x, row, (p - born) % BEATS)
     car(T, p, f)
     x, y = P['moose']
     H = HEAD
