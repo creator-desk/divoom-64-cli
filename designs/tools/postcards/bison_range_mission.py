@@ -1,7 +1,7 @@
 """bison-range-mission: bison on gold grass below the sharp wall of the Mission Mountains, a small lake, and a meadowlark singing on the fence: the Montana series on a 64x64 LED panel.
 
 The wall is the hero: a hand-set crest of unequal peaks, sunlit on the left faces and blue-violet on the right, its gullies holding broken streaks of old snow, standing straight up from a flat gold valley over a ragged foot of hazy forest. The lake
-turns the same wall over in short level cells. Five grown bison graze, stand and lie on the grass with one rusty calf. The art fills the upper half with the wall; the face keeps tall peaks at the sides and low ones under the date.
+hangs the same wall upside down in short level cells under its far bank and is one flat blue below, behind the lark. Four grown bison graze, stand and lie on the grass with one rusty calf. The art fills the upper half with the wall; the face keeps tall peaks at the sides and low ones under the date.
 
 One story per loop: the lark on the post lifts its head and sings twice; the calf trots to its mother, who raises her head to it, and trots back; one soft wave of wind crosses the grass from left to right; the lake sways a pixel and returns.
 """
@@ -277,29 +277,31 @@ def gust(p):
 # ---- the lake
 
 def lake(T, src, P, p=0, seed=5):
-    """The small lake: its far and near banks laid by hand, the wall turned over in broken level bands on the lake's own ramp by brightness; pairs of rows sway a pixel, once a loop."""
+    """The small lake: its banks laid by hand, the sky one flat blue in it, and the wall hung upside down from the far bank in broken level cells, dark, lit or snowy; pairs of rows sway a pixel, once a loop."""
     far, near_ = np.round(curve(P['far'], XX)), np.round(curve(P['near'], XX))
     a, b = P['span']
     on = (XX >= a) & (XX <= b) & (YY >= far) & (YY <= near_)
     im = np.zeros((N, N, 3))
     src.lay(im)
     g = (im @ np.array([0.299, 0.587, 0.114])) / 255
+    air = src.name == src.index('mt_day')
     foot, top = P['foot'], int(far[:, a:b].min())
+    T.put(on, 'mt_mission_lake', P['water'])
     for y in range(N):
         if not on[y].any():
             continue
-        up = int(foot - 1 - (y - top) * P['press'])
         pair = (y - top) // 2
-        start = int(3 * float(_hash(pair * 1.0, 8.0, seed)))
-        slip = int(round(0.9 * math.sin(2 * math.pi * (p / BEATS) + 2.2 * pair) + 1.0 * (float(_hash(pair * 1.0, 2.0, seed)) - 0.5)))
+        slip = int(round(0.9 * math.sin(2 * math.pi * (p / BEATS) + 2.2 * pair)))
         for x in np.where(on[y])[0]:
-            m = (x - slip - start) // 3 * 3 + slip + start
-            cols = [min(N - 1, max(0, m + i)) for i in range(3)]
-            v = float(np.mean([g[max(0, up), c] for c in cols]))
-            T.dot(x, y, 'mt_mission_lake', whole(min(8.4, max(1.2, 12.5 * v - 2.2)), 2))
-    T.put(on & (YY == far) & (vn(XX, 0 * XX, 4.5, seed) > 0.36), 'mt_mission_lake', 1.8)
-    edge = on & ~np.roll(on, -1, axis=0)
-    T.put(edge, 'mt_mission_lake', 7.0)
+            up = int(foot - 1 - (y - top) * np.interp(x, *zip(*P['press'])))        # the wall is pressed flatter on the left, so that the lark stands against plain blue
+            if up < 0:
+                continue
+            m = (x - slip) // 2 * 2 + slip
+            cols = [min(N - 1, max(0, m + i)) for i in range(2)]
+            if not air[up, cols].all():
+                v = float(np.mean([g[up, c] for c in cols]))
+                T.dot(x, y, 'mt_mission_lake', 1.8 if v < 0.42 else 5.4 if v < 0.72 else 7.6)
+    T.put(on & (YY == far), 'mt_mission_lake', 1.4)
     return on
 
 
@@ -309,59 +311,56 @@ BISON = {
     'graze': ['.......noo.....',
               '.....onnnnn....',
               '....oonnmmmm...',
-              '.ppppoonnmmml..',
-              'ppppppoonmmmlH.',
-              'qppppooonmmlkk.',
-              'ppooooonnmmlkkk',
+              '.ppppoonnmmmH..',
+              'ppppppoonmmlkk.',
+              'qppppooonmmkkkk',
+              'ppooooonnmmkkkk',
               'o.ooooo.nmmlkkk',
-              'o.oo....nnm.kkk',
-              'n..o....n.m.kk.',
-              '...o.o..n.m..k.',
+              'o.oo....nnm.kk.',
+              'n..o....n.m....',
+              '...o.o..n.m....',
               '..n..n..m.l....',
               '..n..n..m.l....'],
     'greet': ['.......noo.....',
               '.....onnnnn....',
-              '....oonnmmmlH..',
-              '.ppppoonnmmlkk.',
-              'ppppppoonmmlkkk',
+              '....oonnmmmmH..',
+              '.ppppoonnmmkkk.',
+              'ppppppoonmmkkkk',
               'qppppooonmmlkkk',
-              'ppooooonnmm.kkk',
-              'o.ooooo.nmm.kk.',
-              'o.oo....nnm.k..',
+              'ppooooonnmm.kk.',
+              'o.ooooo.nmm....',
+              'o.oo....nnm....',
               'n..o....n.m....',
               '...o.o..n.m....',
               '..n..n..m.l....',
               '..n..n..m.l....'],
     'stand': ['......noo......',
               '....onnnnn.....',
-              '...oonnmmmmHk..',
-              '.pppoonnmmlkkH.',
-              'pppppoonmmlkkkk',
-              'qppppoonmmlkkkk',
-              'ppooooonmmm.kkk',
+              '...oonnmmmmH...',
+              '.pppoonnmmlkk..',
+              'pppppoonmmkkkk.',
+              'qppppoonmmkkkk.',
+              'ppooooonmmmkkk.',
               'o.oooo.nmm..kk.',
-              'o.oo...nnm..k..',
+              'o.oo...nnm.....',
               'n..o...n.m.....',
               '...o.o.n.m.....',
               '..n..n.m.l.....'],
-    'lying': ['.....noo..H.H.',
-              '...onnnnm.lkk.',
-              '.pppoonnmmlkkk',
-              'ppppooonnmmkkk',
-              'qppooooonmm.k.',
-              '.ooonnnnn.mll.'],
-    'far': ['....no...',
-            '..onnnm..',
-            'ppoonnmH.',
-            'pppoonmkk',
-            'o.ooonmkk',
-            'n.n..m.k.',
-            '..n..l...'],
-    'farther': ['...no..',
-                '.ponnlH',
-                'pponnkk',
-                'o.onmkk',
-                '.n..l..'],
+    'lying': ['..........H..H.',
+              '.....noo..kkkk.',
+              '...oonnnm.kkkk.',
+              '.qqpoonnmmlkkkk',
+              'qrqqpoonnmml.kk',
+              'qqqpppoonnmm...',
+              'pqqpppooonnm...',
+              '.ppooo...mmlll.'],
+    'far': ['.....no....',
+            '...onnnm...',
+            '.ppoonnmmH.',
+            'pppoonnmmkk',
+            'p.oooonm.kk',
+            'o.o..n.m.k.',
+            'o.o..n.m...'],
 }
 CALF = {'stand': ['.......q..',
                   '.qrrrrqrq.',
@@ -413,6 +412,14 @@ def rim(T, rows, x0, foot, name, flip, up=1.3):
                 T.step[y, x] = min(T.step[y, x] + (up if not solid(i, j - 1) else 0.6 * up), 8.2)
 
 
+def shade(T, x, foot, wide):
+    """An animal's shadow: a few broken pixels on the side away from the sun, a step or so darker than the grass they lie on."""
+    for i in range(wide):
+        c = x + i
+        if i % 3 != 2 and 0 <= c < N and T.names[T.name[foot, c]] == 'mt_wheat':
+            T.step[foot, c] = max(T.step[foot, c] - 1.4, 3.2)
+
+
 def clear_under(T, x, foot, wide):
     """Plain gold in the row under the hooves, so that no dark blade there makes a cross of a leg and its shadow."""
     y = foot + 1
@@ -426,9 +433,7 @@ def bison(T, kind, x, foot, flip=False, light=0.0):
     rows = BISON[kind]
     wide = max(len(r) for r in rows)
     rows = [r.ljust(wide, '.') for r in rows]
-    for i in range(1, wide + (3 if wide > 10 else 1)):
-        if T.name[min(N - 1, foot), min(N - 1, x + i)] >= 0 and foot < N and x + i < N and T.names[T.name[foot, x + i]] == 'mt_wheat':
-            T.dot(x + i, foot, 'mt_wheat', 1.6)
+    shade(T, x + wide - (0 if flip else 4), foot, 5 if wide > 12 else 3)
     clear_under(T, x, foot, wide)
     T.sprite(rows, x, foot, inks('mt_bison', light, H=('mt_mission_rail', 8.6), e=('mt_bison', 0)), flip=flip)
     rim(T, rows, x, foot, 'mt_bison', flip)
@@ -436,14 +441,12 @@ def bison(T, kind, x, foot, flip=False, light=0.0):
 
 def calf(T, pose, x, foot, flip=False):
     rows = CALF[pose]
-    for i in range(1, 9):
-        if 0 <= x + i < N and T.names[T.name[foot, x + i]] == 'mt_wheat':
-            T.dot(x + i, foot, 'mt_wheat', 2.2)
+    shade(T, x + 9, foot, 3)
     clear_under(T, x, foot, 10)
     T.sprite(rows, x, foot, inks('mt_mission_calf', -1.4, k=('mt_bison', 0.4)), flip=flip)
 
 
-# ---- the fence and the larks
+# ---- the fence and the lark
 
 def fence(T, posts, rails, seed=3):
     """An old post-and-rail fence. rails: (column, row, column, row) of each rail's upper edge, two rows thick, sunlit on top; they meet a post at unlike rows on its two sides, so that no joint is a cross. posts: (left column, top row, width), their tops worn aslant."""
@@ -464,32 +467,26 @@ def fence(T, posts, rails, seed=3):
 
 # the western meadowlark, facing right: b brown back, d its dark streaks, w white brow, k dark crown and bill, y yellow, v the black V, l bill, t tail, g legs
 LARK = {
-    'rest': ['.....ccc...',
-             '....cwkclll',
-             '....byyy...',
-             '..bbbdyvv..',
-             '.bdbdbyvyy.',
-             'bdbdbyyyyy.',
-             'dbb..yyyY..',
-             't....g.g...'],
-    'lift': ['.....ccc.l.',
-             '....cwkcl..',
-             '....byyy...',
-             '..bbbdyvv..',
-             '.bdbdbyvyy.',
-             'bdbdbyyyyy.',
-             'dbb..yyyY..',
-             't....g.g...'],
-    'sing': ['.....ccc.l.',
-             '....cwkcl..',
-             '....byyyyll',
-             '..bbbdyyvv.',
-             '.bdbdbyvvyy',
-             'bdbdbyyyyyy',
-             'dbb..yyyyY.',
-             't....g.g...'],
+    'rest': ['...cc..',
+             '...bbll',
+             '..bbyy.',
+             '.bbvvy.',
+             'cbbyyy.',
+             'c..g...'],
+    'lift': ['...cc.l',
+             '...bbl.',
+             '..bbyy.',
+             '.bbvvy.',
+             'cbbyyy.',
+             'c..g...'],
+    'sing': ['...cc.l',
+             '...bbl.',
+             '..bbyll',
+             '.bbvvyy',
+             'cbbyyyy',
+             'c..g...'],
 }
-FEATHER = dict(k=('mt_bison', 1.0), w=('mt_mission_rail', 7.6), b=('mt_bison', 6.4), d=('mt_bison', 2.6), y=('mt_butter', 6.4), Y=('mt_butter', 4.2), v=('mt_bison', 0.0), c=('mt_bison', 2.8), l=('mt_bison', 0.8), t=('mt_bison', 3.4), g=('mt_mission_rail', 3.0))
+FEATHER = dict(b=('mt_bison', 4.6), y=('mt_butter', 6.6), v=('mt_bison', 1.6), c=('mt_bison', 2.4), l=('mt_mission_rail', 6.0), g=('mt_mission_rail', 3.0))
 
 
 BLADES = ((2, 7, 1), (4, 5, 0), (12, 6, 1), (14, 9, 1), (16, 7, 0), (18, 5, 1), (24, 4, 0), (26, 6, 1), (29, 5, 0), (40, 5, 1), (42, 8, 1), (44, 6, 0), (46, 9, 0), (48, 6, 1), (50, 4, 0), (55, 5, 1), (57, 7, 0))       # tall grass at the fence: (column, how tall, 1 leaning right 0 left)
@@ -527,12 +524,12 @@ PLAN = {
                   crest=[(-9, 14), (0, 11), (3, 8), (5, 10), (7, 13), (9, 14), (12, 10), (14, 8), (16, 4), (17.5, 2), (19, 4), (21, 8), (24, 10), (27, 13), (30, 11), (32, 8), (34, 6.5), (36, 9), (39, 12), (40.5, 13), (44, 10), (46, 7), (48, 4), (49.5, 3), (51, 5.5), (53, 9), (57, 12), (60, 9), (62, 7), (64, 9), (72, 12)],
                   caps=[([(17, 2), (18, 2), (17, 7), (15, 9), (15, 6)], 8.8), ([(49, 2.6), (50, 3), (49, 8), (47, 9), (47, 6)], 8.8), ([(34, 6), (34, 10), (32, 11), (32, 8)], 8.6)]),
         plain=[([(-4, 28), (20, 28), (40, 28), (68, 27.6)], 5.6, 1.4, 0.5)],
-        lake=dict(far=[(-4, 32), (10, 31), (24, 31), (32, 32.4), (38, 35)], near=[(-4, 46), (10, 45.6), (18, 44.4), (27, 41), (33, 38), (38, 35)], span=(0, 37), foot=28, press=1.8),
-        swells=[([(-4, 47), (10, 46.6), (18, 45.4), (27, 42), (33, 39), (40, 36), (50, 34.4), (68, 35.4)], 5.2, 1.8, 0.4), ([(-4, 51), (14, 50), (32, 48), (48, 43.6), (68, 40)], 5.4, 1.8, 0.8), ([(-4, 54), (18, 56), (40, 55), (68, 51)], 5.4, 2.4, 1.0)],
-        sedge=([(-4, 47), (10, 46.6), (18, 45.4), (27, 42), (33, 39), (39, 36.4)], 0, 37),
-        herd=[('farther', 42, 32, False, 0), ('far', 55, 34, True, 0), ('lying', 37, 39, False, 0), ('stand', 17, 50, True, 0), ('graze', 48, 51, True, 0)],
-        calf=(35, 53), posts=[(6, 44, 4), (29, 51, 3), (61, 50, 3)],
-        rails=[(-2, 50, 6, 49), (-2, 58, 6, 57), (10, 51, 28, 54), (10, 59, 28, 61), (32, 56, 60, 54), (32, 62, 60, 60)], lark=(4, 43)),
+        lake=dict(far=[(-4, 32), (10, 31), (24, 31), (32, 32.4), (38, 35)], near=[(-4, 48), (10, 47.4), (16, 45.6), (27, 41), (33, 38), (38, 35)], span=(0, 35), foot=28, press=[(0, 2.8)], water=3.2),
+        swells=[([(-4, 49), (10, 48.4), (16, 46.6), (27, 42), (33, 39), (40, 36), (50, 34.4), (68, 35.4)], 5.2, 1.8, 0.4), ([(-4, 51), (14, 50), (32, 48), (48, 43.6), (68, 40)], 5.4, 1.8, 0.8), ([(-4, 54), (18, 56), (40, 55), (68, 51)], 5.4, 2.4, 1.0)],
+        sedge=([(-4, 49), (10, 48.6), (16, 46.6), (27, 42), (33, 39), (39, 36.4)], 20, 35),
+        herd=[('far', 53, 35, True, 0), ('lying', 37, 40, False, 0), ('stand', 17, 50, True, 0), ('graze', 48, 51, True, 0)],
+        calf=(35, 53), posts=[(6, 46, 3), (29, 51, 3), (61, 50, 3)],
+        rails=[(-2, 50, 6, 49), (-2, 58, 6, 57), (9, 51, 28, 54), (9, 59, 28, 61), (32, 56, 60, 54), (32, 62, 60, 60)], lark=(4, 45)),
 }
 FACE_LINES = [('g', -7, 0, -7), ('r', -1, .45, -2), ('g', 1, .38, 0.5), ('r', 5, 0, 3.5), ('g', 6.5, .34, 7), ('r', 9, .42, 10.5), ('g', 19, 0, 18.5), ('r', 25, 0, 24), ('g', 31, 0, 30.5), ('r', 38.5, 0, 38), ('g', 44, 0, 44.5), ('r', 49, .55, 47.5),
               ('g', 51, .48, 50), ('r', 59, 0, 56.5), ('g', 60, .34, 60), ('r', 62, .44, 64)]
@@ -543,7 +540,7 @@ FACE_SNOW = [(2, .04, .40, 1.4), (4, .04, .46, 1.4), (6, .0, .60, 1.6), (8, .0, 
 def lowered(P, by):
     """The same land `by` rows lower, for the face."""
     down = lambda pts: [(x, y + by) for x, y in pts]
-    lake_ = dict(P['lake'], far=down(P['lake']['far']), near=down(P['lake']['near']), foot=P['lake']['foot'] + by)
+    lake_ = dict(P['lake'], far=down(P['lake']['far']), near=down(P['lake']['near']), foot=P['lake']['foot'] + by, press=[(10, 4.6), (16, 2.4)])
     return dict(P, plain=[(down(a), *q) for a, *q in P['plain']], lake=lake_, swells=[(down(a), *q) for a, *q in P['swells']], sedge=(down(P['sedge'][0]), *P['sedge'][1:]), herd=[(k, x, y + by, *q) for k, x, y, *q in P['herd']],
                 calf=(P['calf'][0], P['calf'][1] + by), posts=[(x, y + by, w) for x, y, w in P['posts']], rails=[(a, b + by, c, d + by) for a, b, c, d in P['rails']], lark=(P['lark'][0], P['lark'][1] + by))
 
