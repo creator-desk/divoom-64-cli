@@ -422,7 +422,7 @@ OSPREY = {
               '.dddg.........',
               'ddg...........'], 4, 7),
 }
-FISH = ['FFFFf', 'F.FF.']
+FISH = ['F.FF.', '.FFFf']
 # on the nest, facing left: upright, and with the head a pixel lower
 PERCHED = {'rest': ['.ww.', 'kwkk', '.wdd', 'wwdd', 'wwdd', '.l.d'],
            'dip': ['.wwd', 'kwkk', 'wwdd', 'wwdd', '.l.d']}
