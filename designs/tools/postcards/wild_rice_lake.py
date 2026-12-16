@@ -193,7 +193,7 @@ def sky(T, stops, sun, reach=22.0):
     s = np.interp(YY, [r for r, _ in stops], [v for _, v in stops])
     s = s + 1.5 * np.exp(-((XX - sun[0]) / reach) ** 2 - ((YY - sun[1]) / 8.0) ** 2)
     T.put(YY < N, 'mn_sunrise', whole(np.clip(s, 0, 9.5), 4))
-    T.put(np.hypot(XX - sun[0] - 0.5, YY - sun[1]) < 3.1, 'mn_sunrise', 10)
+    T.put(np.hypot(XX - sun[0] - 0.5, YY - sun[1] + 0.5) < 3.1, 'mn_sunrise', 10)          # an even disc: a top of two pixels is a pyramid
 
 
 def streaks(T, bars):
