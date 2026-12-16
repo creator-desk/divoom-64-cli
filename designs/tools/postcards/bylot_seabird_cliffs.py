@@ -299,18 +299,18 @@ SIT = {
     'Sb': ['k.', 'kk', 'kk', '.k'],
 }
 FLY = {
-    # near, 8 to 9 px from bill to tail, going right: a round white belly under a black back, one long narrow wing swept back, the other hidden or a stub
-    'up': ['kk.......', '.kk......', '..kkk.kk.', '.kkkkkkkk', 'k.wwwwk..', '...ww....'],
-    'down': ['.....kk.', 'k.kkkkkk', '.kkkkwk.', '..kkww..', '.kk.....', '.k......'],
-    'dive': ['...kk...', '...kkk..', 'k...kk..', '.kkkkk..', '..wwkkk.', '...wwkkk', '......k.'],
-    # farther out, 6 to 7 px
-    'up far': ['kk.....', '.kk..k.', '.kkkkkk', 'k.wwkk.', '..ww...'],
-    'down far': ['....kk.', 'k.kkkkk', '.kkkww.', '..kw...', '.kk....'],
-    'dive far': ['..kk...', '..kkk..', 'k..kk..', '.kkkkk.', '..wwkk.', '...wwkk'],
-    'turn': ['k......', 'kk...kk', '.kkkkk.', '..kkw..', '..ww...'],                # coming round, its body shortened
+    # near, 9 px from wing tip to wing tip, going right and half turned to us, so that both wings show: raised in a V, or bowed down on either side of the body. One wing from the side is a fin or a sail.
+    'up': ['s......s.', 'ss....ss.', '.sss.ss..', '..sskkkk.', '...kwww..'],
+    'down': ['...kkkkk.', '..skkkkkk', '.ssswwwss', 'ss..www.s', 's........'],
+    'dive': ['..s.....', '..ss....', 'k..sss..', '.kkkkk..', '..wwkkk.', '...wwkkk', '......k.'],
+    # farther out, 7 px
+    'up far': ['s....s.', 'ss..ss.', '.ss.s..', '..kkkk.', '...ww..'],
+    'down far': ['..kkkk.', '.skkkkk', 'ss.wwss', 's.....s'],
+    'dive far': ['..s....', '..ss...', 'k..ss..', '.kkkkk.', '..wwkk.', '...wwkk'],
+    'turn': ['s.....s', 'ss...ss', '.sskss.', '..kkk..', '...w...'],               # coming round, seen from in front
 }
 AFLOAT = ['....kk.', 'k...kw.', '.kkkkw.', '..kkww.']
-INK = dict(k=('nu_bird', 0.8), w=('nu_bird', 9.4))
+INK = dict(k=('nu_bird', 0.8), s=('nu_bird', 2.0), w=('nu_bird', 9.4))
 
 
 def stations(points, count):
@@ -370,7 +370,7 @@ PLAN = {
         sitting=((13, 26, 'M'), (17, 26, 'M'), (22, 26, 'Mb'), (26, 26, 'M'), (0, 31, 'Mb'), (5, 31, 'M'), (11, 37, 'M'), (16, 37, 'Mb'), (21, 37, 'M'), (24, 45, 'Mb'), (29, 45, 'M'), (2, 47, 'M'), (8, 47, 'M'),
                  (12, 7, 'S'), (15, 7, 'Sb'), (19, 7, 'S'), (0, 12, 'S'), (4, 12, 'Sb'), (10, 17, 'S'), (13, 17, 'S')),
         loop=((42, 42), (52, 39), (58, 29), (57, 16), (46, 11.6)), steps=15, near=28, roof=5,
-        gone=((3, (-1, -1), 0), (16, (1, -2), 6), (7, (-3, -4), 6), (15, (1, -5), 9), (1, (1, 0), 15), (10, (-2, 3), 15), (8, (0, 3), 19), (2, (-1, 5), 24), (19, (-2, -3), 24)), start=24,
+        gone=((3, (-1, -1), 0), (16, (1, -2), 6), (7, (-3, -5), 6), (15, (1, -5), 9), (1, (1, -2), 17), (10, (-2, 3), 15), (8, (0, 4), 19), (2, (-1, 5), 24), (19, (-2, -3), 24)), start=24,
     ),
     False: dict(
         sky=[(0, 0.5), (5, 1.0), (14, 2.0), (22, 3.5), (27, 5.5), (36, 8.75)],
@@ -391,7 +391,7 @@ PLAN = {
         sitting=((11, 33, 'M'), (15, 33, 'M'), (20, 33, 'Mb'), (24, 33, 'M'), (0, 37, 'Mb'), (4, 37, 'M'), (10, 43, 'M'), (15, 43, 'Mb'), (19, 43, 'M'), (22, 50, 'Mb'), (27, 50, 'M'), (3, 52, 'M'), (8, 52, 'M'),
                  (7, 8, 'S'), (10, 8, 'Sb'), (14, 8, 'S'), (0, 16, 'S'), (3, 16, 'Sb'), (9, 21, 'S'), (13, 21, 'S')),
         loop=((40, 48), (51, 47), (59, 39), (59, 30), (47, 32)), steps=14, near=37, roof=31,
-        gone=((10, (-2, 1), 0), (2, (-2, 1), 2), (9, (-2, 2), 9), (1, (0, 0), 11), (8, (-2, 2), 15), (7, (1, 5), 19), (3, (0, 2), 24)), start=24,
+        gone=((10, (-2, 1), 0), (2, (-3, 1), 2), (9, (-2, 2), 9), (1, (0, 0), 11), (8, (-2, 2), 15), (7, (1, 5), 19), (3, (0, 2), 24)), start=24,
     ),
 }
 
