@@ -37,6 +37,8 @@ pk.register_ramps({
     'wy_snow': pk.make_ramp(['#4A6CB8', '#7C9EDC', '#B0C6F2', '#E8C6E4', '#FFD6D2', '#FFFAF0']),
     # pine and spruce: ink blue (0-1), blue spruce (2-3), pine (4-5), light green (6-7), sunlit (8-10)
     'wy_pine': pk.make_ramp(['#0E1C46', '#123C5A', '#1C6258', '#408C56', '#90BC60', '#F0E694']),
+    # river and lake in low sun: deep blue (0-1), blue (2-3), periwinkle (4-5), lilac rose (6-7), peach (8), gold shine (9-10)
+    'wy_water_evening': pk.make_ramp(['#203C88', '#3E62B8', '#7886D6', '#C498D2', '#FFB2AA', '#FFE6AC']),
     # sagebrush and silver leaves: blue shade (0-2), blue green (3-4), silver green (5-7), pale silver (8), sunlit (9-10)
     'wy_sage': pk.make_ramp(['#24406E', '#3E6A88', '#6494A0', '#96BEB4', '#CADECA', '#FFF6DC']),
     # weathered logs, bark, boards, reins: plum (0-1), violet brown (2-3), warm brown (4-5), honey (6-7), sunlit (8-10)
@@ -230,6 +232,7 @@ PLAN = {
         pines=[(1, 34, 3), (4, 35, 5), (8, 34, 3), (11, 35, 4), (20, 36, 4), (23, 35, 3), (32, 36, 3), (0, 39, 5), (5, 39, 6), (10, 38, 4), (15, 38, 5), (55, 33, 4), (59, 32, 3), (62, 34, 5), (53, 39, 5), (57, 38, 7), (61, 39, 6), (64, 42, 7), (55, 43, 6),
                (46, 43, 5), (41, 45, 6), (49, 45, 7), (36, 46, 5), (59, 46, 8), (62, 47, 6), (45, 47, 6)],
         near=[(-2, 64, 22), (1, 65, 19), (4, 66, 25), (9, 68, 23), (14, 70, 20)],
+        gleam=[(4, 31, 9, 7.4), (30, 32, 8, 7.8), (41, 34, 6, 7.2), (30, 39, 9, 7.6), (19, 41, 7, 7.0)], trees=44, mark=[(52, 59, 5), (49, 61, 6), (53, 63, 4)],
         gravel=[(22, 46, 9, 2.2), (44, 35.5, 6, 1.2), (30, 49, 7, 1.4)],
         mist=[(8, 50, 30, 0.85, 3), (44, 74, 36, 1.0, -2), (-14, 24, 41, 1.0, 2), (22, 47, 45, 0.9, -2)],
         sage=[(20, 60, -0.8), (27, 63, 0.0), (18, 64, 0.0), (34, 65, 0.4)],
@@ -244,6 +247,7 @@ PLAN[False] = dict(
         PLAN[True]['peaks'][1], dict(PLAN[True]['peaks'][4], dx=-20)],
     pines=[(q, round(38 + (y - 31) * 0.8), max(3, round(t * 0.9))) for q, y, t in PLAN[True]['pines']],
     near=[(-2, 66, 20), (1, 67, 17), (4, 68, 23), (9, 69, 21), (14, 71, 18)],
+    gleam=[(4, 38, 9, 7.4), (30, 38, 8, 7.8), (41, 40, 6, 7.2), (30, 44, 9, 7.6), (19, 46, 7, 7.0)], trees=48, mark=[(52, 60, 5), (49, 62, 6)],
     gravel=[(22, 50, 9, 1.8), (44, 41.5, 6, 1.1), (30, 52.4, 7, 1.2)],
     mist=[(8, 50, 37, 0.85, 3), (44, 74, 42, 1.0, -2), (-14, 24, 46, 1.0, 2), (22, 47, 49, 0.9, -2)],
     sage=[(20, 62, -0.8), (27, 65, 0.2), (18, 66, 0.0)],
@@ -332,6 +336,24 @@ RAFT = {'near': ['......hh....', '.hh...hs..oo', '.sh..vvvoo..', '.VV..vvv....',
 RAFT_INKS = dict(h=('wy_coat', 1.0), s=('wy_skin', 6.6), v=('wy_warm', 4.6), V=('wy_balsam', 4.4), o=('wy_log', 3.0), t=('wy_cool', 4.6), T=('wy_cool', 3.0), r=('wy_cool', 1.0))
 
 
+_NEAR = {}
+
+
+def near_pines(art):
+    """The closed stand of pines on the near bank, with the water between their tips lying in its shade: bright gaps there are icicles, and a raft behind them comes apart."""
+    if art not in _NEAR:
+        T = Tones()
+        for x, y, tall in PLAN[art]['near']:
+            fir(T, x, y, tall, seed=x + 5)
+        on = T.step >= 0
+        left = np.any([np.roll(on, d, 1) & (XX >= d) for d in range(1, 5)], axis=0) | (XX < 2)
+        right = np.any([np.roll(on, -d, 1) & (XX < N - d) for d in range(1, 5)], axis=0)
+        T.put(~on & left & right & course(art)[0], 'wy_snake_silver', 2.4)
+        uncross(T, 6)
+        _NEAR[art] = T
+    return _NEAR[art]
+
+
 _STILL = {}
 
 
@@ -351,11 +373,26 @@ def still(art):
     T.put((YY >= top) & (YY <= f + 1), 'wy_pine', whole(2.8 - 0.9 * (YY - top), 2))
     w, s, v = course(art)
     n = vn((XX + 1.5 * YY) * 0.17, YY * 0.85, 1.0, 4)
-    T.put(w, 'wy_snake_silver', whole(8.6 - 2.2 * s + (1.0 + 0.8 * s) * (n > 0.68) - 1.2 * (n < 0.36) * (s > 0.35), 2))
+    T.put(w, 'wy_snake_silver', whole(7.3 - 1.7 * s - 1.3 * ease((YY - 54) / 10) + (0.9 + 0.5 * s) * (n > 0.68) - 1.1 * (n < 0.36) * (s > 0.3), 2))
     # each far bank darkens the water under it, in level pieces that thin toward us
     land = ~w
-    for d, step in ((3, 5.6), (2, 4.6), (1, 3.6)):
+    for d, step in ((3, 4.6), (2, 3.8), (1, 3.0)):
         T.put(w & np.roll(land, d, 0) & (d <= 1 + (YY - f - 6) / 9) & (vn(XX / 3.0, YY * 1.7, 1.6, 6) > 0.2 * d - 0.1) & (YY > f + 5), 'wy_snake_silver', step)
+    # the afterglow on the two far bends: a few thin level gleams
+    for x, y, long, step in P['gleam']:
+        T.put(w & (YY == y) & (XX >= x) & (XX < x + long), 'wy_water_evening', step)
+    # the near bank's pines in the water: a broken blue-green band along the left bank
+    trees = near_pines(art).step >= 0
+    for y in range(N):
+        bank = [x for x in range(40) if trees[y, x] or y > 50 and not w[y, x]]
+        if bank and w[y, bank[-1] + 1:].any() and y > P['trees']:
+            long = 2 + round(2.4 * float(_hash(float(y), 5.0, 3)))
+            for x in range(bank[-1] + 1, bank[-1] + 1 + long):
+                if w[y, x] and (x == bank[-1] + 1 or _hash(float(y // 2), 9.0, 8) > 0.3):
+                    T.dot(x, y, 'wy_sage', 2.2 if x < bank[-1] + long else 3.2)
+    # the snag's faint mark: short level pieces beside its foot
+    for x, y, long in P['mark']:
+        T.put(w & (YY == y) & (XX >= x) & (XX < x + long), 'wy_snake_silver', 3.4)
     # gravel inside the bends
     for x, y, a, b in P['gravel']:
         bar = land & (((XX - x) / a) ** 2 + ((YY - y) / b) ** 2 < 1 + 0.5 * (vn(XX, YY, 2.0, 5) - 0.5))
@@ -367,24 +404,6 @@ def still(art):
 def tuft(T, x, foot, light=0.0):
     """A small sagebrush on the near bank: overlapping tufts, silver at the upper left, a dark ragged foot."""
     T.sprite(['..LL...', '.LlLll.', 'LllldLd', '.dldd.d'], x - 3, foot, dict(L=('wy_sage', 4.4), l=('wy_sage', 3.0), d=('wy_sage', 1.2)), light=light)
-
-
-_NEAR = {}
-
-
-def near_pines(art):
-    """The closed stand of pines on the near bank, with the water between their tips lying in its shade: bright gaps there are icicles, and a raft behind them comes apart."""
-    if art not in _NEAR:
-        T = Tones()
-        for x, y, tall in PLAN[art]['near']:
-            fir(T, x, y, tall, seed=x + 5)
-        on = T.step >= 0
-        left = np.any([np.roll(on, d, 1) & (XX >= d) for d in range(1, 5)], axis=0) | (XX < 2)
-        right = np.any([np.roll(on, -d, 1) & (XX < N - d) for d in range(1, 5)], axis=0)
-        T.put(~on & left & right & course(art)[0], 'wy_snake_silver', 2.4)
-        uncross(T, 6)
-        _NEAR[art] = T
-    return _NEAR[art]
 
 
 # what the eagle does: the pose from which each drawing holds
@@ -403,7 +422,7 @@ def glints(T, art, p, w, s, v):
             y = np.argmax(on.sum(1))
             x = int(round(XX[y][on[y]].mean()))
             long = 2 + round(3 * at)
-            T.put((YY == y) & (np.abs(XX - x) <= long / 2) & w, 'wy_snake_silver', 10)
+            T.put((YY == y) & (np.abs(XX - x) <= long / 2) & w & (T.name != T.index('wy_sage')), 'wy_snake_silver', 9)
 
 
 def raft(T, art, p):
@@ -417,11 +436,21 @@ def raft(T, art, p):
     if foot - len(rows) + 1 > N - 4:
         return                        # two heads alone at the panel's edge are specks
     x -= len(rows[0]) // 2
+    L = Tones()
     hull = len(rows[0]) - (2 if t < 17 else 1)
     for q in range(1, hull):
         if _hash(float(q // 2), 3.0, 4) > 0.25:
-            T.dot(x + q, foot - 1, 'wy_snake_silver', 4.0)
-    T.sprite(rows, x, foot, RAFT_INKS)
+            L.dot(x + q, foot - 1, 'wy_snake_silver', 2.4)
+        if 2 < q < hull - 2 and _hash(float(q // 2), 7.0, 4) > 0.4:
+            L.dot(x + q, foot, 'wy_snake_silver', 3.2)
+    L.sprite(rows, x, foot, RAFT_INKS)
+    # behind the near pines: nothing shows left of the last tree in its row, and a last scrap is left out
+    trees = near_pines(art).step >= 0
+    clear = ~(np.cumsum(trees[:, ::-1], axis=1)[:, ::-1] > 0)
+    if ((L.name == L.index('wy_balsam')) & clear).sum() < 3 and t > 17:
+        clear &= XX >= x + 4              # the one in the bow is behind the trees
+    if ((L.step >= 0) & clear).sum() >= 14 or x > 20:
+        over(T, L, clear)
 
 
 def scene(art, p=0):
