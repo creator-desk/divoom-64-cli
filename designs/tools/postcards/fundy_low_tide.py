@@ -4,7 +4,7 @@ The picture. A soft June morning, silver lilac to pearl, the sun high on the rig
 little, hull, keel and rudder in full view, a dark shadow beneath them. On the left a very tall timber wharf stands on long posts, weedy green up to where the tide will come back and pale above, with one long
 ladder down to the mud and a slack mooring line from each boat to its edge far overhead. A thin thread of water winds away to the sea, a pale line.
 
-The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Five sandpipers run along the edge of a pool, stop, peck and run back; a gull takes a few steps over the mud, lifts off and comes round
+The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Four sandpipers run along the edge of a pool, stop, peck and run back; a gull takes a few steps over the mud, lifts off and comes round
 again to the place it left; the person in rubber boots by the ladder waves; one soft band of light passes over the wet mud. Everything ends where it began.
 
 The face. The same harbour with its horizon lower; the wharf keeps to the left side column and clock and date lie on plain sky. Nothing at x 10-54 above row 28 changes.
@@ -174,14 +174,14 @@ PLAN = {
         blue=(23, 48), yellow=(44, 38), ropes=[[(23, 37), (20.5, 30), (19, 20), (18.4, 11)], [(45, 28), (39, 26), (33, 23.6), (29, 20.8), (26.4, 17)]],
         thread=[(29, 36, 2), (30, 38.5, 2), (32, 41, 1.4), (35, 42.5, 1.6), (39, 46, 2), (41, 51, 3), (43, 57, 3), (45, 57.5, 3.4), (47, 54, 4), (50, 50, 6)],
         pools=[(49, 44, 57), (50, 38, 61), (51, 31, 64), (52, 27, 64), (53, 30, 64), (54, 40, 58), (58, 2, 9), (59, 0, 15), (60, 1, 18), (61, 6, 14), (42, 12, 18), (43, 10, 20), (41, 60, 64), (36, 30, 36)],
-        person=(16, 51), birds=[(21, 61), (28, 57), (34, 62), (41, 57), (48, 61)], gull=(12, 60)),
+        person=(16, 51), birds=[(27, 56), (34, 55), (46, 55), (54, 54)], gull=(12, 60)),
     False: dict(
         sky=[(0, 1.0), (14, 2.5), (24, 4.5), (33, 6.75)], horizon=34, coast=[(44, 34), (50, 32.4), (56, 31.4), (64, 30.6)],
         wharf=dict(vx=40.0, eye=4.56, tall=12.0, near=4.17, end=14, posts=[(0, 2), (9, 2), (13, 2)], ladder=(3, 7), stubs=[(11, 1, 2)]),
         blue=(19, 54), yellow=(44, 45), ropes=[[(19, 43), (15.5, 35), (13, 25), (11.6, 13)], [(45, 35.4), (38, 33.6), (30, 31.4), (21, 28.6), (15.6, 24), (14.4, 15)]],
         thread=[(36, 34, 2), (37, 36.5, 2), (39, 39, 1.4), (41, 40, 1.6), (45, 43, 2), (47, 49, 3), (48, 55, 3), (50, 56, 3.4), (52, 52, 4), (54, 48, 6)],
-        pools=[(53, 45, 58), (54, 40, 62), (55, 33, 64), (56, 24, 64), (57, 30, 62), (60, 0, 8), (61, 0, 14), (62, 2, 11), (48, 46, 50), (42, 24, 32)],
-        person=(11, 54), birds=[(21, 61), (28, 58), (35, 62), (42, 58), (48, 61)], gull=(12, 62)),
+        pools=[(53, 45, 58), (54, 40, 62), (55, 33, 64), (56, 24, 64), (57, 30, 62), (58, 26, 59), (59, 31, 52), (60, 0, 8), (61, 0, 14), (62, 2, 11), (48, 46, 50), (42, 24, 32)],
+        person=(11, 54), birds=[(27, 61), (34, 61), (46, 59), (54, 60)], gull=(12, 62)),
 }
 
 # the two boats, drawn upright and then leaned (lean()). w white paint, W its shade, p hull paint, P and q its lighter and darker ends, s the stripe, n bottom paint, m its shade, k keel, r rudder, g glass, o roof, c cabin, E its lit edge
@@ -220,11 +220,11 @@ HULLS = {'blue': dict(w=('ns_white', 9.0), W=('ns_white', 4.0), c=('ns_white', 7
          'yellow': dict(w=('ns_white', 9.0), W=('ns_white', 4.0), c=('ns_white', 7.6), E=('ns_white', 8.6), g=('ns_roof', 2.2), o=('ns_red', 4.6), p=('ns_ochre', 6.4), P=('ns_ochre', 5.4), q=('ns_ochre', 7.4),
                         s=('ns_white', 8.6), n=('ns_spruce', 4.4), m=('ns_spruce', 5.6), k=('ns_spruce', 1.6), r=('ns_spruce', 2.4))}
 
-# a sandpiper of 4 px and its bill, heading right: b brown head and back, w belly, k bill, l legs
-BIRD = {'stand': ['...bb.', '.bbbkk', 'bbwww.', '..ww..', '..l.l.'],
-        'run': ['...bb.', '.bbbkk', 'bbwww.', '..ww..', '.l..l.'],
-        'peck': ['bb....', '.bbb..', '.wwbb.', '..wwb.', '..l.lk']}
-BIRD_INKS = dict(b=('ns_wharf', 2.4), w=('ns_white', 9.4), k=('ns_roof', 0.4), l=('ns_roof', 1.2))
+# a sandpiper, 5 px and its bill, heading right, head up, running with its head low, and pecking with its tail up: h its brown head, b back and tail, w white below, k bill, l legs
+BIRD = {'stand': ['...hh.', '...hhk', 'bbbww.', '.www..', '.l.l..'],
+        'run': ['...hhk', 'bbbbw.', '.www..', 'l...l.'],
+        'peck': ['bb....', '.bbb..', '.wwbh.', '.l.lhk']}
+BIRD_INKS = dict(h=('ns_skin', 3.6), b=('ns_wharf', 2.7), w=('ns_white', 9.6), k=('ns_roof', 0.2), l=('ns_wharf', 1.0))
 # a gull: standing, then wings up, level and down
 GULL = {'stand': ['.ww...', 'yww...', '.wggk.', '..wwgk', '..l...'],
         'walk': ['.ww...', 'yww...', '.wggk.', '..wwgk', '.l.l..'],
@@ -368,9 +368,12 @@ def still(art):
     return T
 
 
-# the sandpipers by pose: (first pose of the run out, first pose of the run home) for each bird; two strides of four columns, one every second pose
-RUNS = [(4, 20), (3, 21), (5, 20), (4, 21), (3, 20)]
-PECKS = [(12, 13, 16), (11, 14, 15), (13, 17), (12, 15, 16), (11, 13, 17)]
+# each sandpiper's story: (from pose, drawing, columns from its first place, 1 when it faces left); strides of three columns, one every second pose, no two birds alike
+STORIES = [[(0, 'run', 0, 0), (5, 'stand', 3, 0), (7, 'run', 6, 0), (9, 'stand', 6, 0), (13, 'peck', 6, 0), (15, 'stand', 6, 0), (18, 'peck', 6, 0), (20, 'stand', 6, 1), (22, 'run', 3, 1), (24, 'stand', 0, 1),
+            (28, 'run', 0, 0)],
+           [(0, 'stand', 0, 0), (3, 'run', 3, 0), (6, 'stand', 6, 0), (10, 'peck', 6, 0), (12, 'stand', 6, 0), (22, 'stand', 6, 1), (24, 'run', 3, 1), (26, 'stand', 0, 1), (29, 'stand', 0, 0)],
+           [(0, 'peck', 0, 0), (2, 'stand', 0, 0), (6, 'run', 3, 0), (8, 'stand', 3, 0), (14, 'peck', 3, 0), (17, 'stand', 3, 0), (24, 'stand', 3, 1), (26, 'run', 3, 1), (28, 'stand', 0, 1), (30, 'peck', 0, 0)],
+           [(0, 'stand', 0, 1), (3, 'stand', 0, 0), (5, 'run', 3, 0), (7, 'stand', 3, 0), (11, 'peck', 3, 0), (16, 'stand', 3, 0), (19, 'peck', 3, 0), (21, 'stand', 3, 0), (27, 'run', 3, 1), (29, 'stand', 0, 1)]]
 # the gull by pose: drawing, columns and rows from where it stands; it walks, lifts off to the left, and comes round again to the same place
 FLIGHT = {3: ('walk', -1, 0), 4: ('stand', -2, 0), 5: ('walk', -3, 0), 6: ('stand', -4, 0), 7: ('stand', -4, 0), 8: ('up', -8, -2), 9: ('down', -13, -3), 10: ('up', -18, -5), 11: ('mid', -24, -7), 12: None, 13: None,
           14: None, 15: None, 16: None, 17: None, 18: None, 19: None, 20: None, 21: None, 22: ('mid', -22, -9, 1), 23: ('mid', -16, -7, 1), 24: ('down', -11, -4, 1), 25: ('up', -5, -2, 1), 26: ('stand', 0, 0, 1),
@@ -379,12 +382,9 @@ WAVE = {9: 'raise', 10: 'wave', 11: 'wave', 12: 'raise', 13: 'raise', 14: 'wave'
 
 
 def sandpiper(T, x, y, i, p):
-    """A sandpiper at pose p: two strides out along the pool, a stop, a few pecks, and two strides home."""
-    out, home = RUNS[i]
-    far, back = min(2, max(0, (p - out) // 2 + 1)), min(2, max(0, (p - home) // 2 + 1))
-    running = out <= p < out + 3 or home <= p < home + 3
-    pose = 'run' if running and (p - out if p < home else p - home) // 2 % 2 == 0 else 'peck' if p in PECKS[i] else 'stand'
-    T.sprite(BIRD[pose], x + 4 * (far - back), y, BIRD_INKS, flip=home - 1 <= p < home + 5)
+    """Sandpiper i at pose p of its story: out along the pool, a stop, a few pecks, and home."""
+    _, drawing, along, left = [q for q in STORIES[i] if q[0] <= p][-1]
+    T.sprite(BIRD[drawing], x + along, y, BIRD_INKS, flip=bool(left))
 
 
 def sheen(p):
