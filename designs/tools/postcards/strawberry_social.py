@@ -65,6 +65,8 @@ pk.register_ramps({
     'pe_social_cloth': pk.make_ramp(['#34408C', '#6672BE', '#A49CD2', '#DEB8CC', '#FFDFC4', '#FFF6E2']),
     # whipped cream by lantern light: lilac hollows (0-3), rose pearl (4-6), cream (7-10)
     'pe_social_cream': pk.make_ramp(['#8A78B8', '#BCA2CC', '#E8C8D0', '#FFE6D2', '#FFF6E4', '#FFFFF8']),
+    # hair: near black (0-1), dark brown (2-4), brown (5-6), dark blonde (7-10)
+    'pe_social_hair': pk.make_ramp(['#17131F', '#2B2226', '#57422F', '#93713F', '#C9A665', '#EBD59E']),
     # a firefly over the dark grass: grass (0-1), green (2-4), yellow-green (5-7), pale gold (8-10); and the lawn under it
     # a lawn at dusk: ink blue (0-1), blue-green (2-4), green (5-6), leaf green in lantern light (7-10)
     'pe_social_fly': pk.make_ramp(['#10364E', '#2E6A50', '#86A848', '#DCDC5C', '#FFF49A', '#FFFFDC']),
@@ -285,16 +287,16 @@ def disc(T, x, y, a, b, name, step):
 
 # ---- people
 
-# h hair, i its light, s skin, z skin in shade, e eye, m a closed mouth, c top, d its shade, w collar
+# h hair, i its light, g its shaded edge, s skin, z skin in shade, e eye, m a small smile, c top, d its shade, w collar
 GRAN = [
-    '...hhhh....',
-    '.hhihhhh...',
-    'hhhhhhhhh..',
-    'hhhhsssss..',
+    '..hhh.hh...',
+    '.hiihhihh..',
+    'hhihhhihhh.',
+    'ghhhhshhsh.',
     'hhhsesses..',
-    'hhhssssss..',
-    '.hsssmmss..',
-    '..zsssss...',
+    'ghhssssss..',
+    '.hhsssmss..',
+    '.gzsssss...',
     '...wwsww...',
     '.cccwwwccc.',
     'cccccwccccc',
@@ -314,8 +316,8 @@ MAN = [
     '.hssssh.',
     '.sesses.',
     '.ssssss.',
-    '.ssmmss.',
-    '..ssss..',
+    '.ssssss.',
+    '..zzzz..',
     '.ccwwcc.',
     'dccccccc',
     'dccccccc',
@@ -325,14 +327,14 @@ MAN = [
     'ddcccccc',
 ]
 WOMAN = [
-    '..hhhh..',
-    '.hhhhhh.',
-    'hhsssshh',
+    '..hiih..',
+    '.hhiihh.',
+    'hhhhsshh',
     'hsessesh',
     'hssssssh',
-    'hhsmmshh',
-    'hhzsszhh',
-    'hccwwcch',
+    'gssssssg',
+    '..zzzz..',
+    '.ccwwcc.',
     'dccccccc',
     'dccccccc',
     'ddcccccc',
@@ -356,7 +358,7 @@ CHILD = [
     'hssssh',
     'sesses',
     'ssssss',
-    '.smms.',
+    '.ssss.',
     '.cwwc.',
     'cccccd',
     'cccccd',
@@ -366,55 +368,57 @@ LOOK = dict(e=('pe_fox', 1.0))
 
 
 def looks(hair, skin, top, collar=None, **more):
-    return dict(LOOK, h=hair, i=(hair[0], hair[1] + 1.4), s=('pe_skin', skin), z=('pe_skin', skin - 1.6), m=('pe_skin', skin - 1.5), c=top, d=(top[0], top[1] - 1.6), w=collar or top, **more)
+    return dict(LOOK, h=hair, i=(hair[0], hair[1] + 1.4), g=(hair[0], hair[1] - 1.8), s=('pe_skin', skin), z=('pe_skin', skin - 1.6), m=('pe_berry', 8.4), c=top, d=(top[0], top[1] - 1.6), w=collar or top, **more)
 
 
-GRAN_INK = looks(('pe_wood', 7.4), 8.0, ('pe_bay', 5.8), ('pe_social_cream', 8.0))
+GRAN_INK = looks(('pe_mussel', 8.4), 8.0, ('pe_bay', 5.8), ('pe_social_cream', 8.0))
 MAN_INK = looks(('pe_mussel', 0.8), 4.6, ('pe_grass', 6.0), ('pe_grass', 8.0))
-WOMAN_INK = looks(('pe_fox', 4.0), 8.2, ('pe_blossom', 2.8), ('pe_skin', 7.0))
+WOMAN_INK = looks(('pe_social_hair', 6.6), 8.2, ('pe_blossom', 2.8), ('pe_skin', 7.0))
 ELDER_INK = looks(('pe_mussel', 8.4), 7.2, ('pe_blue', 3.4), ('pe_blue', 5.0))
-CHILD_INK = looks(('pe_fox', 0.8), 5.6, ('pe_butter', 7.0), ('pe_butter', 8.0))
+CHILD_INK = looks(('pe_social_hair', 1.4), 5.6, ('pe_butter', 7.0), ('pe_butter', 8.0))
 
-# the fiddler, 16 px, facing us with the fiddle out to our right: t, q trousers, u shoes, V the fiddle, o its light, n its neck; fiddler() adds the bow arm and the bow
+# the fiddler, 15 px, his head tilted to the fiddle: t, q trousers, u shoes, V the fiddle's body, v its waist, n the neck; fiddler() adds the bow arm and the bow
 FIDDLER = [
-    '...hhhh.......',
-    '..hhhhhh......',
-    '..hssssh......',
-    '..sesses......',
-    '..ssssss......',
-    '...smmsoo.....',
-    '..cccccVVo....',
-    '.ccccccVVVo...',
-    '.cccccccVVVn..',
-    '.cccccccc.Vnn.',
-    '..ccccccccc.sn',
-    '...ccccdcccss.',
-    '...cccccd.....',
-    '...tttqq......',
-    '...tt.qq......',
-    '...tt.qq......',
-    '..uuu.uu......',
+    '...hhhh......',
+    '..hhhhhh.....',
+    '..hhssss.....',
+    '..sesses....n',
+    '..ssssss.VVnn',
+    '..ssssVVvVVss',
+    '..cccdVVvV..s',
+    '.cccccdVd..cc',
+    '.ccccccd.ccd.',
+    '..cccccdccd..',
+    '..ccccc......',
+    '..tttqq......',
+    '..tt.qq......',
+    '..tt.qq......',
+    '.uuu.uu......',
 ]
-FIDDLER_INK = looks(('pe_fox', 2.4), 8.0, ('pe_blue', 4.4), None, V=('pe_lamp', 5.4), o=('pe_lamp', 7.0), n=('pe_fox', 4.4), t=('pe_wood', 3.6), q=('pe_wood', 2.6), u=('pe_wood', 6.4))
+FIDDLER_INK = looks(('pe_social_hair', 3.0), 8.0, ('pe_blue', 4.4), None, V=('pe_lamp', 6.0), v=('pe_fox', 4.6), n=('pe_hay', 2.6), t=('pe_wood', 3.6), q=('pe_wood', 2.6), u=('pe_wood', 6.4))
 BOW = (0, 1, 2, 3, 3, 2, 1, 0)        # how far the bow arm is drawn out, pose by pose
 
 
 def fiddler(T, x, foot, p):
-    """He bows: the bow rests on the strings at one place and slides along itself, so that only its tip passes the fiddle and the two never make a cross."""
+    """He bows: the bow lies on the strings at one place and slides along itself, its hand and his elbow with it."""
     T.sprite(FIDDLER, x, foot, FIDDLER_INK)
     d = BOW[p % len(BOW)]
-    hx, hy = x + 4 - d, foot - 6 + (d + 1) // 2
-    for q in range(3):                                                                # the sleeve, then the bow and the hand
-        line(T, x + 1, foot - 8 + q, hx, hy + min(q, 1), 'pe_blue', 3.2)
-    line(T, hx + 1, hy - 1, hx + 7, hy - 5, 'pe_hay', 9.4)
-    for a, b, q in ((0, 0, 8.4), (1, 0, 8.0), (0, 1, 6.8)):
+    hx, hy = x + 5 - d, foot - 5 + (0, 0, 1, 1)[d]
+    line(T, hx + 1, hy - 1, hx + 7, hy - 6, 'pe_hay', 9.4)
+    ex, ey = x + 1 - (d + 1) // 2, foot - 4
+    for q in range(2):
+        line(T, x + 1 + q, foot - 7, ex + q, ey, 'pe_blue', 3.0)
+        line(T, ex, ey - 1 + q, hx, hy - 1 + q, 'pe_blue', 3.0 - 0.6 * q)
+    for a, b, q in ((0, 0, 8.4), (1, 0, 8.0)):
         T.dot(hx + a, hy + b, 'pe_skin', q)
 
 
-def arm(T, a, b, sleeve, skin, thick=1.35, sag=2.0, cuff=0.86):
-    """A sleeve from the shoulder a to the hand b, bent a little at the elbow, light above and shaded below, and the hand: 3 px, its thumb on top."""
+def arm(T, a, b, sleeve, skin, thick=1.35, sag=2.0, cuff=0.86, elbow=None):
+    """A sleeve from the shoulder a to the hand b, light above and shaded below, and the hand: 3 px, its thumb on top. It hangs a little between the two, or bends at an elbow."""
     (ax, ay), (bx, by) = a, b
     path = [(ax + (bx - ax) * t, ay + (by - ay) * t + sag * math.sin(math.pi * t)) for t in np.linspace(0, cuff, 40)]
+    if elbow:
+        path = [(u + (n - u) * t, v + (m - v) * t) for (u, v), (n, m), end in ((a, elbow, 1), (elbow, b, cuff)) for t in np.linspace(0, end, 30)]
     for down, tone in ((1.0, sleeve[1] - 1.4), (0.0, sleeve[1] + 0.5)):
         for x, y in path:
             T.put(np.hypot(XX - x, YY - y - down) < thick, sleeve[0], tone)
@@ -441,10 +445,10 @@ def lantern(T, x, y, wide, ramp, up=0.0):
 PLAN = {
     True: dict(H=30, sky=[(0, 0.5), (8, 2.0), (15, 4.0), (21, 6.5), (27, 9.5)], rope=[(8, 8), (30, 14), (57, 7)],
                lamps=[(14, 7, 'pe_berry', 0.2), (23, 5, 'pe_butter', 1.4), (32, 6, 'pe_grass', 0.6), (41, 4, 'pe_berry', 1.8), (49, 7, 'pe_lamp', 0.2)],
-               man=(13, 42), woman=(23, 41), elder=(41, 37), gran=(0, 43), child=(32, 39), fiddler=(50, 44), cake=(19, 59), bowl=(2, 61), plates=((6, 13, 48), (9, 37, 49), (5, 37, 42)), far=36.5, left=(-8, 47), flies=((60, 49, 3), (54, 57, 12), (61, 55, 21), (52, 49, 27))),
+               man=(13, 42), woman=(23, 41), elder=(41, 37), gran=(0, 43), child=(32, 39), fiddler=(50, 44), cake=(19, 59), bowl=(2, 57), plates=((6, 13, 48), (9, 37, 49), (5, 37, 42)), far=36.5, left=(-8, 47), flies=((60, 49, 3), (54, 57, 12), (61, 55, 21), (52, 49, 27))),
     False: dict(H=38, sky=[(0, 0.5), (8, 1.5), (24, 3.25), (30, 6.5), (36, 9.5)], rope=[(4, 18), (17, 26), (31, 29), (45, 26.4), (61, 17)],
                 lamps=[(6, 5, 'pe_berry', 0.2), (21, 5, 'pe_butter', 1.4), (34, 4, 'pe_grass', 0.6), (43, 4, 'pe_berry', 1.4), (59, 6, 'pe_lamp', 0.2)],
-                man=(13, 47), woman=(23, 45), elder=(41, 43), gran=(0, 49), child=(32, 45), fiddler=(50, 50), cake=(19, 61), bowl=(2, 62), plates=((6, 13, 53), (9, 37, 54), (5, 37, 48)), far=42.5, left=(-8, 52), flies=((60, 54, 3), (53, 58, 12), (59, 60, 21), (51, 55, 27))),
+                man=(13, 47), woman=(23, 45), elder=(41, 43), gran=(0, 49), child=(32, 45), fiddler=(50, 50), cake=(19, 61), bowl=(2, 59), plates=((6, 13, 53), (9, 37, 54), (5, 37, 48)), far=42.5, left=(-8, 52), flies=((60, 54, 3), (53, 58, 12), (59, 60, 21), (51, 55, 27))),
 }
 
 
@@ -480,7 +484,7 @@ def story_far(T, P, p):
     """Those beyond the table. The man behind the cake takes a berry and eats it with his eyes shut, and the child beside the woman throws up an arm and laughs; the old man at the far end lifts his glass."""
     glad = 8 <= p <= 11
     x, y = P['man']
-    T.sprite(rows_of(MAN, r3='.zzsszz.', r5='.ssmmss.') if glad else MAN, x, y, MAN_INK)
+    T.sprite(rows_of(MAN, r3='.zzsszz.', r4='.ssssss.') if glad else MAN, x, y, MAN_INK)
     T.sprite(WOMAN, *P['woman'], WOMAN_INK)
     x, y = P['child']
     T.sprite(CHILD, x, y, CHILD_INK)
@@ -496,6 +500,9 @@ def story_far(T, P, p):
     if up:
         line(T, x + 6, y - 4, x + 7, y - 5 - up, 'pe_blue', 3.4)
         T.sprite(['Ww', 'Rr', 'RR', 's.'], x + 7, y - 5 - up, dict(W=('pe_social_cream', 9.0), w=('pe_social_cream', 7.0), R=('pe_berry', 7.4), r=('pe_berry', 6.4), s=('pe_skin', 7.2)))
+
+
+LEAN = {10: (1, 0), 11: (1, 1), 12: (2, 2), 13: (2, 2), 14: (1, 1), 15: (1, 1), 16: (1, 2), 17: (1, 2), 18: (1, 2), 19: (1, 1)}      # how far down and forward the grandmother leans, pose by pose
 
 
 def story_near(T, P, p):
@@ -514,14 +521,17 @@ def story_near(T, P, p):
         elif p in (7, 8):
             T.sprite(SMALL_BERRY, reach[0] - 1, reach[1], CAKE_INK)
     x, y = P['gran']
-    T.sprite(GRAN, x, y, GRAN_INK)
+    low, on = LEAN.get(p, (0, 0))                                                         # she leans: her shoulders come down, her head down and forward
+    T.sprite(GRAN[8:len(GRAN) - low], x, y, GRAN_INK)
+    T.sprite(GRAN[:8], x + on, y - 12 + low + (low > 1), GRAN_INK)
     rest = (x + 12, y - 1)
-    over_ = (cx - 5, cy - 22)
     set_ = (cx + 1, cy - 18)
-    at, held = {11: ((11, by - 10), 0), 12: ((8, by - 9), 0), 13: ((8, by - 9), 1), 14: ((10, by - 12), 1), 15: (over_, 1), 16: ((cx - 2, cy - 21), 1), 17: (set_, 0), 18: (set_, 0), 19: ((cx - 3, cy - 20), 0), 20: ((cx - 6, cy - 18), 0)}.get(p, (rest, 0))
+    at, held = {11: ((11, by - 10), 0), 12: ((8, by - 8), 0), 13: ((8, by - 8), 1), 14: ((10, by - 12), 1), 15: ((cx - 5, cy - 20), 1), 16: ((cx - 3, cy - 19), 1), 17: (set_, 0), 18: (set_, 0), 19: ((cx - 3, cy - 18), 0), 20: ((cx - 5, cy - 17), 0)}.get(p, (rest, 0))
     if held:
         T.sprite(BERRY, at[0], at[1] + 6, CAKE_INK)
-    arm(T, (x + 8, y - 8), at, ('pe_bay', 5.8), 8.0)
+    a = (x + 8 + on // 2, y - 8 + low)
+    bend = {11: (12, y - 4), 12: (13, y - 3), 13: (13, y - 3), 14: (13, y - 3), 15: (x + 12, y - 2), 16: (x + 13, y - 2), 17: (x + 13, y - 2), 18: (x + 13, y - 2), 19: (x + 12, y - 2), 20: (x + 11, y - 2)}.get(p)
+    arm(T, a, at, ('pe_bay', 5.8), 8.0, elbow=bend)
 
 
 # low over the grass: column, row, the pose each is brightest at
