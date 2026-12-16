@@ -245,6 +245,11 @@
    "id": "kentucky",
    "title": "Kentucky",
    "about": "Kentucky at the turn of May: foals on bluegrass, stone fences, sandstone arches, a moonbow, and race day with mint juleps."
+  },
+  {
+   "id": "british-columbia",
+   "title": "British Columbia",
+   "about": "British Columbia in May: the Pacific shore, old forests, island meadows, and sandpipers by the thousand."
   }
  ],
  "designs": [
@@ -12407,6 +12412,328 @@
     "title": "Bluegrass Morning",
     "description": "Two mares and their new foals on a Kentucky bluegrass farm at sunrise, with dark plank fences over the hills and mist in the hollows.",
     "gif": "gallery/bluegrass-foals-art.gif"
+   }
+  },
+  {
+   "template": "stanley-park-seawall",
+   "title": "Stanley Park",
+   "description": "Cyclists and walkers follow the seawall round Stanley Park in Vancouver at sunset, with freighters at anchor in the bay and a heron fishing from the rocks.",
+   "tags": [
+    "vancouver",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/stanley-park-seawall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "stanley-park-seawall-art",
+    "title": "Stanley Park",
+    "description": "Cyclists and walkers follow the seawall round Stanley Park in Vancouver at sunset, with freighters at anchor in the bay and a heron fishing from the rocks.",
+    "gif": "gallery/stanley-park-seawall-art.gif"
+   }
+  },
+  {
+   "template": "grizzly-estuary",
+   "title": "Grizzly Estuary",
+   "description": "A grizzly and her two cubs graze the bright green sedge of a fjord estuary under steep misty mountains, with gulls along the tidal channel.",
+   "tags": [
+    "grizzly",
+    "estuary",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/grizzly-estuary.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "grizzly-estuary-art",
+    "title": "Grizzly Estuary",
+    "description": "A grizzly and her two cubs graze the bright green sedge of a fjord estuary under steep misty mountains, with gulls along the tidal channel.",
+    "gif": "gallery/grizzly-estuary-art.gif"
+   }
+  },
+  {
+   "template": "okanagan-vineyard",
+   "title": "Okanagan Vineyard",
+   "description": "Vines in new leaf slope down to long blue Okanagan Lake at golden hour, dry hills across the water, as a quail family hurries across the row.",
+   "tags": [
+    "okanagan",
+    "vineyard",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/okanagan-vineyard.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "okanagan-vineyard-art",
+    "title": "Okanagan Vineyard",
+    "description": "Vines in new leaf slope down to long blue Okanagan Lake at golden hour, dry hills across the water, as a quail family hurries across the row.",
+    "gif": "gallery/okanagan-vineyard-art.gif"
+   }
+  },
+  {
+   "template": "tofino-surf",
+   "title": "Tofino",
+   "description": "Surfers in wetsuits carry their boards over shining wet sand at Tofino after sunset, a dog running ahead, with bent pines on a rocky islet.",
+   "tags": [
+    "tofino",
+    "surfing",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/tofino-surf.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "tofino-surf-art",
+    "title": "Tofino",
+    "description": "Surfers in wetsuits carry their boards over shining wet sand at Tofino after sunset, a dog running ahead, with bent pines on a rocky islet.",
+    "gif": "gallery/tofino-surf-art.gif"
+   }
+  },
+  {
+   "template": "sandpiper-flock",
+   "title": "Sandpipers",
+   "description": "Thousands of western sandpipers wheel as one silver cloud over the Fraser River mudflats in British Columbia, with snowy mountains behind and the tide coming in.",
+   "tags": [
+    "birds",
+    "britishcolumbia",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/sandpiper-flock.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "sandpiper-flock-art",
+    "title": "Sandpipers",
+    "description": "Thousands of western sandpipers wheel as one silver cloud over the Fraser River mudflats in British Columbia, with snowy mountains behind and the tide coming in.",
+    "gif": "gallery/sandpiper-flock-art.gif"
+   }
+  },
+  {
+   "template": "camas-meadow",
+   "title": "Camas Meadow",
+   "description": "Blue camas flowers fill a meadow under a twisted Garry oak on Vancouver Island, with the sea behind and a rufous hummingbird hovering from flower to flower.",
+   "tags": [
+    "wildflowers",
+    "hummingbird",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/camas-meadow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "camas-meadow-art",
+    "title": "Camas Meadow",
+    "description": "Blue camas flowers fill a meadow under a twisted Garry oak on Vancouver Island, with the sea behind and a rufous hummingbird hovering from flower to flower.",
+    "gif": "gallery/camas-meadow-art.gif"
+   }
+  },
+  {
+   "template": "haida-gwaii-beach",
+   "title": "Haida Gwaii Shore",
+   "description": "Two bald eagles sit on a silver drift log on a long misty beach on Haida Gwaii while a thin sheet of water slides over the gravel and the agates in it light up.",
+   "tags": [
+    "eagle",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/haida-gwaii-beach.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "haida-gwaii-beach-art",
+    "title": "Haida Gwaii Shore",
+    "description": "Two bald eagles sit on a silver drift log on a long misty beach on Haida Gwaii while a thin sheet of water slides over the gravel and the agates in it light up.",
+    "gif": "gallery/haida-gwaii-beach-art.gif"
+   }
+  },
+  {
+   "template": "gulf-islands-ferry",
+   "title": "Active Pass",
+   "description": "A white ferry comes through Active Pass between the wooded Gulf Islands of British Columbia, past a reef of sea lions and a red-barked arbutus leaning over the water.",
+   "tags": [
+    "britishcolumbia",
+    "ferry",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/gulf-islands-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "gulf-islands-ferry-art",
+    "title": "Active Pass",
+    "description": "A white ferry comes through Active Pass between the wooded Gulf Islands of British Columbia, past a reef of sea lions and a red-barked arbutus leaning over the water.",
+    "gif": "gallery/gulf-islands-ferry-art.gif"
+   }
+  },
+  {
+   "template": "lynn-canyon-bridge",
+   "title": "Canyon Footbridge",
+   "description": "A swaying footbridge crosses a green canyon pool in North Vancouver, with dripping cedars and a dipper diving from a boulder below.",
+   "tags": [
+    "canyon",
+    "forest",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/lynn-canyon-bridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "lynn-canyon-bridge-art",
+    "title": "Canyon Footbridge",
+    "description": "A swaying footbridge crosses a green canyon pool in North Vancouver, with dripping cedars and a dipper diving from a boulder below.",
+    "gif": "gallery/lynn-canyon-bridge-art.gif"
+   }
+  },
+  {
+   "template": "howe-sound",
+   "title": "Howe Sound",
+   "description": "Mountains drop straight into Howe Sound in layers of blue at evening, as headlights wind along the coast road and one sailboat turns below.",
+   "tags": [
+    "fjord",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/howe-sound.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "howe-sound-art",
+    "title": "Howe Sound",
+    "description": "Mountains drop straight into Howe Sound in layers of blue at evening, as headlights wind along the coast road and one sailboat turns below.",
+    "gif": "gallery/howe-sound-art.gif"
+   }
+  },
+  {
+   "template": "helmcken-falls",
+   "title": "Helmcken Falls",
+   "description": "Helmcken Falls plunges off a forested plateau into a deep round canyon of spray in Wells Gray, British Columbia, as swifts circle below the rim.",
+   "tags": [
+    "waterfall",
+    "canada",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/helmcken-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "helmcken-falls-art",
+    "title": "Helmcken Falls",
+    "description": "Helmcken Falls plunges off a forested plateau into a deep round canyon of spray in Wells Gray, British Columbia, as swifts circle below the rim.",
+    "gif": "gallery/helmcken-falls-art.gif"
+   }
+  },
+  {
+   "template": "cathedral-grove",
+   "title": "Cathedral Grove",
+   "description": "A tiny walker looks up at giant Douglas firs on Vancouver Island while shafts of sun slant down onto the ferns.",
+   "tags": [
+    "forest",
+    "sunbeams",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "nature",
+   "face_gif": "gallery/cathedral-grove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06332C",
+   "date": "#5E1020",
+   "art": {
+    "template": "cathedral-grove-art",
+    "title": "Cathedral Grove",
+    "description": "A tiny walker looks up at giant Douglas firs on Vancouver Island while shafts of sun slant down onto the ferns.",
+    "gif": "gallery/cathedral-grove-art.gif"
+   }
+  },
+  {
+   "template": "vancouver-dusk",
+   "title": "Vancouver at Dusk",
+   "description": "Vancouver's glass towers light up along the water at dusk under snowy mountains, and a small foot ferry crosses.",
+   "tags": [
+    "vancouver",
+    "skyline",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "creative",
+   "face_gif": "gallery/vancouver-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#DCEEFF",
+   "date": "#FFB9B4",
+   "art": {
+    "template": "vancouver-dusk-art",
+    "title": "Vancouver at Dusk",
+    "description": "Vancouver's glass towers light up along the water at dusk under snowy mountains, and a small foot ferry crosses.",
+    "gif": "gallery/vancouver-dusk-art.gif"
+   }
+  },
+  {
+   "template": "victoria-harbour",
+   "title": "Victoria Harbour",
+   "description": "Victoria's inner harbour at night: the parliament outlined in white bulbs, a lamp post with a basket of flowers, and little boats rocking at the dock.",
+   "tags": [
+    "victoria",
+    "harbour",
+    "pixelart"
+   ],
+   "collection": "british-columbia",
+   "category": "creative",
+   "face_gif": "gallery/victoria-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#DCEEFF",
+   "date": "#FFB9B4",
+   "art": {
+    "template": "victoria-harbour-art",
+    "title": "Victoria Harbour",
+    "description": "Victoria's inner harbour at night: the parliament outlined in white bulbs, a lamp post with a basket of flowers, and little boats rocking at the dock.",
+    "gif": "gallery/victoria-harbour-art.gif"
    }
   }
  ]
