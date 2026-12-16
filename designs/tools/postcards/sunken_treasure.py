@@ -1,8 +1,8 @@
 """Sunken Treasure: two divers find an iron-bound chest of gold on a reef, the high carved stern of a galleon behind them. An adventure film that never was: no skull, no flag, no name, nobody's characters. Part of Film IV: Summer Matinee.
 
-The picture: one shaft of sun falls through deep blue-green water on a wooden chest that has tipped over on the sand. Its lid is thrown back and a heap of coins has poured out, with a silver goblet and three cut gems in it. One diver swims in from the left over the sand with a torch in her far hand and lifts a coin into the light; the other floats back on the right and throws up both hands. Behind them a galleon leans on the reef, seen from its starboard quarter: two rows of stern windows, a carved rail, planks that end in a ragged hole, bare ribs, the stump of a mast and two slack ropes. Pink reef fish scatter through the light.
+The picture: one shaft of sun falls through deep blue-green water on a wooden chest that has tipped over on the sand. Its lid is thrown back and a heap of coins has poured out, with a silver goblet and three cut gems in it. One diver swims in from the left over the sand with a torch in her far hand and lifts a coin into the light; the other, in a dark hood and a pale mask, drifts over backwards on the right and throws up both hands. Behind them a galleon leans on the reef, seen from its starboard quarter: two rows of stern windows, a carved rail, planks that end in a ragged hole, bare ribs, the stump of a mast and two slack ropes. Pink reef fish scatter through the light.
 
-Scale, in the art: 11 px to the metre at the divers (she is 28 px from head to fin tip, 2.5 m, about 4.5 m from our eye; he is a little nearer, 30 px at 12 to the metre), 18 px at the chest (21 px, 1.2 m wide, 2.8 m away) and 4 px at the galleon (12 m away: 9 m of it stand clear of the reef). On the face the chest is 17 px to the metre, the divers keep their scale, and the galleon is 3 px, 16 m away.
+Scale, in the art: 11 px to the metre at the divers (she is 28 px from head to fin tip, 2.5 m, about 4.5 m from our eye; he is a little nearer, 12 px to the metre), 18 px at the chest (21 px, 1.2 m wide, 2.8 m away) and 4 px at the galleon (12 m away: 9 m of it stand clear of the reef). On the face the chest is 17 px to the metre, the divers keep their scale, and the galleon is 3 px, 16 m away.
 
 What is bent: gold does not glow under water, it only throws back the sun, but here its light warms the sand and the divers. Wood seldom lasts in warm seas, where shipworm eats it. The coins are drawn about six times too large, so that each is a coin. And real divers leave a wreck as they find it, which is why the coin goes back.
 
@@ -10,7 +10,7 @@ The story, one a loop: frame 0 is the discovery, the coin held up, both hands in
 
 The motion: she moves on the first frame of every three, he on the second, the fish on the third, 16 moves a loop, so no two ever change the picture together. The wave of light and the bubbles take the shared beat of 32 poses.
 
-The face: the clock and date stand on open water above the wreck. The shaft comes down through the column on the right, where one fish and his bubbles climb; nothing changes at columns 10 to 54 above row 28.
+The face: the clock and date stand on open water above the wreck. The shaft comes down through the column on the right, where he floats clear of the sand with one fish and his bubbles above him; another fish darts up the column on the left; nothing changes at columns 10 to 54 above row 28.
 """
 import math
 import os
@@ -160,8 +160,8 @@ def segment(T, a, b, name, step):
         T.dot(math.floor(a[0] + (b[0] - a[0]) * i / n + 0.5), math.floor(a[1] + (b[1] - a[1]) * i / n + 0.5), name, step)
 
 
-def rods(T, parts, warm=None):
-    """Tapering rods, the first the furthest: ((x, y), (x, y), half width, half width, ramp, step). Each pixel goes whole to the rod that covers most of it; a pixel with open water above it is lit, one with open water below it is shaded. warm: steps added by the gold's light."""
+def rods(T, parts, warm=None, rim=0.0):
+    """Tapering rods, the first the furthest: ((x, y), (x, y), half width, half width, ramp, step). Each pixel goes whole to the rod that covers most of it; a pixel with open water above it is lit, one with open water below it is shaded. warm: steps added by the gold's light; rim: steps added on the left edge, toward the shaft of sun."""
     gy, gx = np.mgrid[0:N * SS, 0:N * SS]
     px, py = (gx + 0.5) / SS - 0.5, (gy + 0.5) / SS - 0.5
     owner = np.full(px.shape, -1)
@@ -174,7 +174,7 @@ def rods(T, parts, warm=None):
     on, best = share.sum(0) >= 0.5, share.argmax(0)
     for y, x in zip(*np.nonzero(on)):
         up, down = y > 0 and not on[y - 1, x], y < N - 1 and not on[y + 1, x]
-        T.dot(x, y, parts[best[y, x]][4], parts[best[y, x]][5] + 0.9 * up - 0.9 * (down and not up) + (warm[y, x] if warm is not None else 0))
+        T.dot(x, y, parts[best[y, x]][4], parts[best[y, x]][5] + 0.9 * up - 0.9 * (down and not up) + (warm[y, x] if warm is not None else 0) + rim * (x > 0 and not on[y, x - 1]))
 
 
 def bend(a, b, upper, lower, side):
@@ -193,12 +193,12 @@ PLAN = {
         water=[(0, 5.5), (14, 4.6), (30, 3.6), (46, 3.0), (63, 2.6)],
         shaft=(49, 5, 40, 13, 3.2), bed=44,
         stern=(1, 43, 1.0), chest=(36, 52, 0.96),
-        one=(21, 45), two=(53, 12), school=(35, 23)),
+        one=(21, 45), two=(57, 13), school=(35, 23), shade=(58, 52, 6)),
     False: dict(
         water=[(0, 4.5), (14, 4.25), (25, 4.0), (30, 3.75), (48, 3.0), (63, 2.6)],
         shaft=(60, 4, 45, 10, 2.8), bed=48,
         stern=(0, 51, 0.74), chest=(34, 54, 0.9),
-        one=(19, 48), two=(56, 33), school=(33, 32)),
+        one=(19, 50), two=(59, 24), school=(33, 32), shade=(59, 60, 6)),
 }
 
 
@@ -339,7 +339,7 @@ CORAL = {
               'lmllmmlmn',
               '.mmlmmnn.']}
 REEF = {True: (('round', LILAC, -3, 58, 4.2), ('tubes', ROSE, 57, 63, 4.6), ('round', ROSE, 50, 64, 3.4)),
-        False: (('round', LILAC, -4, 63, 4.2), ('round', ROSE, 55, 65, 3.8))}
+        False: (('round', LILAC, -4, 63, 4.2),)}
 
 
 def reef(T, art, warm):
@@ -458,15 +458,21 @@ HEAD_ONE = ['.bb.hhh..',          # looking to the right: dark curls tied back, 
             '..sfffsff',
             '..sssrrr.',
             '...ssrRr.']
-HEAD_TWO = ['..hHHhh..',          # looking to the left and down at the gold, brows raised, eyes wide
-            '.hHhhhhh.',
-            'fffffffhh',
-            'fbgGbgfsh',
-            'fegGegfss',
-            'fogGogfsS',
-            'fffzfffS.',
-            '.rrrsss..',
-            '.RrrsS...']
+HEAD_TWO = ['...nnnnn.',          # a dark hood, the head tipped back and turned to the left: a pale mask with a glint in its corner, eyes wide, the mouthpiece and the chin under it
+            '..nNNnnnn',
+            '.fffffffn',
+            '.fwgggGfn',
+            'fgeigeifn',
+            'fggGzggfn',
+            '.ffffffsn',
+            '.rrssssn.',
+            'Rrrszsn..',
+            '..zzzn...']
+PALM = ['.s..',          # an open hand: the fingers as one soft block, the thumb out toward the head
+        'sss.',
+        'sss.',
+        'ssSs',
+        '.zz.']
 
 
 def warmth(art):
@@ -499,55 +505,96 @@ def diver_one(T, art, hand, warm, kick):
     T.sprite(['sS', 'zs'], int(round(hand[0])), int(round(hand[1])) - 1, dict(s=(SKIN, skin + 1.4), S=(SKIN, skin + 2.2), z=(SKIN, skin)))
 
 
-def diver_two(T, art, up, warm, kick):
-    """He floats back on the right, upright, facing the chest. up: 0 hands low, 1 both thrown up."""
-    x, y = PLAN[art]['two']
-    neck, hip = (x + 0.5, y + 6), (x + 1.5, y + 14)
-    w = 0.6 * warm
-    L, R = (x - 2.5, y + 7), (x + 3.5, y + 7)
+LIMBS = {          # his joints, from the middle of his head: hip, then knee, ankle and fin tip of the far leg and the near one, the hands low and the hands up
+    True: dict(hip=(-6, 12.5), far=((-3.4, 18), (0.2, 21.4), (3.6, 25)), near=((-11, 12.2), (-13, 17), (-17.5, 19.6)),
+               low=((-10.5, 8.5), (4, 13)), high=((-10.5, -3.5), (3.4, -7))),
+    False: dict(hip=(-5, 13), far=((-1.6, 18.4), (0.2, 23.2), (1.6, 28)), near=((-10.6, 10.6), (-14.4, 9.4), (-18.8, 8.2)),
+                low=((-6, 9), (2, 13)), high=((-7, 8), (2, -6)))}
 
-    def hand(low, high):
-        a = up
-        return low[0] + (high[0] - low[0]) * a, low[1] + (high[1] - low[1]) * a
-    hl, hr = hand((x - 5.5, y + 11), (x - 7, y - 1.4)), hand((x + 5.4, y + 12), (x + 5.9, y - 2.4))
-    el, er = bend(L, hl, 4.4, 4.4, -1), bend(R, hr, 4.4, 4.4, 1)
-    k1, k2 = (x - 1.5 - kick, y + 17.4), (x + 3 + 0.5 * kick, y + 17.6)
-    a1, a2 = (x + 0.5 - kick, y + 20.4), (x + 4.6, y + 20.8)
-    f1, f2 = (x - 3 - kick, y + 24), (x + 6.6 + kick, y + 25)
-    if not art:          # on the face he hangs lower, so his legs are drawn up behind him, clear of the sand
-        k1, k2 = (x - 1.4, y + 18 + 0.5 * kick), (x + 2.5, y + 17.5)
-        a1, a2 = (x + 2, y + 20.6 + 0.5 * kick), (x + 5.6, y + 19)
-        f1, f2 = (x + 4.4, y + 25 + 0.5 * kick), (x + 8.6, y + 22.5 + 0.5 * kick)
-    rods(T, [((x + 4, y + 5), (x + 4.6, y + 12), 1.6, 1.6, STEEL, 5.4),
-             (a2, f2, 0.9, 1.5, LILAC, 4.6), ((x + 2.5, y + 14), k2, 1.6, 1.3, NAVY, 3.4), (k2, a2, 1.2, 0.9, NAVY, 3.6),
-             (a1, f1, 1.0, 1.7, LILAC, 6.0), ((x + 0.8, y + 14), k1, 1.7, 1.4, NAVY, 5.0), (k1, a1, 1.3, 0.95, NAVY, 5.2),
-             (neck, hip, 2.9, 2.1, LILAC, 5.0),
-             (R, er, 1.3, 1.1, LILAC, 5.6), (er, hr, 1.1, 0.9, LILAC, 6.2), (L, el, 1.4, 1.15, LILAC, 6.4), (el, hl, 1.1, 0.9, LILAC, 7.0)], w)
-    segment(T, (x - 1, y + 8), (x - 0.5, y + 13), NAVY, 2.0)
-    segment(T, (x + 2, y + 8), (x + 2.5, y + 13), NAVY, 2.0)
-    skin = 7.0
-    T.sprite(HEAD_TWO, x - 4, y - 4, dict(h=(HAIR, 4.4), H=(HAIR, 5.8), f=(GOLD, 4.4), g=(SKIN, skin + 0.2), G=(SKIN, skin + 1.2), b=(HAIR, 4.0), e=(HAIR, 0), o=(HAIR, 1.8), z=(SKIN, skin - 1), s=(SKIN, skin - 0.4), S=(SKIN, skin - 1.4), r=(STEEL, 4.0), R=(STEEL, 7.0)))
-    for (hx, hy), flip in ((hl, False), (hr, True)):
-        T.sprite(['s.s', 'sSs', '.sz'], int(round(hx)) - 1, int(round(hy)) - 2, dict(s=(SKIN, skin + 1), S=(SKIN, skin + 1.6), z=(SKIN, skin - 1)), flip=flip)
+
+def diver_two(T, art, up, warm, kick):
+    """He floats back from the gold on the right, his body leaning away from it, knees bent and fins trailing. up: 0 hands low, 1 both thrown up."""
+    x, y = PLAN[art]['two']
+    J = LIMBS[art]
+
+    def at(p, dx=0.0, dy=0.0):
+        return x + p[0] + dx, y + p[1] + dy
+    neck, hip = at((0, 5)), at(J['hip'])
+    ux, uy = (hip[0] - neck[0]) / math.dist(neck, hip), (hip[1] - neck[1]) / math.dist(neck, hip)          # down his back; (uy, -ux) points behind him
+
+    def back(q, off):
+        return neck[0] + ux * q + uy * off, neck[1] + uy * q - ux * off
+    L, R = back(1.6, -2.0), back(1.4, 2.2)
+    hl, hr = (tuple(a + (b - a) * up for a, b in zip(at(lo), at(hi))) for lo, hi in zip(J['low'], J['high']))
+    el, er = bend(L, hl, 4.4, 4.6, -1), bend(R, hr, 5.0, 5.2, 1)
+    k2, a2, f2 = at(J['far'][0]), at(J['far'][1], 0, 0.5 * kick), at(J['far'][2], 0, kick)
+    k1, a1, f1 = at(J['near'][0], 0, -0.5 * kick), at(J['near'][1], 0, -0.5 * kick), at(J['near'][2], 0, -kick)
+    w = 0.6 * warm
+    skin = 6.4
+
+    def palm(hx, hy, flip):
+        T.sprite(PALM, int(round(hx)) - 2, int(round(hy)) - 4, dict(s=(SKIN, skin + 1.2), S=(SKIN, skin + 0.4), z=(SKIN, skin - 1)), flip=flip)
+    palm(*hr, True)          # the far hand, behind his head and the tank on its way up
+    rods(T, [(R, er, 1.3, 1.1, LILAC, 2.8), (er, hr, 1.1, 0.9, LILAC, 3.2),
+             (back(0.6, 3.4), back(7.6, 3.6), 1.5, 1.5, STEEL, 6.4),
+             (a2, f2, 0.8, 1.6, LILAC, 4.4), (hip, k2, 1.9, 1.6, LILAC, 2.2), (k2, a2, 1.5, 1.1, LILAC, 2.4),
+             (a1, f1, 0.9, 1.8, LILAC, 6.0), (hip, k1, 2.0, 1.7, LILAC, 3.4), (k1, a1, 1.6, 1.2, LILAC, 3.6),
+             (back(5, 0), hip, 2.3, 1.9, LILAC, 3.4),
+             (back(0.6, 0), back(5.6, 0), 2.5, 2.5, NAVY, 1.6),
+             (L, el, 1.4, 1.15, LILAC, 3.8), (el, hl, 1.15, 0.9, LILAC, 4.2)], w, 1.3)
+    segment(T, back(1.2, -0.4), back(6.4, -0.6), STEEL, 4.6)          # the vest's strap
+    segment(T, back(5.8, -1.8), back(6.2, 1.8), STEEL, 3.4)
+    for a, b in ((hip, k1), (k1, a1), (L, el)):          # a pale panel down the side of the suit
+        segment(T, a, b, LILAC, 7.0)
+    T.sprite(HEAD_TWO, x - 4, y - 5, dict(n=(NAVY, 1.2), N=(NAVY, 3.2), f=(STEEL, 7.6), w=(STEEL, 10), g=(SKIN, skin + 0.2), G=(SKIN, skin + 1.2), i=(STEEL, 8.6), e=(HAIR, 0.6), s=(SKIN, skin - 0.2), z=(SKIN, skin - 1.8), r=(GREEN, 3.0), R=(GREEN, 5.4)))
+    hose = [(x - 3.6, y + 4), (x - 3, y + 6), (x + 0.4, y + 7), (x + 3.6, y + 5.6)]          # from the mouthpiece over the shoulder to the tank
+    for a, b in zip(hose, hose[1:]):
+        segment(T, a, b, GREEN, 3.0)
+    palm(*hl, False)
 
 
 # ---- the fish
 
-FISH = {'left': ['..kkk..k', 'kkellkkl', '.lllllm.', '..mmm.mm'], 'small': ['..kk..k', 'kkellkl', '.lllmm.', '..mm..m']}
-# each fish: its place in the school, and where it darts to when the school bursts; both from the school's middle
+FISH = {          # all heading left: one fin above, one below, a forked tail on a thin stem
+    'large': ['...kk....',
+              '.kekkk..k',
+              'kkllllkk.',
+              '..mmmm..m',
+              '...mm....'],
+    'middle': ['..kkk..k',
+               'kekllkk.',
+               '..mmm..m',
+               '..mm....'],
+    'small': ['.kk.k',
+              'kelk.',
+              '.mm.m'],
+    'up': ['.kk.....',          # darting up and away
+           'kekk....',
+           'klllkk..',
+           '.mllll.k',
+           '..mmmlk.',
+           '......k.'],
+    'turn': ['.kk..',          # turning, seen half from in front
+             'kelk.',
+             'llllk',
+             '.mm..']}
+FISH['down'] = [row.translate(str.maketrans('km', 'mk')) for row in FISH['up'][::-1]]
+# each fish: its place in the school, its drawing there, where it darts to when the school bursts, and its drawing then, heading left or not; places from the school's middle
 SCHOOL = {
-    True: (((-1, -10), (-3, -20)), ((6, -7), (5, -19)), ((-7, -6), (-5, -11)), ((-1, -2), (4, -5)), ((5, 2), (7, 2)), ((-9, 1), (-11, 3)), ((-2, 5), (1, 7))),
-    False: (((1, -3), (-2, -3)), ((-8, -1), (-15, -2)), ((8, -2), (8, -3)), ((-2, 3), (-8, 4)), ((26, -13), (26, -25)))}
+    True: (((-2, -11), 'middle', (-4, -19), 'up', True), ((5, -8), 'small', (5, -19), 'turn', False), ((-8, -5), 'large', (-5, -10), 'large', True), ((1, -3), 'middle', (5, -7), 'up', False),
+           ((4, 3), 'small', (4, 1), 'small', False), ((-9, 2), 'middle', (-12, 2), 'down', True), ((-3, 6), 'large', (-2, 8), 'middle', True)),
+    False: (((1, -1), 'middle', (0, -1), 'up', True), ((-8, 0), 'large', (-15, 0), 'middle', True), ((-27, -8), 'small', (-28, -19), 'up', True), ((-2, 4), 'small', (-7, 5), 'down', True),
+            ((26, -24), 'small', (26, -28), 'up', True))}
 
 
 def fishes(T, art, t):
     cx, cy = PLAN[art]['school']
     burst = (1.0, 1.0, 0.9, 0.75, 0.6, 0.45, 0.3, 0.15, 0, 0, 0, 0, 0.1, 0.45, 0.75, 0.92)[t]
-    for n, ((ax, ay), (bx, by)) in enumerate(SCHOOL[art]):
+    out = t >= 12 or t < 2
+    for (ax, ay), calm, (bx, by), fled, left in SCHOOL[art]:
         x, y = cx + ax + (bx - ax) * burst, cy + ay + (by - ay) * burst
-        out = t >= 12 or t < 2
-        left = (bx < ax) == out
-        T.sprite(FISH['left' if n % 3 else 'small'], int(round(x)) - 3, int(round(y)) - 1, dict(k=(ROSE, 7.8), l=(ROSE, 6.6), m=(ROSE, 5.0), e=(ROSE, 0.4)), flip=not left)
+        rows = FISH[fled if out else calm]
+        T.sprite(rows, int(round(x)) - len(rows[0]) // 2, int(round(y)) - len(rows) // 2, dict(k=(ROSE, 7.8), l=(ROSE, 6.6), m=(ROSE, 5.0), e=(ROSE, 0.4)), flip=left != out)
 
 
 # ---- the story
@@ -573,7 +620,7 @@ UP = (1, 1, 1, 1, 0.85, 0.65, 0.45, 0.25, 0.1, 0, 0, 0, 0.3, 0.7, 1, 1)
 
 def air(T, art, p):
     """Short strings of bubbles from both divers, climbing and thinning out."""
-    for (x, y), start, top in (((PLAN[art]['one'][0] + 4, PLAN[art]['one'][1] - 5), 4, 12 if art else 30), ((PLAN[art]['two'][0] + (-2 if art else 1), PLAN[art]['two'][1] - 6), 18, -3)):
+    for (x, y), start, top in (((PLAN[art]['one'][0] + 4, PLAN[art]['one'][1] - 5), 4, 12 if art else 30), ((PLAN[art]['two'][0] + (-5 if art else 0), PLAN[art]['two'][1] - (2 if art else 7)), 18, -3)):
         for i in range(3):
             u = ((p - start) % 32 - 3 * i) * 1.5
             if 0 <= u <= y - top:
@@ -589,7 +636,11 @@ def scene(art, k=0):
     T = Tones()
     sea(T, art)
     stern(T, art)
+    if not art:          # smaller and further off on the face, so its pale wood is lit a little more
+        T.step[(T.name == T.index(HULL)) & (T.step > 3)] += 0.9
     bed(T, art, warm)
+    sx, sy, wide = PLAN[art]['shade']          # his soft shadow on the sand
+    T.step[T.name == T.index(SAND)] -= whole(1.3 * np.exp(-(((XX - sx) / wide) ** 2 + ((YY - sy) / 1.7) ** 2) ** 2), 2)[T.name == T.index(SAND)]
     air(T, art, p)
     diver_two(T, art, UP[t2], warm, (0, 0.5, 1, 0.5)[t2 % 4])
     fishes(T, art, t3)
