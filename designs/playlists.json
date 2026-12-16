@@ -515,6 +515,50 @@
     "sequoia-giants-art",
     "joshua-tree-stars-art"
    ]
+  },
+  {
+   "id": "oregon",
+   "title": "Oregon",
+   "description": "Oregon in late May: waterfalls, painted hills, a volcano lake and the Columbia Gorge in flower, in animated pixel art.",
+   "soundtrack": "soundtrack-oregon",
+   "designs": [
+    "painted-hills-art",
+    "steens-wild-horses-art",
+    "smith-rock-climbers-art",
+    "gorge-wildflowers-art",
+    "mount-hood-orchards-art",
+    "wallowa-lake-art",
+    "rogue-river-drift-art",
+    "multnomah-falls-art",
+    "portland-roses-art",
+    "food-cart-pod-art",
+    "yaquina-head-light-art",
+    "crater-lake-snow-art",
+    "bridge-lift-art",
+    "oregon-dunes-dusk-art"
+   ]
+  },
+  {
+   "id": "oklahoma",
+   "title": "Oklahoma",
+   "description": "Oklahoma in late May: big storms, bison on the tallgrass prairie, red canyons and ripening wheat, in animated pixel art.",
+   "soundtrack": "soundtrack-oklahoma",
+   "designs": [
+    "black-mesa-stars-art",
+    "okc-canal-dusk-art",
+    "rodeo-dusk-art",
+    "natural-falls-hollow-art",
+    "turner-falls-art",
+    "tallgrass-bison-art",
+    "red-dirt-road-art",
+    "wichita-mountains-longhorns-art",
+    "onion-burger-diner-art",
+    "gloss-mountains-art",
+    "supercell-horizon-art",
+    "wheat-elevator-art",
+    "salt-plains-shorebirds-art",
+    "tulsa-deco-art"
+   ]
   }
  ]
 }
