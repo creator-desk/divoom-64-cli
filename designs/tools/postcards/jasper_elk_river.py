@@ -277,8 +277,8 @@ BULL = dict(wide=18, deep=4, legs=(2, 9), body=['..TTTTTTT...', '.RTTTTTtt...', 
           '.........hhhn.....', '.........hhhn.....', '.........hhhn.....', '.........thhn.....', '..........dh......', '..................']))
 COW = dict(wide=14, deep=3, legs=(2, 8), body=['.TTTTTTT..', 'RTTTTTtt..', 'rRtttttt..', 'rrttttttd.', '.rdtttttdd', '..ddbbbbdd'], heads=dict(
     walk=['........e.e....', '.........enn...', '.........hnnnm.', '........hhnn...', '.......hhhn....', '.......hhhn....', '.......hhhn....', '........thn....', '...............', '...............'],
-    down=['.......hhh......', '.......hhhhe.e..', '.......hhhhnne..', '........hhhnnnn.', '.........hh.nnnn', '.............nmm'],
-    drink=['.......hhh......', '.......hhhh.....', '.......hhhhh....', '........hhhhe...', '.........hhhnee.', '..........hnnn..', '...........nnnn.', '............nnn.', '.............mm.']), under=3)
+    down=['.......hh..e.e..', '.......hhhhhnn..', '.......hhhhhnnn.', '........hhh.nnnm', '................', '................'],
+    drink=['.......hh.......', '.......hhh......', '.......hhhh.....', '........hhhh.e..', '.........hhhne..', '.........ennnn..', '...........nnn..', '...........nnn..', '............mm..']), under=3)
 CALF = dict(wide=10, deep=2, legs=(1, 5), body=['.TTTTTt.', 'rTTTTTtt', 'rttttttt', '.dbbbbd.'], heads=dict(
     walk=['......e.e.', '......eHH.', '......HHHm', '......tH..', '......tt..', '..........', '..........'],
     up=['.....e.e..', '......eHHm', '......HHH.', '......tH..', '......tt..', '..........', '..........']))
@@ -339,7 +339,7 @@ def ripples(T, animal, x, water, head, still):
                 T.dot(x + c, water + row, 'ab_jasper_river', 4.9 - 0.4 * row - fade)
     if head == 'drink':
         for i in (-2, -1, 1, 2):
-            T.dot(x + 15 + i, water, 'ab_jasper_river', 7.0)
+            T.dot(x + 13 + i, water, 'ab_jasper_river', 7.0)
 
 
 # ---- the near spruces that hide the file's way in
