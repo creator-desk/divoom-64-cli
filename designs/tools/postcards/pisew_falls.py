@@ -1,6 +1,6 @@
 """pisew-falls: Pisew Falls twisting down between black spruces in northern Manitoba in long evening light, on a 64x64 LED panel.
 
-The picture. A calm river in the sky's blue and lilac bends out of the forest to a wide, uneven ledge, with a little tea-brown where it turns over. It falls in three strong sheets, gold and cream at the brow and lilac-blue below, which swing to the right one over the other, strike the rock
+The picture. A calm river in the sky's blue and lilac lies low behind a dark wooded shore and slips to a wide, uneven ledge, with a little tea-brown where it turns over. It falls in three strong sheets, gold and cream at the brow and lilac-blue below, which swing to the right one over the other, strike the rock
 at the right, turn hard and run away to the lower left as broken foam on deep water. Dark wet rock stands between the sheets. Ragged black spruces crowd both banks, their tips in the last sun, and mist leans up the rock
 at the turn. On the near bank two visitors stand at the rail of a boardwalk.
 
@@ -335,13 +335,15 @@ CLIFF = [([(46, 21), (66, 20), (66, 50), (57, 50), (55, 42), (52, 33), (48, 26)]
          ([(59, 29), (66, 27), (66, 37), (60, 36)], 3.4), ([(56, 41), (60, 36), (62, 44), (59, 49), (57, 48)], 4.2)]
 
 
-# the river above the fall, seen a little from above: its bank as corners from the far end among the trees, round to the lip; the lip itself, left to right, dips to the right where the water gathers
-RIVER = {True: dict(bank=[(27.5, 16.6), (36.5, 16.6), (35.5, 18), (33, 19), (33, 20), (38, 21), (44, 22.2), (48, 25), (48, 29), (2, 29), (2, 24), (6, 22.4), (12, 21.2), (17, 20.2), (22, 19), (25, 17.8)],
-                    lip=[(2, 25.4), (5, 24.6), (9, 24.2), (14, 23.4), (19, 24), (23, 25.2), (27, 24.8), (31, 25.4), (35, 27), (40, 27.8), (45, 27.4), (49, 26)],
-                    gleams=[(27, 17, 5, 7), (20, 20, 5, 7.5), (8, 23, 3, 7), (24, 22, 3, 6.5), (34, 23, 6, 6.5), (33, 24, 3, 8)], trees=[(33, 18, 2), (22, 19, 2), (15, 21, 3), (40, 22, 3)]),
+# the river above the fall, seen a little from above: its bank as corners from the far end among the trees, round to the lip, its back edge low and nearly level and lost behind trees at both ends; the lip itself, left to right, dips to the right where the water gathers
+RIVER = {True: dict(bank=[(2, 23.2), (9, 22.4), (12, 20.8), (28, 20.6), (36, 21.2), (42, 21.8), (48, 22.2), (48, 24), (48, 29), (2, 29)],
+                    lip=[(2, 25.4), (5, 24.8), (9, 24.4), (14, 23.8), (19, 24), (23, 24.8), (27, 24.4), (31, 24.8), (35, 25.4), (40, 26.2), (45, 25.8), (49, 25)],
+                    gleams=[(21, 22, 7, 3.5), (37, 24, 5, 3.0), (25, 23, 2, 3.0), (31, 23, 3, 5.0), (11, 23, 2, 3.0)], trees=[(26, 21, 3), (15, 21, 4), (38, 21, 5)]),
          False: dict(bank=[(27, 28.6), (36, 28.6), (34, 29.6), (38, 30.4), (45, 31.6), (47, 33), (47, 37), (6, 37), (5.6, 32.6), (7, 31.8), (14, 30.8), (21, 29.8)],
                      lip=[(2, 35.6), (4, 35), (5.6, 33), (9, 32.8), (14, 32.2), (19, 32.6), (23, 33.6), (27, 33.2), (31, 33.8), (35, 35), (40, 35.6), (45, 35.2), (49, 34)],
                      gleams=[(29, 29, 4, 7), (20, 31, 4, 7.5), (35, 32, 5, 6.5), (34, 33, 3, 8)], trees=[(31, 30, 3), (14, 31, 3), (41, 32, 3)])}
+# low dark spruces against the river's back edge, and a small wooded point in front of the water at the left
+SHORE = [(23, 21, 'tiny', 0), (34, 21, 'small', 1), (41, 20, 'tiny', 0), (37, 20, 'mid', 0), (46, 20, 'small', 0), (10, 23, 'mid', 0), (7, 24, 'small', 1), (13, 22, 'tiny', 1)]
 # where the water bends over the lip brown as tea: (first column, columns, rows, step)
 TEA = [(4, 4, 1, 5.4), (9, 4, 2, 5.8), (21, 3, 1, 5.0), (25, 5, 2, 5.6), (34, 4, 1, 5.2), (38, 2, 2, 5.8), (44, 3, 1, 5.0)]
 
@@ -354,8 +356,10 @@ def river(T, art):
     T.put((YY < low) & ~on & (T.name == T.index('mb_pisew_fall')), 'mb_spruce', 1.5)                    # no water stands above the lip
     top = min(y for _, y in R['bank'])
     far = np.clip((low - YY) / (9.0 if art else 5.0), 0, 1)
-    tone = 1.2 + 2.4 * far + 2.4 * (vn((XX + 2.5 * YY) / 5.0, YY / 1.4, 1.0, 5) - 0.5)                  # slanting patches, never a band
+    tone = (0.5 + 0.5 * far + 1.3 * (vn((XX + 2.5 * YY) / 7.0, YY / 1.4, 1.0, 5) - 0.5)) if art else 1.2 + 2.4 * far + 2.4 * (vn((XX + 2.5 * YY) / 5.0, YY / 1.4, 1.0, 5) - 0.5)                  # slanting patches, never a band
     T.put(on, 'mb_evening', whole(np.clip(tone, 0.2, 5.0), 1))
+    if art:                                                                                        # the far half a duller blue, under the trees
+        T.put(on & (tone > 0.85), 'mb_shield', 6.5)
     shore = on & ~np.roll(on, 1, axis=0)                                                            # the trees' shade under the far bank, in pieces
     T.put(shore & (vn(XX, YY, 2.6, 8) > 0.42) & (YY > top + 1), 'mb_shield', 5.0)
     for x, y, long, step in R['gleams']:
@@ -490,6 +494,9 @@ def scene(art, p=0):
     strays(T)
     river(T, art)
     faces(T, WEDGES['lip'], f)
+    if art:
+        for x, y, kind, flip in SHORE:
+            spruce(T, x, y, kind, -0.8, 1 + 2 * glow, flip=flip)
     faces(T, WEDGES['middle'][2:3], f)
     rapid(T, where(art, 'run'), p)
     faces(T, BANK, f)
