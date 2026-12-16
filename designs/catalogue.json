@@ -280,6 +280,11 @@
    "id": "nova-scotia",
    "title": "Nova Scotia",
    "about": "Nova Scotia in June: lupins, lighthouses, the Bay of Fundy's great tides, and lobster by the sea."
+  },
+  {
+   "id": "south-dakota",
+   "title": "South Dakota",
+   "about": "South Dakota in June: striped badlands, bison on the prairie, granite needles and a sky full of stars."
   }
  ],
  "designs": [
@@ -14696,6 +14701,328 @@
     "title": "Kejimkujik",
     "description": "A canoe crosses the firelight on a still lake at Kejimkujik in Nova Scotia, under the stars: tall pines, a campfire on a small island, and a barred owl looking on.",
     "gif": "gallery/kejimkujik-canoe-art.gif"
+   }
+  },
+  {
+   "template": "badlands-milky-way",
+   "title": "Badlands Night",
+   "description": "The Milky Way arches over the dark spires of the Badlands in South Dakota while two stargazers share a small telescope and a coyote watches from a ridge.",
+   "tags": [
+    "southdakota",
+    "milkyway",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/badlands-milky-way.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2DC",
+   "date": "#FFB4A4",
+   "art": {
+    "template": "badlands-milky-way-art",
+    "title": "Badlands Night",
+    "description": "The Milky Way arches over the dark spires of the Badlands in South Dakota while two stargazers share a small telescope and a coyote watches from a ridge.",
+    "gif": "gallery/badlands-milky-way-art.gif"
+   }
+  },
+  {
+   "template": "jewel-cave",
+   "title": "Jewel Cave",
+   "description": "Visitors on a stair lift a lantern to walls of glittering calcite crystal in Jewel Cave, South Dakota, while a small bat sleeps under a ledge.",
+   "tags": [
+    "southdakota",
+    "cave",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/jewel-cave.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2DC",
+   "date": "#FFB4A4",
+   "art": {
+    "template": "jewel-cave-art",
+    "title": "Jewel Cave",
+    "description": "Visitors on a stair lift a lantern to walls of glittering calcite crystal in Jewel Cave, South Dakota, while a small bat sleeps under a ledge.",
+    "gif": "gallery/jewel-cave-art.gif"
+   }
+  },
+  {
+   "template": "falls-of-the-big-sioux",
+   "title": "Sioux Falls",
+   "description": "The Big Sioux River steps down broken pink quartzite in a park in Sioux Falls at dusk, lamps lit on the path above, beside the roofless stone walls of an old mill.",
+   "tags": [
+    "southdakota",
+    "siouxfalls",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/falls-of-the-big-sioux.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2DC",
+   "date": "#FFB4A4",
+   "art": {
+    "template": "falls-of-the-big-sioux-art",
+    "title": "Sioux Falls",
+    "description": "The Big Sioux River steps down broken pink quartzite in a park in Sioux Falls at dusk, lamps lit on the path above, beside the roofless stone walls of an old mill.",
+    "gif": "gallery/falls-of-the-big-sioux-art.gif"
+   }
+  },
+  {
+   "template": "chislic-fair",
+   "title": "County Fair Supper",
+   "description": "Skewers of chislic brown over the coals at a county fair stand at dusk, while a small Ferris wheel turns behind and a child looks up at a red balloon.",
+   "tags": [
+    "southdakota",
+    "countyfair",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "creative",
+   "face_gif": "gallery/chislic-fair.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2DC",
+   "date": "#FFB4A4",
+   "art": {
+    "template": "chislic-fair-art",
+    "title": "County Fair Supper",
+    "description": "Skewers of chislic brown over the coals at a county fair stand at dusk, while a small Ferris wheel turns behind and a child looks up at a red balloon.",
+    "gif": "gallery/chislic-fair-art.gif"
+   }
+  },
+  {
+   "template": "needles-tunnel",
+   "title": "Needles Highway",
+   "description": "A little red car squeezes out of a one-lane tunnel between tall granite needles in South Dakota's Black Hills, while a mountain goat looks down from its ledge.",
+   "tags": [
+    "southdakota",
+    "blackhills",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/needles-tunnel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "needles-tunnel-art",
+    "title": "Needles Highway",
+    "description": "A little red car squeezes out of a one-lane tunnel between tall granite needles in South Dakota's Black Hills, while a mountain goat looks down from its ledge.",
+    "gif": "gallery/needles-tunnel-art.gif"
+   }
+  },
+  {
+   "template": "sylvan-lake",
+   "title": "Sylvan Lake",
+   "description": "A yellow canoe slips between the great smooth granite boulders that stand in still Sylvan Lake, in the Black Hills of South Dakota, while a swimmer dips a foot from a low rock.",
+   "tags": [
+    "southdakota",
+    "blackhills",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/sylvan-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "sylvan-lake-art",
+    "title": "Sylvan Lake",
+    "description": "A yellow canoe slips between the great smooth granite boulders that stand in still Sylvan Lake, in the Black Hills of South Dakota, while a swimmer dips a foot from a low rock.",
+    "gif": "gallery/sylvan-lake-art.gif"
+   }
+  },
+  {
+   "template": "missouri-river-bluffs",
+   "title": "Missouri River Bluffs",
+   "description": "White pelicans follow the wide blue Missouri through the green bluffs of South Dakota at golden hour, as a paddler works round the bend.",
+   "tags": [
+    "southdakota",
+    "missouririver",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/missouri-river-bluffs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "missouri-river-bluffs-art",
+    "title": "Missouri River Bluffs",
+    "description": "White pelicans follow the wide blue Missouri through the green bluffs of South Dakota at golden hour, as a paddler works round the bend.",
+    "gif": "gallery/missouri-river-bluffs-art.gif"
+   }
+  },
+  {
+   "template": "spearfish-canyon",
+   "title": "Spearfish Canyon",
+   "description": "A fly fisher casts below a slanting waterfall in the pale limestone of Spearfish Canyon, South Dakota, between dark spruce and new birch, while a dipper bobs on a wet stone.",
+   "tags": [
+    "southdakota",
+    "flyfishing",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/spearfish-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "spearfish-canyon-art",
+    "title": "Spearfish Canyon",
+    "description": "A fly fisher casts below a slanting waterfall in the pale limestone of Spearfish Canyon, South Dakota, between dark spruce and new birch, while a dipper bobs on a wet stone.",
+    "gif": "gallery/spearfish-canyon-art.gif"
+   }
+  },
+  {
+   "template": "glacial-lakes-grebes",
+   "title": "Glacial Lakes",
+   "description": "Two western grebes race side by side across a South Dakota prairie lake at sunrise, dive together, and come up again behind the cattails while a red-winged blackbird calls.",
+   "tags": [
+    "southdakota",
+    "birds",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/glacial-lakes-grebes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "glacial-lakes-grebes-art",
+    "title": "Glacial Lakes",
+    "description": "Two western grebes race side by side across a South Dakota prairie lake at sunrise, dive together, and come up again behind the cattails while a red-winged blackbird calls.",
+    "gif": "gallery/glacial-lakes-grebes-art.gif"
+   }
+  },
+  {
+   "template": "badlands-sunrise",
+   "title": "Badlands Sunrise",
+   "description": "First sun slides down the striped pink and cream spires of the Badlands in South Dakota, over yellow sweet clover, as a bighorn lamb hops to its mother on a ledge.",
+   "tags": [
+    "southdakota",
+    "badlands",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/badlands-sunrise.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "badlands-sunrise-art",
+    "title": "Badlands Sunrise",
+    "description": "First sun slides down the striped pink and cream spires of the Badlands in South Dakota, over yellow sweet clover, as a bighorn lamb hops to its mother on a ledge.",
+    "gif": "gallery/badlands-sunrise-art.gif"
+   }
+  },
+  {
+   "template": "prairie-barn-owls",
+   "title": "Prairie Barn",
+   "description": "Evening on the South Dakota prairie: two barn owls drop from the loft of an old red barn that leans in the wind, and glide away low over the long grass.",
+   "tags": [
+    "southdakota",
+    "barnowl",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/prairie-barn-owls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "prairie-barn-owls-art",
+    "title": "Prairie Barn",
+    "description": "Evening on the South Dakota prairie: two barn owls drop from the loft of an old red barn that leans in the wind, and glide away low over the long grass.",
+    "gif": "gallery/prairie-barn-owls-art.gif"
+   }
+  },
+  {
+   "template": "prairie-dog-town",
+   "title": "Prairie Dog Town",
+   "description": "Evening in a prairie dog town in South Dakota: one sentry throws back its head and calls, and the call passes from mound to mound while a burrowing owl looks on.",
+   "tags": [
+    "southdakota",
+    "prairiedog",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/prairie-dog-town.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "prairie-dog-town-art",
+    "title": "Prairie Dog Town",
+    "description": "Evening in a prairie dog town in South Dakota: one sentry throws back its head and calls, and the call passes from mound to mound while a burrowing owl looks on.",
+    "gif": "gallery/prairie-dog-town-art.gif"
+   }
+  },
+  {
+   "template": "steam-train-hills",
+   "title": "Black Hills Steam",
+   "description": "A little steam train with red coaches climbs through the pine hills of the Black Hills in South Dakota, white steam drifting behind, as a mule deer lifts its head in the meadow.",
+   "tags": [
+    "southdakota",
+    "steamtrain",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/steam-train-hills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "steam-train-hills-art",
+    "title": "Black Hills Steam",
+    "description": "A little steam train with red coaches climbs through the pine hills of the Black Hills in South Dakota, white steam drifting behind, as a mule deer lifts its head in the meadow.",
+    "gif": "gallery/steam-train-hills-art.gif"
+   }
+  },
+  {
+   "template": "custer-bison-road",
+   "title": "Bison on the Road",
+   "description": "Bison stroll across a park road in the Black Hills of South Dakota while a short line of cars waits: a bull, a cow and a calf that trots to catch up.",
+   "tags": [
+    "southdakota",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "south-dakota",
+   "category": "nature",
+   "face_gif": "gallery/custer-bison-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1C1250",
+   "date": "#520A30",
+   "art": {
+    "template": "custer-bison-road-art",
+    "title": "Bison on the Road",
+    "description": "Bison stroll across a park road in the Black Hills of South Dakota while a short line of cars waits: a bull, a cow and a calf that trots to catch up.",
+    "gif": "gallery/custer-bison-road-art.gif"
    }
   }
  ]
