@@ -2,10 +2,10 @@
 
 The picture. A wall of red sandstone some 8 m high runs away from us on the left, laid down in thin level beds and broken by upright faces, undercut at its foot; thick mint and deep green grass with a few daisies hangs
 over its edge, and a sandy path comes to it. Below lies a small cove of rose-cream sand with fallen blocks; the water goes from lilac over the red sand to clear blue. A stack of the same rock stands a little offshore
-with three double-crested cormorants on it, one with its wings half open to dry. Six bathers: two wade hand in hand, one swims, one floats, one lies on a towel and a child runs. Cream clouds lie low over the sea.
+with five small double-crested cormorants on its steps, one with its wings half open to dry. Six bathers: two wade hand in hand, one swims, one floats, one lies on a towel and a child runs. Cream clouds lie low over the sea.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Two small waves run up the sand and slide back, and the sand they wetted dries. The child waits for the second one, runs in, jumps it and wades
-back. The drying cormorant folds its wings and opens them again, another looks round, a third turns its head. The shadow of a small cloud slides along the cliff and is gone.
+back. The drying cormorant folds its wings and opens them again, and two others turn their heads. The shadow of a small cloud slides along the cliff and is gone.
 
 The face. The horizon lies ten rows lower. Nothing at x 10-54 above row 28 changes; the cloud's shadow comes in softly below that.
 
@@ -359,10 +359,13 @@ def stack(T, left, right, foot, tone=(3.4, 6.6), split=0.42, light=0.0, beds=FAR
         if on[int(foot), x] or (x and on[int(foot), x - 1]) or (x < N - 1 and on[int(foot), x + 1]):
             if vn(x, 1, 2.2, seed) > 0.42:
                 T.dot(x, foot + 1, 'pe_white', 7.0 + light)
-    for j, (q, long) in enumerate(((1, 6), (-4, 5), (2, 4), (-2, 3))):                  # its broken reflection, level pieces out of line
-        for x in range(int((left[-1][0] + right[-1][0]) / 2) + q - 2, int((left[-1][0] + right[-1][0]) / 2) + q - 2 + long):
-            if 0 <= x < N and foot + 2 + j < N and T.names[T.name[int(foot) + 2 + j, x]] in ('pe_shoal', 'pe_sea'):
-                T.dot(x, foot + 2 + j, 'pe_brick', 6.0 + 0.4 * j + light)
+    mid = int((left[-1][0] + right[-1][0]) / 2)
+    for j, marks in enumerate((((-5, 3), (1, 2)), ((-2, 3), (4, 2)), ((-4, 2), (2, 2)))):   # its broken reflection: short plum-rose pieces close under the foot, as bright as the water round them
+        for q, long in marks:
+            for x in range(mid + q, mid + q + long):
+                if 0 <= x < N and foot + 2 + j < N and T.names[T.name[int(foot) + 2 + j, x]] in ('pe_shoal', 'pe_sea'):
+                    y = int(foot) + 2 + j
+                    T.dot(x, y, 'pe_shoal', (min(8.4, T.step[y, x] + 1.7) if T.names[T.name[y, x]] == 'pe_shoal' else 5.6) + light)
     return on
 
 
@@ -485,27 +488,28 @@ def beach(T, S, light=0.0, ramp='pe_sand', seed=8):
 
 # ---- cormorants
 
-# feet on the last row. k black, b blue-black back, s its sheen, o the orange throat, y the bill, w a wing held out, v its shade
+# feet on the last row. k black, b blue-black back, y the slate bill, w a wing held out, v its drooping tip
 CORMORANT = {
-    'upright': ['.kk..', '.koyy', '.k...', '.kk..', 'bkk..', 'bskk.', 'bbk..', 'b.kk.'],
-    'look': ['..kk.', 'yyok.', '..k..', '.kk..', 'bkk..', 'bskk.', 'bbk..', 'b.kk.'],
-    'dry': ['...kk...', '...koyy.', '.w.k....', 'wwwkkw..', 'wwwbkkww', 'wvvbkk.w', 'v..bkk.v', '...b.kk.'],
-    'half': ['...kk...', '...koyy.', '...k....', '.wwkkw..', 'wwwbkkw.', '.vvbkkv.', '...bkk..', '...b.kk.'],
-    'fold': ['...kk...', '...koyy.', '...k....', '...kk...', '..bkkk..', '..bskk..', '..bbk...', '..b.kk..'],
-    'rest': ['..kk..', '..koyy', '.kk...', 'bbkk..', 'bsbkk.', '.bbk..', '..kk..'],
-    'turn': ['..kk..', 'yyok..', '.kk...', 'bbkk..', 'bsbkk.', '.bbk..', '..kk..'],
+    'upright': ['..ky', '.bk.', 'bbk.', '.bb.'],
+    'look': ['.yk.', '.bk.', 'bbk.', '.bb.'],
+    'tall': ['..ky', '..k.', '.bk.', 'bbk.', '.bb.'],
+    'back': ['.yk.', '..k.', '.bk.', 'bbk.', '.bb.'],
+    'rest': ['..ky', 'bbk.', '.bb.'],
+    'dry': ['....ky', '.w..k.', 'wwwbkw', 'w.vbkv', '...bb.'],
+    'half': ['....ky', '....k.', '.wwbkw', '..vbk.', '...bb.'],
+    'fold': ['....ky', '...bk.', '..bbk.', '...bb.'],
 }
-CORMORANT_INK = dict(k=('pe_mussel', 1.0), b=('pe_mussel', 2.8), s=('pe_mussel', 5.4), o=('pe_butter', 4.0), y=('pe_mussel', 4.6), w=('pe_mussel', 4.4), v=('pe_mussel', 2.6))
+CORMORANT_INK = dict(k=('pe_mussel', 0.8), b=('pe_mussel', 2.4), y=('pe_mussel', 5.0), w=('pe_mussel', 3.4), v=('pe_mussel', 2.4))
 
 
 def cormorant(T, x, foot, pose='upright', flip=False, light=0.0):
-    """A double-crested cormorant, 6 to 8 px tall, its feet on row foot: poses of CORMORANT."""
+    """A double-crested cormorant beside people of 6 px: 4 px upright, 5 with its neck stretched or its wings out, its feet on row foot: poses of CORMORANT."""
     T.sprite(CORMORANT[pose], x, foot, CORMORANT_INK, flip=flip, light=light)
 
 
 # ---- people
 
-# h hair, s skin, z skin in shade, c swimwear, t towel
+# h hair, s skin, z skin in shade, c swimwear, t towel, r the lighter water round a floating body
 SWIMMERS = {
     'wade': ['.hh.', '.hs.', 'sccs', 'sccs', '.cc.', '.s.s'],
     'child': ['.hh.', '.hs.', 'sccs', '.cc.', '.s.s'],
@@ -515,7 +519,7 @@ SWIMMERS = {
     'walk2': ['.hh.', '.hs.', 'zccs', 'sccz', '.cc.', '.zs.'],
     'jump': ['s...s', '.hhs.', '.hsc.', '..cc.', '.ss.s', 's....'],
     'stand': ['.hh.', '.hs.', 'sccs', 'zccs', '.cc.', '.zs.', '.zs.'],
-    'float': ['......c..s', 'hsssccssss'],
+    'float': ['..r.s.rr.ss.', 'rhhssccss..r', 'rhsssccssssr', '..r..s.rrr..'],
     'towel': ['....hh....', '..tthssccs', '.ttzsccsst', 'tttttttt..'],
     'bust': ['.hh.', '.hs.', 'zccs'],
 }
@@ -523,7 +527,7 @@ SWIMMERS = {
 
 def swimmer(T, x, foot, pose='wade', hair=('pe_fox', 1.0), skin=7.4, suit=('pe_berry', 5.2), flip=False, light=0.0, towel=('pe_bay', 7.2)):
     """A small bather, its last row on row foot: pose of SWIMMERS; hair, suit and towel as (ramp, step), skin a step of pe_skin."""
-    T.sprite(SWIMMERS[pose], x, foot, dict(h=hair, s=('pe_skin', skin), z=('pe_skin', skin - 1.8), c=suit, t=towel), flip=flip, light=light)
+    T.sprite(SWIMMERS[pose], x, foot, dict(h=hair, s=('pe_skin', skin), z=('pe_skin', skin - 1.8), c=suit, t=towel, r=('pe_white', 5.0)), flip=flip, light=light)
 
 
 # ---- for the other designs of the series (not in this picture)
@@ -717,8 +721,8 @@ def person(T, x, y, tall=9, pose='stand', look=0, flip=False, light=0.0, **wear)
 # ---- the picture
 
 PLAN = {
-    True: dict(H=18, k=1.0, kx=1.0, sky=[(0, 0.0), (6, 0.75), (12, 2.5), (17, 5.5)], cloud=[(46, 15, 5), (56, 13, 7), (63, 15, 5), (38, 16, 3), (51, 15, 4)], stack=(55, 49), tall=1.0),
-    False: dict(H=28, k=0.78, kx=0.88, sky=[(0, 0.5), (4, 0.9), (14, 1.5), (23, 2.75), (27, 6.0)], cloud=[(62, 24, 5), (50, 27, 3), (56, 26, 4), (44, 28, 2)], stack=(55, 57), tall=0.9),
+    True: dict(H=18, k=1.0, kx=1.0, sky=[(0, 0.0), (6, 0.75), (12, 2.5), (17, 5.5)], cloud=[(46, 15, 5), (56, 13, 7), (63, 15, 5), (38, 16, 3), (51, 15, 4)], stack=(55, 49), tall=1.2),
+    False: dict(H=28, k=0.78, kx=0.88, sky=[(0, 0.5), (4, 0.9), (14, 1.5), (23, 2.75), (27, 6.0)], cloud=[(62, 24, 5), (50, 27, 3), (56, 26, 4), (44, 28, 2)], stack=(55, 57), tall=1.1),
 }
 EYE = 9.5
 
@@ -736,8 +740,9 @@ def wall(P, faces):
 HEADLAND = [(12, 3.1, 2.4, 8.0), (18, 2.95, 3.6, 8.1), (22, 2.8, 5.2, 7.5), (27, 2.7, 6.4, 7.9), (34, 2.6, 5.6, 8.1), (36, 2.55, 7.0, 7.6), (41, 2.45, 7.0, 7.3)]
 BUTTRESS = [(-2, 5.0, 4.6, 8.1), (6, 4.85, 5.6, 7.9), (10, 4.7, 7.0, 8.2), (16, 4.45, 7.0, 7.9)]
 # the stack: its outlines in (column, row) from the middle of its foot, at 3.6 px to a metre
-STACK_LEFT = [(-5, -23), (-5, -18), (-4, -15), (-4, -13), (-8, -12), (-9, -8), (-8, -4), (-9, 0)]
-STACK_RIGHT = [(5, -21), (6, -17), (5, -13), (6, -9), (5, -5), (6, -2), (7, 0)]
+STACK_LEFT = [(-4, -20), (-4, -16), (-7, -15), (-7, -10), (-10, -9), (-10, -6), (-9, -3), (-10, 0)]
+STACK_RIGHT = [(7, -20), (7, -17), (6, -13), (6, -9), (5, -5), (6, -2), (7, 0)]
+STEPS = [(-10, -8, -9), (-7, -5, -15), (-4, -1, -20), (0, 7, -18)]         # its level steps: first and last column, row of the rock's top
 
 
 DAISIES = [(2, 4.7, 9.6), (6, 4.6, 9.3), (11, 4.5, 8.7), (4, 4.75, 8.6), (9, 4.65, 8.4)]
@@ -804,18 +809,29 @@ def scene(art, p=0):
         boulder(T, int(x * k), int(g(0, b)[1]), w)
     sx, sy = P['stack']
     z = P['tall']
-    stack(T, [(sx + a, sy + b * z) for a, b in STACK_LEFT], [(sx + a, sy + b * z) for a, b in STACK_RIGHT], sy)
-    top, low = sy - int(round(23 * z)) - 1, sy - int(round(12 * z)) - 1
-    cormorant(T, sx - 6, top, 'look' if 4 <= p <= 9 else 'upright')
-    cormorant(T, sx, top + 1, 'half' if p in (12, 13, 26, 27) else 'fold' if 14 <= p <= 25 else 'dry')
-    cormorant(T, sx - 10, low, 'turn' if 17 <= p <= 22 else 'rest', flip=True)
+    was = T.step.copy(), T.name.copy()
+    stack(T, [(sx + a, sy + b * z) for a, b in STACK_LEFT], [(sx + a, sy + b * z) for a, b in STACK_RIGHT], sy, tone=(3.2, 6.2))
+    rock = T.index('pe_cliff')
+    level = [sy + int(round(b * z)) for _, _, b in STEPS]
+    for (a, b, _), y in zip(STEPS, level):                                                # cut the steps the birds stand on
+        for x in range(sx + a - (a == -10), min(N, sx + b + 1 + (b == 7))):
+            T.step[:y, x], T.name[:y, x] = was[0][:y, x], was[1][:y, x]
+            if a <= x - sx <= b and T.name[y, x] != rock:
+                T.dot(x, y, 'pe_cliff', 4.0 if a < -4 else 6.6)
+    for x, y, g_, s_ in ((-4, level[2], 'pe_grass', 6.4), (-3, level[2], 'pe_grass', 4.4), (0, level[3], 'pe_grass', 6.0), (4, level[3], 'pe_grass', 6.4), (5, level[3], 'pe_grass', 7.4), (-5, level[1], 'pe_grass', 4.4)):
+        T.dot(sx + x, y, g_, s_)
+    cormorant(T, sx - 5, level[2] - 1, 'half' if p in (12, 13, 26, 27) else 'fold' if 14 <= p <= 25 else 'dry')
+    cormorant(T, sx + 1, level[3] - 1, 'look' if 4 <= p <= 9 else 'upright', flip=True)
+    cormorant(T, sx + 5, level[3] - 1, 'tall', flip=True)
+    cormorant(T, sx - 9, level[1] - 1, 'back' if 17 <= p <= 22 else 'tall', flip=True)
+    cormorant(T, sx - 12, level[0] - 1, 'rest', flip=True)
     heave = math.sin(2 * math.pi * (2 * p / BEATS))
     x, y = spot(35, 3.65)                                                                 # two wade hand in hand
     swimmer(T, x, y, 'wade', suit=('pe_bay', 6.4), skin=6.4)
     swimmer(T, x + 4, y, 'child', hair=('pe_fox', 4.0), suit=('pe_butter', 6.0), skin=8.2)
-    x, y = spot(45, 4.5)
+    x, y = spot(45.5, 4.5)
     swimmer(T, x, y + (heave > 0), 'float', suit=('pe_butter', 6.6))
-    x, y = spot(45, 3.95)
+    x, y = spot(45, 3.7)
     swimmer(T, x, y + (heave < -0.3), 'bust', suit=('pe_berry', 6.0), hair=('pe_mussel', 1.0), skin=5.4)
     x, y = spot(19, 3.8)
     swimmer(T, x, y, 'towel', suit=('pe_berry', 5.0), hair=('pe_fox', 1.4), skin=5.6)
