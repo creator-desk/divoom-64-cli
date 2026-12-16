@@ -1,7 +1,7 @@
 """jordan-pond-carriage-road: cyclists on a carriage road in Acadia, for the Maine series on a 64x64 LED panel.
 
 The picture. A granite bridge crosses a small rocky stream in deep green woods: one round arch with its ring of wedge stones, rough blocks of unlike size in soft rose and grey-lilac, and a low parapet of big squared
-stones, level on one row right across. Cyclists in bright clothes and helmets ride over it before a glade full of sun, between firs, birches and leaves. The stream comes out through the arch and down two steps between
+stones, level on one row right across. Cyclists in bright clothes and helmets ride over it before a glade full of sun, between firs and leaves. The stream comes out through the arch and down two steps between
 boulders, with ferns on both banks, and sunlight lies in broad soft patches on leaves and stone.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Two riders are over the arch; they ride on and out behind the leaves at the right. A third comes from behind the fir at the left, lifts a hand
@@ -177,8 +177,8 @@ def uncross(T, lum=12, rounds=4):
 
 # broad soft patches of sun, laid by hand: (column, row, half width, half height, steps added). They slant the way the light falls, and drift one column and back in a loop.
 PATCHES = {
-    True: [(19, 31, 7, 4, 2.4), (45, 35, 6, 4.5, 2.4), (30, 60, 9, 3, 1.2), (9, 47, 6, 4, 1.8), (56, 47, 6, 5, 1.6), (7, 15, 4, 6, 2.2), (4, 33, 4, 4, 1.8), (57, 16, 6, 5, 1.4)],
-    False: [(18, 44, 7, 3, 2.4), (45, 48, 5, 4, 2.4), (30, 61, 9, 2.5, 1.1), (7, 53, 6, 4, 1.6), (57, 53, 5, 4, 1.5), (4, 34, 4, 5, 2.0), (6, 18, 3, 4, 1.6), (59, 36, 5, 5, 1.2)],
+    True: [(19, 31, 7, 4, 2.4), (45, 35, 6, 4.5, 2.4), (30, 60, 9, 3, 1.2), (9, 47, 6, 4, 1.8), (56, 47, 6, 5, 1.6), (8, 12, 4, 5, 1.2), (4, 33, 4, 4, 1.8), (57, 16, 6, 5, 1.4)],
+    False: [(18, 44, 7, 3, 2.4), (45, 48, 5, 4, 2.4), (30, 61, 9, 2.5, 1.1), (6, 46, 5, 3, 1.4), (58, 48, 4, 3, 1.4), (4, 34, 4, 5, 2.0), (6, 18, 3, 4, 1.6), (59, 36, 5, 5, 1.2)],
 }
 
 
@@ -303,7 +303,7 @@ def bridge(T, P):
     T.put(on & (kind < 0.5), 'me_granite', whole(base + 0.5, 2))
     T.put(on & (kind >= 0.5), 'me_shingle', whole(base - 0.1, 2))
     # the road of fine crushed granite, seen a little from above, then the parapet: long squared stones under one unbroken pale edge, and a row of shade where the road's edge juts out
-    T.put((YY < top) & (YY >= top - 2) & (XX <= P['lane'][1] + 1), 'me_canvas', whole(np.where(YY == top - 1, 4.0, 5.6) + 0.5 * (vn(XX, YY, 3.0, 6) > 0.6), 2))
+    T.put((YY < top) & (YY >= top - 2), 'me_canvas', whole(np.where(YY == top - 1, 4.0, 5.6) + 0.5 * (vn(XX, YY, 3.0, 6) > 0.6), 2))
     c, i = -3, 0
     for w in P['big']:
         for x in range(max(0, c), min(N, c + w)):
@@ -340,6 +340,21 @@ def tidy(T, rounds=2):
                 best = [q for q in near if g[q] != g[y, x] and kinds.count(g[q]) >= 2]
                 if best:
                     T.name[y, x], T.step[y, x] = T.name[best[0]], T.step[best[0]]
+
+
+def hang(T, leaves):
+    """Lay leaves over the ends of the bridge: no tongue of stone thinner than three rows stands between them, and they throw a shade on the stone beside and below them."""
+    for _ in range(2):
+        on = leaves.step >= 0
+        up, down = np.roll(on, 1, 0), np.roll(on, -1, 0) | np.roll(on, -2, 0)
+        for y, x in zip(*np.where(~on & up & down & (YY > 1) & (YY < N - 2))):
+            leaves.name[y, x], leaves.step[y, x] = leaves.name[y - 1, x], leaves.step[y - 1, x]
+    over(T, leaves)
+    on = leaves.step >= 0
+    near = np.roll(on, 1, 0) | np.where(XX < 32, np.roll(on, 1, 1), np.roll(on, -1, 1))
+    stone = np.isin(T.name, [T.names.index(n) for n in ('me_granite', 'me_shingle', 'me_canvas') if n in T.names])
+    shade = near & ~on & stone & (YY > 24) & ((XX < 14) | (XX > 49))
+    T.step[shade] = np.maximum(T.step[shade] - 1.4, 0)
 
 
 def inside(T, P):
@@ -441,11 +456,11 @@ def riders(T, P, p):
 # ---- the picture
 
 PLAN = {
-    True: dict(size='art', lane=(8, 56), cover=([(13, 6), (27, 8)], [(13, 57), (27, 57)]), top=27, wall=6, big=(9, 7, 10, 8, 6, 9, 7, 10, 8), cx=31.5, cy=49.0, r=12.0, ring=4, wedges=13, foot=52, courses=(3, 2, 4, 3, 3, 2, 4, 3, 3),
+    True: dict(size='art', lane=(5, 60), cover=5, ends=[(69, 12, 8, 6, 4.2), (66, 19, 7, 4.4, 3.4), (65, 25, 10, 5.4, 4.2), (66, 31, 7, 3.4, 3.8), (66, 37, 7.6, 4.6, 3.4), (67, 43, 5, 3.4, 4.0), (-1, 24.5, 10, 4.8, 4.2), (-1, 30, 7, 3, 3.8), (-2, 35, 7, 4.4, 3.4), (-2, 41, 6, 4, 3.8)], top=27, wall=6, big=(9, 7, 10, 8, 6, 9, 7, 10, 8), cx=31.5, cy=49.0, r=12.0, ring=4, wedges=13, foot=52, courses=(3, 2, 4, 3, 3, 2, 4, 3, 3),
                bed=[(46, 26, 39), (49, 22, 42), (53, 19, 45), (57, 16, 46), (63, 12, 49)],
                chutes=[(27, 30, 44, 2), (23, 28, 49, 3), (32, 39, 50, 3), (17, 23, 56, 3), (28, 34, 57, 3), (39, 44, 56, 3)],
                gleams=[(27, 47, 4), (35, 48, 4), (22, 54, 5), (33, 55, 5), (24, 61, 6), (36, 62, 6), (15, 62, 4)]),
-    False: dict(size='face', lane=(7, 55), cover=([(28, 6), (39, 7)], [(28, 56), (39, 57)]), top=41, wall=4, big=(8, 6, 9, 7, 6, 8, 6, 9, 8), cx=31.5, cy=56.0, r=8.5, ring=3, wedges=11, foot=57, courses=(2, 3, 2, 3, 3, 2, 3, 3),
+    False: dict(size='face', lane=(5, 60), cover=5, ends=[(65, 31, 7, 5.5, 4.0), (64, 40, 7.4, 4.4, 3.4), (66, 47, 6, 4, 4.0), (-1, 39.5, 9.4, 4, 4.0), (-2, 46, 7, 4.2, 3.4)], top=41, wall=4, big=(8, 6, 9, 7, 6, 8, 6, 9, 8), cx=31.5, cy=56.0, r=8.5, ring=3, wedges=11, foot=57, courses=(2, 3, 2, 3, 3, 2, 3, 3),
                 bed=[(53, 27, 37), (56, 24, 40), (59, 21, 43), (63, 16, 47)],
                 chutes=[(28, 30, 52, 1), (24, 28, 56, 2), (33, 39, 57, 2), (20, 26, 61, 2), (34, 41, 61, 2)],
                 gleams=[(28, 54, 4), (29, 59, 5), (26, 63, 5)]),
@@ -457,7 +472,7 @@ SKY = [(0, 2.75), (14, 4.25), (24, 5.5), (30, 6.5)]
 
 
 def woods(T, art):
-    """What stands behind the road: dark firs, a glade full of sun between them, a few pale birches; on the face the firs' tips stand under an open gap of sky."""
+    """What stands behind the road: dark firs, a glade full of sun between them, leaves at both sides; on the face two pale birches and the firs' tips stand under an open gap of sky."""
     if art:
         T.put(YY < N, 'me_leaf', whole(7.0 + 1.4 * (vn(XX, YY * 1.3, 4.0, 3) - 0.5) + 0.06 * (YY - 18), 2))
         T.put((YY < 9 + 3 * (vn(XX, 0 * XX, 5.0, 2) - 0.5)) & (np.abs(XX - 33) < 11), 'me_morning', whole(5.2 + 0.25 * YY, 4))
@@ -468,9 +483,7 @@ def woods(T, art):
         firs(T, [(9, -8, 8), (56, -8, 8)], 30, 2.6)
         for x, y, a, b, s in ((13, 23, 7, 5, 4.2), (52, 23, 7, 5, 4.4), (54, 10, 8, 5, 4.0)):
             clump(T, x, y, a, b, step=s, seed=x + 1)
-        birch(T, [(11, 16), (11, 27)], 2, seed=1)
-        birch(T, [(47, 12), (48, 27)], 2, seed=4)
-        for x, y, a, b, s in ((19, 3, 9, 4, 4.0), (46, 2, 10, 4, 4.4), (11, 7, 8, 4, 3.6), (51, 11, 5, 2.4, 4.6), (13, 14, 4, 2, 4.6)):
+        for x, y, a, b, s in ((8, 6, 8, 4, 3.6), (18, 4, 9, 4.6, 4.2), (46, 4, 9, 4.4, 4.4), (6, 13, 4.6, 2.8, 4.4), (56, 12, 5, 2.8, 4.6)):
             clump(T, x, y, a, b, step=s, seed=x + 1)
     else:
         T.put(YY < N, 'me_morning', np.interp(YY, *zip(*SKY)))
@@ -478,6 +491,7 @@ def woods(T, art):
         for x, y, a, b, s in ((20, 32, 7, 5, 3.4), (43, 32, 7, 5, 3.6), (27, 32, 6, 5.6, 4.2), (36, 32.5, 6, 5.6, 3.8)):
             clump(T, x, y, a, b, step=s, seed=x)
         T.put(YY > 34.5 + 2.4 * (vn(XX, 0 * XX, 4.0, 7) - 0.5), 'me_leaf', whole(6.8 + 1.0 * (vn(XX, YY * 1.3, 4.0, 3) - 0.5), 2))
+        T.put((XX < 11) & (YY > 9 + 0.8 * XX), 'me_spruce', 2.0)               # no sky between the firs' boughs
         firs(T, [(9, 7, 6), (54, 12, 5), (61, 1, 8)], 40, 2.8)
         birch(T, [(14, 18), (12, 39)], 2, seed=1)
         birch(T, [(50, 22), (51, 39)], 1, seed=4)
@@ -497,33 +511,33 @@ def scene(art, p=0):
     water(T, P, p)
     nod = 1 if 6 <= p <= 11 or 14 <= p <= 17 else 0              # the fern by the water nods twice
     if art:
-        for x, y, a, b, s in ((3, 44, 7, 8, 3.4), (61, 43, 7, 9, 3.6), (5, 56, 11, 8, 1.0), (59, 57, 11, 8, 1.0)):
+        for x, y, a, b, s in ((2, 61, 14, 7, 1.0), (62, 62, 14, 7, 1.0)):
             clump(T, x, y, a, b, 'me_spruce' if s < 2 else 'me_leaf', step=s, seed=x, deep=1.4, rough=0.4)
-        for x, y, a, b, r, m in ((18, 52, 4, 3, 'me_shingle', 1), (45, 52, 4, 3.4, 'me_granite', 0), (30, 51, 2.4, 2.2, 'me_granite', 0), (13, 59, 4, 3.4, 'me_granite', 1), (48, 60, 4.4, 4, 'me_shingle', 1), (26, 58, 2.4, 2.4, 'me_shingle', 0), (36.5, 58, 2.6, 2.6, 'me_granite', 0)):
+        for x, y, a, b, r, m in ((13, 53, 3, 2.2, 'me_granite', 0), (52, 53, 3.4, 2.4, 'me_shingle', 0), (18, 52, 4, 3, 'me_shingle', 1), (45, 52, 4, 3.4, 'me_granite', 0), (30, 51, 2.4, 2.2, 'me_granite', 0), (13, 59, 4, 3.4, 'me_granite', 1), (48, 60, 4.4, 4, 'me_shingle', 1), (26, 58, 2.4, 2.4, 'me_shingle', 0), (36.5, 58, 2.6, 2.6, 'me_granite', 0)):
             rock(T, x, y, a, b, r, moss=m, seed=int(x))
         fern(T, -3, 54, 'small', 0, light=-1.4)
         fern(T, 53, 53, 'small', 0, True, light=-1.2)
         fern(T, -5, 65, 'big', nod)
         fern(T, 50, 66, 'big', 0, True)
-        firs(T, [(1, -6, 7)], 46, 2.2)
-        clump(T, 62, 18, 6, 10, step=4.0, seed=5)
-        clump(T, 63, 32, 6, 8, step=3.2, seed=6)
+        firs(T, [(0, -6, 5)], 24, 2.2)
     else:
-        for x, y, a, b, s in ((4, 49, 7, 7, 3.4), (60, 49, 7, 8, 3.6), (4, 60, 11, 7, 1.0), (60, 60, 11, 7, 1.0)):
+        for x, y, a, b, s in ((5, 61, 8, 5.4, 0.6), (57, 61, 8, 5.4, 0.6)):
             clump(T, x, y, a, b, 'me_spruce' if s < 2 else 'me_leaf', step=s, seed=x, deep=1.4, rough=0.4)
         for x, y, a, b, r, m in ((20, 57, 3.4, 2.4, 'me_shingle', 1), (43, 57, 3.2, 2.6, 'me_granite', 0), (30.5, 56.5, 2.2, 1.6, 'me_granite', 0), (16, 62, 3.6, 2.6, 'me_granite', 1), (47, 62, 4, 3, 'me_shingle', 1), (30, 61.5, 2.8, 1.8, 'me_shingle', 0)):
             rock(T, x, y, a, b, r, moss=m, seed=int(x))
         fern(T, -1, 63, 'small', nod)
         fern(T, 50, 63, 'small', 0, True)
-        firs(T, [(2, 1, 8)], 49, 2.2)
-        clump(T, 62, 35, 6, 9, step=3.8, seed=5, rough=0.4)
-        clump(T, 61, 46, 6, 6, step=3.4, seed=6, rough=0.4)
+        firs(T, [(1, 1, 5)], 38, 2.2)
+    leaves = Tones()                        # rounded clumps that hang over both ends of the stone, of unlike size and reach
+    for i, (x, y, a, b, s) in enumerate(P['ends']):
+        clump(leaves, x, y, a, b, step=s, seed=i + 3, rough=0.3)
+    hang(T, leaves)
     tidy(T)
     R = Tones()
     riders(R, P, p)
-    side = P['cover']                       # what stands in front of the road: the near fir on the left, the leaves on the right
-    rough = np.round(1.6 * (_hash(0 * XX, np.floor(YY / 2), 4) - 0.5))
-    over(T, R, (XX >= np.interp(YY, *zip(*side[0]))) & (XX <= np.interp(YY, *zip(*side[1])) + rough))
+    cover = leaves.step >= 0                # riders come from behind the near fir and its leaves, and go out behind those on the right
+    veil = np.logical_or.accumulate(cover & (XX > 32), axis=1) | np.logical_or.accumulate((cover & (XX < 32))[:, ::-1], axis=1)[:, ::-1]
+    over(T, R, (XX >= P['cover']) & ~veil)
     uncross(T)
     return T
 
