@@ -1,8 +1,8 @@
 """Black Smokers: tall mineral chimneys pouring dark hot water on the Pacific sea floor, red-plumed tube worms and pale crabs around them, a small research submersible's lamps. Below the Surface series.
 
-The picture: a vent field on the crest of the East Pacific Rise, about 9 to 10 degrees north and 2,500 m down. Craggy chimneys of brown, ochre, sulphur and black mineral stand at unlike heights, and dark hot water billows out of them and leans with a slow current. Giant tube worms (Riftia pachyptila) crowd the warm water at their feet with two pale vent crabs, a clump of mussels and an eelpout. No sunlight reaches this depth: the light is the submersible's.
+The picture: a vent field on the crest of the East Pacific Rise, about 9 to 10 degrees north and 2,500 m down. Craggy chimneys of brown, ochre, sulphur and black mineral stand at unlike heights, and dark hot water billows out of them and leans with a slow current. Giant tube worms (Riftia pachyptila) crowd the warm water at their feet with two pale vent crabs, a clump of mussels and an eelpout nosing at their plumes. No sunlight reaches this depth: the light is the submersible's.
 
-Scale. The chimneys and the submersible stand about 20 m from us, at 2.7 pixels to the metre in the art (hull 7 m, 19 px; the tallest chimney 37 px above its foot, about 14 m; the others 7 to 9 m) and 2 to the metre on the face (14 px; 11 m). The small thicket at their foot is at 6 pixels to the metre (tubes up to 1.7 m). The ledge in front is 2 m from us, at 26 to the metre: the larger crab 42 cm across its claws, the smaller 30 cm, the eelpout 50 cm, and the upper part only of each near worm. A near tube is 2 px wide, 8 cm, about twice its true width, so that it can have a lit and a shaded side.
+Scale. The chimneys and the submersible stand about 20 m from us, at 2.7 pixels to the metre in the art (hull 7 m, 19 px; the tallest chimney 37 px above its foot, about 14 m; the others 7 to 9 m) and 2 to the metre on the face (14 px; 11 m). The small thicket at their foot is at 6 pixels to the metre (tubes up to 1.7 m). The ledge in front is 2 m from us, at 26 to the metre: the crabs 35 and 30 cm across their legs, the eelpout 60 cm, and the upper part only of each near worm. A near tube is 2 px wide, 8 cm, about twice its true width, so that it can have a lit and a shaded side.
 
 The story, one a loop: the second lamp drifts over the near worms, and each draws its red plume in as the light comes; it rests, then goes back, and they come out again behind it, more slowly. Meanwhile a crab sidles along its ledge and back, the submersible sinks a pixel and rises, and the plumes climb without a break.
 
@@ -224,6 +224,10 @@ def cone(x, y, angle, half=0.20, reach=34.0, steps=4.0):
 pk.register_ramps({
     # the hot water's dark cloud: black plum in its folds (0-2), charcoal (3-5), warm grey where the lamps touch it (6-8)
     'uw_smoker_plume': pk.make_ramp(['#0A0816', '#1A1526', '#302A38', '#4E454E', '#786A68', '#A89888']),
+    # a vent crab's shell: plum shade (0-2), rose brown (3-4), soft apricot (5-6), cream (7-10)
+    'uw_smoker_crab': pk.make_ramp(['#3A2438', '#7C4E54', '#C4866C', '#F0BE94', '#FFEAC8', '#FFFBEA']),
+    # the eelpout: violet shade (0-2), mauve fins (3-4), rose (5-6), rose white (7-10)
+    'uw_smoker_fish': pk.make_ramp(['#241E44', '#5A4668', '#9C7488', '#D8A8AC', '#F8DAD2', '#FFF4EC']),
 })
 
 
@@ -366,46 +370,59 @@ def worm(T, spec, out, light):
         T.dot(x1 + 1, y1 - 1, 'uw_sponge_red', 4.2)
 
 
+# a crab in three-quarter view, its front toward the lower left: k lit shell, m its middle, h its warm underside, l the bent legs, p and q the claws, held low in front, e the eyes above the shell; two poses to a step
 CRAB = (
-    ('pp.......pp',
-     'p.........p',
-     '.p.kkkkk.p.',
-     '..khkkkhk..',
-     '.llkkkkkll.',
-     'l.llhhhll.l',
-     '.l.l...l.l.'),
-    ('.pp.....pp.',
-     'p.........p',
-     '.p.kkkkk.p.',
-     '..khkkkhk..',
-     '.llkkkkkll.',
-     '.lllhhhlll.',
-     'l..l...l..l'))
-SMALL_PLUMES = (('ab', 'bb', '.c'), ('ab', 'bc'), ('bc',), ())
-CRAB_SMALL = ('p.......p',
-              'pp.....pp',
-              '.phkkkhp.',
-              '.lkkkkkl.',
-              'l.lhhhl.l')
-SHELL = {'p': ('uw_sand', 7.6), 'k': ('uw_sand', 8.6), 'h': ('uw_sand', 5.8), 'l': ('uw_sand', 6.0)}
+    ('..e.e....',
+     '..kkkk.l.',
+     '.lkkkkk.l',
+     'l.mmmmml.',
+     'l..hhh..l',
+     '.ppp.q..l'),
+    ('..e.e....',
+     '..kkkk.l.',
+     '.lkkkkkl.',
+     'l.mmmmm.l',
+     '.l.hhh..l',
+     'ppp..q.l.'))
+# a second one, smaller and turned the other way, sitting still
+CRAB_SMALL = ('...e.e..',
+              '...kkk..',
+              '.lkkkkkl',
+              'l.mmmm.l',
+              '.l.hh..l',
+              'l..q.pp.')
+SMALL_PLUMES = ('ab', 'bb', '.c')
+SHELL = {'k': ('uw_smoker_crab', 8.0), 'm': ('uw_smoker_crab', 6.2), 'h': ('uw_smoker_crab', 4.2), 'l': ('uw_smoker_crab', 5.6), 'p': ('uw_smoker_crab', 7.0), 'q': ('uw_smoker_crab', 5.6), 'e': ('uw_black', 0.5)}
 MUSSEL = {'m': ('uw_root', 6.4), 'n': ('uw_root', 4.4), 'o': ('uw_root', 2.4), 'w': ('uw_root', 8.2)}
 MUSSELS = ('.mw..mm..',
            'mnowmnnw.',
            'nomnnommn',
            '.onoo.no.')
-FISH = (('.bbb......bb.',
-         'beaaabb.bbaab',
-         '.aaaaaabaac..',
-         '..cc.ccc.....'),
-        ('.bbb.........',
-         'beaaabb..bbb.',
-         '.aaaaaabbaaab',
-         '..cc.cccccc..'),
-        ('.bbb..bb.....',
-         'beaaabaabb...',
-         '.aaaaacaaabb.',
-         '..cc....cccab'))
-SKIN = {'b': ('uw_rock', 6.0), 'a': ('uw_rock', 8.0), 'c': ('uw_rock', 4.0), 'e': ('uw_black', 1.0)}
+
+
+# the eelpout's blunt head: b back, a flank, c belly, f fin, e eye
+HEAD = ('.bbb',
+        'baea',
+        'aaaa',
+        '.ccc')
+ROSE = {'b': ('uw_smoker_fish', 5.8), 'a': ('uw_smoker_fish', 8.2), 'c': ('uw_smoker_fish', 6.4), 'e': ('uw_black', 0.5)}
+
+
+def eelpout(T, x0, y0, p, long=16):
+    """A vent fish heading left: a blunt head that keeps still with its nose at the column x0, a body that tapers away from it, a low dark fin all along its back and belly, and one S-curve along its length that runs back to the tail twice a loop."""
+    for i in range(4, long):
+        u = i / (long - 1)
+        mid = y0 + 0.5 + 1.8 * max(0.0, (u - 0.15) / 0.85) ** 1.15 * math.sin(2 * math.pi * (0.85 * u - 2 * p / BEATS))
+        half = 1.8 * (1 - u) ** 0.75 + 0.35
+        top = int(math.floor(mid - half + 0.5))
+        low = max(top, int(math.floor(mid + half - 0.5)))
+        for y in range(top, low + 1):
+            T.dot(x0 + i, y, 'uw_smoker_fish', 5.8 if y == top and low > top else 6.4 if y == low and low - top > 1 else 8.2)
+        T.dot(x0 + i, top - 1, 'uw_smoker_fish', 3.2)
+        if i >= 7:
+            T.dot(x0 + i, low + 1, 'uw_smoker_fish', 3.0)
+    T.sprite(HEAD, x0, y0 - 1, ROSE)
+
 
 # ---- the submersible, our own: a pale hull with a clear round bow lit from inside, a low sail, a teal band, a skid, two lamps under the bow. w hull, v its shade, u its lit top, t band, g glass, a the lit cabin, k frame, f tail fin, s sail, L lamp
 SUB = ('........sss.......',
@@ -451,12 +468,12 @@ PLAN = {
         sub=(45, 13), big=True,
         beam=(math.pi * 0.985, 0.21, 46, 3.4), sweep=((17, 51), (33, 52)),
         ground=48,
-        pillows=((47, 50, 6, 2.5, 3.6), (56, 50, 7, 2.5, 3.2), (38, 51, 6, 3, 3.2), (3, 53, 6, 3, 3.4), (14, 54, 7, 3, 3.0), (26, 54, 7, 3, 3.2), (62, 54, 5, 4, 3.4), (8, 58, 6, 4, 3.0), (-1, 60, 6, 5, 3.4), (19, 59, 7, 4, 2.8),
-                 (52, 57, 9, 5, 3.6), (41, 59, 7, 5, 3.0), (12, 64, 8, 4, 3.2), (62, 62, 7, 5, 3.0), (30, 62, 9, 5, 2.4), (49, 64, 8, 4, 2.8)),
-        small=((1, 55, 0), (3, 53, 1), (5, 51, 0), (7, 53, 1), (9, 52, 0), (11, 54, 1), (13, 56, 1)), foot=59,
-        worms=((23, 64, 19, 55, -1, 1), (27, 64, 24, 52, 0, 1), (31, 64, 31, 50, -1, 1), (35, 64, 37, 53, 1, 1), (38, 64, 40, 58, 1, 1),
-               (25, 64, 21, 59, 0, 0), (29, 64, 28, 56, 0, 0), (33, 64, 34, 57, 0, 0), (36, 64, 39, 60, 1, 0)),
-        crab=(48, 50, 4), second=(5, 58), mussels=((55, 59),), fish=(44, 39)),
+        pillows=((47, 50, 6, 2.5, 3.6), (55, 51, 9, 3.5, 5.0), (38, 51, 6, 3, 3.2), (3, 53, 6, 3, 3.4), (14, 54, 7, 3, 3.0), (26, 54, 7, 3, 3.2), (62, 54, 5, 4, 3.4), (8, 59, 8, 4, 4.0), (-1, 60, 6, 5, 3.4), (19, 59, 7, 4, 2.8),
+                 (54, 57, 10, 5, 4.6), (41, 59, 7, 5, 3.0), (12, 64, 8, 4, 3.2), (62, 62, 7, 5, 3.0), (30, 62, 9, 5, 2.4), (49, 64, 8, 4, 2.8)),
+        small=((1, 55, 0), (3, 53, 1), (5, 51, 0), (7, 53, 1), (9, 52, 0), (11, 54, 1), (13, 56, 1)), foot=57,
+        worms=((20, 64, 17, 55, -1, 1), (26, 64, 24, 52, 0, 1), (32, 64, 31, 50, -1, 1), (38, 64, 38, 53, 1, 1),
+               (23, 64, 21, 59, 0, 0), (29, 64, 28, 56, 0, 0), (35, 64, 35, 57, 0, 0), (41, 64, 42, 58, 0, 0)),
+        crab=(48, 51, 4), second=(4, 58), mussels=((55, 59),), fish=(42, 43)),
 }
 PLAN[False] = dict(
     water=[(0, 4.5), (14, 5.5), (26, 6.5), (40, 7.25), (63, 6.0)],
@@ -473,12 +490,12 @@ PLAN[False] = dict(
     sub=(38, 31), big=False,
     beam=(math.pi * 0.985, 0.21, 40, 3.4), sweep=((15, 54), (31, 55)),
     ground=51,
-    pillows=((36, 53, 7, 2.5, 3.6), (50, 53, 7, 2.5, 3.2), (3, 56, 6, 3, 3.4), (14, 57, 7, 3, 3.0), (26, 57, 7, 3, 3.2), (62, 57, 5, 4, 3.4), (8, 61, 6, 4, 3.0), (-1, 63, 6, 5, 3.4), (19, 62, 7, 4, 2.8),
-             (52, 59, 9, 5, 3.6), (41, 61, 7, 5, 3.0), (62, 64, 7, 5, 3.0), (30, 64, 9, 5, 2.4), (50, 65, 8, 4, 2.8)),
-    small=((1, 55, 0), (3, 53, 1), (5, 51, 0), (7, 53, 1), (9, 52, 0), (11, 54, 1), (13, 56, 1)), foot=58,
-    worms=((23, 66, 19, 58, -1, 1), (27, 66, 24, 55, 0, 1), (31, 66, 31, 53, -1, 1), (35, 66, 37, 56, 1, 1), (38, 66, 40, 60, 1, 1),
-           (25, 66, 21, 62, 0, 0), (29, 66, 28, 59, 0, 0), (33, 66, 34, 60, 0, 0), (36, 66, 39, 63, 1, 0)),
-    crab=(47, 53, 5), second=(5, 59), mussels=((55, 61),), fish=(42, 44))
+    pillows=((36, 53, 7, 2.5, 3.6), (52, 54, 9, 3.5, 5.0), (3, 56, 6, 3, 3.4), (14, 57, 7, 3, 3.0), (26, 57, 7, 3, 3.2), (62, 57, 5, 4, 3.4), (8, 60, 8, 4, 3.8), (-1, 63, 6, 5, 3.4), (19, 62, 7, 4, 2.8),
+             (53, 59, 10, 5, 4.6), (41, 61, 7, 5, 3.0), (62, 64, 7, 5, 3.0), (30, 64, 9, 5, 2.4), (50, 65, 8, 4, 2.8)),
+    small=((1, 55, 0), (3, 53, 1), (5, 51, 0), (7, 53, 1), (9, 52, 0), (11, 54, 1), (13, 56, 1)), foot=57,
+    worms=((20, 66, 17, 58, -1, 1), (26, 66, 24, 55, 0, 1), (32, 66, 31, 53, -1, 1), (38, 66, 38, 56, 1, 1),
+           (23, 66, 21, 62, 0, 0), (29, 66, 28, 59, 0, 0), (35, 66, 35, 60, 0, 0), (41, 66, 42, 61, 0, 0)),
+    crab=(47, 53, 5), second=(4, 58), mussels=((55, 61),), fish=(40, 46))
 
 
 def drawn_in(x, p, span):
@@ -520,19 +537,19 @@ def scene(art, p=0):
     for c in P['chimneys']:
         chimney(T, c, 1.45 * beams, c.get('dim', 0))
     pillows(T, P['pillows'], 0.9 * beams)
-    for x, y in P['mussels']:
-        T.sprite(MUSSELS, x, y, MUSSEL)
     for i, q in enumerate(P['worms']):
         worm(T, q, min(2 if q[5] else 4, drawn_in(q[2], p, (19, 42))), two)
     for x, y, lean in P['small']:          # a far thicket at the chimney's foot, 1 px to a tube
-        for r in range(y, P['foot']):
-            T.dot(x + lean * (r < y + 2), r, 'uw_white', 4.4 - 0.45 * (r - y) + 0.5 * two[r, max(x, 0)])
-        T.sprite(SMALL_PLUMES[0], x + lean, y - 3, RED)
+        for r in range(y, P['foot'] - (3 * x) % 4 // 2):
+            T.dot(x + lean * (r < y + 2), r, 'uw_white', 4.6 - 0.8 * (r - y) + 0.5 * two[r, max(x, 0)])
+        T.sprite(SMALL_PLUMES, x + lean, y - 3, RED)
     x, y, go = P['crab']
-    T.sprite(CRAB_SMALL, *P['second'], SHELL, light=-0.8)
+    for mx, my in P['mussels']:
+        T.sprite(MUSSELS, mx, my, MUSSEL)
+    T.sprite(CRAB_SMALL, *P['second'], SHELL, light=-0.4)
     gone = int(np.interp(p, [7, 7 + go, 20, 20 + go], [0, go, go, 0]))
     T.sprite(CRAB[gone % 2], x + gone, y, SHELL)
-    T.sprite(FISH[(0, 1, 0, 2)[p // 2 % 4]], *P['fish'], SKIN, flip=True)
+    eelpout(T, *P['fish'], p)
     T.sprite(SUB if P['big'] else SUB_SMALL, sx, sy, HULL)
     im = np.zeros((N, N, 3))
     T.lay(im)
