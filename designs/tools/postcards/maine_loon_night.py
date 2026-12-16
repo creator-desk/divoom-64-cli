@@ -308,7 +308,7 @@ def ring_waves(art, p):
 
 # ---- the water
 
-BILL = {art: (x + (17.5 if art else 15.5), y - 9.5) for art, (x, y) in HOME.items()}
+BILL = {art: (x + (17.5 if art else 15.5), y - 8.0) for art, (x, y) in HOME.items()}
 
 
 def lake(T, art, shore, slip, p):
@@ -324,7 +324,7 @@ def lake(T, art, shore, slip, p):
     on = YY >= top
     T.put(on, 'me_loon_water', whole(np.clip(s - 0.5 + np.clip(g, 0, 0.28) / 0.28 * np.clip(6.0 - s, 0, 2.2), 1.7, 10), 4))
     bx, by = BILL[art]                                                        # plain dark water behind the pale bill
-    g = g * ease((np.hypot((x - bx) / 4.6, (YY - by) / 3.0) - 0.75) / 1.1 + 0.15)
+    g = g * ease((np.hypot((x - bx) / 4.6, (YY - by) / 3.6) - 0.75) / 1.1 + 0.15)
     torn = vn(x / 5.0, YY, 1.0, 31) < 0.06 + 0.010 * d
     T.put(on & (g > 0.28) & ~torn, 'me_loon_glass', whole(np.clip(1.8 + 13.0 * (g - 0.28), 0, 9), 2))
     for i, (a, b, v) in enumerate(STARS[art]):                                # the brighter stars, each under its own
@@ -426,36 +426,36 @@ def near(T, art):
 
 # ---- the loons
 
-# facing right. k black head and neck, m starlight on it, e eye, G bill, g its shaded edge, w white, v white in shade, d back, c checks, r starlight along the back
-BODY = ['...rrrrrrkkkkk',
-        '.rrdcdcdcdkkkw',
-        'rddcdcdcdcdkwww',
-        '.ddddddddddddwwv',
-        '..vvvvvvvvvvwwv']
-LOON = {'rest': ['..........mmk',
-                 '.........mkkkk',
-                 '.........kkekkGGGG',
-                 '.........kkkkkgg',
-                 '.........kkkkk',
-                 '.........wkwk',
-                 '.........wkwkk'] + BODY,
-        'lift': ['...........mmk',
-                 '..........mkkkk.GG',
-                 '..........kkekkGG',
-                 '..........kkkkkg',
-                 '..........kkkkk',
-                 '.........wkwkk',
-                 '.........wkwkk'] + BODY,
-        'call': ['.............mmk',
-                 '............mkkkk.GG',
-                 '............kkekkGG',
-                 '............kkkkkgg',
-                 '............kkkkk',
-                 '..........wkwkk',
-                 '.........kwkwkk'] + BODY}
-LOON_INKS = dict(k=('me_gull', 0.4), m=('me_gull', 4.2), e=('me_red', 5.5), G=('me_gull', 7.6), g=('me_gull', 5.0), w=('me_gull', 9.6), v=('me_gull', 6.2), d=('me_gull', 1.0), c=('me_gull', 8.0), r=('me_gull', 4.8))
+# facing right. k black head and neck, m starlight on it, e eye, G bill, g its shaded edge, w white, v white in shade, d back, c checks, s smaller, duller checks toward the tail and the flank, r starlight along the back.
+# The back is one long curve: highest just behind the neck, down to a short tail at the water; the last row is the broken waterline
+BODY = ['..rsdcdcdcdkkkkw',
+        '.rddddsdcddkkkkww',
+        'rddddddddddddkkww',
+        '.dd.vdvv.vvdvvw']
+LOON = {'rest': ['..........mmkk',
+                 '.........mkkkkk',
+                 '.........kkkekkGGGG',
+                 '.........kkkkkkgg',
+                 '.....rrrrkwkwk',
+                 '...rrdcdcdwkwkk'] + BODY,
+        'lift': ['...........mmkk',
+                 '..........mkkkkk.GG',
+                 '..........kkkekkGG',
+                 '..........kkkkkkg',
+                 '..........kkkk',
+                 '.....rrrrkwkwk',
+                 '...rrdcdcdwkwkk'] + BODY,
+        'call': ['............mmkk',
+                 '...........mkkkkk.GG',
+                 '...........kkkekkGG',
+                 '...........kkkkkkgg',
+                 '...........kkkk',
+                 '..........wkwk',
+                 '.....rrrrkwkwk',
+                 '...rrdcdcdkkkkk'] + BODY}
+LOON_INKS = dict(k=('me_gull', 0.4), m=('me_gull', 4.2), e=('me_red', 5.5), G=('me_gull', 7.6), g=('me_gull', 5.0), w=('me_gull', 9.6), v=('me_gull', 6.2), d=('me_gull', 1.0), c=('me_gull', 8.0), s=('me_gull', 5.6), r=('me_gull', 4.8))
 # the second bird, far off, facing left
-FAR = {'rest': ['.mk.....', 'gkk.....', '.kkrrr..', '.wkddddr', '.wwdddd.'], 'call': ['gmk.....', '.kk.....', '.kkrrr..', '.wkddddr', '.wwdddd.']}
+FAR = {'rest': ['.mk.....', 'gkk.....', '.kkrrr..', '.kkddddr', '.wkddddd', '.ww.ddd.'], 'call': ['gmk.....', '.kk.....', '.kkrrr..', '.kkddddr', '.wkddddd', '.ww.ddd.']}
 
 
 def pose_of(p):
@@ -470,7 +470,7 @@ def pose_of(p):
 
 def loons(T, art, p):
     x, foot = HOME[art]
-    for a, b, long, v in ((0, 1, 11, 0.9), (2, 2, 7, 0.9), (10, 1, 3, 5.4), (11, 2, 3, 4.0), (4, 3, 8, 1.2), (9, 5, 4, 1.4), (10, 7, 3, 1.4)):
+    for a, b, long, v in ((1, 1, 4, 0.9), (6, 1, 5, 0.9), (3, 2, 7, 0.9), (10, 1, 3, 5.4), (11, 2, 3, 4.0), (4, 3, 8, 1.2), (9, 5, 4, 1.4), (10, 7, 3, 1.4)):
         for q in range(long):
             T.dot(x + a + q, foot + b, 'me_loon_water', v)
     T.sprite(LOON[pose_of(p)] if art else [r[:4] + r[6:] for r in LOON[pose_of(p)]], x, foot, LOON_INKS)
