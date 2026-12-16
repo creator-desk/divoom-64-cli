@@ -2,11 +2,11 @@
 
 The picture. A clear morning, seen from low beside the water. A level plank deck with a plum-painted edge and rail stands on a row of dark timber piles, two knee braces to each, and runs at both ends into grassy banks
 faced with broken rock. Cyclists in bright plain clothes and helmets ride over it against the pale sky. Under the deck lie the far shore's green fields, dark spruces and a red clay margin; the river is blue-green, with
-the piles and the plum edge broken up in it and salt-marsh grass along it. Wild roses flower near us at the lower left. On the right bank a tall pole carries a flat heap of sticks: an osprey's nest, with one of the pair
+the dark timber lying in it as soft deeper breaks and salt-marsh grass along it. Wild roses flower near us at the lower left. On the right bank a tall pole carries a flat heap of sticks: an osprey's nest, with one of the pair
 standing on it and the heads of two chicks.
 
 The story, once a loop (48 frames at 200 ms). Three cyclists make the same round at their own offsets (P['party'], LAP): over the trestle from left to right, off the panel, and on again at the
-left, so the loop closes exactly and nobody is in the picture twice. The second osprey glides in with a fish, lands at the nest, the chicks' heads come up, and it leaves to the left with empty feet; by the end it
+left, so the loop closes exactly and nobody is in the picture twice. The second osprey glides in with a fish, folds its wings and stands on the nest's left side with the fish at its feet, the chicks' heads come up, and it leaves to the left with empty feet; by the end it
 is coming in again. The water slips along.
 
 The face. The deck lies sixteen rows lower, the nest keeps to the right edge, and the osprey flies low, between the date and the cyclists. Nothing at x 10-54 above row 28 changes.
@@ -306,8 +306,8 @@ def far_shore(T, P):
 
 
 def river(T, P, p, src):
-    """A tidal river: blue-green, paler far off; level dashes slip along it, each row's pattern on a lap of 24 columns, a pixel every second frame, so it closes in one loop. p: 0 to 23; src: what stands over it, whose colours lie in it
-    in broken level pieces, on the water's own ramp but for the plum and the riders' clothes."""
+    """A tidal river: blue-green, paler far off; level dashes slip along it, each row's pattern on a lap of 24 columns, a pixel every second frame, so it closes in one loop. p: 0 to 23; src: the trestle, whose dark timber lies
+    in it as soft breaks on the water's own ramp, a step or two deeper."""
     h, foot = P['far'], P['line']
     for y in range(h, N):
         q = (y - h) / (N - 1 - h)
@@ -320,9 +320,6 @@ def river(T, P, p, src):
                 for j in range(long):
                     row[(int(24 * (0.5 * i + 0.3 * a)) + j + p) % 24::24] += 1.2 if c > 0.35 else -1.0
         T.step[y], T.name[y] = whole(row, 2), T.index('pe_trail_river')
-    im = np.zeros((N, N, 3))
-    src.lay(im)
-    g = im @ np.array([0.299, 0.587, 0.114]) / 255
     for y in range(foot + 1, N):
         up = int(foot - (y - foot) * P['press'])
         if up < 0:
@@ -331,15 +328,8 @@ def river(T, P, p, src):
         gap = (p // 2 + 5 * y) % 12                                          # plain water opens in each row and slips along it
         for x in range(N):
             c = min(N - 1, max(0, x + sway))
-            if src.step[up, c] < 0 or (x - gap) % 12 < 3:
-                continue
-            n, s = src.names[src.name[up, c]], src.step[up, c]
-            if n == 'pe_trail_plum' and (x - gap) % 12 not in (4, 5, 6, 9, 10):     # the long edge board lies in short unequal pieces
-                continue
-            if n in ('pe_trail_plum', 'pe_berry', 'pe_butter'):
-                T.dot(x, y, n, max(2.0, s - 1.0))
-            else:
-                T.dot(x, y, 'pe_trail_river', whole(min(1.4 + 5.0 * g[up, c], T.step[y, x] - 0.5), 2))
+            if src.step[up, c] >= 0 and src.names[src.name[up, c]] == 'pe_trail_timber' and (x - gap) % 12 >= 3:
+                T.step[y, x] = max(0.0, T.step[y, x] - (1.5 if src.step[up, c] < 4 else 1.0))
 
 
 # ---- cyclists, drawn by hand, riding to the right: 14 x 14 px for the art, 12 x 12 for the face, the wheels' last row on the planks. Layers: the far leg, the bicycle, the near leg, the rider. m helmet, M its lit side,
@@ -407,52 +397,44 @@ def riders(T, P, k):
         cyclist(T, x, P['deck'] - 1, look, h + look, P['size'])
 
 
-# ---- the ospreys and their nest
+# ---- the ospreys and their nest, drawn by hand. d dark back and wing, k ink: wrist patch, eye stripe, bill, g the paler bar under a wing, w white, t the pale bars of the tail, l feet, F fish, f its pale side
 
-# in flight to the right. d dark wing and back, e the back in the sun, t tail, w white, g the wing's pale underside, k eye stripe and bill; the fish: f belly, F back, l the talons that hold it
+# in flight, facing right: long bent wings from the shoulder, the far one shorter; (rows, the row and column a held fish lies on)
 OSPREY = {
-    'up': ['dd....dd.....',
-           'dddd..ddd....',
-           '.ddgd..ddd...',
-           '..dggd.ddd...',
-           '...ddddddwww.',
-           '.ttdddeewkkwk',
-           'tt..wwwwww..k'],
-    'glide': ['ddd....dd....',
-              'dddddd.dddd..',
-              '..dggdddddd..',
-              '...ddddeewww.',
-              '.ttddddewkkwk',
-              'tt..wwwwww..k'],
-    'low': ['ddd....dddd..',
-            '.dddddddddd..',
-            '..dggddeewww.',
-            '.ttddddewkkwk',
-            'tt..wwwwww..k'],
-    'flare': ['ddd....dd....',
-              'dddd..ddd....',
-              '.ddgd.dddwww.',
-              '..dggddewkkwk',
-              '...ddddwww..k',
-              '..ddwwwww....',
-              '.tt..l..l....'],
+    'up': (['..dkk.........',
+            '.ddgdd....dkd.',
+            'dd..gdd..dkgdd',
+            'd....gddddg..d',
+            '.....ddddww...',
+            '.tdtwwwwwkkwk.',
+            '..t..wwwlww...'], 7, 5),
+    'glide': (['..dkkd....dkd.',
+               'dddgddd.dddgdd',
+               'd....gddddg..d',
+               '.....ddddww...',
+               '.tdtwwwwwkkwk.',
+               '..t..wwwlww...'], 6, 5),
+    'down': (['.td.dddddww...',
+              '..tddddddkkwk.',
+              '....wdddwwww..',
+              '....dkddwl....',
+              '...dkdg.......',
+              '.dddg.........',
+              'ddg...........'], 4, 7),
 }
-FISH = ['.....l.l.....', '..F.FFFFF....', '...FFffffff..']
-# on the nest, facing left
-PERCHED = {'rest': ['..www..', '.wwwww.', 'kkwkkkd', 'k.wwwdd', '..wwdde', '..wwdde', '..wdddd', '..ldddd', '.....dd'],
-           'look': ['.kwww..', 'kkwkkk.', '..wwwkd', '..wwwdd', '..wwdde', '..wwdde', '..wdddd', '..ldddd', '.....dd']}
-# its mate on the left rim, facing right, bent over the chicks with the fish
-FEEDING = {'bent': ['...ddd....', '.ddddedww.', 'dddddwwkkw', 'dd..wwwwwk', '....ww....', '....l.....'],
-           'bite': ['...ddd....', '.ddddee...', 'ddddddwww.', 'dd..wwwkkw', '....ww...k', '....l.....']}
-BIRD = dict(w=('pe_white', 9.0), g=('pe_white', 4.6), d=('pe_trail_osprey', 2.0), e=('pe_trail_osprey', 4.6), t=('pe_trail_osprey', 3.4), k=('pe_trail_osprey', 0.4), l=('pe_butter', 5.0), f=('pe_white', 7.0), F=('pe_mussel', 4.6))
+FISH = ['FFFFf', 'F.FF.']
+# on the nest, facing left: upright, and with the head a pixel lower
+PERCHED = {'rest': ['.ww.', 'kwkk', '.wdd', 'wwdd', 'wwdd', '.l.d'],
+           'dip': ['.wwd', 'kwkk', 'wwdd', 'wwdd', '.l.d']}
+BIRD = dict(w=('pe_white', 9.0), g=('pe_trail_osprey', 7.4), d=('pe_trail_osprey', 2.4), t=('pe_trail_osprey', 8.0), k=('pe_trail_osprey', 0.4), l=('pe_butter', 5.0), f=('pe_white', 7.0), F=('pe_mussel', 5.0))
 # the nest: a flat heap of sticks
-NEST = ['..t...........',
-        't.tbttbbttb.tt',
-        'bttbkbbtbbkbtb',
-        '.bkbbtbkbbtbb.',
-        'b.bbkbbkbbb.kt',
-        '....kbbk......']
-CHICKS = {'up': ['.sss..', 'kskk..', '.sssss', '.skskk'], 'down': ['......', '......', '.ss...', 'kskkss']}
+NEST = ['.tb.........bt.',
+        't.btbtbbttbtb.t',
+        'btbkbbtbbkbtbbb',
+        '.bkbbtbkbbtbkb.',
+        '..b.bkbbkbb.k..',
+        '.....kbbk......']
+CHICKS = {'up': ['aa..', 'kabb', 'a.kb'], 'down': ['aabb', 'kakb']}
 
 
 # ---- wild roses
@@ -512,45 +494,43 @@ def nest(T, P, p):
     for r in range(y + 3, P['pole']):
         T.dot(x, r, 'pe_trail_timber', 2.2)
         T.dot(x + 1, r, 'pe_trail_timber', 5.4)
-    up = 1 <= p <= 12
-    T.sprite(CHICKS['up' if up else 'down'], x - 4, y, dict(s=('pe_trail_osprey', 9.2), k=('pe_trail_osprey', 1.0)))
-    T.sprite(PERCHED['look' if up else 'rest'], x + 1, y, BIRD)
-    if 2 <= p <= 9:
-        T.sprite(FISH[1:3], x - 8, y, BIRD)
-        T.sprite(FEEDING['bite' if p in (4, 5, 8) else 'bent'], x - 11, y, BIRD)
     T.sprite(NEST, x - 7, y + 5, dict(t=('pe_trail_stick', 7.4), b=('pe_trail_stick', 5.0), k=('pe_trail_stick', 1.6)))
+    T.sprite(CHICKS['up' if 1 <= p <= 12 else 'down'], x - 2, y, dict(a=('pe_trail_osprey', 9.0), b=('pe_trail_osprey', 7.2), k=('pe_trail_osprey', 0.6)))
+    T.sprite(PERCHED['rest'], x + 2, y, BIRD)
+    if 2 <= p <= 9:
+        T.sprite(PERCHED['dip' if p in (4, 5, 8) else 'rest'], x - 6, y, BIRD, flip=True)
+        T.sprite(FISH, x - 5, y + 2, BIRD)
 
 
 def mate(T, P, p):
-    """The second osprey: in from the left with the fish, at the nest from pose 2 to 9, away to the left with empty feet, and in again as the loop ends. P['mate']: {pose: (column, top row, drawing, 1 with the fish)}."""
+    """The second osprey: in from the left with the fish, upright on the nest's left side from pose 2 to 9, away to the left with empty feet, and in again as the loop ends. P['mate']: {pose: (column, top row, drawing, 1 with the fish)}."""
     if p in P['mate']:
         x, y, pose, fish = P['mate'][p]
-        rows = OSPREY[pose]
+        rows, under, along = OSPREY[pose]
         T.sprite(rows, x, y + len(rows) - 1, BIRD, flip=10 <= p < 18)
         if fish:
-            held = FISH[:P['fish']]
-            T.sprite(held, x, y + len(rows) + len(held) - 1, BIRD)
+            T.sprite(FISH, x + along, y + under + 1, BIRD)
 
 
 # ---- the picture
 
 BELT = 'rsrsrrqrsrrqqrsrqrsrrqpppkkkkkkkppqrqrsrqqrqrsrrqrrsrrrrrrrrrrrr'
 PLAN = {
-    True: dict(deck=33, line=52, far=46, rail=9, brace=3, press=2.55, size=14, fish=3, party=[(0, 35, 0), (1, 14, 1), (2, -20, 0)],
+    True: dict(deck=33, line=52, far=46, rail=9, brace=3, press=2.55, size=14, party=[(0, 35, 0), (1, 14, 1), (2, -20, 0)],
                sky=[(0, 0.0), (8, 1.0), (16, 2.5), (24, 4.0), (32, 5.5), (40, 7.0)], cloud=[(3, 5, 4), (10, 4, 4), (16, 6, 3)], base=8, banks=((10, 14), (53, 49)), rise=(5, 3, 4, 5),
                bush=[(-1, 46), (5, 47), (10, 51), (15, 56), (20, 64)], roses=[(2, 48, 0), (9, 54, 1), (0, 57, 2)], buds=[(8, 49), (15, 61)],
                marsh=[(44, 4, 2, 5.0), (47, 7, -2, 6.0), (48, 5, 3, 5.0), (51, 10, 2, 6.6), (52, 6, -2, 5.0), (55, 8, 3, 6.0), (56, 13, -2, 6.8), (59, 7, 2, 5.2), (60, 11, 3, 6.4), (63, 14, -3, 6.8), (63, 8, 0, 5.2)],
                nest=(55, 14), pole=38,
-               mate={19: (-2, 11, 'low', 1), 20: (5, 10, 'glide', 1), 21: (13, 8, 'low', 1), 22: (21, 6, 'up', 1), 23: (27, 5, 'low', 1), 0: (34, 4, 'glide', 1), 1: (39, 5, 'flare', 0),
-                     10: (36, 3, 'up', 0), 11: (28, 3, 'glide', 0), 12: (19, 5, 'up', 0), 13: (10, 9, 'glide', 0), 14: (1, 11, 'low', 0), 15: (-8, 11, 'glide', 0)}),
+               mate={19: (-3, 10, 'glide', 1), 20: (4, 9, 'up', 1), 21: (11, 9, 'glide', 1), 22: (18, 8, 'down', 1), 23: (25, 6, 'glide', 1), 0: (32, 5, 'up', 1), 1: (37, 7, 'glide', 1),
+                     10: (36, 4, 'up', 0), 11: (28, 4, 'glide', 0), 12: (20, 6, 'down', 0), 13: (12, 8, 'glide', 0), 14: (3, 9, 'up', 0), 15: (-6, 10, 'glide', 0)}),
 }
-PLAN[False] = dict(PLAN[True], deck=49, line=60, far=57, rail=8, brace=2, press=3.0, size=12, fish=3, party=[(0, 22, 0), (1, 4, 1), (2, -30, 0)], sky=[(0, 0.8), (14, 1.0), (23, 1.75), (30, 3.0), (40, 4.75), (50, 6.5)],
+PLAN[False] = dict(PLAN[True], deck=49, line=60, far=57, rail=8, brace=2, press=3.0, size=12, party=[(0, 22, 0), (1, 4, 1), (2, -30, 0)], sky=[(0, 0.8), (14, 1.0), (23, 1.75), (30, 3.0), (40, 4.75), (50, 6.5)],
                    cloud=[(1, 23, 4), (6, 24, 3)], base=26, rise=(5, 5, 5, 5),
                    bush=[(-1, 52), (6, 53), (11, 57), (16, 64)], roses=[(1, 55, 0), (9, 58, 2)], buds=[(8, 54)],
                    marsh=[(48, 4, 2, 5.4), (51, 6, -2, 6.4), (52, 4, 3, 5.0), (55, 7, 2, 6.6), (58, 8, -2, 6.8), (59, 5, 2, 5.2), (62, 9, -2, 6.6), (63, 6, 0, 5.2)],
                    nest=(55, 33), pole=52,
-                   mate={19: (-2, 28, 'glide', 1), 20: (6, 28, 'low', 1), 21: (14, 28, 'low', 1), 22: (21, 28, 'glide', 1), 23: (28, 28, 'low', 1), 0: (34, 28, 'glide', 1), 1: (39, 28, 'low', 0),
-                         10: (36, 28, 'low', 0), 11: (28, 28, 'glide', 0), 12: (19, 28, 'low', 0), 13: (10, 28, 'glide', 0), 14: (1, 28, 'low', 0), 15: (-8, 28, 'glide', 0)})
+                   mate={19: (-3, 28, 'glide', 1), 20: (4, 28, 'down', 1), 21: (11, 28, 'glide', 1), 22: (18, 28, 'down', 1), 23: (25, 28, 'glide', 1), 0: (32, 28, 'up', 1), 1: (36, 28, 'glide', 1),
+                         10: (36, 28, 'up', 0), 11: (28, 28, 'glide', 0), 12: (20, 28, 'down', 0), 13: (12, 28, 'glide', 0), 14: (3, 28, 'up', 0), 15: (-6, 28, 'glide', 0)})
 
 
 def scene(art, k=0):
@@ -566,11 +546,7 @@ def scene(art, k=0):
         trestle(S, P)
         for side in (-1, 1):
             bank(S, P, side)
-        W = Tones()
-        over(W, S)
-        if movers:
-            riders(W, P, k)
-        river(T, P, p, W)
+        river(T, P, p, S)
         rail(T, P)
         if movers:
             riders(T, P, k)
