@@ -1,6 +1,6 @@
 # Designs
 
-529 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+543 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -67,6 +67,7 @@ draws them and says how to change one or make your own.
 - [Virginia](#virginia)
 - [Tennessee](#tennessee)
 - [Kentucky](#kentucky)
+- [British Columbia](#british-columbia)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -703,6 +704,20 @@ Kentucky at the turn of May: foals on bluegrass, stone fences, sandstone arches,
 <tr><td align="center" valign="top"><img src="gallery/red-river-gorge.gif" width="120" alt="Natural Bridge, clock face"> <img src="gallery/red-river-gorge-art.gif" width="120" alt="Natural Bridge, art version"><br><b>Natural Bridge</b><br><code>@red-river-gorge</code><br><code>@red-river-gorge-art</code></td><td align="center" valign="top"><img src="gallery/bluegrass-foals.gif" width="120" alt="Bluegrass Morning, clock face"> <img src="gallery/bluegrass-foals-art.gif" width="120" alt="Bluegrass Morning, art version"><br><b>Bluegrass Morning</b><br><code>@bluegrass-foals</code><br><code>@bluegrass-foals-art</code></td></tr>
 </table>
 
+<a id="british-columbia"></a>
+
+## British Columbia
+
+British Columbia in May: the Pacific shore, old forests, island meadows, and sandpipers by the thousand.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/stanley-park-seawall.gif" width="120" alt="Stanley Park, clock face"> <img src="gallery/stanley-park-seawall-art.gif" width="120" alt="Stanley Park, art version"><br><b>Stanley Park</b><br><code>@stanley-park-seawall</code><br><code>@stanley-park-seawall-art</code></td><td align="center" valign="top"><img src="gallery/grizzly-estuary.gif" width="120" alt="Grizzly Estuary, clock face"> <img src="gallery/grizzly-estuary-art.gif" width="120" alt="Grizzly Estuary, art version"><br><b>Grizzly Estuary</b><br><code>@grizzly-estuary</code><br><code>@grizzly-estuary-art</code></td><td align="center" valign="top"><img src="gallery/okanagan-vineyard.gif" width="120" alt="Okanagan Vineyard, clock face"> <img src="gallery/okanagan-vineyard-art.gif" width="120" alt="Okanagan Vineyard, art version"><br><b>Okanagan Vineyard</b><br><code>@okanagan-vineyard</code><br><code>@okanagan-vineyard-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/tofino-surf.gif" width="120" alt="Tofino, clock face"> <img src="gallery/tofino-surf-art.gif" width="120" alt="Tofino, art version"><br><b>Tofino</b><br><code>@tofino-surf</code><br><code>@tofino-surf-art</code></td><td align="center" valign="top"><img src="gallery/sandpiper-flock.gif" width="120" alt="Sandpipers, clock face"> <img src="gallery/sandpiper-flock-art.gif" width="120" alt="Sandpipers, art version"><br><b>Sandpipers</b><br><code>@sandpiper-flock</code><br><code>@sandpiper-flock-art</code></td><td align="center" valign="top"><img src="gallery/camas-meadow.gif" width="120" alt="Camas Meadow, clock face"> <img src="gallery/camas-meadow-art.gif" width="120" alt="Camas Meadow, art version"><br><b>Camas Meadow</b><br><code>@camas-meadow</code><br><code>@camas-meadow-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/haida-gwaii-beach.gif" width="120" alt="Haida Gwaii Shore, clock face"> <img src="gallery/haida-gwaii-beach-art.gif" width="120" alt="Haida Gwaii Shore, art version"><br><b>Haida Gwaii Shore</b><br><code>@haida-gwaii-beach</code><br><code>@haida-gwaii-beach-art</code></td><td align="center" valign="top"><img src="gallery/gulf-islands-ferry.gif" width="120" alt="Active Pass, clock face"> <img src="gallery/gulf-islands-ferry-art.gif" width="120" alt="Active Pass, art version"><br><b>Active Pass</b><br><code>@gulf-islands-ferry</code><br><code>@gulf-islands-ferry-art</code></td><td align="center" valign="top"><img src="gallery/lynn-canyon-bridge.gif" width="120" alt="Canyon Footbridge, clock face"> <img src="gallery/lynn-canyon-bridge-art.gif" width="120" alt="Canyon Footbridge, art version"><br><b>Canyon Footbridge</b><br><code>@lynn-canyon-bridge</code><br><code>@lynn-canyon-bridge-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/howe-sound.gif" width="120" alt="Howe Sound, clock face"> <img src="gallery/howe-sound-art.gif" width="120" alt="Howe Sound, art version"><br><b>Howe Sound</b><br><code>@howe-sound</code><br><code>@howe-sound-art</code></td><td align="center" valign="top"><img src="gallery/helmcken-falls.gif" width="120" alt="Helmcken Falls, clock face"> <img src="gallery/helmcken-falls-art.gif" width="120" alt="Helmcken Falls, art version"><br><b>Helmcken Falls</b><br><code>@helmcken-falls</code><br><code>@helmcken-falls-art</code></td><td align="center" valign="top"><img src="gallery/cathedral-grove.gif" width="120" alt="Cathedral Grove, clock face"> <img src="gallery/cathedral-grove-art.gif" width="120" alt="Cathedral Grove, art version"><br><b>Cathedral Grove</b><br><code>@cathedral-grove</code><br><code>@cathedral-grove-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/vancouver-dusk.gif" width="120" alt="Vancouver at Dusk, clock face"> <img src="gallery/vancouver-dusk-art.gif" width="120" alt="Vancouver at Dusk, art version"><br><b>Vancouver at Dusk</b><br><code>@vancouver-dusk</code><br><code>@vancouver-dusk-art</code></td><td align="center" valign="top"><img src="gallery/victoria-harbour.gif" width="120" alt="Victoria Harbour, clock face"> <img src="gallery/victoria-harbour-art.gif" width="120" alt="Victoria Harbour, art version"><br><b>Victoria Harbour</b><br><code>@victoria-harbour</code><br><code>@victoria-harbour-art</code></td></tr>
+</table>
+
 <a id="playlists"></a>
 
 ## Playlists
@@ -835,3 +850,9 @@ Virginia in April: bluebells by the river, the Blue Ridge, Chesapeake watermen a
 Tennessee in spring: wildflowers in the Smokies, neon in Nashville and the river at Memphis, in animated pixel art.
 
 <img src="gallery/memphis-bridge-art.gif" width="48" alt="Memphis at Dusk" title="Memphis at Dusk"> <img src="gallery/nashville-neon-art.gif" width="48" alt="Nashville Neon" title="Nashville Neon"> <img src="gallery/underground-lake-art.gif" width="48" alt="Underground Lake" title="Underground Lake"> <img src="gallery/fall-creek-falls-art.gif" width="48" alt="Fall Creek Falls" title="Fall Creek Falls"> <img src="gallery/roaring-fork-art.gif" width="48" alt="Roaring Fork" title="Roaring Fork"> <img src="gallery/cades-cove-art.gif" width="48" alt="Cades Cove" title="Cades Cove"> <img src="gallery/walking-horses-art.gif" width="48" alt="Walking Horse Country" title="Walking Horse Country"> <img src="gallery/chattanooga-incline-art.gif" width="48" alt="The Incline" title="The Incline"> <img src="gallery/smokies-wildflowers-art.gif" width="48" alt="Trillium Creek" title="Trillium Creek"> <img src="gallery/reelfoot-lake-art.gif" width="48" alt="Reelfoot Lake" title="Reelfoot Lake"> <img src="gallery/quilt-porch-art.gif" width="48" alt="Quilts on the Line" title="Quilts on the Line"> <img src="gallery/hot-chicken-art.gif" width="48" alt="Hot Chicken" title="Hot Chicken"> <img src="gallery/roan-mountain-balds-art.gif" width="48" alt="Roan Mountain" title="Roan Mountain"> <img src="gallery/recording-studio-art.gif" width="48" alt="Take One" title="Take One">
+
+### Kentucky
+
+Kentucky at the start of May: foals in the bluegrass, race day, caves, arches and waterfalls, in animated pixel art.
+
+<img src="gallery/bourbon-barrels-art.gif" width="48" alt="Barrel House" title="Barrel House"> <img src="gallery/mammoth-cave-art.gif" width="48" alt="Mammoth Cave" title="Mammoth Cave"> <img src="gallery/burgoo-kettle-art.gif" width="48" alt="Burgoo" title="Burgoo"> <img src="gallery/black-barn-art.gif" width="48" alt="Black Barn" title="Black Barn"> <img src="gallery/bluegrass-foals-art.gif" width="48" alt="Bluegrass Morning" title="Bluegrass Morning"> <img src="gallery/race-day-art.gif" width="48" alt="Race Day" title="Race Day"> <img src="gallery/stone-fence-lane-art.gif" width="48" alt="Stone Fence Lane" title="Stone Fence Lane"> <img src="gallery/hat-shop-window-art.gif" width="48" alt="Hat Shop Window" title="Hat Shop Window"> <img src="gallery/red-river-gorge-art.gif" width="48" alt="Natural Bridge" title="Natural Bridge"> <img src="gallery/lake-cumberland-art.gif" width="48" alt="Houseboat Morning" title="Houseboat Morning"> <img src="gallery/mint-julep-art.gif" width="48" alt="Mint Julep" title="Mint Julep"> <img src="gallery/cumberland-gap-art.gif" width="48" alt="Cumberland Gap" title="Cumberland Gap"> <img src="gallery/cumberland-falls-moonbow-art.gif" width="48" alt="Moonbow" title="Moonbow"> <img src="gallery/louisville-footbridge-art.gif" width="48" alt="Walking Bridge" title="Walking Bridge">

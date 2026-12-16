@@ -114,6 +114,8 @@ COLLECTIONS = [
      "Tennessee in April: Smoky Mountain flowers and creeks, a cave lake, old cypress stumps, neon streets and the Mississippi."),
     ("kentucky", "Kentucky",
      "Kentucky at the turn of May: foals on bluegrass, stone fences, sandstone arches, a moonbow, and race day with mint juleps."),
+    ("british-columbia", "British Columbia",
+     "British Columbia in May: the Pacific shore, old forests, island meadows, and sandpipers by the thousand."),
 ]
 
 MEMBERS = {
@@ -242,6 +244,10 @@ MEMBERS = {
     "kentucky": ["bourbon-barrels", "burgoo-kettle", "cumberland-falls-moonbow", "louisville-footbridge",
                  "mammoth-cave", "stone-fence-lane", "lake-cumberland", "hat-shop-window", "black-barn",
                  "cumberland-gap", "mint-julep", "race-day", "red-river-gorge", "bluegrass-foals"],
+    "british-columbia": ["stanley-park-seawall", "grizzly-estuary", "okanagan-vineyard", "tofino-surf",
+                 "sandpiper-flock", "camas-meadow", "haida-gwaii-beach", "gulf-islands-ferry",
+                 "lynn-canyon-bridge", "howe-sound", "helmcken-falls", "cathedral-grove", "vancouver-dusk",
+                 "victoria-harbour"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
