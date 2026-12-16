@@ -522,7 +522,7 @@ def scene(art, p=0):
         b = x + swing(kind, p)
         if art or kind != 'far':
             mooring(T, kind, x - 3 if kind == 'near' else x - (3 if kind == 'mid' else 2), wl, b, ('me_oilskin', 'me_red')[i % 2])
-        boat(T, kind, b, wl, paint, art)
+        boat(T, kind, b, wl, paint, art and (kind, paint) != ('near', 'red'))          # the green boat's buoy floats just over the red one's roof
     x0, deck = P['wharf']
     wharf(T, x0, deck, p)
     trap(T, x0 + 19, deck - 1, GREEN)
