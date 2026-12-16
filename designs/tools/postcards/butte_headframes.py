@@ -295,7 +295,7 @@ def headframe(T, x, foot, H, glow=0.0):
             if (i - 4) ** 2 + (j - 4) ** 2 < 15:
                 T.step[deck + wy - 8 + j, x + wx + i] = T.clear[0][deck + wy - 8 + j, x + wx + i]
                 T.name[deck + wy - 8 + j, x + wx + i] = T.clear[1][deck + wy - 8 + j, x + wx + i]
-    T.sprite(WHEEL, x + wx, deck + wy, dict(r=(S, 6.0), l=(S, 8.2), s=(S, 5.4), h=(S, 8.2)))
+    T.sprite(WHEEL, x + wx, deck + wy, dict(r=(S, 7.2), l=(S, 8.6), s=(S, 7.0), h=(S, 8.2)))
     # the deck: one row of red lamps over one of black steel
     for i in range(H['deck'][0], H['deck'][1] + 1):
         T.dot(x + i, deck, 'mt_glow', (6.6 + swell_at(T, x + i, deck, glow)) if (i - H['deck'][0]) % 3 == 1 else 3.4)
