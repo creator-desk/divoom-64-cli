@@ -456,6 +456,10 @@ def reef(T, R, calm=(), seed=3):
         tone = np.where((YY == y) & (XX < x0), 4.0, tone)
     for x, y, rx, ry, q in R['beds']:
         tone = np.where((((XX - x) / rx) ** 2 + ((YY - y - 0.08 * (XX - x)) / ry) ** 2 < 1) & free, tone + q, tone)
+    bed = np.round(YY - 0.10 * (XX - 20) + 0.8 * vn(XX, 0 * XX, 9.0, seed + 9))                # the rock's own thin layers, long broken lines a step darker with a lit one under some
+    run = vn(XX, bed * 7.0, 5.0, seed + 10)
+    tone = np.where((bed % 3 == 0) & (run > np.where(XX < 24, 0.24, 0.42)), tone - 1.0, tone)
+    tone = np.where((bed % 3 == 1) & (run > np.where(XX < 24, 0.40, 0.60)), tone + 0.7, tone)
     T.put(on, s, tone)
     for y, x0, x1 in R['end']:
         T.put(on & (YY == y) & (XX >= x0) & (XX <= x1), s, 2.2)
