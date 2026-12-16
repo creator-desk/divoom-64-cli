@@ -4,9 +4,9 @@ The picture: a still from a beach film that was never made. Late on a warm after
 (amber, coral, turquoise). Three unlike boards stand in the sand beside it, and a long wagon with honey-coloured panels is parked at the edge of the beach with a fourth board on its roof. The wagon is our own: no badge, grille or fins. Five
 people dance in front, in plain shorts, tops and a sundress anyone could wear today; the decade is in the place, never in the clothes.
 
-Scale: shack, boards and wagon share 6 px to the metre (the wagon 31 px or 5 m, the boards 15 to 21 px, the jukebox 14 px). The dancers stand nearer: 10.5 px to the metre in the art, 9.4 on the face, so 18 and 16 px for 1.7 m.
+Scale: shack, boards and wagon share 6 px to the metre (the wagon 31 px or 5 m, the boards 14 to 21 px in the art, the jukebox 14 px). The dancers stand nearer: 10.5 px to the metre in the art, 9.4 on the face, so 18 and 16 px for 1.7 m.
 
-The story, one a loop: the tubes swell one after another, each once; everyone twists on one shared step of 0.6 s, the second and fourth a frame after the others; the first dancer turns right round, then the third; the fifth throws a beach ball up and
+The story, one a loop: the tubes swell one after another, each once; everyone twists on one shared step of 0.6 s, the second and fourth a frame after the others; the first dancer turns right round, then the third; the fifth throws a beach ball up from one side and
 catches it; the wave rolls to the right with a tiny surfer on it and leaves the panel, and the next one comes out from behind the shack.
 
 The face: calm turquoise sky for the clock and date, one leaning palm in the left column, the sun low in the right one, the horizon on row 28; nothing above it changes.
@@ -138,10 +138,10 @@ class Tones:
 
 PLAN = {
     True: dict(sky=[(0, 0.5), (8, 2.0), (13, 4.0), (17, 6.0), (20, 8.0)], horizon=20, shore=33, foot=41, sun=(48, 12, 6.4),
-               shack=dict(x0=0, x1=16, top=16, deep=6), boards=((31, 42, 1, 21, 2), (20, 42, -1, 20, 0), (26, 43, 0, 15, 1)), wagon=33,
+               shack=dict(x0=0, x1=16, top=16, deep=6), boards=((31, 42, 1, 21, 2), (20, 42, -1, 20, 0), (26, 43, 0, 14, 1)), wagon=32,
                palms=(((1, 30), (5, 14), (11, 6), 8.5, 5), ((65, 34), (62, 18), (60, 7), 7.5, 8), ((19, 22), (21, 14), (26, 9), 5.0, 7)), feet=62, size=1.12),
     False: dict(sky=[(0, 0.5), (14, 2.0), (21, 3.5), (25, 6.0), (28, 8.0)], horizon=28, shore=39, foot=46, sun=(57, 23, 4.6),
-                shack=dict(x0=0, x1=16, top=28, deep=4), boards=((31, 46, 1, 17, 2), (20, 46, -1, 16, 0), (26, 47, 0, 13, 1)), wagon=33,
+                shack=dict(x0=0, x1=16, top=28, deep=4), boards=((31, 46, 1, 17, 2), (20, 46, -1, 16, 0), (26, 47, 0, 12, 1)), wagon=32,
                 palms=(((2, 34), (1, 24), (4, 13), 6.0, 5), ), feet=63, size=1.0),
 }
 
@@ -178,11 +178,14 @@ SURFER = [
     'bbbb']
 
 
+PADDLE = ['sch.', 'bbbb']              # lying on the board; the surfer stands up once clear of the boards on the beach
+
+
 def wave(T, P, at):
     """The wave with its surfer, its left end at column `at`."""
-    foot = P['horizon'] + (6 if P['size'] > 1 else 5)
+    foot = P['horizon'] + 5
     T.sprite(WAVE, at, foot, dict(F=(SEA, 9.6), f=(SEA, 8.2), L=(SEA, 8.0), m=(SEA, 6.6), d=(SEA, 5.2)))
-    T.sprite(SURFER, at + 14, foot, dict(h=(HAIR, 0.8), c=(CORAL, 4.4), s=(SKIN, 4.6), t=(INK, 1.4), b=(CREAM, 8.6)))
+    T.sprite(SURFER if at + 14 > 34 else PADDLE, at + 14, foot - (1 if P['size'] > 1 else 2), dict(h=(HAIR, 0.8), c=(CORAL, 4.4), s=(SKIN, 4.6), t=(INK, 1.4), b=(CREAM, 8.6)))
 
 
 def beach(T, P):
@@ -339,15 +342,15 @@ def turn(p, yaw, about=(0.0, 0.0)):
 
 
 HEADS = {
-    # h hair, H hair in the light, s skin, S skin in the light, z skin in shade, e eye, m mouth
-    'crop': dict(front=['.hhH.', 'hhhhH', 'sesES', 'zsssS', '.mmS.'], right=['.hhH.', 'hhhhH', 'hhseS', 'hzssS', '.zss.'], back=['.hhH.', 'hhhhH', 'hhhhH', 'zhhhS', '.zss.']),
-    'afro': dict(front=['.hhhH.', 'hhhhhH', 'hsesEh', 'hzsssh', '..mS..'], right=['.hhhH.', 'hhhhhH', 'hhhseS', 'hhhssS', '..zss.'], back=['.hhhH.', 'hhhhhH', 'hhhhhH', 'hhhhhh', '..zs..']),
-    'bob': dict(front=['.hhhH.', 'hhhhhH', 'hsesEH', 'hssssH', 'hzmmzH'], right=['.hhhH.', 'hhhhhH', 'hhhseS', 'hhhssS', 'hh.ss.'], back=['.hhhH.', 'hhhhhH', 'hhhhhH', 'hhhhhH', 'hhhhhH']),
-    'tail': dict(front=['.hhhH.', 'hhhhhH', 'hsesES', '.zsssS', '..mmS.'], right=['.hhhH..', 'hhhhhH.', 'hhhseS.', 'h.zssS.', 'h..ss..'], back=['.hhhH.', 'hhhhhH', 'hhhhhH', '.hhhh.', '..hh..']),
+    # six rows: two of hair, a forehead, the eyes, the cheeks and a lit chin. h hair, H hair in the light, s skin, S skin in the light, z skin in shade, e eye, m the soft shade under the nose
+    'crop': dict(front=['.hhH.', 'hhhhH', 'hssSH', 'sesES', 'ssmSS', '.sSS.'], right=['.hhhH.', 'hhhhhH', 'hhhsSS', 'hhsseS', '.hssSS', '..sSS.'], back=['.hhH.', 'hhhhH', 'hhhhH', 'hhhhH', 'shhhS', '.zzs.']),
+    'afro': dict(front=['.hhhhH.', 'hhhhhhH', 'hsssSSH', 'hsesESH', 'hssmSSh', '..sSS..'], right=['.hhhhH.', 'hhhhhhH', 'hhhhsSS', 'hhhsseS', 'hhhssSS', '...sSS.'], back=['.hhhhH.', 'hhhhhhH', 'hhhhhhH', 'hhhhhhH', 'hhhhhhh', '..zzs..']),
+    'bob': dict(front=['.hhhhH.', 'hhhhhhH', 'hsssSSH', 'hsesESH', 'hssmSSH', 'hhsSShH'], right=['.hhhhH.', 'hhhhhhH', 'hhhhsSS', 'hhhsseS', 'hhhssSS', 'hhhsSS.'], back=['.hhhhH.', 'hhhhhhH', 'hhhhhhH', 'hhhhhhH', 'hhhhhhH', 'hhhhhhH']),
+    'tail': dict(front=['.hhhH.', 'hhhhhH', 'hsssSH', 'hsesES', '.ssmSS', '..sSS.'], right=['..hhhH.', '.hhhhhH', 'hhhhsSS', 'hhhsseS', 'h.hssSS', 'h..sSS.'], back=['.hhhH.', 'hhhhhH', 'hhhhhH', 'hhhhhH', 'shhhhS', '..hh..']),
 }
 
 
-def dancer(look, t, yaw=0.0, arms='twist', lift=0.0):
+def dancer(look, t, yaw=0.0, arms='twist', lift=0):
     """The rods of one figure. t: -1 .. 1, how far the hips are twisted; yaw: how far the whole figure has turned round; arms: one of five habits."""
     big = look.get('big', 1.0)
     low = look.get('low', 0.5) + 0.5 * abs(t)                          # the knees give as the hips swing
@@ -383,17 +386,19 @@ def dancer(look, t, yaw=0.0, arms='twist', lift=0.0):
             e = (side * 3.4, sy + (0.8 if wide else 1.6), 0)
             w = (side * (4.7 if wide else 1.2) + 0.6 * t, sy + (3.8 if wide else 6.2), 0)
         elif arms == 'one':                                            # one hand high, the other on the hip
-            e = (3.7, sy + 0.4, 0) if side > 0 else (-3.7, sy - 2.2, 0)
-            w = (5.2 + 0.7 * t, sy + 4.0, 0.4) if side > 0 else (-1.9 + hx, hy + 0.4, 1.0)
+            e = (-3.7, sy + 0.4, 0) if side < 0 else (3.7, sy - 2.2, 0)
+            w = (-5.2 + 0.7 * t, sy + 4.0, 0.4) if side < 0 else (1.9 + hx, hy + 0.4, 1.0)
         elif arms == 'out':                                            # both arms wide, tipping like a wing
             e = (side * 3.5 * w0, sy - 1.2 + 0.7 * side * t, 0)
-            w = (side * 4.5 * w0, sy - 0.2 + 1.9 * side * t, 0.6)
+            w = (side * 3.7 * w0, sy - 0.2 + 1.9 * side * t, 0.6)
         elif arms == 'side':                                           # seen from the side in a turn: one hand ahead, one behind
             e = (side * 1.4, sy - 2.4, side * 2.4)
             w = (side * 1.2, sy + (-1.0 if side > 0 else -3.8), side * 4.6)
-        else:                                                          # a ball held in both hands; lift raises them
-            e = (side * (2.9 + 0.1 * lift), sy - 2.2 + 0.55 * lift, 0.6)
-            w = (side * (1.9 + 0.25 * lift), sy - 2.4 + 1.2 * lift, 2.0)
+        else:                                                          # a ball at the waist (0), at the hip (1), held out to the side (2) and up beside the head (3)
+            e = ((side * 2.9, sy - 2.4, 0.6), (side * 2.7 + 0.4, sy - 2.4, 0.6), (3.4, sy - 2.0, 0.6), (3.4, sy - 0.8, 0.6))[lift]
+            w = ((side * 1.9, sy - 4.2, 2.0), (side * 1.4 + 2.6, sy - 4.0, 2.0), (4.9, sy - 2.6, 1.0), (4.7, sy + 1.8, 1.0))[lift]
+            if lift > 1 and side < 0:
+                e, w = (-3.1, sy - 2.0, 0.2), (-3.5, sy - 4.4, 0.6)
         limb(s, e, 1.0, 0.85, *(look.get('sleeve') or (SKIN, skin)), -4.0 if arms == 'side' else -0.6 if arms in ('clap', 'out') else 0)
         limb(e, w, 0.85, 0.72, SKIN, skin, 0.4)
     R = [(turn(a, yaw), turn(b, yaw), ra, rb, ramp, step, rank) for a, b, ra, rb, ramp, step, rank in R]
@@ -436,27 +441,28 @@ def figure(T, x, foot, look, pose, size=1.0):
     if view == 'left':
         rows = [r[::-1] for r in rows]
     s = look['skin']
-    ink = dict(h=look['hair'], H=(look['hair'][0], look['hair'][1] + 1.4), s=(SKIN, s), S=(SKIN, s + 1.0), z=(SKIN, s - 1.0), e=(HAIR, 1.0), E=(HAIR, 1.0), m=(SKIN, max(0.4, s - 1.6)))
+    ink = dict(h=look['hair'], H=(look['hair'][0], look['hair'][1] + 1.4), s=(SKIN, s + 0.6), S=(SKIN, s + 1.2), z=(SKIN, s - 0.8), e=(HAIR, 0.2), E=(HAIR, 0.2), m=(SKIN, s - 0.5))
     hx = x - len(rows[0]) // 2 + int(math.floor(nx + 0.5))
     T.sprite(rows, hx, foot - int(math.floor(ny + 0.5)) - 0, ink)
 
 
 LOOKS = [
-    dict(skin=2.8, head='afro', hair=(HAIR, 0.8), top=(YELLOW, 6.4), leg=(TEAL, 4.2), arms='twist'),
-    dict(skin=6.6, head='crop', hair=(HAIR, 4.4), top=(TEAL, 3.6), leg=(CREAM, 7.0), sleeve=(TEAL, 4.0), arms='clap'),
-    dict(skin=5.2, head='bob', hair=(HAIR, 1.2), top=(CORAL, 4.4), leg=(CORAL, 3.4), skirt=(CORAL, 3.8), big=1.35, arms='out'),
-    dict(skin=3.6, head='crop', hair=(HAIR, 0.6), top=(CREAM, 8.0), leg=(VIOLET, 2.8), sleeve=(CREAM, 7.4), big=1.1, arms='one'),
+    dict(skin=3.2, head='afro', hair=(HAIR, 0.8), top=(YELLOW, 6.4), leg=(TEAL, 4.2), arms='twist'),
+    dict(skin=7.2, head='crop', hair=(HAIR, 4.6), top=(TEAL, 3.6), leg=(CREAM, 7.0), sleeve=(TEAL, 4.0), arms='clap'),
+    dict(skin=5.4, head='bob', hair=(HAIR, 1.2), top=(CORAL, 4.4), leg=(CORAL, 3.4), skirt=(CORAL, 3.8), big=1.35, arms='out'),
+    dict(skin=4.2, head='crop', hair=(HAIR, 0.6), top=(CREAM, 8.0), leg=(VIOLET, 2.8), sleeve=(CREAM, 7.4), big=1.1, arms='one'),
     dict(skin=6.0, head='tail', hair=(HAIR, 3.0), top=(VIOLET, 4.6), leg=(INK, 3.4), sleeve=(VIOLET, 4.6), arms='hold'),
 ]
-PLACES = ((7, 0), (19, 0), (32, 0), (45, 1), (58, 0))                  # the column of each one's feet and how many rows further back they stand
+PLACES = ((7, 0), (19, 0), (31, 0), (45, 1), (56, 0))                  # the column of each one's feet and how many rows further back they stand
 SWAY = (0.3, 1, -0.3, -1)              # the twist, four steps of the beat long
 PHASE = (2, 3, 1, 3, 1)                # where each dancer is in it at the start
 LATE = (0, 1, 0, 1, 0)                 # half of them step a frame after the others, so that the picture never jumps as a whole
 TURNS = {0: 3, 2: 9}                   # two of them turn right round: the step each one starts on
 BALL = ['.rcc.', 'rrccy', 'trryy', 'ttryy', '.tty.']
 TOSS = 18                              # the pose on which the ball leaves the hands
-FLY = (1, 4, 6, 8, 9, 9, 8, 6, 4, 1)          # its height above them
-LIFT = {-2: 1.2, -1: 3.6}              # the arms before the throw; they stay up for the catch
+FLY = (5, 10, 14, 16, 17, 17, 16, 14, 10, 5)      # its height above the hand: it hangs over open water
+LIFT = {-3: 1, -2: 2, -1: 3, 10: 3, 11: 2, 12: 1}          # the arms before the throw and after the catch
+HOLD = ((0, 3.2), (3, 4.2), (5, 6.6), (5, 11.6))            # where the ball is in each: columns to the right of the feet, rows above the sole
 
 
 def beat(k):
@@ -478,9 +484,7 @@ def pose_of(i, k):
 
 def lift_of(p):
     q = p - TOSS
-    if 0 <= q < len(FLY) + 1:
-        return 6.0
-    return LIFT.get(q, 3.6 if q == len(FLY) + 1 else 1.2 if q == len(FLY) + 2 else 0.0)
+    return 3 if 0 <= q < len(FLY) else LIFT.get(q, 0)
 
 
 def glow_of(k):
@@ -508,8 +512,9 @@ def scene(art, k=0):
     p = beat(k)
     q = p - TOSS
     x, up = PLACES[4]
-    high = round(P['size'] * (5.4 + 1.2 * lift_of(p))) + (FLY[q] if 0 <= q < len(FLY) else 0)
-    T.sprite(BALL, x - 2, P['feet'] - up - high, dict(r=(CORAL, 4.6), c=(CREAM, 8.4), y=(YELLOW, 6.6), t=(TEAL, 4.0)))
+    aside, high = HOLD[lift_of(p)]
+    high = round(P['size'] * high) + (FLY[q] if 0 <= q < len(FLY) else 0)
+    T.sprite(BALL, x + aside - 2, P['feet'] - up - high, dict(r=(CORAL, 4.6), c=(CREAM, 8.4), y=(YELLOW, 6.6), t=(TEAL, 4.0)))
     return T
 
 
