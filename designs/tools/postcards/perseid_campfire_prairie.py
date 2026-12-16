@@ -275,10 +275,10 @@ def reeds(T, P):
 
 # ---- the owl on its post
 
-# k dark plumage, m the paler face disc, e an eye, b the bill, r the edge lit by the embers, f feet
+# k dark plumage, m the bars on the breast, e an eye, b the bill, r the edge lit by the embers, f feet
 OWL = {
-    'front': ['k...k.', 'kkkkr.', 'ekker.', 'mbbmr.', 'kmkkkr', '.kmkkr', '..kkkr', '..ff.k'],
-    'right': ['.k..k.', 'kkkkkr', 'kkkmem', '.kkkmb', 'kkkkkr', '.kkkkr', '..kkkr', '..ff.k'],
+    'front': ['.k...k.', '.kkkkk.', '.ekkek.', 'kkkbkkr', 'kmkmkkr', 'kkmkmkr', '.kmkkr.', '..fkf..'],
+    'right': ['..k..k.', '.kkkkk.', '.kkekke', 'kkkkkbr', 'kmkmkkr', 'kkmkmkr', '.kmkkr.', '..fkf..'],
 }
 
 
@@ -292,7 +292,7 @@ def owl(T, P, pose):
     for x0, y0, x1, y1 in P['wires']:                                     # the wire leaves on one side only, so it makes no cross with the post
         for a, b in pk.line(x0, y0, x1, y1):
             T.dot(a, b, W, 1.4)
-    T.sprite(OWL[pose], x - 2, top - 1, dict(k=('ab_fur', 0.7), m=('ab_fur', 3.4), e=('ab_yellow', 3.6), b=('ab_fur', 1.6), r=('ab_fur', 5.4), f=('ab_fur', 3.0)))
+    T.sprite(OWL[pose], x - 2, top - 1, dict(k=('ab_fur', 0.7), m=('ab_fur', 4.2), e=('ab_yellow', 5.4), b=('ab_fur', 7.0), r=('ab_fur', 4.6), f=('ab_fur', 3.0)))
 
 
 # ---- the blanket and the three on it
@@ -318,7 +318,7 @@ PROPPED = {
 }
 # on their backs, faces up, knees bent; the one on the left has the head to the right and an elbow out behind it, the other lifts an arm to point later
 FLAT = {
-    'right': ['..........TT.....', '.........tTTT....', '..ss....ttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
+    'right': ['..k..k.', '.kkkkk.', '.kkekke', 'kkkkkbr', 'kmkmkkr', 'kkmkmkr', '.kmkkr.', '..fkf..'],
     'raise': ['...SS............', '....s............', '....cC....TT.....', '.....cC..tTTT....', '..ss..cCttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
     'lift': ['..........TT.....', '....sS...tTTT....', '..ss.cCcttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
     'left': ['.....TT..........', '....TTTt.........', '...TTtttt....ss..', '..TTt.tttCC.Sesh.', '.TTt..tCCCCsSsshh', '.TT...ccccccsshhh', 'uuu....cccccc.hh.'],
