@@ -4,7 +4,7 @@ The picture. Tall granite needles, grey-violet with rosy sunlit edges, stand sid
 wider than the car that comes out of it. A white mountain goat stands on a ledge above; a few dark pines, June grass and a pale boulder lie along the bend. The sun is low on the left.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Lamps glow in the dark of the tunnel; the car grows by hand-drawn sizes, eases out between the walls, comes round the bend and goes
-behind the boulder. The goat looks down at it, follows it with its head and flicks an ear; a cliff swallow crosses behind the needles; the lamps of the next car light the tunnel, which brings the first picture back.
+behind the boulder. The goat looks down at it, turns round to watch it go, turns back and flicks an ear; a cliff swallow crosses behind the needles; the lamps of the next car light the tunnel, which brings the first picture back.
 
 The face. Plain sky behind the text: the needles climb only in the side columns and stay low between them, and the tunnel is lower and smaller. Nothing at x 10-54 above row 28 changes.
 
@@ -257,15 +257,16 @@ def car(T, size, x, foot, light=0.0):
 GOAT = {
     'out': ['....k..k...', '...k..k....', '...k.k.....', '..wwwe..ww.', '.wkwwwwwwv.', 'wwwwwwwwvvv', 'kw.wwwwvvvv', '.b.wwwvvvvv', '.bb.wwvvvvs', '..b.wwvsvvs', '....w.s.sv.', '....k.h.hk.'],
     'down': ['.........ww.', '.......wwwv.', '..k.kwwwwvv.', '..k.kwwwvvvv', '..wwewwvvvvv', '.wkwwwwvvvvs', '.www.wvvvvvs', 'kww..wwvsvvs', '.bb..w.s.sv.', '..b..k.h.hk.'],
-    'back': ['.k..k......', '..k..k.....', '..k..k.....', '..ewwww....', '..wwwwkw...', '..wwwwwk...', '...wwwsbww.', '...wwwsbwwv', '..wwwwwwvvv', '..wwwwwvvvv', '...wwwvvvvv', '....wwvvvvs', '....wwvsvvs', '....w.s.sv.', '....k.h.hk.'],
+    'turn': ['.....k.k.', '.www.k.k.', '.wwwweww.', 'wwwwvwkww', 'wwwvvvwwk', 'wwvvvs.b.', 'wvvvvs...', 'wvvvvs...', 'wvvsvs...', '.w.s.v...', '.k.h.k...'],
+    'right': ['.ww.........', '.wwww.......', '.wwwwvvk.k..', 'wwwwvvvk.k..', 'wwwvvvvsew..', 'wwvvvvvswkw.', 'wvvvvvs.www.', 'wvvsvvs..wwk', '.wv.s.v..bb.', '.kh.h.k..b..'],
 }
 GOAT_INKS = dict(w=('sd_white', 8.6), v=('sd_white', 6.6), s=('sd_white', 4.0), k=('sd_steel', 0.2), b=('sd_white', 8.0), e=('sd_white', 4.6), h=('sd_steel', 2.4))
 
 
 def goat(T, x, foot, pose='out', ear=False):
-    """The goat, hooves on row foot; pose: looking out, down, or back over its shoulder; ear: flicked up by a pixel."""
+    """The goat, hooves on row foot; pose: looking out or down to the left, half turned, or down to the right; ear: flicked up by a pixel."""
     rows = GOAT[pose]
-    x -= pose == 'down'                                           # its hooves stay put
+    x += {'down': -1, 'right': 3, 'turn': 4}.get(pose, 0)                                           # its hooves stay put
     if ear:
         rows = [r.replace('e', 'w') if 'e' in r else r for r in rows]
     T.sprite(rows, x, foot, GOAT_INKS)
@@ -364,7 +365,7 @@ def glow_at(p):
 
 
 # what the goat does: from pose, (drawing, ear flicked)
-GOAT_LOOKS = [(0, 'down', False), (10, 'back', False), (18, 'out', False), (20, 'out', True), (21, 'out', False), (22, 'down', False)]
+GOAT_LOOKS = [(0, 'down', False), (10, 'turn', False), (11, 'right', False), (17, 'turn', False), (18, 'out', False), (20, 'out', True), (21, 'out', False), (22, 'down', False)]
 
 
 def scene(art, p=0):
