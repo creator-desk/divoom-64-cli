@@ -21,7 +21,8 @@
   "soundtrack-washington": {"title": "Evergreen Sound", "bridge": "seasons", "bpm": 132},
   "soundtrack-virginia": {"title": "Tidewater", "bridge": "anthem"},
   "soundtrack-tennessee": {"title": "River to Ridge", "bridge": "nocturne", "bpm": 147},
-  "soundtrack-kentucky": {"title": "Bluegrass Lane", "bridge": "hearthside"}
+  "soundtrack-kentucky": {"title": "Bluegrass Lane", "bridge": "hearthside"},
+  "soundtrack-british-columbia": {"title": "Tall Cedars", "bridge": "tide"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

@@ -471,6 +471,28 @@
     "cumberland-falls-moonbow-art",
     "louisville-footbridge-art"
    ]
+  },
+  {
+   "id": "british-columbia",
+   "title": "British Columbia",
+   "description": "British Columbia in May: the Pacific coast, old forests, island meadows and sandpipers by the thousand, in animated pixel art.",
+   "soundtrack": "soundtrack-british-columbia",
+   "designs": [
+    "stanley-park-seawall-art",
+    "howe-sound-art",
+    "victoria-harbour-art",
+    "vancouver-dusk-art",
+    "helmcken-falls-art",
+    "gulf-islands-ferry-art",
+    "lynn-canyon-bridge-art",
+    "cathedral-grove-art",
+    "tofino-surf-art",
+    "okanagan-vineyard-art",
+    "grizzly-estuary-art",
+    "haida-gwaii-beach-art",
+    "sandpiper-flock-art",
+    "camas-meadow-art"
+   ]
   }
  ]
 }
