@@ -245,8 +245,8 @@ FLOSS = ['..rrq.', '.rsrqq', 'rsrqrq', 'rrqqqp', '.qqpqo', '..qpo.', '...T..', '
 
 HEADS = {
     # the cook: brown skin, a folded white paper cap; looking at the fryer, at the customer, smiling
-    'cook': ['.wWWWW.', '.vwwwww', '.hssss.', '.hsesex', '.zssssS', '.ssmms.', '..zss..'],
-    'cook glad': ['.wWWWW.', '.vwwwww', '.hssss.', '.hsesex', '.zssssS', '.smmms.', '..zss..'],
+    'cook': ['.wWWWW.', '.vwwwww', '.hssss.', '.hsesex', '.zssssS', '.sssmm.', '..zss..'],
+    'cook glad': ['.wWWWW.', '.vwwwww', '.hssss.', '.hsesex', '.zssssS', '.ssmrm.', '..zss..'],
     # a woman with dark hair in a tail, turned to the stall on the left
     'woman': ['..hhhh..', '.hhhhhh.', '.Sssshhh', '.esesshh', '.sssszhh', '.smmsz.h', '..sszz..'],
     'woman bite': ['..hhhh..', '.hhhhhh.', '.Sssshhh', '.lslsshh', '.sssszhh', '.mmssz.h', '..sszz..'],
@@ -255,7 +255,7 @@ HEADS = {
     'man': ['..ggg..', '.SSSggg', '.sssSgg', '.esessg', '.sssszz', '.smmsz.', '..szz..'],
 }
 WEAR = {
-    'cook': dict(w=('mn_white', 6.4), W=('mn_white', 8.0), v=('mn_white', 3.4), h=('mn_hair', 1.0), s=('mn_skin', 4.6), S=('mn_skin', 5.6), x=('mn_skin', 4.6), z=('mn_skin', 3.0), e=('mn_hair', 0.4), m=('mn_skin', 3.2)),
+    'cook': dict(w=('mn_white', 6.4), W=('mn_white', 8.0), v=('mn_white', 3.4), h=('mn_hair', 1.0), s=('mn_skin', 4.6), S=('mn_skin', 5.6), x=('mn_skin', 4.6), z=('mn_skin', 3.0), e=('mn_hair', 0.4), m=('mn_skin', 3.7), r=('mn_skin', 3.0)),
     'woman': dict(h=('mn_hair', 2.0), s=('mn_skin', 7.4), S=('mn_skin', 8.4), z=('mn_skin', 6.0), e=('mn_hair', 1.8), l=('mn_skin', 5.0), m=('mn_skin', 5.4), r=('mn_red_cloth', 7.0)),
     'child': dict(h=('mn_hair', 0.8), s=('mn_skin', 3.2), S=('mn_skin', 4.2), z=('mn_skin', 2.0), e=('mn_hair', 0.0), m=('mn_skin', 2.2)),
     'man': dict(g=('mn_grey_hair', 7.4), s=('mn_skin', 6.4), S=('mn_skin', 7.4), z=('mn_skin', 5.0), e=('mn_hair', 2.0), m=('mn_skin', 4.4)),
