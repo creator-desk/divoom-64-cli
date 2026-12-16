@@ -2,7 +2,7 @@
 
 The picture. The last hour of a bright windy evening, the sun low on the right and off the panel. The island is a thin crescent of pale sand and marram: it starts under our feet, bends over two dunes and runs out to
 the left as a spit, with blue sea and level lines of surf on both sides and nothing else out to the horizon. Four horses, each in its own pose: a bay near us, a chestnut with a pale mane against the sea, a near-black one
-on the far dune against the sky, and a dark bay out on the spit. Along the inner beach, far below, eight grey seals lie in an uneven row at the water's edge.
+on the far dune against the sky, and a dark bay out on the spit. Along the inner beach, far below, grey seals lie in loose groups at the water's edge: one asleep, one on its side with both ends up, one looking up at the horses, one out to sea.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). A gust runs along the island from the right: it bends the grass and lifts each mane and tail in turn. The far horse turns, walks a few steps
 along the spit, looks out to sea, turns and walks back. The near bay lowers its head to graze and lifts it. One seal hitches down into the water and swims off, and later another comes out and lies down in its place.
@@ -42,8 +42,8 @@ pk.register_ramps({
     'ns_sable_bay': pk.make_ramp(['#2E1838', '#5A2434', '#8E3A2C', '#C0602E', '#EC9A50', '#FFD490']),
     'ns_sable_chestnut': pk.make_ramp(['#5A2440', '#93382E', '#C85A2A', '#EE8A3C', '#FFBE70', '#FFE6B0']),
     'ns_sable_black': pk.make_ramp(['#18122E', '#2A2146', '#40325C', '#6A4A6C', '#B47C78', '#F4BC90']),
-    # grey seals: slate (0-3), blue grey (4-5), silver (6-8), sun (9-10)
-    'ns_sable_seal': pk.make_ramp(['#2E3058', '#50547E', '#7C84A6', '#AAB4CC', '#DCDDE4', '#FFF0DC']),
+    # grey seals, warm: violet (0-2), mauve grey (3-4), silver (5-6), pale silver (7-8), cream (9-10)
+    'ns_sable_seal': pk.make_ramp(['#40365A', '#6E6274', '#9E9290', '#CDC0B2', '#F4E6CC', '#FFF8E4']),
 })
 FINE = ('ns_evening', 'ns_sable_sand')          # ramps laid in quarter steps; the others in half steps
 
@@ -362,15 +362,15 @@ PLAN = {
         bars=[(3, 25, 6, 2, 5.0), (40, 60, 4, 2, 4.5), (33, 50, 10, 1, 6.0)],
         bands=[(23, 7.25), (25, 5.5), (28, 4.5), (33, 3.5), (41, 2.5), (51, 1.5)],
         inner=[(0, 28), (6, 29.6), (14, 30.2), (18.4, 31.6), (18.6, 33.6), (15.6, 36.6), (11.6, 40.4), (8, 45), (5.4, 50), (3.6, 56), (3, 64)],
-        beach=[(26, 1), (30, 2), (34, 6), (42, 10), (50, 13), (58, 12), (64, 9)],
+        beach=[(26, 1), (30, 2), (34, 6), (42, 10), (50, 14), (58, 14), (64, 13)],
         outer=[(0, 25.4), (12, 25.6), (24, 26.4), (34, 28), (41, 31), (45, 35), (47, 40), (49, 46), (50, 64)],
         far=[(4, 27), (9, 26), (15, 26.4), (21, 25.6), (28, 26.6), (34, 28), (40, 31)],
         mid=[(20, 42), (23, 37.8), (27, 34.8), (32, 33.4), (39, 33.2), (43, 34.8), (46, 38), (48, 42), (50, 47)],
         near=[(13, 62), (18, 57), (24, 53.4), (31, 50.6), (38, 48), (46, 46.8), (54, 47), (61, 48.8), (66, 51)],
         black=(25, 34), chestnut=(39, 48), bay=(19, 61), walker=(12, 29),
         blow=[(38, 66), (40, 60), (45, 56), (52, 53.6), (59, 54), (66, 56), (66, 66)],
-        tufts=[(62, 57, 6, 4), (48, 60, 7, 4), (60, 65, 13, 6), (50, 66, 9, 5), (41, 65, 6, 3), (17, 66, 9, 5)],
-        rest=(7, 47), swim=48, seals=[(17, 35, 'tiny'), (15, 38, 'tiny', True), (12, 42, 'up', True), (14, 49, 'flat'), (5, 52, 'flat', True), (11, 56, 'curl'), (4, 60, 'up')],
+        tufts=[(62, 57, 6, 4), (48, 60, 7, 4), (60, 65, 13, 6), (50, 66, 9, 5), (41, 65, 6, 3), (22, 67, 7, 4)],
+        rest=(9, 45), seals=[(18, 33, 'far', 'dark'), (14, 38, 'far', 'dark'), (10, 52, 'watch', 'dark'), (4, 55, 'asleep', 'cream'), (5, 62, 'watch', 'silver', True)],
         surf=[(26, [(47, 5), (56, 6)], 9.4), (29, [(52, 5), (60, 4)], 9.4), (32, [(57, 7)], 9.4), (31, [(2, 7), (12, 4)], 8.8), (35, [(0, 5), (8, 5)], 9.0), (40, [(1, 6)], 9.0)],
     ),
 }
@@ -388,10 +388,10 @@ PLAN[False] = dict(
     mid=[(20, 48), (23, 44.8), (27, 42.4), (32, 41.4), (39, 41.2), (43, 42.6), (46, 45), (48, 48), (50, 52)],
     near=[(13, 64), (18, 61), (24, 58), (31, 55), (38, 51.6), (46, 50), (54, 50.2), (61, 52), (66, 54)],
     black=(25, 42), chestnut=(40, 51), bay=(19, 62), walker=(12, 38),
-    seals=[(17, 42, 'tiny'), (15, 45, 'tiny', True), (12, 48, 'up', True), (14, 53, 'flat'), (5, 56, 'flat', True), (12, 59, 'curl'), (3, 61, 'up')], rest=(7, 52), swim=53,
+    seals=[(18, 40, 'far', 'dark'), (14, 43, 'far', 'dark'), (10, 54, 'watch', 'dark'), (4, 57, 'asleep', 'cream'), (4, 63, 'watch', 'silver', True)], rest=(8, 48),
     surf=[(34, [(47, 5), (56, 6)], 9.4), (36, [(52, 5), (60, 4)], 9.4), (39, [(57, 7)], 9.4), (38, [(2, 7), (12, 4)], 8.8), (41, [(0, 5), (8, 5)], 9.0), (45, [(1, 6)], 9.0)],
     blow=[(38, 66), (40, 62), (45, 59), (52, 57.6), (59, 58), (66, 59), (66, 66)],
-    tufts=[(62, 59, 5, 4), (49, 62, 6, 4), (60, 66, 11, 6), (51, 67, 8, 5), (42, 65, 5, 3), (17, 67, 7, 4)])
+    tufts=[(62, 59, 5, 4), (49, 62, 6, 4), (60, 66, 11, 6), (51, 67, 8, 5), (42, 65, 5, 3), (22, 67, 5, 3)])
 
 
 def wind(p, x):
@@ -466,30 +466,51 @@ def shadow(T, px, foot, long=1.7, fall=0.22):
             T.step[on] = np.clip(T.step[on] - less, 1, 10)
 
 
-# grey seals, 4 to 7 px: far ones, then lying with head and tail raised, flat, looking up, humped up for a hitch forward, and the head of one in the water
-SEAL = {'tiny': ['..gk', 'gsg.', '.gg.'], 'flat': ['..sss..', 'gssssgk', '.ddddg.'], 'up': ['....gk', '...sg.', 'gsssg.', '.gddg.'], 'curl': ['....gg.', 'g..ssgk', 'gssssg.', '.dddd..'],
-        'hump': ['..sss..', 'gsssggk', 'gg.ddg.'], 'head': ['.gg', 'ggg']}
-SEAL_INK = dict(s=('ns_sable_seal', 4.4), g=('ns_sable_seal', 2.6), d=('ns_sable_seal', 1.4), k=('ns_sable_seal', 0.6))
+# grey seals by hand, facing right: smooth fat bodies, widest in front, a round head lifted clear of the neck, two tips to the tail, one short fore flipper. l back in the sun, g coat, o spots,
+# b pale belly, n eye and nose, f flipper; 'banana' lies on its side with both ends up, 'watch' looks up at the horses, 'asleep' is flat, 'hitch' humps its back to move; 'far' ones are plump commas
+SEAL = {'banana': ['g.......ll.', 'gg.....lgng', '.gg..llggg.', '.ggggogggb.', '...ggggbb..'],
+        'watch': ['......ll.', '.....lgng', '....lggg.', 'g.llgggb.', 'ggggogggb', '.gggggff.'],
+        'asleep': ['g..llll....', 'ggggggggll.', '.ggoggggfgg', '..ggggffgb.'],
+        'hitch': ['...lll.ll.', '..lgggggngg', 'ggggoggggb.', 'g.gggggff..'],
+        'far': ['...gn', 'g.lg.', '.ggg.'], 'head': ['.ll', 'ggn']}
 
 
-def seal(T, x, y, pose, flip=False):
-    """A seal, its lowest row on row y."""
-    T.sprite(SEAL[pose], int(x), int(y), SEAL_INK, flip=flip)
+def pelt(l, g, o, b, f):
+    r = 'ns_sable_seal'
+    return dict(l=(r, l), g=(r, g), o=(r, o), b=(r, b), n=(r, 0.0), f=(r, f))
+
+
+PELTS = {'silver': pelt(4.3, 2.8, 2.0, 5.6, 1.5), 'cream': pelt(9.2, 7.6, 6.2, 9.0, 5.0), 'dark': pelt(3.4, 1.5, 0.8, 4.0, 0.6)}
+
+
+def seal(T, x, y, pose, look='silver', flip=False):
+    """A seal, its lowest row on row y: a soft violet shadow on the sand under it and to its left; where it lies over the sea its lowest row is under water."""
+    rows, ink = SEAL[pose], PELTS[look]
+    w, sand, sea_ = max(len(q) for q in rows), T.index('ns_sable_sand'), T.index('ns_sable_sea')
+    px = [(x + (w - 1 - i if flip else i), y - len(rows) + 1 + j, ch, j == len(rows) - 1) for j, row in enumerate(rows) for i, ch in enumerate(row) if ch in ink]
+    px = [q for q in px if 0 <= q[0] < N and 0 <= q[1] < N]
+    low = [q for q in px if q[3] and not (T.name[q[1], q[0]] == sea_ and T.step[q[1], q[0]] < 9)]
+    for i, j, _, _ in low:
+        for sx, sy in ((i, j + 1), (i - 1, j)):
+            if 0 <= sx < N and 0 <= sy < N and T.name[sy, sx] == sand:
+                T.step[sy, sx] = 4.2
+    for i, j, ch, _ in [q for q in px if not q[3]] + low:
+        T.dot(i, j, *ink[ch])
 
 
 def traveller(T, P, p):
-    """The seal of the story: it lies at rest, hitches down to the water, swims off and sinks; a little later another comes up, swims in and hitches up to the same place."""
-    (x, y), water = P['rest'], P['swim']
-    gone = p - 7 if p < 17 else 27 - p
+    """The seal of the story: it lies with head and tail raised, turns, hitches down into the water and swims off; a little later another comes out and hitches up to the same place."""
+    (x, y), out = P['rest'], p < 17
+    gone = p - 7 if out else 27 - p
     if gone <= 0:
-        return seal(T, x, y, 'up' if 20 < p or p < 4 else 'curl', p >= 4 and p < 17)
-    if gone < 4:
-        return seal(T, x - gone, y, 'hump' if gone % 2 else 'flat', p < 17)
-    if gone < 8:
-        q = x - gone
-        T.sprite(SEAL['head'], q, water, dict(g=('ns_sable_seal', 1.0)), flip=p < 17)
+        return seal(T, x, y, 'banana', flip=out and p >= 4)
+    if gone < 6:
+        return seal(T, x - gone, y, 'hitch' if gone % 2 else 'banana', flip=out)
+    if gone < 9:
+        q = x - gone + (0 if out else 2)
+        T.sprite(SEAL['head'], q, y - 1, PELTS['dark'], flip=out)
         for i in (-1, 0, 2, 3):
-            T.dot(q + i, water + 1, 'ns_sable_sea', 9.0)
+            T.dot(q + i, y, 'ns_sable_sea', 9.0)
 
 
 def land(P):
