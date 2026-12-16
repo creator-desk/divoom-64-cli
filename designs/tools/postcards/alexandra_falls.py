@@ -4,10 +4,10 @@ The picture: a clear afternoon early in September, the sun behind us and to the 
 golden at the brink and white below, about 32 m down into a round gorge with sheer walls of level limestone. A rainbow stands in the mist. At our feet is the near rim: bare rock, a plain wooden rail and three visitors.
 
 Scale, from one raised camera: at the rail a metre is 7 px, so the woman is 12 px, the man 13, the child 10 and the rail 8 px high (1.1 m) with a post every 9 px. The curtain is 32 m high: 22 px at its near end and 13 at its far end on the face, so 10 and 17 times
-farther off than the rail; 32 and 19 px in the art, which stands nearer to it. The raven, 9 px or 1.2 m, passes just beyond the rail.
+farther off than the rail; 32 and 19 px in the art, which stands nearer to it.
 
 The story, one a loop: streaks slide to the lip and the water falls 2 px a pose in a 16-row repeat; the mist sinks a little and swells again, and the rainbow pales and clears with it; the woman in red lowers her pointing arm and later lifts it again; the man
-lifts the child's hand in a wave; a raven crosses the gorge below; three gold leaves drop from the aspens.
+lifts the child's hand in a wave; three gold leaves drop from the aspens.
 
 The face: plain sky for the clock and date; the far trees start at row 25, the lip at row 31, and nothing moves at columns 10 to 54 above row 28.
 """
@@ -54,8 +54,6 @@ pk.register_ramps({
     'nt_board': pk.make_ramp(['#2C2648', '#5A4C5E', '#8E7A74', '#BEA68E', '#E6D0AC', '#FFF4D6']),
     # roofs, iron, boots, dark glass: ink (0-2), slate (3-5), sheen (6-7), pale (8-10)
     'nt_iron': pk.make_ramp(['#080A28', '#1C2446', '#3A466A', '#6E7E9A', '#B0BAC8', '#F2EEE0']),
-    # goose's head, raven, loon: blue black (0-2), slate (3-5), silver (6-7), white (9-10)
-    'nt_goose': pk.make_ramp(['#06081E', '#1A203E', '#464E6C', '#8C92A4', '#D4D4D4', '#FFFCF0']),
     # skin, every tone: deep brown (1-2), brown (3-4), warm mid tones (5-6), light tan (7), fair (8-9)
     'nt_skin': pk.make_ramp(['#341A30', '#6C3C36', '#A66A48', '#D69A6C', '#F4C69C', '#FFEAD4']),
     # dark hair: black (0-1), dark brown (2-4), brown (5-6), chestnut light (7-10)
@@ -295,14 +293,29 @@ def pool(T, P, p):
     on = YY >= np.floor(foot + 0.5)
     n = vn(XX / 7.0 + 0.25 * cyc(p), YY * 1.0, 1.0, 5)
     q = YY - foot
-    T.put(on, 'nt_alexandra_pool', whole(np.clip(4.2 - 0.12 * q, 2.4, 4.2) + 2.0 * (n > 0.72) - 0.8 * (n < 0.26), 2))
+    T.put(on, 'nt_alexandra_pool', whole(np.clip(3.8 - 0.12 * q, 1.9, 3.8) + 2.0 * (n > 0.72) - 0.8 * (n < 0.26), 2))
 
 
 # ---- the curtain
 
+def strands(x0, x1):
+    """The curtain's upright strands, one entry a column of the lip: 1 px wide and now and then 2 at the far end, up to 3 near us. Each is tea (0), cream (1), white (2) or a narrow blue hollow (3), with its own share of the way down and its own tone; no two neighbours are the same."""
+    kind, far, own = np.zeros(N, int), np.zeros(N), np.zeros(N)
+    x, k, last = x0, 0, -1
+    while x <= x1:
+        a, b, c, d = (float(_hash(float(k), float(q), 28)) for q in range(4))
+        what = (0, 2, 1, 2, 0, 2, 1, 2, 2, 3, 0, 1)[int(a * 12)]
+        if what == last:
+            what = {0: 2, 1: 2, 2: 1, 3: 2}[what]
+        wide = 1 if what == 3 else 1 + int(b * (1.3 + 1.3 * (x - x0) / (x1 - x0)))
+        kind[x:x + wide], far[x:x + wide], own[x:x + wide] = what, 0.55 + 0.45 * c, d - 0.5
+        x, k, last = x + wide, k + 1, what
+    return kind, far, own
+
+
 def curtain(T, P, p):
-    """The fall: one unbroken sheet hung from the lip, thrown a little to the left as it drops. Each thread has its own fixed tone; broad soft folds of unlike width run down it; tongues of tea colour reach unlike distances below the brink and pale to cream, the rest is
-    white with glass-blue hollows. A paler length slides down every thread, 2 px a pose in a 16-row repeat, which closes in 32 poses."""
+    """The fall: one unbroken sheet hung from the lip, thrown a little to the left as it drops. Along the whole lip the first two to four rows are tea-gold; below them the sheet parts into thin upright strands, tea, cream and white side by side, which keep their colour most of the
+    way down, pale slowly and are lost in the mist. A paler length slides down every thread, 2 px a pose in a 16-row repeat, which closes in 32 poses."""
     x0, x1 = P['lip'][0][0], P['lip'][-1][0]
     lip, foot = curve(P['lip'], XX), curve(P['drop'], XX)
     t = np.clip((YY - lip) / (foot - lip), 0, 1)
@@ -310,23 +323,20 @@ def curtain(T, P, p):
     lip, foot = np.floor(curve(P['lip'], src) + 0.5), curve(P['drop'], src)
     t = (YY - lip) / (foot - lip)
     on = (src >= x0) & (src <= x1) & (YY >= lip) & (YY < foot + 3)
-    i = np.floor(src)
-    wide = 1.0 + 0.9 * (src - x0) / (x1 - x0)               # threads and folds widen toward us
-    fold = vn(i / (4.2 * wide), 0 * i, 1.0, 13)
-    g, h = _hash(i, 0 * i + 1.0, 3), _hash(i, 0 * i + 2.0, 3)
+    i = np.clip(np.floor(src), x0, x1).astype(int)
+    kind, far, own = (q[i] for q in strands(x0, x1))
+    h = _hash(i, 0 * i + 2.0, 3)
     at = np.mod(YY - 2 * p + np.floor(16 * h), 16)
-    s = 7.6 + 1.2 * (g - 0.5) + 0.6 * (at < 6) - 0.8 * (at > 11) - np.clip(1.9 * t - 0.15, 0, 1) * (2.1 * (fold < 0.28) + 1.0 * ((fold >= 0.30) & (fold < 0.42))) + P['dim'] - 1.0 * np.clip(t - 0.4, 0, 1)
-    broad = np.zeros((N, N))
-    for c, w, far in P['tea']:                              # hand-laid tongues of tea: (column at the lip, half width, how far down)
-        broad = np.maximum(broad, far * np.clip(1 - np.abs((i - c) / w) ** 2.4, 0, 1))
-    reach = 0.06 + 0.10 * h + broad * (0.55 + 0.45 * h)   # how far down the tea colour shows in this thread
-    s = np.where((t < 0.08 + broad) & (broad > 0.05), np.maximum(s, 7.0 + 0.5 * (at < 6)), s)        # between two tea threads the water is pale, never blue
-    T.put(on, 'nt_fall', whole(s, 2))
-    gold = on & (t < reach)
-    T.put(gold, 'nt_alexandra_tea', whole(np.clip(5.6 + 3.4 * np.clip(t / reach, 0, 1) ** 0.6 + 0.5 * (at < 6) - 0.5 * (at > 11) - 0.8 * (fold < 0.34) + 1.4 * (g < 0.14) + 0.3 * P['dim'], 0, 9.0), 2))
-    edge = on & (YY == lip)                                 # the brink: honey where the tea runs deep, a pale glint where it is thin
-    T.put(edge, 'nt_fall', whole(7.4 + 1.2 * (g > 0.45), 2))
-    T.put(edge & (broad > 0.04), 'nt_alexandra_tea', whole(7.4 + 0.8 * (g > 0.55), 2))
+    run = 0.6 * (at < 6) - 1.0 * (at > 11)
+    u = np.clip(t / far, 0, 1)
+    white = np.select([kind == 3, kind == 2], [6.7, 9.2], 7.9) + 0.6 * own + 0.8 * (h - 0.5) + run + P['dim'] - 0.6 * np.clip(t - 0.5, 0, 1)
+    T.put(on, 'nt_fall', whole(white, 2))
+    T.put(on & (kind == 0) & (t < far), 'nt_alexandra_tea', whole(np.minimum(5.6 + 3.8 * u ** 0.8 + 0.7 * own + 0.5 * (h - 0.5) + 0.7 * run, 9), 2))
+    T.put(on & (kind == 1) & (t < 0.62 * far), 'nt_alexandra_tea', whole(np.minimum(7.5 + 1.9 * u + 0.5 * own + 0.6 * run, 9), 2))
+    deep = YY - lip
+    T.put(on & (deep < 2 + np.floor(2.99 * h)), 'nt_alexandra_tea', whole(5.0 + 0.7 * deep + 0.8 * own + 0.5 * run, 2))     # the gold brink, unevenly deep
+    T.put(on & (deep == 0), 'nt_alexandra_tea', whole(6.9 + 0.8 * (own > 0.0), 2))      # the brink: honey, with a paler glint where the water is thin
+    T.put(on & (deep == 0) & (vn(src, 0 * src, 4.0, 4) > 0.50), 'nt_alexandra_tea', 7.5)
 
 
 # ---- mist and rainbow
@@ -339,7 +349,7 @@ def mist_at(P, p):
         n = vn(XX + 1.5 * cyc(p, when + 8), YY * 1.25 - 1.2 * b, 4.6, 40 + k) - 0.5
         d = np.hypot((XX - x) / w, (YY - y) / (h * (1 + 0.5 * swing * b))) + 0.55 * n
         a = 1 - (1 - a) * (1 - much * (1 + swing * b) * np.clip(1.25 - d, 0, 1) ** 1.1)
-    return a, 2.3 + 4.2 * a + 0.8 * (vn(XX + 1.5 * cyc(p), YY * 1.4, 5.0, 47) > 0.56) + 0.5 * P['dim']
+    return a, 0.6 + 3.9 * a + 0.8 * (vn(XX + 1.5 * cyc(p), YY * 1.4, 5.0, 47) > 0.56) + 0.5 * P['dim']
 
 BANDS = ('#A596E4', '#8CC0E6', '#A6DCB4', '#FAE8A0', '#FAB4A0')
 
@@ -447,18 +457,8 @@ def visitors(T, P, p):
     T.sprite(MAN[up], P['man'], foot, INK['man'])
     T.sprite(CHILD[up], P['man'] + 6, foot, INK['child'])
 
-RAVEN = (       # flying left, seen from the side: a slim level body with a wedge tail, a head a row above the back, one broad wing raised, then lowered
-    ['......kk.', '.....kkk.', '....kkkk.', '.kkkkkk..', 'kkkkkkkkl', '..kkkk.ll'],
-    ['.kk......', 'kkkkkkkkl', '..kkkkkll', '....kkkk.', '.....kkk.', '......kk.'],
-)
-
-
-def movers(T, P, p):
-    """A raven that crosses the gorge, and three gold leaves from the aspens, each swaying as it drops."""
-    start, x, y, dx, dy, long = P['raven']
-    i = p - start
-    if 0 <= i < long:
-        T.sprite(RAVEN[i // 2 % 2], round(x + dx * i), round(y + dy * i) + 3 * (i // 2 % 2), dict(k=('nt_goose', 1.2), l=('nt_goose', 2.6)))
+def falling_leaves(T, P, p):
+    """Three gold leaves from the aspens, each swaying as it drops into the gorge."""
     for k, (start, x, y, dy, long) in enumerate(P['falling']):
         i = p - start
         if 0 <= i < long:
@@ -471,7 +471,7 @@ PLAN = {
         bank=((0, 30), (64, 30)),
         trees=((2, 6, 's'), (6, 4, 'a'), (10, 6, 's'), (13, 4, 'a'), (17, 4, 'o'), (20, 5, 's'), (24, 4, 's'), (28, 4, 'a'), (33, 5, 's'), (36, 5, 's'), (40, 4, 'a'), (45, 4, 'o'), (48, 6, 's'), (52, 5, 'a'), (56, 7, 's')),
         lip=((17, 31), (26, 32), (36, 34), (46, 37.4), (58, 42.5)),
-        drop=((17, 44), (26, 47), (36, 51.5), (46, 57), (58, 65)), throw=2.6, tea=((20, 1.8, 0.30), (27, 4.0, 0.58), (48, 5.0, 0.36)), dim=-1.9,
+        drop=((17, 44), (26, 47), (36, 51.5), (46, 57), (58, 65)), throw=2.6, dim=-2.9,
         brink=((-1, 31), (20, 31)), foot=((-1, 49), (8, 45.6), (18, 44), (30, 45), (64, 47)),
         beds=((-0.1, 0.10, 7.8), (0.10, 0.20, 5.0), (0.20, 0.42, 6.4), (0.42, 0.50, 4.4), (0.50, 0.72, 5.8), (0.72, 0.80, 4.4), (0.80, 1.3, 5.4)), seeps=((11, 0.25, 0.9),),
         mist=((20, 45, 11, 4, 0.7, 0.18, 0), (29, 49, 12, 5, 0.75, 0.16, 3), (41, 54, 13, 6, 0.8, 0.14, 6), (53, 60, 10, 7, 0.75, 0.12, 8), (14, 46, 14, 8, 0.45, 0.25, 0)),
@@ -481,14 +481,14 @@ PLAN = {
         spruces=((59, 3, 61, 5, 4), (0, 11, 61, 7, 5)), trunks=((57, 14, 61, 2, (20, 25, 30, 38, 42, 47, 53)), (62, 4, 61, 2, (12, 20, 29, 37, 46, 54))),
         leaves=((61, 4, 5, 3.4), (57, 9, 4, 2.8), (63, 12, 4, 3), (58, 17, 5, 3), (63, 22, 3.4, 2.4), (57, 26, 4, 2.6), (62, 31, 3, 2.2), (57, 35, 3, 2), (60, 43, 3, 2), (56, 49, 2.6, 1.8)), leaf_light=-1.0,
         shrubs=((62, 62, 5, 5), (54, 63, 4, 3), (1, 63, 4, 3)),
-        raven=(10, 58, 43, -4, 0.3, 17), falling=((3, 56, 38, 1.6, 12), (12, 53, 37, 1.5, 13), (20, 57, 36, 1.7, 11)),
+        falling=((3, 56, 38, 1.6, 12), (12, 53, 37, 1.5, 13), (20, 57, 36, 1.7, 11)),
     ),
     True: dict(
         sky=[(0, 0.0), (6, 0.5), (12, 1.25), (18, 2.5)],
         bank=((0, 17), (64, 17)),
         trees=((1, 8, 's'), (5, 5, 'a'), (9, 8, 's'), (13, 6, 'a'), (17, 5, 'o'), (21, 8, 's'), (24, 7, 's'), (28, 6, 'a'), (33, 5, 'a'), (37, 9, 's'), (41, 5, 'o'), (45, 6, 'a'), (49, 8, 's'), (53, 6, 'a'), (57, 9, 's')),
         lip=((11, 18), (22, 20), (34, 23.2), (46, 27), (57, 31.5)),
-        drop=((11, 37), (22, 41), (34, 47.5), (46, 55), (57, 64)), throw=3.4, tea=((14, 2.0, 0.34), (24, 4.6, 0.62), (47, 5.6, 0.40)), dim=-1.8,
+        drop=((11, 37), (22, 41), (34, 47.5), (46, 55), (57, 64)), throw=3.4, dim=-2.9,
         brink=((-1, 18), (14, 18)), foot=((-1, 42), (6, 39), (12, 37), (30, 38), (64, 42)),
         beds=((-0.1, 0.08, 7.8), (0.08, 0.16, 5.0), (0.16, 0.36, 6.4), (0.36, 0.42, 4.2), (0.42, 0.62, 5.8), (0.62, 0.68, 4.4), (0.68, 0.84, 5.6), (0.84, 1.3, 4.6)), seeps=((7, 0.25, 0.9),),
         mist=((14, 38, 11, 5, 0.7, 0.18, 0), (25, 43, 13, 6, 0.75, 0.16, 3), (39, 50, 14, 7, 0.8, 0.14, 6), (52, 58, 10, 8, 0.75, 0.12, 8), (12, 41, 15, 10, 0.45, 0.25, 0)),
@@ -498,7 +498,7 @@ PLAN = {
         spruces=((59, -6, 61, 5, 4), (0, 12, 61, 7, 5)), trunks=((56, 8, 61, 2, (12, 17, 25, 31, 37, 42, 48, 54)), (61, 0, 61, 2, (9, 18, 25, 33, 43, 52))),
         leaves=((60, 1, 6, 3.6), (55, 5, 4, 2.8), (62, 9, 4, 3), (57, 13, 5, 3), (62, 18, 3.4, 2.4), (56, 21, 4, 2.6), (62, 27, 3, 2.2), (57, 30, 3, 2), (60, 39, 3, 2), (55, 46, 2.6, 1.8)), leaf_light=-1.0,
         shrubs=((62, 62, 5, 5), (54, 63, 4, 3), (1, 63, 4, 3)),
-        raven=(10, 58, 38, -4, 0.3, 17), falling=((3, 55, 33, 1.8, 13), (12, 52, 31, 1.7, 14), (20, 56, 32, 1.9, 11)),
+        falling=((3, 55, 33, 1.8, 13), (12, 52, 31, 1.7, 14), (20, 56, 32, 1.9, 11)),
     ),
 }
 
@@ -521,7 +521,7 @@ def scene(art, p=0, without=()):
     im = veil(im, thick, tone)
     im = bow(im, thick, P['bow'], p)
     F = Tones()
-    movers(F, P, p)
+    falling_leaves(F, P, p)
     rim_rock(F, P)
     for s in P['spruces']:
         near_spruce(F, *s)
