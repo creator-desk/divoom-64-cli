@@ -258,7 +258,7 @@ def pier(T, P):
 
 def catwalk(T, P):
     """The raised catwalk: floor on one row with its shadow under it, rail on one row, posts that stop at the rail, and legs on the deck, the same on both sides of their middle."""
-    D, (a, floor, rail) = P['deck'], P['catwalk']
+    a, floor, rail = P['catwalk']
     for x in range(a, N):
         T.dot(x, floor, 'mi_ink', 3.6)
         T.dot(x, floor + 1, 'mi_ink', 0.8)
@@ -269,7 +269,7 @@ def catwalk(T, P):
                 T.dot(m + s * off, y, 'mi_ink', 4.6 if s < 0 else 3.4)
         for i in range(-P['leg'][0], P['leg'][0] + 1):                                                # the head of the arch
             T.dot(m + i, floor + 2, 'mi_ink', 3.0)
-        for q in (m - P['bay'] // 4, m + P['bay'] // 4):                                              # posts stand between the legs, never over them
+        for q in (m - P['bay'] // 4, m - P['bay'] // 4 + P['bay'] // 2):                              # posts stand half a bay apart all along, between the legs and never over them
             for y in range(rail + 1, floor):
                 if a <= q < N:
                     T.dot(q, y, 'mi_ink', 1.6)
