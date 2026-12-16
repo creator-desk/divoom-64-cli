@@ -1,0 +1,90 @@
+{
+ "tunes": [
+  {
+   "id": "fiddle-ceilidh",
+   "title": "Lupins on the Piano",
+   "bpm": 100,
+   "swing": 0.06,
+   "voices": {
+    "fiddle": {
+     "wave": "saw",
+     "env": [
+      0.012,
+      0.09,
+      0.68,
+      0.06
+     ],
+     "vol": 0.42,
+     "vibrato": 0.14,
+     "echo": 0.14,
+     "pan": -0.2
+    },
+    "second": {
+     "wave": "pulse25",
+     "env": [
+      0.02,
+      0.1,
+      0.7,
+      0.07
+     ],
+     "vol": 0.25,
+     "vibrato": 0.1,
+     "echo": 0.1,
+     "pan": 0.25
+    },
+    "right": {
+     "wave": "triangle",
+     "env": [
+      0.003,
+      0.12,
+      0.15,
+      0.08
+     ],
+     "vol": 0.42,
+     "arp": 48,
+     "pan": -0.1
+    },
+    "left": {
+     "wave": "triangle",
+     "env": "bass",
+     "vol": 0.5,
+     "pan": 0.0
+    },
+    "feet": {
+     "wave": "noise",
+     "vol": 0.34,
+     "pan": 0.35
+    }
+   },
+   "patterns": {
+    "A": {
+     "fiddle": "E5 . . C5 D5 B4 . . C5 . . A4 G4 A4 . . | C5 . . D5 E5 A5 . . G5 . . E5 D5 C5 . . | F5 . . D5 E5 C5 . . D5 . . B4 C5 G4 . . | B4 . . D5 G4 B4 . . E5 D5 . . B4 . G4 . | E5 . . C5 D5 B4 . . C5 . . A4 G4 A4 . . | C5 E5 . . A5 . . C6 B5 A5 . . G5 . . E5 | F5 . . A5 G5 E5 . . D5 . . F5 E5 C5 . . | D5 B4 . . G4 . . B4 A4 . A4 . A4 . C5 E5",
+     "second": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | A4 . . . . . . . G4 . . . E4 . . . | G4 . . . . . . . G4 . . . E4 . . . | C5 . . . B4 G4 . . A4 . . . E4 . . . | A4 C5 . . E5 . . . E5 . . . E5 . . C5 | A4 . . C5 C5 C5 . . F4 . . A4 C5 G4 . . | B4 G4 . . D4 . . G4 E4 . E4 . E4 . A4 C5",
+     "right": "- . . A3:min . - A3:min . - A3:min . - ?A3:min . A3:min . | - . . A3:min . - A3:min . - C4:maj . - ?C4:maj . C4:maj . | - . . F3:maj . - F3:maj . - G3:maj . - ?G3:maj . G3:maj . | - . . G3:maj . - G3:maj . - E3:min . - ?E3:min . E3:min . | - . . A3:min . - A3:min . - A3:min . - ?A3:min . A3:min . | - . . A3:min . - A3:min . - C4:maj . - ?C4:maj . C4:maj . | - . . F3:maj . - F3:maj . - C4:maj . - ?C4:maj . C4:maj . | - . . G3:maj . - G3:maj . - A3:min . - ?A3:min . A3:min .",
+     "left": "A1 . . . A2 . . E2 A1 . . . A2 . . E2 | A1 . . . A2 . . E2 C2 . . . C3 . . G2 | F1 . . . F2 . . C2 G1 . . . G2 . . D2 | G1 . . . G2 . . D2 E2 . . . E3 . . B2 | A1 . . . A2 . . E2 A1 . . . A2 . . E2 | A1 . . . A2 . . E2 C2 . . . C3 . . G2 | F1 . . . F2 . . C2 C2 . . . C3 . . G2 | G1 . . . G2 . . D2 A1 . . . A2 . . E2",
+     "feet": "k . . h s h . . k . . h s h . . | k . . h s h . . k . . h s h . . | k . . h s h . . k . . h s h . . | k . . h s h . . k . . h s h . . | k . . h s h . . k . . h s h . . | k . . h s h . . k . . h s h . . | k . . h s h . . k . . h s h . . | k h . . s . . h k . k . s . h h"
+    },
+    "B": {
+     "fiddle": "A5 . . E5 G5 E5 . . A5 . . B5 C6 A5 . . | G5 . . E5 D5 E5 . . G5 . . D5 E5 C5 . . | A5 . . E5 G5 E5 . . F5 G5 A5 F5 E5 . . C5 | D5 F5 . . E5 . . D5 B4 D5 . . G4 . B4 D5 | E5 . . A5 C6 A5 . . B5 . . G5 A5 E5 . . | F5 . . A5 G5 E5 . . D5 E5 F5 D5 C5 . . E5 | D5 B4 . . G5 . . D5 E5 C5 . . A4 . . C5 | B4 C5 D5 B4 G4 . . B4 A4 . A4 B4 C5 D5 E5 G5",
+     "second": "C5 . . . E5 C5 . . C5 . . E5 G5 E5 . . | E5 . . C5 B4 C5 . . B4 . . G4 G4 E4 . . | C5 . . . E5 C5 . . A4 . . . C5 . . A4 | A4 A4 . . A4 . . . G4 B4 . . D4 . G4 B4 | C5 . . E5 A5 E5 . . G5 . . E5 E5 B4 . . | A4 . . C5 C5 C5 . . F4 . . . A4 . . A4 | G4 . . . B4 . . G4 C5 A4 . . E4 . . E4 | D4 . . . D4 . . G4 E4 . E4 G4 A4 B4 C5 D5",
+     "right": "- . . A3:min . - A3:min . - A3:min . - ?A3:min . A3:min . | - . . C4:maj . - C4:maj . - C4:maj . - ?C4:maj . C4:maj . | - . . A3:min . - A3:min . - F3:maj . - ?F3:maj . F3:maj . | - . . D4:min . - D4:min . - G3:maj . - ?G3:maj . G3:maj . | - . . A3:min . - A3:min . - E3:min . - ?E3:min . E3:min . | - . . F3:maj . - F3:maj . - D4:min . - ?D4:min . D4:min . | - . . G3:maj . - G3:maj . - A3:min . - ?A3:min . A3:min . | - . . G3:maj . - G3:maj . - A3:min . - ?A3:min . A3:min .",
+     "left": "A1 . . . A2 . . E2 A1 . . . A2 . . E2 | C2 . . . C3 . . G2 C2 . . . C3 . . G2 | A1 . . . A2 . . E2 F1 . . . F2 . . C2 | D2 . . . D3 . . A2 G1 . . . G2 . . D2 | A1 . . . A2 . . E2 E2 . . . E3 . . B2 | F1 . . . F2 . . C2 D2 . . . D3 . . A2 | G1 . . . G2 . . D2 A1 . . . A2 . . E2 | G1 . . . G2 . . D2 A1 . . . A2 . . E2",
+     "feet": "k . . h s h . . k . . h s h . h | k . . h s h . . k . . h s h . h | k . . h s h . . k . . h s h . h | k . . h s h . . k . . h s h . h | k . . h s h . . k . . h s h . h | k . . h s h . . k . . h s h . h | k . . h s h . . k . . h s h . h | k h h h s . . h k . h h s h h h"
+    },
+    "C": {
+     "fiddle": "A5 . E5 A5 C6 A5 E5 C5 D5 E5 G5 E5 D5 B4 G4 B4 | A4 C5 E5 C5 F5 C5 A5 C5 G5 E5 D5 C5 B4 D5 C5 B4 | A5 . E5 A5 C6 A5 E5 A5 G5 B5 D6 B5 G5 D5 B4 D5 | F5 A5 E5 G5 D5 F5 C5 E5 B4 G4 B4 D5 C5 A4 A4 . | C5 . G4 C5 E5 C5 G5 E5 D5 G4 B4 D5 G5 D5 B4 D5 | C5 F5 A5 F5 C6 F5 A5 F5 G5 E5 C5 E5 D5 B4 G4 B4 | C5 A4 B4 C5 D5 F5 A5 F5 G5 E5 D5 B4 G4 A4 B4 D5 | E5 C5 D5 B4 C5 B4 A4 G4 A4 . A4 . A4 . . .",
+     "second": "A4 . E4 A4 C5 A4 E4 C4 D4 E4 G4 E4 D4 B3 G3 B3 | A3 C4 E4 C4 F4 C4 A4 C4 G4 E4 D4 C4 B3 D4 C4 B3 | A4 . E4 A4 C5 A4 E4 A4 G4 B4 D5 B4 G4 D4 B3 D4 | F4 A4 E4 G4 D4 F4 C4 E4 B3 G3 B3 D4 C4 A3 A3 . | C4 . G3 C4 E4 C4 G4 E4 D4 G3 B3 D4 G4 D4 B3 D4 | C4 F4 A4 F4 C5 F4 A4 F4 G4 E4 C4 E4 D4 B3 G3 B3 | C4 A3 B3 C4 D4 F4 A4 F4 G4 E4 D4 B3 G3 A3 B3 D4 | E4 C4 D4 B3 C4 B3 A3 G3 A3 . A3 . A3 . . .",
+     "right": "- . A3:min . - A3:min . - - . G3:maj . - G3:maj . - | - . F3:maj . - F3:maj . - - . G3:maj . - G3:maj . - | - . A3:min . - A3:min . - - . G3:maj . - G3:maj . - | - . D4:min . - D4:min . - - . G3:maj . - G3:maj . - | - . C4:maj . - C4:maj . - - . G3:maj . - G3:maj . - | - . F3:maj . - F3:maj . - - . C4:maj . - C4:maj . - | - . D4:min . - D4:min . - - . G3:maj . - G3:maj . - | - . A3:min . - A3:min . - - . A3:min . - A3:min . -",
+     "left": "A1 . A2 . E2 . A2 . G1 . G2 . D2 . G2 . | F1 . F2 . C2 . F2 . G1 . G2 . D2 . G2 . | A1 . A2 . E2 . A2 . G1 . G2 . D2 . G2 . | D2 . D3 . A2 . D3 . G1 . G2 . D2 . G2 . | C2 . C3 . G2 . C3 . G1 . G2 . D2 . G2 . | F1 . F2 . C2 . F2 . C2 . C3 . G2 . C3 . | D2 . D3 . A2 . D3 . G1 . G2 . D2 . G2 . | A1 . A2 . E2 . A2 . A1 . A2 . E2 . A2 .",
+     "feet": "k . h h s . h h k . h h s h h h | k . h h s . h h k . h h s h h h | k . h h s . h h k . h h s h h h | k . h h s . h h k . h h s h h h | k . h h s . h h k . h h s h h h | k . h h s . h h k . h h s h h h | k . h h s . h h k . h h s h h h | k h h h s h h h k . k . s . . ."
+    }
+   },
+   "intro": [],
+   "order": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ]
+}

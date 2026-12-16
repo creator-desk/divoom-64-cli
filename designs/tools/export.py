@@ -126,6 +126,8 @@ COLLECTIONS = [
      "New York in early June: harbour mornings, stoops and fire escapes, gorges, lakes, and lighthouses."),
     ("newfoundland-labrador", "Newfoundland and Labrador",
      "Newfoundland and Labrador in June: icebergs, whales, seabird cliffs, and painted harbour towns."),
+    ("nova-scotia", "Nova Scotia",
+     "Nova Scotia in June: lupins, lighthouses, the Bay of Fundy's great tides, and lobster by the sea."),
 ]
 
 MEMBERS = {
@@ -276,6 +278,10 @@ MEMBERS = {
     "newfoundland-labrador": ["capelin-roll", "kitchen-party", "fishing-stage", "gros-morne-fjord", "elliston-puffins",
                  "tablelands", "battle-harbour", "jellybean-row", "trinity-harbour", "cape-spear-sunrise",
                  "iceberg-alley", "fogo-island-rocks", "cape-st-marys-gannets", "torngat-mountains"],
+    "nova-scotia": ["lunenburg-waterfront", "lupin-road", "peggys-cove", "fundy-low-tide", "cabot-trail",
+                 "burntcoat-flowerpots", "annapolis-orchards", "fiddle-ceilidh", "sable-island-horses",
+                 "tidal-bore-rafts", "lobster-supper", "digby-scallop-boats", "halifax-ferry",
+                 "kejimkujik-canoe"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

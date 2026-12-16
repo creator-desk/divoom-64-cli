@@ -275,6 +275,11 @@
    "id": "newfoundland-labrador",
    "title": "Newfoundland and Labrador",
    "about": "Newfoundland and Labrador in June: icebergs, whales, seabird cliffs, and painted harbour towns."
+  },
+  {
+   "id": "nova-scotia",
+   "title": "Nova Scotia",
+   "about": "Nova Scotia in June: lupins, lighthouses, the Bay of Fundy's great tides, and lobster by the sea."
   }
  ],
  "designs": [
@@ -14369,6 +14374,328 @@
     "title": "Torngat Mountains",
     "description": "Dark saw-toothed peaks stand over a Labrador fjord in low gold light, ice drifts on the still water, and a tiny polar bear walks the far shore.",
     "gif": "gallery/torngat-mountains-art.gif"
+   }
+  },
+  {
+   "template": "lunenburg-waterfront",
+   "title": "Lunenburg",
+   "description": "Sunrise at Lunenburg, Nova Scotia: an old wooden schooner lies at the wharf before tall red and ochre waterfront buildings, a gull circles, and a rowing boat crosses their reflections.",
+   "tags": [
+    "novascotia",
+    "lunenburg",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "creative",
+   "face_gif": "gallery/lunenburg-waterfront.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "lunenburg-waterfront-art",
+    "title": "Lunenburg",
+    "description": "Sunrise at Lunenburg, Nova Scotia: an old wooden schooner lies at the wharf before tall red and ochre waterfront buildings, a gull circles, and a rowing boat crosses their reflections.",
+    "gif": "gallery/lunenburg-waterfront-art.gif"
+   }
+  },
+  {
+   "template": "lupin-road",
+   "title": "Lupin Road",
+   "description": "Purple and pink lupins crowd a country road down to the sea in Nova Scotia: a red mailbox, busy bees, and a small car off to the water with a canoe on top.",
+   "tags": [
+    "novascotia",
+    "lupins",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/lupin-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "lupin-road-art",
+    "title": "Lupin Road",
+    "description": "Purple and pink lupins crowd a country road down to the sea in Nova Scotia: a red mailbox, busy bees, and a small car off to the water with a canoe on top.",
+    "gif": "gallery/lupin-road-art.gif"
+   }
+  },
+  {
+   "template": "peggys-cove",
+   "title": "Peggy's Cove",
+   "description": "The red and white lighthouse stands on smooth granite at Peggy's Cove in Nova Scotia as a swell bursts on the dark rock below and visitors watch from well back.",
+   "tags": [
+    "novascotia",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/peggys-cove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "peggys-cove-art",
+    "title": "Peggy's Cove",
+    "description": "The red and white lighthouse stands on smooth granite at Peggy's Cove in Nova Scotia as a swell bursts on the dark rock below and visitors watch from well back.",
+    "gif": "gallery/peggys-cove-art.gif"
+   }
+  },
+  {
+   "template": "fundy-low-tide",
+   "title": "Low Tide",
+   "description": "Fishing boats sit high and dry on the red harbour floor at low tide in the Bay of Fundy: a long ladder down the wharf, sandpipers on the mud.",
+   "tags": [
+    "novascotia",
+    "boats",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/fundy-low-tide.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "fundy-low-tide-art",
+    "title": "Low Tide",
+    "description": "Fishing boats sit high and dry on the red harbour floor at low tide in the Bay of Fundy: a long ladder down the wharf, sandpipers on the mud.",
+    "gif": "gallery/fundy-low-tide-art.gif"
+   }
+  },
+  {
+   "template": "cabot-trail",
+   "title": "Cabot Trail",
+   "description": "The Cabot Trail curls along green headlands high above the sea in Nova Scotia: a moose drinks at a pond, a small red car rounds the bends, and pilot whales pass far below.",
+   "tags": [
+    "novascotia",
+    "moose",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/cabot-trail.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "cabot-trail-art",
+    "title": "Cabot Trail",
+    "description": "The Cabot Trail curls along green headlands high above the sea in Nova Scotia: a moose drinks at a pond, a small red car rounds the bends, and pilot whales pass far below.",
+    "gif": "gallery/cabot-trail-art.gif"
+   }
+  },
+  {
+   "template": "burntcoat-flowerpots",
+   "title": "Burntcoat Head",
+   "description": "Low tide at Burntcoat Head, Nova Scotia: people stroll over the ocean floor between red sandstone flowerpots with spruces on top, and the tide pools shine.",
+   "tags": [
+    "novascotia",
+    "bayoffundy",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/burntcoat-flowerpots.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "burntcoat-flowerpots-art",
+    "title": "Burntcoat Head",
+    "description": "Low tide at Burntcoat Head, Nova Scotia: people stroll over the ocean floor between red sandstone flowerpots with spruces on top, and the tide pools shine.",
+    "gif": "gallery/burntcoat-flowerpots-art.gif"
+   }
+  },
+  {
+   "template": "annapolis-orchards",
+   "title": "Annapolis Valley",
+   "description": "Evening light on the apple orchards of Nova Scotia's Annapolis Valley: rows of trees in new leaf, bees at their hives, a small farm stand, and North Mountain across the valley.",
+   "tags": [
+    "novascotia",
+    "orchard",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/annapolis-orchards.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "annapolis-orchards-art",
+    "title": "Annapolis Valley",
+    "description": "Evening light on the apple orchards of Nova Scotia's Annapolis Valley: rows of trees in new leaf, bees at their hives, a small farm stand, and North Mountain across the valley.",
+    "gif": "gallery/annapolis-orchards-art.gif"
+   }
+  },
+  {
+   "template": "fiddle-ceilidh",
+   "title": "Cape Breton Fiddles",
+   "description": "Two fiddlers, a piano and a step dancer in a small Cape Breton hall at night, lupins in a jar and the door open to the dark.",
+   "tags": [
+    "capebreton",
+    "fiddle",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "creative",
+   "face_gif": "gallery/fiddle-ceilidh.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "fiddle-ceilidh-art",
+    "title": "Cape Breton Fiddles",
+    "description": "Two fiddlers, a piano and a step dancer in a small Cape Breton hall at night, lupins in a jar and the door open to the dark.",
+    "gif": "gallery/fiddle-ceilidh-art.gif"
+   }
+  },
+  {
+   "template": "sable-island-horses",
+   "title": "Sable Island",
+   "description": "Wild horses on the grassy dunes of Sable Island, manes blowing in the evening wind, grey seals along the beach and nothing but ocean around.",
+   "tags": [
+    "novascotia",
+    "horses",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/sable-island-horses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "sable-island-horses-art",
+    "title": "Sable Island",
+    "description": "Wild horses on the grassy dunes of Sable Island, manes blowing in the evening wind, grey seals along the beach and nothing but ocean around.",
+    "gif": "gallery/sable-island-horses-art.gif"
+   }
+  },
+  {
+   "template": "tidal-bore-rafts",
+   "title": "Tidal Bore",
+   "description": "A rubber raft bounces over the incoming tidal bore on a red-brown river in Nova Scotia, mud flying, while a bald eagle watches from a spruce.",
+   "tags": [
+    "novascotia",
+    "rafting",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/tidal-bore-rafts.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C0E58",
+   "date": "#620A2C",
+   "art": {
+    "template": "tidal-bore-rafts-art",
+    "title": "Tidal Bore",
+    "description": "A rubber raft bounces over the incoming tidal bore on a red-brown river in Nova Scotia, mud flying, while a bald eagle watches from a spruce.",
+    "gif": "gallery/tidal-bore-rafts-art.gif"
+   }
+  },
+  {
+   "template": "lobster-supper",
+   "title": "Lobster Supper",
+   "description": "A big red lobster on a long supper table in Nova Scotia, with corn, hot rolls and melted butter, paper lanterns overhead and the harbour at dusk through the window.",
+   "tags": [
+    "novascotia",
+    "lobster",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "creative",
+   "face_gif": "gallery/lobster-supper.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6ECFF",
+   "date": "#FFB8D4",
+   "art": {
+    "template": "lobster-supper-art",
+    "title": "Lobster Supper",
+    "description": "A big red lobster on a long supper table in Nova Scotia, with corn, hot rolls and melted butter, paper lanterns overhead and the harbour at dusk through the window.",
+    "gif": "gallery/lobster-supper-art.gif"
+   }
+  },
+  {
+   "template": "digby-scallop-boats",
+   "title": "Digby Scallop Boats",
+   "description": "Bright scallop boats lie side by side at the wharf in Digby, Nova Scotia, at blue hour: deck lamps laying long lights on the water, a gull, and a harbour seal looking up.",
+   "tags": [
+    "novascotia",
+    "harbour",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/digby-scallop-boats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6ECFF",
+   "date": "#FFB8D4",
+   "art": {
+    "template": "digby-scallop-boats-art",
+    "title": "Digby Scallop Boats",
+    "description": "Bright scallop boats lie side by side at the wharf in Digby, Nova Scotia, at blue hour: deck lamps laying long lights on the water, a gull, and a harbour seal looking up.",
+    "gif": "gallery/digby-scallop-boats-art.gif"
+   }
+  },
+  {
+   "template": "halifax-ferry",
+   "title": "Halifax Harbour",
+   "description": "A small turquoise ferry with lit windows crosses the harbour toward Halifax, Nova Scotia, at dusk: lamps along the boardwalk, the city climbing its hill, and the old town clock on top.",
+   "tags": [
+    "novascotia",
+    "halifax",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "creative",
+   "face_gif": "gallery/halifax-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6ECFF",
+   "date": "#FFB8D4",
+   "art": {
+    "template": "halifax-ferry-art",
+    "title": "Halifax Harbour",
+    "description": "A small turquoise ferry with lit windows crosses the harbour toward Halifax, Nova Scotia, at dusk: lamps along the boardwalk, the city climbing its hill, and the old town clock on top.",
+    "gif": "gallery/halifax-ferry-art.gif"
+   }
+  },
+  {
+   "template": "kejimkujik-canoe",
+   "title": "Kejimkujik",
+   "description": "A canoe crosses the firelight on a still lake at Kejimkujik in Nova Scotia, under the stars: tall pines, a campfire on a small island, and a barred owl looking on.",
+   "tags": [
+    "novascotia",
+    "canoe",
+    "pixelart"
+   ],
+   "collection": "nova-scotia",
+   "category": "nature",
+   "face_gif": "gallery/kejimkujik-canoe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6ECFF",
+   "date": "#FFB8D4",
+   "art": {
+    "template": "kejimkujik-canoe-art",
+    "title": "Kejimkujik",
+    "description": "A canoe crosses the firelight on a still lake at Kejimkujik in Nova Scotia, under the stars: tall pines, a campfire on a small island, and a barred owl looking on.",
+    "gif": "gallery/kejimkujik-canoe-art.gif"
    }
   }
  ]
