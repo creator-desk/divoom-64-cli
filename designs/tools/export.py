@@ -120,6 +120,8 @@ COLLECTIONS = [
      "California in May: waterfalls in Yosemite, fog at the Golden Gate, jacarandas, and desert stars."),
     ("oregon", "Oregon",
      "Oregon in late May: waterfalls, painted hills, volcano lakes, and the wild river canyons."),
+    ("oklahoma", "Oklahoma",
+     "Oklahoma in late May: big storms, bison on the tallgrass prairie, red canyons, and ripening wheat."),
 ]
 
 MEMBERS = {
@@ -259,6 +261,10 @@ MEMBERS = {
     "oregon": ["painted-hills", "smith-rock-climbers", "oregon-dunes-dusk", "steens-wild-horses",
                  "bridge-lift", "mount-hood-orchards", "wallowa-lake", "crater-lake-snow", "gorge-wildflowers",
                  "rogue-river-drift", "multnomah-falls", "portland-roses", "food-cart-pod", "yaquina-head-light"],
+    "oklahoma": ["black-mesa-stars", "tulsa-deco", "rodeo-dusk", "okc-canal-dusk", "natural-falls-hollow",
+                 "red-dirt-road", "tallgrass-bison", "onion-burger-diner", "gloss-mountains",
+                 "wichita-mountains-longhorns", "salt-plains-shorebirds", "supercell-horizon", "wheat-elevator",
+                 "turner-falls"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
