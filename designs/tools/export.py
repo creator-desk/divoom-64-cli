@@ -116,6 +116,8 @@ COLLECTIONS = [
      "Kentucky at the turn of May: foals on bluegrass, stone fences, sandstone arches, a moonbow, and race day with mint juleps."),
     ("british-columbia", "British Columbia",
      "British Columbia in May: the Pacific shore, old forests, island meadows, and sandpipers by the thousand."),
+    ("california", "California",
+     "California in May: waterfalls in Yosemite, fog at the Golden Gate, jacarandas, and desert stars."),
 ]
 
 MEMBERS = {
@@ -248,6 +250,10 @@ MEMBERS = {
                  "sandpiper-flock", "camas-meadow", "haida-gwaii-beach", "gulf-islands-ferry",
                  "lynn-canyon-bridge", "howe-sound", "helmcken-falls", "cathedral-grove", "vancouver-dusk",
                  "victoria-harbour"],
+    "california": ["taco-truck", "joshua-tree-stars", "emerald-bay-tahoe", "channel-islands-fox",
+                 "yosemite-falls-spring", "venice-canals-california", "la-jolla-cove",
+                 "san-francisco-rowhouses", "golden-gate-fog", "mono-lake-tufa", "monterey-harbour",
+                 "jacaranda-street", "mount-whitney-dawn", "sequoia-giants"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

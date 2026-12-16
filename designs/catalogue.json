@@ -250,6 +250,11 @@
    "id": "british-columbia",
    "title": "British Columbia",
    "about": "British Columbia in May: the Pacific shore, old forests, island meadows, and sandpipers by the thousand."
+  },
+  {
+   "id": "california",
+   "title": "California",
+   "about": "California in May: waterfalls in Yosemite, fog at the Golden Gate, jacarandas, and desert stars."
   }
  ],
  "designs": [
@@ -12734,6 +12739,328 @@
     "title": "Victoria Harbour",
     "description": "Victoria's inner harbour at night: the parliament outlined in white bulbs, a lamp post with a basket of flowers, and little boats rocking at the dock.",
     "gif": "gallery/victoria-harbour-art.gif"
+   }
+  },
+  {
+   "template": "taco-truck",
+   "title": "Taco Truck",
+   "description": "A painted taco truck glows on a Los Angeles corner at night: steam off the grill, a string of lights, a short queue and a moth at the bulb.",
+   "tags": [
+    "tacos",
+    "losangeles",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "creative",
+   "face_gif": "gallery/taco-truck.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFE9B0",
+   "date": "#D2BEFF",
+   "art": {
+    "template": "taco-truck-art",
+    "title": "Taco Truck",
+    "description": "A painted taco truck glows on a Los Angeles corner at night: steam off the grill, a string of lights, a short queue and a moth at the bulb.",
+    "gif": "gallery/taco-truck-art.gif"
+   }
+  },
+  {
+   "template": "joshua-tree-stars",
+   "title": "Joshua Tree",
+   "description": "Joshua trees stand dark against the Milky Way while a campfire lights the rounded boulders and a coyote trots along the ridge.",
+   "tags": [
+    "joshuatree",
+    "milkyway",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/joshua-tree-stars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFE9B0",
+   "date": "#D2BEFF",
+   "art": {
+    "template": "joshua-tree-stars-art",
+    "title": "Joshua Tree",
+    "description": "Joshua trees stand dark against the Milky Way while a campfire lights the rounded boulders and a coyote trots along the ridge.",
+    "gif": "gallery/joshua-tree-stars-art.gif"
+   }
+  },
+  {
+   "template": "emerald-bay-tahoe",
+   "title": "Emerald Bay",
+   "description": "A lone paddleboarder crosses the clear green shallows of Emerald Bay on Lake Tahoe, her shadow gliding over the boulders below, with a small wooded island behind.",
+   "tags": [
+    "laketahoe",
+    "california",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/emerald-bay-tahoe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "emerald-bay-tahoe-art",
+    "title": "Emerald Bay",
+    "description": "A lone paddleboarder crosses the clear green shallows of Emerald Bay on Lake Tahoe, her shadow gliding over the boulders below, with a small wooded island behind.",
+    "gif": "gallery/emerald-bay-tahoe-art.gif"
+   }
+  },
+  {
+   "template": "channel-islands-fox",
+   "title": "Channel Islands",
+   "description": "Late wildflowers dot a green sea cliff on the Channel Islands, where a small island fox trots the trail above a rock arch in blue water.",
+   "tags": [
+    "california",
+    "islandfox",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/channel-islands-fox.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "channel-islands-fox-art",
+    "title": "Channel Islands",
+    "description": "Late wildflowers dot a green sea cliff on the Channel Islands, where a small island fox trots the trail above a rock arch in blue water.",
+    "gif": "gallery/channel-islands-fox-art.gif"
+   }
+  },
+  {
+   "template": "yosemite-falls-spring",
+   "title": "Yosemite Falls",
+   "description": "Yosemite Falls in full spring flood drops down golden granite to a green meadow, where mule deer graze under a branch of dogwood in flower.",
+   "tags": [
+    "yosemite",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/yosemite-falls-spring.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "yosemite-falls-spring-art",
+    "title": "Yosemite Falls",
+    "description": "Yosemite Falls in full spring flood drops down golden granite to a green meadow, where mule deer graze under a branch of dogwood in flower.",
+    "gif": "gallery/yosemite-falls-spring-art.gif"
+   }
+  },
+  {
+   "template": "venice-canals-california",
+   "title": "Venice Canals",
+   "description": "A white footbridge arches over a garden canal in Venice, Los Angeles, on a still evening, as a mallard leads her ducklings past the little boats.",
+   "tags": [
+    "losangeles",
+    "ducks",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "creative",
+   "face_gif": "gallery/venice-canals-california.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "venice-canals-california-art",
+    "title": "Venice Canals",
+    "description": "A white footbridge arches over a garden canal in Venice, Los Angeles, on a still evening, as a mallard leads her ducklings past the little boats.",
+    "gif": "gallery/venice-canals-california-art.gif"
+   }
+  },
+  {
+   "template": "la-jolla-cove",
+   "title": "La Jolla Cove",
+   "description": "Sea lions sprawl on golden sandstone above La Jolla Cove at sunset, while two snorkelers drift in the clear green water and pelicans glide over.",
+   "tags": [
+    "lajolla",
+    "sealions",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/la-jolla-cove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "la-jolla-cove-art",
+    "title": "La Jolla Cove",
+    "description": "Sea lions sprawl on golden sandstone above La Jolla Cove at sunset, while two snorkelers drift in the clear green water and pelicans glide over.",
+    "gif": "gallery/la-jolla-cove-art.gif"
+   }
+  },
+  {
+   "template": "san-francisco-rowhouses",
+   "title": "Painted Row",
+   "description": "Painted wooden houses climb a steep San Francisco street at golden hour, the low sun flashing from one bay window to the next, and a cat watches from the nearest.",
+   "tags": [
+    "sanfrancisco",
+    "goldenhour",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "creative",
+   "face_gif": "gallery/san-francisco-rowhouses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "san-francisco-rowhouses-art",
+    "title": "Painted Row",
+    "description": "Painted wooden houses climb a steep San Francisco street at golden hour, the low sun flashing from one bay window to the next, and a cat watches from the nearest.",
+    "gif": "gallery/san-francisco-rowhouses-art.gif"
+   }
+  },
+  {
+   "template": "golden-gate-fog",
+   "title": "Golden Gate",
+   "description": "Fog pours under the Golden Gate Bridge at sunrise, with only the red towers and the deck above it, while a line of brown pelicans glides past.",
+   "tags": [
+    "goldengate",
+    "fog",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/golden-gate-fog.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "golden-gate-fog-art",
+    "title": "Golden Gate",
+    "description": "Fog pours under the Golden Gate Bridge at sunrise, with only the red towers and the deck above it, while a line of brown pelicans glides past.",
+    "gif": "gallery/golden-gate-fog-art.gif"
+   }
+  },
+  {
+   "template": "mono-lake-tufa",
+   "title": "Mono Lake",
+   "description": "Pale tufa towers stand mirrored in still Mono Lake at sunset, with gulls on their ledges and a thin line of purple mountains beyond.",
+   "tags": [
+    "monolake",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/mono-lake-tufa.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "mono-lake-tufa-art",
+    "title": "Mono Lake",
+    "description": "Pale tufa towers stand mirrored in still Mono Lake at sunset, with gulls on their ledges and a thin line of purple mountains beyond.",
+    "gif": "gallery/mono-lake-tufa-art.gif"
+   }
+  },
+  {
+   "template": "monterey-harbour",
+   "title": "Monterey Harbour",
+   "description": "Sea lions lie heaped on a floating dock below the old wharf in Monterey, while fishing boats rock at their moorings under a pink evening sky.",
+   "tags": [
+    "sealions",
+    "harbour",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/monterey-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "monterey-harbour-art",
+    "title": "Monterey Harbour",
+    "description": "Sea lions lie heaped on a floating dock below the old wharf in Monterey, while fishing boats rock at their moorings under a pink evening sky.",
+    "gif": "gallery/monterey-harbour-art.gif"
+   }
+  },
+  {
+   "template": "jacaranda-street",
+   "title": "Jacaranda Street",
+   "description": "Jacarandas in full violet bloom arch over a quiet Los Angeles street in golden evening light, petals on the parked cars, tall palms behind, as someone walks a small dog across.",
+   "tags": [
+    "losangeles",
+    "jacaranda",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "creative",
+   "face_gif": "gallery/jacaranda-street.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "jacaranda-street-art",
+    "title": "Jacaranda Street",
+    "description": "Jacarandas in full violet bloom arch over a quiet Los Angeles street in golden evening light, petals on the parked cars, tall palms behind, as someone walks a small dog across.",
+    "gif": "gallery/jacaranda-street-art.gif"
+   }
+  },
+  {
+   "template": "mount-whitney-dawn",
+   "title": "First Light on the Sierra",
+   "description": "The jagged crest of the Sierra Nevada glows rose at dawn above the round brown boulders of the Alabama Hills, as a jackrabbit feeds in the sage.",
+   "tags": [
+    "sierranevada",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/mount-whitney-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "mount-whitney-dawn-art",
+    "title": "First Light on the Sierra",
+    "description": "The jagged crest of the Sierra Nevada glows rose at dawn above the round brown boulders of the Alabama Hills, as a jackrabbit feeds in the sage.",
+    "gif": "gallery/mount-whitney-dawn-art.gif"
+   }
+  },
+  {
+   "template": "sequoia-giants",
+   "title": "Giant Sequoias",
+   "description": "A tiny hiker looks up at a colossal giant sequoia among the last patches of snow, while a chickaree gnaws a cone on its root.",
+   "tags": [
+    "sequoia",
+    "forest",
+    "pixelart"
+   ],
+   "collection": "california",
+   "category": "nature",
+   "face_gif": "gallery/sequoia-giants.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#2C1660",
+   "date": "#581E08",
+   "art": {
+    "template": "sequoia-giants-art",
+    "title": "Giant Sequoias",
+    "description": "A tiny hiker looks up at a colossal giant sequoia among the last patches of snow, while a chickaree gnaws a cone on its root.",
+    "gif": "gallery/sequoia-giants-art.gif"
    }
   }
  ]
