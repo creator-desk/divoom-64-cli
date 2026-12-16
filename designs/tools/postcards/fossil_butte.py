@@ -1,8 +1,8 @@
 """fossil-butte: Fossil Lake, the stone layers of Fossil Butte with a digger at work, for the Wyoming series on a 64x64 LED panel.
 
-The picture. The hill is cut open: pale beds of cream, honey, rose grey and blue grey run gently wavy and of unlike thickness under a thin strip of silver sagebrush and morning sky, with one small banded butte far off.
+The picture. The hill is cut open: pale beds of cream, honey, rose grey and blue grey run gently wavy and of unlike thickness under a thin strip of silver sagebrush and morning sky, with one long, level-topped butte far off.
 In the thickest bed lies a large fossil fish, its ribs, spine, eye socket, fins and forked tail in chocolate brown; three small fish lie about it at unlike slants, and a russet fan palm leaf in the bed below. On a ledge
-cut into the layers one small digger in a sun hat kneels with a brush, a bucket and a hammer beside; a sandy lizard suns itself on the rim.
+cut into the layers one small digger in a blue cap kneels with a brush, a bucket and a hammer beside; a sandy lizard suns itself on the rim.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). All the bones are clear. Then the old lake comes back for a moment: a broad sheet of clear blue slides through the stone from left to right, the
 net of light that water throws plays over the beds and the small fish flick their tails without leaving their places. The stone is still again; fresh dust sifts down and dims the tail of the large fish, the lizard darts
@@ -293,12 +293,24 @@ def palm(T, x, y, reach, rays, heart, stem):
 
 # ---- the hill, the butte, the lizard and the digger
 
-BUTTE = ['....jjjjjjk.....', '....jjjjjkl.....', '....mmmmmno.....', '...jjjjjmnoo....', '..kkmmkkknnoo...', '.mmkkkmmmnooop..', 'mkkkmmmkknnnoopp']
+# the far butte, row by row from its flat top: the column where its broken end stands, and the bed (steps of wy_travertine): a short upright rim, then the skirt
+BUTTE = [(9, 7.6), (9, 6.8), (9, 5.6), (7, 4.8), (6, 6.0), (4, 6.4), (1, 4.8), (-4, 5.4)]
+GULLIES = [(14, -0.9, 3), (17, 0.55, 1), (22, -0.5, 4), (24, 0.75, 2)] # (column, columns it leans a row, row it starts on)
 
 
-def butte(T, x, foot):
-    """The small far butte: a pale cap, a rose band under it and banded slopes that widen to the foot, lit from the left."""
-    T.sprite(BUTTE, x, foot, {ch: ('wy_travertine', s) for ch, s in zip('jklmnop', (7.8, 7.0, 5.0, 5.6, 4.6, 3.8, 3.4))})
+def butte(T, x, top):
+    """The long far butte: level-topped, sheer where it breaks off on the left, then a skirt of cream, rose and lilac beds cut by leaning gullies, each with a shaded side that widens downward; on the right it
+    runs off the panel. The light comes from the left, and the broken end has one tone all the way down, so that its slope never reads as stairs."""
+    for j, (left, bed) in enumerate(BUTTE):
+        for c in range(x + left, N):
+            step = bed
+            for at, lean, start in GULLIES:
+                off = c - (x + at + round(lean * (j - start)))
+                if j >= start:
+                    step += -2.0 if off == 0 else -1.2 if off == -1 and j > start + 1 else 0.7 if off == 1 else 0
+            if j > 1 and c < x + left + 2 + j // 3:
+                step = 6.8
+            T.dot(c, top + j, 'wy_travertine', whole(step, 2))
 
 
 LIZARD = {'down': ['.......mm.', '..lmmmmxmm', 'll.nnnnn..', '...k..k...'], 'up': ['.......mm.', '....mmmxmm', '.llmmnnn..', 'l..k..k...'],
@@ -309,15 +321,15 @@ def lizard(T, x, foot, pose, flip=False):
     T.sprite(LIZARD[pose], x, foot, dict(k=('wy_coat', 4.2), l=('wy_coat', 7.2), m=('wy_coat', 8.4), n=('wy_coat', 6.2), x=('wy_coat', 0.4)), flip=flip)
 
 
-# the digger, kneeling on one knee, facing left: h hat, b its band, s skin, k hair, r shirt, d its shade, t trousers, q their shade, o boots
-DIGGER = {'sit': ['...hhh..', '.iiiiiii', '..ssk...', '..rrd...', '.rrrrd..', '.rrrrd..', '..tttqq.', '.tt.ttq.', '.oo.ttqo'],
-          'lean': ['..hhh...', 'iiiiiii.', '.ssk....', '.rrrd...', '.rrrrd..', '..rrrd..', '..tttqq.', '.tt.ttq.', '.oo.ttqo']}
+# the digger, kneeling on one knee, facing left: h cap, i its peak, s skin, k hair, r shirt, d its shade, t trousers, q their shade, o boots
+DIGGER = {'sit': ['..hhh...', 'iihhhh..', '..sskk..', '..rrd...', '.rrrrd..', '.rrrrd..', '..tttqq.', '.tt.ttq.', '.oo.ttqo'],
+          'lean': ['.hhh....', 'ihhhh...', '.sskk...', '.rrrd...', '.rrrrd..', '..rrrd..', '..tttqq.', '.tt.ttq.', '.oo.ttqo']}
 # the arm by pose: body, then pixels (column, row from the top, letter) over it; w the brush's handle, e its bristles
 ARM = {'rest': ('sit', [(1, 5, 'p'), (0, 6, 's'), (-1, 7, 'w'), (-2, 8, 'e')]),
-       'high': ('lean', [(0, 4, 'p'), (-1, 4, 'r'), (-2, 3, 's'), (-3, 2, 'w'), (-4, 1, 'e'), (-5, 1, 'e')]),
-       'low': ('lean', [(0, 4, 'p'), (-1, 5, 'r'), (-2, 5, 's'), (-3, 5, 'w'), (-4, 5, 'e'), (-5, 6, 'e')]),
-       'far': ('lean', [(0, 4, 'p'), (-1, 4, 'r'), (-2, 4, 'r'), (-3, 3, 's'), (-4, 3, 'w'), (-5, 3, 'w'), (-6, 3, 'e'), (-7, 4, 'e')])}
-INK = dict(h=('wy_balsam', 4.2), i=('wy_balsam', 2.8), s=('wy_skin', 6.0), k=('wy_coat', 1.0), r=('wy_warm', 4.4), p=('wy_warm', 5.2), d=('wy_warm', 2.6), t=('wy_cool', 3.6), q=('wy_cool', 2.2), o=('wy_coat', 1.4), w=('wy_cool', 4.0), e=('wy_coat', 0.6))
+       'high': ('lean', [(-1, 1, 'i'), (0, 4, 'p'), (-1, 4, 'r'), (-2, 3, 's'), (-3, 2, 'w'), (-4, 1, 'e'), (-5, 1, 'e')]),
+       'low': ('lean', [(-1, 1, 'i'), (0, 4, 'p'), (-1, 5, 'r'), (-2, 5, 's'), (-3, 5, 'w'), (-4, 5, 'e'), (-5, 6, 'e')]),
+       'far': ('lean', [(-1, 1, 'i'), (0, 4, 'p'), (-1, 4, 'r'), (-2, 4, 'r'), (-3, 3, 's'), (-4, 3, 'w'), (-5, 3, 'w'), (-6, 3, 'e'), (-7, 4, 'e')])}
+INK = dict(h=('wy_cool', 4.4), i=('wy_cool', 2.4), s=('wy_skin', 6.0), k=('wy_coat', 1.0), r=('wy_warm', 4.4), p=('wy_warm', 5.2), d=('wy_warm', 2.6), t=('wy_cool', 3.6), q=('wy_cool', 2.2), o=('wy_coat', 1.4), w=('wy_cool', 4.0), e=('wy_coat', 0.6))
 
 
 def digger(T, x, foot, pose):
@@ -337,7 +349,7 @@ RAYS = [(40, .70), (64, .92), (88, 1.0), (112, .90), (135, 1.08), (158, .94), (1
 PLAN = {
     True: dict(
         sky=[(0, 0.5), (4, 2.0), (8, 4.5), (11, 7.0)],
-        hill=[(-2, 10), (8, 8.6), (22, 7), (36, 8), (48, 10), (66, 10)], butte=(46, 9),
+        hill=[(-2, 10), (8, 8.6), (22, 7), (36, 8), (48, 10), (66, 10)], butte=(37, 2),
         cut=[(-2, 14), (10, 13), (26, 12), (42, 12.4), (54, 13.6), (66, 15)],
         sag=[(-2, 1.6), (12, 2.4), (28, 0.4), (44, -1.6), (56, -0.4), (66, 1.6)],
         beds=[(8, 1, 'wy_fossil_honey', 5.6), (16.6, .8, 'wy_fossil_blue', 5.2), (18.6, .9, 'wy_fossil_rose', 5.2), (20.4, .7, 'wy_fossil_honey', 6.4), (22, .6, 'wy_fossil_cream', 5.7),
@@ -350,7 +362,7 @@ PLAN = {
 }
 PLAN[False] = dict(
     sky=[(0, 1.0), (12, 2.0), (22, 3.5), (30, 6.5)],
-    hill=[(-2, 24), (7, 25), (17, 27.6), (30, 27.4), (44, 28), (54, 27.6), (66, 27)], butte=(46, 27),
+    hill=[(-2, 24), (7, 25), (17, 27.6), (30, 27.4), (44, 28), (54, 27.6), (66, 27)], butte=(41, 20),
     cut=[(-2, 32), (10, 32), (26, 31), (42, 31), (54, 31), (66, 30)],
     sag=[(-2, 1.2), (12, 1.8), (28, 0.4), (44, -1.2), (56, -0.4), (66, 1.2)],
     beds=[(20, 1, 'wy_fossil_honey', 5.6), (32.4, .6, 'wy_fossil_blue', 5.2), (33.6, .7, 'wy_fossil_rose', 5.2), (35, .6, 'wy_fossil_honey', 6.4), (36.2, .5, 'wy_fossil_cream', 5.7),
