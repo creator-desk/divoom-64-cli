@@ -1,19 +1,19 @@
 """tidal-bore-rafts: a rubber raft bounces over the incoming tidal bore on a red river, for the Nova Scotia series.
 
-The picture. A bright June midday, the sun high on the right. One long low wave, the front of the tide coming up the river, runs right across a wide red-brown river: a tumbling line of foam, cream along its crest and
-rose beneath. Behind it the river is higher and rough; ahead of it, near us, it lies flat and shines with the sky. A fat yellow raft with four people in plain helmets and life jackets rides up over the foam, nose in the
+The picture. A bright June midday, the sun high on the right. One long low wave, the front of the tide coming up the river, runs right across a wide red-brown river: a smooth steep front with a band of sky along it,
+curling over at the top into white water that spills down it in uneven tongues. Behind it the river is higher, with long low swells and streaks of foam; ahead of it, near us, it lies flat and shines with the sky. A fat yellow raft with four people in plain helmets and life jackets rides up over the foam, nose in the
 air. Red mud banks rise to green marsh, and on the right bank a bald eagle sits on top of a spruce.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The raft hangs on the crest with its nose up (frame 0), tips over while water flies from its bow, slaps down behind the wave in a second
-burst, bounces twice, slides back down the front of the wave to its foot and climbs again. The foam rolls along the wave by one whole pattern. The eagle lowers its head when the raft comes near and lifts it again.
+burst, bounces twice, slides back down the front of the wave to its foot and climbs again. The white water slides down the wave, its tongues reach and draw back, and spray leaps from the crest in three places. The eagle lowers its head when the raft comes near and lifts it again.
 
 The face. The horizon lies lower and the raft is a little smaller; the spruce and the eagle stand in the right side column, and clock and date lie on plain sky. Nothing at x 10-54 above row 28 changes.
 
 How it is drawn. The raft is a small solid, a rounded ring of tube with a floor and two dark bands, turned to each pose (raft_points, turn, raft): each pixel takes the one tone it shows most of. The people are drawn by
-hand (PEOPLE) and sit where the turned raft puts them; the near tube is laid over their legs. The foam is twelve unlike lumps on a pattern 32 px long (LUMPS, roller). The raft moves on the first two frames of a beat and the
+hand (PEOPLE) and sit where the turned raft puts them; the near tube is laid over their legs. The wave is a red front laid first, then strands of white water over it (TONGUES, breaker); the swells behind it follow its line (SWELLS, water). The raft moves on the first two frames of a beat and the
 water on the third, except close round the raft, where it waits for the raft's next step (film): no step changes much of the panel, and the raft's edge never flickers.
 
-Ramps of its own: ns_bore_river (rough red water), ns_bore_glass (the same water lying flat, brick through rose and lilac to sky blue), ns_bore_foam, ns_bore_raft. The other ramps and the helpers are the opener's
+Ramps of its own: ns_bore_river (the wave's red front), ns_bore_glass (the river behind and ahead of it, brick through rose and lilac to sky blue), ns_bore_foam, ns_bore_raft. The other ramps and the helpers are the opener's
 (lupin_road.py)."""
 import math
 import os
@@ -63,12 +63,12 @@ pk.register_ramps({
     'ns_roof': pk.make_ramp(['#10143C', '#242C64', '#444C90', '#747EB8', '#B0B0D4', '#FFDEC8']),
     # skin, every tone: deep brown (1-3), brown (4-5), tan (6-7), fair (8-9)
     'ns_skin': pk.make_ramp(['#3A182E', '#6C3432', '#A45A3A', '#D88C60', '#FABE98', '#FFE8D4']),
-    # this river, deep and rough: wine (0-2), brick (3-4), red brown (5-6), rose clay (7-8), cream rose (9-10)
+    # this river, where the wave stands up: wine (0-2), brick (3-4), red brown (5-6), rose clay (7-8), cream rose (9-10)
     'ns_bore_river': pk.make_ramp(['#4C1C40', '#863446', '#B8524C', '#DC8068', '#F6B89C', '#FFEAD6']),
     # the same river lying flat: brick (0-2), rose (3-4), lilac rose (5-6), sky blue (7-8), pale shine (9-10)
     'ns_bore_glass': pk.make_ramp(['#8A3848', '#B45A5C', '#CC8488', '#AC9CCC', '#7CAEEA', '#D8EAFA']),
-    # its foam: brick (0-2), rose (3-5), pale rose (6-7), cream (8-10)
-    'ns_bore_foam': pk.make_ramp(['#8E3A4C', '#BC5E66', '#DC8C88', '#F2BCAC', '#FFE4D0', '#FFFCF2']),
+    # its white water: brick (0-2), rose (3-4), pale rose (5-6), cream (7-8), white (9-10)
+    'ns_bore_foam': pk.make_ramp(['#A04C58', '#CC7A78', '#EAAA9E', '#F8D6C8', '#FFF2E6', '#FFFEFA']),
     # the raft's rubber: plum (0-1), rust (2-3), orange (4-5), yellow (6-7), pale (8-10)
     'ns_bore_raft': pk.make_ramp(['#6A2440', '#B4482C', '#F08C1C', '#FFC02C', '#FFE470', '#FFF8CC']),
 })
@@ -206,19 +206,19 @@ def grid(rows):
 
 # ---- the layout of each version
 
-# horizon: the row where the river goes out of sight. crest: the wave's upper edge, (column, row); roller: how many rows of foam tumble down its front, (column, rows).
+# horizon: the row where the river goes out of sight. crest: the wave's upper edge, (column, row); roller: how many rows its front drops to the flat water, (column, rows).
 # left, right: where the water meets the mud on each bank, (column, row); turf: how many rows of mud lie above that on the right bank, (column, rows). tree: the spruce's leader
 # (column, row of its tip, row of its foot, half width at the foot). size: the raft's scale. track: the raft's middle and its tilt, nose up, by pose: (pose, column, row, degrees).
 PLAN = {
     True: dict(
         sky=[(0, 0.0), (7, 1.0), (12, 2.75), (16, 5.25), (19, 7.5)], horizon=20, clouds=[(3, 22, 5, 2, 7.0), (21, 38, 9, 2, 7.5)],
-        crest=[(0, 43), (14, 42), (30, 39), (46, 35.6), (63, 33)], roller=[(0, 12), (30, 10), (63, 6)],
+        crest=[(0, 43), (14, 42), (30, 39), (46, 35.6), (63, 33)], roller=[(0, 14), (30, 11), (63, 5)],
         rise=13.0, tree=(55, 11, 26, 7.0), size=1.03,
         track=[(0, 29, 36.4, 28), (2, 27.4, 34.8, 22), (4, 25, 33.4, 5), (6, 22, 34.2, -17), (8, 20, 36.6, -20), (11, 20, 35.4, 5), (13, 20, 34.6, 10), (16, 20.4, 35.8, -5),
                (19, 22.6, 35.4, 5), (21, 25.4, 36.8, 10), (23, 28.6, 39.5, 12), (25, 31.2, 41.6, 12.5), (27, 32.6, 42.2, 15), (29, 31.6, 40.2, 20.5), (30.5, 30.4, 38.3, 24.5), (32, 29, 36.4, 28)]),
     False: dict(
         sky=[(0, 0.0), (14, 0.75), (23, 2.0), (28, 4.5), (31, 7.0)], horizon=31,
-        crest=[(0, 49), (14, 48), (30, 45.4), (46, 43), (63, 41.5)], roller=[(0, 9), (30, 8), (63, 5)],
+        crest=[(0, 49), (14, 48), (30, 45.4), (46, 43), (63, 41.5)], roller=[(0, 11), (30, 9), (63, 4.5)],
         rise=10.5, tree=(59, 14, 36, 6.0), size=0.9,
         track=[(0, 28, 43.6, 27), (2, 26, 42, 21), (4, 24, 41, 4), (6, 21.6, 41.8, -16), (8, 20, 44, -19), (11, 19.6, 43.2, 6), (13, 19.8, 42.2, 11), (16, 20.4, 43.4, -5),
                (19, 22.6, 43, 4), (21, 25, 43.8, 9), (23, 28, 45.6, 11), (25, 30.8, 48, 11), (27, 32, 49, 12), (29, 31.4, 47.6, 18), (30.5, 30, 45.6, 23), (32, 28, 43.6, 27)]),
@@ -272,66 +272,95 @@ def spruce(T, x, tip, foot, half, seed=1):
 
 # ---- the river
 
+# the long low swells that follow the wave, far to near: (how far from the far bank to the wave, where along the river each is highest, half its length, its strength)
+SWELLS = [(0.20, 40, 34, 0.7), (0.38, 12, 34, 0.9), (0.57, 44, 32, 1.0), (0.78, 10, 36, 1.0)]
+# broken streaks of foam left behind the wave: (first column, length, how far from the far bank to the wave)
+STREAKS = [(1, 6, 0.80), (9, 3, 0.74), (16, 3, 0.83), (3, 4, 0.60), (43, 5, 0.80), (50, 3, 0.70), (54, 5, 0.82), (38, 3, 0.64), (33, 4, 0.83), (24, 4, 0.72)]
+
+
 def water(T, art, p):
-    """The river behind the wave, higher and rougher, and the flat shining river ahead of it."""
+    """The river on both sides of the wave, all on one ramp: behind it long low swells with a sky-blue back and a red hollow, paler and bluer toward the far bank; ahead of it flat water that shines with the sky."""
     P = PLAN[art]
     h = P['horizon']
     crest = curve(P['crest'], XX)
     free = T.name == -1
-    behind = free & (YY > h) & (YY < crest)
-    # the swells that follow the bore lie along it, closer together far off; far water is pale with the sky, near water red and rough
-    t = np.clip((YY - h) / (crest - h), 0, 1)
+    behind = free & (YY >= h) & (YY < crest + 2)
+    t = (YY - h) / (crest - h)                            # 0 at the far bank, 1 at the wave
     sway = 2 * math.pi * p / BEATS
-    bend = 1.1 * np.sin(XX / 6.5 - sway) + 0.7 * np.sin(XX / 3.7 + 1.7)
-    u = np.log(np.maximum(0.05, (YY - h + 1.5 + 0.35 * bend) / (crest - h + 1.5))) * 3.6
-    f = u - np.floor(u)
-    ragged = vn(XX, YY * 2.5, 4.0, 41)
-    s = np.where(f > 0.70, 5.6, np.where(f > 0.30, 4.2, 3.2)) + 1.6 * (1 - t) ** 2 - 0.8 * (ragged > 0.66)
-    T.put(behind, 'ns_bore_river', whole(s, 1))
-    shine = behind & (((f > 0.70) & (ragged < 0.42) & (t < 0.8)) | (t < 0.16 + 0.1 * ragged))
-    T.put(shine, 'ns_bore_glass', whole(5.0 + 1.6 * (ragged < 0.3), 1))
-    T.put(free & (YY == h), 'ns_bore_glass', 7)
-    ahead = free & (YY >= crest)
-    d = YY - crest - curve(P['roller'], XX)               # rows below the foot of the foam
+    s = 2.3 + 4.6 * np.clip(1 - t / 0.5, 0, 1) + 1.0 * (vn(XX * 0.35, YY * 1.4, 3.0, 41) - 0.5)
+    for i, (place, x, half, strong) in enumerate(SWELLS):
+        row = h + (crest - h) * place + 0.7 * np.sin(XX / 7.0 + 2.1 * i - sway) + 0.5 * vn(XX, 0 * XX, 4.0, 43 + i)
+        size = np.clip(1.25 - np.abs((XX - x) / half) ** 2, 0, 1) * strong
+        d = (YY - row) / (0.55 + 0.75 * place)            # rows below its top, smaller far off
+        s = s + size * np.interp(d, [-3.2, -1.6, -0.6, 0.4, 1.3, 2.6, 4.2], [0, 1.4, 3.8, 4.8, -0.6, -1.6, 0])
+    T.put(behind, 'ns_bore_glass', whole(np.clip(s, 1, 8), 1))
+    for x, long, place in STREAKS:
+        for q in range(long):
+            c = x + q + int(round(1.4 * math.sin(sway + 5 * place)))
+            if 0 <= c < N:
+                y = int(round(h + (crest[0, c] - h) * place))
+                if free[y, c]:
+                    T.dot(c, y, 'ns_bore_foam', 8 if 0 < q < long - 1 else 6)
+    ahead = free & (YY >= crest + 2)
+    d = YY - crest - curve(P['roller'], XX)               # rows below the foot of the wave
     long = vn(XX / 11.0 + 3 * _hash(0 * YY, YY, 3.0), YY * 5.0, 1.0, 51)      # level streaks, each row its own
-    s = (4.0 if art else 4.6) + 4.6 * (long - 0.34) + 1.2 * np.sin(YY / 2.6 + 0.5)
-    s = np.minimum(s, np.interp(d + 1.5 * vn(XX, 0 * XX, 5.0, 52), [0, 1.5, 4, 7], [1.0, 2.4, 4.4, 8.4]))
-    s = np.where(d > 0, np.clip(s, 1, 8.4), 1)
-    T.put(ahead, 'ns_bore_glass', whole(s, 1))
+    s = (4.3 if art else 5.3) + 4.6 * (long - 0.34) + 1.2 * np.sin(YY / 2.6 + 0.5)
+    s = np.minimum(s, np.interp(d + 1.5 * vn(XX, 0 * XX, 5.0, 52), [0, 1.5, 4, 7], [2.6, 3.4, 5.4, 8.4]))
+    T.put(ahead, 'ns_bore_glass', whole(np.clip(s, 1, 8.4), 1))
 
 
-# the lumps of foam in one pattern of 32 px: (place along it, how far down the front, half width, half height), the upper ones first
-LUMPS = [(0, 0.22, 5.4, 3.4), (8, 0.10, 4.0, 3.0), (16, 0.24, 5.6, 3.8), (25, 0.06, 4.6, 3.2),
-         (4, 0.60, 4.0, 3.0), (12, 0.50, 4.6, 3.6), (21, 0.64, 4.2, 3.0), (29, 0.54, 4.0, 3.4),
-         (1, 0.96, 3.0, 2.0), (8, 0.90, 3.8, 2.6), (17, 1.00, 2.8, 1.8), (25, 0.90, 4.0, 2.4)]
-PLUMES = [(2, 2), (3, 2), (4, 1), (9, 3), (11, 1), (12, 1), (17, 1), (18, 2), (19, 1), (25, 3), (26, 1), (27, 2), (28, 1)]        # (place along the pattern, rows)
+# white water spilling down the front: (column at the crest, half width, how far down it reaches, its place in the loop). Only the first reaches the foot: between two that do, the front is an arch or an eye.
+TONGUES = [(-1, 6.0, 1.0, 0.0), (9, 3.0, 0.62, 0.35), (17, 3.6, 0.46, 0.7), (26, 5.4, 0.84, 0.15), (37, 3.4, 0.56, 0.5), (46, 6.5, 0.74, 0.85), (59, 5.0, 0.60, 0.25)]
+LEAN = 0.45                                           # columns that falling water moves to the right for each row
+# where spray leaps from the crest: (column, rows high, place in the loop), and its water: (sideways, share of that height, joined to the crest or a loose drop)
+LEAPS = [(8, 6.0, 0.10), (41, 4.4, 0.55), (56, 3.0, 0.30)]
+FLING = [(-1, 0.5, True), (0, 0.75, True), (1, 0.45, True), (-3, 0.7, False), (1, 1.0, False), (4, 0.8, False)]
 
 
-def roller(T, art, p):
-    """The front of the wave: foam tumbling down it in broad unlike lumps, cream on their crowns and rose beneath. It moves along the front a pixel a pose, one whole pattern a loop."""
+def breaker(T, art, p):
+    """The wave: a smooth steep front, dark red under its lip, red brown where the light comes through, a band of sky along its middle; on its crest a ragged cap of white water that spills down it in uneven tongues of
+    separate strands. Their water slides down a pixel a step. Where the front meets the flat river, a thin broken white line, heaped up where a tongue lands."""
     P = PLAN[art]
     crest, deep = curve(P['crest'], XX), curve(P['roller'], XX)
-    d = YY - crest
-    T.put((d >= -0.5) & (d < deep * 0.9), 'ns_bore_foam', 3)
-    for x0, tall in PLUMES:                               # ragged tips of water leaping from the crest
-        for lap in range(-1, 3):
-            c = x0 + 32 * lap + p
-            if 0 <= c < N:
-                for j in {1: (1,), 2: (1, 2), 3: (1, 3)}[tall]:       # the tallest ends in a loose drop
-                    T.dot(c, np.floor(crest[0, c]) - j + 1, 'ns_bore_foam', 8 if j == tall else 6.5)
-    X = (XX - p) % 32                                     # the pattern's own columns
-    rough = vn(X, YY - np.round(crest), 2.4, 61) - 0.5
-    for x0, down, wide, tall in LUMPS:
-        for lap in range(-1, 3):
-            c = x0 + 32 * lap + p
-            k = np.interp(c, *zip(*P['roller']))
-            y = np.interp(c, *zip(*P['crest'])) + down * k
-            k = k / 9.0
-            dx, dy = (XX - c) / (wide * (0.5 + 0.5 * k)), (YY - y) / (tall * k)
-            tone = 6.0 - 2.6 * dy + 0.8 * dx - 3.2 * down + 2.2 * rough + 2.4 * np.clip(1.6 - 0.5 * np.abs(d), 0, 1)
-            T.put(np.hypot(dx, dy) < 1 + 0.35 * rough, 'ns_bore_foam', whole(np.clip(tone, 3, 9.2) / 1.5, 1) * 1.5)
-    foam = T.name == T.index('ns_bore_foam')              # a thin wet line of shade where the foam runs out over the flat water
-    T.put(np.roll(foam, 1, 0) & ~foam & (d > 1), 'ns_bore_river', 2.5)
+    top = np.round(crest)
+    d = YY - top                                          # rows below the crest
+    q = d / deep                                          # 0 at the crest, 1 at the foot
+    k = deep / 11.0
+    front = (d >= 0) & (q < 1)
+    wave = q + 0.10 * (vn(XX, 0 * XX, 6.0, 71) - 0.5)
+    T.put(front, 'ns_bore_river', whole(np.interp(wave, [0, 0.25, 0.42, 0.6, 0.8, 1.0], [1.6, 2.2, 4.0, 5.6, 4.6, 3.0]), 1))
+    T.put(front & (wave > 0.50) & (wave < 0.50 + 0.17), 'ns_bore_glass', whole(5.6 + 1.4 * (vn(XX, 0 * XX, 7.0, 72) > 0.55), 1))
+    strand = np.floor(XX - LEAN * d + 0.5)                # which strand of falling water a pixel belongs to
+    one = _hash(strand, 1.0, 5.0)
+    two = _hash(np.floor(strand / 2), 2.0, 5.0)
+    fall = (d - p / 2 + 16 * one) % 16                    # 16 steps a loop, a pattern 16 rows long
+    cap = np.maximum(1.6, k * (1.8 + 2.0 * vn(XX, 0 * XX, 3.4, 75)) + 1.2 * (two - 0.5))
+    reach = cap.copy()
+    for x, half, down, when in TONGUES:
+        swing = 1 if down == 1 else 0.82 + 0.20 * math.sin(2 * math.pi * (p / BEATS - when))
+        side = np.abs(strand - x) / (half * (0.5 + 0.5 * k))
+        reach = np.maximum(reach, np.where(side < 1, deep * down * swing * (1.1 - 0.75 * side ** 1.5 - 0.35 * two), 0))
+    white = (d >= 0) & (d < reach) & (q < 1)
+    gap = (d > cap) & (one < 0.26)                        # red water shows between the strands
+    tone = 9.4 - 0.9 * q - 2.4 * (vn(strand, d * 1.3, 2.6, 82) < 0.36) * (d > 0.5) - 1.2 * (d > cap - 1.2) - 2.8 * (fall > 11) * (d > 1.5)
+    T.put(white & ~gap, 'ns_bore_foam', whole(tone, 1))
+    tip = 1.4 + 1.2 * k
+    toss = 0.8 + 0.5 * np.sin(2 * math.pi * p / BEATS - XX / 5.0)                                    # ragged tips above the crest, tossing one after another
+    up = np.round(tip * vn(XX, 0 * XX, 2.3, 76) * toss)
+    T.put((d < 0) & (d >= -up), 'ns_bore_foam', 9)
+    for x, tall, when in LEAPS:
+        u = (p / BEATS - when) % 1.0
+        rise = math.sin(math.pi * u / 0.55) if u < 0.55 else 0
+        for side, share, joined in FLING:
+            c, high = x + side, int(round(tall * share * rise))
+            if high >= 1 and 0 <= c < N:
+                for j in range(1, high + 1):
+                    if joined or (j == high and high > 1):
+                        T.dot(c, top[0, c] - j, 'ns_bore_foam', 9 if j > 1 else 8)
+    foot = np.round(crest + deep)                         # the white line where the wave runs out
+    broken = vn(XX + 40, 0 * XX, 2.6, 79)
+    edge = YY - foot - np.round(0.7 * np.sin(XX / 5.0 + 1.0))
+    T.put((edge == 0) & (broken > 0.42) & (XX < 57), 'ns_bore_foam', whole(9 - 2 * (broken < 0.52), 1))
 
 
 # ---- the raft
@@ -542,7 +571,7 @@ def frame_at(p, art, w=None):
     over(B, A)
     over(B, T)
     T = B
-    roller(T, art, w)
+    breaker(T, art, w)
     x, tip, foot, half = P['tree']
     spruce(T, x, tip, foot, half)
     for q, up in zip(range(-7, 8), (1, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 2, 1, 2, 1)):           # marsh grass round its foot
