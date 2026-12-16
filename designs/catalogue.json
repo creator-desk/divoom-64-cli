@@ -255,6 +255,11 @@
    "id": "california",
    "title": "California",
    "about": "California in May: waterfalls in Yosemite, fog at the Golden Gate, jacarandas, and desert stars."
+  },
+  {
+   "id": "oregon",
+   "title": "Oregon",
+   "about": "Oregon in late May: waterfalls, painted hills, volcano lakes, and the wild river canyons."
   }
  ],
  "designs": [
@@ -13061,6 +13066,328 @@
     "title": "Giant Sequoias",
     "description": "A tiny hiker looks up at a colossal giant sequoia among the last patches of snow, while a chickaree gnaws a cone on its root.",
     "gif": "gallery/sequoia-giants-art.gif"
+   }
+  },
+  {
+   "template": "painted-hills",
+   "title": "Painted Hills",
+   "description": "Red, gold and black bands glow on Oregon's Painted Hills after rain. Yellow flowers line the gullies, a cloud's shadow slides across, and two pronghorns graze below.",
+   "tags": [
+    "paintedhills",
+    "oregon",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/painted-hills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "painted-hills-art",
+    "title": "Painted Hills",
+    "description": "Red, gold and black bands glow on Oregon's Painted Hills after rain. Yellow flowers line the gullies, a cloud's shadow slides across, and two pronghorns graze below.",
+    "gif": "gallery/painted-hills-art.gif"
+   }
+  },
+  {
+   "template": "smith-rock-climbers",
+   "title": "Smith Rock",
+   "description": "The tan spires of Smith Rock stand over a bend of the Crooked River, with a tiny climber on a rope and an otter in the water.",
+   "tags": [
+    "smithrock",
+    "climbing",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/smith-rock-climbers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "smith-rock-climbers-art",
+    "title": "Smith Rock",
+    "description": "The tan spires of Smith Rock stand over a bend of the Crooked River, with a tiny climber on a rope and an otter in the water.",
+    "gif": "gallery/smith-rock-climbers-art.gif"
+   }
+  },
+  {
+   "template": "oregon-dunes-dusk",
+   "title": "Oregon Dunes",
+   "description": "A lone walker follows the crest of a high sand dune above shore pines and the Pacific at sunset, while the wind lifts sand off the edge.",
+   "tags": [
+    "oregon",
+    "dunes",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/oregon-dunes-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "oregon-dunes-dusk-art",
+    "title": "Oregon Dunes",
+    "description": "A lone walker follows the crest of a high sand dune above shore pines and the Pacific at sunset, while the wind lifts sand off the edge.",
+    "gif": "gallery/oregon-dunes-dusk-art.gif"
+   }
+  },
+  {
+   "template": "steens-wild-horses",
+   "title": "Steens Mountain",
+   "description": "Wild horses gallop through green sagebrush below the long snowy wall of Steens Mountain at golden hour, with gold dust behind them.",
+   "tags": [
+    "oregon",
+    "wildhorses",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/steens-wild-horses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "steens-wild-horses-art",
+    "title": "Steens Mountain",
+    "description": "Wild horses gallop through green sagebrush below the long snowy wall of Steens Mountain at golden hour, with gold dust behind them.",
+    "gif": "gallery/steens-wild-horses-art.gif"
+   }
+  },
+  {
+   "template": "bridge-lift",
+   "title": "Bridge Lift",
+   "description": "A steel lift bridge in Portland rises for a sailboat at sunrise while two cyclists wait at the barrier and gulls sit on the tower.",
+   "tags": [
+    "portland",
+    "bridge",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "creative",
+   "face_gif": "gallery/bridge-lift.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "bridge-lift-art",
+    "title": "Bridge Lift",
+    "description": "A steel lift bridge in Portland rises for a sailboat at sunrise while two cyclists wait at the barrier and gulls sit on the tower.",
+    "gif": "gallery/bridge-lift-art.gif"
+   }
+  },
+  {
+   "template": "mount-hood-orchards",
+   "title": "Mount Hood",
+   "description": "Snowy Mount Hood glows at sunset above rows of pear trees in full leaf. A red tractor rolls along the lane, and swallows dip over the orchard.",
+   "tags": [
+    "mounthood",
+    "orchard",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/mount-hood-orchards.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "mount-hood-orchards-art",
+    "title": "Mount Hood",
+    "description": "Snowy Mount Hood glows at sunset above rows of pear trees in full leaf. A red tractor rolls along the lane, and swallows dip over the orchard.",
+    "gif": "gallery/mount-hood-orchards-art.gif"
+   }
+  },
+  {
+   "template": "wallowa-lake",
+   "title": "Wallowa Mountains",
+   "description": "Horses graze a flowering meadow at the foot of Wallowa Lake, a clear lake between two long grassy moraines, as the first sun reaches the snowy Wallowa Mountains.",
+   "tags": [
+    "oregon",
+    "horses",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/wallowa-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "wallowa-lake-art",
+    "title": "Wallowa Mountains",
+    "description": "Horses graze a flowering meadow at the foot of Wallowa Lake, a clear lake between two long grassy moraines, as the first sun reaches the snowy Wallowa Mountains.",
+    "gif": "gallery/wallowa-lake-art.gif"
+   }
+  },
+  {
+   "template": "crater-lake-snow",
+   "title": "Crater Lake",
+   "description": "Crater Lake lies impossibly blue inside its snowy ring of cliffs, round the dark cone of Wizard Island. A Clark's nutcracker hops along a bent pine.",
+   "tags": [
+    "craterlake",
+    "oregon",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/crater-lake-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "crater-lake-snow-art",
+    "title": "Crater Lake",
+    "description": "Crater Lake lies impossibly blue inside its snowy ring of cliffs, round the dark cone of Wizard Island. A Clark's nutcracker hops along a bent pine.",
+    "gif": "gallery/crater-lake-snow-art.gif"
+   }
+  },
+  {
+   "template": "gorge-wildflowers",
+   "title": "Columbia Gorge in Flower",
+   "description": "Lupine and golden balsamroot cover a high bluff above the Columbia River. The old road loops below, and a kestrel hangs in the wind.",
+   "tags": [
+    "columbiagorge",
+    "wildflowers",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/gorge-wildflowers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "gorge-wildflowers-art",
+    "title": "Columbia Gorge in Flower",
+    "description": "Lupine and golden balsamroot cover a high bluff above the Columbia River. The old road loops below, and a kestrel hangs in the wind.",
+    "gif": "gallery/gorge-wildflowers-art.gif"
+   }
+  },
+  {
+   "template": "rogue-river-drift",
+   "title": "Rogue River",
+   "description": "A wooden drift boat slides through a green canyon of the Rogue River with its oars lifted, while an osprey carries a fish overhead.",
+   "tags": [
+    "oregon",
+    "rogueriver",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/rogue-river-drift.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "rogue-river-drift-art",
+    "title": "Rogue River",
+    "description": "A wooden drift boat slides through a green canyon of the Rogue River with its oars lifted, while an osprey carries a fish overhead.",
+    "gif": "gallery/rogue-river-drift-art.gif"
+   }
+  },
+  {
+   "template": "multnomah-falls",
+   "title": "Multnomah Falls",
+   "description": "Multnomah Falls drops in two leaps past its small arched footbridge, between ferns and wet dark rock. Two walkers stop on the bridge to look up.",
+   "tags": [
+    "oregon",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/multnomah-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0A2C",
+   "date": "#06325A",
+   "art": {
+    "template": "multnomah-falls-art",
+    "title": "Multnomah Falls",
+    "description": "Multnomah Falls drops in two leaps past its small arched footbridge, between ferns and wet dark rock. Two walkers stop on the bridge to look up.",
+    "gif": "gallery/multnomah-falls-art.gif"
+   }
+  },
+  {
+   "template": "portland-roses",
+   "title": "Portland Roses",
+   "description": "Big garden roses bloom on a hillside above Portland at dusk. A gardener cuts one by lantern light, and the city's windows and bridges glow below.",
+   "tags": [
+    "portland",
+    "roses",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/portland-roses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D8F8E6",
+   "date": "#FFC4A4",
+   "art": {
+    "template": "portland-roses-art",
+    "title": "Portland Roses",
+    "description": "Big garden roses bloom on a hillside above Portland at dusk. A gardener cuts one by lantern light, and the city's windows and bridges glow below.",
+    "gif": "gallery/portland-roses-art.gif"
+   }
+  },
+  {
+   "template": "food-cart-pod",
+   "title": "Food Carts",
+   "description": "Little painted food carts glow round a picnic table on a damp Oregon evening, under strings of lights. Steam rises, and a dog under the table waits for a crumb.",
+   "tags": [
+    "foodcarts",
+    "oregon",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "creative",
+   "face_gif": "gallery/food-cart-pod.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D8F8E6",
+   "date": "#FFC4A4",
+   "art": {
+    "template": "food-cart-pod-art",
+    "title": "Food Carts",
+    "description": "Little painted food carts glow round a picnic table on a damp Oregon evening, under strings of lights. Steam rises, and a dog under the table waits for a crumb.",
+    "gif": "gallery/food-cart-pod-art.gif"
+   }
+  },
+  {
+   "template": "yaquina-head-light",
+   "title": "Yaquina Head",
+   "description": "The tall white lighthouse at Yaquina Head turns its beam over the sea at dusk, above a rock covered with thousands of murres.",
+   "tags": [
+    "oregon",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "oregon",
+   "category": "nature",
+   "face_gif": "gallery/yaquina-head-light.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D8F8E6",
+   "date": "#FFC4A4",
+   "art": {
+    "template": "yaquina-head-light-art",
+    "title": "Yaquina Head",
+    "description": "The tall white lighthouse at Yaquina Head turns its beam over the sea at dusk, above a rock covered with thousands of murres.",
+    "gif": "gallery/yaquina-head-light-art.gif"
    }
   }
  ]
