@@ -527,6 +527,10 @@ SHORE = [(0, 31), (8, 32), (16, 33.5), (23, 34.6), (29, 35), (36, 34.8), (44, 33
 ROAD = dict(left=[(16, 66), (16, 61), (16.6, 57.6), (18.6, 54.6), (22, 51.8), (26, 49.2), (29.4, 46.6), (31.4, 44.2), (31.8, 42.4), (30, 41), (26, 40)],
             right=[(26, 38.4), (30, 38.9), (34, 40.2), (35.8, 42.2), (36, 44.6), (35.2, 47), (34.6, 49.4), (36, 51.4), (40, 52.6), (50, 53), (66, 53), (66, 60), (47, 60), (41, 61.6), (38, 66)],
             end=[(24, 38), (24, 36.6), (30, 36.4), (34, 35.4), (36, 33.4), (38.6, 33.4), (36.4, 36.4), (31, 38)])
+# the grassy bank by the mailbox: its crest, its foot spilling over the edge of the road, and the blades along that foot (column, row, height, step)
+VERGE = [(34, 47.2), (36, 44.6), (38.5, 42), (41, 40), (44, 39.2), (46.5, 38.6), (49, 36.8), (52, 35.6), (56, 35.4), (64, 34)]
+VERGE_FOOT = [(66, 34), (66, 54.6), (50, 54.4), (46, 54.6), (42, 53.4), (38, 52.8), (35.4, 51.4), (33.6, 49.6)]
+TUFTS = [(33, 49, 2, 3.4), (36, 53, 2, 3.0), (39, 54, 2, 3.0), (42, 54, 2, 3.4), (45, 55, 2, 3.4)]
 PLAN = {
     True: dict(
         sky=[(0, 0.0), (9, 1.0), (16, 2.75), (21, 5.25), (26, 8.0)], bars=[(16, 38, 8, 2, 6.5), (33, 54, 13, 2, 7.0)], horizon=25,
@@ -535,7 +539,7 @@ PLAN = {
         houses=[dict(x=43, base=22, front=4, side=4, tall=3, pitch=3, windows=[(1, 1, 1)]), dict(x=36, base=23, front=3, side=2, tall=2, pitch=2)],
         fog=[(-2, 24, 2), (22, 40, 2)],
         glints=[(26, [(18, 4), (27, 3)], 9.0), (28, [(15, 3), (22, 5), (33, 3)], 8.0), (30, [(19, 3), (27, 4), (38, 3)], 7.0), (32, [(23, 3), (33, 4)], 6.0)],
-        box=(44, 49),
+        box=(44, 49), sprigs=[(38, 41, 5, 'ns_lupin'), (43, 37, 3, 'ns_pink'), (50, 37, 4, 'ns_lupin')],
         spires=[  # x, last row of blooms, rows of bloom, width, ramp, lean, seed
             (0, 45, 25, 6, 'ns_pink', 1.0, 3), (15, 51, 22, 5, 'ns_pink', 2.0, 5), (7, 47, 41, 7, 'ns_lupin', -1.5, 1), (11, 64, 20, 5, 'white', -1.0, 4), (2, 66, 17, 6, 'ns_lupin', 1.0, 9),
             (54, 48, 21, 5, 'ns_lupin', -2.0, 6), (61, 48, 37, 7, 'ns_pink', 1.0, 2), (50, 63, 15, 5, 'ns_pink', -1.5, 7), (58, 67, 20, 6, 'ns_lupin', -1.0, 10)],
@@ -545,6 +549,7 @@ PLAN = {
 }
 PLAN[False] = dict(
     PLAN[True], sky=[(0, 0.0), (14, 0.75), (23, 2.0), (29, 5.0), (34, 8.0)], bars=[], horizon=33,
+    sprigs=[(37, 45, 4, 'ns_lupin'), (47, 41, 3, 'ns_pink'), (51, 42, 4, 'ns_lupin')],
     bands=[(33, 8.0), (35, 6.5), (37, 5.0), (39, 4.0)],
     head=[(30, 33), (33, 31.6), (37, 30.4), (43, 29.6), (50, 29), (57, 28.6), (64, 27)],
     houses=[dict(x=43, base=31, front=4, side=4, tall=3, pitch=3, windows=[(1, 1, 1)]), dict(x=36, base=32, front=3, side=2, tall=2, pitch=2)],
@@ -640,8 +645,18 @@ def still(art):
         near |= np.roll(road, d, 1)
     size = (lambda y: (y - low(34, art)) * 0.36 + 1.2)
     free = land & ~near & (YY >= shore + 1) & (YY < low(55, art))
-    clear = (np.abs(XX - P['box'][0]) < 7) & (np.abs(YY - low(P['box'][1] - 1, art)) < 10 + vn(XX, 0 * XX, 3.0, 2))
-    bank(A, free & ~clear, size, seed=1)
+    rise = 0 if art else 1.6                                  # the mailbox is as tall on the face, so its bank stands a little higher there
+    crest = np.round(low(curve(VERGE, XX), art) - rise)
+    verge = region(VERGE + VERGE_FOOT, art) | land & (XX >= 38) & (YY >= crest) & (YY < low(48, art))
+    bank(A, free & ~verge & ~((XX > 31) & (XX < 40) & (YY > low(38, art)) | (XX > 38) & (XX < 51) & (YY > crest - 2)), size, seed=1)
+    down = np.maximum(0, YY - crest)                         # light on the crest and the sunny side, violet green on the flank by the road, with folds slanting down between them
+    s = 4.9 - 0.08 * down - 0.9 * ease((38 + 0.9 * down - XX) / 10 + 0.5) + 1.3 * (vn(XX * 0.5 + YY * 0.45, YY * 0.8 - XX * 0.3, 2.4, 12) - 0.5)
+    A.put(verge, 'ns_meadow', whole(np.where(down <= 0, 6.6, np.where(down == 1, 5.6, s)), 1))
+    for x, y, tall, hue in P['sprigs']:
+        small_spire(A, x, y, tall, 1 if tall < 5 else 2, hue)
+    for x, y, tall, step in TUFTS:                           # single blades where it spills over the edge of the road
+        for q in range(tall):
+            A.dot(x - (q == 2), int(round(low(y, art))) - q, 'ns_meadow', step + 0.8 * q)
     mailbox(A, P['box'][0], int(round(low(P['box'][1], art))))
     front = free & (XX < 29) & (YY >= low(42, art)) & (YY < low(50, art))
     bank(C_, front, size, seed=21 if art else 33)
