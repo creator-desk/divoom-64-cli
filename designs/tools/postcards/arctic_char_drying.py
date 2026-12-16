@@ -306,12 +306,12 @@ KETTLE_INK = dict(h=('nu_steel', 1.0), s=('nu_steel', 8.0), W=('nu_white', 8.6),
 
 def steam(T, x, y, p):
     """One narrow curl of steam over the spout (x, y): a bending line of small puffs that climb, pale against the dark door, thinner as they rise."""
-    for i in range(13):
-        u = i / 12
-        c = math.floor(x + 1.2 * math.sin(2 * math.pi * (i / 11 - p / 8)) * (0.4 + u) + 0.5)
-        T.dot(c, y - i, 'nu_mist', 8.6 - 3.0 * u)
-        if i in (3, 4, 5, 8):
-            T.dot(c + 1, y - i, 'nu_mist', 6.6 - 3.0 * u)
+    for i in range(9):
+        u = i / 8
+        c = math.floor(x + 1.5 + 0.9 * math.sin(2 * math.pi * (i / 11 - p / 8)) * (0.4 + u) + 0.5)
+        T.dot(c, y - i, 'nu_mist', 5.6 - 3.6 * u)                          # near the door's own tone: white zigzags on it are cracks
+        if i in (2, 3, 4):
+            T.dot(c + 1, y - i, 'nu_mist', 3.2 - 1.4 * u)
 
 
 # ---- the rack and the fish
