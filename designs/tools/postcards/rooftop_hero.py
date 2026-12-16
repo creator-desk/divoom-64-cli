@@ -146,9 +146,9 @@ CAPES = {
 }
 # Her head, looking right: j the dark of the hair, k its curls, l the dawn on them; s z skin lit and shaded, e the eye, n the nose, m the corner of a smile.
 HEADS = {
-    'level': ['...kkl..', '.kjjjks.', 'kkjjsss.', 'jkjzses.', '.j.zsssn', '...zssm.'],
+    'level': ['..kkkl..', '.kjjjkl.', 'kkjjjss.', 'jkjzses.', '.j.zsssn', '...zsss.'],
 }
-WEAR = dict(j=(SKIN, 0.2), k=(SKIN, 1.4), l=(SKIN, 4.4), s=(SKIN, 6.0), z=(SKIN, 4.2), e=(SKIN, 0.8), n=(SKIN, 7.4), m=(SKIN, 3.4))
+WEAR = dict(j=(SKIN, 0.2), k=(SKIN, 1.4), l=(SKIN, 4.4), s=(SKIN, 6.0), z=(SKIN, 4.2), e=(SKIN, 0.8), n=(SKIN, 6.4), m=(SKIN, 3.4))
 PARTS = [(TEAL, 0.5), (TEAL, 1.5), (TEAL, 0.5), (TEAL, 2.0), (GOLD, 3.0), (GOLD, 5.6), (GOLD, 2.2), (GOLD, 4.2), (TEAL, 4.0), (TEAL, 5.5), (TEAL, 8.0), (TEAL, 2.5), (SKIN, 4.0), (SKIN, 5.6), (GOLD, 7.6)]
 FAR_LEG, LEG, TOP, FAR_TOP, CAPE, LINING, FOLD, NECK, RIM = 0, 2, 4, 6, 8, 10, 11, 12, 14
 FINER = 6
