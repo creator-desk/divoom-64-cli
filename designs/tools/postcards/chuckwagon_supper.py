@@ -439,16 +439,16 @@ def steam(T, x, y, p, clear, rise=2.2, life=14, top=0, still=None):
 
 # ---- people
 
-# The two people, at the wagon's own scale: 15 px standing, 10 px seated, heads a quarter of that. Each is a still body for each way of facing, with the arm and what it holds laid over it by joints. The pixel nearest the fire in each row
-# is lit and the last one is in blue shade. c cap, k hair, s face, v vest, a sleeve, t jeans, o shoes; f fleece, h its hood lying on the shoulders, p trousers, l the log
+# The two people, at the wagon's own scale: 15 px standing, 13 px with the log when seated, heads a quarter of that. Each is a still body for each way of facing, with the arm and what it holds laid over it by joints. The pixel nearest the fire in each row
+# is lit and the last one is in blue shade. c cap, k hair, s face, v vest, a sleeve, t jeans, o shoes; f fleece, h its hood lying on the shoulders, p trousers, L and l the upright log, d the dark gap before it
 COOK = {'left': ['.ccc..', 'cccck.', '.sskk.', '.ssk..', '..sv..', '.vvvv.', '.vvvv.', '.vvvv.', '.vvvv.', '.tttt.', '.tttt.', '.tttt.', '.tt.t.', '.t..t.', 'oo.oo.'],
         'right': ['..ccc.', '.kcccc', '.kkss.', '..kss.', '..vs..', '.vvvv.', '.vvvv.', '.vvvv.', '.vvvv.', '.tttt.', '.tttt.', '.tttt.', '.t.tt.', '.t..t.', '.oo.oo']}
 COOK_INKS = dict(c=('wy_cool', 3.4), k=('wy_coat', 3.4), s=('wy_skin', 7.2), v=('wy_chuck_sage', 3.6), a=('wy_chuck_enamel', 5.6), t=('wy_cool', 3.2), o=('wy_coat', 1.6), g=('wy_skin', 7.6))
-FRIEND = ['....kkk...', '...sskk...', '...sskk...', '....shh...', '...ffffh..', '...ffff...', '...ffff...', 'pppppff...', 'pppp.lll..', 'oo..lllll.']
-FRIEND_INKS = dict(k=('wy_steel', 6.8), s=('wy_skin', 4.6), f=('wy_pine', 4.8), h=('wy_pine', 6.4), p=('wy_coat', 5.6), o=('wy_coat', 0.8), l=('wy_chuck_wood', 3.0), g=('wy_skin', 5.4), a=('wy_pine', 6.4))
+FRIEND = ['....kk...', '...kkkk..', '...sskk..', '...sss...', '....ffhh.', '....ffff.', '....ffff.', '.ppppfff.', '.pppppff.', '.ppdLLLLL', '.ppdlllll', '.ppdlllll', 'ooodlllll']
+FRIEND_INKS = dict(k=('wy_chuck_wood', 2.0), s=('wy_skin', 5.0), f=('wy_pine', 4.8), h=('wy_pine', 6.4), p=('wy_steel', 4.6), o=('wy_coat', 0.8), d=('wy_coat', 0.2), L=('wy_chuck_wood', 6.6), l=('wy_chuck_wood', 3.6), g=('wy_skin', 5.6), a=('wy_pine', 6.4))
 # each arm as shoulder, elbow, hand: columns from the body's first one, rows up from the feet
 ARMS = {'rest': ((3, 8), (4, 6), (2, 5)), 'lift': ((3, 8), (1, 7), (-1, 10)), 'stir0': ((3, 8), (2, 6), (-1, 8)), 'stir1': ((3, 8), (3, 6), (0, 8)), 'dip': ((3, 8), (2, 6), (-1, 8)), 'pour': ((3, 8), (3, 7), (1, 8)), 'give': ((2, 8), (4, 6), (6, 4)),
-        'hold': ((5, 5), (4, 3), (2, 4)), 'offer': ((5, 5), (3, 4), (0, 5)), 'eat': ((5, 5), (4, 4), (2, 6))}
+        'hold': ((5, 8), (6, 7), (4, 6)), 'offer': ((5, 8), (3, 7), (0, 8)), 'eat': ((5, 8), (4, 7), (2, 8))}
 
 
 def body(T, rows, x, foot, inks_):
@@ -483,7 +483,7 @@ PLAN = {
                ([(13, 15), (14, 22), (19, 30), (20, 40), (24, 40), (21, 30), (17, 20)], 2.2), ([(2, 16), (4, 24), (0, 31), (3, 40), (-2, 40), (-2, 16)], 1.8), ([(30, 23), (32, 29), (37, 34), (40, 34), (34, 26)], 2.8)],
         belt=[(0, 31), (10, 33), (20, 32), (32, 34), (42, 36), (48, 39), (63, 39)], flats=[(0, 41), (30, 41), (44, 39), (63, 40)],
         wagon=dict(back=(19, 28, 24, 36, 44), front=(41, 27, 38), hoops=[32, 37], lamp=(31, 32, 9), box=4, table=(3, 2), wheels=[(33, 46, 6.0, 7, 0.06), (42, 45, 4.6, 5, 0.16)]),
-        lantern=(16, 45), fire=(5, 59), cook=(10, 58), friend=(20, 60), horses=[(43, 39), (52, 41)],
+        lantern=(16, 45), fire=(5, 59), cook=(10, 58), friend=(21, 62), horses=[(43, 39), (52, 41)],
         sage=[('near', 54, 59), ('mid', 45, 54), ('mid', 57, 50), ('far', 50, 46), ('tuft', 44, 62), ('far', 1, 46), ('near', 46, 66)], top=8),
 }
 PLAN[False] = dict(
@@ -494,7 +494,7 @@ PLAN[False] = dict(
            ([(12, 22), (13, 29), (18, 37), (19, 44), (23, 44), (20, 37), (16, 28)], 2.2), ([(2, 21), (4, 29), (0, 36), (3, 44), (-2, 44), (-2, 20)], 1.8)],
     belt=[(0, 35), (10, 37), (20, 36), (32, 37), (42, 39), (48, 41), (63, 41)], flats=[(0, 43), (30, 43), (44, 41), (63, 42)],
     wagon=dict(back=(19, 27, 30, 39, 46), front=(41, 33, 41), hoops=[32, 37], lamp=(30, 36, 8), box=3, table=(3, 2), wheels=[(32, 48, 5.4, 7, 0.06), (41, 47, 4.2, 5, 0.16)]),
-    lantern=(16, 47), fire=(5, 61), cook=(10, 60), friend=(20, 61), horses=[(43, 41), (52, 43)],
+    lantern=(16, 47), fire=(5, 61), cook=(10, 60), friend=(21, 63), horses=[(43, 41), (52, 43)],
     sage=[('near', 54, 60), ('mid', 45, 55), ('mid', 57, 51), ('far', 50, 47), ('tuft', 44, 63), ('far', 1, 48)], top=28)
 
 
@@ -558,6 +558,9 @@ def supper(T, P, p):
     hx, hy = arm(T, gx, gf, eats, FRIEND_INKS)
     if who == 'friend':
         bowl(T, hx - 3, hy - 1, full)
+        T.dot(hx, hy, *FRIEND_INKS['g'])
+        if eats != 'offer':                                                       # both hands under it in the lap and at the sip
+            T.dot(hx - 3, hy, *FRIEND_INKS['g'])
 
 
 def bowl(T, x, y, full):
