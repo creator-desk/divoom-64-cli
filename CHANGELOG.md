@@ -11,7 +11,8 @@
   Tennessee (14, River to Ridge), Kentucky (14, Bluegrass Lane), British
   Columbia (14, Tall Cedars), California (14, Golden Coast), Oregon (14,
   Columbia Wind), Oklahoma (14, Tallgrass), New York (14, Harbour
-  Lights) and Newfoundland and Labrador (14, Iceberg Alley), each named
+  Lights), Newfoundland and Labrador (14, Iceberg Alley), Nova Scotia
+  (14, Bluenose Reel) and South Dakota (14, Badlands Bloom), each named
   after its place.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
