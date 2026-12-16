@@ -270,6 +270,11 @@
    "id": "new-york",
    "title": "New York",
    "about": "New York in early June: harbour mornings, stoops and fire escapes, gorges, lakes, and lighthouses."
+  },
+  {
+   "id": "newfoundland-labrador",
+   "title": "Newfoundland and Labrador",
+   "about": "Newfoundland and Labrador in June: icebergs, whales, seabird cliffs, and painted harbour towns."
   }
  ],
  "designs": [
@@ -14042,6 +14047,328 @@
     "title": "Corner Store Cat",
     "description": "Rain on the pavement, fruit and flowers stacked under the awning, and a tabby cat fast asleep on the newspapers outside a little lit corner store.",
     "gif": "gallery/corner-store-cat-art.gif"
+   }
+  },
+  {
+   "template": "capelin-roll",
+   "title": "The Capelin Are In",
+   "description": "Silver capelin roll ashore in the waves of a Newfoundland beach at dusk, neighbours scoop them up with a net and buckets, and a whale rolls close by.",
+   "tags": [
+    "newfoundland",
+    "capelin",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/capelin-roll.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D6F4FF",
+   "date": "#FFD262",
+   "art": {
+    "template": "capelin-roll-art",
+    "title": "The Capelin Are In",
+    "description": "Silver capelin roll ashore in the waves of a Newfoundland beach at dusk, neighbours scoop them up with a net and buckets, and a whale rolls close by.",
+    "gif": "gallery/capelin-roll-art.gif"
+   }
+  },
+  {
+   "template": "kitchen-party",
+   "title": "Kitchen Party",
+   "description": "Fiddle, button accordion and spoons in a lamplit Newfoundland kitchen, two dancers on the floor, the kettle on and fog at the window.",
+   "tags": [
+    "newfoundland",
+    "music",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "creative",
+   "face_gif": "gallery/kitchen-party.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D6F4FF",
+   "date": "#FFD262",
+   "art": {
+    "template": "kitchen-party-art",
+    "title": "Kitchen Party",
+    "description": "Fiddle, button accordion and spoons in a lamplit Newfoundland kitchen, two dancers on the floor, the kettle on and fog at the window.",
+    "gif": "gallery/kitchen-party-art.gif"
+   }
+  },
+  {
+   "template": "fishing-stage",
+   "title": "Fishing Stage",
+   "description": "The moon rises over a red fishing stage on crooked stilts in Newfoundland, with lobster pots on the wharf, a dory on its line and a gull on the roof, all mirrored in still water.",
+   "tags": [
+    "newfoundland",
+    "moonrise",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/fishing-stage.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#D6F4FF",
+   "date": "#FFD262",
+   "art": {
+    "template": "fishing-stage-art",
+    "title": "Fishing Stage",
+    "description": "The moon rises over a red fishing stage on crooked stilts in Newfoundland, with lobster pots on the wharf, a dory on its line and a gull on the roof, all mirrored in still water.",
+    "gif": "gallery/fishing-stage-art.gif"
+   }
+  },
+  {
+   "template": "gros-morne-fjord",
+   "title": "Western Brook Pond",
+   "description": "A small boat glides between the sheer walls of Western Brook Pond in Newfoundland, waterfalls turning to mist on the way down.",
+   "tags": [
+    "newfoundland",
+    "fjord",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/gros-morne-fjord.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "gros-morne-fjord-art",
+    "title": "Western Brook Pond",
+    "description": "A small boat glides between the sheer walls of Western Brook Pond in Newfoundland, waterfalls turning to mist on the way down.",
+    "gif": "gallery/gros-morne-fjord-art.gif"
+   }
+  },
+  {
+   "template": "elliston-puffins",
+   "title": "Elliston",
+   "description": "Small puffins come and go on a grassy headland full of burrows at Elliston, Newfoundland, across the water from a root cellar with a little red door.",
+   "tags": [
+    "newfoundland",
+    "puffins",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/elliston-puffins.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "elliston-puffins-art",
+    "title": "Elliston",
+    "description": "Small puffins come and go on a grassy headland full of burrows at Elliston, Newfoundland, across the water from a root cellar with a little red door.",
+    "gif": "gallery/elliston-puffins-art.gif"
+   }
+  },
+  {
+   "template": "tablelands",
+   "title": "The Tablelands",
+   "description": "The bare rust-orange Tablelands of Newfoundland, a piece of the Earth's mantle, facing green hills across a cold stream, with pitcher plants and a hiker.",
+   "tags": [
+    "newfoundland",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/tablelands.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "tablelands-art",
+    "title": "The Tablelands",
+    "description": "The bare rust-orange Tablelands of Newfoundland, a piece of the Earth's mantle, facing green hills across a cold stream, with pitcher plants and a hiker.",
+    "gif": "gallery/tablelands-art.gif"
+   }
+  },
+  {
+   "template": "battle-harbour",
+   "title": "Battle Harbour",
+   "description": "An arctic fox trots up the boardwalk past the white fishing buildings of Battle Harbour, Labrador, and stops to look at the icebergs beyond the harbour.",
+   "tags": [
+    "labrador",
+    "arcticfox",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/battle-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "battle-harbour-art",
+    "title": "Battle Harbour",
+    "description": "An arctic fox trots up the boardwalk past the white fishing buildings of Battle Harbour, Labrador, and stops to look at the icebergs beyond the harbour.",
+    "gif": "gallery/battle-harbour-art.gif"
+   }
+  },
+  {
+   "template": "jellybean-row",
+   "title": "Jellybean Row",
+   "description": "Bright painted row houses step down a steep street in St. John's, washing flying on the line, a cat in a window and fog at the harbour mouth.",
+   "tags": [
+    "newfoundland",
+    "stjohns",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "creative",
+   "face_gif": "gallery/jellybean-row.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "jellybean-row-art",
+    "title": "Jellybean Row",
+    "description": "Bright painted row houses step down a steep street in St. John's, washing flying on the line, a cat in a window and fog at the harbour mouth.",
+    "gif": "gallery/jellybean-row-art.gif"
+   }
+  },
+  {
+   "template": "trinity-harbour",
+   "title": "Trinity",
+   "description": "A white church spire and painted saltbox houses around the still harbour at Trinity, Newfoundland, on a golden June evening, a kayak gliding through their reflections past a bank of buttercups.",
+   "tags": [
+    "newfoundland",
+    "trinity",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/trinity-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "trinity-harbour-art",
+    "title": "Trinity",
+    "description": "A white church spire and painted saltbox houses around the still harbour at Trinity, Newfoundland, on a golden June evening, a kayak gliding through their reflections past a bank of buttercups.",
+    "gif": "gallery/trinity-harbour-art.gif"
+   }
+  },
+  {
+   "template": "cape-spear-sunrise",
+   "title": "Cape Spear",
+   "description": "A small white lighthouse on the easternmost headland of North America at sunrise, whales blowing far out on a golden sea.",
+   "tags": [
+    "newfoundland",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/cape-spear-sunrise.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "cape-spear-sunrise-art",
+    "title": "Cape Spear",
+    "description": "A small white lighthouse on the easternmost headland of North America at sunrise, whales blowing far out on a golden sea.",
+    "gif": "gallery/cape-spear-sunrise-art.gif"
+   }
+  },
+  {
+   "template": "iceberg-alley",
+   "title": "Iceberg Alley",
+   "description": "A tall arched iceberg drifts past a little painted village in Newfoundland at sunrise, meltwater pouring off it, a small boat keeping its distance.",
+   "tags": [
+    "newfoundland",
+    "iceberg",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/iceberg-alley.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "iceberg-alley-art",
+    "title": "Iceberg Alley",
+    "description": "A tall arched iceberg drifts past a little painted village in Newfoundland at sunrise, meltwater pouring off it, a small boat keeping its distance.",
+    "gif": "gallery/iceberg-alley-art.gif"
+   }
+  },
+  {
+   "template": "fogo-island-rocks",
+   "title": "Fogo Island",
+   "description": "Little wooden houses cling to bare rock above the surf on Fogo Island in Newfoundland, an iceberg far out and a caribou grazing on the ridge.",
+   "tags": [
+    "newfoundland",
+    "island",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/fogo-island-rocks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "fogo-island-rocks-art",
+    "title": "Fogo Island",
+    "description": "Little wooden houses cling to bare rock above the surf on Fogo Island in Newfoundland, an iceberg far out and a caribou grazing on the ridge.",
+    "gif": "gallery/fogo-island-rocks-art.gif"
+   }
+  },
+  {
+   "template": "cape-st-marys-gannets",
+   "title": "Cape St. Mary's",
+   "description": "Thousands of gannets whiten a sea stack beside the green cliffs of Cape St. Mary's in Newfoundland, one diving for a fish as fog slides in.",
+   "tags": [
+    "newfoundland",
+    "gannet",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/cape-st-marys-gannets.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "cape-st-marys-gannets-art",
+    "title": "Cape St. Mary's",
+    "description": "Thousands of gannets whiten a sea stack beside the green cliffs of Cape St. Mary's in Newfoundland, one diving for a fish as fog slides in.",
+    "gif": "gallery/cape-st-marys-gannets-art.gif"
+   }
+  },
+  {
+   "template": "torngat-mountains",
+   "title": "Torngat Mountains",
+   "description": "Dark saw-toothed peaks stand over a Labrador fjord in low gold light, ice drifts on the still water, and a tiny polar bear walks the far shore.",
+   "tags": [
+    "labrador",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "newfoundland-labrador",
+   "category": "nature",
+   "face_gif": "gallery/torngat-mountains.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#4C0C1E",
+   "date": "#0A2460",
+   "art": {
+    "template": "torngat-mountains-art",
+    "title": "Torngat Mountains",
+    "description": "Dark saw-toothed peaks stand over a Labrador fjord in low gold light, ice drifts on the still water, and a tiny polar bear walks the far shore.",
+    "gif": "gallery/torngat-mountains-art.gif"
    }
   }
  ]
