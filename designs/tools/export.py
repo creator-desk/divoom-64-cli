@@ -122,6 +122,8 @@ COLLECTIONS = [
      "Oregon in late May: waterfalls, painted hills, volcano lakes, and the wild river canyons."),
     ("oklahoma", "Oklahoma",
      "Oklahoma in late May: big storms, bison on the tallgrass prairie, red canyons, and ripening wheat."),
+    ("new-york", "New York",
+     "New York in early June: harbour mornings, stoops and fire escapes, gorges, lakes, and lighthouses."),
 ]
 
 MEMBERS = {
@@ -265,6 +267,10 @@ MEMBERS = {
                  "red-dirt-road", "tallgrass-bison", "onion-burger-diner", "gloss-mountains",
                  "wichita-mountains-longhorns", "salt-plains-shorebirds", "supercell-horizon", "wheat-elevator",
                  "turner-falls"],
+    "new-york": ["erie-canal-lock", "letchworth-gorge", "finger-lakes-sail", "hudson-lighthouse",
+                 "adirondack-loons", "brooklyn-bridge-dawn", "montauk-light", "niagara-falls-boat",
+                 "harbour-ferry-liberty", "fire-escape-garden", "watkins-glen", "brownstone-stoop",
+                 "pizza-slice-window", "corner-store-cat"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
