@@ -22,7 +22,8 @@
   "soundtrack-virginia": {"title": "Tidewater", "bridge": "anthem"},
   "soundtrack-tennessee": {"title": "River to Ridge", "bridge": "nocturne", "bpm": 147},
   "soundtrack-kentucky": {"title": "Bluegrass Lane", "bridge": "hearthside"},
-  "soundtrack-british-columbia": {"title": "Tall Cedars", "bridge": "tide"}
+  "soundtrack-british-columbia": {"title": "Tall Cedars", "bridge": "tide"},
+  "soundtrack-california": {"title": "Golden Coast", "bridge": "golden"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

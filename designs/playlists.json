@@ -493,6 +493,28 @@
     "sandpiper-flock-art",
     "camas-meadow-art"
    ]
+  },
+  {
+   "id": "california",
+   "title": "California",
+   "description": "California in May: waterfalls in Yosemite, fog at the Golden Gate, jacarandas and desert stars, in animated pixel art.",
+   "soundtrack": "soundtrack-california",
+   "designs": [
+    "taco-truck-art",
+    "venice-canals-california-art",
+    "emerald-bay-tahoe-art",
+    "channel-islands-fox-art",
+    "la-jolla-cove-art",
+    "yosemite-falls-spring-art",
+    "san-francisco-rowhouses-art",
+    "golden-gate-fog-art",
+    "mono-lake-tufa-art",
+    "jacaranda-street-art",
+    "monterey-harbour-art",
+    "mount-whitney-dawn-art",
+    "sequoia-giants-art",
+    "joshua-tree-stars-art"
+   ]
   }
  ]
 }
