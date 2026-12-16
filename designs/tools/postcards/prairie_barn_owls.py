@@ -3,13 +3,13 @@
 The picture. An old, empty barn stands alone on a low rise, left of the middle: red paint worn off to silver boards, a sagging gambrel roof with a few shingles gone, and the whole frame racked to the right. Low gold light comes from the left, so the
 gable is bright, the long side dark, and the barn's shadow runs away over the grass. Behind it stands one far thunderhead, peach and rose toward the sun. Long June grass, a few coneflowers and wild roses fill the lower third.
 
-The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). A barn owl comes up behind the loft's sill, looks round, drops out on open wings and glides low over the grass, past us and off the panel on the right. The second does the same
+The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). A barn owl comes up behind the loft's sill, looks round, drops out on opening wings, levels off and sails over the grass on long slow wingbeats, its shadow running below it, and off the panel on the right. The second does the same
 behind it, a little lower. The loft is dark for a moment; then the first owl's face shows over the sill again. All the while the wind runs through the grass in bright bands, and a board that hangs by one nail swings a little. Frame 0 shows one owl out
 over the grass and the other in the door.
 
 The face. The barn is smaller and stands wholly below the date, the thunderhead keeps to the right side column, and the sky behind the text is plain. Nothing at x 10-54 above row 28 changes.
 
-Helpers of its own: Barn (a racked gambrel barn from a few measures), thunderhead, grass and wave (combed grass and the wind in it), blades (near grass), owl.
+Helpers of its own: Barn (a racked gambrel barn from a few measures), thunderhead, grass and wave (combed grass and the wind in it), blades (near grass), shadow and owls.
 """
 import math
 import os
@@ -342,20 +342,21 @@ FLOWERS = {'cone': ['.kk', 'pkq', 'pqq', 'ps.', '.s.', '.s.', '..s'], 'rose': ['
 FLOWER_INK = dict(k=('sd_hide', 4.6), p=('sd_rose', 7.4), q=('sd_rose', 5.6), r=('sd_rose', 4.6), s=('sd_grass', 4.6), y=('sd_clover', 7.4), g=('sd_clover', 7.0), o=('sd_clover', 5.2))
 
 
-# ---- the owls, drawn by hand, flying right. c pale face, e eye, n bill, r golden rim, a b crown and back, d dark bars, w white underside, v its shade, y pale buff
-OWL_INK = dict(c=('sd_white', 8.8), e=('sd_loft_owl', 0.0), n=('sd_loft_owl', 7.0), a=('sd_loft_owl', 5.4), b=('sd_loft_owl', 6.8), d=('sd_loft_owl', 3.4), w=('sd_white', 7.8), v=('sd_white', 5.6), y=('sd_loft_owl', 8.4))
-OWL = {
-    'big': {
-        'up': ['db...........', 'ybyb......wwb', '.ybyyb...wwwy', '..wyybabbwwv.', '...wybcbcbv..', '....bbecec...', '.....bccnc...', '.....vacca...', '......wwwv...', '.....dbv.....'],
-        'glide': ['...........wb', '.........wwwy', '........bwwv.', 'dbb..abbbww..', 'dybybbcbcbv..', '.dybybecec...', '..dybbccnc...', '...d.vacca...', '......vwwv...', '.....dbv.....'],
-        'low': ['......bbb....', 'dbb..bcbcb...', 'dybybbecec.wb', '.dybybccncwwb', '..dyb.accaww.', '......vwwv...', '.....dbv.....']},
-    'small': {
-        'up': ['yb........', 'bybb....wb', '.wybyabwwy', '..wybcbcv.', '...bbece..', '....bccn..', '....vaca..', '....vww...', '...db.....'],
-        'glide': ['........wb', '......wwy.', 'db..abbwv.', 'dybybcbc..', '.dybbece..', '..d.bccn..', '....vaca..', '....vwv...', '...db.....']},
-    'door': {
-        'front': ['.bbb.', 'bcbcb', 'cecec', 'ccncc', 'acccb', 'bawab', 'bwwwb'],
-        'side': ['.bbb.', 'bbcbc', 'bbece', 'bccnc', 'baccc', 'bbawa', 'bbwww'],
-        'spread': ['b..bbb..b', 'bybcbcbyb', 'dybcecbyd', '.dbccnbb.', '..dacca..', '...wwv...', '...db....']}}
+# ---- the owls, drawn by hand
+
+# at the loft door, facing us: c pale face and breast, e eye, n bill, a b crown and shoulders
+OWL_INK = dict(c=('sd_white', 8.8), e=('sd_loft_owl', 0.0), n=('sd_loft_owl', 7.0), a=('sd_loft_owl', 5.4), b=('sd_loft_owl', 6.8), w=('sd_white', 7.8))
+OWL = {'front': ['.bbb.', 'bcbcb', 'cecec', 'ccncc', 'acccb', 'bawab', 'bwwwb'],
+       'side': ['.bbb.', 'bbcbc', 'bbece', 'bccnc', 'baccc', 'bbawa', 'bbwww']}
+# in the air, seen from a little above and behind, going right with the head turned: a long level wingspan in tawny gold (a, b) with dark bars and tips (d) and a pale trailing edge (w), a small round head with a white face (c) and two eyes (e),
+# a short square tail. The gold is deeper than at the door, so that it holds against the pale far prairie
+FLY_INK = dict(OWL_INK, a=('sd_loft_owl', 4.0), b=('sd_loft_owl', 5.6), d=('sd_loft_owl', 2.2), c=('sd_white', 9.0), w=('sd_white', 7.4))
+FLY = {  # each drawing: its rows, and the row of the shoulders; the middle of the body stands in column 8
+    'half': (['........bb.......', '.......bccc......', '....ab.bece.ba...', '....babbccbbab...', '....dabbbbbbad...', '.....wabbbaw.....', '......wbbbw......', '.......dad.......'], 3),
+    'open': (['.........bb......', '...d....bccc..d..', '..dab...bece.bad.', '..wbabbbbccbbabw.', '...wwbabbbbabww..', '.....wwbabbw.....', '.......bab.......', '......dad........'], 3),
+    'up': (['d...............d', 'bd.............db', 'bab......bb...bab', '.bbab...bccc.babw', '.wbbabbbbece.bbw.', '..wwbabbbccbbaw..', '....wwbabbbww....', '......wbab.......', '......bab........', '......dad........'], 5),
+    'glide': (['.........bb......', '........bccc.....', 'dab.....bece..bad', 'bbabbbabbccbabbab', '.wbbabbbbbbbabbw.', '..wwwwbabbbwwww..', '......wbab.......', '......bab........', '......dad........'], 3),
+    'down': (['.........bb......', '........bccc.....', '........bece.....', '....bbabbccbabb..', '..babbabbbbbabbb.', '.babwwwbabbwwwbab', 'bdw....bab....wdb', '.......dad.......'], 3)}
 
 
 PLAN = {
@@ -366,8 +367,8 @@ PLAN = {
                          gone=[(37, 24, ['.##', '##.']), (32, 22, ['##']), (41, 31, ['#r#', '.##'])]),
                blades=[(5, 49, 4, 2), (22, 50, 4, 2), (36, 50, 4, 2), (14, 60, 7, 3), (44, 61, 7, 3), (28, 61, 7, 2), (-5, 65, 13, 4), (7, 67, 14, 4), (21, 66, 13, 4), (35, 67, 14, 4), (47, 66, 13, 4), (58, 67, 12, 3)],
                flowers=[('cone', 5, 61), ('cone', 8, 63), ('rose', 21, 60), ('gold', 29, 63), ('cone', 36, 63), ('rose', 59, 62)],
-               away=[(4, 5), (7, 10), (10, 15), (14, 19), (18, 22), (22, 24), (26, 25), (30, 25), (34, 25), (38, 24), (42, 23), (46, 22)],
-               away2=[(3, 4), (6, 9), (9, 14), (13, 19), (17, 23), (21, 26), (25, 27), (29, 28), (33, 28), (37, 27), (41, 26), (45, 25)]),
+               away=[(1, 1), (12, 8), (17, 11), (21, 12), (25, 12), (29, 12), (33, 12), (37, 12), (41, 11), (45, 10), (49, 9), (53, 8)],
+               away2=[(1, 1), (12, 8), (17, 11), (21, 13), (25, 14), (29, 14), (33, 14), (37, 14), (41, 13), (45, 13), (49, 12), (53, 11)]),
     False: dict(sky=[(0, 1.75), (12, 2.75), (22, 4.5), (28, 6.0), (36, 8.0), (44, 9.0)], glow=(-6, 40, 26, 1.4, 0.45), horizon=45,
                 cloud=[(63, 11, 6, 5.5, 0), (67, 20, 11, 9, 1.1), (60, 22, 6.5, 6.5, 0.2), (65, 32, 11, 8, 1.6), (56, 32, 7, 6, 0.6), (51, 38.5, 7, 4, 1.0), (62, 39, 10, 5, 1.9)], base=42,
                 rise=[(0, 49.5), (12, 48.5), (28, 49), (42, 50), (63, 51.5)], shade=[(19, 48), (36, 47), (64, 49), (64, 57), (44, 55), (30, 52)],
@@ -375,22 +376,22 @@ PLAN = {
                           gone=[(28, 31, ['.##', '##.']), (33, 36, ['#r#', '.##'])]),
                 blades=[(3, 51, 3, 2), (18, 52, 4, 2), (30, 52, 3, 2), (14, 61, 6, 3), (44, 62, 6, 3), (28, 62, 6, 2), (-5, 66, 12, 4), (7, 68, 13, 4), (21, 67, 12, 4), (35, 68, 13, 4), (47, 67, 12, 4), (58, 68, 11, 3)],
                 flowers=[('cone', 5, 62), ('rose', 21, 61), ('gold', 29, 63), ('cone', 36, 63), ('rose', 59, 62)],
-                away=[(4, 4), (8, 8), (12, 12), (16, 15), (20, 18), (24, 20), (28, 20), (32, 20), (36, 20), (40, 19), (44, 18), (48, 18)],
-                away2=[(3, 3), (7, 7), (11, 11), (15, 16), (19, 19), (23, 22), (27, 23), (31, 23), (35, 23), (39, 22), (43, 21), (47, 20)]),
+                away=[(1, 1), (10, 6), (15, 8), (19, 9), (23, 9), (27, 9), (31, 9), (35, 9), (39, 9), (43, 8), (47, 7), (51, 6), (55, 5)],
+                away2=[(1, 1), (10, 6), (15, 8), (19, 10), (23, 11), (27, 11), (31, 11), (35, 11), (39, 11), (43, 10), (47, 10), (51, 9), (55, 8)]),
 }
 
 # the story by pose, counted from the moment the first owl stands in the door; FIRST turns the loop so that frame 0 shows one owl out over the grass and the other in the door
-FIRST = 12
-WINGS = ['door spread', 'small up', 'small glide', 'small glide', 'big glide', 'big low', 'big low', 'big up', 'big glide', 'big glide', 'big up', 'big glide', 'big glide']
+FIRST = 10
+WINGS = ['half', 'open', 'glide', 'up', 'glide', 'down', 'glide', 'glide', 'up', 'up', 'glide', 'glide', 'glide']
+UNDER = 13                            # rows from an owl's shoulders down to its shadow on the grass
 OFF, OFF2, NEXT, BACK = 4, 14, 8, 28          # when the first and the second owl leave, when the second steps into the door, when the first is back in it
 
 
-def owl(T, what, x, y, light=0.0):
-    """One owl with its bill at column x, row y."""
-    size, pose = what.split()
-    rows = OWL[size][pose]
-    j = next(i for i, r in enumerate(rows) if 'n' in r)
-    T.sprite(rows, x - rows[j].index('n'), y + len(rows) - 1 - j, OWL_INK, light=light)
+def shadow(T, x, y):
+    """The small soft shadow of a flying owl on the grass: its middle at column x, row y."""
+    d = np.hypot((XX - x) / 5.0, (YY - y) / 1.5)
+    on = (d < 1) & (T.name == T.index('sd_grass'))
+    T.step[on] = np.maximum(T.step[on] - np.where(d < 0.7, 1.8, 0.9)[on], 0.6)
 
 
 def owls(T, P, B, p):
@@ -399,17 +400,17 @@ def owls(T, P, B, p):
     x, y = B.perch[0] + 2, B.perch[1] - 3
     for start, path in ((OFF, P['away']), (OFF2, P['away2'])):
         i = q - start
-        if i == 0:
-            owl(T, WINGS[0], x, y)
-        elif 0 < i <= len(path):
-            dx, dy = path[i - 1]
-            if x + dx < N + 4:
-                owl(T, WINGS[i], x + dx, y + dy)
+        if 0 <= i < len(path) and x + path[i][0] < N + 5:
+            cx, cy = x + path[i][0], y + path[i][1]
+            rows, at = FLY[WINGS[i]]
+            if i > 1:
+                shadow(T, cx + 1, cy + UNDER)
+            T.sprite(rows, cx - 8, cy + len(rows) - 1 - at, FLY_INK)
     if q < OFF or NEXT <= q < OFF2 or q >= BACK:
+        rows = OWL['side' if q in (2, 3, 11, 12, 13) else 'front']
         if q in (NEXT, BACK):                                    # it comes up behind the sill: only its head shows
-            T.sprite(OWL['door']['front'][:4], x - 2, B.perch[1], OWL_INK)
-        else:
-            owl(T, 'door side' if q in (2, 3, 11, 12, 13) else 'door front', x, y)
+            rows = rows[:4]
+        T.sprite(rows, x - 2, B.perch[1], OWL_INK)
 
 
 _STILL = {}
