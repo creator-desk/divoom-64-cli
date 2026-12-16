@@ -2,7 +2,7 @@
 
 The picture. Dusk, a violet-blue sky with the last rose at the horizon. One wooden shed stands at the end of a rough wharf: its long side in the last light, its gable end in shade, white boards at the corners and
 round the door, one small window lit. Thin poles of unlike slant and spacing carry it over the water, and the water turns it all over: poles, wharf, red wall and window. On the wharf are two half-round lobster
-traps and an orange float; a yellow dory with a green rail hangs on a slack line; a gull stands on the ridge. On the right a full moon stands just over a low far shore, with its broken path on the water.
+traps of bent hoops and laths and an orange float; a yellow dory with a green rail hangs on a slack line; a gull stands on the ridge. On the right a full moon stands just over a low far shore, with its broken path on the water.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Quiet; the gull looks over its shoulder and shuffles a pixel along the ridge; a small fish breaks the surface and one ring spreads
 through the shed's reflection; the dory swings out on its line and comes back; the gull stretches a wing; the window warms; all is as it was. The moon keeps its place and its path shimmers slowly all the while.
@@ -51,6 +51,8 @@ pk.register_ramps({
     'nl_stage_sky': pk.make_ramp(['#16245C', '#24347C', '#3E4A9C', '#7868B0', '#C88CB0', '#FFBE9C']),
     # the same sky in still water, a little deeper and bluer
     'nl_stage_water': pk.make_ramp(['#0C1C4C', '#16306C', '#2C4A90', '#5C62A8', '#A880B0', '#F0AC9C']),
+    # honey-coloured laths of the lobster traps: plum (0-1), brown (2-4), honey (5-7), moonlit edge (8-10)
+    'nl_stage_honey': pk.make_ramp(['#2A1838', '#6A3C40', '#A46844', '#D49850', '#F2C87C', '#FFECBC']),
     # the moon and its light on the water: violet (0-2), mauve (3-4), rose (5-6), pale gold (7-8), cream (9-10)
     'nl_stage_moon': pk.make_ramp(['#4C5CA4', '#8C74B0', '#D898A8', '#FFC890', '#FFE6A4', '#FFF8D8']),
 })
@@ -288,22 +290,26 @@ def deck(T, P):
         T.dot(q, d + 2, 'nl_wood', 1.0)
 
 
-# a half-round wooden trap, its netted end toward us on the left: a the hoop of the end, n the net's shade, m its twine, s a slat, d the gap under it, h the far hoop
-POT = ['...aassss..',
-       '.aanaddddh.',
-       'anmnmasssss',
-       'amnmnaddddh',
-       'anmnmasssss',
-       'aaaaaabbbbb']
-POT_INKS = dict(a=('nl_wood', 7.6), n=('nl_wood', 0.6), m=('nl_wood', 3.8), s=('nl_wood', 6.6), d=('nl_wood', 0.6), h=('nl_wood', 4.0), b=('nl_wood', 3.6))
+# a half-round wooden lobster trap from its long side: t the top lath in the moon, l the long laths in front of the bent hoops h (the middle one steps aside under them, or it would make crosses),
+# d the dark inside, b the flat base board
+POT = ['..tttttt..',
+       '.hddhdddh.',
+       'hddddhdddh',
+       'llllllllll',
+       'hdddhddddh',
+       'llllllllll',
+       'hddddhdddh',
+       'bbbbbbbbbb']
+POT_INKS = dict(t=('nl_stage_honey', 8.0), l=('nl_stage_honey', 6.4), h=('nl_stage_honey', 4.4), d=('nl_stage_honey', 0.3), b=('nl_stage_honey', 5.0))
 
 
 def pots(T, P):
-    """The traps stacked on the wharf, and an orange float beside them."""
-    for x, y, flip in P['pots']:
-        T.sprite(POT, x, y, POT_INKS, flip=flip)
-    x, y = P['float']
-    T.sprite(['.b.', 'aac', 'aac'], x, y, dict(a=('nl_red', 6.6), b=('nl_white', 5), c=('nl_red', 4.6)))
+    """Two traps side by side on the wharf, the right one a little nearer, a dark line where it stands before the other."""
+    (a, b), (x, y) = P['pots']
+    T.sprite(POT, a, b, POT_INKS)
+    for j, row in enumerate(POT):
+        T.dot(x + len(row) - len(row.lstrip('.')) - 1, y - len(POT) + 1 + j, 'nl_stage_honey', 0.0)
+    T.sprite(POT, x, y, POT_INKS)
 
 
 # a dory seen from the side and a little above. g rail, y lit plank, o lower plank, k inside, t a thwart, w waterline
@@ -340,28 +346,28 @@ PLAN = {
     True: dict(sky=[(0, 1.0), (12, 2.75), (20, 4.5), (27, 6.25), (32, 8.0), (35, 9.0)], horizon=35,
                coast=[(50, 34.4), (54, 32.8), (59, 31.6), (64, 32)],
                bands=[(36, 8.5), (37, 7.5), (39, 6.5), (43, 5.5), (47, 4.5), (52, 3.5), (58, 2.5)],
-               moon=(56.5, 21.5, 6.45), stars=[(45, 4, 4), (59, 7, 3), (36, 2, 2.5), (5, 3, 3.5)],
-               x=3, side=18, gable=15, ridge=7, eave=16, foot=30, door=(27, 6, 11), window=(8, 20, 4, 5),
-               deck=31, end=50, water=42, squash=1.15, seed=3,
+               moon=(56.5, 17.5, 6.45), stars=[(45, 4, 4), (59, 7, 3), (36, 2, 2.5), (5, 3, 3.5)],
+               x=2, side=18, gable=15, ridge=7, eave=16, foot=30, door=(26, 6, 11), window=(7, 20, 4, 5),
+               deck=31, end=54, water=42, squash=1.15, seed=3,
                far=[(18, 17, 1), (44, 45, 1)],
                rails=[(1, 37), (3, 39)],
-               posts=[(1, -1, 1, 1.4), (7, 9, 2, 3.4), (14, 13, 1, 1.4), (22, 21, 2, 3.4), (28, 29, 1, 1.4), (35, 34, 2, 3.4), (41, 41, 1, 1.4), (47, 49, 2, 3.6)],
-               pots=[(37, 30, False), (39, 24, False)], float=(48, 30), dory=(40, 51), rope=[(35, 36), (36, 41), (38, 44)], gull=(14, 6), fish=(17, 56)),
+               posts=[(1, -1, 1, 1.4), (7, 9, 2, 3.4), (14, 13, 1, 1.4), (22, 21, 2, 3.4), (28, 29, 1, 1.4), (35, 34, 2, 3.4), (41, 41, 1, 1.4), (51, 52, 2, 3.6)],
+               pots=[(35, 30), (44, 31)], float=(42, 31), dory=(40, 51), rope=[(35, 36), (36, 41), (38, 44)], gull=(14, 6), fish=(17, 56)),
     False: dict(sky=[(0, 1.5), (12, 2.75), (24, 4.0), (31, 5.5), (37, 7.0), (42, 8.75)], horizon=43,
                 coast=[(44, 42.4), (49, 41.4), (54, 40.4), (59, 39.6), (64, 40)],
                 bands=[(44, 8.5), (45, 7.5), (47, 6.5), (50, 5.5), (53, 4.5), (58, 3.5)],
                 moon=(56.5, 29.5, 5.45), stars=[(5, 5, 4), (58, 9, 3), (62, 3, 3)],
                 x=1, side=16, gable=13, ridge=26, eave=33, foot=43, door=(22, 5, 8), window=(6, 36, 3, 4),
-                deck=44, end=45, water=51, squash=1.5, seed=5,
+                deck=44, end=49, water=51, squash=1.5, seed=5,
                 far=[(16, 15, 1), (40, 41, 1)],
                 rails=[(1, 48), (3, 48)],
-                posts=[(1, -1, 1, 1.4), (7, 8, 2, 3.4), (13, 12, 1, 1.4), (20, 20, 2, 3.4), (25, 26, 1, 1.4), (32, 31, 2, 3.4), (37, 38, 1, 1.4), (43, 45, 2, 3.6)],
-                pots=[(32, 43, False), (34, 37, False)], float=(43, 43), dory=(38, 60), rope=[(32, 48), (33, 51), (35, 53)], gull=(1, 25), fish=(13, 58)),
+                posts=[(1, -1, 1, 1.4), (7, 8, 2, 3.4), (13, 12, 1, 1.4), (20, 20, 2, 3.4), (25, 26, 1, 1.4), (32, 31, 2, 3.4), (37, 38, 1, 1.4), (46, 47, 2, 3.6)],
+                pots=[(30, 43), (39, 44)], float=(37, 44), dory=(38, 60), rope=[(32, 48), (33, 51), (35, 53)], gull=(1, 25), fish=(13, 58)),
 }
 
 
-def mirror(T, S, W, squash, seed):
-    """What stands in the water turned over in it: every material on its own ramp, darker and fading toward us."""
+def mirror(T, S, W, squash, seed, pane):
+    """What stands in the water turned over in it: every material on its own ramp, darker and fading toward us. The lit window (pane) stays whole: cut or slipped, so small a block is a letter."""
     for y in range(W, N):
         d = y - W
         up = W - 1 - int(d * squash + 0.5)
@@ -370,15 +376,17 @@ def mirror(T, S, W, squash, seed):
         u = d / (N - W)
         sl = 1 if d in (10, 11, 20) else 0
         for x in range(N):
-            q = x + sl
+            lit = pane[0] - 1 <= x <= pane[0] + pane[2] and pane[1] - 1 <= up <= pane[1] + pane[3]
+            q = x if lit else x + sl
             if not 0 <= q < N or S.step[up, q] < 0:
                 continue
-            if _hash(float((x + 5 * y) // 6), float(y), seed) < 0.30 * u - 0.02:
+            if not lit and _hash(float((x + 5 * y) // 6), float(y), seed) < 0.30 * u - 0.02:
                 continue
             name = S.names[S.name[up, q]]
             s = S.step[up, q]
-            if name in ('nl_wood', 'nl_roof'):
-                name, s = 'nl_stage_water', 0.4 + 0.35 * s
+            if name in ('nl_wood', 'nl_roof', 'nl_stage_honey'):
+                hoop = (name, s) == POT_INKS['h']              # the traps' hoops are lost in the water, where they would cross the laths
+                name, s = 'nl_stage_water', 0.4 + 0.35 * (0 if hoop else s)
             else:
                 s = s * 0.75 - 0.2 if name != 'nl_lamp' else s - 1.4
             T.dot(x, y, name, s)
@@ -422,13 +430,13 @@ WARM = {22: 0.4, 23: 0.9, 24: 1.4, 25: 1.8, 26: 1.8, 27: 1.8, 28: 1.2, 29: 0.6} 
 
 
 def ripple(T, W, x, y, r, strength, flat=0.34):
-    """One ring spreading over the still water: two open arcs, pale water laid through the reflection, fading as it widens; it stays a pixel clear of white boards, or the two would make a cross."""
+    """One ring spreading over the still water: two open arcs, pale water laid through the reflection, fading as it widens; it stays a pixel clear of white boards and the lit window, or they would make crosses."""
     i = T.index('nl_stage_water')
     for t in np.linspace(0, 2 * math.pi, int(16 * r) + 8, endpoint=False):
         a = (t / math.pi) % 2
         if 0.27 < a < 0.73 or 1.32 < a < 1.64:
             q, w = int(math.floor(x + r * math.cos(t) + 0.5)), int(math.floor(y + r * flat * math.sin(t) + 0.5))
-            if 0 <= q < N and W < w < N and all(T.names[T.name[w, c]] != 'nl_white' for c in (max(0, q - 1), q, min(N - 1, q + 1))):
+            if 0 <= q < N and W < w < N and all(T.names[T.name[w, c]] not in ('nl_white', 'nl_lamp') for c in (max(0, q - 1), q, min(N - 1, q + 1))):
                 T.step[w, q], T.name[w, q] = strength, i
 
 
@@ -447,7 +455,7 @@ def frame_at(p, art):
     shed(S, P)
     lamp(S, P, WARM.get(p, 0))
     pots(S, P)
-    mirror(T, S, P['water'], P['squash'], P['seed'])
+    mirror(T, S, P['water'], P['squash'], P['seed'], P['window'])
     x, y = P['fish']
     if 10 <= p < 20:
         ripple(T, P['water'], x, y, 3.5 + 1.8 * (p - 10), 7.0 - 0.42 * (p - 10))
@@ -455,6 +463,8 @@ def frame_at(p, art):
         T.sprite(FISH[p], x - 2, y, inks('nl_white', light=0.5))
     over(T, S)
     rails(T, P)
+    x, y = P['float']                                      # an orange float against the traps
+    T.sprite(['.b.', 'aac', 'aac'], x, y, dict(a=('nl_red', 6.6), b=('nl_white', 5), c=('nl_red', 4.6)))
     x, y = P['dory']
     off = SWING.get(p, 0)
     rope = P['rope'] + [(x + 1 + off, y - 6)]
