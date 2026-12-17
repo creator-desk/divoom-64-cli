@@ -107,7 +107,6 @@ impl Layout {
                 Self {
                     width: 1920,
                     panel: (square.panel.0 + 420, square.panel.1),
-                    text_width: 1680,
                     ..square
                 }
             }
