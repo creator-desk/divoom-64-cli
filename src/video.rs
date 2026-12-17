@@ -63,6 +63,8 @@ pub enum Aspect {
     /// 1080×1080.
     #[value(name = "1:1")]
     Square,
+    #[value(name = "16:9")]
+    Landscape,
 }
 
 /// Where everything sits in the frame, in pixels. Every edge is on an even
@@ -100,6 +102,15 @@ impl Layout {
                 site_band: (1108, 1248),
                 text_width: 2 * (888 - 540),
             },
+            Aspect::Landscape => {
+                let square = Self::new(Aspect::Square, with_text);
+                Self {
+                    width: 1920,
+                    panel: (square.panel.0 + 420, square.panel.1),
+                    text_width: 1680,
+                    ..square
+                }
+            }
             Aspect::Square if with_text => Self {
                 width: 1080,
                 height: 1080,
@@ -987,6 +998,8 @@ mod tests {
             (Aspect::Portrait, true),
             (Aspect::Square, true),
             (Aspect::Square, false),
+            (Aspect::Landscape, false),
+            (Aspect::Landscape, true),
         ] {
             let l = Layout::new(aspect, text);
             for v in [l.panel.0, l.panel.1, l.scale, l.bezel, l.width, l.height] {
@@ -1028,7 +1041,7 @@ mod tests {
         let (scale, text) = fit(SITE, l.text_width, 4, 1);
         assert_eq!(text.lines().count(), 1);
         assert!(font::measure(&text, Font::Small, scale).0 <= l.text_width);
-        for aspect in [Aspect::Portrait, Aspect::Square] {
+        for aspect in [Aspect::Portrait, Aspect::Square, Aspect::Landscape] {
             let l = Layout::new(aspect, true);
             assert!(l.fits("Fireworks over the Porch", Line::Title));
             assert!(l.fits(SITE, Line::Site));

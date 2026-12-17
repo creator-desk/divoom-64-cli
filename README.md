@@ -617,7 +617,7 @@ peaks under -1 dBFS (`--gain auto`; `--gain 0` keeps the site's level).
 `--title` puts the design's title over the panel (or `--title=TEXT`),
 `--site` the library's address under it (or `--site=TEXT`); both are off
 by default.
-`--aspect 1:1` makes a 1080×1080 square. It needs `ffmpeg` with libx264
+`--aspect 1:1` makes a 1080×1080 square. Use `--aspect 16:9` for 1920×1080 landscape. It needs `ffmpeg` with libx264
 (or VideoToolbox on a Mac); `PIXOO_FFMPEG` names one elsewhere, for
 reading video sources too. `--json`
 reports the length, loops, speed, the phrase it ends on and the

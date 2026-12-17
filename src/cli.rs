@@ -507,7 +507,7 @@ pub struct VideoArgs {
     /// The MP4 to write. Default: a temp file.
     #[arg(short, long)]
     pub output: Option<PathBuf>,
-    /// 9:16 is 1080×1920, for Reels, TikTok and Shorts; 1:1 is 1080×1080.
+    /// 9:16 is 1080×1920, for Reels, TikTok and Shorts; 1:1 is 1080×1080. Use 16:9 for 1920×1080.
     #[arg(long, value_enum, default_value = "9:16")]
     pub aspect: crate::video::Aspect,
     /// Seconds to aim for. The video is whole loops of the design ending where a phrase of its tune ends, between 0.8 and 4/3 of this: 12 to 20 seconds for 15.
