@@ -366,10 +366,52 @@ fn sh_quote(s: &str) -> String {
     format!("'{}'", s.replace('\'', r"'\''"))
 }
 
-/// The script Terminal runs: nothing when `pixoo` has given up waiting
-/// (`cancel`), else ffmpeg in the background so its process id can be kept,
-/// then its exit status written to `done` (through a rename, so `done` is
-/// never read half-written).
+// Capture the window id while the tty still belongs to this script. Terminal
+// may already have closed it by the time the shell finishes logging out.
+const CLOSE_WINDOW: &str = r#"
+close_capture() {
+    port=$(tty) || return
+    case "$port" in /dev/ttys*) ;; *) return ;; esac
+    window_id=$(/usr/bin/osascript - "$port" <<'FIND'
+on run argv
+    tell application "Terminal"
+        repeat with w in windows
+            if (count tabs of w) is 1 and tty of first tab of w is (item 1 of argv) then return id of w
+        end repeat
+    end tell
+end run
+FIND
+    ) || return
+    [ -n "$window_id" ] || return
+    (
+        trap '' HUP
+        for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            sleep 1
+            result=$(/usr/bin/osascript - "$port" "$window_id" <<'CLOSE'
+on run argv
+    if application "Terminal" is not running then return
+    tell application "Terminal"
+        set w to window id (item 2 of argv as integer)
+        if (count tabs of w) is not 1 then return
+        if tty of first tab of w is not (item 1 of argv) then return
+        -- An idle interactive shell is not busy. Wait for logout too.
+        if busy of first tab of w then return "waiting"
+        if (count of processes of first tab of w) is not 0 then return "waiting"
+        close w
+    end tell
+end run
+CLOSE
+            ) || break
+            [ "$result" = waiting ] || break
+        done
+    ) </dev/null >/dev/null 2>&1 &
+}
+trap close_capture EXIT
+"#;
+
+/// If cancelled, skip ffmpeg and run the same window cleanup as on any
+/// script exit. Otherwise keep ffmpeg's process id and atomically report
+/// its exit status through a rename to `done`.
 fn script(r: &Request, ctl: &Path) -> String {
     let q = |p: &Path| sh_quote(&p.display().to_string());
     let mut cmd = vec![q(&r.ffmpeg)];
@@ -377,6 +419,7 @@ fn script(r: &Request, ctl: &Path) -> String {
     format!(
         "#!/bin/sh\n\
          # Written by `pixoo observe`: reads the camera from Terminal, which may use it.\n\
+         {CLOSE_WINDOW}\n\
          [ -e {} ] && exit 0\n\
          {} 2> {} &\n\
          echo $! > {}\n\
@@ -739,5 +782,65 @@ mod tests {
             "echo \"exit=$?\" > '/tmp/obs dir/.capture/done.part' && mv '/tmp/obs dir/.capture/done.part' '/tmp/obs dir/.capture/done'"
         ));
         assert_eq!(sh_quote("it's"), r"'it'\''s'");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn terminal_cleanup_runs_on_exit_without_changing_capture_status() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut r = request();
+        r.ffmpeg = "/usr/bin/false".into();
+        let script = script(&r, dir.path());
+        assert!(script.contains("if (count tabs of w) is not 1 then return"));
+        assert!(script.contains("if tty of first tab of w is not (item 1 of argv) then return"));
+        assert!(script.contains("if (count of processes of first tab of w) is not 0 then return"));
+        // Keep stdout connected so output() also waits for the background
+        // job. The stand-in models logout, a replay in a shell and a lost tab.
+        let script = script
+            .replace("/usr/bin/osascript", "terminal")
+            .replace("</dev/null >/dev/null 2>&1 &", "</dev/null &");
+        let stubs = r#"
+tty() { echo /dev/ttys123; }
+sleep() { :; }
+terminal() {
+    if [ "$#" = 2 ]; then echo 42; return; fi
+    echo "$@" >> probes
+    case "$MODE" in
+        replay) echo waiting ;;
+        delayed) if [ "$attempt" -lt 3 ]; then echo waiting; else echo closed; fi ;;
+        changed) return 1 ;;
+    esac
+}
+"#;
+        for (mode, cancelled, probes) in [
+            ("delayed", false, 3),
+            ("delayed", true, 3),
+            ("replay", true, 10),
+            ("changed", true, 1),
+        ] {
+            if cancelled {
+                std::fs::write(dir.path().join("cancel"), "").unwrap();
+            }
+            let out = Command::new("sh")
+                .arg("-c")
+                .arg(format!("{stubs}\n{script}"))
+                .env("MODE", mode)
+                .current_dir(dir.path())
+                .output()
+                .unwrap();
+            assert!(out.status.success());
+            let trace = dir.path().join("probes");
+            assert_eq!(
+                std::fs::read_to_string(&trace).unwrap(),
+                "- /dev/ttys123 42\n".repeat(probes)
+            );
+            std::fs::remove_file(trace).unwrap();
+            let done = dir.path().join("done");
+            assert_eq!(done.exists(), !cancelled);
+            if !cancelled {
+                assert_eq!(std::fs::read_to_string(&done).unwrap(), "exit=1\n");
+                std::fs::remove_file(done).unwrap();
+            }
+        }
     }
 }
