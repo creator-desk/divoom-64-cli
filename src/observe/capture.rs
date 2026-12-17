@@ -366,6 +366,42 @@ fn sh_quote(s: &str) -> String {
     format!("'{}'", s.replace('\'', r"'\''"))
 }
 
+// Capture the window id while the tty still belongs to this script. Terminal
+// may already have closed it by the time the shell finishes logging out.
+const CLOSE_WINDOW: &str = r#"
+close_capture() {
+    port=$(tty) || return
+    case "$port" in /dev/ttys*) ;; *) return ;; esac
+    window_id=$(/usr/bin/osascript - "$port" <<'FIND'
+on run argv
+    tell application "Terminal"
+        repeat with w in windows
+            if (count tabs of w) is 1 and tty of first tab of w is (item 1 of argv) then return id of w
+        end repeat
+    end tell
+end run
+FIND
+    ) || return
+    [ -n "$window_id" ] || return
+    (
+        trap '' HUP
+        sleep 1
+        /usr/bin/osascript - "$port" "$window_id" <<'CLOSE'
+on run argv
+    if application "Terminal" is not running then return
+    tell application "Terminal"
+        set w to window id (item 2 of argv as integer)
+        if (count tabs of w) is not 1 then return
+        if tty of first tab of w is not (item 1 of argv) then return
+        if not (busy of first tab of w) then close w
+    end tell
+end run
+CLOSE
+    ) </dev/null >/dev/null 2>&1 &
+}
+trap close_capture EXIT
+"#;
+
 /// The script Terminal runs: nothing when `pixoo` has given up waiting
 /// (`cancel`), else ffmpeg in the background so its process id can be kept,
 /// then its exit status written to `done` (through a rename, so `done` is
@@ -377,6 +413,7 @@ fn script(r: &Request, ctl: &Path) -> String {
     format!(
         "#!/bin/sh\n\
          # Written by `pixoo observe`: reads the camera from Terminal, which may use it.\n\
+         {CLOSE_WINDOW}\n\
          [ -e {} ] && exit 0\n\
          {} 2> {} &\n\
          echo $! > {}\n\
@@ -739,5 +776,33 @@ mod tests {
             "echo \"exit=$?\" > '/tmp/obs dir/.capture/done.part' && mv '/tmp/obs dir/.capture/done.part' '/tmp/obs dir/.capture/done'"
         ));
         assert_eq!(sh_quote("it's"), r"'it'\''s'");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn terminal_cleanup_runs_on_exit_without_changing_capture_status() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut r = request();
+        r.ffmpeg = "/usr/bin/false".into();
+        let script = script(&r, dir.path());
+        assert!(script.contains("if (count tabs of w) is not 1 then return"));
+        assert!(script.contains("if tty of first tab of w is not (item 1 of argv) then return"));
+        assert!(script.contains("if not (busy of first tab of w) then close w"));
+        // Replace the window lookup. Never contact Terminal in tests.
+        let script = script.replace("port=$(tty) || return", "echo cleanup; return");
+        for cancelled in [false, true] {
+            if cancelled {
+                std::fs::write(dir.path().join("cancel"), "").unwrap();
+            }
+            let out = Command::new("sh").arg("-c").arg(&script).output().unwrap();
+            assert!(out.status.success());
+            assert_eq!(out.stdout, b"cleanup\n");
+            let done = dir.path().join("done");
+            assert_eq!(done.exists(), !cancelled);
+            if !cancelled {
+                assert_eq!(std::fs::read_to_string(&done).unwrap(), "exit=1\n");
+                std::fs::remove_file(done).unwrap();
+            }
+        }
     }
 }
