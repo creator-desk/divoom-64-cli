@@ -793,8 +793,10 @@ It needs `ffmpeg`. On macOS the camera is read through AVFoundation, and
 macOS asks once whether the app running `pixoo` may use the camera. An app
 that cannot ask, such as a terminal host without a camera usage
 description, is stopped by macOS (SIGABRT): `pixoo` then runs the capture
-in a background Terminal window and says so. After capture, the script
-asks Terminal to close that window if its original tab is alone and idle.
+in a background Terminal window and says so. When the script exits, even after
+a failed or canceled capture, it checks for logout up to ten times at
+one-second intervals. It asks Terminal to close the window only if its
+original tab is alone, idle and has no processes left.
 macOS may ask for permission to control Terminal. If you decline, the
 window can stay open. Terminal needs the camera
 permission (System Settings > Privacy & Security > Camera); the first time,
