@@ -4,7 +4,9 @@
 use std::path::PathBuf;
 use std::process::Command;
 
-use pk_cli_core::CliError;
+use std::time::Duration;
+
+use pk_cli_core::{lock_file, CliError};
 use serde::Serialize;
 
 pub const LABEL: &str = "io.github.piekstra.pixoo";
@@ -98,11 +100,34 @@ pub fn systemd_unit(exe: &str, config: Option<&str>) -> String {
 }
 
 fn run(cmd: &mut Command) -> Result<(), CliError> {
-    let out = cmd
+    run_with_retries(cmd, 0)
+}
+
+// Bootout returns before launchd releases the label. Bootstrap reports
+// EIO during that interval. Keep the last diagnostic for persistent errors.
+fn run_with_retries(cmd: &mut Command, retries: usize) -> Result<(), CliError> {
+    let mut out = cmd
         .output()
         .map_err(|e| CliError::Other(format!("running {:?}: {e}", cmd.get_program())))?;
+    for _ in 0..retries {
+        if out.status.code() != Some(5) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        out = cmd
+            .output()
+            .map_err(|e| CliError::Other(format!("running {:?}: {e}", cmd.get_program())))?;
+    }
     if out.status.success() {
         Ok(())
+    } else if retries > 0 && out.status.code() == Some(5) {
+        Err(CliError::Other(format!(
+            "launchctl bootstrap still returned exit code 5 after {retries} retries: {}",
+            String::from_utf8_lossy(&out.stderr).trim()
+        ))
+        .with_remedy(
+            "Check the launchd diagnostic above before running `pixoo daemon install` again.",
+        ))
     } else {
         Err(CliError::Other(format!(
             "{:?} failed: {}",
@@ -110,6 +135,22 @@ fn run(cmd: &mut Command) -> Result<(), CliError> {
             String::from_utf8_lossy(&out.stderr).trim()
         )))
     }
+}
+
+// The CLI and MCP share one launch agent, even with different configs.
+// Lock a stable sibling because uninstall removes the plist itself.
+fn lock_agent(dir: &std::path::Path, wait: Duration) -> Result<lock_file::Held, CliError> {
+    std::fs::create_dir_all(dir).map_err(|e| CliError::Other(e.to_string()))?;
+    let path = dir.join(format!(".{LABEL}.lock"));
+    lock_file::acquire(&path, wait, Duration::from_millis(100), || {}).map_err(|why| match why {
+        lock_file::Refused::Held => CliError::Upstream(
+            "another daemon install or uninstall holds the launch agent lock".into(),
+        )
+        .with_remedy("Wait for that command to finish and try again."),
+        lock_file::Refused::Broken { step, error } => {
+            CliError::Other(format!("{step} {}: {error}", path.display()))
+        }
+    })
 }
 
 fn uid() -> String {
@@ -129,16 +170,19 @@ pub fn install(config: Option<&str>) -> Result<ServiceResult, CliError> {
     }
     if cfg!(target_os = "macos") {
         let dir = home()?.join("Library/LaunchAgents");
-        std::fs::create_dir_all(&dir).map_err(|e| CliError::Other(e.to_string()))?;
+        let _lock = lock_agent(&dir, Duration::from_secs(10))?;
         let path = dir.join(format!("{LABEL}.plist"));
         std::fs::write(&path, plist(&exe, &log.display().to_string(), config))
             .map_err(|e| CliError::Other(e.to_string()))?;
         let domain = format!("gui/{}", uid());
         let _ = run(Command::new("launchctl").args(["bootout", &format!("{domain}/{LABEL}")]));
-        run(Command::new("launchctl")
-            .arg("bootstrap")
-            .arg(&domain)
-            .arg(&path))?;
+        run_with_retries(
+            Command::new("launchctl")
+                .arg("bootstrap")
+                .arg(&domain)
+                .arg(&path),
+            15,
+        )?;
         Ok(ServiceResult {
             schema: "pixoo-service/v1",
             action: "installed",
@@ -168,7 +212,9 @@ pub fn install(config: Option<&str>) -> Result<ServiceResult, CliError> {
 
 pub fn uninstall() -> Result<ServiceResult, CliError> {
     if cfg!(target_os = "macos") {
-        let path = home()?.join(format!("Library/LaunchAgents/{LABEL}.plist"));
+        let dir = home()?.join("Library/LaunchAgents");
+        let _lock = lock_agent(&dir, Duration::from_secs(10))?;
+        let path = dir.join(format!("{LABEL}.plist"));
         let _ = run(Command::new("launchctl").args(["bootout", &format!("gui/{}/{LABEL}", uid())]));
         let existed = path.exists();
         let _ = std::fs::remove_file(&path);
@@ -233,4 +279,50 @@ mod tests {
             systemd_unit("/usr/bin/pixoo", None).contains("ExecStart='/usr/bin/pixoo' daemon run")
         );
     }
+}
+
+#[cfg(all(test, unix))]
+#[test]
+fn bootstrap_retries_only_eio_and_stops_at_the_limit() {
+    let temp = tempfile::tempdir().unwrap();
+    let mut cmd = Command::new("sh");
+    cmd.current_dir(temp.path()).args([
+        "-c",
+        r#"echo x >> attempts
+        echo "attempt $(wc -l < attempts | tr -d ' ')" >&2
+        exit 5"#,
+    ]);
+    let error = run_with_retries(&mut cmd, 1).unwrap_err();
+    assert_eq!(
+        std::fs::read_to_string(temp.path().join("attempts")).unwrap(),
+        "x\nx\n"
+    );
+    assert!(error.to_string().contains("attempt 2"));
+    assert_eq!(error.exit_code(), 1);
+    for code in [5, 1] {
+        let dir = temp.path().join(code.to_string());
+        let mut cmd = Command::new("sh");
+        cmd.args(["-c", "if mkdir \"$1\"; then exit \"$2\"; fi", "test"])
+            .arg(&dir)
+            .arg(code.to_string());
+        let result = run_with_retries(&mut cmd, 1);
+        std::fs::remove_dir(dir).unwrap();
+        assert_eq!(result.is_ok(), code == 5);
+    }
+}
+
+#[test]
+fn agent_lock_excludes_another_writer_until_dropped() {
+    let dir = tempfile::tempdir().unwrap();
+    let take = || lock_agent(dir.path(), Duration::ZERO);
+    let held = take().unwrap();
+    assert_eq!(take().unwrap_err().exit_code(), 5);
+    drop(held);
+    drop(take().unwrap());
+    let path = dir.path().join(format!(".{LABEL}.lock"));
+    std::fs::remove_file(&path).unwrap();
+    std::fs::create_dir(&path).unwrap();
+    let err = take().unwrap_err();
+    assert_eq!(err.exit_code(), 1);
+    assert!(err.to_string().contains("opening"));
 }
