@@ -118,6 +118,14 @@ fn run_with_retries(cmd: &mut Command, retries: usize) -> Result<(), CliError> {
     }
     if out.status.success() {
         Ok(())
+    } else if retries > 0 && out.status.code() == Some(5) {
+        Err(CliError::Other(format!(
+            "launchctl bootstrap still returned exit code 5 after {retries} retries: {}",
+            String::from_utf8_lossy(&out.stderr).trim()
+        ))
+        .with_remedy(
+            "Check the launchd diagnostic above before running `pixoo daemon install` again.",
+        ))
     } else {
         Err(CliError::Other(format!(
             "{:?} failed: {}",
@@ -125,6 +133,21 @@ fn run_with_retries(cmd: &mut Command, retries: usize) -> Result<(), CliError> {
             String::from_utf8_lossy(&out.stderr).trim()
         )))
     }
+}
+
+// The CLI and MCP share one launch agent, even with different configs.
+// Lock a stable sibling because uninstall removes the plist itself.
+fn lock_agent(dir: &std::path::Path) -> Result<std::fs::File, CliError> {
+    std::fs::create_dir_all(dir).map_err(|e| CliError::Other(e.to_string()))?;
+    let lock = std::fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(dir.join(format!(".{LABEL}.lock")))
+        .map_err(|e| CliError::Other(format!("opening launch agent lock: {e}")))?;
+    lock.lock()
+        .map_err(|e| CliError::Other(format!("locking launch agent: {e}")))?;
+    Ok(lock)
 }
 
 fn uid() -> String {
@@ -144,7 +167,7 @@ pub fn install(config: Option<&str>) -> Result<ServiceResult, CliError> {
     }
     if cfg!(target_os = "macos") {
         let dir = home()?.join("Library/LaunchAgents");
-        std::fs::create_dir_all(&dir).map_err(|e| CliError::Other(e.to_string()))?;
+        let _lock = lock_agent(&dir)?;
         let path = dir.join(format!("{LABEL}.plist"));
         std::fs::write(&path, plist(&exe, &log.display().to_string(), config))
             .map_err(|e| CliError::Other(e.to_string()))?;
@@ -186,7 +209,9 @@ pub fn install(config: Option<&str>) -> Result<ServiceResult, CliError> {
 
 pub fn uninstall() -> Result<ServiceResult, CliError> {
     if cfg!(target_os = "macos") {
-        let path = home()?.join(format!("Library/LaunchAgents/{LABEL}.plist"));
+        let dir = home()?.join("Library/LaunchAgents");
+        let _lock = lock_agent(&dir)?;
+        let path = dir.join(format!("{LABEL}.plist"));
         let _ = run(Command::new("launchctl").args(["bootout", &format!("gui/{}/{LABEL}", uid())]));
         let existed = path.exists();
         let _ = std::fs::remove_file(&path);
@@ -256,14 +281,23 @@ mod tests {
 #[cfg(all(test, unix))]
 #[test]
 fn bootstrap_retries_only_eio_and_stops_at_the_limit() {
+    let temp = tempfile::tempdir().unwrap();
     let mut cmd = Command::new("sh");
-    cmd.args(["-c", "echo persistent >&2; exit 5"]);
-    assert!(run_with_retries(&mut cmd, 1)
-        .unwrap_err()
-        .to_string()
-        .contains("persistent"));
+    cmd.current_dir(temp.path()).args([
+        "-c",
+        r#"echo x >> attempts
+        echo "attempt $(wc -l < attempts | tr -d ' ')" >&2
+        exit 5"#,
+    ]);
+    let error = run_with_retries(&mut cmd, 1).unwrap_err();
+    assert_eq!(
+        std::fs::read_to_string(temp.path().join("attempts")).unwrap(),
+        "x\nx\n"
+    );
+    assert!(error.to_string().contains("attempt 2"));
+    assert_eq!(error.exit_code(), 1);
     for code in [5, 1] {
-        let dir = std::env::temp_dir().join(format!("pixoo-launch-{}-{code}", std::process::id()));
+        let dir = temp.path().join(code.to_string());
         let mut cmd = Command::new("sh");
         cmd.args(["-c", "if mkdir \"$1\"; then exit \"$2\"; fi", "test"])
             .arg(&dir)
@@ -272,4 +306,21 @@ fn bootstrap_retries_only_eio_and_stops_at_the_limit() {
         std::fs::remove_dir(dir).unwrap();
         assert_eq!(result.is_ok(), code == 5);
     }
+}
+
+#[test]
+fn agent_lock_excludes_another_writer_until_dropped() {
+    let dir = tempfile::tempdir().unwrap();
+    let held = lock_agent(dir.path()).unwrap();
+    let other = std::fs::File::options()
+        .write(true)
+        .open(dir.path().join(format!(".{LABEL}.lock")))
+        .unwrap();
+    assert!(matches!(
+        other.try_lock(),
+        Err(std::fs::TryLockError::WouldBlock)
+    ));
+    drop(held);
+    // A concurrent fork may hold the descriptor until exec. Wait as install does.
+    other.lock().unwrap();
 }
