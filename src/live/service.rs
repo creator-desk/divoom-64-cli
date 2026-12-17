@@ -98,9 +98,24 @@ pub fn systemd_unit(exe: &str, config: Option<&str>) -> String {
 }
 
 fn run(cmd: &mut Command) -> Result<(), CliError> {
-    let out = cmd
+    run_with_retries(cmd, 0)
+}
+
+// Bootout returns before launchd releases the label. Bootstrap reports
+// EIO during that interval. Keep the last diagnostic for persistent errors.
+fn run_with_retries(cmd: &mut Command, retries: usize) -> Result<(), CliError> {
+    let mut out = cmd
         .output()
         .map_err(|e| CliError::Other(format!("running {:?}: {e}", cmd.get_program())))?;
+    for _ in 0..retries {
+        if out.status.code() != Some(5) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        out = cmd
+            .output()
+            .map_err(|e| CliError::Other(format!("running {:?}: {e}", cmd.get_program())))?;
+    }
     if out.status.success() {
         Ok(())
     } else {
@@ -135,10 +150,13 @@ pub fn install(config: Option<&str>) -> Result<ServiceResult, CliError> {
             .map_err(|e| CliError::Other(e.to_string()))?;
         let domain = format!("gui/{}", uid());
         let _ = run(Command::new("launchctl").args(["bootout", &format!("{domain}/{LABEL}")]));
-        run(Command::new("launchctl")
-            .arg("bootstrap")
-            .arg(&domain)
-            .arg(&path))?;
+        run_with_retries(
+            Command::new("launchctl")
+                .arg("bootstrap")
+                .arg(&domain)
+                .arg(&path),
+            15,
+        )?;
         Ok(ServiceResult {
             schema: "pixoo-service/v1",
             action: "installed",
@@ -232,5 +250,26 @@ mod tests {
         assert!(
             systemd_unit("/usr/bin/pixoo", None).contains("ExecStart='/usr/bin/pixoo' daemon run")
         );
+    }
+}
+
+#[cfg(all(test, unix))]
+#[test]
+fn bootstrap_retries_only_eio_and_stops_at_the_limit() {
+    let mut cmd = Command::new("sh");
+    cmd.args(["-c", "echo persistent >&2; exit 5"]);
+    assert!(run_with_retries(&mut cmd, 1)
+        .unwrap_err()
+        .to_string()
+        .contains("persistent"));
+    for code in [5, 1] {
+        let dir = std::env::temp_dir().join(format!("pixoo-launch-{}-{code}", std::process::id()));
+        let mut cmd = Command::new("sh");
+        cmd.args(["-c", "if mkdir \"$1\"; then exit \"$2\"; fi", "test"])
+            .arg(&dir)
+            .arg(code.to_string());
+        let result = run_with_retries(&mut cmd, 1);
+        std::fs::remove_dir(dir).unwrap();
+        assert_eq!(result.is_ok(), code == 5);
     }
 }
