@@ -4,7 +4,9 @@
 use std::path::PathBuf;
 use std::process::Command;
 
-use pk_cli_core::CliError;
+use std::time::Duration;
+
+use pk_cli_core::{lock_file, CliError};
 use serde::Serialize;
 
 pub const LABEL: &str = "io.github.piekstra.pixoo";
@@ -137,17 +139,18 @@ fn run_with_retries(cmd: &mut Command, retries: usize) -> Result<(), CliError> {
 
 // The CLI and MCP share one launch agent, even with different configs.
 // Lock a stable sibling because uninstall removes the plist itself.
-fn lock_agent(dir: &std::path::Path) -> Result<std::fs::File, CliError> {
+fn lock_agent(dir: &std::path::Path, wait: Duration) -> Result<lock_file::Held, CliError> {
     std::fs::create_dir_all(dir).map_err(|e| CliError::Other(e.to_string()))?;
-    let lock = std::fs::OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(false)
-        .open(dir.join(format!(".{LABEL}.lock")))
-        .map_err(|e| CliError::Other(format!("opening launch agent lock: {e}")))?;
-    lock.lock()
-        .map_err(|e| CliError::Other(format!("locking launch agent: {e}")))?;
-    Ok(lock)
+    let path = dir.join(format!(".{LABEL}.lock"));
+    lock_file::acquire(&path, wait, Duration::from_millis(100), || {}).map_err(|why| match why {
+        lock_file::Refused::Held => CliError::Upstream(
+            "another daemon install or uninstall holds the launch agent lock".into(),
+        )
+        .with_remedy("Wait for that command to finish and try again."),
+        lock_file::Refused::Broken { step, error } => {
+            CliError::Other(format!("{step} {}: {error}", path.display()))
+        }
+    })
 }
 
 fn uid() -> String {
@@ -167,7 +170,7 @@ pub fn install(config: Option<&str>) -> Result<ServiceResult, CliError> {
     }
     if cfg!(target_os = "macos") {
         let dir = home()?.join("Library/LaunchAgents");
-        let _lock = lock_agent(&dir)?;
+        let _lock = lock_agent(&dir, Duration::from_secs(10))?;
         let path = dir.join(format!("{LABEL}.plist"));
         std::fs::write(&path, plist(&exe, &log.display().to_string(), config))
             .map_err(|e| CliError::Other(e.to_string()))?;
@@ -210,7 +213,7 @@ pub fn install(config: Option<&str>) -> Result<ServiceResult, CliError> {
 pub fn uninstall() -> Result<ServiceResult, CliError> {
     if cfg!(target_os = "macos") {
         let dir = home()?.join("Library/LaunchAgents");
-        let _lock = lock_agent(&dir)?;
+        let _lock = lock_agent(&dir, Duration::from_secs(10))?;
         let path = dir.join(format!("{LABEL}.plist"));
         let _ = run(Command::new("launchctl").args(["bootout", &format!("gui/{}/{LABEL}", uid())]));
         let existed = path.exists();
@@ -311,16 +314,15 @@ fn bootstrap_retries_only_eio_and_stops_at_the_limit() {
 #[test]
 fn agent_lock_excludes_another_writer_until_dropped() {
     let dir = tempfile::tempdir().unwrap();
-    let held = lock_agent(dir.path()).unwrap();
-    let other = std::fs::File::options()
-        .write(true)
-        .open(dir.path().join(format!(".{LABEL}.lock")))
-        .unwrap();
-    assert!(matches!(
-        other.try_lock(),
-        Err(std::fs::TryLockError::WouldBlock)
-    ));
+    let take = || lock_agent(dir.path(), Duration::ZERO);
+    let held = take().unwrap();
+    assert_eq!(take().unwrap_err().exit_code(), 5);
     drop(held);
-    // A concurrent fork may hold the descriptor until exec. Wait as install does.
-    other.lock().unwrap();
+    drop(take().unwrap());
+    let path = dir.path().join(format!(".{LABEL}.lock"));
+    std::fs::remove_file(&path).unwrap();
+    std::fs::create_dir(&path).unwrap();
+    let err = take().unwrap_err();
+    assert_eq!(err.exit_code(), 1);
+    assert!(err.to_string().contains("opening"));
 }
