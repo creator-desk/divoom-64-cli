@@ -37,7 +37,8 @@
   "soundtrack-michigan": {"title": "Inland Sea", "bridge": "nocturne"},
   "soundtrack-montana": {"title": "Big Sky", "bridge": "golden"},
   "soundtrack-alberta": {"title": "Icefield Light", "bridge": "tide", "bpm": 100},
-  "soundtrack-nunavut": {"title": "Floe Edge", "bridge": "hearthside"}
+  "soundtrack-nunavut": {"title": "Floe Edge", "bridge": "hearthside"},
+  "soundtrack-minnesota": {"title": "North Shore", "bridge": "seasons"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
