@@ -800,6 +800,28 @@
     "athabasca-glacier-toe-art",
     "jasper-elk-river-art"
    ]
+  },
+  {
+   "id": "nunavut",
+   "title": "Nunavut",
+   "description": "Nunavut in August: narwhals, tundra flowers, bright northern towns and ice that never quite leaves, in animated pixel art.",
+   "soundtrack": "soundtrack-nunavut",
+   "designs": [
+    "iqaluit-hillside-art",
+    "bylot-seabird-cliffs-art",
+    "cotton-grass-tundra-art",
+    "soper-river-falls-art",
+    "sealift-day-art",
+    "auyuittuq-asgard-art",
+    "floe-edge-walrus-art",
+    "cambridge-bay-first-aurora-art",
+    "narwhal-sound-art",
+    "ice-cap-flight-art",
+    "arctic-football-art",
+    "polar-bear-shore-walk-art",
+    "tundra-turning-red-art",
+    "arctic-char-drying-art"
+   ]
   }
  ]
 }
