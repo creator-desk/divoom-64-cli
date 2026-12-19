@@ -13,7 +13,8 @@
   Columbia Wind), Oklahoma (14, Tallgrass), New York (14, Harbour
   Lights), Newfoundland and Labrador (14, Iceberg Alley), Nova Scotia
   (14, Bluenose Reel), South Dakota (14, Badlands Bloom), Wyoming (14,
-  High Meadows) and Manitoba (14, Prairie Sky), each named after its place.
+  High Meadows), Manitoba (14, Prairie Sky) and Maine (14, Granite Cove),
+  each named after its place.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
