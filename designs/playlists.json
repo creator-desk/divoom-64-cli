@@ -844,6 +844,28 @@
     "lake-cabin-screen-porch-art",
     "voyageurs-houseboat-aurora-art"
    ]
+  },
+  {
+   "id": "northwest-territories",
+   "title": "Northwest Territories",
+   "description": "Canada's Northwest Territories as August ends: aurora over warm lakes, great rivers and tundra on fire with colour, in animated pixel art.",
+   "soundtrack": "soundtrack-northwest-territories",
+   "designs": [
+    "tuktoyaktuk-pingos-art",
+    "caribou-autumn-crossing-art",
+    "great-slave-sail-art",
+    "great-bear-trout-art",
+    "virginia-falls-nahanni-art",
+    "alexandra-falls-art",
+    "bush-cabin-woodsmoke-art",
+    "nahanni-first-canyon-art",
+    "smoking-hills-art",
+    "mackenzie-delta-flight-art",
+    "cirque-climbers-tent-art",
+    "aurora-watch-fire-art",
+    "yellowknife-houseboats-aurora-art",
+    "inuvik-long-dusk-art"
+   ]
   }
  ]
 }
