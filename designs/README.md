@@ -1,6 +1,6 @@
 # Designs
 
-712 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+726 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -80,6 +80,7 @@ draws them and says how to change one or make your own.
 - [Maine](#maine)
 - [Prince Edward Island](#prince-edward-island)
 - [Michigan](#michigan)
+- [Montana](#montana)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -898,6 +899,20 @@ Michigan in July: dunes and lake piers, cherry orchards, Mackinac's carriages, P
 <tr><td align="center" valign="top"><img src="gallery/straits-bridge-dusk.gif" width="120" alt="The Big Bridge, clock face"> <img src="gallery/straits-bridge-dusk-art.gif" width="120" alt="The Big Bridge, art version"><br><b>The Big Bridge</b><br><code>@straits-bridge-dusk</code><br><code>@straits-bridge-dusk-art</code></td><td align="center" valign="top"><img src="gallery/crane-marsh-sunrise.gif" width="120" alt="Sandhill Marsh, clock face"> <img src="gallery/crane-marsh-sunrise-art.gif" width="120" alt="Sandhill Marsh, art version"><br><b>Sandhill Marsh</b><br><code>@crane-marsh-sunrise</code><br><code>@crane-marsh-sunrise-art</code></td></tr>
 </table>
 
+<a id="montana"></a>
+
+## Montana
+
+Montana in August: Glacier's road, goats and lakes, the badlands, Butte's headframes, a fire lookout and big-sky hay.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/lookout-tower-stars.gif" width="120" alt="Lookout Tower, clock face"> <img src="gallery/lookout-tower-stars-art.gif" width="120" alt="Lookout Tower, art version"><br><b>Lookout Tower</b><br><code>@lookout-tower-stars</code><br><code>@lookout-tower-stars-art</code></td><td align="center" valign="top"><img src="gallery/butte-headframes.gif" width="120" alt="Butte at Dusk, clock face"> <img src="gallery/butte-headframes-art.gif" width="120" alt="Butte at Dusk, art version"><br><b>Butte at Dusk</b><br><code>@butte-headframes</code><br><code>@butte-headframes-art</code></td><td align="center" valign="top"><img src="gallery/going-to-the-sun.gif" width="120" alt="Going-to-the-Sun Road, clock face"> <img src="gallery/going-to-the-sun-art.gif" width="120" alt="Going-to-the-Sun Road, art version"><br><b>Going-to-the-Sun Road</b><br><code>@going-to-the-sun</code><br><code>@going-to-the-sun-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/makoshika-hoodoos.gif" width="120" alt="Makoshika, clock face"> <img src="gallery/makoshika-hoodoos-art.gif" width="120" alt="Makoshika, art version"><br><b>Makoshika</b><br><code>@makoshika-hoodoos</code><br><code>@makoshika-hoodoos-art</code></td><td align="center" valign="top"><img src="gallery/lake-mcdonald-stones.gif" width="120" alt="Lake McDonald, clock face"> <img src="gallery/lake-mcdonald-stones-art.gif" width="120" alt="Lake McDonald, art version"><br><b>Lake McDonald</b><br><code>@lake-mcdonald-stones</code><br><code>@lake-mcdonald-stones-art</code></td><td align="center" valign="top"><img src="gallery/flathead-cherry-stand.gif" width="120" alt="Flathead Cherries, clock face"> <img src="gallery/flathead-cherry-stand-art.gif" width="120" alt="Flathead Cherries, art version"><br><b>Flathead Cherries</b><br><code>@flathead-cherry-stand</code><br><code>@flathead-cherry-stand-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/logan-pass-goats.gif" width="120" alt="Logan Pass, clock face"> <img src="gallery/logan-pass-goats-art.gif" width="120" alt="Logan Pass, art version"><br><b>Logan Pass</b><br><code>@logan-pass-goats</code><br><code>@logan-pass-goats-art</code></td><td align="center" valign="top"><img src="gallery/county-dance-grange.gif" width="120" alt="Grange Hall Dance, clock face"> <img src="gallery/county-dance-grange-art.gif" width="120" alt="Grange Hall Dance, art version"><br><b>Grange Hall Dance</b><br><code>@county-dance-grange</code><br><code>@county-dance-grange-art</code></td><td align="center" valign="top"><img src="gallery/grinnell-glacier-lake.gif" width="120" alt="Grinnell Glacier, clock face"> <img src="gallery/grinnell-glacier-lake-art.gif" width="120" alt="Grinnell Glacier, art version"><br><b>Grinnell Glacier</b><br><code>@grinnell-glacier-lake</code><br><code>@grinnell-glacier-lake-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/missouri-breaks-canoe.gif" width="120" alt="White Cliffs, clock face"> <img src="gallery/missouri-breaks-canoe-art.gif" width="120" alt="White Cliffs, art version"><br><b>White Cliffs</b><br><code>@missouri-breaks-canoe</code><br><code>@missouri-breaks-canoe-art</code></td><td align="center" valign="top"><img src="gallery/big-sky-hay.gif" width="120" alt="Second Cutting, clock face"> <img src="gallery/big-sky-hay-art.gif" width="120" alt="Second Cutting, art version"><br><b>Second Cutting</b><br><code>@big-sky-hay</code><br><code>@big-sky-hay-art</code></td><td align="center" valign="top"><img src="gallery/bison-range-mission.gif" width="120" alt="Mission Mountains, clock face"> <img src="gallery/bison-range-mission-art.gif" width="120" alt="Mission Mountains, art version"><br><b>Mission Mountains</b><br><code>@bison-range-mission</code><br><code>@bison-range-mission-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/virginia-city-boardwalk.gif" width="120" alt="Ghost Town Afternoon, clock face"> <img src="gallery/virginia-city-boardwalk-art.gif" width="120" alt="Ghost Town Afternoon, art version"><br><b>Ghost Town Afternoon</b><br><code>@virginia-city-boardwalk</code><br><code>@virginia-city-boardwalk-art</code></td><td align="center" valign="top"><img src="gallery/blackfoot-fly-fishing.gif" width="120" alt="Trout River, clock face"> <img src="gallery/blackfoot-fly-fishing-art.gif" width="120" alt="Trout River, art version"><br><b>Trout River</b><br><code>@blackfoot-fly-fishing</code><br><code>@blackfoot-fly-fishing-art</code></td></tr>
+</table>
+
 <a id="playlists"></a>
 
 ## Playlists
@@ -1096,3 +1111,9 @@ Wyoming at midsummer: the Tetons, Yellowstone's colours, wild horses and high me
 Manitoba in July: belugas at Churchill, canola to the horizon, a prairie storm and long evenings on the water, in animated pixel art.
 
 <img src="gallery/prairie-thunderstorm-art.gif" width="48" alt="Prairie Thunderstorm" title="Prairie Thunderstorm"> <img src="gallery/winnipeg-forks-dusk-art.gif" width="48" alt="Winnipeg at the Forks" title="Winnipeg at the Forks"> <img src="gallery/churchill-belugas-art.gif" width="48" alt="Churchill Belugas" title="Churchill Belugas"> <img src="gallery/pisew-falls-art.gif" width="48" alt="Pisew Falls" title="Pisew Falls"> <img src="gallery/hecla-lighthouse-art.gif" width="48" alt="Hecla Island" title="Hecla Island"> <img src="gallery/hudson-bay-shore-art.gif" width="48" alt="Hudson Bay Shore" title="Hudson Bay Shore"> <img src="gallery/delta-marsh-grebes-art.gif" width="48" alt="Prairie Marsh" title="Prairie Marsh"> <img src="gallery/lake-winnipeg-beach-art.gif" width="48" alt="Lake Winnipeg" title="Lake Winnipeg"> <img src="gallery/old-pinawa-dam-art.gif" width="48" alt="Old Pinawa Dam" title="Old Pinawa Dam"> <img src="gallery/clover-honey-art.gif" width="48" alt="Clover Honey" title="Clover Honey"> <img src="gallery/perogy-supper-art.gif" width="48" alt="Perogy Supper" title="Perogy Supper"> <img src="gallery/riding-mountain-bison-art.gif" width="48" alt="Riding Mountain" title="Riding Mountain"> <img src="gallery/canola-horizon-art.gif" width="48" alt="Canola Horizon" title="Canola Horizon"> <img src="gallery/whiteshell-canoe-art.gif" width="48" alt="Whiteshell" title="Whiteshell">
+
+### Maine
+
+Maine in July: lobster boats, a granite cove, loons and long blue evenings, in animated pixel art.
+
+<img src="gallery/maine-loon-night-art.gif" width="48" alt="Loon Night" title="Loon Night"> <img src="gallery/katahdin-evening-art.gif" width="48" alt="Katahdin" title="Katahdin"> <img src="gallery/lobster-shack-dusk-art.gif" width="48" alt="Lobster Shack" title="Lobster Shack"> <img src="gallery/lake-dock-jump-art.gif" width="48" alt="Off the Dock" title="Off the Dock"> <img src="gallery/moosehead-moose-canoe-art.gif" width="48" alt="Moosehead Lake" title="Moosehead Lake"> <img src="gallery/lobster-boat-dawn-art.gif" width="48" alt="Hauling Traps" title="Hauling Traps"> <img src="gallery/windjammer-penobscot-art.gif" width="48" alt="Windjammer" title="Windjammer"> <img src="gallery/acadia-cadillac-sunrise-art.gif" width="48" alt="Cadillac Mountain" title="Cadillac Mountain"> <img src="gallery/tidal-cove-kayaks-art.gif" width="48" alt="Tidal Cove" title="Tidal Cove"> <img src="gallery/jordan-pond-carriage-road-art.gif" width="48" alt="Carriage Road" title="Carriage Road"> <img src="gallery/blueberry-barrens-art.gif" width="48" alt="Blueberry Barrens" title="Blueberry Barrens"> <img src="gallery/stonington-harbour-art.gif" width="48" alt="Stonington" title="Stonington"> <img src="gallery/portland-head-surf-art.gif" width="48" alt="Portland Head" title="Portland Head"> <img src="gallery/monhegan-cliffs-art.gif" width="48" alt="Monhegan Island" title="Monhegan Island">

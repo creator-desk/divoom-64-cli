@@ -310,6 +310,11 @@
    "id": "michigan",
    "title": "Michigan",
    "about": "Michigan in July: dunes and lake piers, cherry orchards, Mackinac's carriages, Pictured Rocks and Detroit at night."
+  },
+  {
+   "id": "montana",
+   "title": "Montana",
+   "about": "Montana in August: Glacier's road, goats and lakes, the badlands, Butte's headframes, a fire lookout and big-sky hay."
   }
  ],
  "designs": [
@@ -16683,6 +16688,328 @@
     "title": "Sandhill Marsh",
     "description": "Two sandhill cranes and their rusty chick wade through a Michigan marsh at sunrise, past water lilies, threads of fog and painted turtles on a log.",
     "gif": "gallery/crane-marsh-sunrise-art.gif"
+   }
+  },
+  {
+   "template": "lookout-tower-stars",
+   "title": "Lookout Tower",
+   "description": "A lit fire lookout cabin stands on stilts on a Montana summit under the Milky Way, someone with a mug at the rail, ridge after ridge of mist below.",
+   "tags": [
+    "montana",
+    "stars",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/lookout-tower-stars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2D4",
+   "date": "#FFD0A0",
+   "art": {
+    "template": "lookout-tower-stars-art",
+    "title": "Lookout Tower",
+    "description": "A lit fire lookout cabin stands on stilts on a Montana summit under the Milky Way, someone with a mug at the rail, ridge after ridge of mist below.",
+    "gif": "gallery/lookout-tower-stars-art.gif"
+   }
+  },
+  {
+   "template": "butte-headframes",
+   "title": "Butte at Dusk",
+   "description": "Old steel mine headframes outlined in red lights stand over the brick town of Butte, Montana, at dusk, a gibbous moon in the sky and a tiny train crossing the valley far below.",
+   "tags": [
+    "montana",
+    "butte",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "creative",
+   "face_gif": "gallery/butte-headframes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2D4",
+   "date": "#FFD0A0",
+   "art": {
+    "template": "butte-headframes-art",
+    "title": "Butte at Dusk",
+    "description": "Old steel mine headframes outlined in red lights stand over the brick town of Butte, Montana, at dusk, a gibbous moon in the sky and a tiny train crossing the valley far below.",
+    "gif": "gallery/butte-headframes-art.gif"
+   }
+  },
+  {
+   "template": "going-to-the-sun",
+   "title": "Going-to-the-Sun Road",
+   "description": "An open red bus full of sun hats rounds a cliff road high in Glacier, past a thin waterfall, with sharp peaks and a deep green valley far below.",
+   "tags": [
+    "montana",
+    "glacier",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/going-to-the-sun.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "going-to-the-sun-art",
+    "title": "Going-to-the-Sun Road",
+    "description": "An open red bus full of sun hats rounds a cliff road high in Glacier, past a thin waterfall, with sharp peaks and a deep green valley far below.",
+    "gif": "gallery/going-to-the-sun-art.gif"
+   }
+  },
+  {
+   "template": "makoshika-hoodoos",
+   "title": "Makoshika",
+   "description": "A digger brushes the clay from a triceratops skull at sunset in Montana's striped badlands, below capped hoodoos, as a nighthawk swoops past.",
+   "tags": [
+    "montana",
+    "dinosaur",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/makoshika-hoodoos.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "makoshika-hoodoos-art",
+    "title": "Makoshika",
+    "description": "A digger brushes the clay from a triceratops skull at sunset in Montana's striped badlands, below capped hoodoos, as a nighthawk swoops past.",
+    "gif": "gallery/makoshika-hoodoos-art.gif"
+   }
+  },
+  {
+   "template": "lake-mcdonald-stones",
+   "title": "Lake McDonald",
+   "description": "A white wooden rowing boat floats over red, green and blue stones in the perfectly clear water of Lake McDonald in Glacier, Montana, as the mountains glow at sunset and a trout slips by below.",
+   "tags": [
+    "montana",
+    "glacier",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/lake-mcdonald-stones.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "lake-mcdonald-stones-art",
+    "title": "Lake McDonald",
+    "description": "A white wooden rowing boat floats over red, green and blue stones in the perfectly clear water of Lake McDonald in Glacier, Montana, as the mountains glow at sunset and a trout slips by below.",
+    "gif": "gallery/lake-mcdonald-stones-art.gif"
+   }
+  },
+  {
+   "template": "flathead-cherry-stand",
+   "title": "Flathead Cherries",
+   "description": "A roadside stand with nobody in it: boxes of dark cherries, a glass jar for the money and one curious wasp, high above the sailboats on Flathead Lake.",
+   "tags": [
+    "montana",
+    "cherries",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/flathead-cherry-stand.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "flathead-cherry-stand-art",
+    "title": "Flathead Cherries",
+    "description": "A roadside stand with nobody in it: boxes of dark cherries, a glass jar for the money and one curious wasp, high above the sailboats on Flathead Lake.",
+    "gif": "gallery/flathead-cherry-stand-art.gif"
+   }
+  },
+  {
+   "template": "logan-pass-goats",
+   "title": "Logan Pass",
+   "description": "Two mountain goats and a kid cross the boardwalk at Logan Pass in Glacier, among alpine flowers, while three hikers stand back and let them by.",
+   "tags": [
+    "montana",
+    "mountaingoat",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/logan-pass-goats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "logan-pass-goats-art",
+    "title": "Logan Pass",
+    "description": "Two mountain goats and a kid cross the boardwalk at Logan Pass in Glacier, among alpine flowers, while three hikers stand back and let them by.",
+    "gif": "gallery/logan-pass-goats-art.gif"
+   }
+  },
+  {
+   "template": "county-dance-grange",
+   "title": "Grange Hall Dance",
+   "description": "A little white hall glows on the dark Montana prairie: couples turn past the open doors, a fiddle, a guitar and a bass play on the stage, and pickups wait in the grass under the northern stars.",
+   "tags": [
+    "montana",
+    "countrydance",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "creative",
+   "face_gif": "gallery/county-dance-grange.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2D4",
+   "date": "#FFD0A0",
+   "art": {
+    "template": "county-dance-grange-art",
+    "title": "Grange Hall Dance",
+    "description": "A little white hall glows on the dark Montana prairie: couples turn past the open doors, a fiddle, a guitar and a bass play on the stage, and pickups wait in the grass under the northern stars.",
+    "gif": "gallery/county-dance-grange-art.gif"
+   }
+  },
+  {
+   "template": "grinnell-glacier-lake",
+   "title": "Grinnell Glacier",
+   "description": "Ice floats on the milky teal lake below Grinnell Glacier in Montana, three hikers look out from the moraine and a hoary marmot sits up on a boulder and whistles.",
+   "tags": [
+    "montana",
+    "glacier",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/grinnell-glacier-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "grinnell-glacier-lake-art",
+    "title": "Grinnell Glacier",
+    "description": "Ice floats on the milky teal lake below Grinnell Glacier in Montana, three hikers look out from the moraine and a hoary marmot sits up on a boulder and whistles.",
+    "gif": "gallery/grinnell-glacier-lake-art.gif"
+   }
+  },
+  {
+   "template": "missouri-breaks-canoe",
+   "title": "White Cliffs",
+   "description": "Two canoes drift past the white sandstone cliffs of the Upper Missouri in Montana, a tent under the cottonwoods on the bank and bighorn sheep watching from the rim.",
+   "tags": [
+    "montana",
+    "canoe",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/missouri-breaks-canoe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "missouri-breaks-canoe-art",
+    "title": "White Cliffs",
+    "description": "Two canoes drift past the white sandstone cliffs of the Upper Missouri in Montana, a tent under the cottonwoods on the bank and bighorn sheep watching from the rim.",
+    "gif": "gallery/missouri-breaks-canoe-art.gif"
+   }
+  },
+  {
+   "template": "big-sky-hay",
+   "title": "Second Cutting",
+   "description": "Big loaf-shaped haystacks throw long shadows over a mown Montana valley below blue mountains, as an old red tractor rakes past and sprinklers turn.",
+   "tags": [
+    "montana",
+    "hay",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/big-sky-hay.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "big-sky-hay-art",
+    "title": "Second Cutting",
+    "description": "Big loaf-shaped haystacks throw long shadows over a mown Montana valley below blue mountains, as an old red tractor rakes past and sprinklers turn.",
+    "gif": "gallery/big-sky-hay-art.gif"
+   }
+  },
+  {
+   "template": "bison-range-mission",
+   "title": "Mission Mountains",
+   "description": "Bison graze gold grass below the sharp, snow-streaked Mission Mountains in Montana, a small lake holding their reflection, while a western meadowlark sings on the fence.",
+   "tags": [
+    "montana",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/bison-range-mission.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "bison-range-mission-art",
+    "title": "Mission Mountains",
+    "description": "Bison graze gold grass below the sharp, snow-streaked Mission Mountains in Montana, a small lake holding their reflection, while a western meadowlark sings on the fence.",
+    "gif": "gallery/bison-range-mission-art.gif"
+   }
+  },
+  {
+   "template": "virginia-city-boardwalk",
+   "title": "Ghost Town Afternoon",
+   "description": "A tumbleweed rolls past the empty boardwalk and weathered wooden shops of a Montana ghost town while a cat watches from a lit window and thunderheads stand over the hills.",
+   "tags": [
+    "montana",
+    "ghosttown",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "creative",
+   "face_gif": "gallery/virginia-city-boardwalk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2D4",
+   "date": "#FFD0A0",
+   "art": {
+    "template": "virginia-city-boardwalk-art",
+    "title": "Ghost Town Afternoon",
+    "description": "A tumbleweed rolls past the empty boardwalk and weathered wooden shops of a Montana ghost town while a cat watches from a lit window and thunderheads stand over the hills.",
+    "gif": "gallery/virginia-city-boardwalk-art.gif"
+   }
+  },
+  {
+   "template": "blackfoot-fly-fishing",
+   "title": "Trout River",
+   "description": "Evening on a clear Montana river: a fly line loops gold over the green water, mayflies drift, and a trout rises beside the fly.",
+   "tags": [
+    "montana",
+    "flyfishing",
+    "pixelart"
+   ],
+   "collection": "montana",
+   "category": "nature",
+   "face_gif": "gallery/blackfoot-fly-fishing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08244A",
+   "date": "#561804",
+   "art": {
+    "template": "blackfoot-fly-fishing-art",
+    "title": "Trout River",
+    "description": "Evening on a clear Montana river: a fly line loops gold over the green water, mayflies drift, and a trout rises beside the fly.",
+    "gif": "gallery/blackfoot-fly-fishing-art.gif"
    }
   }
  ]

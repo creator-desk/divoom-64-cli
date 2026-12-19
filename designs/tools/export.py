@@ -140,6 +140,8 @@ COLLECTIONS = [
      "Prince Edward Island in July: red cliffs and red clay roads, Charlottetown, potato fields, mussels and a glowing bay."),
     ("michigan", "Michigan",
      "Michigan in July: dunes and lake piers, cherry orchards, Mackinac's carriages, Pictured Rocks and Detroit at night."),
+    ("montana", "Montana",
+     "Montana in August: Glacier's road, goats and lakes, the badlands, Butte's headframes, a fire lookout and big-sky hay."),
 ]
 
 MEMBERS = {
@@ -318,6 +320,10 @@ MEMBERS = {
                  "pictured-rocks-kayaks", "cruise-night", "detroit-riverfront-night", "torch-lake-sandbar",
                  "petoskey-stone-hunt", "keweenaw-copper-light", "isle-royale-moose", "tahquamenon-falls",
                  "straits-bridge-dusk", "crane-marsh-sunrise"],
+    "montana": ["lookout-tower-stars", "butte-headframes", "going-to-the-sun", "makoshika-hoodoos",
+                 "lake-mcdonald-stones", "flathead-cherry-stand", "logan-pass-goats", "county-dance-grange",
+                 "grinnell-glacier-lake", "missouri-breaks-canoe", "big-sky-hay", "bison-range-mission",
+                 "virginia-city-boardwalk", "blackfoot-fly-fishing"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
