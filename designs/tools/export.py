@@ -144,6 +144,8 @@ COLLECTIONS = [
      "Montana in August: Glacier's road, goats and lakes, the badlands, Butte's headframes, a fire lookout and big-sky hay."),
     ("alberta", "Alberta",
      "Alberta in August: the Icefields Parkway, Moraine Lake, elk, prairie storms, grain elevators and dinosaurs."),
+    ("nunavut", "Nunavut",
+     "Nunavut in August: narwhals, tundra flowers, bright northern towns and ice that never quite leaves."),
 ]
 
 MEMBERS = {
@@ -330,6 +332,10 @@ MEMBERS = {
                  "sunflower-prairie-storm", "grain-elevator-row", "dinosaur-dig", "edmonton-river-valley",
                  "banff-hot-pool", "calgary-footbridge", "waterton-prairie-wind", "athabasca-glacier-toe",
                  "drumheller-hoodoos", "maligne-lake"],
+    "nunavut": ["iqaluit-hillside", "polar-bear-shore-walk", "tundra-turning-red", "cotton-grass-tundra",
+                 "floe-edge-walrus", "narwhal-sound", "cambridge-bay-first-aurora", "bylot-seabird-cliffs",
+                 "arctic-char-drying", "arctic-football", "sealift-day", "ice-cap-flight", "auyuittuq-asgard",
+                 "soper-river-falls"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

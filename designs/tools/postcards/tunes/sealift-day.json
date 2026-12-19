@@ -1,0 +1,109 @@
+{
+ "tunes": [
+  {
+   "id": "sealift-day",
+   "title": "First Crate Ashore",
+   "bpm": 112,
+   "voices": {
+    "song": {
+     "wave": "pulse25",
+     "env": [
+      0.01,
+      0.25,
+      0.5,
+      0.18
+     ],
+     "vol": 0.34,
+     "vibrato": 0.08,
+     "echo": 0.2,
+     "pan": 0.08
+    },
+    "engine": {
+     "wave": "pulse12",
+     "env": [
+      0.004,
+      0.12,
+      0.12,
+      0.08
+     ],
+     "vol": 0.27,
+     "echo": 0.1,
+     "pan": -0.32
+    },
+    "bell": {
+     "wave": "sine",
+     "env": [
+      0.002,
+      0.35,
+      0,
+      0.3
+     ],
+     "vol": 0.26,
+     "echo": 0.4,
+     "pan": 0.42
+    },
+    "pad": {
+     "wave": "sine",
+     "env": [
+      0.2,
+      0.4,
+      0.7,
+      0.5
+     ],
+     "vol": 0.16,
+     "arp": 12,
+     "echo": 0.15,
+     "pan": -0.05
+    },
+    "bass": {
+     "wave": "triangle",
+     "env": [
+      0.01,
+      0.28,
+      0.5,
+      0.14
+     ],
+     "vol": 0.62,
+     "pan": 0
+    },
+    "work": {
+     "wave": "noise",
+     "vol": 0.2,
+     "pan": 0.05
+    }
+   },
+   "patterns": {
+    "A": {
+     "song": "Eb5 . . Eb5 . . Bb4 . G5 . . . F5 . . . | D5 . . Bb5 . . F5 . . . . . - . . . | Eb5 . . Eb5 . . C5 . Ab5 . . . G5 . . . | C5 . . . Ab5 . . . . . . . - . Bb4 . | Eb5 . . Eb5 . . Bb4 . Bb5 . . . G5 . . . | Ab5 . . C6 . . F5 . . . . . - . . . | Eb5 . . C5 . . Ab5 . . F5 . . D5 . . . | Eb5 . . . . . . . - . . . . . . .",
+     "engine": "G3 . Eb4 Bb3 . Eb4 Bb3 . G3 . Eb4 Bb3 . Eb4 Bb3 . | F3 . D4 Bb3 . D4 Bb3 . F3 . D4 Bb3 . D4 Bb3 . | G3 . Eb4 C4 . Eb4 C4 . G3 . Eb4 C4 . Eb4 C4 . | Ab3 . Eb4 C4 . Eb4 C4 . Ab3 . Eb4 C4 . Eb4 C4 . | G3 . Eb4 Bb3 . Eb4 Bb3 . G3 . Eb4 Bb3 . Eb4 Bb3 . | F3 . C4 Ab3 . C4 Ab3 . F3 . C4 Ab3 . C4 Ab3 . | Ab3 . Eb4 C4 . Eb4 C4 . Ab3 . Eb4 C4 . Eb4 C4 . | G3 . Eb4 Bb3 . Eb4 Bb3 . G3 . Eb4 Bb3 . Eb4 Bb3 .",
+     "bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . Bb5 . F6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . Ab5 . C6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . Bb5 . Eb6 . G6 . . .",
+     "pad": "Eb4:maj . . . . . . . . . . . . . . . | Bb3:maj . . . . . . . . . . . . . . . | C4:min . . . . . . . . . . . . . . . | Ab3:maj . . . . . . . . . . . . . . . | Eb4:maj . . . . . . . . . . . . . . . | F3:min . . . . . . . . . . . . . . . | Ab3:maj . . . . . . . . . . . . . . . | Eb4:maj . . . . . . . . . . . . . . .",
+     "bass": "Eb2 . . Eb2 . . Bb2 . Eb2 . . . Bb2 . . . | Bb1 . . Bb1 . . F2 . Bb1 . . . F2 . . . | C2 . . C2 . . G2 . C2 . . . G2 . . . | Ab2 . . Ab2 . . Eb2 . Ab2 . . . Eb2 . . . | Eb2 . . Eb2 . . Bb2 . Eb2 . . . Bb2 . . . | F2 . . F2 . . C3 . F2 . . . C3 . . . | Ab2 . . Ab2 . . Eb2 . Ab2 . . . Eb2 . . . | Eb2 . . Eb2 . . Bb2 . Eb2 . . . Bb2 . . .",
+     "work": "k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h"
+    },
+    "B": {
+     "song": "G5 . G5 . . . C5 . . . Eb5 . D5 . . . | Bb4 . Bb4 . . . G5 . . . . . - . . . | Ab5 . Ab5 . . . Eb5 . . . C5 . F5 . . . | G5 . . . Bb4 . . . . . . . - . . . | C6 . C6 . . . G5 . . . Eb5 . Ab5 . . . | F5 . F5 . . . C6 . . . . . - . . . | Eb5 . Eb5 . . . Ab4 . . . C5 . Bb5 . . . | Bb5 . . . D5 . . . F5 . . . Ab5 . . .",
+     "engine": "G3 . C4 . Eb4 . C4 . G3 . C4 . Eb4 . C4 . | G3 . Bb3 . D4 . Bb3 . G3 . Bb3 . D4 . Bb3 . | Ab3 . C4 . Eb4 . C4 . Ab3 . C4 . Eb4 . C4 . | G3 . Bb3 . Eb4 . Bb3 . G3 . Bb3 . Eb4 . Bb3 . | G3 . C4 . Eb4 . C4 . G3 . C4 . Eb4 . C4 . | F3 . Ab3 . C4 . Ab3 . F3 . Ab3 . C4 . Ab3 . | Ab3 . C4 . Eb4 . C4 . Ab3 . C4 . Eb4 . C4 . | F3 . Bb3 . D4 . Bb3 . F3 . Bb3 . D4 . Bb3 .",
+     "bell": "- . . . . . . . . . . . . . . . | - . . . . . . . G5 . . . D6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . Eb6 . Bb5 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . C6 . . . Ab6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . .",
+     "pad": "C4:min . . . . . . . . . . . . . . . | G3:min . . . . . . . . . . . . . . . | Ab3:maj . . . . . . . . . . . . . . . | Eb4:maj . . . . . . . . . . . . . . . | C4:min . . . . . . . . . . . . . . . | F3:min . . . . . . . . . . . . . . . | Ab3:maj . . . . . . . . . . . . . . . | Bb3:maj . . . . . . . . . . . . . . .",
+     "bass": "C2 . . . . . G2 . C2 . . . . . G2 . | G2 . . . . . D2 . G2 . . . . . D2 . | Ab2 . . . . . Eb2 . Ab2 . . . . . Eb2 . | Eb2 . . . . . Bb2 . Eb2 . . . . . Bb2 . | C2 . . . . . G2 . C2 . . . . . G2 . | F2 . . . . . C3 . F2 . . . . . C3 . | Ab2 . . . . . Eb2 . Ab2 . . . . . Eb2 . | Bb1 . . . . . F2 . Bb1 . . . . . F2 .",
+     "work": "k . ?h . h . ?h . k . ?h . h . ?h . | k . ?h . h . ?h . k . ?h . h . ?h . | k . ?h . h . ?h . k . ?h . h . ?h . | k . ?h . h . ?h . k . ?h . h . ?h . | k . ?h . h . ?h . k . ?h . h . ?h . | k . ?h . h . ?h . k . ?h . h . ?h . | k . ?h . h . ?h . k . ?h . h . ?h . | k . ?h . h . ?h . k . ?h . h . ?h ."
+    },
+    "C": {
+     "song": "C6 . . . . Ab5 . Ab5 . . Bb5 . . . . . | F5 . . . . Bb4 . D5 . . Bb5 . . . . . | G5 . . . . Eb5 . Bb4 . . F5 . . . . . | Eb5 . . . . C5 . G5 . . G5 . . . - . | Ab5 . . . . Eb5 . Eb5 . . C6 . . . . . | Bb5 . . . . F5 . Ab5 . . D5 . . . . . | Eb5 . . . . G5 . F5 . . Bb4 . . . . . | Eb5 . . . . . . . . . - . . . . .",
+     "engine": "Ab3 . Eb4 C4 . Eb4 C4 . Ab3 . Eb4 C4 . Eb4 C4 . | F3 . D4 Bb3 . D4 Bb3 . F3 . D4 Bb3 . D4 Bb3 . | G3 . Eb4 Bb3 . Eb4 Bb3 . G3 . Eb4 Bb3 . Eb4 Bb3 . | G3 . Eb4 C4 . Eb4 C4 . G3 . Eb4 C4 . Eb4 C4 . | Ab3 . Eb4 C4 . Eb4 C4 . Ab3 . Eb4 C4 . Eb4 C4 . | F3 . D4 Ab3 . D4 Ab3 . F3 . D4 Ab3 . D4 Ab3 . | G3 . Eb4 Bb3 . Eb4 Bb3 . G3 . Eb4 Bb3 . Eb4 Bb3 . | G3 . Eb4 Bb3 . Eb4 Bb3 . G3 . Eb4 Bb3 . Eb4 Bb3 .",
+     "bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . G6 . Eb6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . Bb5 . Eb6 . F6 . Bb6 . . .",
+     "pad": "Ab3:maj . . . . . . . . . . . . . . . | Bb3:maj . . . . . . . . . . . . . . . | Eb4:maj . . . . . . . . . . . . . . . | C4:min . . . . . . . . . . . . . . . | Ab3:maj . . . . . . . . . . . . . . . | Bb3:7 . . . . . . . . . . . . . . . | Eb4:maj . . . . . . . . . . . . . . . | Eb4:maj . . . . . . . . . . . . . . .",
+     "bass": "Ab2 . . Ab2 . . Eb2 . Ab2 . . . Eb2 . . . | Bb1 . . Bb1 . . F2 . Bb1 . . . F2 . . . | Eb2 . . Eb2 . . Bb2 . Eb2 . . . Bb2 . . . | C2 . . C2 . . G2 . C2 . . . G2 . . . | Ab2 . . Ab2 . . Eb2 . Ab2 . . . Eb2 . . . | Bb1 . . Bb1 . . F2 . Bb1 . . . F2 . . . | Eb2 . . Eb2 . . Bb2 . Eb2 . . . Bb2 . . . | Eb2 . . Eb2 . . Bb2 . Eb2 . . . Bb2 . . .",
+     "work": "k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h | k . h . s . h k . k h . s . ?h ?h"
+    }
+   },
+   "intro": [],
+   "order": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ]
+}

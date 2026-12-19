@@ -320,6 +320,11 @@
    "id": "alberta",
    "title": "Alberta",
    "about": "Alberta in August: the Icefields Parkway, Moraine Lake, elk, prairie storms, grain elevators and dinosaurs."
+  },
+  {
+   "id": "nunavut",
+   "title": "Nunavut",
+   "about": "Nunavut in August: narwhals, tundra flowers, bright northern towns and ice that never quite leaves."
   }
  ],
  "designs": [
@@ -17337,6 +17342,328 @@
     "title": "Maligne Lake",
     "description": "A little tour boat draws a long wake down green Maligne Lake in Alberta, between walls of rock and snow, past an old boathouse and two loons.",
     "gif": "gallery/maligne-lake-art.gif"
+   }
+  },
+  {
+   "template": "iqaluit-hillside",
+   "title": "Iqaluit",
+   "description": "Bright boxy houses step up a bare rocky hill in Iqaluit above the tidal flat in low evening sun, small boats lying on the mud, children riding by on bicycles and a raven on a pole.",
+   "tags": [
+    "iqaluit",
+    "nunavut",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "creative",
+   "face_gif": "gallery/iqaluit-hillside.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "iqaluit-hillside-art",
+    "title": "Iqaluit",
+    "description": "Bright boxy houses step up a bare rocky hill in Iqaluit above the tidal flat in low evening sun, small boats lying on the mud, children riding by on bicycles and a raven on a pole.",
+    "gif": "gallery/iqaluit-hillside-art.gif"
+   }
+  },
+  {
+   "template": "polar-bear-shore-walk",
+   "title": "Waiting for Ice",
+   "description": "A polar bear and her cub walk a long gravel shore in Nunavut on an amber evening, small under a huge sky, beside a flat and open sea.",
+   "tags": [
+    "nunavut",
+    "polarbear",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/polar-bear-shore-walk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "polar-bear-shore-walk-art",
+    "title": "Waiting for Ice",
+    "description": "A polar bear and her cub walk a long gravel shore in Nunavut on an amber evening, small under a huge sky, beside a flat and open sea.",
+    "gif": "gallery/polar-bear-shore-walk-art.gif"
+   }
+  },
+  {
+   "template": "tundra-turning-red",
+   "title": "Red Tundra",
+   "description": "Autumn comes early to Nunavut: low leaves in scarlet and gold, ripe blueberries, a lake like glass, and a small herd of caribou crossing the far ridge.",
+   "tags": [
+    "nunavut",
+    "tundra",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/tundra-turning-red.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "tundra-turning-red-art",
+    "title": "Red Tundra",
+    "description": "Autumn comes early to Nunavut: low leaves in scarlet and gold, ripe blueberries, a lake like glass, and a small herd of caribou crossing the far ridge.",
+    "gif": "gallery/tundra-turning-red-art.gif"
+   }
+  },
+  {
+   "template": "cotton-grass-tundra",
+   "title": "Cotton Grass",
+   "description": "White cotton grass nods in a breath of wind across the wet green tundra of Nunavut. A snowy owl looks round from its hummock, below brown mountains with ice caps.",
+   "tags": [
+    "nunavut",
+    "tundra",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/cotton-grass-tundra.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "cotton-grass-tundra-art",
+    "title": "Cotton Grass",
+    "description": "White cotton grass nods in a breath of wind across the wet green tundra of Nunavut. A snowy owl looks round from its hummock, below brown mountains with ice caps.",
+    "gif": "gallery/cotton-grass-tundra-art.gif"
+   }
+  },
+  {
+   "template": "floe-edge-walrus",
+   "title": "Walrus Floe",
+   "description": "Walruses lie heaped on a drifting pan of ice in Nunavut; one slips into the deep blue sea, swims round and hauls out again as black guillemots fly past a blue iceberg.",
+   "tags": [
+    "nunavut",
+    "walrus",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/floe-edge-walrus.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "floe-edge-walrus-art",
+    "title": "Walrus Floe",
+    "description": "Walruses lie heaped on a drifting pan of ice in Nunavut; one slips into the deep blue sea, swims round and hauls out again as black guillemots fly past a blue iceberg.",
+    "gif": "gallery/floe-edge-walrus-art.gif"
+   }
+  },
+  {
+   "template": "narwhal-sound",
+   "title": "Narwhals",
+   "description": "A pod of narwhals surfaces in a calm sound in Nunavut, long tusks catching the low sun below a front of blue and amber ice, as a small boat waits far off.",
+   "tags": [
+    "nunavut",
+    "narwhal",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/narwhal-sound.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "narwhal-sound-art",
+    "title": "Narwhals",
+    "description": "A pod of narwhals surfaces in a calm sound in Nunavut, long tusks catching the low sun below a front of blue and amber ice, as a small boat waits far off.",
+    "gif": "gallery/narwhal-sound-art.gif"
+   }
+  },
+  {
+   "template": "cambridge-bay-first-aurora",
+   "title": "First Aurora",
+   "description": "The first green aurora of the season ripples over a small harbour town in Nunavut: warm windows, a sailing boat on her mooring, two neighbours looking up.",
+   "tags": [
+    "nunavut",
+    "aurora",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/cambridge-bay-first-aurora.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6FAFF",
+   "date": "#FFD084",
+   "art": {
+    "template": "cambridge-bay-first-aurora-art",
+    "title": "First Aurora",
+    "description": "The first green aurora of the season ripples over a small harbour town in Nunavut: warm windows, a sailing boat on her mooring, two neighbours looking up.",
+    "gif": "gallery/cambridge-bay-first-aurora-art.gif"
+   }
+  },
+  {
+   "template": "bylot-seabird-cliffs",
+   "title": "Bylot Island",
+   "description": "Thick-billed murres drop off the ledges of a tall dark cliff on Bylot Island in Nunavut, swing out over a green sea with floating ice and come home again, a glacier shining far off.",
+   "tags": [
+    "nunavut",
+    "seabirds",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/bylot-seabird-cliffs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "bylot-seabird-cliffs-art",
+    "title": "Bylot Island",
+    "description": "Thick-billed murres drop off the ledges of a tall dark cliff on Bylot Island in Nunavut, swing out over a green sea with floating ice and come home again, a glacier shining far off.",
+    "gif": "gallery/bylot-seabird-cliffs-art.gif"
+   }
+  },
+  {
+   "template": "arctic-char-drying",
+   "title": "Char Season",
+   "description": "Split arctic char glow orange on a wooden drying rack beside a blue bay in Nunavut, with a canvas tent, a kettle steaming, and a dog that keeps the gulls off.",
+   "tags": [
+    "nunavut",
+    "arctic",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/arctic-char-drying.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "arctic-char-drying-art",
+    "title": "Char Season",
+    "description": "Split arctic char glow orange on a wooden drying rack beside a blue bay in Nunavut, with a canvas tent, a kettle steaming, and a dog that keeps the gulls off.",
+    "gif": "gallery/arctic-char-drying-art.gif"
+   }
+  },
+  {
+   "template": "arctic-football",
+   "title": "Midnight Football",
+   "description": "Neighbours play football on a gravel pitch by the sea in Nunavut at eleven at night, throwing long shadows in the last gold light as the goalkeeper stops a shot below an iceberg.",
+   "tags": [
+    "nunavut",
+    "football",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/arctic-football.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "arctic-football-art",
+    "title": "Midnight Football",
+    "description": "Neighbours play football on a gravel pitch by the sea in Nunavut at eleven at night, throwing long shadows in the last gold light as the goalkeeper stops a shot below an iceberg.",
+    "gif": "gallery/arctic-football-art.gif"
+   }
+  },
+  {
+   "template": "sealift-day",
+   "title": "Sealift Day",
+   "description": "Sealift day in Nunavut: a cargo barge lies with its ramp on a gravel beach below a bright little town, yellow loaders carry the crates ashore, children watch and wave, and the ship waits at anchor.",
+   "tags": [
+    "nunavut",
+    "sealift",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "creative",
+   "face_gif": "gallery/sealift-day.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "sealift-day-art",
+    "title": "Sealift Day",
+    "description": "Sealift day in Nunavut: a cargo barge lies with its ramp on a gravel beach below a bright little town, yellow loaders carry the crates ashore, children watch and wave, and the ship waits at anchor.",
+    "gif": "gallery/sealift-day-art.gif"
+   }
+  },
+  {
+   "template": "ice-cap-flight",
+   "title": "Over the Ice Cap",
+   "description": "A small red ski plane crosses a vast ice cap in Nunavut, its shadow sliding over blue crevasses and dark peaks poking through the snow.",
+   "tags": [
+    "nunavut",
+    "icecap",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/ice-cap-flight.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "ice-cap-flight-art",
+    "title": "Over the Ice Cap",
+    "description": "A small red ski plane crosses a vast ice cap in Nunavut, its shadow sliding over blue crevasses and dark peaks poking through the snow.",
+    "gif": "gallery/ice-cap-flight-art.gif"
+   }
+  },
+  {
+   "template": "auyuittuq-asgard",
+   "title": "Auyuittuq",
+   "description": "Two giant flat-topped granite towers stand over a braided glacial river in Auyuittuq, Nunavut, as a hiker by a small tent lifts a mug to a rainbow in the spray.",
+   "tags": [
+    "nunavut",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/auyuittuq-asgard.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "auyuittuq-asgard-art",
+    "title": "Auyuittuq",
+    "description": "Two giant flat-topped granite towers stand over a braided glacial river in Auyuittuq, Nunavut, as a hiker by a small tent lifts a mug to a rainbow in the spray.",
+    "gif": "gallery/auyuittuq-asgard-art.gif"
+   }
+  },
+  {
+   "template": "soper-river-falls",
+   "title": "Soper River",
+   "description": "The Soper River pours over a broad ledge in a green valley in Nunavut, where three friends have pulled up their raft among dwarf willow and purple saxifrage.",
+   "tags": [
+    "nunavut",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "nunavut",
+   "category": "nature",
+   "face_gif": "gallery/soper-river-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2856",
+   "date": "#5E1A20",
+   "art": {
+    "template": "soper-river-falls-art",
+    "title": "Soper River",
+    "description": "The Soper River pours over a broad ledge in a green valley in Nunavut, where three friends have pulled up their raft among dwarf willow and purple saxifrage.",
+    "gif": "gallery/soper-river-falls-art.gif"
    }
   }
  ]

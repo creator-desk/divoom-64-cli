@@ -1,0 +1,109 @@
+{
+ "tunes": [
+  {
+   "id": "soper-river-falls",
+   "title": "Three Skips",
+   "bpm": 92,
+   "voices": {
+    "falls": {
+     "wave": "triangle",
+     "env": [
+      0.003,
+      0.2,
+      0.06,
+      0.18
+     ],
+     "vol": 0.34,
+     "echo": 0.3,
+     "pan": -0.35
+    },
+    "song": {
+     "wave": "pulse25",
+     "env": [
+      0.04,
+      0.3,
+      0.55,
+      0.3
+     ],
+     "vol": 0.27,
+     "vibrato": 0.05,
+     "echo": 0.3,
+     "pan": 0.1
+    },
+    "stone": {
+     "wave": "sine",
+     "env": [
+      0.002,
+      0.35,
+      0.0,
+      0.4
+     ],
+     "vol": 0.36,
+     "echo": 0.5,
+     "pan": 0.45
+    },
+    "spray": {
+     "wave": "noise",
+     "vol": 0.6,
+     "pan": -0.1
+    },
+    "pad": {
+     "wave": "sine",
+     "env": [
+      0.5,
+      0.5,
+      0.7,
+      0.8
+     ],
+     "vol": 0.2,
+     "arp": 8,
+     "echo": 0.2,
+     "pan": 0.0
+    },
+    "bass": {
+     "wave": "triangle",
+     "env": [
+      0.015,
+      0.4,
+      0.45,
+      0.25
+     ],
+     "vol": 0.66,
+     "pan": 0.0
+    }
+   },
+   "patterns": {
+    "A": {
+     "falls": "F5 D5 Bb4 F4 D4 Bb3 D5 Bb4 F4 D4 Bb3 D4 | D5 G4 Bb4 D4 G4 Bb3 D5 G4 D4 Bb3 D4 G3 | G4 Bb4 Eb4 Bb3 G3 Eb3 Eb4 G4 Bb3 G3 Eb3 Bb3 | C5 A4 F4 C4 A3 F3 A4 F4 C4 A3 F3 A3 | F5 Bb4 D5 F4 Bb4 D4 F5 Bb4 F4 D4 F4 Bb3 | F4 A4 D4 A3 F3 D3 D4 F4 A3 F3 D3 A3 | Bb4 G4 Eb4 Bb3 G3 Eb3 G4 Eb4 Bb3 G3 Eb3 G3 | C5 F4 A4 C4 F4 A3 C5 F4 C4 A3 C4 F3",
+     "song": "F5 . . D5 . . Bb4 . . C5 . D5 | G5 . . . . . D5 . . - . . | Eb5 . . Bb5 . . G5 . . A5 . Bb5 | C5 . . F5 . . . . . - . . | D5 . . F5 . . Bb5 . . . . C6 | A5 . . F5 . . D5 . . . . . | G5 . Bb5 Eb5 . . G5 . . F5 . . | A5 . . . . . C5 . . - . .",
+     "stone": "- . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . A6 . . F6 . C6 | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . F6 . . C6 . A5",
+     "spray": "h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . .",
+     "pad": "Bb2:maj . . . . . . . . . . . | G2:min . . . . . . . . . . . | Eb3:maj . . . . . . . . . . . | F3:maj . . . . . . . . . . . | Bb2:maj . . . . . . . . . . . | D3:min . . . . . . . . . . . | Eb3:maj . . . . . . . . . . . | F3:maj . . . . . . . . . . .",
+     "bass": "Bb1 . . . . . F2 . . . . . | G1 . . . . . D2 . . . . . | Eb2 . . . . . Bb1 . . . . . | F2 . . . . . C2 . . . . . | Bb1 . . . . . F2 . . . . . | D2 . . . . . A1 . . . . . | Eb2 . . . . . Bb1 . . . . . | F2 . . . . . C2 . . . . ."
+    },
+    "B": {
+     "falls": "D5 Bb4 G4 D4 Bb3 G3 Bb4 G4 D4 Bb3 G3 Bb3 | A4 D4 F4 A3 D4 F3 A4 D4 A3 F3 A3 D3 | G4 Bb4 Eb4 Bb3 G3 Eb3 Eb4 G4 Bb3 G3 Eb3 Bb3 | F5 D5 Bb4 F4 D4 Bb3 D5 Bb4 F4 D4 Bb3 D4 | G4 C4 Eb4 G3 C4 Eb3 G4 C4 G3 Eb3 G3 C3 | Bb4 D5 G4 D4 Bb3 G3 G4 Bb4 D4 Bb3 G3 D4 | Bb4 G4 Eb4 Bb3 G3 Eb3 G4 Eb4 Bb3 G3 Eb3 G3 | C5 F4 A4 C4 F4 A3 C5 F4 C4 A3 C4 F3",
+     "song": "Bb5 . . D6 . . G5 . . . . A5 | F5 . . A5 . . . . . - . . | G5 . . . . Eb5 C6 . . Bb5 . . | D5 . . F5 . . . . . - . . | Eb5 . G5 C6 . . Eb6 . . D6 . . | Bb5 . . . . . G5 . . D5 . . | Eb5 . . G5 . F5 C5 . . Eb5 . . | A5 . . . . . F5 . . - . .",
+     "stone": "- . . . . . . . . . . . | - . . . . . D6 . . A6 . F6 | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . C7 . . A6 . F6",
+     "spray": "h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . .",
+     "pad": "G2:min . . . . . . . . . . . | D3:min . . . . . . . . . . . | Eb3:maj . . . . . . . . . . . | Bb2:maj . . . . . . . . . . . | C3:min . . . . . . . . . . . | G2:min . . . . . . . . . . . | Eb3:maj . . . . . . . . . . . | F3:maj . . . . . . . . . . .",
+     "bass": "G1 . . . . . D2 . . . . . | D2 . . . . . A1 . . . . . | Eb2 . . . . . Bb1 . . . . . | Bb1 . . . . . F2 . . . . . | C2 . . . . . G1 . . . . . | G1 . . . . . D2 . . . . . | Eb2 . . . . . Bb1 . . . . . | F2 . . . . . C2 . . . . ."
+    },
+    "C": {
+     "falls": "F5 D5 Bb4 F4 D4 Bb3 D5 Bb4 F4 D4 Bb3 D4 | C5 F4 A4 C4 F4 A3 C5 F4 C4 A3 C4 F3 | Bb4 D5 G4 D4 Bb3 G3 G4 Bb4 D4 Bb3 G3 D4 | Bb4 G4 Eb4 Bb3 G3 Eb3 G4 Eb4 Bb3 G3 Eb3 G3 | G4 C4 Eb4 G3 C4 Eb3 G4 C4 G3 Eb3 G3 C3 | A4 C5 F4 C4 A3 F3 F4 A4 C4 A3 F3 C4 | F5 D5 Bb4 F4 D4 Bb3 D5 Bb4 F4 D4 Bb3 D4 | F5 Bb4 D5 F4 Bb4 D4 F5 Bb4 F4 D4 F4 Bb3",
+     "song": "D6 . . . . Bb5 F5 . . D5 . . | C5 . . A5 . . . . . G5 . F5 | Bb5 . . G5 . . D5 . . . . . | Eb5 . . Bb5 . . G5 . . - . . | C5 . . G5 . . Eb5 . . D5 . Eb5 | F5 . . A5 . . C5 . . A4 . . | Bb4 . . D5 . . F5 . . . . . | Bb4 . . . . . - . . . . .",
+     "stone": "- . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . . . . . . . | - . . . . . F6 . . D6 . Bb5",
+     "spray": "h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . . | h . . ?h . . h . . ?h . .",
+     "pad": "Bb2:maj . . . . . . . . . . . | F3:maj . . . . . . . . . . . | G2:min . . . . . . . . . . . | Eb3:maj . . . . . . . . . . . | C3:min . . . . . . . . . . . | F3:maj . . . . . . . . . . . | Bb2:maj . . . . . . . . . . . | Bb2:maj . . . . . . . . . . .",
+     "bass": "Bb1 . . . . . F2 . . . . . | F2 . . . . . C2 . . . . . | G1 . . . . . D2 . . . . . | Eb2 . . . . . Bb1 . . . . . | C2 . . . . . G1 . . . . . | F2 . . . . . C2 . . . . . | Bb1 . . . . . F2 . . . . . | Bb1 . . . . . F2 . . . . ."
+    }
+   },
+   "intro": [],
+   "order": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ ]
+}
