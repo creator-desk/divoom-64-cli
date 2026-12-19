@@ -142,6 +142,8 @@ COLLECTIONS = [
      "Michigan in July: dunes and lake piers, cherry orchards, Mackinac's carriages, Pictured Rocks and Detroit at night."),
     ("montana", "Montana",
      "Montana in August: Glacier's road, goats and lakes, the badlands, Butte's headframes, a fire lookout and big-sky hay."),
+    ("alberta", "Alberta",
+     "Alberta in August: the Icefields Parkway, Moraine Lake, elk, prairie storms, grain elevators and dinosaurs."),
 ]
 
 MEMBERS = {
@@ -324,6 +326,10 @@ MEMBERS = {
                  "lake-mcdonald-stones", "flathead-cherry-stand", "logan-pass-goats", "county-dance-grange",
                  "grinnell-glacier-lake", "missouri-breaks-canoe", "big-sky-hay", "bison-range-mission",
                  "virginia-city-boardwalk", "blackfoot-fly-fishing"],
+    "alberta": ["icefields-parkway", "moraine-lake-canoes", "jasper-elk-river", "perseid-campfire-prairie",
+                 "sunflower-prairie-storm", "grain-elevator-row", "dinosaur-dig", "edmonton-river-valley",
+                 "banff-hot-pool", "calgary-footbridge", "waterton-prairie-wind", "athabasca-glacier-toe",
+                 "drumheller-hoodoos", "maligne-lake"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

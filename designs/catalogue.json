@@ -315,6 +315,11 @@
    "id": "montana",
    "title": "Montana",
    "about": "Montana in August: Glacier's road, goats and lakes, the badlands, Butte's headframes, a fire lookout and big-sky hay."
+  },
+  {
+   "id": "alberta",
+   "title": "Alberta",
+   "about": "Alberta in August: the Icefields Parkway, Moraine Lake, elk, prairie storms, grain elevators and dinosaurs."
   }
  ],
  "designs": [
@@ -17010,6 +17015,328 @@
     "title": "Trout River",
     "description": "Evening on a clear Montana river: a fly line loops gold over the green water, mayflies drift, and a trout rises beside the fly.",
     "gif": "gallery/blackfoot-fly-fishing-art.gif"
+   }
+  },
+  {
+   "template": "icefields-parkway",
+   "title": "Icefields Parkway",
+   "description": "A small camper follows the long road through Alberta's Rockies between glacier-hung peaks, beside a braided turquoise river, while a black bear looks up at the far edge of the trees.",
+   "tags": [
+    "alberta",
+    "roadtrip",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/icefields-parkway.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "icefields-parkway-art",
+    "title": "Icefields Parkway",
+    "description": "A small camper follows the long road through Alberta's Rockies between glacier-hung peaks, beside a braided turquoise river, while a black bear looks up at the far edge of the trees.",
+    "gif": "gallery/icefields-parkway-art.gif"
+   }
+  },
+  {
+   "template": "moraine-lake-canoes",
+   "title": "Moraine Lake",
+   "description": "Red canoes nod at their dock on bright blue Moraine Lake in Alberta, below a row of sharp limestone peaks, as a little rockfall puffs dust down a far gully.",
+   "tags": [
+    "alberta",
+    "canoe",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/moraine-lake-canoes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "moraine-lake-canoes-art",
+    "title": "Moraine Lake",
+    "description": "Red canoes nod at their dock on bright blue Moraine Lake in Alberta, below a row of sharp limestone peaks, as a little rockfall puffs dust down a far gully.",
+    "gif": "gallery/moraine-lake-canoes-art.gif"
+   }
+  },
+  {
+   "template": "jasper-elk-river",
+   "title": "Jasper Morning",
+   "description": "Elk wade the green Athabasca River in single file on a misty Alberta morning, the bull's antlers still in velvet, as yellow light warms a grey pyramid peak.",
+   "tags": [
+    "alberta",
+    "elk",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/jasper-elk-river.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "jasper-elk-river-art",
+    "title": "Jasper Morning",
+    "description": "Elk wade the green Athabasca River in single file on a misty Alberta morning, the bull's antlers still in velvet, as yellow light warms a grey pyramid peak.",
+    "gif": "gallery/jasper-elk-river-art.gif"
+   }
+  },
+  {
+   "template": "perseid-campfire-prairie",
+   "title": "Perseids",
+   "description": "Friends lie on a blanket beside a prairie lake in Alberta on the night of the Perseids, pointing at the shooting stars, while the embers glow and an owl looks on from a fence post.",
+   "tags": [
+    "perseids",
+    "alberta",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/perseid-campfire-prairie.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DC",
+   "date": "#FFD68C",
+   "art": {
+    "template": "perseid-campfire-prairie-art",
+    "title": "Perseids",
+    "description": "Friends lie on a blanket beside a prairie lake in Alberta on the night of the Perseids, pointing at the shooting stars, while the embers glow and an owl looks on from a fence post.",
+    "gif": "gallery/perseid-campfire-prairie-art.gif"
+   }
+  },
+  {
+   "template": "sunflower-prairie-storm",
+   "title": "Sunflowers and Storm",
+   "description": "Big sunflowers face the last low sun on the Alberta prairie while a blue-black storm stands behind them, with far lightning, sliding rain and one lit farmhouse window.",
+   "tags": [
+    "alberta",
+    "sunflowers",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/sunflower-prairie-storm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DC",
+   "date": "#FFD68C",
+   "art": {
+    "template": "sunflower-prairie-storm-art",
+    "title": "Sunflowers and Storm",
+    "description": "Big sunflowers face the last low sun on the Alberta prairie while a blue-black storm stands behind them, with far lightning, sliding rain and one lit farmhouse window.",
+    "gif": "gallery/sunflower-prairie-storm-art.gif"
+   }
+  },
+  {
+   "template": "grain-elevator-row",
+   "title": "Elevator Row",
+   "description": "A row of old wooden grain elevators, faded red and green, stands over a prairie railway siding in Alberta at sunset, as swallows sweep round the rooftops and a freight car waits on the rails.",
+   "tags": [
+    "alberta",
+    "prairie",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/grain-elevator-row.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "grain-elevator-row-art",
+    "title": "Elevator Row",
+    "description": "A row of old wooden grain elevators, faded red and green, stands over a prairie railway siding in Alberta at sunset, as swallows sweep round the rooftops and a freight car waits on the rails.",
+    "gif": "gallery/grain-elevator-row-art.gif"
+   }
+  },
+  {
+   "template": "dinosaur-dig",
+   "title": "Dinosaur Dig",
+   "description": "A duck-billed dinosaur lies half uncovered in the striped badlands of Alberta, while diggers brush its bones, wrap plaster jackets and take notes under a shade tent.",
+   "tags": [
+    "alberta",
+    "dinosaur",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/dinosaur-dig.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "dinosaur-dig-art",
+    "title": "Dinosaur Dig",
+    "description": "A duck-billed dinosaur lies half uncovered in the striped badlands of Alberta, while diggers brush its bones, wrap plaster jackets and take notes under a shade tent.",
+    "gif": "gallery/dinosaur-dig-art.gif"
+   }
+  },
+  {
+   "template": "edmonton-river-valley",
+   "title": "Edmonton River Valley",
+   "description": "Edmonton's towers light up above the deep green river valley at blue hour, as cyclists cross a lit footbridge and a paddle raft drifts by below.",
+   "tags": [
+    "edmonton",
+    "alberta",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "creative",
+   "face_gif": "gallery/edmonton-river-valley.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DC",
+   "date": "#FFD68C",
+   "art": {
+    "template": "edmonton-river-valley-art",
+    "title": "Edmonton River Valley",
+    "description": "Edmonton's towers light up above the deep green river valley at blue hour, as cyclists cross a lit footbridge and a paddle raft drifts by below.",
+    "gif": "gallery/edmonton-river-valley-art.gif"
+   }
+  },
+  {
+   "template": "banff-hot-pool",
+   "title": "Hot Pool, Cold Air",
+   "description": "Bathers soak in a steaming outdoor hot pool below a limestone mountain in Alberta at dusk, with towels on hooks and the first stars coming out.",
+   "tags": [
+    "hotspring",
+    "alberta",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/banff-hot-pool.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DC",
+   "date": "#FFD68C",
+   "art": {
+    "template": "banff-hot-pool-art",
+    "title": "Hot Pool, Cold Air",
+    "description": "Bathers soak in a steaming outdoor hot pool below a limestone mountain in Alberta at dusk, with towels on hooks and the first stars coming out.",
+    "gif": "gallery/banff-hot-pool-art.gif"
+   }
+  },
+  {
+   "template": "calgary-footbridge",
+   "title": "Calgary Crossing",
+   "description": "Rubber rafts float down a fast green river under a red woven footbridge in Calgary on a warm evening, as runners pass along the bank and the towers catch the last gold light.",
+   "tags": [
+    "alberta",
+    "calgary",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "creative",
+   "face_gif": "gallery/calgary-footbridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "calgary-footbridge-art",
+    "title": "Calgary Crossing",
+    "description": "Rubber rafts float down a fast green river under a red woven footbridge in Calgary on a warm evening, as runners pass along the bank and the towers catch the last gold light.",
+    "gif": "gallery/calgary-footbridge-art.gif"
+   }
+  },
+  {
+   "template": "waterton-prairie-wind",
+   "title": "Waterton",
+   "description": "A red and yellow kite strains over windy prairie at Waterton in Alberta, where the grass runs in waves right up to a wall of mountains and a blue lake with whitecaps.",
+   "tags": [
+    "alberta",
+    "kite",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/waterton-prairie-wind.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "waterton-prairie-wind-art",
+    "title": "Waterton",
+    "description": "A red and yellow kite strains over windy prairie at Waterton in Alberta, where the grass runs in waves right up to a wall of mountains and a blue lake with whitecaps.",
+    "gif": "gallery/waterton-prairie-wind-art.gif"
+   }
+  },
+  {
+   "template": "athabasca-glacier-toe",
+   "title": "Athabasca Glacier",
+   "description": "Tiny walkers stand on the gravel below the huge blue-white tongue of Alberta's Athabasca Glacier, between dark moraines, as a raven crosses the ice and meltwater slips past.",
+   "tags": [
+    "alberta",
+    "glacier",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/athabasca-glacier-toe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "athabasca-glacier-toe-art",
+    "title": "Athabasca Glacier",
+    "description": "Tiny walkers stand on the gravel below the huge blue-white tongue of Alberta's Athabasca Glacier, between dark moraines, as a raven crosses the ice and meltwater slips past.",
+    "gif": "gallery/athabasca-glacier-toe-art.gif"
+   }
+  },
+  {
+   "template": "drumheller-hoodoos",
+   "title": "Drumheller Hoodoos",
+   "description": "Sandstone hoodoos with wide flat caps stand in the striped badlands near Drumheller, Alberta, at sunset, while a cottontail hops to a prickly pear in flower and swallows circle.",
+   "tags": [
+    "alberta",
+    "badlands",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/drumheller-hoodoos.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "drumheller-hoodoos-art",
+    "title": "Drumheller Hoodoos",
+    "description": "Sandstone hoodoos with wide flat caps stand in the striped badlands near Drumheller, Alberta, at sunset, while a cottontail hops to a prickly pear in flower and swallows circle.",
+    "gif": "gallery/drumheller-hoodoos-art.gif"
+   }
+  },
+  {
+   "template": "maligne-lake",
+   "title": "Maligne Lake",
+   "description": "A little tour boat draws a long wake down green Maligne Lake in Alberta, between walls of rock and snow, past an old boathouse and two loons.",
+   "tags": [
+    "alberta",
+    "loon",
+    "pixelart"
+   ],
+   "collection": "alberta",
+   "category": "nature",
+   "face_gif": "gallery/maligne-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06264E",
+   "date": "#5A1030",
+   "art": {
+    "template": "maligne-lake-art",
+    "title": "Maligne Lake",
+    "description": "A little tour boat draws a long wake down green Maligne Lake in Alberta, between walls of rock and snow, past an old boathouse and two loons.",
+    "gif": "gallery/maligne-lake-art.gif"
    }
   }
  ]
