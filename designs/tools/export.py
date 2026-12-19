@@ -136,6 +136,8 @@ COLLECTIONS = [
      "Manitoba in July: belugas at Churchill, canola to the horizon, a prairie storm and long evenings."),
     ("maine", "Maine",
      "Maine in July: loons at night, lobster boats and a windjammer, the rocky coast, Acadia and Katahdin."),
+    ("prince-edward-island", "Prince Edward Island",
+     "Prince Edward Island in July: red cliffs and red clay roads, Charlottetown, potato fields, mussels and a glowing bay."),
 ]
 
 MEMBERS = {
@@ -306,6 +308,10 @@ MEMBERS = {
                  "lobster-boat-dawn", "moosehead-moose-canoe", "windjammer-penobscot", "katahdin-evening",
                  "monhegan-cliffs", "stonington-harbour", "blueberry-barrens", "lake-dock-jump",
                  "acadia-cadillac-sunrise", "jordan-pond-carriage-road"],
+    "prince-edward-island": ["strawberry-social", "charlottetown-rowhouses", "glowing-bay", "red-clay-road",
+                 "potato-blossom-field", "greenwich-boardwalk", "red-cliffs-cavendish", "hay-bales-shore",
+                 "mussel-kitchen", "oyster-tongers-bay", "victoria-by-the-sea", "north-cape-turbines",
+                 "confederation-trail", "singing-sands"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
