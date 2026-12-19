@@ -330,6 +330,11 @@
    "id": "minnesota",
    "title": "Minnesota",
    "about": "Minnesota in late August: canoe country, a cliff lighthouse, wild rice, the fair and calling loons."
+  },
+  {
+   "id": "northwest-territories",
+   "title": "Northwest Territories",
+   "about": "The Northwest Territories in late summer: pingos, canyons, caribou, houseboats and long auroras."
   }
  ],
  "designs": [
@@ -17991,6 +17996,329 @@
     "title": "Screen Porch",
     "description": "Three people play cards under one lamp on a screen porch by a lake in Minnesota, moths at the mesh, as the first rain starts on the water.",
     "gif": "gallery/lake-cabin-screen-porch-art.gif"
+   }
+  },
+  {
+   "template": "tuktoyaktuk-pingos",
+   "title": "Pingos",
+   "description": "Ice-cored hills rise alone from the flat red tundra by the Arctic Ocean near Tuktoyaktuk as white tundra swans fly over a boardwalk.",
+   "tags": [
+    "pingo",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/tuktoyaktuk-pingos.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "tuktoyaktuk-pingos-art",
+    "title": "Pingos",
+    "description": "Ice-cored hills rise alone from the flat red tundra by the Arctic Ocean near Tuktoyaktuk as white tundra swans fly over a boardwalk.",
+    "gif": "gallery/tuktoyaktuk-pingos-art.gif"
+   }
+  },
+  {
+   "template": "smoking-hills",
+   "title": "Smoking Hills",
+   "description": "Striped red and yellow sea cliffs that have smouldered for centuries pour pale smoke over a grey Arctic sea in the Northwest Territories, a small bush plane passing.",
+   "tags": [
+    "arctic",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/smoking-hills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "smoking-hills-art",
+    "title": "Smoking Hills",
+    "description": "Striped red and yellow sea cliffs that have smouldered for centuries pour pale smoke over a grey Arctic sea in the Northwest Territories, a small bush plane passing.",
+    "gif": "gallery/smoking-hills-art.gif"
+   }
+  },
+  {
+   "template": "bush-cabin-woodsmoke",
+   "title": "Bush Cabin",
+   "description": "Woodsmoke climbs straight up from a log cabin on a still northern lake ringed in gold birches, as someone splits wood and a moose drinks at the far shore.",
+   "tags": [
+    "cabin",
+    "moose",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/bush-cabin-woodsmoke.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "bush-cabin-woodsmoke-art",
+    "title": "Bush Cabin",
+    "description": "Woodsmoke climbs straight up from a log cabin on a still northern lake ringed in gold birches, as someone splits wood and a moose drinks at the far shore.",
+    "gif": "gallery/bush-cabin-woodsmoke-art.gif"
+   }
+  },
+  {
+   "template": "caribou-autumn-crossing",
+   "title": "Autumn Crossing",
+   "description": "A line of barren-ground caribou swims a wide blue river in the Northwest Territories, antlers high, between banks of crimson dwarf birch, while a wolf stands on a far ridge.",
+   "tags": [
+    "caribou",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/caribou-autumn-crossing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "caribou-autumn-crossing-art",
+    "title": "Autumn Crossing",
+    "description": "A line of barren-ground caribou swims a wide blue river in the Northwest Territories, antlers high, between banks of crimson dwarf birch, while a wolf stands on a far ridge.",
+    "gif": "gallery/caribou-autumn-crossing-art.gif"
+   }
+  },
+  {
+   "template": "virginia-falls-nahanni",
+   "title": "Nahanni",
+   "description": "An immense waterfall splits round a tower of rock on the South Nahanni River, its spray drifting over gold birches and a tiny canoe camp.",
+   "tags": [
+    "nahanni",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/virginia-falls-nahanni.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "virginia-falls-nahanni-art",
+    "title": "Nahanni",
+    "description": "An immense waterfall splits round a tower of rock on the South Nahanni River, its spray drifting over gold birches and a tiny canoe camp.",
+    "gif": "gallery/virginia-falls-nahanni-art.gif"
+   }
+  },
+  {
+   "template": "inuvik-long-dusk",
+   "title": "Inuvik",
+   "description": "Brightly painted houses stand on piles along a street in Inuvik at a long violet dusk, raised pipes running past, as someone walks a dog under the first stars.",
+   "tags": [
+    "inuvik",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "creative",
+   "face_gif": "gallery/inuvik-long-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F4FFEE",
+   "date": "#FFD98A",
+   "art": {
+    "template": "inuvik-long-dusk-art",
+    "title": "Inuvik",
+    "description": "Brightly painted houses stand on piles along a street in Inuvik at a long violet dusk, raised pipes running past, as someone walks a dog under the first stars.",
+    "gif": "gallery/inuvik-long-dusk-art.gif"
+   }
+  },
+  {
+   "template": "yellowknife-houseboats-aurora",
+   "title": "Houseboat Bay",
+   "description": "Small painted houseboats float on a still bay at Yellowknife as tall green rays of aurora stand over the water, canoes tied up, one window lit.",
+   "tags": [
+    "yellowknife",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/yellowknife-houseboats-aurora.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F4FFEE",
+   "date": "#FFD98A",
+   "art": {
+    "template": "yellowknife-houseboats-aurora-art",
+    "title": "Houseboat Bay",
+    "description": "Small painted houseboats float on a still bay at Yellowknife as tall green rays of aurora stand over the water, canoes tied up, one window lit.",
+    "gif": "gallery/yellowknife-houseboats-aurora-art.gif"
+   }
+  },
+  {
+   "template": "aurora-watch-fire",
+   "title": "Aurora Watch",
+   "description": "Friends on camp chairs warm their hands on steaming mugs round a lakeside fire in the Northwest Territories, while green and violet northern lights fan out overhead.",
+   "tags": [
+    "aurora",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/aurora-watch-fire.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F4FFEE",
+   "date": "#FFD98A",
+   "art": {
+    "template": "aurora-watch-fire-art",
+    "title": "Aurora Watch",
+    "description": "Friends on camp chairs warm their hands on steaming mugs round a lakeside fire in the Northwest Territories, while green and violet northern lights fan out overhead.",
+    "gif": "gallery/aurora-watch-fire-art.gif"
+   }
+  },
+  {
+   "template": "cirque-climbers-tent",
+   "title": "Cirque of the Unclimbables",
+   "description": "Sheer granite walls ring a green meadow in the Nahanni at dusk. Climbers' tents glow between the boulders, and one headlamp shines high on the rock.",
+   "tags": [
+    "nahanni",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/cirque-climbers-tent.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F4FFEE",
+   "date": "#FFD98A",
+   "art": {
+    "template": "cirque-climbers-tent-art",
+    "title": "Cirque of the Unclimbables",
+    "description": "Sheer granite walls ring a green meadow in the Nahanni at dusk. Climbers' tents glow between the boulders, and one headlamp shines high on the rock.",
+    "gif": "gallery/cirque-climbers-tent-art.gif"
+   }
+  },
+  {
+   "template": "mackenzie-delta-flight",
+   "title": "The Delta",
+   "description": "Thousands of lakes and looping channels of the Mackenzie Delta shine gold at sunset, seen from the air, as a float plane and a V of geese go by.",
+   "tags": [
+    "mackenziedelta",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/mackenzie-delta-flight.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F4FFEE",
+   "date": "#FFD98A",
+   "art": {
+    "template": "mackenzie-delta-flight-art",
+    "title": "The Delta",
+    "description": "Thousands of lakes and looping channels of the Mackenzie Delta shine gold at sunset, seen from the air, as a float plane and a V of geese go by.",
+    "gif": "gallery/mackenzie-delta-flight-art.gif"
+   }
+  },
+  {
+   "template": "nahanni-first-canyon",
+   "title": "First Canyon",
+   "description": "Two small canoes paddle a green river between the immense limestone walls of First Canyon on the South Nahanni, as white Dall sheep watch from a ledge above the autumn gold.",
+   "tags": [
+    "nahanni",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/nahanni-first-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "nahanni-first-canyon-art",
+    "title": "First Canyon",
+    "description": "Two small canoes paddle a green river between the immense limestone walls of First Canyon on the South Nahanni, as white Dall sheep watch from a ledge above the autumn gold.",
+    "gif": "gallery/nahanni-first-canyon-art.gif"
+   }
+  },
+  {
+   "template": "great-slave-sail",
+   "title": "Great Slave Lake",
+   "description": "A small sailboat leans into a September breeze among the pink granite islands of Great Slave Lake, past birches turning gold, while a bald eagle glides by.",
+   "tags": [
+    "sailing",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/great-slave-sail.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "great-slave-sail-art",
+    "title": "Great Slave Lake",
+    "description": "A small sailboat leans into a September breeze among the pink granite islands of Great Slave Lake, past birches turning gold, while a bald eagle glides by.",
+    "gif": "gallery/great-slave-sail-art.gif"
+   }
+  },
+  {
+   "template": "great-bear-trout",
+   "title": "Great Bear Lake",
+   "description": "Low sun on Great Bear Lake in the Northwest Territories: two anglers in a small aluminium boat, and a giant lake trout gliding beneath them over pale stones in very clear water.",
+   "tags": [
+    "greatbearlake",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/great-bear-trout.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "great-bear-trout-art",
+    "title": "Great Bear Lake",
+    "description": "Low sun on Great Bear Lake in the Northwest Territories: two anglers in a small aluminium boat, and a giant lake trout gliding beneath them over pale stones in very clear water.",
+    "gif": "gallery/great-bear-trout-art.gif"
+   }
+  },
+  {
+   "template": "alexandra-falls",
+   "title": "Alexandra Falls",
+   "description": "The wide brown Hay River drops over a limestone lip into a deep gorge, a rainbow in its mist, gold aspens on the rim and visitors at the lookout rail.",
+   "tags": [
+    "waterfall",
+    "northwestterritories",
+    "pixelart"
+   ],
+   "collection": "northwest-territories",
+   "category": "nature",
+   "face_gif": "gallery/alexandra-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#101C54",
+   "date": "#680C34",
+   "art": {
+    "template": "alexandra-falls-art",
+    "title": "Alexandra Falls",
+    "description": "The wide brown Hay River drops over a limestone lip into a deep gorge, a rainbow in its mist, gold aspens on the rim and visitors at the lookout rail.",
+    "gif": "gallery/alexandra-falls-art.gif"
    }
   }
  ]
