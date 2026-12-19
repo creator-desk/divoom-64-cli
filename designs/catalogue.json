@@ -300,6 +300,11 @@
    "id": "maine",
    "title": "Maine",
    "about": "Maine in July: loons at night, lobster boats and a windjammer, the rocky coast, Acadia and Katahdin."
+  },
+  {
+   "id": "prince-edward-island",
+   "title": "Prince Edward Island",
+   "about": "Prince Edward Island in July: red cliffs and red clay roads, Charlottetown, potato fields, mussels and a glowing bay."
   }
  ],
  "designs": [
@@ -16029,6 +16034,328 @@
     "title": "Carriage Road",
     "description": "Cyclists cross a granite arch bridge on a carriage road in the green woods of Acadia, in Maine, one of them waving at the stream that tumbles out below between ferns.",
     "gif": "gallery/jordan-pond-carriage-road-art.gif"
+   }
+  },
+  {
+   "template": "strawberry-social",
+   "title": "Strawberry Social",
+   "description": "A strawberry shortcake waits on a long table under old maples on Prince Edward Island. Paper lanterns sway, a fiddler plays, and one berry does not stay on the cake for long.",
+   "tags": [
+    "pei",
+    "strawberry",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "creative",
+   "face_gif": "gallery/strawberry-social.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E4FFEA",
+   "date": "#FFC6A4",
+   "art": {
+    "template": "strawberry-social-art",
+    "title": "Strawberry Social",
+    "description": "A strawberry shortcake waits on a long table under old maples on Prince Edward Island. Paper lanterns sway, a fiddler plays, and one berry does not stay on the cake for long.",
+    "gif": "gallery/strawberry-social-art.gif"
+   }
+  },
+  {
+   "template": "charlottetown-rowhouses",
+   "title": "Charlottetown",
+   "description": "Lamps and windows glow along a street of old brick and clapboard houses in Charlottetown, Prince Edward Island, at dusk, with full window boxes, a horse chestnut and a bicycle by the steps.",
+   "tags": [
+    "pei",
+    "dusk",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "creative",
+   "face_gif": "gallery/charlottetown-rowhouses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E4FFEA",
+   "date": "#FFC6A4",
+   "art": {
+    "template": "charlottetown-rowhouses-art",
+    "title": "Charlottetown",
+    "description": "Lamps and windows glow along a street of old brick and clapboard houses in Charlottetown, Prince Edward Island, at dusk, with full window boxes, a horse chestnut and a bicycle by the steps.",
+    "gif": "gallery/charlottetown-rowhouses-art.gif"
+   }
+  },
+  {
+   "template": "glowing-bay",
+   "title": "Glowing Bay",
+   "description": "A summer night on a calm Prince Edward Island bay: every paddle stroke of two kayaks stirs up blue-green light, under the stars and a dark red cliff.",
+   "tags": [
+    "pei",
+    "kayak",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/glowing-bay.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E4FFEA",
+   "date": "#FFC6A4",
+   "art": {
+    "template": "glowing-bay-art",
+    "title": "Glowing Bay",
+    "description": "A summer night on a calm Prince Edward Island bay: every paddle stroke of two kayaks stirs up blue-green light, under the stars and a dark red cliff.",
+    "gif": "gallery/glowing-bay-art.gif"
+   }
+  },
+  {
+   "template": "red-clay-road",
+   "title": "Heritage Road",
+   "description": "A red clay road on Prince Edward Island tunnels under old maples toward the evening light, a bicycle left against the fence, and a fox trots on ahead.",
+   "tags": [
+    "pei",
+    "fox",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/red-clay-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#E4FFEA",
+   "date": "#FFC6A4",
+   "art": {
+    "template": "red-clay-road-art",
+    "title": "Heritage Road",
+    "description": "A red clay road on Prince Edward Island tunnels under old maples toward the evening light, a bicycle left against the fence, and a fox trots on ahead.",
+    "gif": "gallery/red-clay-road-art.gif"
+   }
+  },
+  {
+   "template": "potato-blossom-field",
+   "title": "Potato Blossom",
+   "description": "Potato rows in white and mauve flower curve over a hill of red soil to the sea on Prince Edward Island, while a small tractor works along the crest and bees visit the blossom.",
+   "tags": [
+    "pei",
+    "farm",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/potato-blossom-field.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "potato-blossom-field-art",
+    "title": "Potato Blossom",
+    "description": "Potato rows in white and mauve flower curve over a hill of red soil to the sea on Prince Edward Island, while a small tractor works along the crest and bees visit the blossom.",
+    "gif": "gallery/potato-blossom-field-art.gif"
+   }
+  },
+  {
+   "template": "greenwich-boardwalk",
+   "title": "Floating Boardwalk",
+   "description": "A boardwalk floats across a pond to the high pale dunes of Greenwich, Prince Edward Island. Walkers cross it, cattails sway and swallows dip to the water.",
+   "tags": [
+    "pei",
+    "dunes",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/greenwich-boardwalk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "greenwich-boardwalk-art",
+    "title": "Floating Boardwalk",
+    "description": "A boardwalk floats across a pond to the high pale dunes of Greenwich, Prince Edward Island. Walkers cross it, cattails sway and swallows dip to the water.",
+    "gif": "gallery/greenwich-boardwalk-art.gif"
+   }
+  },
+  {
+   "template": "red-cliffs-cavendish",
+   "title": "Red Cliffs",
+   "description": "Late sun on the red sandstone cliffs of Cavendish, Prince Edward Island: small waves run up a pale beach, swimmers splash, and a cormorant dries its wings on a sea stack.",
+   "tags": [
+    "pei",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/red-cliffs-cavendish.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "red-cliffs-cavendish-art",
+    "title": "Red Cliffs",
+    "description": "Late sun on the red sandstone cliffs of Cavendish, Prince Edward Island: small waves run up a pale beach, swimmers splash, and a cormorant dries its wings on a sea stack.",
+    "gif": "gallery/red-cliffs-cavendish-art.gif"
+   }
+  },
+  {
+   "template": "hay-bales-shore",
+   "title": "Hay by the Sea",
+   "description": "Round hay bales cast long shadows on a shorn gold field above the sea on Prince Edward Island, while a harrier hunts low over the stubble near a red barn.",
+   "tags": [
+    "pei",
+    "farm",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/hay-bales-shore.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "hay-bales-shore-art",
+    "title": "Hay by the Sea",
+    "description": "Round hay bales cast long shadows on a shorn gold field above the sea on Prince Edward Island, while a harrier hunts low over the stubble near a red barn.",
+    "gif": "gallery/hay-bales-shore-art.gif"
+   }
+  },
+  {
+   "template": "mussel-kitchen",
+   "title": "Mussels for Supper",
+   "description": "A red pot of blue mussels steams on a farmhouse table on Prince Edward Island. A hand dips one in butter, a hopeful cat watches, and the red shore and the bay lie outside the window.",
+   "tags": [
+    "pei",
+    "seafood",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "creative",
+   "face_gif": "gallery/mussel-kitchen.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "mussel-kitchen-art",
+    "title": "Mussels for Supper",
+    "description": "A red pot of blue mussels steams on a farmhouse table on Prince Edward Island. A hand dips one in butter, a hopeful cat watches, and the red shore and the bay lie outside the window.",
+    "gif": "gallery/mussel-kitchen-art.gif"
+   }
+  },
+  {
+   "template": "oyster-tongers-bay",
+   "title": "Oyster Bay",
+   "description": "Dawn on a glassy bay in Prince Edward Island: from a small flat dory one person lifts oysters with long wooden tongs while another sorts them, and a great blue heron fishes in the shallows.",
+   "tags": [
+    "pei",
+    "oysters",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/oyster-tongers-bay.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "oyster-tongers-bay-art",
+    "title": "Oyster Bay",
+    "description": "Dawn on a glassy bay in Prince Edward Island: from a small flat dory one person lifts oysters with long wooden tongs while another sorts them, and a great blue heron fishes in the shallows.",
+    "gif": "gallery/oyster-tongers-bay-art.gif"
+   }
+  },
+  {
+   "template": "victoria-by-the-sea",
+   "title": "Victoria by the Sea",
+   "description": "Evening sun on the little square lighthouse and painted sheds of Victoria, Prince Edward Island: two friends carry a yellow kayak down the red sand and back, under a string of bunting.",
+   "tags": [
+    "pei",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "creative",
+   "face_gif": "gallery/victoria-by-the-sea.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "victoria-by-the-sea-art",
+    "title": "Victoria by the Sea",
+    "description": "Evening sun on the little square lighthouse and painted sheds of Victoria, Prince Edward Island: two friends carry a yellow kayak down the red sand and back, under a string of bunting.",
+    "gif": "gallery/victoria-by-the-sea-art.gif"
+   }
+  },
+  {
+   "template": "north-cape-turbines",
+   "title": "North Cape",
+   "description": "Wind turbines turn over a small white lighthouse at North Cape, Prince Edward Island, where two tides meet in a line of foam and harbour seals bask on the long red reef.",
+   "tags": [
+    "pei",
+    "seals",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/north-cape-turbines.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "north-cape-turbines-art",
+    "title": "North Cape",
+    "description": "Wind turbines turn over a small white lighthouse at North Cape, Prince Edward Island, where two tides meet in a line of foam and harbour seals bask on the long red reef.",
+    "gif": "gallery/north-cape-turbines-art.gif"
+   }
+  },
+  {
+   "template": "confederation-trail",
+   "title": "Confederation Trail",
+   "description": "Cyclists ride an old rail bed over a low wooden trestle across a tidal river on Prince Edward Island, while an osprey brings a fish home to the nest on its pole.",
+   "tags": [
+    "pei",
+    "cycling",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/confederation-trail.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "confederation-trail-art",
+    "title": "Confederation Trail",
+    "description": "Cyclists ride an old rail bed over a low wooden trestle across a tidal river on Prince Edward Island, while an osprey brings a fish home to the nest on its pole.",
+    "gif": "gallery/confederation-trail-art.gif"
+   }
+  },
+  {
+   "template": "singing-sands",
+   "title": "Singing Sands",
+   "description": "At Basin Head, Prince Edward Island, children jump one after another from a low wooden bridge into a clear channel, kites fly over the wide white beach and the sand squeaks underfoot.",
+   "tags": [
+    "pei",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "prince-edward-island",
+   "category": "nature",
+   "face_gif": "gallery/singing-sands.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#08342C",
+   "date": "#5C120E",
+   "art": {
+    "template": "singing-sands-art",
+    "title": "Singing Sands",
+    "description": "At Basin Head, Prince Edward Island, children jump one after another from a low wooden bridge into a clear channel, kites fly over the wide white beach and the sand squeaks underfoot.",
+    "gif": "gallery/singing-sands-art.gif"
    }
   }
  ]
