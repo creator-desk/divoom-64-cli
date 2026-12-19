@@ -778,6 +778,28 @@
     "blackfoot-fly-fishing-art",
     "county-dance-grange-art"
    ]
+  },
+  {
+   "id": "alberta",
+   "title": "Alberta",
+   "description": "Alberta in August: turquoise lakes, icefields, dinosaur badlands and prairie evenings, in animated pixel art.",
+   "soundtrack": "soundtrack-alberta",
+   "designs": [
+    "icefields-parkway-art",
+    "waterton-prairie-wind-art",
+    "calgary-footbridge-art",
+    "maligne-lake-art",
+    "sunflower-prairie-storm-art",
+    "perseid-campfire-prairie-art",
+    "edmonton-river-valley-art",
+    "banff-hot-pool-art",
+    "drumheller-hoodoos-art",
+    "grain-elevator-row-art",
+    "dinosaur-dig-art",
+    "moraine-lake-canoes-art",
+    "athabasca-glacier-toe-art",
+    "jasper-elk-river-art"
+   ]
   }
  ]
 }
