@@ -335,6 +335,11 @@
    "id": "northwest-territories",
    "title": "Northwest Territories",
    "about": "The Northwest Territories in late summer: pingos, canyons, caribou, houseboats and long auroras."
+  },
+  {
+   "id": "film-summer-matinee",
+   "title": "Film IV: Summer Matinee",
+   "about": "Summer film genres, each a scene of our own: beach party, storm chasers, the big game, the musical."
   }
  ],
  "designs": [
@@ -18319,6 +18324,236 @@
     "title": "Alexandra Falls",
     "description": "The wide brown Hay River drops over a limestone lip into a deep gorge, a rainbow in its mist, gold aspens on the rim and visitors at the lookout rail.",
     "gif": "gallery/alexandra-falls-art.gif"
+   }
+  },
+  {
+   "template": "beach-party-movie",
+   "title": "Beach Party",
+   "description": "Friends twist on the sand by a surf shack with a glowing jukebox, tall striped boards and an old wood-panelled wagon, while a surfer rides the last wave of the afternoon.",
+   "tags": [
+    "beach",
+    "surf",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/beach-party-movie.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081440",
+   "date": "#38022C",
+   "art": {
+    "template": "beach-party-movie-art",
+    "title": "Beach Party",
+    "description": "Friends twist on the sand by a surf shack with a glowing jukebox, tall striped boards and an old wood-panelled wagon, while a surfer rides the last wave of the afternoon.",
+    "gif": "gallery/beach-party-movie-art.gif"
+   }
+  },
+  {
+   "template": "storm-chasers",
+   "title": "Storm Chasers",
+   "description": "A turquoise pickup races down a dirt road through windblown wheat as a tornado crosses the field behind it and lightning glows inside the storm.",
+   "tags": [
+    "storm",
+    "tornado",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/storm-chasers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6DC",
+   "date": "#FFCB6E",
+   "art": {
+    "template": "storm-chasers-art",
+    "title": "Storm Chasers",
+    "description": "A turquoise pickup races down a dirt road through windblown wheat as a tornado crosses the field behind it and lightning glows inside the storm.",
+    "gif": "gallery/storm-chasers-art.gif"
+   }
+  },
+  {
+   "template": "bottom-of-the-ninth",
+   "title": "Bottom of the Ninth",
+   "description": "A night ball game under the lights: the batter swings, the ball sails over the fence and the whole crowd rises.",
+   "tags": [
+    "baseball",
+    "movienight",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/bottom-of-the-ninth.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4D6",
+   "date": "#A6F0CC",
+   "art": {
+    "template": "bottom-of-the-ninth-art",
+    "title": "Bottom of the Ninth",
+    "description": "A night ball game under the lights: the batter swings, the ball sails over the fence and the whole crowd rises.",
+    "gif": "gallery/bottom-of-the-ninth-art.gif"
+   }
+  },
+  {
+   "template": "dojo-showdown",
+   "title": "Dojo Showdown",
+   "description": "Two friends spar in a courtyard of wooden training posts, gold and red leaves whirling round them, and finish with a bow.",
+   "tags": [
+    "martialarts",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/dojo-showdown.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#1A1440",
+   "date": "#4C0826",
+   "art": {
+    "template": "dojo-showdown-art",
+    "title": "Dojo Showdown",
+    "description": "Two friends spar in a courtyard of wooden training posts, gold and red leaves whirling round them, and finish with a bow.",
+    "gif": "gallery/dojo-showdown-art.gif"
+   }
+  },
+  {
+   "template": "the-lost-world",
+   "title": "The Lost World",
+   "description": "After Arthur Conan Doyle's novel The Lost World (1912) and the silent film of 1925. Explorers on a jungle plateau duck among the ferns as a huge long-necked dinosaur rises over the trees for a mouthful of leaves.",
+   "tags": [
+    "dinosaur",
+    "silentfilm",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/the-lost-world.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06120F",
+   "date": "#3A040C",
+   "art": {
+    "template": "the-lost-world-art",
+    "title": "The Lost World",
+    "description": "After Arthur Conan Doyle's novel The Lost World (1912) and the silent film of 1925. Explorers on a jungle plateau duck among the ferns as a huge long-necked dinosaur rises over the trees for a mouthful of leaves.",
+    "gif": "gallery/the-lost-world-art.gif"
+   }
+  },
+  {
+   "template": "rooftop-hero",
+   "title": "Rooftop Hero",
+   "description": "A caped hero leaps from rooftop to rooftop as the sun comes up behind the city, pigeons scatter, and a neighbour with a morning cup looks up.",
+   "tags": [
+    "superhero",
+    "movienight",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/rooftop-hero.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2440",
+   "date": "#48062E",
+   "art": {
+    "template": "rooftop-hero-art",
+    "title": "Rooftop Hero",
+    "description": "A caped hero leaps from rooftop to rooftop as the sun comes up behind the city, pigeons scatter, and a neighbour with a morning cup looks up.",
+    "gif": "gallery/rooftop-hero-art.gif"
+   }
+  },
+  {
+   "template": "big-number",
+   "title": "Big Number",
+   "description": "A whole street breaks into a dance number: baker, florist, courier and neighbours kick and turn in one row while the fire escape answers every step.",
+   "tags": [
+    "musical",
+    "dance",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/big-number.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6DE",
+   "date": "#FFD2B8",
+   "art": {
+    "template": "big-number-art",
+    "title": "Big Number",
+    "description": "A whole street breaks into a dance number: baker, florist, courier and neighbours kick and turn in one row while the fire escape answers every step.",
+    "gif": "gallery/big-number-art.gif"
+   }
+  },
+  {
+   "template": "coast-chase",
+   "title": "Coastal Chase",
+   "description": "A coral convertible drifts round a hairpin high above a blue summer sea, dust curling from its wheels, while a small helicopter keeps pace and the passenger waves.",
+   "tags": [
+    "car",
+    "summer",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/coast-chase.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFDF0",
+   "date": "#FFEFA6",
+   "art": {
+    "template": "coast-chase-art",
+    "title": "Coastal Chase",
+    "description": "A coral convertible drifts round a hairpin high above a blue summer sea, dust curling from its wheels, while a small helicopter keeps pace and the passenger waves.",
+    "gif": "gallery/coast-chase-art.gif"
+   }
+  },
+  {
+   "template": "rooftop-cinema",
+   "title": "Open-Air Cinema",
+   "description": "Neighbours in striped deckchairs on a city roof watch a film on the brick wall next door: a little boat, a moonlit sea and a whale that comes up to say hello.",
+   "tags": [
+    "cinema",
+    "summernight",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/rooftop-cinema.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DC",
+   "date": "#FFC27A",
+   "art": {
+    "template": "rooftop-cinema-art",
+    "title": "Open-Air Cinema",
+    "description": "Neighbours in striped deckchairs on a city roof watch a film on the brick wall next door: a little boat, a moonlit sea and a whale that comes up to say hello.",
+    "gif": "gallery/rooftop-cinema-art.gif"
+   }
+  },
+  {
+   "template": "sunken-treasure",
+   "title": "Sunken Treasure",
+   "description": "Two divers find an old wooden chest spilling gold coins beside a sunken galleon; one lifts a coin into the light as small fish scatter.",
+   "tags": [
+    "ocean",
+    "adventure",
+    "pixelart"
+   ],
+   "collection": "film-summer-matinee",
+   "category": "creative",
+   "face_gif": "gallery/sunken-treasure.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFFF4",
+   "date": "#FFEFA8",
+   "art": {
+    "template": "sunken-treasure-art",
+    "title": "Sunken Treasure",
+    "description": "Two divers find an old wooden chest spilling gold coins beside a sunken galleon; one lifts a coin into the light as small fish scatter.",
+    "gif": "gallery/sunken-treasure-art.gif"
    }
   }
  ]

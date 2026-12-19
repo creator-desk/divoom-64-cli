@@ -1,6 +1,6 @@
 # Designs
 
-782 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+792 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -85,6 +85,7 @@ draws them and says how to change one or make your own.
 - [Nunavut](#nunavut)
 - [Minnesota](#minnesota)
 - [Northwest Territories](#northwest-territories)
+- [Film IV: Summer Matinee](#film-summer-matinee)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -971,6 +972,19 @@ The Northwest Territories in late summer: pingos, canyons, caribou, houseboats a
 <tr><td align="center" valign="top"><img src="gallery/yellowknife-houseboats-aurora.gif" width="120" alt="Houseboat Bay, clock face"> <img src="gallery/yellowknife-houseboats-aurora-art.gif" width="120" alt="Houseboat Bay, art version"><br><b>Houseboat Bay</b><br><code>@yellowknife-houseboats-aurora</code><br><code>@yellowknife-houseboats-aurora-art</code></td><td align="center" valign="top"><img src="gallery/aurora-watch-fire.gif" width="120" alt="Aurora Watch, clock face"> <img src="gallery/aurora-watch-fire-art.gif" width="120" alt="Aurora Watch, art version"><br><b>Aurora Watch</b><br><code>@aurora-watch-fire</code><br><code>@aurora-watch-fire-art</code></td><td align="center" valign="top"><img src="gallery/cirque-climbers-tent.gif" width="120" alt="Cirque of the Unclimbables, clock face"> <img src="gallery/cirque-climbers-tent-art.gif" width="120" alt="Cirque of the Unclimbables, art version"><br><b>Cirque of the Unclimbables</b><br><code>@cirque-climbers-tent</code><br><code>@cirque-climbers-tent-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/mackenzie-delta-flight.gif" width="120" alt="The Delta, clock face"> <img src="gallery/mackenzie-delta-flight-art.gif" width="120" alt="The Delta, art version"><br><b>The Delta</b><br><code>@mackenzie-delta-flight</code><br><code>@mackenzie-delta-flight-art</code></td><td align="center" valign="top"><img src="gallery/nahanni-first-canyon.gif" width="120" alt="First Canyon, clock face"> <img src="gallery/nahanni-first-canyon-art.gif" width="120" alt="First Canyon, art version"><br><b>First Canyon</b><br><code>@nahanni-first-canyon</code><br><code>@nahanni-first-canyon-art</code></td><td align="center" valign="top"><img src="gallery/great-slave-sail.gif" width="120" alt="Great Slave Lake, clock face"> <img src="gallery/great-slave-sail-art.gif" width="120" alt="Great Slave Lake, art version"><br><b>Great Slave Lake</b><br><code>@great-slave-sail</code><br><code>@great-slave-sail-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/great-bear-trout.gif" width="120" alt="Great Bear Lake, clock face"> <img src="gallery/great-bear-trout-art.gif" width="120" alt="Great Bear Lake, art version"><br><b>Great Bear Lake</b><br><code>@great-bear-trout</code><br><code>@great-bear-trout-art</code></td><td align="center" valign="top"><img src="gallery/alexandra-falls.gif" width="120" alt="Alexandra Falls, clock face"> <img src="gallery/alexandra-falls-art.gif" width="120" alt="Alexandra Falls, art version"><br><b>Alexandra Falls</b><br><code>@alexandra-falls</code><br><code>@alexandra-falls-art</code></td></tr>
+</table>
+
+<a id="film-summer-matinee"></a>
+
+## Film IV: Summer Matinee
+
+Summer film genres, each a scene of our own: beach party, storm chasers, the big game, the musical.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/beach-party-movie.gif" width="120" alt="Beach Party, clock face"> <img src="gallery/beach-party-movie-art.gif" width="120" alt="Beach Party, art version"><br><b>Beach Party</b><br><code>@beach-party-movie</code><br><code>@beach-party-movie-art</code></td><td align="center" valign="top"><img src="gallery/storm-chasers.gif" width="120" alt="Storm Chasers, clock face"> <img src="gallery/storm-chasers-art.gif" width="120" alt="Storm Chasers, art version"><br><b>Storm Chasers</b><br><code>@storm-chasers</code><br><code>@storm-chasers-art</code></td><td align="center" valign="top"><img src="gallery/bottom-of-the-ninth.gif" width="120" alt="Bottom of the Ninth, clock face"> <img src="gallery/bottom-of-the-ninth-art.gif" width="120" alt="Bottom of the Ninth, art version"><br><b>Bottom of the Ninth</b><br><code>@bottom-of-the-ninth</code><br><code>@bottom-of-the-ninth-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/dojo-showdown.gif" width="120" alt="Dojo Showdown, clock face"> <img src="gallery/dojo-showdown-art.gif" width="120" alt="Dojo Showdown, art version"><br><b>Dojo Showdown</b><br><code>@dojo-showdown</code><br><code>@dojo-showdown-art</code></td><td align="center" valign="top"><img src="gallery/the-lost-world.gif" width="120" alt="The Lost World, clock face"> <img src="gallery/the-lost-world-art.gif" width="120" alt="The Lost World, art version"><br><b>The Lost World</b><br><code>@the-lost-world</code><br><code>@the-lost-world-art</code></td><td align="center" valign="top"><img src="gallery/rooftop-hero.gif" width="120" alt="Rooftop Hero, clock face"> <img src="gallery/rooftop-hero-art.gif" width="120" alt="Rooftop Hero, art version"><br><b>Rooftop Hero</b><br><code>@rooftop-hero</code><br><code>@rooftop-hero-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/big-number.gif" width="120" alt="Big Number, clock face"> <img src="gallery/big-number-art.gif" width="120" alt="Big Number, art version"><br><b>Big Number</b><br><code>@big-number</code><br><code>@big-number-art</code></td><td align="center" valign="top"><img src="gallery/coast-chase.gif" width="120" alt="Coastal Chase, clock face"> <img src="gallery/coast-chase-art.gif" width="120" alt="Coastal Chase, art version"><br><b>Coastal Chase</b><br><code>@coast-chase</code><br><code>@coast-chase-art</code></td><td align="center" valign="top"><img src="gallery/rooftop-cinema.gif" width="120" alt="Open-Air Cinema, clock face"> <img src="gallery/rooftop-cinema-art.gif" width="120" alt="Open-Air Cinema, art version"><br><b>Open-Air Cinema</b><br><code>@rooftop-cinema</code><br><code>@rooftop-cinema-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/sunken-treasure.gif" width="120" alt="Sunken Treasure, clock face"> <img src="gallery/sunken-treasure-art.gif" width="120" alt="Sunken Treasure, art version"><br><b>Sunken Treasure</b><br><code>@sunken-treasure</code><br><code>@sunken-treasure-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>

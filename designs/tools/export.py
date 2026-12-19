@@ -150,6 +150,8 @@ COLLECTIONS = [
      "Minnesota in late August: canoe country, a cliff lighthouse, wild rice, the fair and calling loons."),
     ("northwest-territories", "Northwest Territories",
      "The Northwest Territories in late summer: pingos, canyons, caribou, houseboats and long auroras."),
+    ("film-summer-matinee", "Film IV: Summer Matinee",
+     "Summer film genres, each a scene of our own: beach party, storm chasers, the big game, the musical."),
 ]
 
 MEMBERS = {
@@ -348,6 +350,8 @@ MEMBERS = {
                  "virginia-falls-nahanni", "inuvik-long-dusk", "yellowknife-houseboats-aurora",
                  "aurora-watch-fire", "cirque-climbers-tent", "mackenzie-delta-flight", "nahanni-first-canyon",
                  "great-slave-sail", "great-bear-trout", "alexandra-falls"],
+    "film-summer-matinee": ["beach-party-movie", "storm-chasers", "bottom-of-the-ninth", "dojo-showdown", "the-lost-world",
+                 "rooftop-hero", "big-number", "coast-chase", "rooftop-cinema", "sunken-treasure"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
