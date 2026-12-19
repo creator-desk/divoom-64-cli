@@ -148,6 +148,8 @@ COLLECTIONS = [
      "Nunavut in August: narwhals, tundra flowers, bright northern towns and ice that never quite leaves."),
     ("minnesota", "Minnesota",
      "Minnesota in late August: canoe country, a cliff lighthouse, wild rice, the fair and calling loons."),
+    ("northwest-territories", "Northwest Territories",
+     "The Northwest Territories in late summer: pingos, canyons, caribou, houseboats and long auroras."),
 ]
 
 MEMBERS = {
@@ -342,6 +344,10 @@ MEMBERS = {
                  "boundary-waters-portage", "wild-rice-lake", "duluth-lift-bridge", "monarch-prairie",
                  "loon-family-lake", "gooseberry-cascade", "bluff-country-river", "butter-corn-stand",
                  "headwaters-stones", "minneapolis-stone-arch", "lake-cabin-screen-porch"],
+    "northwest-territories": ["tuktoyaktuk-pingos", "smoking-hills", "bush-cabin-woodsmoke", "caribou-autumn-crossing",
+                 "virginia-falls-nahanni", "inuvik-long-dusk", "yellowknife-houseboats-aurora",
+                 "aurora-watch-fire", "cirque-climbers-tent", "mackenzie-delta-flight", "nahanni-first-canyon",
+                 "great-slave-sail", "great-bear-trout", "alexandra-falls"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
