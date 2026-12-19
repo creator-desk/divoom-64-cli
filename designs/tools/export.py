@@ -146,6 +146,8 @@ COLLECTIONS = [
      "Alberta in August: the Icefields Parkway, Moraine Lake, elk, prairie storms, grain elevators and dinosaurs."),
     ("nunavut", "Nunavut",
      "Nunavut in August: narwhals, tundra flowers, bright northern towns and ice that never quite leaves."),
+    ("minnesota", "Minnesota",
+     "Minnesota in late August: canoe country, a cliff lighthouse, wild rice, the fair and calling loons."),
 ]
 
 MEMBERS = {
@@ -336,6 +338,10 @@ MEMBERS = {
                  "floe-edge-walrus", "narwhal-sound", "cambridge-bay-first-aurora", "bylot-seabird-cliffs",
                  "arctic-char-drying", "arctic-football", "sealift-day", "ice-cap-flight", "auyuittuq-asgard",
                  "soper-river-falls"],
+    "minnesota": ["split-rock-light", "voyageurs-houseboat-aurora", "fair-food-on-a-stick",
+                 "boundary-waters-portage", "wild-rice-lake", "duluth-lift-bridge", "monarch-prairie",
+                 "loon-family-lake", "gooseberry-cascade", "bluff-country-river", "butter-corn-stand",
+                 "headwaters-stones", "minneapolis-stone-arch", "lake-cabin-screen-porch"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
