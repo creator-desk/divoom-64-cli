@@ -14,8 +14,9 @@
   Lights), Newfoundland and Labrador (14, Iceberg Alley), Nova Scotia
   (14, Bluenose Reel), South Dakota (14, Badlands Bloom), Wyoming (14,
   High Meadows), Manitoba (14, Prairie Sky), Maine (14, Granite Cove),
-  Prince Edward Island (13, Red Clay Shore), Michigan (14, Inland Sea) and
-  Montana (14, Big Sky), each named after its place.
+  Prince Edward Island (13, Red Clay Shore), Michigan (14, Inland Sea),
+  Montana (14, Big Sky) and Alberta (14, Icefield Light), each named after
+  its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.
