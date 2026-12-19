@@ -325,6 +325,11 @@
    "id": "nunavut",
    "title": "Nunavut",
    "about": "Nunavut in August: narwhals, tundra flowers, bright northern towns and ice that never quite leaves."
+  },
+  {
+   "id": "minnesota",
+   "title": "Minnesota",
+   "about": "Minnesota in late August: canoe country, a cliff lighthouse, wild rice, the fair and calling loons."
   }
  ],
  "designs": [
@@ -17664,6 +17669,328 @@
     "title": "Soper River",
     "description": "The Soper River pours over a broad ledge in a green valley in Nunavut, where three friends have pulled up their raft among dwarf willow and purple saxifrage.",
     "gif": "gallery/soper-river-falls-art.gif"
+   }
+  },
+  {
+   "template": "split-rock-light",
+   "title": "Split Rock",
+   "description": "A small yellow-brick lighthouse on a sheer cliff over Lake Superior at dusk, its lamp lit, a long swell breaking far below.",
+   "tags": [
+    "minnesota",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/split-rock-light.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAEC",
+   "date": "#FFC2DC",
+   "art": {
+    "template": "split-rock-light-art",
+    "title": "Split Rock",
+    "description": "A small yellow-brick lighthouse on a sheer cliff over Lake Superior at dusk, its lamp lit, a long swell breaking far below.",
+    "gif": "gallery/split-rock-light-art.gif"
+   }
+  },
+  {
+   "template": "voyageurs-houseboat-aurora",
+   "title": "Northern Nights",
+   "description": "A lit houseboat lies tied to a granite island in northern Minnesota, friends round a campfire on the rock, black pines and a faint aurora mirrored in the lake.",
+   "tags": [
+    "minnesota",
+    "aurora",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/voyageurs-houseboat-aurora.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAEC",
+   "date": "#FFC2DC",
+   "art": {
+    "template": "voyageurs-houseboat-aurora-art",
+    "title": "Northern Nights",
+    "description": "A lit houseboat lies tied to a granite island in northern Minnesota, friends round a campfire on the rock, black pines and a faint aurora mirrored in the lake.",
+    "gif": "gallery/voyageurs-houseboat-aurora-art.gif"
+   }
+  },
+  {
+   "template": "fair-food-on-a-stick",
+   "title": "On a Stick",
+   "description": "A bright stall at a fair on a late-summer night sells everything on a stick: a cook lifts a corn dog from the fryer and hands it over while a lit wheel turns behind.",
+   "tags": [
+    "minnesota",
+    "fairfood",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "creative",
+   "face_gif": "gallery/fair-food-on-a-stick.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAEC",
+   "date": "#FFC2DC",
+   "art": {
+    "template": "fair-food-on-a-stick-art",
+    "title": "On a Stick",
+    "description": "A bright stall at a fair on a late-summer night sells everything on a stick: a cook lifts a corn dog from the fryer and hands it over while a lit wheel turns behind.",
+    "gif": "gallery/fair-food-on-a-stick-art.gif"
+   }
+  },
+  {
+   "template": "boundary-waters-portage",
+   "title": "Portage",
+   "description": "A paddler carries a green canoe overhead along a pine path between two lakes in Minnesota's canoe country, as a chipmunk darts along its log to hide.",
+   "tags": [
+    "minnesota",
+    "canoe",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/boundary-waters-portage.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "boundary-waters-portage-art",
+    "title": "Portage",
+    "description": "A paddler carries a green canoe overhead along a pine path between two lakes in Minnesota's canoe country, as a chipmunk darts along its log to hide.",
+    "gif": "gallery/boundary-waters-portage-art.gif"
+   }
+  },
+  {
+   "template": "wild-rice-lake",
+   "title": "Wild Rice Lake",
+   "description": "Wood ducks rise from a narrow channel between tall beds of wild rice on a quiet Minnesota lake at sunrise, mist low on the water.",
+   "tags": [
+    "minnesota",
+    "woodduck",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/wild-rice-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "wild-rice-lake-art",
+    "title": "Wild Rice Lake",
+    "description": "Wood ducks rise from a narrow channel between tall beds of wild rice on a quiet Minnesota lake at sunrise, mist low on the water.",
+    "gif": "gallery/wild-rice-lake-art.gif"
+   }
+  },
+  {
+   "template": "duluth-lift-bridge",
+   "title": "Ship Coming In",
+   "description": "A huge ore ship slides under the raised steel lift bridge at Duluth on a late summer afternoon, as people wave from the pier and gulls wheel over its bow wave.",
+   "tags": [
+    "minnesota",
+    "ship",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "creative",
+   "face_gif": "gallery/duluth-lift-bridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "duluth-lift-bridge-art",
+    "title": "Ship Coming In",
+    "description": "A huge ore ship slides under the raised steel lift bridge at Duluth on a late summer afternoon, as people wave from the pier and gulls wheel over its bow wave.",
+    "gif": "gallery/duluth-lift-bridge-art.gif"
+   }
+  },
+  {
+   "template": "monarch-prairie",
+   "title": "Prairie Remnant",
+   "description": "Monarch butterflies gather on a single bur oak above purple coneflowers and big bluestem, in a last piece of Minnesota prairie with farm fields beyond.",
+   "tags": [
+    "minnesota",
+    "butterfly",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/monarch-prairie.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "monarch-prairie-art",
+    "title": "Prairie Remnant",
+    "description": "Monarch butterflies gather on a single bur oak above purple coneflowers and big bluestem, in a last piece of Minnesota prairie with farm fields beyond.",
+    "gif": "gallery/monarch-prairie-art.gif"
+   }
+  },
+  {
+   "template": "loon-family-lake",
+   "title": "Lake of Loons",
+   "description": "Two loons and their nearly grown grey chick float on a glassy Minnesota lake at dawn. One dives and brings up a small fish, while a fishing boat's ripple crosses the water below the misty pines.",
+   "tags": [
+    "minnesota",
+    "loon",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/loon-family-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "loon-family-lake-art",
+    "title": "Lake of Loons",
+    "description": "Two loons and their nearly grown grey chick float on a glassy Minnesota lake at dawn. One dives and brings up a small fish, while a fishing boat's ripple crosses the water below the misty pines.",
+    "gif": "gallery/loon-family-lake-art.gif"
+   }
+  },
+  {
+   "template": "gooseberry-cascade",
+   "title": "North Shore Falls",
+   "description": "Children wade below a stair of waterfalls over black rock on Minnesota's North Shore, as a merganser leads her ducklings round a boulder.",
+   "tags": [
+    "minnesota",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/gooseberry-cascade.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "gooseberry-cascade-art",
+    "title": "North Shore Falls",
+    "description": "Children wade below a stair of waterfalls over black rock on Minnesota's North Shore, as a merganser leads her ducklings round a boulder.",
+    "gif": "gallery/gooseberry-cascade-art.gif"
+   }
+  },
+  {
+   "template": "bluff-country-river",
+   "title": "Bluff Country",
+   "description": "A towboat pushes its barges down the wide Mississippi under Minnesota's limestone bluffs at sunset, as a bald eagle drops from its snag to glide over the lilies.",
+   "tags": [
+    "minnesota",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/bluff-country-river.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "bluff-country-river-art",
+    "title": "Bluff Country",
+    "description": "A towboat pushes its barges down the wide Mississippi under Minnesota's limestone bluffs at sunset, as a bald eagle drops from its snag to glide over the lilies.",
+    "gif": "gallery/bluff-country-river-art.gif"
+   }
+  },
+  {
+   "template": "butter-corn-stand",
+   "title": "Sweet Corn",
+   "description": "Cobs of sweet corn roast over low flames beside a tall cornfield in Minnesota's late sun. The cook brushes on melted butter, a wasp comes to look, and a small child beams with a cob in each hand.",
+   "tags": [
+    "minnesota",
+    "sweetcorn",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "creative",
+   "face_gif": "gallery/butter-corn-stand.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "butter-corn-stand-art",
+    "title": "Sweet Corn",
+    "description": "Cobs of sweet corn roast over low flames beside a tall cornfield in Minnesota's late sun. The cook brushes on melted butter, a wasp comes to look, and a small child beams with a cob in each hand.",
+    "gif": "gallery/butter-corn-stand-art.gif"
+   }
+  },
+  {
+   "template": "headwaters-stones",
+   "title": "Where It Starts",
+   "description": "A child hops across stepping stones where the Mississippi leaves a pine-ringed lake in Minnesota, a parent's hand held out behind and dragonflies over the clear brook.",
+   "tags": [
+    "minnesota",
+    "river",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/headwaters-stones.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#083426",
+   "date": "#6A1E0C",
+   "art": {
+    "template": "headwaters-stones-art",
+    "title": "Where It Starts",
+    "description": "A child hops across stepping stones where the Mississippi leaves a pine-ringed lake in Minnesota, a parent's hand held out behind and dragonflies over the clear brook.",
+    "gif": "gallery/headwaters-stones-art.gif"
+   }
+  },
+  {
+   "template": "minneapolis-stone-arch",
+   "title": "Stone Arch Bridge",
+   "description": "Cyclists cross an old stone arch bridge above the river falls in Minneapolis at blue hour, with the old mills beside it and the city's windows lighting up behind.",
+   "tags": [
+    "minnesota",
+    "minneapolis",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "creative",
+   "face_gif": "gallery/minneapolis-stone-arch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAEC",
+   "date": "#FFC2DC",
+   "art": {
+    "template": "minneapolis-stone-arch-art",
+    "title": "Stone Arch Bridge",
+    "description": "Cyclists cross an old stone arch bridge above the river falls in Minneapolis at blue hour, with the old mills beside it and the city's windows lighting up behind.",
+    "gif": "gallery/minneapolis-stone-arch-art.gif"
+   }
+  },
+  {
+   "template": "lake-cabin-screen-porch",
+   "title": "Screen Porch",
+   "description": "Three people play cards under one lamp on a screen porch by a lake in Minnesota, moths at the mesh, as the first rain starts on the water.",
+   "tags": [
+    "minnesota",
+    "cabin",
+    "pixelart"
+   ],
+   "collection": "minnesota",
+   "category": "nature",
+   "face_gif": "gallery/lake-cabin-screen-porch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFFAEC",
+   "date": "#FFC2DC",
+   "art": {
+    "template": "lake-cabin-screen-porch-art",
+    "title": "Screen Porch",
+    "description": "Three people play cards under one lamp on a screen porch by a lake in Minnesota, moths at the mesh, as the first rain starts on the water.",
+    "gif": "gallery/lake-cabin-screen-porch-art.gif"
    }
   }
  ]
