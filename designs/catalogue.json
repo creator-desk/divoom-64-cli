@@ -305,6 +305,11 @@
    "id": "prince-edward-island",
    "title": "Prince Edward Island",
    "about": "Prince Edward Island in July: red cliffs and red clay roads, Charlottetown, potato fields, mussels and a glowing bay."
+  },
+  {
+   "id": "michigan",
+   "title": "Michigan",
+   "about": "Michigan in July: dunes and lake piers, cherry orchards, Mackinac's carriages, Pictured Rocks and Detroit at night."
   }
  ],
  "designs": [
@@ -16356,6 +16361,328 @@
     "title": "Singing Sands",
     "description": "At Basin Head, Prince Edward Island, children jump one after another from a low wooden bridge into a clear channel, kites fly over the wide white beach and the sand squeaks underfoot.",
     "gif": "gallery/singing-sands-art.gif"
+   }
+  },
+  {
+   "template": "sleeping-dunes-overlook",
+   "title": "The Great Dunes",
+   "description": "A huge golden dune at Sleeping Bear drops straight into turquoise Lake Michigan: one climber leaps down to the water, others crawl back up, and a sail leans far out.",
+   "tags": [
+    "michigan",
+    "dunes",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/sleeping-dunes-overlook.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "sleeping-dunes-overlook-art",
+    "title": "The Great Dunes",
+    "description": "A huge golden dune at Sleeping Bear drops straight into turquoise Lake Michigan: one climber leaps down to the water, others crawl back up, and a sail leans far out.",
+    "gif": "gallery/sleeping-dunes-overlook-art.gif"
+   }
+  },
+  {
+   "template": "cherry-harvest",
+   "title": "Cherry Harvest",
+   "description": "Cherry time above Grand Traverse Bay: a picker on an orchard ladder fills a bucket from boughs heavy with red fruit, and a robin steals one cherry from a full crate.",
+   "tags": [
+    "michigan",
+    "cherries",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/cherry-harvest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "cherry-harvest-art",
+    "title": "Cherry Harvest",
+    "description": "Cherry time above Grand Traverse Bay: a picker on an orchard ladder fills a bucket from boughs heavy with red fruit, and a robin steals one cherry from a full crate.",
+    "gif": "gallery/cherry-harvest-art.gif"
+   }
+  },
+  {
+   "template": "mackinac-carriage-street",
+   "title": "Island Without Cars",
+   "description": "Horse carriages and bicycles on Mackinac Island, where there are no cars: two bay horses walk an open carriage past painted shopfronts and red geraniums, and a small dog rides by in a bicycle basket.",
+   "tags": [
+    "michigan",
+    "mackinac",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "creative",
+   "face_gif": "gallery/mackinac-carriage-street.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "mackinac-carriage-street-art",
+    "title": "Island Without Cars",
+    "description": "Horse carriages and bicycles on Mackinac Island, where there are no cars: two bay horses walk an open carriage past painted shopfronts and red geraniums, and a small dog rides by in a bicycle basket.",
+    "gif": "gallery/mackinac-carriage-street-art.gif"
+   }
+  },
+  {
+   "template": "grand-haven-pier",
+   "title": "Pier Light",
+   "description": "The red lighthouse at the end of the long pier at Grand Haven at sunset: waves burst over the deck, anglers fish under the raised catwalk and the lamp slowly warms.",
+   "tags": [
+    "michigan",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/grand-haven-pier.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "grand-haven-pier-art",
+    "title": "Pier Light",
+    "description": "The red lighthouse at the end of the long pier at Grand Haven at sunset: waves burst over the deck, anglers fish under the raised catwalk and the lamp slowly warms.",
+    "gif": "gallery/grand-haven-pier-art.gif"
+   }
+  },
+  {
+   "template": "pictured-rocks-kayaks",
+   "title": "Pictured Rocks",
+   "description": "Three kayaks glide over clear green shallows on Lake Superior, under a tall sandstone cliff streaked orange, green and black by mineral water, toward a natural arch.",
+   "tags": [
+    "michigan",
+    "kayak",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/pictured-rocks-kayaks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "pictured-rocks-kayaks-art",
+    "title": "Pictured Rocks",
+    "description": "Three kayaks glide over clear green shallows on Lake Superior, under a tall sandstone cliff streaked orange, green and black by mineral water, toward a natural arch.",
+    "gif": "gallery/pictured-rocks-kayaks-art.gif"
+   }
+  },
+  {
+   "template": "cruise-night",
+   "title": "Cruise Night",
+   "description": "Old cars in candy colours roll past a neon diner at dusk on a Michigan summer night, the glow sliding along their chrome, while neighbours watch from folding chairs and wave.",
+   "tags": [
+    "michigan",
+    "cars",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "creative",
+   "face_gif": "gallery/cruise-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#DCFCFF",
+   "date": "#FFD690",
+   "art": {
+    "template": "cruise-night-art",
+    "title": "Cruise Night",
+    "description": "Old cars in candy colours roll past a neon diner at dusk on a Michigan summer night, the glow sliding along their chrome, while neighbours watch from folding chairs and wave.",
+    "gif": "gallery/cruise-night-art.gif"
+   }
+  },
+  {
+   "template": "detroit-riverfront-night",
+   "title": "Detroit Riverfront",
+   "description": "Detroit's round glass towers shine on the river at night as a saxophonist plays on the riverwalk, a carousel of river creatures turns and a freighter's lights slide by.",
+   "tags": [
+    "detroit",
+    "michigan",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "creative",
+   "face_gif": "gallery/detroit-riverfront-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#DCFCFF",
+   "date": "#FFD690",
+   "art": {
+    "template": "detroit-riverfront-night-art",
+    "title": "Detroit Riverfront",
+    "description": "Detroit's round glass towers shine on the river at night as a saxophonist plays on the riverwalk, a carousel of river creatures turns and a freighter's lights slide by.",
+    "gif": "gallery/detroit-riverfront-night-art.gif"
+   }
+  },
+  {
+   "template": "torch-lake-sandbar",
+   "title": "Sandbar Sunday",
+   "description": "A pale sandbar in the glass-green water of Torch Lake: boats at anchor, umbrellas, a swim ring, and a dog riding the bow of a paddleboard.",
+   "tags": [
+    "michigan",
+    "lake",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/torch-lake-sandbar.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "torch-lake-sandbar-art",
+    "title": "Sandbar Sunday",
+    "description": "A pale sandbar in the glass-green water of Torch Lake: boats at anchor, umbrellas, a swim ring, and a dog riding the bow of a paddleboard.",
+    "gif": "gallery/torch-lake-sandbar-art.gif"
+   }
+  },
+  {
+   "template": "petoskey-stone-hunt",
+   "title": "Stone Hunting",
+   "description": "A small wave slides over a pebble beach on Lake Michigan and a Petoskey stone's honeycomb pattern shines out, while people with rolled trousers look for more in the last sun.",
+   "tags": [
+    "michigan",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/petoskey-stone-hunt.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "petoskey-stone-hunt-art",
+    "title": "Stone Hunting",
+    "description": "A small wave slides over a pebble beach on Lake Michigan and a Petoskey stone's honeycomb pattern shines out, while people with rolled trousers look for more in the last sun.",
+    "gif": "gallery/petoskey-stone-hunt-art.gif"
+   }
+  },
+  {
+   "template": "keweenaw-copper-light",
+   "title": "Keweenaw",
+   "description": "Cyclists roll down a ridge road on Michigan's Keweenaw Peninsula below an old copper mine's shaft house, Lake Superior gleaming beyond and thimbleberries ripe beside the road.",
+   "tags": [
+    "michigan",
+    "keweenaw",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/keweenaw-copper-light.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "keweenaw-copper-light-art",
+    "title": "Keweenaw",
+    "description": "Cyclists roll down a ridge road on Michigan's Keweenaw Peninsula below an old copper mine's shaft house, Lake Superior gleaming beyond and thimbleberries ripe beside the road.",
+    "gif": "gallery/keweenaw-copper-light-art.gif"
+   }
+  },
+  {
+   "template": "isle-royale-moose",
+   "title": "Isle Royale",
+   "description": "A bull moose swims across a quiet harbour of Isle Royale at dawn, from one spruce islet to the next, and its wake rocks a small seaplane at the dock.",
+   "tags": [
+    "michigan",
+    "moose",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/isle-royale-moose.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "isle-royale-moose-art",
+    "title": "Isle Royale",
+    "description": "A bull moose swims across a quiet harbour of Isle Royale at dawn, from one spruce islet to the next, and its wake rocks a small seaplane at the dock.",
+    "gif": "gallery/isle-royale-moose-art.gif"
+   }
+  },
+  {
+   "template": "tahquamenon-falls",
+   "title": "Tahquamenon Falls",
+   "description": "The wide brown Tahquamenon River pours over its curved sandstone lip in Michigan's deep forest, cream foam turns on the dark pool, and a kingfisher dives from its branch.",
+   "tags": [
+    "michigan",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/tahquamenon-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06304C",
+   "date": "#66062C",
+   "art": {
+    "template": "tahquamenon-falls-art",
+    "title": "Tahquamenon Falls",
+    "description": "The wide brown Tahquamenon River pours over its curved sandstone lip in Michigan's deep forest, cream foam turns on the dark pool, and a kingfisher dives from its branch.",
+    "gif": "gallery/tahquamenon-falls-art.gif"
+   }
+  },
+  {
+   "template": "straits-bridge-dusk",
+   "title": "The Big Bridge",
+   "description": "The long suspension bridge across the Straits of Mackinac lit at dusk, as a lake freighter passes beneath and gulls glide over the water.",
+   "tags": [
+    "michigan",
+    "bridge",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/straits-bridge-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#DCFCFF",
+   "date": "#FFD690",
+   "art": {
+    "template": "straits-bridge-dusk-art",
+    "title": "The Big Bridge",
+    "description": "The long suspension bridge across the Straits of Mackinac lit at dusk, as a lake freighter passes beneath and gulls glide over the water.",
+    "gif": "gallery/straits-bridge-dusk-art.gif"
+   }
+  },
+  {
+   "template": "crane-marsh-sunrise",
+   "title": "Sandhill Marsh",
+   "description": "Two sandhill cranes and their rusty chick wade through a Michigan marsh at sunrise, past water lilies, threads of fog and painted turtles on a log.",
+   "tags": [
+    "michigan",
+    "cranes",
+    "pixelart"
+   ],
+   "collection": "michigan",
+   "category": "nature",
+   "face_gif": "gallery/crane-marsh-sunrise.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#DCFCFF",
+   "date": "#FFD690",
+   "art": {
+    "template": "crane-marsh-sunrise-art",
+    "title": "Sandhill Marsh",
+    "description": "Two sandhill cranes and their rusty chick wade through a Michigan marsh at sunrise, past water lilies, threads of fog and painted turtles on a log.",
+    "gif": "gallery/crane-marsh-sunrise-art.gif"
    }
   }
  ]
