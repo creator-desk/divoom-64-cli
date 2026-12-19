@@ -295,6 +295,11 @@
    "id": "manitoba",
    "title": "Manitoba",
    "about": "Manitoba in July: belugas at Churchill, canola to the horizon, a prairie storm and long evenings."
+  },
+  {
+   "id": "maine",
+   "title": "Maine",
+   "about": "Maine in July: loons at night, lobster boats and a windjammer, the rocky coast, Acadia and Katahdin."
   }
  ],
  "designs": [
@@ -15702,6 +15707,328 @@
     "title": "Pisew Falls",
     "description": "Pisew Falls twists down between black spruces in northern Manitoba, gold on its brow and mist at its foot, as two visitors watch from a boardwalk in long evening light.",
     "gif": "gallery/pisew-falls-art.gif"
+   }
+  },
+  {
+   "template": "maine-loon-night",
+   "title": "Loon Night",
+   "description": "A loon calls across a still dark lake in Maine and rings spread through the mirrored Milky Way, with a cabin window lit on the spruce shore and a canoe turned over on the rocks.",
+   "tags": [
+    "maine",
+    "milkyway",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/maine-loon-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E6",
+   "date": "#FFDA78",
+   "art": {
+    "template": "maine-loon-night-art",
+    "title": "Loon Night",
+    "description": "A loon calls across a still dark lake in Maine and rings spread through the mirrored Milky Way, with a cabin window lit on the spruce shore and a canoe turned over on the rocks.",
+    "gif": "gallery/maine-loon-night-art.gif"
+   }
+  },
+  {
+   "template": "lobster-shack-dusk",
+   "title": "Lobster Shack",
+   "description": "A shingled lobster shack glows on its wharf at dusk, pots steaming, buoys on the wall and bulbs strung over the picnic tables, with a gull on its post, in Maine.",
+   "tags": [
+    "maine",
+    "lobster",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "creative",
+   "face_gif": "gallery/lobster-shack-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E6",
+   "date": "#FFDA78",
+   "art": {
+    "template": "lobster-shack-dusk-art",
+    "title": "Lobster Shack",
+    "description": "A shingled lobster shack glows on its wharf at dusk, pots steaming, buoys on the wall and bulbs strung over the picnic tables, with a gull on its post, in Maine.",
+    "gif": "gallery/lobster-shack-dusk-art.gif"
+   }
+  },
+  {
+   "template": "tidal-cove-kayaks",
+   "title": "Tidal Cove",
+   "description": "Low tide in Maine: two sea kayaks nose into a narrow granite cove hung with gold rockweed, over starfish and urchins in the clear water, while a seal looks on.",
+   "tags": [
+    "maine",
+    "kayak",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/tidal-cove-kayaks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "tidal-cove-kayaks-art",
+    "title": "Tidal Cove",
+    "description": "Low tide in Maine: two sea kayaks nose into a narrow granite cove hung with gold rockweed, over starfish and urchins in the clear water, while a seal looks on.",
+    "gif": "gallery/tidal-cove-kayaks-art.gif"
+   }
+  },
+  {
+   "template": "portland-head-surf",
+   "title": "Portland Head",
+   "description": "Green surf bursts up dark ledges below a white lighthouse and its red-roofed house at Portland Head, a sloop heeling past and beach roses in front, in Maine.",
+   "tags": [
+    "maine",
+    "lighthouse",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/portland-head-surf.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "portland-head-surf-art",
+    "title": "Portland Head",
+    "description": "Green surf bursts up dark ledges below a white lighthouse and its red-roofed house at Portland Head, a sloop heeling past and beach roses in front, in Maine.",
+    "gif": "gallery/portland-head-surf-art.gif"
+   }
+  },
+  {
+   "template": "lobster-boat-dawn",
+   "title": "Hauling Traps",
+   "description": "At sunrise a lobster boat idles by a striped buoy while its skipper hauls a dripping trap to the rail, gulls waiting, with spruce islands behind, in Maine.",
+   "tags": [
+    "maine",
+    "lobster",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/lobster-boat-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "lobster-boat-dawn-art",
+    "title": "Hauling Traps",
+    "description": "At sunrise a lobster boat idles by a striped buoy while its skipper hauls a dripping trap to the rail, gulls waiting, with spruce islands behind, in Maine.",
+    "gif": "gallery/lobster-boat-dawn-art.gif"
+   }
+  },
+  {
+   "template": "moosehead-moose-canoe",
+   "title": "Moosehead Lake",
+   "description": "A bull moose in summer velvet feeds knee-deep among lily pads while two paddlers pause their canoe well away, mist at the foot of a dark round mountain, on Moosehead Lake in Maine.",
+   "tags": [
+    "maine",
+    "moose",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/moosehead-moose-canoe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "moosehead-moose-canoe-art",
+    "title": "Moosehead Lake",
+    "description": "A bull moose in summer velvet feeds knee-deep among lily pads while two paddlers pause their canoe well away, mist at the foot of a dark round mountain, on Moosehead Lake in Maine.",
+    "gif": "gallery/moosehead-moose-canoe-art.gif"
+   }
+  },
+  {
+   "template": "windjammer-penobscot",
+   "title": "Windjammer",
+   "description": "A two-masted schooner under full sail crosses Penobscot Bay past a spruce island on a bright July morning, porpoises rolling alongside, in Maine.",
+   "tags": [
+    "maine",
+    "sailing",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/windjammer-penobscot.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "windjammer-penobscot-art",
+    "title": "Windjammer",
+    "description": "A two-masted schooner under full sail crosses Penobscot Bay past a spruce island on a bright July morning, porpoises rolling alongside, in Maine.",
+    "gif": "gallery/windjammer-penobscot-art.gif"
+   }
+  },
+  {
+   "template": "katahdin-evening",
+   "title": "Katahdin",
+   "description": "The long ridge of Katahdin turns violet over a still pond in Maine, while a beaver draws its wake across the water and a hiker rests at a lean-to, boots drying.",
+   "tags": [
+    "maine",
+    "mountain",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/katahdin-evening.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8E6",
+   "date": "#FFDA78",
+   "art": {
+    "template": "katahdin-evening-art",
+    "title": "Katahdin",
+    "description": "The long ridge of Katahdin turns violet over a still pond in Maine, while a beaver draws its wake across the water and a hiker rests at a lean-to, boots drying.",
+    "gif": "gallery/katahdin-evening-art.gif"
+   }
+  },
+  {
+   "template": "monhegan-cliffs",
+   "title": "Monhegan Island",
+   "description": "A painter in a sun hat works at a small easel in the windy grass above Monhegan Island's dark headlands, green surf at their feet and a raft of eiders offshore, in Maine.",
+   "tags": [
+    "maine",
+    "island",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/monhegan-cliffs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "monhegan-cliffs-art",
+    "title": "Monhegan Island",
+    "description": "A painter in a sun hat works at a small easel in the windy grass above Monhegan Island's dark headlands, green surf at their feet and a raft of eiders offshore, in Maine.",
+    "gif": "gallery/monhegan-cliffs-art.gif"
+   }
+  },
+  {
+   "template": "stonington-harbour",
+   "title": "Stonington",
+   "description": "Lobster boats lie at their moorings, every bow into the tide, below white houses that climb a granite hill, while traps are stacked on the wharf at noon in Stonington, Maine.",
+   "tags": [
+    "maine",
+    "harbour",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/stonington-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "stonington-harbour-art",
+    "title": "Stonington",
+    "description": "Lobster boats lie at their moorings, every bow into the tide, below white houses that climb a granite hill, while traps are stacked on the wharf at noon in Stonington, Maine.",
+    "gif": "gallery/stonington-harbour-art.gif"
+   }
+  },
+  {
+   "template": "blueberry-barrens",
+   "title": "Blueberry Barrens",
+   "description": "Cloud shadows slide over the wide wild blueberry barrens of Maine in July, past boulders left by the ice, while a cedar waxwing picks one of the first blue berries.",
+   "tags": [
+    "maine",
+    "blueberries",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/blueberry-barrens.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "blueberry-barrens-art",
+    "title": "Blueberry Barrens",
+    "description": "Cloud shadows slide over the wide wild blueberry barrens of Maine in July, past boulders left by the ice, while a cedar waxwing picks one of the first blue berries.",
+    "gif": "gallery/blueberry-barrens-art.gif"
+   }
+  },
+  {
+   "template": "lake-dock-jump",
+   "title": "Off the Dock",
+   "description": "At golden hour three children take turns leaping off a wooden dock into a clear Maine lake, with towels on the rail and a loon well out of the way.",
+   "tags": [
+    "maine",
+    "lake",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/lake-dock-jump.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "lake-dock-jump-art",
+    "title": "Off the Dock",
+    "description": "At golden hour three children take turns leaping off a wooden dock into a clear Maine lake, with towels on the rail and a loon well out of the way.",
+    "gif": "gallery/lake-dock-jump-art.gif"
+   }
+  },
+  {
+   "template": "acadia-cadillac-sunrise",
+   "title": "Cadillac Mountain",
+   "description": "The first sun reaches the pink granite of Cadillac Mountain in Maine, spruce islands scattered in silver fog far below, as a few people wrapped in blankets watch.",
+   "tags": [
+    "maine",
+    "acadia",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/acadia-cadillac-sunrise.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "acadia-cadillac-sunrise-art",
+    "title": "Cadillac Mountain",
+    "description": "The first sun reaches the pink granite of Cadillac Mountain in Maine, spruce islands scattered in silver fog far below, as a few people wrapped in blankets watch.",
+    "gif": "gallery/acadia-cadillac-sunrise-art.gif"
+   }
+  },
+  {
+   "template": "jordan-pond-carriage-road",
+   "title": "Carriage Road",
+   "description": "Cyclists cross a granite arch bridge on a carriage road in the green woods of Acadia, in Maine, one of them waving at the stream that tumbles out below between ferns.",
+   "tags": [
+    "maine",
+    "cycling",
+    "pixelart"
+   ],
+   "collection": "maine",
+   "category": "nature",
+   "face_gif": "gallery/jordan-pond-carriage-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0C2450",
+   "date": "#5C0A2A",
+   "art": {
+    "template": "jordan-pond-carriage-road-art",
+    "title": "Carriage Road",
+    "description": "Cyclists cross a granite arch bridge on a carriage road in the green woods of Acadia, in Maine, one of them waving at the stream that tumbles out below between ferns.",
+    "gif": "gallery/jordan-pond-carriage-road-art.gif"
    }
   }
  ]
