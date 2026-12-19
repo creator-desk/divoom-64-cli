@@ -34,7 +34,8 @@
   "soundtrack-manitoba": {"title": "Prairie Sky", "bridge": "hearthside"},
   "soundtrack-maine": {"title": "Granite Cove", "bridge": "postcard", "bpm": 112},
   "soundtrack-prince-edward-island": {"title": "Red Clay Shore", "bridge": "anthem"},
-  "soundtrack-michigan": {"title": "Inland Sea", "bridge": "nocturne"}
+  "soundtrack-michigan": {"title": "Inland Sea", "bridge": "nocturne"},
+  "soundtrack-montana": {"title": "Big Sky", "bridge": "golden"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

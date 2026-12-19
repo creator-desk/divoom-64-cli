@@ -756,6 +756,28 @@
     "mackinac-carriage-street-art",
     "petoskey-stone-hunt-art"
    ]
+  },
+  {
+   "id": "montana",
+   "title": "Montana",
+   "description": "Montana in early August: Glacier's high meadows, a lake of coloured stones, badlands and a mining town at dusk, in animated pixel art.",
+   "soundtrack": "soundtrack-montana",
+   "designs": [
+    "lookout-tower-stars-art",
+    "butte-headframes-art",
+    "going-to-the-sun-art",
+    "lake-mcdonald-stones-art",
+    "makoshika-hoodoos-art",
+    "virginia-city-boardwalk-art",
+    "bison-range-mission-art",
+    "flathead-cherry-stand-art",
+    "logan-pass-goats-art",
+    "big-sky-hay-art",
+    "missouri-breaks-canoe-art",
+    "grinnell-glacier-lake-art",
+    "blackfoot-fly-fishing-art",
+    "county-dance-grange-art"
+   ]
   }
  ]
 }
