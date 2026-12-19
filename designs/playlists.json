@@ -691,6 +691,28 @@
     "canola-horizon-art",
     "whiteshell-canoe-art"
    ]
+  },
+  {
+   "id": "maine",
+   "title": "Maine",
+   "description": "Maine in July: lobster boats, a granite cove, loons and long blue evenings, in animated pixel art.",
+   "soundtrack": "soundtrack-maine",
+   "designs": [
+    "maine-loon-night-art",
+    "katahdin-evening-art",
+    "lobster-shack-dusk-art",
+    "lake-dock-jump-art",
+    "moosehead-moose-canoe-art",
+    "lobster-boat-dawn-art",
+    "windjammer-penobscot-art",
+    "acadia-cadillac-sunrise-art",
+    "tidal-cove-kayaks-art",
+    "jordan-pond-carriage-road-art",
+    "blueberry-barrens-art",
+    "stonington-harbour-art",
+    "portland-head-surf-art",
+    "monhegan-cliffs-art"
+   ]
   }
  ]
 }
