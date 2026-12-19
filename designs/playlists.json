@@ -713,6 +713,27 @@
     "portland-head-surf-art",
     "monhegan-cliffs-art"
    ]
+  },
+  {
+   "id": "prince-edward-island",
+   "title": "Prince Edward Island",
+   "description": "Prince Edward Island in July: red cliffs, green potato fields, strawberries and warm sand, in animated pixel art.",
+   "soundtrack": "soundtrack-prince-edward-island",
+   "designs": [
+    "strawberry-social-art",
+    "oyster-tongers-bay-art",
+    "victoria-by-the-sea-art",
+    "red-cliffs-cavendish-art",
+    "mussel-kitchen-art",
+    "hay-bales-shore-art",
+    "singing-sands-art",
+    "north-cape-turbines-art",
+    "confederation-trail-art",
+    "greenwich-boardwalk-art",
+    "potato-blossom-field-art",
+    "red-clay-road-art",
+    "charlottetown-rowhouses-art"
+   ]
   }
  ]
 }
