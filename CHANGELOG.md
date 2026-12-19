@@ -13,8 +13,9 @@
   Columbia Wind), Oklahoma (14, Tallgrass), New York (14, Harbour
   Lights), Newfoundland and Labrador (14, Iceberg Alley), Nova Scotia
   (14, Bluenose Reel), South Dakota (14, Badlands Bloom), Wyoming (14,
-  High Meadows), Manitoba (14, Prairie Sky), Maine (14, Granite Cove) and
-  Prince Edward Island (13, Red Clay Shore), each named after its place.
+  High Meadows), Manitoba (14, Prairie Sky), Maine (14, Granite Cove),
+  Prince Edward Island (13, Red Clay Shore) and Michigan (14, Inland Sea),
+  each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.

@@ -33,7 +33,8 @@
   "soundtrack-wyoming": {"title": "High Meadows", "bridge": "seasons"},
   "soundtrack-manitoba": {"title": "Prairie Sky", "bridge": "hearthside"},
   "soundtrack-maine": {"title": "Granite Cove", "bridge": "postcard", "bpm": 112},
-  "soundtrack-prince-edward-island": {"title": "Red Clay Shore", "bridge": "anthem"}
+  "soundtrack-prince-edward-island": {"title": "Red Clay Shore", "bridge": "anthem"},
+  "soundtrack-michigan": {"title": "Inland Sea", "bridge": "nocturne"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
