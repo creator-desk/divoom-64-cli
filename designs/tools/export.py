@@ -134,6 +134,8 @@ COLLECTIONS = [
      "Wyoming at midsummer: the Tetons, Yellowstone's colours, wild horses and high meadows."),
     ("manitoba", "Manitoba",
      "Manitoba in July: belugas at Churchill, canola to the horizon, a prairie storm and long evenings."),
+    ("maine", "Maine",
+     "Maine in July: loons at night, lobster boats and a windjammer, the rocky coast, Acadia and Katahdin."),
 ]
 
 MEMBERS = {
@@ -300,6 +302,10 @@ MEMBERS = {
                  "clover-honey", "hudson-bay-shore", "whiteshell-canoe", "churchill-belugas",
                  "delta-marsh-grebes", "perogy-supper", "old-pinawa-dam", "canola-horizon", "hecla-lighthouse",
                  "pisew-falls"],
+    "maine": ["maine-loon-night", "lobster-shack-dusk", "tidal-cove-kayaks", "portland-head-surf",
+                 "lobster-boat-dawn", "moosehead-moose-canoe", "windjammer-penobscot", "katahdin-evening",
+                 "monhegan-cliffs", "stonington-harbour", "blueberry-barrens", "lake-dock-jump",
+                 "acadia-cadillac-sunrise", "jordan-pond-carriage-road"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
