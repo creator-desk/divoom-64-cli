@@ -734,6 +734,28 @@
     "red-clay-road-art",
     "charlottetown-rowhouses-art"
    ]
+  },
+  {
+   "id": "michigan",
+   "title": "Michigan",
+   "description": "Michigan at the end of July: great dunes, painted cliffs, cherries and an inland sea on every side, in animated pixel art.",
+   "soundtrack": "soundtrack-michigan",
+   "designs": [
+    "sleeping-dunes-overlook-art",
+    "pictured-rocks-kayaks-art",
+    "torch-lake-sandbar-art",
+    "cherry-harvest-art",
+    "tahquamenon-falls-art",
+    "crane-marsh-sunrise-art",
+    "detroit-riverfront-night-art",
+    "straits-bridge-dusk-art",
+    "cruise-night-art",
+    "isle-royale-moose-art",
+    "keweenaw-copper-light-art",
+    "grand-haven-pier-art",
+    "mackinac-carriage-street-art",
+    "petoskey-stone-hunt-art"
+   ]
   }
  ]
 }
