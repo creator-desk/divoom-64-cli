@@ -350,6 +350,11 @@
    "id": "games-game-night",
    "title": "Games IV: Game Night",
    "about": "Games at the table, each a scene of our own: cards, mahjong, pool, backgammon, dominoes, go, chess."
+  },
+  {
+   "id": "saskatchewan",
+   "title": "Saskatchewan",
+   "about": "Saskatchewan in September: grain trains, badlands, dunes, elk, cranes, bridges and the harvest moon."
   }
  ],
  "designs": [
@@ -19024,6 +19029,328 @@
     "title": "Darts",
     "description": "A dart thuds into the bullseye in a cozy oak-panelled pub, the fire crackling and the scores chalked on the cabinet door.",
     "gif": "gallery/pub-darts-art.gif"
+   }
+  },
+  {
+   "template": "prairie-grain-train",
+   "title": "The Long Train",
+   "description": "A freight train too long for the picture rolls across the Saskatchewan stubble under towering clouds, while a child on a bicycle waves from the crossing.",
+   "tags": [
+    "saskatchewan",
+    "train",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/prairie-grain-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "prairie-grain-train-art",
+    "title": "The Long Train",
+    "description": "A freight train too long for the picture rolls across the Saskatchewan stubble under towering clouds, while a child on a bicycle waves from the crossing.",
+    "gif": "gallery/prairie-grain-train-art.gif"
+   }
+  },
+  {
+   "template": "castle-butte",
+   "title": "Castle Butte",
+   "description": "Castle Butte, a broad, flat-topped clay butte, stands alone on the floor of the Big Muddy valley in Saskatchewan in late sun, while a hawk circles and a small pickup raises dust on the track.",
+   "tags": [
+    "saskatchewan",
+    "badlands",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/castle-butte.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "castle-butte-art",
+    "title": "Castle Butte",
+    "description": "Castle Butte, a broad, flat-topped clay butte, stands alone on the floor of the Big Muddy valley in Saskatchewan in late sun, while a hawk circles and a small pickup raises dust on the track.",
+    "gif": "gallery/castle-butte-art.gif"
+   }
+  },
+  {
+   "template": "athabasca-sand-dunes",
+   "title": "Athabasca Sand Dunes",
+   "description": "Great pale sand dunes run down to the cold blue water of Lake Athabasca in northern Saskatchewan, half burying the spruce, while two walkers stroll past a canoe pulled up on the beach.",
+   "tags": [
+    "saskatchewan",
+    "dunes",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/athabasca-sand-dunes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "athabasca-sand-dunes-art",
+    "title": "Athabasca Sand Dunes",
+    "description": "Great pale sand dunes run down to the cold blue water of Lake Athabasca in northern Saskatchewan, half burying the spruce, while two walkers stroll past a canoe pulled up on the beach.",
+    "gif": "gallery/athabasca-sand-dunes-art.gif"
+   }
+  },
+  {
+   "template": "aspen-parkland-elk",
+   "title": "Elk in the Aspens",
+   "description": "A bull elk bugles at the edge of a gold aspen wood in Prince Albert National Park on a frosty September morning, his breath smoking, while the cows graze.",
+   "tags": [
+    "saskatchewan",
+    "elk",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/aspen-parkland-elk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "aspen-parkland-elk-art",
+    "title": "Elk in the Aspens",
+    "description": "A bull elk bugles at the edge of a gold aspen wood in Prince Albert National Park on a frosty September morning, his breath smoking, while the cows graze.",
+    "gif": "gallery/aspen-parkland-elk-art.gif"
+   }
+  },
+  {
+   "template": "crane-lake-dusk",
+   "title": "Cranes at Last Mountain Lake",
+   "description": "Long lines of sandhill cranes drop out of a peach and violet dusk onto the shallows of Last Mountain Lake, Saskatchewan, while a birdwatcher on the shore follows them with binoculars.",
+   "tags": [
+    "saskatchewan",
+    "cranes",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/crane-lake-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD47A",
+   "art": {
+    "template": "crane-lake-dusk-art",
+    "title": "Cranes at Last Mountain Lake",
+    "description": "Long lines of sandhill cranes drop out of a peach and violet dusk onto the shallows of Last Mountain Lake, Saskatchewan, while a birdwatcher on the shore follows them with binoculars.",
+    "gif": "gallery/crane-lake-dusk-art.gif"
+   }
+  },
+  {
+   "template": "saskatoon-bridges",
+   "title": "City of Bridges",
+   "description": "Arched concrete bridges glow over the South Saskatchewan River at Saskatoon at blue hour, a castle-like hotel among gold trees on the far bank, as a double scull rows by below.",
+   "tags": [
+    "saskatchewan",
+    "saskatoon",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "creative",
+   "face_gif": "gallery/saskatoon-bridges.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD47A",
+   "art": {
+    "template": "saskatoon-bridges-art",
+    "title": "City of Bridges",
+    "description": "Arched concrete bridges glow over the South Saskatchewan River at Saskatoon at blue hour, a castle-like hotel among gold trees on the far bank, as a double scull rows by below.",
+    "gif": "gallery/saskatoon-bridges-art.gif"
+   }
+  },
+  {
+   "template": "harvest-moon-combines",
+   "title": "Night Harvest",
+   "description": "Three combines work a Saskatchewan wheat field by headlamp under a huge rising full moon, gold dust in their beams, as a grain truck runs alongside.",
+   "tags": [
+    "saskatchewan",
+    "harvest",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/harvest-moon-combines.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E0",
+   "date": "#FFD47A",
+   "art": {
+    "template": "harvest-moon-combines-art",
+    "title": "Night Harvest",
+    "description": "Three combines work a Saskatchewan wheat field by headlamp under a huge rising full moon, gold dust in their beams, as a grain truck runs alongside.",
+    "gif": "gallery/harvest-moon-combines-art.gif"
+   }
+  },
+  {
+   "template": "saskatoon-berry-pie",
+   "title": "Berry Pie",
+   "description": "A saskatoon berry pie cools on a Saskatchewan farm kitchen sill with one slice gone, steam rising, while a combine works the field far off through the window and the cat on the sill pretends not to look.",
+   "tags": [
+    "saskatchewan",
+    "pie",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/saskatoon-berry-pie.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "saskatoon-berry-pie-art",
+    "title": "Berry Pie",
+    "description": "A saskatoon berry pie cools on a Saskatchewan farm kitchen sill with one slice gone, steam rising, while a combine works the field far off through the window and the cat on the sill pretends not to look.",
+    "gif": "gallery/saskatoon-berry-pie-art.gif"
+   }
+  },
+  {
+   "template": "cypress-hills-lookout",
+   "title": "Cypress Hills",
+   "description": "Lodgepole pines stand on a high bench of the Cypress Hills in Saskatchewan, where a cyclist rests at the lookout rail over endless plains as cloud shadows drift across them far below.",
+   "tags": [
+    "saskatchewan",
+    "cypresshills",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/cypress-hills-lookout.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "cypress-hills-lookout-art",
+    "title": "Cypress Hills",
+    "description": "Lodgepole pines stand on a high bench of the Cypress Hills in Saskatchewan, where a cyclist rests at the lookout rail over endless plains as cloud shadows drift across them far below.",
+    "gif": "gallery/cypress-hills-lookout-art.gif"
+   }
+  },
+  {
+   "template": "snow-geese-stubble",
+   "title": "Snow Geese",
+   "description": "A white cloud of snow geese lifts off a barley stubble field at sunrise in Saskatchewan, a red barn behind, while one late goose runs with its wings open and lifts after the others.",
+   "tags": [
+    "saskatchewan",
+    "snowgeese",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/snow-geese-stubble.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "snow-geese-stubble-art",
+    "title": "Snow Geese",
+    "description": "A white cloud of snow geese lifts off a barley stubble field at sunrise in Saskatchewan, a red barn behind, while one late goose runs with its wings open and lifts after the others.",
+    "gif": "gallery/snow-geese-stubble-art.gif"
+   }
+  },
+  {
+   "template": "small-town-rink",
+   "title": "Morning Practice",
+   "description": "Dawn in a small-town indoor rink in Saskatchewan: three children in helmets chase one puck across fresh ice under the whitewashed arched roof, while a parent on the bench pours a cup from a thermos.",
+   "tags": [
+    "saskatchewan",
+    "rink",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "creative",
+   "face_gif": "gallery/small-town-rink.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "small-town-rink-art",
+    "title": "Morning Practice",
+    "description": "Dawn in a small-town indoor rink in Saskatchewan: three children in helmets chase one puck across fresh ice under the whitewashed arched roof, while a parent on the bench pours a cup from a thermos.",
+    "gif": "gallery/small-town-rink-art.gif"
+   }
+  },
+  {
+   "template": "salt-lake-float",
+   "title": "Salt Lake Float",
+   "description": "Bathers bob like corks on a pale green salt lake in a Saskatchewan valley, one lying back reading a book, beside an old wooden bathing pavilion.",
+   "tags": [
+    "saskatchewan",
+    "lake",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/salt-lake-float.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "salt-lake-float-art",
+    "title": "Salt Lake Float",
+    "description": "Bathers bob like corks on a pale green salt lake in a Saskatchewan valley, one lying back reading a book, beside an old wooden bathing pavilion.",
+    "gif": "gallery/salt-lake-float-art.gif"
+   }
+  },
+  {
+   "template": "churchill-river-canoes",
+   "title": "Churchill River",
+   "description": "Two loaded canoes run a smooth tongue of fast water between shelves of pink granite on the Churchill River in northern Saskatchewan, gold birches above the rapid, while a river otter watches from the rock.",
+   "tags": [
+    "saskatchewan",
+    "canoe",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/churchill-river-canoes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "churchill-river-canoes-art",
+    "title": "Churchill River",
+    "description": "Two loaded canoes run a smooth tongue of fast water between shelves of pink granite on the Churchill River in northern Saskatchewan, gold birches above the rapid, while a river otter watches from the rock.",
+    "gif": "gallery/churchill-river-canoes-art.gif"
+   }
+  },
+  {
+   "template": "grasslands-bison-dawn",
+   "title": "Grasslands",
+   "description": "Bison walk a ridge of native prairie at sunrise in Grasslands National Park, Saskatchewan, dew shining on the grass, while a swift fox trots home to its den.",
+   "tags": [
+    "saskatchewan",
+    "bison",
+    "pixelart"
+   ],
+   "collection": "saskatchewan",
+   "category": "nature",
+   "face_gif": "gallery/grasslands-bison-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A2252",
+   "date": "#5C1236",
+   "art": {
+    "template": "grasslands-bison-dawn-art",
+    "title": "Grasslands",
+    "description": "Bison walk a ridge of native prairie at sunrise in Grasslands National Park, Saskatchewan, dew shining on the grass, while a swift fox trots home to its den.",
+    "gif": "gallery/grasslands-bison-dawn-art.gif"
    }
   }
  ]

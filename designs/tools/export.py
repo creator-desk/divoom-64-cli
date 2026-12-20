@@ -156,6 +156,8 @@ COLLECTIONS = [
      "Life below the surface, scenes of our own: jellyfish, black smokers, wrecks, sharks, ice and reefs."),
     ("games-game-night", "Games IV: Game Night",
      "Games at the table, each a scene of our own: cards, mahjong, pool, backgammon, dominoes, go, chess."),
+    ("saskatchewan", "Saskatchewan",
+     "Saskatchewan in September: grain trains, badlands, dunes, elk, cranes, bridges and the harvest moon."),
 ]
 
 MEMBERS = {
@@ -360,6 +362,10 @@ MEMBERS = {
                  "under-the-ice", "jellyfish-drift", "sardine-run", "seagrass-meadow", "mangrove-nursery"],
     "games-game-night": ["game-night", "mahjong", "pool-hall", "backgammon", "dominoes", "go-board", "park-chess",
                  "jigsaw-puzzle", "bowling-alley", "pub-darts"],
+    "saskatchewan": ["prairie-grain-train", "castle-butte", "athabasca-sand-dunes", "aspen-parkland-elk",
+                 "crane-lake-dusk", "saskatoon-bridges", "harvest-moon-combines", "saskatoon-berry-pie",
+                 "cypress-hills-lookout", "snow-geese-stubble", "small-town-rink", "salt-lake-float",
+                 "churchill-river-canoes", "grasslands-bison-dawn"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
