@@ -152,6 +152,8 @@ COLLECTIONS = [
      "The Northwest Territories in late summer: pingos, canyons, caribou, houseboats and long auroras."),
     ("film-summer-matinee", "Film IV: Summer Matinee",
      "Summer film genres, each a scene of our own: beach party, storm chasers, the big game, the musical."),
+    ("underwater", "Below the Surface",
+     "Life below the surface, scenes of our own: jellyfish, black smokers, wrecks, sharks, ice and reefs."),
 ]
 
 MEMBERS = {
@@ -352,6 +354,8 @@ MEMBERS = {
                  "great-slave-sail", "great-bear-trout", "alexandra-falls"],
     "film-summer-matinee": ["beach-party-movie", "storm-chasers", "bottom-of-the-ninth", "dojo-showdown", "the-lost-world",
                  "rooftop-hero", "big-number", "coast-chase", "rooftop-cinema", "sunken-treasure"],
+    "underwater": ["twilight-zone", "black-smokers", "coral-spawning", "wreck-garden", "whale-shark-swim",
+                 "under-the-ice", "jellyfish-drift", "sardine-run", "seagrass-meadow", "mangrove-nursery"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
