@@ -822,6 +822,28 @@
     "tundra-turning-red-art",
     "arctic-char-drying-art"
    ]
+  },
+  {
+   "id": "minnesota",
+   "title": "Minnesota",
+   "description": "Minnesota at the end of August: ten thousand lakes, the north shore, wild rice and fair food, in animated pixel art.",
+   "soundtrack": "soundtrack-minnesota",
+   "designs": [
+    "split-rock-light-art",
+    "minneapolis-stone-arch-art",
+    "bluff-country-river-art",
+    "loon-family-lake-art",
+    "headwaters-stones-art",
+    "duluth-lift-bridge-art",
+    "wild-rice-lake-art",
+    "butter-corn-stand-art",
+    "monarch-prairie-art",
+    "boundary-waters-portage-art",
+    "gooseberry-cascade-art",
+    "fair-food-on-a-stick-art",
+    "lake-cabin-screen-porch-art",
+    "voyageurs-houseboat-aurora-art"
+   ]
   }
  ]
 }
