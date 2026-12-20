@@ -370,6 +370,11 @@
    "id": "solar-system",
    "title": "The Solar System",
    "about": "The Sun and its worlds, scenes of our own: a prominence, Venus, a blue Martian sunset, storms, rings and comets."
+  },
+  {
+   "id": "vermont",
+   "title": "Vermont",
+   "about": "Vermont in mid-October: maples on back roads, covered bridges, first snow, a lake ferry, granite and wool."
   }
  ],
  "designs": [
@@ -20334,6 +20339,328 @@
     "title": "Two Tails",
     "description": "A comet's dark two-lobed nucleus vents bright jets toward the Sun, a straight blue tail of gas ripples away from it and a broad cream tail of dust curves behind.",
     "gif": "gallery/comet-tails-art.gif"
+   }
+  },
+  {
+   "template": "lake-champlain-ferry",
+   "title": "Lake Champlain",
+   "description": "A small car ferry crosses Lake Champlain at sunset toward the blue Adirondacks, passengers at the rail, gulls following over its wake and the sun's path glittering on the water.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/lake-champlain-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFD468",
+   "art": {
+    "template": "lake-champlain-ferry-art",
+    "title": "Lake Champlain",
+    "description": "A small car ferry crosses Lake Champlain at sunset toward the blue Adirondacks, passengers at the rail, gulls following over its wake and the sun's path glittering on the water.",
+    "gif": "gallery/lake-champlain-ferry-art.gif"
+   }
+  },
+  {
+   "template": "pumpkin-regatta",
+   "title": "Pumpkin Regatta",
+   "description": "Paddlers in daft hats race hollowed-out giant pumpkins across a Vermont harbour in low October sun, one going round in circles, a crowd watching from the dock under red and gold hills.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "creative",
+   "face_gif": "gallery/pumpkin-regatta.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "pumpkin-regatta-art",
+    "title": "Pumpkin Regatta",
+    "description": "Paddlers in daft hats race hollowed-out giant pumpkins across a Vermont harbour in low October sun, one going round in circles, a crowd watching from the dock under red and gold hills.",
+    "gif": "gallery/pumpkin-regatta-art.gif"
+   }
+  },
+  {
+   "template": "mansfield-first-snow",
+   "title": "First Snow on the Ridge",
+   "description": "Mount Mansfield's long ridge white with the first snow on a clear October morning, above bands of grey, orange and green forest, a hiker on a granite ledge and a thin plume of snow blowing off the summit.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/mansfield-first-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "mansfield-first-snow-art",
+    "title": "First Snow on the Ridge",
+    "description": "Mount Mansfield's long ridge white with the first snow on a clear October morning, above bands of grey, orange and green forest, a hiker on a granite ledge and a thin plume of snow blowing off the summit.",
+    "gif": "gallery/mansfield-first-snow-art.gif"
+   }
+  },
+  {
+   "template": "pancake-griddle",
+   "title": "Pancakes and Syrup",
+   "description": "Pancakes flip on a cast-iron griddle on an old farmhouse stove one October morning in Vermont, steam rising, a glass jug of amber syrup glowing on the sill, red maples outside.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "creative",
+   "face_gif": "gallery/pancake-griddle.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "pancake-griddle-art",
+    "title": "Pancakes and Syrup",
+    "description": "Pancakes flip on a cast-iron griddle on an old farmhouse stove one October morning in Vermont, steam rising, a glass jug of amber syrup glowing on the sill, red maples outside.",
+    "gif": "gallery/pancake-griddle-art.gif"
+   }
+  },
+  {
+   "template": "covered-bridge-brook",
+   "title": "Red Covered Bridge",
+   "description": "A red covered bridge crosses a stony Vermont brook in low October sun, maples blazing on both banks, a cyclist riding out of its dark portal and a few leaves drifting on the water.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/covered-bridge-brook.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "covered-bridge-brook-art",
+    "title": "Red Covered Bridge",
+    "description": "A red covered bridge crosses a stony Vermont brook in low October sun, maples blazing on both banks, a cyclist riding out of its dark portal and a few leaves drifting on the water.",
+    "gif": "gallery/covered-bridge-brook-art.gif"
+   }
+  },
+  {
+   "template": "holsteins-red-hill",
+   "title": "Cows on the Hill",
+   "description": "Black and white cows graze a bright green Vermont hill in low October sun under a wall of red maples, a round barn on the rise and a farm dog on duty.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/holsteins-red-hill.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "holsteins-red-hill-art",
+    "title": "Cows on the Hill",
+    "description": "Black and white cows graze a bright green Vermont hill in low October sun under a wall of red maples, a round barn on the rise and a farm dog on duty.",
+    "gif": "gallery/holsteins-red-hill-art.gif"
+   }
+  },
+  {
+   "template": "maple-dirt-road",
+   "title": "Back Road",
+   "description": "A dirt road runs through a tunnel of yellow maples in low October sun beside a dry-stone wall in Vermont, a rusty mailbox at the gateway, a fox trotting across and a few leaves drifting down.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/maple-dirt-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "maple-dirt-road-art",
+    "title": "Back Road",
+    "description": "A dirt road runs through a tunnel of yellow maples in low October sun beside a dry-stone wall in Vermont, a rusty mailbox at the gateway, a fox trotting across and a few leaves drifting down.",
+    "gif": "gallery/maple-dirt-road-art.gif"
+   }
+  },
+  {
+   "template": "quechee-gorge",
+   "title": "The Gorge",
+   "description": "A green steel arch bridge spans Quechee Gorge in clear October light, red and gold trees clinging to its dark rock walls, the river a bright thread far below and small figures at the rail, one pointing down as a leaf drifts into the depths.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/quechee-gorge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "quechee-gorge-art",
+    "title": "The Gorge",
+    "description": "A green steel arch bridge spans Quechee Gorge in clear October light, red and gold trees clinging to its dark rock walls, the river a bright thread far below and small figures at the rail, one pointing down as a leaf drifts into the depths.",
+    "gif": "gallery/quechee-gorge-art.gif"
+   }
+  },
+  {
+   "template": "granite-quarry",
+   "title": "Granite Quarry",
+   "description": "A deep granite quarry in Vermont seen from its rim in low October sun: sheer pale grey walls and benches stepping down to a green pool, a derrick slowly lifting a block, a truck like a toy on a bench road, and red and gold hills round the rim.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/granite-quarry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "granite-quarry-art",
+    "title": "Granite Quarry",
+    "description": "A deep granite quarry in Vermont seen from its rim in low October sun: sheer pale grey walls and benches stepping down to a green pool, a derrick slowly lifting a block, a truck like a toy on a bench road, and red and gold hills round the rim.",
+    "gif": "gallery/granite-quarry-art.gif"
+   }
+  },
+  {
+   "template": "notch-road-boulders",
+   "title": "Through the Notch",
+   "description": "A narrow road squeezes between house-sized boulders in Smugglers' Notch on an October afternoon, yellow birches in the gaps, a small car waiting its turn while another comes through the other way.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/notch-road-boulders.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "notch-road-boulders-art",
+    "title": "Through the Notch",
+    "description": "A narrow road squeezes between house-sized boulders in Smugglers' Notch on an October afternoon, yellow birches in the gaps, a small car waiting its turn while another comes through the other way.",
+    "gif": "gallery/notch-road-boulders-art.gif"
+   }
+  },
+  {
+   "template": "lake-willoughby",
+   "title": "Lake Willoughby",
+   "description": "Mount Pisgah and Mount Hor drop their granite cliffs into the long deep blue of Lake Willoughby in clear October sun, orange forest on the slopes below, a red canoe on the water and a peregrine stooping along the cliff.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "nature",
+   "face_gif": "gallery/lake-willoughby.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1C4A",
+   "date": "#521236",
+   "art": {
+    "template": "lake-willoughby-art",
+    "title": "Lake Willoughby",
+    "description": "Mount Pisgah and Mount Hor drop their granite cliffs into the long deep blue of Lake Willoughby in clear October sun, orange forest on the slopes below, a red canoe on the water and a peregrine stooping along the cliff.",
+    "gif": "gallery/lake-willoughby-art.gif"
+   }
+  },
+  {
+   "template": "wool-barn-spinning",
+   "title": "Spinning Wool",
+   "description": "A spinner works a wheel by the window of a Vermont barn loft on an October afternoon, skeins of autumn-coloured yarn hanging from a pole, dust drifting in a shaft of low sun and sheep in the pen below.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "creative",
+   "face_gif": "gallery/wool-barn-spinning.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFD468",
+   "art": {
+    "template": "wool-barn-spinning-art",
+    "title": "Spinning Wool",
+    "description": "A spinner works a wheel by the window of a Vermont barn loft on an October afternoon, skeins of autumn-coloured yarn hanging from a pole, dust drifting in a shaft of low sun and sheep in the pen below.",
+    "gif": "gallery/wool-barn-spinning-art.gif"
+   }
+  },
+  {
+   "template": "cheese-cellar",
+   "title": "Cheese Cellar",
+   "description": "In a vaulted fieldstone cellar in Vermont, shelves of cheese wheels glow in a lantern's warm light while a cheesemaker taps one and listens, and a hopeful mouse creeps out below.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "creative",
+   "face_gif": "gallery/cheese-cellar.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFD468",
+   "art": {
+    "template": "cheese-cellar-art",
+    "title": "Cheese Cellar",
+    "description": "In a vaulted fieldstone cellar in Vermont, shelves of cheese wheels glow in a lantern's warm light while a cheesemaker taps one and listens, and a hopeful mouse creeps out below.",
+    "gif": "gallery/cheese-cellar-art.gif"
+   }
+  },
+  {
+   "template": "burlington-boardwalk",
+   "title": "Waterfront Swings",
+   "description": "Wooden bench swings on the Burlington waterfront boardwalk at dusk, two people swinging gently, a cellist playing under a warm lamp, sailboats on their moorings and the Adirondacks going violet across Lake Champlain.",
+   "tags": [
+    "vermont",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "vermont",
+   "category": "creative",
+   "face_gif": "gallery/burlington-boardwalk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFD468",
+   "art": {
+    "template": "burlington-boardwalk-art",
+    "title": "Waterfront Swings",
+    "description": "Wooden bench swings on the Burlington waterfront boardwalk at dusk, two people swinging gently, a cellist playing under a warm lamp, sailboats on their moorings and the Adirondacks going violet across Lake Champlain.",
+    "gif": "gallery/burlington-boardwalk-art.gif"
    }
   }
  ]
