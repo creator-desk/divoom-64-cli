@@ -1,6 +1,6 @@
 # Designs
 
-858 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+868 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -91,6 +91,7 @@ draws them and says how to change one or make your own.
 - [Saskatchewan](#saskatchewan)
 - [Idaho](#idaho)
 - [Ontario](#ontario)
+- [The Solar System](#solar-system)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -1060,6 +1061,19 @@ Ontario at the turn of October: red maples, white hills, canal locks, waterfalls
 <tr><td align="center" valign="top"><img src="gallery/toronto-streetcar-rain.gif" width="120" alt="Streetcar in the Rain, clock face"> <img src="gallery/toronto-streetcar-rain-art.gif" width="120" alt="Streetcar in the Rain, art version"><br><b>Streetcar in the Rain</b><br><code>@toronto-streetcar-rain</code><br><code>@toronto-streetcar-rain-art</code></td><td align="center" valign="top"><img src="gallery/island-ferry-skyline.gif" width="120" alt="Island Ferry, clock face"> <img src="gallery/island-ferry-skyline-art.gif" width="120" alt="Island Ferry, art version"><br><b>Island Ferry</b><br><code>@island-ferry-skyline</code><br><code>@island-ferry-skyline-art</code></td><td align="center" valign="top"><img src="gallery/sleeping-giant.gif" width="120" alt="Sleeping Giant, clock face"> <img src="gallery/sleeping-giant-art.gif" width="120" alt="Sleeping Giant, art version"><br><b>Sleeping Giant</b><br><code>@sleeping-giant</code><br><code>@sleeping-giant-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/niagara-grape-harvest.gif" width="120" alt="Grape Harvest, clock face"> <img src="gallery/niagara-grape-harvest-art.gif" width="120" alt="Grape Harvest, art version"><br><b>Grape Harvest</b><br><code>@niagara-grape-harvest</code><br><code>@niagara-grape-harvest-art</code></td><td align="center" valign="top"><img src="gallery/thousand-islands-cottage.gif" width="120" alt="Island Cottage, clock face"> <img src="gallery/thousand-islands-cottage-art.gif" width="120" alt="Island Cottage, art version"><br><b>Island Cottage</b><br><code>@thousand-islands-cottage</code><br><code>@thousand-islands-cottage-art</code></td><td align="center" valign="top"><img src="gallery/muskoka-steamer.gif" width="120" alt="Muskoka Steamer, clock face"> <img src="gallery/muskoka-steamer-art.gif" width="120" alt="Muskoka Steamer, art version"><br><b>Muskoka Steamer</b><br><code>@muskoka-steamer</code><br><code>@muskoka-steamer-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/kakabeka-falls.gif" width="120" alt="Kakabeka Falls, clock face"> <img src="gallery/kakabeka-falls-art.gif" width="120" alt="Kakabeka Falls, art version"><br><b>Kakabeka Falls</b><br><code>@kakabeka-falls</code><br><code>@kakabeka-falls-art</code></td><td align="center" valign="top"><img src="gallery/superior-footbridge.gif" width="120" alt="Superior Footbridge, clock face"> <img src="gallery/superior-footbridge-art.gif" width="120" alt="Superior Footbridge, art version"><br><b>Superior Footbridge</b><br><code>@superior-footbridge</code><br><code>@superior-footbridge-art</code></td></tr>
+</table>
+
+<a id="solar-system"></a>
+
+## The Solar System
+
+The Sun and its worlds, scenes of our own: a prominence, Venus, a blue Martian sunset, storms, rings and comets.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/sun-prominence.gif" width="120" alt="The Sun, clock face"> <img src="gallery/sun-prominence-art.gif" width="120" alt="The Sun, art version"><br><b>The Sun</b><br><code>@sun-prominence</code><br><code>@sun-prominence-art</code></td><td align="center" valign="top"><img src="gallery/venus-surface.gif" width="120" alt="Venus, clock face"> <img src="gallery/venus-surface-art.gif" width="120" alt="Venus, art version"><br><b>Venus</b><br><code>@venus-surface</code><br><code>@venus-surface-art</code></td><td align="center" valign="top"><img src="gallery/mars-blue-sunset.gif" width="120" alt="Mars, clock face"> <img src="gallery/mars-blue-sunset-art.gif" width="120" alt="Mars, art version"><br><b>Mars</b><br><code>@mars-blue-sunset</code><br><code>@mars-blue-sunset-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/jupiter-storm.gif" width="120" alt="Jupiter, clock face"> <img src="gallery/jupiter-storm-art.gif" width="120" alt="Jupiter, art version"><br><b>Jupiter</b><br><code>@jupiter-storm</code><br><code>@jupiter-storm-art</code></td><td align="center" valign="top"><img src="gallery/saturn-rings.gif" width="120" alt="Saturn, clock face"> <img src="gallery/saturn-rings-art.gif" width="120" alt="Saturn, art version"><br><b>Saturn</b><br><code>@saturn-rings</code><br><code>@saturn-rings-art</code></td><td align="center" valign="top"><img src="gallery/uranus-tilt.gif" width="120" alt="Uranus, clock face"> <img src="gallery/uranus-tilt-art.gif" width="120" alt="Uranus, art version"><br><b>Uranus</b><br><code>@uranus-tilt</code><br><code>@uranus-tilt-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/neptune-triton.gif" width="120" alt="Neptune, clock face"> <img src="gallery/neptune-triton-art.gif" width="120" alt="Neptune, art version"><br><b>Neptune</b><br><code>@neptune-triton</code><br><code>@neptune-triton-art</code></td><td align="center" valign="top"><img src="gallery/europa-ice.gif" width="120" alt="Europa, clock face"> <img src="gallery/europa-ice-art.gif" width="120" alt="Europa, art version"><br><b>Europa</b><br><code>@europa-ice</code><br><code>@europa-ice-art</code></td><td align="center" valign="top"><img src="gallery/pluto-heart.gif" width="120" alt="Pluto, clock face"> <img src="gallery/pluto-heart-art.gif" width="120" alt="Pluto, art version"><br><b>Pluto</b><br><code>@pluto-heart</code><br><code>@pluto-heart-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/comet-tails.gif" width="120" alt="Two Tails, clock face"> <img src="gallery/comet-tails-art.gif" width="120" alt="Two Tails, art version"><br><b>Two Tails</b><br><code>@comet-tails</code><br><code>@comet-tails-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>

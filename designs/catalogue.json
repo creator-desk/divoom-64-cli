@@ -365,6 +365,11 @@
    "id": "ontario",
    "title": "Ontario",
    "about": "Ontario at the turn of October: red maples, white hills, canal locks, waterfalls and a streetcar in the rain."
+  },
+  {
+   "id": "solar-system",
+   "title": "The Solar System",
+   "about": "The Sun and its worlds, scenes of our own: a prominence, Venus, a blue Martian sunset, storms, rings and comets."
   }
  ],
  "designs": [
@@ -20097,6 +20102,238 @@
     "title": "Superior Footbridge",
     "description": "Two hikers cross a small suspension footbridge over a river mouth on Lake Superior on an October afternoon, as waves burst on the pink granite points and surge in under the bridge, between dark spruce and a gold birch.",
     "gif": "gallery/superior-footbridge-art.gif"
+   }
+  },
+  {
+   "template": "sun-prominence",
+   "title": "The Sun",
+   "description": "Close to the Sun: its grains of light boil, a sunspot pair sits dark on the disc, a ragged loop of glowing gas rises over the edge, and Mercury crosses as a tiny black dot.",
+   "tags": [
+    "sun",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/sun-prominence.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "sun-prominence-art",
+    "title": "The Sun",
+    "description": "Close to the Sun: its grains of light boil, a sunspot pair sits dark on the disc, a ragged loop of glowing gas rises over the edge, and Mercury crosses as a tiny black dot.",
+    "gif": "gallery/sun-prominence-art.gif"
+   }
+  },
+  {
+   "template": "venus-surface",
+   "title": "Venus",
+   "description": "On the surface of Venus: a plain of flat dark rock plates runs under a thick orange sky to a broad volcano, yellow haze drifts and the far ground ripples in the heat.",
+   "tags": [
+    "venus",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/venus-surface.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A0C2E",
+   "date": "#4A0A26",
+   "art": {
+    "template": "venus-surface-art",
+    "title": "Venus",
+    "description": "On the surface of Venus: a plain of flat dark rock plates runs under a thick orange sky to a broad volcano, yellow haze drifts and the far ground ripples in the heat.",
+    "gif": "gallery/venus-surface-art.gif"
+   }
+  },
+  {
+   "template": "mars-blue-sunset",
+   "title": "Mars",
+   "description": "Dusk on Mars: a small white Sun sinks in a blue glow behind a crater rim, over dark rust dunes, far dust devils and our own rover's wheel tracks.",
+   "tags": [
+    "mars",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/mars-blue-sunset.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "mars-blue-sunset-art",
+    "title": "Mars",
+    "description": "Dusk on Mars: a small white Sun sinks in a blue glow behind a crater rim, over dark rust dunes, far dust devils and our own rover's wheel tracks.",
+    "gif": "gallery/mars-blue-sunset-art.gif"
+   }
+  },
+  {
+   "template": "jupiter-storm",
+   "title": "Jupiter",
+   "description": "Jupiter's cream and rust belts slide past each other, the Great Red Spot turns in the south, and orange Io crosses with its round black shadow on the clouds.",
+   "tags": [
+    "jupiter",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/jupiter-storm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "jupiter-storm-art",
+    "title": "Jupiter",
+    "description": "Jupiter's cream and rust belts slide past each other, the Great Red Spot turns in the south, and orange Io crosses with its round black shadow on the clouds.",
+    "gif": "gallery/jupiter-storm-art.gif"
+   }
+  },
+  {
+   "template": "saturn-rings",
+   "title": "Saturn",
+   "description": "Saturn with its rings open thirteen degrees, as they look from Earth in October 2027: the dark Cassini Division, the rings' shadow on the globe, orange Titan and a small moon sliding out from behind the planet.",
+   "tags": [
+    "saturn",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/saturn-rings.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "saturn-rings-art",
+    "title": "Saturn",
+    "description": "Saturn with its rings open thirteen degrees, as they look from Earth in October 2027: the dark Cassini Division, the rings' shadow on the globe, orange Titan and a small moon sliding out from behind the planet.",
+    "gif": "gallery/saturn-rings-art.gif"
+   }
+  },
+  {
+   "template": "uranus-tilt",
+   "title": "Uranus",
+   "description": "Uranus tipped right over on its side, seen from near its equator: a pale blue-green globe with its north pole toward the Sun, its thin dark rings standing upright round it, and small moons rising out from behind it.",
+   "tags": [
+    "uranus",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/uranus-tilt.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "uranus-tilt-art",
+    "title": "Uranus",
+    "description": "Uranus tipped right over on its side, seen from near its equator: a pale blue-green globe with its north pole toward the Sun, its thin dark rings standing upright round it, and small moons rising out from behind it.",
+    "gif": "gallery/uranus-tilt-art.gif"
+   }
+  },
+  {
+   "template": "neptune-triton",
+   "title": "Neptune",
+   "description": "Neptune hangs blue and huge over the pink, pitted ice of its moon Triton: dark plumes of gas rise and bend in the thin wind, white cloud streaks slide round the planet, and the Sun is only a bright star.",
+   "tags": [
+    "neptune",
+    "triton",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/neptune-triton.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "neptune-triton-art",
+    "title": "Neptune",
+    "description": "Neptune hangs blue and huge over the pink, pitted ice of its moon Triton: dark plumes of gas rise and bend in the thin wind, white cloud streaks slide round the planet, and the Sun is only a bright star.",
+    "gif": "gallery/neptune-triton-art.gif"
+   }
+  },
+  {
+   "template": "europa-ice",
+   "title": "Europa",
+   "description": "On Jupiter's moon Europa: a plain of cracked white ice crossed by rust-red ridges, broken plates tilted, and Jupiter huge and still in a black sky while its cloud bands slide.",
+   "tags": [
+    "europa",
+    "jupiter",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/europa-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "europa-ice-art",
+    "title": "Europa",
+    "description": "On Jupiter's moon Europa: a plain of cracked white ice crossed by rust-red ridges, broken plates tilted, and Jupiter huge and still in a black sky while its cloud bands slide.",
+    "gif": "gallery/europa-ice-art.gif"
+   }
+  },
+  {
+   "template": "pluto-heart",
+   "title": "Pluto",
+   "description": "Pluto with its wide pale heart of nitrogen ice, the dark red belt along its equator, thin blue haze over the sunlit edge and grey Charon beyond.",
+   "tags": [
+    "pluto",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/pluto-heart.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "pluto-heart-art",
+    "title": "Pluto",
+    "description": "Pluto with its wide pale heart of nitrogen ice, the dark red belt along its equator, thin blue haze over the sunlit edge and grey Charon beyond.",
+    "gif": "gallery/pluto-heart-art.gif"
+   }
+  },
+  {
+   "template": "comet-tails",
+   "title": "Two Tails",
+   "description": "A comet's dark two-lobed nucleus vents bright jets toward the Sun, a straight blue tail of gas ripples away from it and a broad cream tail of dust curves behind.",
+   "tags": [
+    "comet",
+    "space",
+    "pixelart"
+   ],
+   "collection": "solar-system",
+   "category": "nature",
+   "face_gif": "gallery/comet-tails.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E4",
+   "date": "#A6CCFF",
+   "art": {
+    "template": "comet-tails-art",
+    "title": "Two Tails",
+    "description": "A comet's dark two-lobed nucleus vents bright jets toward the Sun, a straight blue tail of gas ripples away from it and a broad cream tail of dust curves behind.",
+    "gif": "gallery/comet-tails-art.gif"
    }
   }
  ]
