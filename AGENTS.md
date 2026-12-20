@@ -55,8 +55,8 @@ empty test service `PIXOO_KEYCHAIN_SERVICE=piekstra.pixoo.hermetic-tests`.
   dependencies. `site/build.sh OUT` assembles it with
   `designs/catalogue.json`, `designs/playlists.json` and the gallery to try it
   locally. It is not published from here: briochepixels.com, the one public
-  site, is built from `designs/` and `site/`, and `.github/workflows/pages.yml`
-  publishes only `redirect/`, which sends the old address there;
+  site, is built from `designs/` and `site/`. The repository publishes no
+  GitHub Pages site (the old address was turned off on 2026-12-20);
   `tests/site_build.rs` checks that every file the page loads is in it.
   `app.js` is the library and a design's detail view; `playlists.js` the
   Playlists section and its player, which holds each design for its part
