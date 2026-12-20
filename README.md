@@ -190,7 +190,8 @@ plays.
 Each place series (Alaska, Hawaii, and the rest as they are drawn) is a
 playlist too, named after the place: its art versions, in the order
 `make place-order PLACE=<collection>` finds, with a soundtrack made of
-their tunes.
+their tunes. Each film series (Film: After Dark through Film IV: Summer
+Matinee) is a playlist the same way, named after the series.
 
 ## Sharing to the Divoom app
 

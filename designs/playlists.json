@@ -866,6 +866,81 @@
     "yellowknife-houseboats-aurora-art",
     "inuvik-long-dusk-art"
    ]
+  },
+  {
+   "id": "film-after-dark",
+   "title": "Film: After Dark",
+   "description": "Film noir and midnight movies: a detective's office, a rain-slick alley, a vault job and a house on the hill, in animated pixel art.",
+   "soundtrack": "soundtrack-film-after-dark",
+   "designs": [
+    "noir-office-art",
+    "noir-alley-art",
+    "speakeasy-art",
+    "heist-vault-art",
+    "mad-lab-art",
+    "drive-in-art",
+    "stakeout-art",
+    "night-train-mystery-art",
+    "gothic-castle-art",
+    "house-on-the-hill-art",
+    "spy-rooftop-art"
+   ]
+  },
+  {
+   "id": "film-frontier",
+   "title": "Film II: Frontier and Adventure",
+   "description": "Westerns and adventure films: high noon, a cattle drive, a broadside at sea and jungle ruins, in animated pixel art.",
+   "soundtrack": "soundtrack-film-frontier",
+   "designs": [
+    "high-noon-street-art",
+    "mountain-temple-art",
+    "cattle-drive-art",
+    "open-road-art",
+    "samurai-duel-art",
+    "castle-siege-art",
+    "broadside-art",
+    "caravan-art",
+    "jungle-ruins-art",
+    "longship-art",
+    "treasure-map-art"
+   ]
+  },
+  {
+   "id": "film-out-there",
+   "title": "Film III: Out There",
+   "description": "Science fiction and creature features: a rocket to the moon, a neon megacity, a harbour monster and a time machine, in animated pixel art.",
+   "soundtrack": "soundtrack-film-out-there",
+   "designs": [
+    "space-station-art",
+    "rocket-launch-art",
+    "three-moons-art",
+    "asteroid-miners-art",
+    "neon-megacity-art",
+    "robot-in-the-rain-art",
+    "harbour-monster-art",
+    "deep-sea-base-art",
+    "saucers-main-street-art",
+    "voyage-to-the-moon-art",
+    "time-machine-art"
+   ]
+  },
+  {
+   "id": "film-summer-matinee",
+   "title": "Film IV: Summer Matinee",
+   "description": "Summer blockbusters at the matinee: a beach party, a cliff-road chase, storm chasers and a lost world, in animated pixel art.",
+   "soundtrack": "soundtrack-film-summer-matinee",
+   "designs": [
+    "beach-party-movie-art",
+    "coast-chase-art",
+    "rooftop-hero-art",
+    "big-number-art",
+    "storm-chasers-art",
+    "sunken-treasure-art",
+    "rooftop-cinema-art",
+    "bottom-of-the-ninth-art",
+    "the-lost-world-art",
+    "dojo-showdown-art"
+   ]
   }
  ]
 }
