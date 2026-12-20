@@ -345,6 +345,11 @@
    "id": "underwater",
    "title": "Below the Surface",
    "about": "Life below the surface, scenes of our own: jellyfish, black smokers, wrecks, sharks, ice and reefs."
+  },
+  {
+   "id": "games-game-night",
+   "title": "Games IV: Game Night",
+   "about": "Games at the table, each a scene of our own: cards, mahjong, pool, backgammon, dominoes, go, chess."
   }
  ],
  "designs": [
@@ -18789,6 +18794,236 @@
     "title": "Mangrove Nursery",
     "description": "The water line splits the view: green mangroves above, tangled roots below full of tiny fish, a small ray on the sand and a heron's long legs.",
     "gif": "gallery/mangrove-nursery-art.gif"
+   }
+  },
+  {
+   "template": "game-night",
+   "title": "Card Night",
+   "description": "Card night round the kitchen table under a low plum lamp: the cards are dealt, the hands are fanned, and one friend lays down a run of seven hearts to go rummy on the very first turn.",
+   "tags": [
+    "gamenight",
+    "cards",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/game-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFEEDC",
+   "date": "#F6C88A",
+   "art": {
+    "template": "game-night-art",
+    "title": "Card Night",
+    "description": "Card night round the kitchen table under a low plum lamp: the cards are dealt, the hands are fanned, and one friend lays down a run of seven hearts to go rummy on the very first turn.",
+    "gif": "gallery/game-night-art.gif"
+   }
+  },
+  {
+   "template": "mahjong",
+   "title": "Mahjong",
+   "description": "Game night in a lamplit living room: two walls of mahjong tiles stand built while the last tiles are washed round in circles on a jade table, the tea steams and the ceiling fan turns.",
+   "tags": [
+    "gamenight",
+    "mahjong",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/mahjong.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF0DA",
+   "date": "#F4C886",
+   "art": {
+    "template": "mahjong-art",
+    "title": "Mahjong",
+    "description": "Game night in a lamplit living room: two walls of mahjong tiles stand built while the last tiles are washed round in circles on a jade table, the tea steams and the ceiling fan turns.",
+    "gif": "gallery/mahjong-art.gif"
+   }
+  },
+  {
+   "template": "pool-hall",
+   "title": "Pool Hall",
+   "description": "The break: the cue ball meets the rack and the balls scatter across green felt under the one hanging lamp, chalk dust in the light.",
+   "tags": [
+    "pool",
+    "billiards",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/pool-hall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DC",
+   "date": "#EED28C",
+   "art": {
+    "template": "pool-hall-art",
+    "title": "Pool Hall",
+    "description": "The break: the cue ball meets the rack and the balls scatter across green felt under the one hanging lamp, chalk dust in the light.",
+    "gif": "gallery/pool-hall-art.gif"
+   }
+  },
+  {
+   "template": "backgammon",
+   "title": "Backgammon",
+   "description": "Game night at a café on the Bosphorus: the dice are gathered up and thrown across a walnut backgammon board, tulip glasses of tea steaming beside it and the water blue in the window.",
+   "tags": [
+    "gamenight",
+    "backgammon",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/backgammon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#24120C",
+   "date": "#3E1008",
+   "art": {
+    "template": "backgammon-art",
+    "title": "Backgammon",
+    "description": "Game night at a café on the Bosphorus: the dice are gathered up and thrown across a walnut backgammon board, tulip glasses of tea steaming beside it and the water blue in the window.",
+    "gif": "gallery/backgammon-art.gif"
+   }
+  },
+  {
+   "template": "dominoes",
+   "title": "Dominoes",
+   "description": "A sidewalk domino game in the green shade of a mango tree: the opening double is slapped down on a folding table, the line grows, and the tiles are washed and drawn again while a little radio plays.",
+   "tags": [
+    "gamenight",
+    "dominoes",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/dominoes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0E2618",
+   "date": "#5A1A0C",
+   "art": {
+    "template": "dominoes-art",
+    "title": "Dominoes",
+    "description": "A sidewalk domino game in the green shade of a mango tree: the opening double is slapped down on a folding table, the line grows, and the tiles are washed and drawn again while a little radio plays.",
+    "gif": "gallery/dominoes-art.gif"
+   }
+  },
+  {
+   "template": "go-board",
+   "title": "Go",
+   "description": "A rainy afternoon in a tatami room: two friends play go on a small wooden board, a black stone is set down between two fingers, White answers, and rain falls in the garden.",
+   "tags": [
+    "go",
+    "gamenight",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/go-board.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F6F2E4",
+   "date": "#DCE8B8",
+   "art": {
+    "template": "go-board-art",
+    "title": "Go",
+    "description": "A rainy afternoon in a tatami room: two friends play go on a small wooden board, a black stone is set down between two fingers, White answers, and rain falls in the garden.",
+    "gif": "gallery/go-board-art.gif"
+   }
+  },
+  {
+   "template": "park-chess",
+   "title": "Chess in the Park",
+   "description": "Blitz at a stone chess table under the plane trees: a knight jumps, the clock is tapped, and the onlookers lean in.",
+   "tags": [
+    "chess",
+    "park",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/park-chess.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E2",
+   "date": "#F4D98C",
+   "art": {
+    "template": "park-chess-art",
+    "title": "Chess in the Park",
+    "description": "Blitz at a stone chess table under the plane trees: a knight jumps, the clock is tapped, and the onlookers lean in.",
+    "gif": "gallery/park-chess-art.gif"
+   }
+  },
+  {
+   "template": "jigsaw-puzzle",
+   "title": "Jigsaw",
+   "description": "A rainy evening in a log cabin: on the pine table a half-finished jigsaw of a mountain lake, and the last piece of the mountain clicks into its gap while drops run down the window and the tea steams.",
+   "tags": [
+    "gamenight",
+    "jigsaw",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/jigsaw-puzzle.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4E2",
+   "date": "#F2D49C",
+   "art": {
+    "template": "jigsaw-puzzle-art",
+    "title": "Jigsaw",
+    "description": "A rainy evening in a log cabin: on the pine table a half-finished jigsaw of a mountain lake, and the last piece of the mountain clicks into its gap while drops run down the window and the tea steams.",
+    "gif": "gallery/jigsaw-puzzle-art.gif"
+   }
+  },
+  {
+   "template": "bowling-alley",
+   "title": "Bowling Night",
+   "description": "Bowling night under the neon: the ball meets the pocket and all ten pins fly, the sweep clears the deck, a fresh rack comes down and the ball rolls back for the next frame.",
+   "tags": [
+    "bowling",
+    "neon",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/bowling-alley.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF0F4",
+   "date": "#C4F4EC",
+   "art": {
+    "template": "bowling-alley-art",
+    "title": "Bowling Night",
+    "description": "Bowling night under the neon: the ball meets the pocket and all ten pins fly, the sweep clears the deck, a fresh rack comes down and the ball rolls back for the next frame.",
+    "gif": "gallery/bowling-alley-art.gif"
+   }
+  },
+  {
+   "template": "pub-darts",
+   "title": "Darts",
+   "description": "A dart thuds into the bullseye in a cozy oak-panelled pub, the fire crackling and the scores chalked on the cabinet door.",
+   "tags": [
+    "darts",
+    "pub",
+    "pixelart"
+   ],
+   "collection": "games-game-night",
+   "category": "creative",
+   "face_gif": "gallery/pub-darts.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF2D6",
+   "date": "#F0CC86",
+   "art": {
+    "template": "pub-darts-art",
+    "title": "Darts",
+    "description": "A dart thuds into the bullseye in a cozy oak-panelled pub, the fire crackling and the scores chalked on the cabinet door.",
+    "gif": "gallery/pub-darts-art.gif"
    }
   }
  ]
