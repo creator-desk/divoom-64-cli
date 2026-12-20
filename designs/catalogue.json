@@ -340,6 +340,11 @@
    "id": "film-summer-matinee",
    "title": "Film IV: Summer Matinee",
    "about": "Summer film genres, each a scene of our own: beach party, storm chasers, the big game, the musical."
+  },
+  {
+   "id": "underwater",
+   "title": "Below the Surface",
+   "about": "Life below the surface, scenes of our own: jellyfish, black smokers, wrecks, sharks, ice and reefs."
   }
  ],
  "designs": [
@@ -18554,6 +18559,236 @@
     "title": "Sunken Treasure",
     "description": "Two divers find an old wooden chest spilling gold coins beside a sunken galleon; one lifts a coin into the light as small fish scatter.",
     "gif": "gallery/sunken-treasure-art.gif"
+   }
+  },
+  {
+   "template": "twilight-zone",
+   "title": "Twilight Zone Lights",
+   "description": "Far below the sun a long chain of glowing siphonophore drifts past rainbow comb jellies and lanternfish like sparks, while two people watch from a small submersible.",
+   "tags": [
+    "ocean",
+    "deepsea",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/twilight-zone.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2FCFF",
+   "date": "#86F2E6",
+   "art": {
+    "template": "twilight-zone-art",
+    "title": "Twilight Zone Lights",
+    "description": "Far below the sun a long chain of glowing siphonophore drifts past rainbow comb jellies and lanternfish like sparks, while two people watch from a small submersible.",
+    "gif": "gallery/twilight-zone-art.gif"
+   }
+  },
+  {
+   "template": "black-smokers",
+   "title": "Black Smokers",
+   "description": "Tall mineral chimneys pour dark hot water on the Pacific sea floor, with red-plumed tube worms and pale crabs around them, in the lamps of a small research submersible.",
+   "tags": [
+    "ocean",
+    "deepsea",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/black-smokers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2FCFF",
+   "date": "#86F2E6",
+   "art": {
+    "template": "black-smokers-art",
+    "title": "Black Smokers",
+    "description": "Tall mineral chimneys pour dark hot water on the Pacific sea floor, with red-plumed tube worms and pale crabs around them, in the lamps of a small research submersible.",
+    "gif": "gallery/black-smokers-art.gif"
+   }
+  },
+  {
+   "template": "coral-spawning",
+   "title": "Coral Spawning",
+   "description": "A few nights after the full moon, a coral reef sends up clouds of pink bundles like upside-down snow, while an octopus crosses the sand and a diver watches by a dim red lamp.",
+   "tags": [
+    "coral",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/coral-spawning.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#F2FCFF",
+   "date": "#86F2E6",
+   "art": {
+    "template": "coral-spawning-art",
+    "title": "Coral Spawning",
+    "description": "A few nights after the full moon, a coral reef sends up clouds of pink bundles like upside-down snow, while an octopus crosses the sand and a diver watches by a dim red lamp.",
+    "gif": "gallery/coral-spawning-art.gif"
+   }
+  },
+  {
+   "template": "wreck-garden",
+   "title": "Wreck Garden",
+   "description": "The bow of an old steamship stands on a sandy sea floor, grown over with soft corals and sponges, as batfish circle and two small divers shine their torches.",
+   "tags": [
+    "ocean",
+    "coral",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/wreck-garden.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06164A",
+   "date": "#4A0840",
+   "art": {
+    "template": "wreck-garden-art",
+    "title": "Wreck Garden",
+    "description": "The bow of an old steamship stands on a sandy sea floor, grown over with soft corals and sponges, as batfish circle and two small divers shine their torches.",
+    "gif": "gallery/wreck-garden-art.gif"
+   }
+  },
+  {
+   "template": "whale-shark-swim",
+   "title": "Gentle Giant",
+   "description": "A huge spotted whale shark glides under a small wooden boat in sunlit turquoise water while tiny snorkellers watch from a distance.",
+   "tags": [
+    "whaleshark",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/whale-shark-swim.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06164A",
+   "date": "#4A0840",
+   "art": {
+    "template": "whale-shark-swim-art",
+    "title": "Gentle Giant",
+    "description": "A huge spotted whale shark glides under a small wooden boat in sunlit turquoise water while tiny snorkellers watch from a distance.",
+    "gif": "gallery/whale-shark-swim-art.gif"
+   }
+  },
+  {
+   "template": "under-the-ice",
+   "title": "Under the Ice",
+   "description": "Emperor penguins shoot up in trails of bubbles to a hole in glowing Antarctic sea ice, with a Weddell seal far off in the blue.",
+   "tags": [
+    "penguins",
+    "antarctica",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/under-the-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06164A",
+   "date": "#4A0840",
+   "art": {
+    "template": "under-the-ice-art",
+    "title": "Under the Ice",
+    "description": "Emperor penguins shoot up in trails of bubbles to a hole in glowing Antarctic sea ice, with a Weddell seal far off in the blue.",
+    "gif": "gallery/under-the-ice-art.gif"
+   }
+  },
+  {
+   "template": "jellyfish-drift",
+   "title": "Jellyfish Drift",
+   "description": "A wide drift of moon jellies pulses through shafts of sun in open blue water, with a small snorkeller high above.",
+   "tags": [
+    "jellyfish",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/jellyfish-drift.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06164A",
+   "date": "#4A0840",
+   "art": {
+    "template": "jellyfish-drift-art",
+    "title": "Jellyfish Drift",
+    "description": "A wide drift of moon jellies pulses through shafts of sun in open blue water, with a small snorkeller high above.",
+    "gif": "gallery/jellyfish-drift-art.gif"
+   }
+  },
+  {
+   "template": "sardine-run",
+   "title": "Bait Ball",
+   "description": "A silver ball of sardines twists and splits off South Africa as dolphins cut through it and gannets dive in from above in trails of bubbles.",
+   "tags": [
+    "ocean",
+    "dolphins",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/sardine-run.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06164A",
+   "date": "#4A0840",
+   "art": {
+    "template": "sardine-run-art",
+    "title": "Bait Ball",
+    "description": "A silver ball of sardines twists and splits off South Africa as dolphins cut through it and gannets dive in from above in trails of bubbles.",
+    "gif": "gallery/sardine-run-art.gif"
+   }
+  },
+  {
+   "template": "seagrass-meadow",
+   "title": "Seagrass Meadow",
+   "description": "A dugong grazes a bright seagrass meadow in shallow water, leaving a sandy trail, with small golden fish riding along and a seahorse holding on to a blade.",
+   "tags": [
+    "dugong",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/seagrass-meadow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06164A",
+   "date": "#4A0840",
+   "art": {
+    "template": "seagrass-meadow-art",
+    "title": "Seagrass Meadow",
+    "description": "A dugong grazes a bright seagrass meadow in shallow water, leaving a sandy trail, with small golden fish riding along and a seahorse holding on to a blade.",
+    "gif": "gallery/seagrass-meadow-art.gif"
+   }
+  },
+  {
+   "template": "mangrove-nursery",
+   "title": "Mangrove Nursery",
+   "description": "The water line splits the view: green mangroves above, tangled roots below full of tiny fish, a small ray on the sand and a heron's long legs.",
+   "tags": [
+    "mangrove",
+    "underwater",
+    "pixelart"
+   ],
+   "collection": "underwater",
+   "category": "nature",
+   "face_gif": "gallery/mangrove-nursery.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#06164A",
+   "date": "#4A0840",
+   "art": {
+    "template": "mangrove-nursery-art",
+    "title": "Mangrove Nursery",
+    "description": "The water line splits the view: green mangroves above, tangled roots below full of tiny fish, a small ray on the sand and a heron's long legs.",
+    "gif": "gallery/mangrove-nursery-art.gif"
    }
   }
  ]

@@ -1,6 +1,6 @@
 # Designs
 
-792 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+802 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -86,6 +86,7 @@ draws them and says how to change one or make your own.
 - [Minnesota](#minnesota)
 - [Northwest Territories](#northwest-territories)
 - [Film IV: Summer Matinee](#film-summer-matinee)
+- [Below the Surface](#underwater)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -985,6 +986,19 @@ Summer film genres, each a scene of our own: beach party, storm chasers, the big
 <tr><td align="center" valign="top"><img src="gallery/dojo-showdown.gif" width="120" alt="Dojo Showdown, clock face"> <img src="gallery/dojo-showdown-art.gif" width="120" alt="Dojo Showdown, art version"><br><b>Dojo Showdown</b><br><code>@dojo-showdown</code><br><code>@dojo-showdown-art</code></td><td align="center" valign="top"><img src="gallery/the-lost-world.gif" width="120" alt="The Lost World, clock face"> <img src="gallery/the-lost-world-art.gif" width="120" alt="The Lost World, art version"><br><b>The Lost World</b><br><code>@the-lost-world</code><br><code>@the-lost-world-art</code></td><td align="center" valign="top"><img src="gallery/rooftop-hero.gif" width="120" alt="Rooftop Hero, clock face"> <img src="gallery/rooftop-hero-art.gif" width="120" alt="Rooftop Hero, art version"><br><b>Rooftop Hero</b><br><code>@rooftop-hero</code><br><code>@rooftop-hero-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/big-number.gif" width="120" alt="Big Number, clock face"> <img src="gallery/big-number-art.gif" width="120" alt="Big Number, art version"><br><b>Big Number</b><br><code>@big-number</code><br><code>@big-number-art</code></td><td align="center" valign="top"><img src="gallery/coast-chase.gif" width="120" alt="Coastal Chase, clock face"> <img src="gallery/coast-chase-art.gif" width="120" alt="Coastal Chase, art version"><br><b>Coastal Chase</b><br><code>@coast-chase</code><br><code>@coast-chase-art</code></td><td align="center" valign="top"><img src="gallery/rooftop-cinema.gif" width="120" alt="Open-Air Cinema, clock face"> <img src="gallery/rooftop-cinema-art.gif" width="120" alt="Open-Air Cinema, art version"><br><b>Open-Air Cinema</b><br><code>@rooftop-cinema</code><br><code>@rooftop-cinema-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/sunken-treasure.gif" width="120" alt="Sunken Treasure, clock face"> <img src="gallery/sunken-treasure-art.gif" width="120" alt="Sunken Treasure, art version"><br><b>Sunken Treasure</b><br><code>@sunken-treasure</code><br><code>@sunken-treasure-art</code></td></tr>
+</table>
+
+<a id="underwater"></a>
+
+## Below the Surface
+
+Life below the surface, scenes of our own: jellyfish, black smokers, wrecks, sharks, ice and reefs.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/twilight-zone.gif" width="120" alt="Twilight Zone Lights, clock face"> <img src="gallery/twilight-zone-art.gif" width="120" alt="Twilight Zone Lights, art version"><br><b>Twilight Zone Lights</b><br><code>@twilight-zone</code><br><code>@twilight-zone-art</code></td><td align="center" valign="top"><img src="gallery/black-smokers.gif" width="120" alt="Black Smokers, clock face"> <img src="gallery/black-smokers-art.gif" width="120" alt="Black Smokers, art version"><br><b>Black Smokers</b><br><code>@black-smokers</code><br><code>@black-smokers-art</code></td><td align="center" valign="top"><img src="gallery/coral-spawning.gif" width="120" alt="Coral Spawning, clock face"> <img src="gallery/coral-spawning-art.gif" width="120" alt="Coral Spawning, art version"><br><b>Coral Spawning</b><br><code>@coral-spawning</code><br><code>@coral-spawning-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/wreck-garden.gif" width="120" alt="Wreck Garden, clock face"> <img src="gallery/wreck-garden-art.gif" width="120" alt="Wreck Garden, art version"><br><b>Wreck Garden</b><br><code>@wreck-garden</code><br><code>@wreck-garden-art</code></td><td align="center" valign="top"><img src="gallery/whale-shark-swim.gif" width="120" alt="Gentle Giant, clock face"> <img src="gallery/whale-shark-swim-art.gif" width="120" alt="Gentle Giant, art version"><br><b>Gentle Giant</b><br><code>@whale-shark-swim</code><br><code>@whale-shark-swim-art</code></td><td align="center" valign="top"><img src="gallery/under-the-ice.gif" width="120" alt="Under the Ice, clock face"> <img src="gallery/under-the-ice-art.gif" width="120" alt="Under the Ice, art version"><br><b>Under the Ice</b><br><code>@under-the-ice</code><br><code>@under-the-ice-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/jellyfish-drift.gif" width="120" alt="Jellyfish Drift, clock face"> <img src="gallery/jellyfish-drift-art.gif" width="120" alt="Jellyfish Drift, art version"><br><b>Jellyfish Drift</b><br><code>@jellyfish-drift</code><br><code>@jellyfish-drift-art</code></td><td align="center" valign="top"><img src="gallery/sardine-run.gif" width="120" alt="Bait Ball, clock face"> <img src="gallery/sardine-run-art.gif" width="120" alt="Bait Ball, art version"><br><b>Bait Ball</b><br><code>@sardine-run</code><br><code>@sardine-run-art</code></td><td align="center" valign="top"><img src="gallery/seagrass-meadow.gif" width="120" alt="Seagrass Meadow, clock face"> <img src="gallery/seagrass-meadow-art.gif" width="120" alt="Seagrass Meadow, art version"><br><b>Seagrass Meadow</b><br><code>@seagrass-meadow</code><br><code>@seagrass-meadow-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/mangrove-nursery.gif" width="120" alt="Mangrove Nursery, clock face"> <img src="gallery/mangrove-nursery-art.gif" width="120" alt="Mangrove Nursery, art version"><br><b>Mangrove Nursery</b><br><code>@mangrove-nursery</code><br><code>@mangrove-nursery-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>
