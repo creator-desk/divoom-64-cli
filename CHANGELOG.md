@@ -2,6 +2,10 @@
 
 ## 0.2.0 (unreleased)
 
+- Library playlists for the film series: Film: After Dark (11 designs,
+  soundtrack Midnight Reel), Film II: Frontier and Adventure (11, Frontier
+  Trail), Film III: Out There (11, Starbound) and Film IV: Summer Matinee
+  (10, Matinee Sun), ordered with `make place-order` like the places.
 - Library playlists for the place series: Alaska (17 designs, soundtrack
   Midnight Sun), Hawaii (14, Trade Winds), Québec (14, Carnival Snow),
   Louisiana (14, Second Line), Yukon (13, Northern Trail), Colorado (14, High
