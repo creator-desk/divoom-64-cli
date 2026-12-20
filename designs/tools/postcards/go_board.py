@@ -632,10 +632,7 @@ def still(art):
         T = Tones()
         room(T, art)
         board(T, art)
-        if art:
-            cup(T, art)
-        else:
-            cup(T, art)
+        cup(T, art)
         bowl(T, art, 'b')
         bowl(T, art, 'w')
         for q, c in POSITION:

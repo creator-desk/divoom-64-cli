@@ -778,18 +778,14 @@ HAND_GRIP = ['..WWWW...',
 
 def art_arm(T, k):
     """Frames 11-17: her arm comes in from the lower left and takes each dart in turn, closing her fingers on it."""
-    seq = {11: ('open', 0, 0), 12: ('open', 0, 0), 13: ('grip', 0, 0), 14: ('open', 1, 0), 15: ('grip', 1, 0),
-           16: ('open', 2, 0), 17: ('grip', 2, 0)}     # the arm holds each place two frames
+    seq = {11: ('open', 0), 12: ('open', 0), 13: ('grip', 0), 14: ('open', 1), 15: ('grip', 1),
+           16: ('open', 2), 17: ('grip', 2)}     # the arm holds each place two frames
     if k not in seq:
         return
-    kind, i, back = seq[k]
-    if i is None:
-        u, v = art_at(0.0, BULL_Y + 0.02, 0.0)
-        u, v = u + back, v + 6
-    else:
-        dy, dz = DARTS[i]
-        u, v = art_at(0.0, BULL_Y + dy, dz)
-        u, v = u - 3 + back, v - 1
+    kind, i = seq[k]
+    dy, dz = DARTS[i]
+    u, v = art_at(0.0, BULL_Y + dy, dz)
+    u, v = u - 3, v - 1
     hx, hy = int(math.floor(u)) - 6, int(math.floor(v)) - 2
     # the arm in its sleeve: a forearm of 15 px reaching up from the elbow to the wrist, then the upper arm dropping steeply
     # from the elbow out of the panel's bottom edge toward her shoulder. Each part is shaded across: lit along its upper
@@ -824,7 +820,7 @@ def art_arm(T, k):
     ink = {'w': (R['skin_brown'], 4.6), 'W': (R['skin_brown'], 6.2), 'd': (R['skin_brown'], 2.4)}
     T.sprite(HAND_OPEN if kind == 'open' else HAND_GRIP, hx, hy, ink)
     if kind == 'grip':
-        held = [j for j in range(3) if PULL[j] <= k] if i is not None or True else []
+        held = [j for j in range(3) if PULL[j] <= k]
         # the darts she holds, bundled: their barrels one brass stroke past her fingertips, their flights a block above
         # it, one pixel wider for each dart
         T.dot(hx + 9, hy + 1, R['brass'], 6.4)

@@ -702,6 +702,7 @@ def arms(T, L, st):
 
 def look(frames, out):
     from PIL import Image
+    os.makedirs(out, exist_ok=True)
     ims = []
     for art in (False, True):
         for f in frames:

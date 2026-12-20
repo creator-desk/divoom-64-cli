@@ -672,6 +672,7 @@ if __name__ == '__main__':
     if '--look' in sys.argv:
         from PIL import Image
         out = os.path.expanduser('~/.cache/pixoo-designs/mahjong/')
+        os.makedirs(out, exist_ok=True)
         poses = [int(a) for a in sys.argv[sys.argv.index('--look') + 1:]] or [0]
         row = []
         for art in (False, True):
