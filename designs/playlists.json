@@ -982,6 +982,28 @@
     "redfish-lake-art",
     "sawtooth-stanley-dawn-art"
    ]
+  },
+  {
+   "id": "ontario",
+   "title": "Ontario",
+   "description": "Ontario in full colour: canoes under red maples, white hills, canal locks and a streetcar in the rain, in animated pixel art.",
+   "soundtrack": "soundtrack-ontario",
+   "designs": [
+    "killarney-white-hills-art",
+    "georgian-bay-grotto-art",
+    "thousand-islands-cottage-art",
+    "island-ferry-skyline-art",
+    "sleeping-giant-art",
+    "toronto-streetcar-rain-art",
+    "niagara-grape-harvest-art",
+    "kakabeka-falls-art",
+    "market-hall-morning-art",
+    "agawa-canyon-train-art",
+    "ottawa-canal-locks-art",
+    "algonquin-canoe-maples-art",
+    "muskoka-steamer-art",
+    "superior-footbridge-art"
+   ]
   }
  ]
 }
