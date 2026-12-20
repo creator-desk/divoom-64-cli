@@ -941,6 +941,28 @@
     "the-lost-world-art",
     "dojo-showdown-art"
    ]
+  },
+  {
+   "id": "saskatchewan",
+   "title": "Saskatchewan",
+   "description": "Saskatchewan at harvest: combines under a full moon, cranes on the lakes, gold aspens and enormous skies, in animated pixel art.",
+   "soundtrack": "soundtrack-saskatchewan",
+   "designs": [
+    "prairie-grain-train-art",
+    "small-town-rink-art",
+    "snow-geese-stubble-art",
+    "athabasca-sand-dunes-art",
+    "castle-butte-art",
+    "aspen-parkland-elk-art",
+    "salt-lake-float-art",
+    "cypress-hills-lookout-art",
+    "churchill-river-canoes-art",
+    "harvest-moon-combines-art",
+    "saskatoon-bridges-art",
+    "crane-lake-dusk-art",
+    "grasslands-bison-dawn-art",
+    "saskatoon-berry-pie-art"
+   ]
   }
  ]
 }

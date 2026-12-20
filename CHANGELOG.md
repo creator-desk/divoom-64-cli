@@ -20,8 +20,8 @@
   High Meadows), Manitoba (14, Prairie Sky), Maine (14, Granite Cove),
   Prince Edward Island (13, Red Clay Shore), Michigan (14, Inland Sea),
   Montana (14, Big Sky), Alberta (14, Icefield Light), Nunavut (14, Floe
-  Edge), Minnesota (14, North Shore) and Northwest Territories (14, Aurora
-  Lakes), each named after its place.
+  Edge), Minnesota (14, North Shore), Northwest Territories (14, Aurora
+  Lakes) and Saskatchewan (14, Prairie Gold), each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.

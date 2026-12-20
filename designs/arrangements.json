@@ -43,7 +43,8 @@
   "soundtrack-film-after-dark": {"title": "Midnight Reel", "bridge": "nocturne"},
   "soundtrack-film-frontier": {"title": "Frontier Trail", "bridge": "anthem"},
   "soundtrack-film-out-there": {"title": "Starbound", "bridge": "postcard", "bpm": 136},
-  "soundtrack-film-summer-matinee": {"title": "Matinee Sun", "bridge": "golden"}
+  "soundtrack-film-summer-matinee": {"title": "Matinee Sun", "bridge": "golden"},
+  "soundtrack-saskatchewan": {"title": "Prairie Gold", "bridge": "hearthside"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
