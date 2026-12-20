@@ -164,6 +164,8 @@ COLLECTIONS = [
      "Ontario at the turn of October: red maples, white hills, canal locks, waterfalls and a streetcar in the rain."),
     ("solar-system", "The Solar System",
      "The Sun and its worlds, scenes of our own: a prominence, Venus, a blue Martian sunset, storms, rings and comets."),
+    ("vermont", "Vermont",
+     "Vermont in mid-October: maples on back roads, covered bridges, first snow, a lake ferry, granite and wool."),
 ]
 
 MEMBERS = {
@@ -383,6 +385,10 @@ MEMBERS = {
                  "kakabeka-falls", "superior-footbridge"],
     "solar-system": ["sun-prominence", "venus-surface", "mars-blue-sunset", "jupiter-storm", "saturn-rings",
                  "uranus-tilt", "neptune-triton", "europa-ice", "pluto-heart", "comet-tails"],
+    "vermont": ["lake-champlain-ferry", "pumpkin-regatta", "mansfield-first-snow", "pancake-griddle",
+                 "covered-bridge-brook", "holsteins-red-hill", "maple-dirt-road", "quechee-gorge",
+                 "granite-quarry", "notch-road-boulders", "lake-willoughby", "wool-barn-spinning",
+                 "cheese-cellar", "burlington-boardwalk"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

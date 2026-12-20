@@ -1,6 +1,6 @@
 # Designs
 
-868 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+882 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -92,6 +92,7 @@ draws them and says how to change one or make your own.
 - [Idaho](#idaho)
 - [Ontario](#ontario)
 - [The Solar System](#solar-system)
+- [Vermont](#vermont)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -1074,6 +1075,20 @@ The Sun and its worlds, scenes of our own: a prominence, Venus, a blue Martian s
 <tr><td align="center" valign="top"><img src="gallery/jupiter-storm.gif" width="120" alt="Jupiter, clock face"> <img src="gallery/jupiter-storm-art.gif" width="120" alt="Jupiter, art version"><br><b>Jupiter</b><br><code>@jupiter-storm</code><br><code>@jupiter-storm-art</code></td><td align="center" valign="top"><img src="gallery/saturn-rings.gif" width="120" alt="Saturn, clock face"> <img src="gallery/saturn-rings-art.gif" width="120" alt="Saturn, art version"><br><b>Saturn</b><br><code>@saturn-rings</code><br><code>@saturn-rings-art</code></td><td align="center" valign="top"><img src="gallery/uranus-tilt.gif" width="120" alt="Uranus, clock face"> <img src="gallery/uranus-tilt-art.gif" width="120" alt="Uranus, art version"><br><b>Uranus</b><br><code>@uranus-tilt</code><br><code>@uranus-tilt-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/neptune-triton.gif" width="120" alt="Neptune, clock face"> <img src="gallery/neptune-triton-art.gif" width="120" alt="Neptune, art version"><br><b>Neptune</b><br><code>@neptune-triton</code><br><code>@neptune-triton-art</code></td><td align="center" valign="top"><img src="gallery/europa-ice.gif" width="120" alt="Europa, clock face"> <img src="gallery/europa-ice-art.gif" width="120" alt="Europa, art version"><br><b>Europa</b><br><code>@europa-ice</code><br><code>@europa-ice-art</code></td><td align="center" valign="top"><img src="gallery/pluto-heart.gif" width="120" alt="Pluto, clock face"> <img src="gallery/pluto-heart-art.gif" width="120" alt="Pluto, art version"><br><b>Pluto</b><br><code>@pluto-heart</code><br><code>@pluto-heart-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/comet-tails.gif" width="120" alt="Two Tails, clock face"> <img src="gallery/comet-tails-art.gif" width="120" alt="Two Tails, art version"><br><b>Two Tails</b><br><code>@comet-tails</code><br><code>@comet-tails-art</code></td></tr>
+</table>
+
+<a id="vermont"></a>
+
+## Vermont
+
+Vermont in mid-October: maples on back roads, covered bridges, first snow, a lake ferry, granite and wool.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/lake-champlain-ferry.gif" width="120" alt="Lake Champlain, clock face"> <img src="gallery/lake-champlain-ferry-art.gif" width="120" alt="Lake Champlain, art version"><br><b>Lake Champlain</b><br><code>@lake-champlain-ferry</code><br><code>@lake-champlain-ferry-art</code></td><td align="center" valign="top"><img src="gallery/pumpkin-regatta.gif" width="120" alt="Pumpkin Regatta, clock face"> <img src="gallery/pumpkin-regatta-art.gif" width="120" alt="Pumpkin Regatta, art version"><br><b>Pumpkin Regatta</b><br><code>@pumpkin-regatta</code><br><code>@pumpkin-regatta-art</code></td><td align="center" valign="top"><img src="gallery/mansfield-first-snow.gif" width="120" alt="First Snow on the Ridge, clock face"> <img src="gallery/mansfield-first-snow-art.gif" width="120" alt="First Snow on the Ridge, art version"><br><b>First Snow on the Ridge</b><br><code>@mansfield-first-snow</code><br><code>@mansfield-first-snow-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/pancake-griddle.gif" width="120" alt="Pancakes and Syrup, clock face"> <img src="gallery/pancake-griddle-art.gif" width="120" alt="Pancakes and Syrup, art version"><br><b>Pancakes and Syrup</b><br><code>@pancake-griddle</code><br><code>@pancake-griddle-art</code></td><td align="center" valign="top"><img src="gallery/covered-bridge-brook.gif" width="120" alt="Red Covered Bridge, clock face"> <img src="gallery/covered-bridge-brook-art.gif" width="120" alt="Red Covered Bridge, art version"><br><b>Red Covered Bridge</b><br><code>@covered-bridge-brook</code><br><code>@covered-bridge-brook-art</code></td><td align="center" valign="top"><img src="gallery/holsteins-red-hill.gif" width="120" alt="Cows on the Hill, clock face"> <img src="gallery/holsteins-red-hill-art.gif" width="120" alt="Cows on the Hill, art version"><br><b>Cows on the Hill</b><br><code>@holsteins-red-hill</code><br><code>@holsteins-red-hill-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/maple-dirt-road.gif" width="120" alt="Back Road, clock face"> <img src="gallery/maple-dirt-road-art.gif" width="120" alt="Back Road, art version"><br><b>Back Road</b><br><code>@maple-dirt-road</code><br><code>@maple-dirt-road-art</code></td><td align="center" valign="top"><img src="gallery/quechee-gorge.gif" width="120" alt="The Gorge, clock face"> <img src="gallery/quechee-gorge-art.gif" width="120" alt="The Gorge, art version"><br><b>The Gorge</b><br><code>@quechee-gorge</code><br><code>@quechee-gorge-art</code></td><td align="center" valign="top"><img src="gallery/granite-quarry.gif" width="120" alt="Granite Quarry, clock face"> <img src="gallery/granite-quarry-art.gif" width="120" alt="Granite Quarry, art version"><br><b>Granite Quarry</b><br><code>@granite-quarry</code><br><code>@granite-quarry-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/notch-road-boulders.gif" width="120" alt="Through the Notch, clock face"> <img src="gallery/notch-road-boulders-art.gif" width="120" alt="Through the Notch, art version"><br><b>Through the Notch</b><br><code>@notch-road-boulders</code><br><code>@notch-road-boulders-art</code></td><td align="center" valign="top"><img src="gallery/lake-willoughby.gif" width="120" alt="Lake Willoughby, clock face"> <img src="gallery/lake-willoughby-art.gif" width="120" alt="Lake Willoughby, art version"><br><b>Lake Willoughby</b><br><code>@lake-willoughby</code><br><code>@lake-willoughby-art</code></td><td align="center" valign="top"><img src="gallery/wool-barn-spinning.gif" width="120" alt="Spinning Wool, clock face"> <img src="gallery/wool-barn-spinning-art.gif" width="120" alt="Spinning Wool, art version"><br><b>Spinning Wool</b><br><code>@wool-barn-spinning</code><br><code>@wool-barn-spinning-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/cheese-cellar.gif" width="120" alt="Cheese Cellar, clock face"> <img src="gallery/cheese-cellar-art.gif" width="120" alt="Cheese Cellar, art version"><br><b>Cheese Cellar</b><br><code>@cheese-cellar</code><br><code>@cheese-cellar-art</code></td><td align="center" valign="top"><img src="gallery/burlington-boardwalk.gif" width="120" alt="Waterfront Swings, clock face"> <img src="gallery/burlington-boardwalk-art.gif" width="120" alt="Waterfront Swings, art version"><br><b>Waterfront Swings</b><br><code>@burlington-boardwalk</code><br><code>@burlington-boardwalk-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>
