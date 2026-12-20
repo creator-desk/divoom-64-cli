@@ -21,10 +21,14 @@
   Prince Edward Island (13, Red Clay Shore), Michigan (14, Inland Sea),
   Montana (14, Big Sky), Alberta (14, Icefield Light), Nunavut (14, Floe
   Edge), Minnesota (14, North Shore), Northwest Territories (14, Aurora
-  Lakes) and Saskatchewan (14, Prairie Gold), each named after its place.
+  Lakes), Saskatchewan (14, Prairie Gold) and Idaho (11, Sawtooth Light),
+  each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.
+  Idaho leaves out Bruneau Dunes, Creek Hot Spring and Above Boise, its
+  three dark scenes: they are near in colour only to each other and Silver
+  Town, so no loop through them stays within the limit.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play
