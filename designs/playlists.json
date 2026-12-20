@@ -1004,6 +1004,40 @@
     "muskoka-steamer-art",
     "superior-footbridge-art"
    ]
+  },
+  {
+   "id": "underwater",
+   "title": "Below the Surface",
+   "description": "Below the surface: jellyfish, a sardine run, a wreck grown over with coral and the light under the ice, in animated pixel art.",
+   "soundtrack": "soundtrack-underwater",
+   "designs": [
+    "coral-spawning-art",
+    "under-the-ice-art",
+    "jellyfish-drift-art",
+    "sardine-run-art",
+    "whale-shark-swim-art",
+    "seagrass-meadow-art",
+    "mangrove-nursery-art",
+    "wreck-garden-art"
+   ]
+  },
+  {
+   "id": "solar-system",
+   "title": "The Solar System",
+   "description": "The solar system: the Sun and its planets, from a storm on Jupiter to the rings of Saturn, in animated pixel art.",
+   "soundtrack": "soundtrack-solar-system",
+   "designs": [
+    "sun-prominence-art",
+    "europa-ice-art",
+    "neptune-triton-art",
+    "pluto-heart-art",
+    "comet-tails-art",
+    "uranus-tilt-art",
+    "saturn-rings-art",
+    "mars-blue-sunset-art",
+    "jupiter-storm-art",
+    "venus-surface-art"
+   ]
   }
  ]
 }
