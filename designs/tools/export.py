@@ -162,6 +162,8 @@ COLLECTIONS = [
      "Idaho in late September: the Sawtooths, lava fields, sheep, canyons, hot springs and the harvest."),
     ("ontario", "Ontario",
      "Ontario at the turn of October: red maples, white hills, canal locks, waterfalls and a streetcar in the rain."),
+    ("solar-system", "The Solar System",
+     "The Sun and its worlds, scenes of our own: a prominence, Venus, a blue Martian sunset, storms, rings and comets."),
 ]
 
 MEMBERS = {
@@ -379,6 +381,8 @@ MEMBERS = {
                  "market-hall-morning", "agawa-canyon-train", "toronto-streetcar-rain", "island-ferry-skyline",
                  "sleeping-giant", "niagara-grape-harvest", "thousand-islands-cottage", "muskoka-steamer",
                  "kakabeka-falls", "superior-footbridge"],
+    "solar-system": ["sun-prominence", "venus-surface", "mars-blue-sunset", "jupiter-storm", "saturn-rings",
+                 "uranus-tilt", "neptune-triton", "europa-ice", "pluto-heart", "comet-tails"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
