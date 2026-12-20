@@ -963,6 +963,25 @@
     "grasslands-bison-dawn-art",
     "saskatoon-berry-pie-art"
    ]
+  },
+  {
+   "id": "idaho",
+   "title": "Idaho",
+   "description": "Idaho as autumn begins: sawtooth peaks, a black lava plain, sheep on the road and potatoes coming up, in animated pixel art.",
+   "soundtrack": "soundtrack-idaho",
+   "designs": [
+    "trestle-bike-trail-art",
+    "perrine-bridge-jump-art",
+    "thousand-springs-art",
+    "sheep-mountain-road-art",
+    "potato-harvest-art",
+    "silver-town-evening-art",
+    "craters-of-the-moon-art",
+    "city-of-rocks-art",
+    "hells-canyon-boat-art",
+    "redfish-lake-art",
+    "sawtooth-stanley-dawn-art"
+   ]
   }
  ]
 }
