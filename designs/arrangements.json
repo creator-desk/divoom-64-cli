@@ -46,7 +46,9 @@
   "soundtrack-film-summer-matinee": {"title": "Matinee Sun", "bridge": "golden"},
   "soundtrack-saskatchewan": {"title": "Prairie Gold", "bridge": "hearthside"},
   "soundtrack-idaho": {"title": "Sawtooth Light", "bridge": "seasons"},
-  "soundtrack-ontario": {"title": "Red Maple", "bridge": "postcard"}
+  "soundtrack-ontario": {"title": "Red Maple", "bridge": "postcard"},
+  "soundtrack-underwater": {"title": "Deep Blue", "bridge": "tide"},
+  "soundtrack-solar-system": {"title": "Orbit", "bridge": "nocturne"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
