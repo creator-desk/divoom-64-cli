@@ -43,8 +43,8 @@
 - The site plays a new playlist for returning visitors: the browser's saved copy of
   `soundtracks.json` and `tunes.json` is checked against the server's before it is used. A
   load that fails is tried once more by itself, and Try again reads the file again.
-- The design library's public site is https://briochepixels.com. The old GitHub Pages address only
-  redirects there, and `--site` in videos prints the new one.
+- The design library's public site is https://briochepixels.com. The old GitHub Pages address is
+  turned off, and `--site` in videos prints the new one.
 - `community reply` refuses a reply over 128 characters, which Divoom would cut without an error (it
   allowed 500).
 - The repository is now `creator-desk/divoom-64-cli`: `self-update` reads its releases there, and the
