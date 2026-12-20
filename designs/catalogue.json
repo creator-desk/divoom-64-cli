@@ -4400,6 +4400,98 @@
    }
   },
   {
+   "template": "bon-dance",
+   "title": "Bon Dance",
+   "description": "Dancers circle a lantern-hung tower to a taiko drum on a summer night of Obon, while paper lanterns float down the river beside them.",
+   "tags": [
+    "obon",
+    "bonodori",
+    "pixelart"
+   ],
+   "collection": "days-to-mark",
+   "category": "holiday",
+   "face_gif": "gallery/bon-dance.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF0CC",
+   "date": "#FFC46C",
+   "art": {
+    "template": "bon-dance-art",
+    "title": "Bon Dance",
+    "description": "Dancers circle a lantern-hung tower to a taiko drum on a summer night of Obon, while paper lanterns float down the river beside them.",
+    "gif": "gallery/bon-dance-art.gif"
+   }
+  },
+  {
+   "template": "last-swim",
+   "title": "Last Swim of Summer",
+   "description": "One last cannonball off the dock at golden hour, friends cheering on the boards and the canoe pulled up for the season.",
+   "tags": [
+    "laborday",
+    "lastswim",
+    "pixelart"
+   ],
+   "collection": "days-to-mark",
+   "category": "holiday",
+   "face_gif": "gallery/last-swim.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1840",
+   "date": "#5C0A38",
+   "art": {
+    "template": "last-swim-art",
+    "title": "Last Swim of Summer",
+    "description": "One last cannonball off the dock at golden hour, friends cheering on the boards and the canoe pulled up for the season.",
+    "gif": "gallery/last-swim-art.gif"
+   }
+  },
+  {
+   "template": "grandparents-kitchen",
+   "title": "Grandparents' Kitchen",
+   "description": "A grandmother lifts a pie out of the oven in her warm kitchen while her grandchild leans in to smell it, the radio playing.",
+   "tags": [
+    "grandparentsday",
+    "baking",
+    "pixelart"
+   ],
+   "collection": "days-to-mark",
+   "category": "holiday",
+   "face_gif": "gallery/grandparents-kitchen.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF0D4",
+   "date": "#FFC890",
+   "art": {
+    "template": "grandparents-kitchen-art",
+    "title": "Grandparents' Kitchen",
+    "description": "A grandmother lifts a pie out of the oven in her warm kitchen while her grandchild leans in to smell it, the radio playing.",
+    "gif": "gallery/grandparents-kitchen-art.gif"
+   }
+  },
+  {
+   "template": "mid-autumn-moon",
+   "title": "Mid-Autumn Moon",
+   "description": "A child lifts a rabbit lantern to the full moon in a lantern-hung courtyard while grandpa pours tea beside the mooncakes.",
+   "tags": [
+    "midautumnfestival",
+    "mooncake",
+    "pixelart"
+   ],
+   "collection": "days-to-mark",
+   "category": "holiday",
+   "face_gif": "gallery/mid-autumn-moon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF4DC",
+   "date": "#FFD488",
+   "art": {
+    "template": "mid-autumn-moon-art",
+    "title": "Mid-Autumn Moon",
+    "description": "A child lifts a rabbit lantern to the full moon in a lantern-hung courtyard while grandpa pours tea beside the mooncakes.",
+    "gif": "gallery/mid-autumn-moon-art.gif"
+   }
+  },
+  {
    "template": "high-noon-street",
    "title": "High Noon",
    "description": "Two figures face each other down a dusty frontier main street at noon, their long shadows stretching toward each other, as a tumbleweed rolls past the saloon.",
