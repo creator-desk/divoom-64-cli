@@ -158,6 +158,8 @@ COLLECTIONS = [
      "Games at the table, each a scene of our own: cards, mahjong, pool, backgammon, dominoes, go, chess."),
     ("saskatchewan", "Saskatchewan",
      "Saskatchewan in September: grain trains, badlands, dunes, elk, cranes, bridges and the harvest moon."),
+    ("idaho", "Idaho",
+     "Idaho in late September: the Sawtooths, lava fields, sheep, canyons, hot springs and the harvest."),
 ]
 
 MEMBERS = {
@@ -367,6 +369,10 @@ MEMBERS = {
                  "crane-lake-dusk", "saskatoon-bridges", "harvest-moon-combines", "saskatoon-berry-pie",
                  "cypress-hills-lookout", "snow-geese-stubble", "small-town-rink", "salt-lake-float",
                  "churchill-river-canoes", "grasslands-bison-dawn"],
+    "idaho": ["bruneau-dunes-stars", "trestle-bike-trail", "redfish-lake", "sheep-mountain-road",
+                 "sawtooth-stanley-dawn", "potato-harvest", "craters-of-the-moon", "city-of-rocks",
+                 "perrine-bridge-jump", "thousand-springs", "hells-canyon-boat", "silver-town-evening",
+                 "creek-hot-spring", "boise-foothills-dusk"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
