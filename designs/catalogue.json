@@ -355,6 +355,11 @@
    "id": "saskatchewan",
    "title": "Saskatchewan",
    "about": "Saskatchewan in September: grain trains, badlands, dunes, elk, cranes, bridges and the harvest moon."
+  },
+  {
+   "id": "idaho",
+   "title": "Idaho",
+   "about": "Idaho in late September: the Sawtooths, lava fields, sheep, canyons, hot springs and the harvest."
   }
  ],
  "designs": [
@@ -19443,6 +19448,328 @@
     "title": "Grasslands",
     "description": "Bison walk a ridge of native prairie at sunrise in Grasslands National Park, Saskatchewan, dew shining on the grass, while a swift fox trots home to its den.",
     "gif": "gallery/grasslands-bison-dawn-art.gif"
+   }
+  },
+  {
+   "template": "bruneau-dunes-stars",
+   "title": "Bruneau Dunes",
+   "description": "The tallest single sand dune in North America rises over a small lake at Bruneau Dunes, Idaho, under a sky full of stars, while stargazers with red torches wait by a small observatory with its dome open and a kangaroo rat hops across its own tracks.",
+   "tags": [
+    "idaho",
+    "nightsky",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/bruneau-dunes-stars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFD266",
+   "art": {
+    "template": "bruneau-dunes-stars-art",
+    "title": "Bruneau Dunes",
+    "description": "The tallest single sand dune in North America rises over a small lake at Bruneau Dunes, Idaho, under a sky full of stars, while stargazers with red torches wait by a small observatory with its dome open and a kangaroo rat hops across its own tracks.",
+    "gif": "gallery/bruneau-dunes-stars-art.gif"
+   }
+  },
+  {
+   "template": "trestle-bike-trail",
+   "title": "Trestle Ride",
+   "description": "Cyclists ride slowly over an old railway trestle that steps up to a hump above a still blue lake near Coeur d'Alene, Idaho, while an osprey carries a fish past the wooded hills.",
+   "tags": [
+    "idaho",
+    "cycling",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/trestle-bike-trail.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "trestle-bike-trail-art",
+    "title": "Trestle Ride",
+    "description": "Cyclists ride slowly over an old railway trestle that steps up to a hump above a still blue lake near Coeur d'Alene, Idaho, while an osprey carries a fish past the wooded hills.",
+    "gif": "gallery/trestle-bike-trail-art.gif"
+   }
+  },
+  {
+   "template": "redfish-lake",
+   "title": "Redfish Lake",
+   "description": "Red sockeye salmon hold in the clear inlet of Redfish Lake in Idaho, below a wooden dock and a tied canoe, with the jagged Sawtooths mirrored in the still morning water.",
+   "tags": [
+    "idaho",
+    "salmon",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/redfish-lake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "redfish-lake-art",
+    "title": "Redfish Lake",
+    "description": "Red sockeye salmon hold in the clear inlet of Redfish Lake in Idaho, below a wooden dock and a tied canoe, with the jagged Sawtooths mirrored in the still morning water.",
+    "gif": "gallery/redfish-lake-art.gif"
+   }
+  },
+  {
+   "template": "sheep-mountain-road",
+   "title": "Sheep on the Road",
+   "description": "A river of sheep comes down a mountain road in Idaho from the high pastures, a herder on horseback and two dogs behind, while a car waits among the gold aspens.",
+   "tags": [
+    "idaho",
+    "sheep",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/sheep-mountain-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "sheep-mountain-road-art",
+    "title": "Sheep on the Road",
+    "description": "A river of sheep comes down a mountain road in Idaho from the high pastures, a herder on horseback and two dogs behind, while a car waits among the gold aspens.",
+    "gif": "gallery/sheep-mountain-road-art.gif"
+   }
+  },
+  {
+   "template": "sawtooth-stanley-dawn",
+   "title": "Sawtooth Morning",
+   "description": "First light turns the jagged Sawtooth peaks pink above a frosty meadow at Stanley, Idaho, while a log cabin's chimney smokes and three horses stand by a rail fence.",
+   "tags": [
+    "idaho",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/sawtooth-stanley-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "sawtooth-stanley-dawn-art",
+    "title": "Sawtooth Morning",
+    "description": "First light turns the jagged Sawtooth peaks pink above a frosty meadow at Stanley, Idaho, while a log cabin's chimney smokes and three horses stand by a rail fence.",
+    "gif": "gallery/sawtooth-stanley-dawn-art.gif"
+   }
+  },
+  {
+   "template": "potato-harvest",
+   "title": "Potato Harvest",
+   "description": "A harvester lifts a stream of potatoes from dark Idaho soil into a truck driving alongside, gold dust in the low sun, blue mountains behind and gulls following.",
+   "tags": [
+    "idaho",
+    "harvest",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/potato-harvest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "potato-harvest-art",
+    "title": "Potato Harvest",
+    "description": "A harvester lifts a stream of potatoes from dark Idaho soil into a truck driving alongside, gold dust in the low sun, blue mountains behind and gulls following.",
+    "gif": "gallery/potato-harvest-art.gif"
+   }
+  },
+  {
+   "template": "craters-of-the-moon",
+   "title": "Craters of the Moon",
+   "description": "Small hikers climb a black cinder cone at Craters of the Moon, Idaho, above a sea of broken lava with gold rabbitbrush in its cracks, under a huge pale sky.",
+   "tags": [
+    "idaho",
+    "volcano",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/craters-of-the-moon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "craters-of-the-moon-art",
+    "title": "Craters of the Moon",
+    "description": "Small hikers climb a black cinder cone at Craters of the Moon, Idaho, above a sea of broken lava with gold rabbitbrush in its cracks, under a huge pale sky.",
+    "gif": "gallery/craters-of-the-moon-art.gif"
+   }
+  },
+  {
+   "template": "city-of-rocks",
+   "title": "City of Rocks",
+   "description": "Climbers work up a rounded granite tower at City of Rocks, Idaho, in the golden evening light, the rope a thin thread, a tent pitched in the sagebrush below and a nuthatch on a juniper limb.",
+   "tags": [
+    "idaho",
+    "climbing",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/city-of-rocks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "city-of-rocks-art",
+    "title": "City of Rocks",
+    "description": "Climbers work up a rounded granite tower at City of Rocks, Idaho, in the golden evening light, the rope a thin thread, a tent pitched in the sagebrush below and a nuthatch on a juniper limb.",
+    "gif": "gallery/city-of-rocks-art.gif"
+   }
+  },
+  {
+   "template": "perrine-bridge-jump",
+   "title": "Perrine Bridge",
+   "description": "A BASE jumper's parachute opens under the high steel arch of the Perrine Bridge at Twin Falls, Idaho, while a kayaker on the green Snake River far below looks up.",
+   "tags": [
+    "idaho",
+    "bridge",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/perrine-bridge-jump.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "perrine-bridge-jump-art",
+    "title": "Perrine Bridge",
+    "description": "A BASE jumper's parachute opens under the high steel arch of the Perrine Bridge at Twin Falls, Idaho, while a kayaker on the green Snake River far below looks up.",
+    "gif": "gallery/perrine-bridge-jump-art.gif"
+   }
+  },
+  {
+   "template": "thousand-springs",
+   "title": "Thousand Springs",
+   "description": "White springs burst from a black basalt canyon wall and fall over green moss into the turquoise Snake River at Thousand Springs, Idaho, while a small boat rocks below and a great blue heron watches from a rock.",
+   "tags": [
+    "idaho",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/thousand-springs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "thousand-springs-art",
+    "title": "Thousand Springs",
+    "description": "White springs burst from a black basalt canyon wall and fall over green moss into the turquoise Snake River at Thousand Springs, Idaho, while a small boat rocks below and a great blue heron watches from a rock.",
+    "gif": "gallery/thousand-springs-art.gif"
+   }
+  },
+  {
+   "template": "hells-canyon-boat",
+   "title": "Hells Canyon",
+   "description": "A small jet boat climbs a white-water rapid on the Snake River deep in Hells Canyon, Idaho, between brown canyon walls in deep blue shade, while two bighorn sheep watch from a ledge.",
+   "tags": [
+    "idaho",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/hells-canyon-boat.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "hells-canyon-boat-art",
+    "title": "Hells Canyon",
+    "description": "A small jet boat climbs a white-water rapid on the Snake River deep in Hells Canyon, Idaho, between brown canyon walls in deep blue shade, while two bighorn sheep watch from a ledge.",
+    "gif": "gallery/hells-canyon-boat-art.gif"
+   }
+  },
+  {
+   "template": "silver-town-evening",
+   "title": "Silver Town",
+   "description": "Mist comes down the steep forested slope over an old brick silver-mining town in an Idaho mountain valley at dusk: lit windows, two turreted corners, a lamp on the wet street and an old pickup parked at the kerb.",
+   "tags": [
+    "idaho",
+    "smalltown",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "creative",
+   "face_gif": "gallery/silver-town-evening.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFD266",
+   "art": {
+    "template": "silver-town-evening-art",
+    "title": "Silver Town",
+    "description": "Mist comes down the steep forested slope over an old brick silver-mining town in an Idaho mountain valley at dusk: lit windows, two turreted corners, a lamp on the wet street and an old pickup parked at the kerb.",
+    "gif": "gallery/silver-town-evening-art.gif"
+   }
+  },
+  {
+   "template": "creek-hot-spring",
+   "title": "Creek Hot Spring",
+   "description": "Two bathers sit in a stone-ringed hot spring pool beside a cold mountain river in Idaho at dusk, the spring falling into it in threads, steam drifting through the pines and the first stars coming out.",
+   "tags": [
+    "idaho",
+    "hotspring",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/creek-hot-spring.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFD266",
+   "art": {
+    "template": "creek-hot-spring-art",
+    "title": "Creek Hot Spring",
+    "description": "Two bathers sit in a stone-ringed hot spring pool beside a cold mountain river in Idaho at dusk, the spring falling into it in threads, steam drifting through the pines and the first stars coming out.",
+    "gif": "gallery/creek-hot-spring-art.gif"
+   }
+  },
+  {
+   "template": "boise-foothills-dusk",
+   "title": "Above Boise",
+   "description": "Two walkers stop on a foothill trail above Boise, Idaho, at dusk to look down on the city's lights and the ribbon of gold cottonwoods along the river, their small dog leading the way.",
+   "tags": [
+    "idaho",
+    "hiking",
+    "pixelart"
+   ],
+   "collection": "idaho",
+   "category": "nature",
+   "face_gif": "gallery/boise-foothills-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFD266",
+   "art": {
+    "template": "boise-foothills-dusk-art",
+    "title": "Above Boise",
+    "description": "Two walkers stop on a foothill trail above Boise, Idaho, at dusk to look down on the city's lights and the ribbon of gold cottonwoods along the river, their small dog leading the way.",
+    "gif": "gallery/boise-foothills-dusk-art.gif"
    }
   }
  ]
