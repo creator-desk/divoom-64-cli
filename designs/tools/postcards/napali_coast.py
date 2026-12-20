@@ -482,7 +482,7 @@ def body(f, u, x0, y0, span, length, roll, below):
                 cover.setdefault(q, []).append('D')
     for q, chs in cover.items():
         if q[1] < below:
-            f[q] = DCOL[max(set(chs), key=chs.count)]
+            f[q] = DCOL[max(chs, key=chs.count)]                  # ties go to the first in list order, so every run agrees
 
 
 def dolphins(f, L, P, rings):
