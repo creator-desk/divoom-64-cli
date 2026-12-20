@@ -160,6 +160,8 @@ COLLECTIONS = [
      "Saskatchewan in September: grain trains, badlands, dunes, elk, cranes, bridges and the harvest moon."),
     ("idaho", "Idaho",
      "Idaho in late September: the Sawtooths, lava fields, sheep, canyons, hot springs and the harvest."),
+    ("ontario", "Ontario",
+     "Ontario at the turn of October: red maples, white hills, canal locks, waterfalls and a streetcar in the rain."),
 ]
 
 MEMBERS = {
@@ -373,6 +375,10 @@ MEMBERS = {
                  "sawtooth-stanley-dawn", "potato-harvest", "craters-of-the-moon", "city-of-rocks",
                  "perrine-bridge-jump", "thousand-springs", "hells-canyon-boat", "silver-town-evening",
                  "creek-hot-spring", "boise-foothills-dusk"],
+    "ontario": ["killarney-white-hills", "georgian-bay-grotto", "algonquin-canoe-maples", "ottawa-canal-locks",
+                 "market-hall-morning", "agawa-canyon-train", "toronto-streetcar-rain", "island-ferry-skyline",
+                 "sleeping-giant", "niagara-grape-harvest", "thousand-islands-cottage", "muskoka-steamer",
+                 "kakabeka-falls", "superior-footbridge"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

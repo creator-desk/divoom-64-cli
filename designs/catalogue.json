@@ -360,6 +360,11 @@
    "id": "idaho",
    "title": "Idaho",
    "about": "Idaho in late September: the Sawtooths, lava fields, sheep, canyons, hot springs and the harvest."
+  },
+  {
+   "id": "ontario",
+   "title": "Ontario",
+   "about": "Ontario at the turn of October: red maples, white hills, canal locks, waterfalls and a streetcar in the rain."
   }
  ],
  "designs": [
@@ -19770,6 +19775,328 @@
     "title": "Above Boise",
     "description": "Two walkers stop on a foothill trail above Boise, Idaho, at dusk to look down on the city's lights and the ribbon of gold cottonwoods along the river, their small dog leading the way.",
     "gif": "gallery/boise-foothills-dusk-art.gif"
+   }
+  },
+  {
+   "template": "killarney-white-hills",
+   "title": "White Hills",
+   "description": "White quartzite hills shine in the sun above a deep sapphire lake at Killarney, Ontario, red maples at the shore, while a hiker walks out from a small red tent on the rock to look at the view.",
+   "tags": [
+    "ontario",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/killarney-white-hills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "killarney-white-hills-art",
+    "title": "White Hills",
+    "description": "White quartzite hills shine in the sun above a deep sapphire lake at Killarney, Ontario, red maples at the shore, while a hiker walks out from a small red tent on the rock to look at the view.",
+    "gif": "gallery/killarney-white-hills-art.gif"
+   }
+  },
+  {
+   "template": "georgian-bay-grotto",
+   "title": "The Grotto",
+   "description": "A sea cave opens in the white limestone cliff of the Grotto on Georgian Bay, its water glowing turquoise from below, cedars clinging to the clifftop and two small swimmers resting on the ledge.",
+   "tags": [
+    "ontario",
+    "georgianbay",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/georgian-bay-grotto.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "georgian-bay-grotto-art",
+    "title": "The Grotto",
+    "description": "A sea cave opens in the white limestone cliff of the Grotto on Georgian Bay, its water glowing turquoise from below, cedars clinging to the clifftop and two small swimmers resting on the ledge.",
+    "gif": "gallery/georgian-bay-grotto-art.gif"
+   }
+  },
+  {
+   "template": "algonquin-canoe-maples",
+   "title": "Algonquin",
+   "description": "A yellow canoe crosses a dark still lake in Algonquin Park below a hillside of scarlet October maples, mist drifting along the shore and a moose standing in the shallows at the bend.",
+   "tags": [
+    "ontario",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/algonquin-canoe-maples.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "algonquin-canoe-maples-art",
+    "title": "Algonquin",
+    "description": "A yellow canoe crosses a dark still lake in Algonquin Park below a hillside of scarlet October maples, mist drifting along the shore and a moose standing in the shallows at the bend.",
+    "gif": "gallery/algonquin-canoe-maples-art.gif"
+   }
+  },
+  {
+   "template": "ottawa-canal-locks",
+   "title": "The Locks",
+   "description": "Small boats step down the staircase of old stone locks on the Rideau Canal below Parliament Hill in Ottawa, the gates swinging open between gold October trees as a cyclist stops to watch.",
+   "tags": [
+    "ontario",
+    "ottawa",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "creative",
+   "face_gif": "gallery/ottawa-canal-locks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "ottawa-canal-locks-art",
+    "title": "The Locks",
+    "description": "Small boats step down the staircase of old stone locks on the Rideau Canal below Parliament Hill in Ottawa, the gates swinging open between gold October trees as a cyclist stops to watch.",
+    "gif": "gallery/ottawa-canal-locks-art.gif"
+   }
+  },
+  {
+   "template": "market-hall-morning",
+   "title": "Market Morning",
+   "description": "A Saturday morning at an old brick market hall in Ontario: pumpkins heaped by the arches, cheese wheels stacked on a table, a pile of bacon buns, a fiddler playing and shoppers with baskets on their arms.",
+   "tags": [
+    "ontario",
+    "market",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "creative",
+   "face_gif": "gallery/market-hall-morning.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "market-hall-morning-art",
+    "title": "Market Morning",
+    "description": "A Saturday morning at an old brick market hall in Ontario: pumpkins heaped by the arches, cheese wheels stacked on a table, a pile of bacon buns, a fiddler playing and shoppers with baskets on their arms.",
+    "gif": "gallery/market-hall-morning-art.gif"
+   }
+  },
+  {
+   "template": "agawa-canyon-train",
+   "title": "Canyon Train",
+   "description": "A passenger train curves over a tall steel trestle in a canyon of orange maple and gold birch in northern Ontario, a waterfall dropping down the granite wall beside it and small faces at its windows.",
+   "tags": [
+    "ontario",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/agawa-canyon-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "agawa-canyon-train-art",
+    "title": "Canyon Train",
+    "description": "A passenger train curves over a tall steel trestle in a canyon of orange maple and gold birch in northern Ontario, a waterfall dropping down the granite wall beside it and small faces at its windows.",
+    "gif": "gallery/agawa-canyon-train-art.gif"
+   }
+  },
+  {
+   "template": "toronto-streetcar-rain",
+   "title": "Streetcar in the Rain",
+   "description": "A red and cream streetcar hums through a wet Toronto street at dusk, brick shopfronts glowing in the rain, people walking under umbrellas and autumn leaves on the tracks.",
+   "tags": [
+    "ontario",
+    "toronto",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "creative",
+   "face_gif": "gallery/toronto-streetcar-rain.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFD266",
+   "art": {
+    "template": "toronto-streetcar-rain-art",
+    "title": "Streetcar in the Rain",
+    "description": "A red and cream streetcar hums through a wet Toronto street at dusk, brick shopfronts glowing in the rain, people walking under umbrellas and autumn leaves on the tracks.",
+    "gif": "gallery/toronto-streetcar-rain-art.gif"
+   }
+  },
+  {
+   "template": "island-ferry-skyline",
+   "title": "Island Ferry",
+   "description": "A small white ferry leaves a wooded island at sunset and crosses the harbour toward the gold-lit towers of Toronto, bicycles on its bow deck, as three Canada geese paddle out of its way.",
+   "tags": [
+    "ontario",
+    "toronto",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "creative",
+   "face_gif": "gallery/island-ferry-skyline.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFD266",
+   "art": {
+    "template": "island-ferry-skyline-art",
+    "title": "Island Ferry",
+    "description": "A small white ferry leaves a wooded island at sunset and crosses the harbour toward the gold-lit towers of Toronto, bicycles on its bow deck, as three Canada geese paddle out of its way.",
+    "gif": "gallery/island-ferry-skyline-art.gif"
+   }
+  },
+  {
+   "template": "sleeping-giant",
+   "title": "Sleeping Giant",
+   "description": "The Sleeping Giant, a long cliff-ended headland, lies across Lake Superior at sunrise, the sun rising over its ridge, a small sailboat on the still water and two gulls crossing.",
+   "tags": [
+    "ontario",
+    "lakesuperior",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/sleeping-giant.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EC",
+   "date": "#FFD266",
+   "art": {
+    "template": "sleeping-giant-art",
+    "title": "Sleeping Giant",
+    "description": "The Sleeping Giant, a long cliff-ended headland, lies across Lake Superior at sunrise, the sun rising over its ridge, a small sailboat on the still water and two gulls crossing.",
+    "gif": "gallery/sleeping-giant-art.gif"
+   }
+  },
+  {
+   "template": "niagara-grape-harvest",
+   "title": "Grape Harvest",
+   "description": "Pickers fill crates between rows of purple grapes on the Niagara Bench at golden hour, Lake Ontario blue behind, a tractor waiting with its bin and starlings plotting.",
+   "tags": [
+    "ontario",
+    "harvest",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/niagara-grape-harvest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "niagara-grape-harvest-art",
+    "title": "Grape Harvest",
+    "description": "Pickers fill crates between rows of purple grapes on the Niagara Bench at golden hour, Lake Ontario blue behind, a tractor waiting with its bin and starlings plotting.",
+    "gif": "gallery/niagara-grape-harvest-art.gif"
+   }
+  },
+  {
+   "template": "thousand-islands-cottage",
+   "title": "Island Cottage",
+   "description": "A single white cottage with a flagpole fills a tiny pink granite island in the St. Lawrence among the Thousand Islands in the late October sun, a rowing boat tied up at its dock, as a launch goes by and its wake rocks the boat.",
+   "tags": [
+    "ontario",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/thousand-islands-cottage.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "thousand-islands-cottage-art",
+    "title": "Island Cottage",
+    "description": "A single white cottage with a flagpole fills a tiny pink granite island in the St. Lawrence among the Thousand Islands in the late October sun, a rowing boat tied up at its dock, as a launch goes by and its wake rocks the boat.",
+    "gif": "gallery/thousand-islands-cottage-art.gif"
+   }
+  },
+  {
+   "template": "muskoka-steamer",
+   "title": "Muskoka Steamer",
+   "description": "An old white lake steamer with a tall buff funnel passes boathouses and red October maples on a Muskoka lake, smoke trailing back, as a child at the upper rail waves.",
+   "tags": [
+    "ontario",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/muskoka-steamer.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "muskoka-steamer-art",
+    "title": "Muskoka Steamer",
+    "description": "An old white lake steamer with a tall buff funnel passes boathouses and red October maples on a Muskoka lake, smoke trailing back, as a child at the upper rail waves.",
+    "gif": "gallery/muskoka-steamer-art.gif"
+   }
+  },
+  {
+   "template": "kakabeka-falls",
+   "title": "Kakabeka Falls",
+   "description": "A wide brown-gold waterfall drops off a ledge of dark shale into its gorge at Kakabeka Falls in northern Ontario, spray rising with a rainbow in it, people watching from the boardwalk and gold aspens on the rims.",
+   "tags": [
+    "ontario",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/kakabeka-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "kakabeka-falls-art",
+    "title": "Kakabeka Falls",
+    "description": "A wide brown-gold waterfall drops off a ledge of dark shale into its gorge at Kakabeka Falls in northern Ontario, spray rising with a rainbow in it, people watching from the boardwalk and gold aspens on the rims.",
+    "gif": "gallery/kakabeka-falls-art.gif"
+   }
+  },
+  {
+   "template": "superior-footbridge",
+   "title": "Superior Footbridge",
+   "description": "Two hikers cross a small suspension footbridge over a river mouth on Lake Superior on an October afternoon, as waves burst on the pink granite points and surge in under the bridge, between dark spruce and a gold birch.",
+   "tags": [
+    "ontario",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "ontario",
+   "category": "nature",
+   "face_gif": "gallery/superior-footbridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1E4C",
+   "date": "#4E1248",
+   "art": {
+    "template": "superior-footbridge-art",
+    "title": "Superior Footbridge",
+    "description": "Two hikers cross a small suspension footbridge over a river mouth on Lake Superior on an October afternoon, as waves burst on the pink granite points and surge in under the bridge, between dark spruce and a gold birch.",
+    "gif": "gallery/superior-footbridge-art.gif"
    }
   }
  ]
