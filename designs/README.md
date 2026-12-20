@@ -1,6 +1,6 @@
 # Designs
 
-802 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+812 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -87,6 +87,7 @@ draws them and says how to change one or make your own.
 - [Northwest Territories](#northwest-territories)
 - [Film IV: Summer Matinee](#film-summer-matinee)
 - [Below the Surface](#underwater)
+- [Games IV: Game Night](#games-game-night)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -999,6 +1000,19 @@ Life below the surface, scenes of our own: jellyfish, black smokers, wrecks, sha
 <tr><td align="center" valign="top"><img src="gallery/wreck-garden.gif" width="120" alt="Wreck Garden, clock face"> <img src="gallery/wreck-garden-art.gif" width="120" alt="Wreck Garden, art version"><br><b>Wreck Garden</b><br><code>@wreck-garden</code><br><code>@wreck-garden-art</code></td><td align="center" valign="top"><img src="gallery/whale-shark-swim.gif" width="120" alt="Gentle Giant, clock face"> <img src="gallery/whale-shark-swim-art.gif" width="120" alt="Gentle Giant, art version"><br><b>Gentle Giant</b><br><code>@whale-shark-swim</code><br><code>@whale-shark-swim-art</code></td><td align="center" valign="top"><img src="gallery/under-the-ice.gif" width="120" alt="Under the Ice, clock face"> <img src="gallery/under-the-ice-art.gif" width="120" alt="Under the Ice, art version"><br><b>Under the Ice</b><br><code>@under-the-ice</code><br><code>@under-the-ice-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/jellyfish-drift.gif" width="120" alt="Jellyfish Drift, clock face"> <img src="gallery/jellyfish-drift-art.gif" width="120" alt="Jellyfish Drift, art version"><br><b>Jellyfish Drift</b><br><code>@jellyfish-drift</code><br><code>@jellyfish-drift-art</code></td><td align="center" valign="top"><img src="gallery/sardine-run.gif" width="120" alt="Bait Ball, clock face"> <img src="gallery/sardine-run-art.gif" width="120" alt="Bait Ball, art version"><br><b>Bait Ball</b><br><code>@sardine-run</code><br><code>@sardine-run-art</code></td><td align="center" valign="top"><img src="gallery/seagrass-meadow.gif" width="120" alt="Seagrass Meadow, clock face"> <img src="gallery/seagrass-meadow-art.gif" width="120" alt="Seagrass Meadow, art version"><br><b>Seagrass Meadow</b><br><code>@seagrass-meadow</code><br><code>@seagrass-meadow-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/mangrove-nursery.gif" width="120" alt="Mangrove Nursery, clock face"> <img src="gallery/mangrove-nursery-art.gif" width="120" alt="Mangrove Nursery, art version"><br><b>Mangrove Nursery</b><br><code>@mangrove-nursery</code><br><code>@mangrove-nursery-art</code></td></tr>
+</table>
+
+<a id="games-game-night"></a>
+
+## Games IV: Game Night
+
+Games at the table, each a scene of our own: cards, mahjong, pool, backgammon, dominoes, go, chess.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/game-night.gif" width="120" alt="Card Night, clock face"> <img src="gallery/game-night-art.gif" width="120" alt="Card Night, art version"><br><b>Card Night</b><br><code>@game-night</code><br><code>@game-night-art</code></td><td align="center" valign="top"><img src="gallery/mahjong.gif" width="120" alt="Mahjong, clock face"> <img src="gallery/mahjong-art.gif" width="120" alt="Mahjong, art version"><br><b>Mahjong</b><br><code>@mahjong</code><br><code>@mahjong-art</code></td><td align="center" valign="top"><img src="gallery/pool-hall.gif" width="120" alt="Pool Hall, clock face"> <img src="gallery/pool-hall-art.gif" width="120" alt="Pool Hall, art version"><br><b>Pool Hall</b><br><code>@pool-hall</code><br><code>@pool-hall-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/backgammon.gif" width="120" alt="Backgammon, clock face"> <img src="gallery/backgammon-art.gif" width="120" alt="Backgammon, art version"><br><b>Backgammon</b><br><code>@backgammon</code><br><code>@backgammon-art</code></td><td align="center" valign="top"><img src="gallery/dominoes.gif" width="120" alt="Dominoes, clock face"> <img src="gallery/dominoes-art.gif" width="120" alt="Dominoes, art version"><br><b>Dominoes</b><br><code>@dominoes</code><br><code>@dominoes-art</code></td><td align="center" valign="top"><img src="gallery/go-board.gif" width="120" alt="Go, clock face"> <img src="gallery/go-board-art.gif" width="120" alt="Go, art version"><br><b>Go</b><br><code>@go-board</code><br><code>@go-board-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/park-chess.gif" width="120" alt="Chess in the Park, clock face"> <img src="gallery/park-chess-art.gif" width="120" alt="Chess in the Park, art version"><br><b>Chess in the Park</b><br><code>@park-chess</code><br><code>@park-chess-art</code></td><td align="center" valign="top"><img src="gallery/jigsaw-puzzle.gif" width="120" alt="Jigsaw, clock face"> <img src="gallery/jigsaw-puzzle-art.gif" width="120" alt="Jigsaw, art version"><br><b>Jigsaw</b><br><code>@jigsaw-puzzle</code><br><code>@jigsaw-puzzle-art</code></td><td align="center" valign="top"><img src="gallery/bowling-alley.gif" width="120" alt="Bowling Night, clock face"> <img src="gallery/bowling-alley-art.gif" width="120" alt="Bowling Night, art version"><br><b>Bowling Night</b><br><code>@bowling-alley</code><br><code>@bowling-alley-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/pub-darts.gif" width="120" alt="Darts, clock face"> <img src="gallery/pub-darts-art.gif" width="120" alt="Darts, art version"><br><b>Darts</b><br><code>@pub-darts</code><br><code>@pub-darts-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>
