@@ -166,6 +166,8 @@ COLLECTIONS = [
      "The Sun and its worlds, scenes of our own: a prominence, Venus, a blue Martian sunset, storms, rings and comets."),
     ("vermont", "Vermont",
      "Vermont in mid-October: maples on back roads, covered bridges, first snow, a lake ferry, granite and wool."),
+    ("new-mexico", "New Mexico",
+     "New Mexico in October: balloons at dusk, chile ristras, white dunes, a basalt gorge, a vast cavern and red cliffs."),
 ]
 
 MEMBERS = {
@@ -389,6 +391,10 @@ MEMBERS = {
                  "covered-bridge-brook", "holsteins-red-hill", "maple-dirt-road", "quechee-gorge",
                  "granite-quarry", "notch-road-boulders", "lake-willoughby", "wool-barn-spinning",
                  "cheese-cellar", "burlington-boardwalk"],
+    "new-mexico": ["chile-ristras-adobe", "chile-roaster", "bosque-cottonwoods", "rio-grande-gorge",
+                 "balloon-glow", "radio-telescopes", "white-sands-dusk", "bisti-badlands-eggs",
+                 "carlsbad-big-room", "santa-fe-evening", "sandia-tram-sunset", "organ-mountains-yucca",
+                 "ghost-ranch-cliffs", "valles-caldera-elk"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
