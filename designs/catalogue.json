@@ -380,6 +380,11 @@
    "id": "new-mexico",
    "title": "New Mexico",
    "about": "New Mexico in October: balloons at dusk, chile ristras, white dunes, a basalt gorge, a vast cavern and red cliffs."
+  },
+  {
+   "id": "massachusetts",
+   "title": "Massachusetts",
+   "about": "Massachusetts in October: Salem at Halloween, gaslit Boston, rowers at dawn, a whale, red shacks and dune shacks."
   }
  ],
  "designs": [
@@ -20988,6 +20993,328 @@
     "title": "The Great Caldera",
     "description": "Elk graze the vast gold grass valley of the Valles Caldera in New Mexico on an autumn morning, mist in the low ground, dark spruce domes all round and a bull lifting his head.",
     "gif": "gallery/valles-caldera-elk-art.gif"
+   }
+  },
+  {
+   "template": "charles-river-rowing",
+   "title": "Early Rowers",
+   "description": "A crew of eight glides along the Charles at sunrise past a white-domed boathouse and red autumn trees, mist on the water and geese unbothered on the bank.",
+   "tags": [
+    "massachusetts",
+    "rowing",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/charles-river-rowing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A46",
+   "date": "#5A0E24",
+   "art": {
+    "template": "charles-river-rowing-art",
+    "title": "Early Rowers",
+    "description": "A crew of eight glides along the Charles at sunrise past a white-domed boathouse and red autumn trees, mist on the water and geese unbothered on the bank.",
+    "gif": "gallery/charles-river-rowing-art.gif"
+   }
+  },
+  {
+   "template": "berkshires-steam",
+   "title": "October in the Berkshires",
+   "description": "Hills of russet and gold fold round a small valley town in the Berkshires with a white steeple and a brick mill by the river; the morning fog burns off and a red-tailed hawk rides a thermal up out of the valley.",
+   "tags": [
+    "massachusetts",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "nature",
+   "face_gif": "gallery/berkshires-steam.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A46",
+   "date": "#5A0E24",
+   "art": {
+    "template": "berkshires-steam-art",
+    "title": "October in the Berkshires",
+    "description": "Hills of russet and gold fold round a small valley town in the Berkshires with a white steeple and a brick mill by the river; the morning fog burns off and a red-tailed hawk rides a thermal up out of the valley.",
+    "gif": "gallery/berkshires-steam-art.gif"
+   }
+  },
+  {
+   "template": "rockport-red-shack",
+   "title": "The Red Shack",
+   "description": "The red fishing shack on its granite wharf at Rockport in low autumn sun: buoys hang on its wall, boats sit on the mud at low tide, a painter packs up an easel and gulls wheel overhead.",
+   "tags": [
+    "massachusetts",
+    "harbor",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/rockport-red-shack.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A46",
+   "date": "#5A0E24",
+   "art": {
+    "template": "rockport-red-shack-art",
+    "title": "The Red Shack",
+    "description": "The red fishing shack on its granite wharf at Rockport in low autumn sun: buoys hang on its wall, boats sit on the mud at low tide, a painter packs up an easel and gulls wheel overhead.",
+    "gif": "gallery/rockport-red-shack-art.gif"
+   }
+  },
+  {
+   "template": "stellwagen-humpback",
+   "title": "Whale off the Bow",
+   "description": "Off the bow of a small whale-watching boat on Stellwagen Bank a humpback lifts its tail and slides under, shearwaters wheeling low and the low autumn sun glittering on grey-blue water.",
+   "tags": [
+    "massachusetts",
+    "whale",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "nature",
+   "face_gif": "gallery/stellwagen-humpback.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A46",
+   "date": "#5A0E24",
+   "art": {
+    "template": "stellwagen-humpback-art",
+    "title": "Whale off the Bow",
+    "description": "Off the bow of a small whale-watching boat on Stellwagen Bank a humpback lifts its tail and slides under, shearwaters wheeling low and the low autumn sun glittering on grey-blue water.",
+    "gif": "gallery/stellwagen-humpback-art.gif"
+   }
+  },
+  {
+   "template": "beacon-hill-gaslight",
+   "title": "Gaslight",
+   "description": "A steep cobbled lane of brick houses on Boston's Beacon Hill at dusk: gas lamps glow, red ivy climbs the brick and someone carries a pumpkin home up the hill.",
+   "tags": [
+    "massachusetts",
+    "boston",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/beacon-hill-gaslight.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "beacon-hill-gaslight-art",
+    "title": "Gaslight",
+    "description": "A steep cobbled lane of brick houses on Boston's Beacon Hill at dusk: gas lamps glow, red ivy climbs the brick and someone carries a pumpkin home up the hill.",
+    "gif": "gallery/beacon-hill-gaslight-art.gif"
+   }
+  },
+  {
+   "template": "chowder-galley",
+   "title": "Chowder Night",
+   "description": "A pot of clam chowder steams on a harbour kitchen stove on a rainy October night in Massachusetts: rain runs down the window over the harbour's lights, crackers wait on the counter and a yellow oilskin drips on its hook.",
+   "tags": [
+    "massachusetts",
+    "chowder",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/chowder-galley.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "chowder-galley-art",
+    "title": "Chowder Night",
+    "description": "A pot of clam chowder steams on a harbour kitchen stove on a rainy October night in Massachusetts: rain runs down the window over the harbour's lights, crackers wait on the counter and a yellow oilskin drips on its hook.",
+    "gif": "gallery/chowder-galley-art.gif"
+   }
+  },
+  {
+   "template": "salem-halloween-street",
+   "title": "Halloween in Salem",
+   "description": "A lane of dark gabled houses in Salem at dusk on Halloween: jack-o'-lanterns glow on every step, families in costumes stroll by with lanterns and a black cat watches from a fence.",
+   "tags": [
+    "massachusetts",
+    "halloween",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/salem-halloween-street.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "salem-halloween-street-art",
+    "title": "Halloween in Salem",
+    "description": "A lane of dark gabled houses in Salem at dusk on Halloween: jack-o'-lanterns glow on every step, families in costumes stroll by with lanterns and a black cat watches from a fence.",
+    "gif": "gallery/salem-halloween-street-art.gif"
+   }
+  },
+  {
+   "template": "cape-cod-dunes-shack",
+   "title": "Dune Shack",
+   "description": "A weathered shingle shack alone in the high Cape Cod dunes in low October sun: beach grass bows in a gust off the sea, a coyote's tracks cross the sand and the Atlantic rolls in behind.",
+   "tags": [
+    "massachusetts",
+    "capecod",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "nature",
+   "face_gif": "gallery/cape-cod-dunes-shack.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A46",
+   "date": "#5A0E24",
+   "art": {
+    "template": "cape-cod-dunes-shack-art",
+    "title": "Dune Shack",
+    "description": "A weathered shingle shack alone in the high Cape Cod dunes in low October sun: beach grass bows in a gust off the sea, a coyote's tracks cross the sand and the Atlantic rolls in behind.",
+    "gif": "gallery/cape-cod-dunes-shack-art.gif"
+   }
+  },
+  {
+   "template": "walden-pond-swimmer",
+   "title": "The Pond",
+   "description": "A lone swimmer crosses a still green pond in Concord on a cold October morning, steam lying on the water and a V wake spreading behind; gold oaks ring the shore, mirrored in the pond, and a small cabin stands among the trees.",
+   "tags": [
+    "massachusetts",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "nature",
+   "face_gif": "gallery/walden-pond-swimmer.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A46",
+   "date": "#5A0E24",
+   "art": {
+    "template": "walden-pond-swimmer-art",
+    "title": "The Pond",
+    "description": "A lone swimmer crosses a still green pond in Concord on a cold October morning, steam lying on the water and a V wake spreading behind; gold oaks ring the shore, mirrored in the pond, and a small cabin stands among the trees.",
+    "gif": "gallery/walden-pond-swimmer-art.gif"
+   }
+  },
+  {
+   "template": "gloucester-fleet",
+   "title": "The Fleet Comes In",
+   "description": "Three trawlers come home to Gloucester at sunset, green nets wound on their stern drums and wet decks shining, gulls streaming behind them over the glittering harbour.",
+   "tags": [
+    "massachusetts",
+    "harbor",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/gloucester-fleet.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "gloucester-fleet-art",
+    "title": "The Fleet Comes In",
+    "description": "Three trawlers come home to Gloucester at sunset, green nets wound on their stern drums and wet decks shining, gulls streaming behind them over the glittering harbour.",
+    "gif": "gallery/gloucester-fleet-art.gif"
+   }
+  },
+  {
+   "template": "plum-island-swallows",
+   "title": "Swallow Cloud",
+   "description": "A twisting cloud of tree swallows over the gold salt marsh at Plum Island at sunset, low mounds of salt hay along a winding blue creek.",
+   "tags": [
+    "massachusetts",
+    "marsh",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "nature",
+   "face_gif": "gallery/plum-island-swallows.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "plum-island-swallows-art",
+    "title": "Swallow Cloud",
+    "description": "A twisting cloud of tree swallows over the gold salt marsh at Plum Island at sunset, low mounds of salt hay along a winding blue creek.",
+    "gif": "gallery/plum-island-swallows-art.gif"
+   }
+  },
+  {
+   "template": "nantucket-cobbles",
+   "title": "Nantucket Evening",
+   "description": "Grey shingled houses and a cobbled lane on Nantucket in the evening sea fog: lamps glow like moons, a bicycle with a basket leans on a white fence and the fog drifts by in banks.",
+   "tags": [
+    "massachusetts",
+    "nantucket",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/nantucket-cobbles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "nantucket-cobbles-art",
+    "title": "Nantucket Evening",
+    "description": "Grey shingled houses and a cobbled lane on Nantucket in the evening sea fog: lamps glow like moons, a bicycle with a basket leans on a white fence and the fog drifts by in banks.",
+    "gif": "gallery/nantucket-cobbles-art.gif"
+   }
+  },
+  {
+   "template": "gingerbread-cottages",
+   "title": "Gingerbread Cottages",
+   "description": "Tiny wooden cottages in candy colours with lacy trim ring a green on Martha's Vineyard at dusk: lanterns glow on the porches, rocking chairs rock slowly and a few autumn leaves drift down.",
+   "tags": [
+    "massachusetts",
+    "marthasvineyard",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/gingerbread-cottages.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "gingerbread-cottages-art",
+    "title": "Gingerbread Cottages",
+    "description": "Tiny wooden cottages in candy colours with lacy trim ring a green on Martha's Vineyard at dusk: lanterns glow on the porches, rocking chairs rock slowly and a few autumn leaves drift down.",
+    "gif": "gallery/gingerbread-cottages-art.gif"
+   }
+  },
+  {
+   "template": "north-end-bakery",
+   "title": "The Bakery at Midnight",
+   "description": "An all-night bakery on an old brick street in Boston's North End at midnight: the oven glows, a baker in white slides a fresh tray of pastries into the window and a queue in coats waits in the cold.",
+   "tags": [
+    "massachusetts",
+    "boston",
+    "pixelart"
+   ],
+   "collection": "massachusetts",
+   "category": "creative",
+   "face_gif": "gallery/north-end-bakery.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "north-end-bakery-art",
+    "title": "The Bakery at Midnight",
+    "description": "An all-night bakery on an old brick street in Boston's North End at midnight: the oven glows, a baker in white slides a fresh tray of pastries into the window and a queue in coats waits in the cold.",
+    "gif": "gallery/north-end-bakery-art.gif"
    }
   }
  ]
