@@ -375,6 +375,11 @@
    "id": "vermont",
    "title": "Vermont",
    "about": "Vermont in mid-October: maples on back roads, covered bridges, first snow, a lake ferry, granite and wool."
+  },
+  {
+   "id": "new-mexico",
+   "title": "New Mexico",
+   "about": "New Mexico in October: balloons at dusk, chile ristras, white dunes, a basalt gorge, a vast cavern and red cliffs."
   }
  ],
  "designs": [
@@ -20661,6 +20666,328 @@
     "title": "Waterfront Swings",
     "description": "Wooden bench swings on the Burlington waterfront boardwalk at dusk, two people swinging gently, a cellist playing under a warm lamp, sailboats on their moorings and the Adirondacks going violet across Lake Champlain.",
     "gif": "gallery/burlington-boardwalk-art.gif"
+   }
+  },
+  {
+   "template": "chile-ristras-adobe",
+   "title": "Ristras",
+   "description": "Strings of red chile hang from the vigas of a pink adobe wall in New Mexico beside a turquoise door and a wooden ladder, a dog asleep in the shade and gold cottonwood leaves blowing past.",
+   "tags": [
+    "newmexico",
+    "chile",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "creative",
+   "face_gif": "gallery/chile-ristras-adobe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1640",
+   "date": "#4E1430",
+   "art": {
+    "template": "chile-ristras-adobe-art",
+    "title": "Ristras",
+    "description": "Strings of red chile hang from the vigas of a pink adobe wall in New Mexico beside a turquoise door and a wooden ladder, a dog asleep in the shade and gold cottonwood leaves blowing past.",
+    "gif": "gallery/chile-ristras-adobe-art.gif"
+   }
+  },
+  {
+   "template": "chile-roaster",
+   "title": "Chile Roasting",
+   "description": "A wire drum of green chiles tumbles over a roaring gas flame at a market stall in New Mexico on a clear October morning, sparks rising, sacks waiting, and a short queue leans in to breathe the smoke.",
+   "tags": [
+    "newmexico",
+    "chile",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "creative",
+   "face_gif": "gallery/chile-roaster.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1640",
+   "date": "#4E1430",
+   "art": {
+    "template": "chile-roaster-art",
+    "title": "Chile Roasting",
+    "description": "A wire drum of green chiles tumbles over a roaring gas flame at a market stall in New Mexico on a clear October morning, sparks rising, sacks waiting, and a short queue leans in to breathe the smoke.",
+    "gif": "gallery/chile-roaster-art.gif"
+   }
+  },
+  {
+   "template": "bosque-cottonwoods",
+   "title": "Golden Cottonwoods",
+   "description": "A sandy trail runs through a tunnel of huge gold cottonwoods along the Rio Grande in Albuquerque in late October light, a rider on a grey horse walking across and a roadrunner dashing over the trail.",
+   "tags": [
+    "newmexico",
+    "autumn",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/bosque-cottonwoods.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1640",
+   "date": "#4E1430",
+   "art": {
+    "template": "bosque-cottonwoods-art",
+    "title": "Golden Cottonwoods",
+    "description": "A sandy trail runs through a tunnel of huge gold cottonwoods along the Rio Grande in Albuquerque in late October light, a rider on a grey horse walking across and a roadrunner dashing over the trail.",
+    "gif": "gallery/bosque-cottonwoods-art.gif"
+   }
+  },
+  {
+   "template": "rio-grande-gorge",
+   "title": "Rio Grande Gorge",
+   "description": "From the river at the bottom of the Rio Grande Gorge near Taos, sheer basalt walls rise to a narrow slot of storm sky, a slender steel bridge spans the gap high above and a bighorn stands on a ledge near the rim.",
+   "tags": [
+    "newmexico",
+    "riogrande",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/rio-grande-gorge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "rio-grande-gorge-art",
+    "title": "Rio Grande Gorge",
+    "description": "From the river at the bottom of the Rio Grande Gorge near Taos, sheer basalt walls rise to a narrow slot of storm sky, a slender steel bridge spans the gap high above and a bighorn stands on a ledge near the rim.",
+    "gif": "gallery/rio-grande-gorge-art.gif"
+   }
+  },
+  {
+   "template": "balloon-glow",
+   "title": "Balloon Glow",
+   "description": "Tethered hot air balloons stand on a field at dusk in Albuquerque under the dark Sandia Mountains and light up one after another, burners flaring, families watching between them.",
+   "tags": [
+    "newmexico",
+    "balloons",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "creative",
+   "face_gif": "gallery/balloon-glow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "balloon-glow-art",
+    "title": "Balloon Glow",
+    "description": "Tethered hot air balloons stand on a field at dusk in Albuquerque under the dark Sandia Mountains and light up one after another, burners flaring, families watching between them.",
+    "gif": "gallery/balloon-glow-art.gif"
+   }
+  },
+  {
+   "template": "radio-telescopes",
+   "title": "Listening",
+   "description": "A row of huge white radio dishes turns together on a high desert plain in New Mexico at twilight, pronghorn grazing under them as the first stars come out.",
+   "tags": [
+    "newmexico",
+    "pronghorn",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/radio-telescopes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "radio-telescopes-art",
+    "title": "Listening",
+    "description": "A row of huge white radio dishes turns together on a high desert plain in New Mexico at twilight, pronghorn grazing under them as the first stars come out.",
+    "gif": "gallery/radio-telescopes-art.gif"
+   }
+  },
+  {
+   "template": "white-sands-dusk",
+   "title": "White Sands",
+   "description": "White gypsum dunes turn pink and blue at dusk at White Sands under the dark San Andres Mountains, children sliding down a slip face on saucers one after another, long shadows.",
+   "tags": [
+    "newmexico",
+    "whitesands",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/white-sands-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "white-sands-dusk-art",
+    "title": "White Sands",
+    "description": "White gypsum dunes turn pink and blue at dusk at White Sands under the dark San Andres Mountains, children sliding down a slip face on saucers one after another, long shadows.",
+    "gif": "gallery/white-sands-dusk-art.gif"
+   }
+  },
+  {
+   "template": "bisti-badlands-eggs",
+   "title": "Cracked Eggs",
+   "description": "Speckled stone eggs lie about a grey badland in the Bisti badlands of New Mexico under a huge low moon, as a walker with a lantern passes along a wash, long shadows across the clay.",
+   "tags": [
+    "newmexico",
+    "badlands",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/bisti-badlands-eggs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "bisti-badlands-eggs-art",
+    "title": "Cracked Eggs",
+    "description": "Speckled stone eggs lie about a grey badland in the Bisti badlands of New Mexico under a huge low moon, as a walker with a lantern passes along a wash, long shadows across the clay.",
+    "gif": "gallery/bisti-badlands-eggs-art.gif"
+   }
+  },
+  {
+   "template": "carlsbad-big-room",
+   "title": "The Big Room",
+   "description": "A paved path winds through the immense Big Room of Carlsbad Caverns, past towering columns and draperies lit by hidden lamps; small visitors walk it, and one drip rings a still pool.",
+   "tags": [
+    "newmexico",
+    "cave",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/carlsbad-big-room.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "carlsbad-big-room-art",
+    "title": "The Big Room",
+    "description": "A paved path winds through the immense Big Room of Carlsbad Caverns, past towering columns and draperies lit by hidden lamps; small visitors walk it, and one drip rings a still pool.",
+    "gif": "gallery/carlsbad-big-room-art.gif"
+   }
+  },
+  {
+   "template": "santa-fe-evening",
+   "title": "Santa Fe Evening",
+   "description": "Low adobe buildings with wooden portales round a plaza in Santa Fe at blue hour: warm windows, gold cottonwoods, a thread of pinon smoke, a guitarist on a bench.",
+   "tags": [
+    "newmexico",
+    "santafe",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "creative",
+   "face_gif": "gallery/santa-fe-evening.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "santa-fe-evening-art",
+    "title": "Santa Fe Evening",
+    "description": "Low adobe buildings with wooden portales round a plaza in Santa Fe at blue hour: warm windows, gold cottonwoods, a thread of pinon smoke, a guitarist on a bench.",
+    "gif": "gallery/santa-fe-evening-art.gif"
+   }
+  },
+  {
+   "template": "sandia-tram-sunset",
+   "title": "Sandia Tram",
+   "description": "A tram car climbs its two cables up the steep west face of the Sandia Mountains as the granite glows watermelon pink at sunset, and the lights of Albuquerque come on below.",
+   "tags": [
+    "newmexico",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/sandia-tram-sunset.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "sandia-tram-sunset-art",
+    "title": "Sandia Tram",
+    "description": "A tram car climbs its two cables up the steep west face of the Sandia Mountains as the granite glows watermelon pink at sunset, and the lights of Albuquerque come on below.",
+    "gif": "gallery/sandia-tram-sunset-art.gif"
+   }
+  },
+  {
+   "template": "organ-mountains-yucca",
+   "title": "Organ Mountains",
+   "description": "The granite needles of the Organ Mountains glow orange above a bajada of yucca and creosote near Las Cruces at golden hour, a family of Gambel's quail running across in a line.",
+   "tags": [
+    "newmexico",
+    "organmountains",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/organ-mountains-yucca.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EC",
+   "date": "#FFD08A",
+   "art": {
+    "template": "organ-mountains-yucca-art",
+    "title": "Organ Mountains",
+    "description": "The granite needles of the Organ Mountains glow orange above a bajada of yucca and creosote near Las Cruces at golden hour, a family of Gambel's quail running across in a line.",
+    "gif": "gallery/organ-mountains-yucca-art.gif"
+   }
+  },
+  {
+   "template": "ghost-ranch-cliffs",
+   "title": "Painted Cliffs",
+   "description": "Banded cliffs of red, yellow and cream rise above a juniper flat near Abiquiu in the late October sun, a lone rider walking the track below and a raven gliding along the face.",
+   "tags": [
+    "newmexico",
+    "cliffs",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/ghost-ranch-cliffs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1640",
+   "date": "#4E1430",
+   "art": {
+    "template": "ghost-ranch-cliffs-art",
+    "title": "Painted Cliffs",
+    "description": "Banded cliffs of red, yellow and cream rise above a juniper flat near Abiquiu in the late October sun, a lone rider walking the track below and a raven gliding along the face.",
+    "gif": "gallery/ghost-ranch-cliffs-art.gif"
+   }
+  },
+  {
+   "template": "valles-caldera-elk",
+   "title": "The Great Caldera",
+   "description": "Elk graze the vast gold grass valley of the Valles Caldera in New Mexico on an autumn morning, mist in the low ground, dark spruce domes all round and a bull lifting his head.",
+   "tags": [
+    "newmexico",
+    "elk",
+    "pixelart"
+   ],
+   "collection": "new-mexico",
+   "category": "nature",
+   "face_gif": "gallery/valles-caldera-elk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1640",
+   "date": "#4E1430",
+   "art": {
+    "template": "valles-caldera-elk-art",
+    "title": "The Great Caldera",
+    "description": "Elk graze the vast gold grass valley of the Valles Caldera in New Mexico on an autumn morning, mist in the low ground, dark spruce domes all round and a bull lifting his head.",
+    "gif": "gallery/valles-caldera-elk-art.gif"
    }
   }
  ]
