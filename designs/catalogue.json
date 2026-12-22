@@ -385,6 +385,11 @@
    "id": "massachusetts",
    "title": "Massachusetts",
    "about": "Massachusetts in October: Salem at Halloween, gaslit Boston, rowers at dawn, a whale, red shacks and dune shacks."
+  },
+  {
+   "id": "south-carolina",
+   "title": "South Carolina",
+   "about": "South Carolina in November: pastel houses, golden cypress, oysters on the fire and a bridge over the falls."
   }
  ],
  "designs": [
@@ -21315,6 +21320,328 @@
     "title": "The Bakery at Midnight",
     "description": "An all-night bakery on an old brick street in Boston's North End at midnight: the oven glows, a baker in white slides a fresh tray of pastries into the window and a queue in coats waits in the cold.",
     "gif": "gallery/north-end-bakery-art.gif"
+   }
+  },
+  {
+   "template": "rainbow-row-morning",
+   "title": "Rainbow Row",
+   "description": "Rainbow Row in Charleston at sunrise: old pink, yellow, mint and blue houses in the low sun, palmettos casting long shadows across the walls and a cyclist riding by.",
+   "tags": [
+    "southcarolina",
+    "charleston",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/rainbow-row-morning.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "rainbow-row-morning-art",
+    "title": "Rainbow Row",
+    "description": "Rainbow Row in Charleston at sunrise: old pink, yellow, mint and blue houses in the low sun, palmettos casting long shadows across the walls and a cyclist riding by.",
+    "gif": "gallery/rainbow-row-morning-art.gif"
+   }
+  },
+  {
+   "template": "congaree-boardwalk",
+   "title": "Congaree",
+   "description": "Congaree on a November morning: a boardwalk winds among giant copper bald cypress and their knees in still black water, shafts of sun slant through the canopy and a barred owl turns its head on a low limb.",
+   "tags": [
+    "southcarolina",
+    "congaree",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "nature",
+   "face_gif": "gallery/congaree-boardwalk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "congaree-boardwalk-art",
+    "title": "Congaree",
+    "description": "Congaree on a November morning: a boardwalk winds among giant copper bald cypress and their knees in still black water, shafts of sun slant through the canopy and a barred owl turns its head on a low limb.",
+    "gif": "gallery/congaree-boardwalk-art.gif"
+   }
+  },
+  {
+   "template": "oyster-roast",
+   "title": "Oyster Roast",
+   "description": "An oyster roast on the edge of the South Carolina salt marsh at dusk: oysters steaming under wet burlap on a sheet of iron over a wood fire, friends in work gloves shucking round a wooden table, the marsh gold and violet behind.",
+   "tags": [
+    "southcarolina",
+    "lowcountry",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/oyster-roast.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "oyster-roast-art",
+    "title": "Oyster Roast",
+    "description": "An oyster roast on the edge of the South Carolina salt marsh at dusk: oysters steaming under wet burlap on a sheet of iron over a wood fire, friends in work gloves shucking round a wooden table, the marsh gold and violet behind.",
+    "gif": "gallery/oyster-roast-art.gif"
+   }
+  },
+  {
+   "template": "falls-park-bridge",
+   "title": "Bridge over the Falls",
+   "description": "Falls Park on the Reedy in Greenville at dusk: the curved Liberty Bridge hangs over wide falls, red maples in November colour, families on the rocks and lamps coming on one by one.",
+   "tags": [
+    "southcarolina",
+    "greenville",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/falls-park-bridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "falls-park-bridge-art",
+    "title": "Bridge over the Falls",
+    "description": "Falls Park on the Reedy in Greenville at dusk: the curved Liberty Bridge hangs over wide falls, red maples in November colour, families on the rocks and lamps coming on one by one.",
+    "gif": "gallery/falls-park-bridge-art.gif"
+   }
+  },
+  {
+   "template": "pawleys-porch-hammock",
+   "title": "Porch Hammock",
+   "description": "A rope hammock sways on a screened porch on Pawleys Island at dusk, a cat curled asleep in it, while egrets fly home low over the gold and violet marsh.",
+   "tags": [
+    "southcarolina",
+    "pawleysisland",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/pawleys-porch-hammock.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "pawleys-porch-hammock-art",
+    "title": "Porch Hammock",
+    "description": "A rope hammock sways on a screened porch on Pawleys Island at dusk, a cat curled asleep in it, while egrets fly home low over the gold and violet marsh.",
+    "gif": "gallery/pawleys-porch-hammock-art.gif"
+   }
+  },
+  {
+   "template": "sweetgrass-baskets",
+   "title": "Sweetgrass",
+   "description": "Gullah sweetgrass basketry at a roadside stand under a live oak in the South Carolina Lowcountry: a basket maker coils a new basket in the afternoon light, a child copies with a coil of their own, finished baskets on the rails.",
+   "tags": [
+    "southcarolina",
+    "sweetgrass",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/sweetgrass-baskets.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "sweetgrass-baskets-art",
+    "title": "Sweetgrass",
+    "description": "Gullah sweetgrass basketry at a roadside stand under a live oak in the South Carolina Lowcountry: a basket maker coils a new basket in the afternoon light, a child copies with a coil of their own, finished baskets on the rails.",
+    "gif": "gallery/sweetgrass-baskets-art.gif"
+   }
+  },
+  {
+   "template": "shem-creek-dusk",
+   "title": "Creek at Dusk",
+   "description": "Shem Creek in Mount Pleasant at dusk: shrimp boats tied along the docks, the dock lights coming on one by one over the coral water, a great blue heron on a piling and two paddleboarders heading home up the creek.",
+   "tags": [
+    "southcarolina",
+    "shemcreek",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/shem-creek-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "shem-creek-dusk-art",
+    "title": "Creek at Dusk",
+    "description": "Shem Creek in Mount Pleasant at dusk: shrimp boats tied along the docks, the dock lights coming on one by one over the coral water, a great blue heron on a piling and two paddleboarders heading home up the creek.",
+    "gif": "gallery/shem-creek-dusk-art.gif"
+   }
+  },
+  {
+   "template": "cape-romain-skimmers",
+   "title": "Black Skimmers",
+   "description": "Black skimmers at Cape Romain at sunset: they fly low over a mirror-calm tidal inlet, their long lower bills cutting bright lines in the water, while a crowd of them rests on a sandbar.",
+   "tags": [
+    "southcarolina",
+    "caperomain",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "nature",
+   "face_gif": "gallery/cape-romain-skimmers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "cape-romain-skimmers-art",
+    "title": "Black Skimmers",
+    "description": "Black skimmers at Cape Romain at sunset: they fly low over a mirror-calm tidal inlet, their long lower bills cutting bright lines in the water, while a crowd of them rests on a sandbar.",
+    "gif": "gallery/cape-romain-skimmers-art.gif"
+   }
+  },
+  {
+   "template": "harbour-bridge-dawn",
+   "title": "Harbour Bridge",
+   "description": "Charleston's harbour bridge at dawn: two diamond towers and their fans of cables over the harbour, rose and gold light, a tug holding below, gulls wheeling and joggers on the walkway.",
+   "tags": [
+    "southcarolina",
+    "charleston",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/harbour-bridge-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD27A",
+   "art": {
+    "template": "harbour-bridge-dawn-art",
+    "title": "Harbour Bridge",
+    "description": "Charleston's harbour bridge at dawn: two diamond towers and their fans of cables over the harbour, rose and gold light, a tug holding below, gulls wheeling and joggers on the walkway.",
+    "gif": "gallery/harbour-bridge-dawn-art.gif"
+   }
+  },
+  {
+   "template": "edisto-shark-teeth",
+   "title": "Shark Teeth",
+   "description": "Edisto Beach at low tide in the low afternoon sun: a grandparent and a child hunting fossil shark teeth on the wet sand, a bucket of shells at their feet, a dog splashing through the shallows and a shrimp boat far out.",
+   "tags": [
+    "southcarolina",
+    "edistobeach",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "nature",
+   "face_gif": "gallery/edisto-shark-teeth.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "edisto-shark-teeth-art",
+    "title": "Shark Teeth",
+    "description": "Edisto Beach at low tide in the low afternoon sun: a grandparent and a child hunting fossil shark teeth on the wet sand, a bucket of shells at their feet, a dog splashing through the shallows and a shrimp boat far out.",
+    "gif": "gallery/edisto-shark-teeth-art.gif"
+   }
+  },
+  {
+   "template": "fishing-pier-dawn",
+   "title": "The Long Pier",
+   "description": "A long wooden fishing pier runs out into a calm green sea at sunrise near Myrtle Beach: anglers cast from the rail, and a laughing gull waits by a bait bucket for scraps.",
+   "tags": [
+    "southcarolina",
+    "myrtlebeach",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "nature",
+   "face_gif": "gallery/fishing-pier-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "fishing-pier-dawn-art",
+    "title": "The Long Pier",
+    "description": "A long wooden fishing pier runs out into a calm green sea at sunrise near Myrtle Beach: anglers cast from the rail, and a laughing gull waits by a bait bucket for scraps.",
+    "gif": "gallery/fishing-pier-dawn-art.gif"
+   }
+  },
+  {
+   "template": "table-rock-autumn",
+   "title": "Table Rock",
+   "description": "Table Rock in the South Carolina foothills on an autumn afternoon: the bare granite dome above a russet forest and a still lake, a canoe paddling across and a red-tailed hawk circling.",
+   "tags": [
+    "southcarolina",
+    "tablerock",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "nature",
+   "face_gif": "gallery/table-rock-autumn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "table-rock-autumn-art",
+    "title": "Table Rock",
+    "description": "Table Rock in the South Carolina foothills on an autumn afternoon: the bare granite dome above a russet forest and a still lake, a canoe paddling across and a red-tailed hawk circling.",
+    "gif": "gallery/table-rock-autumn-art.gif"
+   }
+  },
+  {
+   "template": "jocassee-waterfall",
+   "title": "Lake Jocassee",
+   "description": "Lake Jocassee in the Blue Ridge foothills on a clear autumn day: a waterfall pours from a wooded cliff straight into the clear green lake, two kayakers paddle up toward its spray, and gold hickories with a few red and green trees cover the steep slopes.",
+   "tags": [
+    "southcarolina",
+    "jocassee",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "nature",
+   "face_gif": "gallery/jocassee-waterfall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "jocassee-waterfall-art",
+    "title": "Lake Jocassee",
+    "description": "Lake Jocassee in the Blue Ridge foothills on a clear autumn day: a waterfall pours from a wooded cliff straight into the clear green lake, two kayakers paddle up toward its spray, and gold hickories with a few red and green trees cover the steep slopes.",
+    "gif": "gallery/jocassee-waterfall-art.gif"
+   }
+  },
+  {
+   "template": "boiled-peanut-stand",
+   "title": "Hot Boiled Peanuts",
+   "description": "A roadside stand under tall longleaf pines in the late afternoon sun: a big steel kettle of boiled peanuts steaming on its burner, paper bags on the counter, a pickup on the sandy shoulder and an old dog lying by the change jar.",
+   "tags": [
+    "southcarolina",
+    "boiledpeanuts",
+    "pixelart"
+   ],
+   "collection": "south-carolina",
+   "category": "creative",
+   "face_gif": "gallery/boiled-peanut-stand.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1A48",
+   "date": "#561028",
+   "art": {
+    "template": "boiled-peanut-stand-art",
+    "title": "Hot Boiled Peanuts",
+    "description": "A roadside stand under tall longleaf pines in the late afternoon sun: a big steel kettle of boiled peanuts steaming on its burner, paper bags on the counter, a pickup on the sandy shoulder and an old dog lying by the change jar.",
+    "gif": "gallery/boiled-peanut-stand-art.gif"
    }
   }
  ]
