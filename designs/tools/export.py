@@ -170,6 +170,8 @@ COLLECTIONS = [
      "New Mexico in October: balloons at dusk, chile ristras, white dunes, a basalt gorge, a vast cavern and red cliffs."),
     ("massachusetts", "Massachusetts",
      "Massachusetts in October: Salem at Halloween, gaslit Boston, rowers at dawn, a whale, red shacks and dune shacks."),
+    ("south-carolina", "South Carolina",
+     "South Carolina in November: pastel houses, golden cypress, oysters on the fire and a bridge over the falls."),
 ]
 
 MEMBERS = {
@@ -401,6 +403,10 @@ MEMBERS = {
                  "beacon-hill-gaslight", "chowder-galley", "salem-halloween-street", "cape-cod-dunes-shack",
                  "walden-pond-swimmer", "gloucester-fleet", "plum-island-swallows", "nantucket-cobbles",
                  "gingerbread-cottages", "north-end-bakery"],
+    "south-carolina": ["rainbow-row-morning", "congaree-boardwalk", "oyster-roast", "falls-park-bridge",
+                 "pawleys-porch-hammock", "sweetgrass-baskets", "shem-creek-dusk", "cape-romain-skimmers",
+                 "harbour-bridge-dawn", "edisto-shark-teeth", "fishing-pier-dawn", "table-rock-autumn",
+                 "jocassee-waterfall", "boiled-peanut-stand"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
