@@ -26,8 +26,9 @@
   Prince Edward Island (13, Red Clay Shore), Michigan (14, Inland Sea),
   Montana (14, Big Sky), Alberta (14, Icefield Light), Nunavut (14, Floe
   Edge), Minnesota (14, North Shore), Northwest Territories (14, Aurora
-  Lakes), Saskatchewan (14, Prairie Gold), Idaho (11, Sawtooth Light) and
-  Ontario (14, Red Maple), each named after its place.
+  Lakes), Saskatchewan (14, Prairie Gold), Idaho (11, Sawtooth Light),
+  Ontario (14, Red Maple), Vermont (14, Covered Bridge), New Mexico (14, High
+  Desert) and Massachusetts (14, Harbor Lights), each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.
