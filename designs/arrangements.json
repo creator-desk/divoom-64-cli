@@ -51,7 +51,8 @@
   "soundtrack-solar-system": {"title": "Orbit", "bridge": "nocturne"},
   "soundtrack-vermont": {"title": "Covered Bridge", "bridge": "golden"},
   "soundtrack-new-mexico": {"title": "High Desert", "bridge": "anthem"},
-  "soundtrack-massachusetts": {"title": "Harbor Lights", "bridge": "tide"}
+  "soundtrack-massachusetts": {"title": "Harbor Lights", "bridge": "tide"},
+  "soundtrack-south-carolina": {"title": "Lowcountry Tide", "bridge": "postcard"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
