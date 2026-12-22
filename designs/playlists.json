@@ -1104,6 +1104,28 @@
     "cape-cod-dunes-shack-art",
     "berkshires-steam-art"
    ]
+  },
+  {
+   "id": "south-carolina",
+   "title": "South Carolina",
+   "description": "South Carolina in November: pastel houses, golden cypress, oysters on the fire and a bridge over the falls, in animated pixel art.",
+   "soundtrack": "soundtrack-south-carolina",
+   "designs": [
+    "rainbow-row-morning-art",
+    "cape-romain-skimmers-art",
+    "shem-creek-dusk-art",
+    "pawleys-porch-hammock-art",
+    "oyster-roast-art",
+    "falls-park-bridge-art",
+    "sweetgrass-baskets-art",
+    "congaree-boardwalk-art",
+    "boiled-peanut-stand-art",
+    "jocassee-waterfall-art",
+    "table-rock-autumn-art",
+    "edisto-shark-teeth-art",
+    "harbour-bridge-dawn-art",
+    "fishing-pier-dawn-art"
+   ]
   }
  ]
 }
