@@ -1126,6 +1126,24 @@
     "harbour-bridge-dawn-art",
     "fishing-pier-dawn-art"
    ]
+  },
+  {
+   "id": "galaxies",
+   "title": "Galaxies and Nebulae",
+   "description": "Galaxies and nebulae: spirals, star nurseries and a glowing ring left by an old star, in animated pixel art.",
+   "soundtrack": "soundtrack-galaxies",
+   "designs": [
+    "black-hole-glow-art",
+    "sombrero-galaxy-art",
+    "orion-nebula-art",
+    "ring-nebula-art",
+    "eagle-nebula-pillars-art",
+    "home-galaxy-art",
+    "whirlpool-galaxy-art",
+    "crab-nebula-art",
+    "antennae-galaxies-art",
+    "andromeda-galaxy-art"
+   ]
   }
  ]
 }

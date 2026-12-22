@@ -3,10 +3,11 @@
 ## 0.2.0 (unreleased)
 
 - Library playlists for the themed weeks: Below the Surface (8 designs,
-  soundtrack Deep Blue) and The Solar System (10, Orbit), ordered with
-  `make place-order` like the places. Below the Surface leaves out Twilight
-  Zone Lights and Black Smokers, its two deep-sea scenes: with them, no
-  loop's mean colour step comes within the playlist checks' limit.
+  soundtrack Deep Blue), The Solar System (10, Orbit) and Galaxies and
+  Nebulae (10, Spiral Arms), ordered with `make place-order` like the places.
+  Below the Surface leaves out Twilight Zone Lights and Black Smokers, its
+  two deep-sea scenes: with them, no loop's mean colour step comes within the
+  playlist checks' limit.
 - Library playlists for the film series: Film: After Dark (11 designs,
   soundtrack Midnight Reel), Film II: Frontier and Adventure (11, Frontier
   Trail), Film III: Out There (11, Starbound) and Film IV: Summer Matinee

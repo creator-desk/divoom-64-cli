@@ -52,7 +52,8 @@
   "soundtrack-vermont": {"title": "Covered Bridge", "bridge": "golden"},
   "soundtrack-new-mexico": {"title": "High Desert", "bridge": "anthem"},
   "soundtrack-massachusetts": {"title": "Harbor Lights", "bridge": "tide"},
-  "soundtrack-south-carolina": {"title": "Lowcountry Tide", "bridge": "postcard"}
+  "soundtrack-south-carolina": {"title": "Lowcountry Tide", "bridge": "postcard"},
+  "soundtrack-galaxies": {"title": "Spiral Arms", "bridge": "tide"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
