@@ -48,7 +48,10 @@
   "soundtrack-idaho": {"title": "Sawtooth Light", "bridge": "seasons"},
   "soundtrack-ontario": {"title": "Red Maple", "bridge": "postcard"},
   "soundtrack-underwater": {"title": "Deep Blue", "bridge": "tide"},
-  "soundtrack-solar-system": {"title": "Orbit", "bridge": "nocturne"}
+  "soundtrack-solar-system": {"title": "Orbit", "bridge": "nocturne"},
+  "soundtrack-vermont": {"title": "Covered Bridge", "bridge": "golden"},
+  "soundtrack-new-mexico": {"title": "High Desert", "bridge": "anthem"},
+  "soundtrack-massachusetts": {"title": "Harbor Lights", "bridge": "tide"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

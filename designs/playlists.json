@@ -1038,6 +1038,72 @@
     "jupiter-storm-art",
     "venus-surface-art"
    ]
+  },
+  {
+   "id": "vermont",
+   "title": "Vermont",
+   "description": "Vermont in October: covered bridges, red hills, black and white cows and a lake going gold, in animated pixel art.",
+   "soundtrack": "soundtrack-vermont",
+   "designs": [
+    "lake-champlain-ferry-art",
+    "burlington-boardwalk-art",
+    "cheese-cellar-art",
+    "wool-barn-spinning-art",
+    "pancake-griddle-art",
+    "covered-bridge-brook-art",
+    "maple-dirt-road-art",
+    "holsteins-red-hill-art",
+    "mansfield-first-snow-art",
+    "granite-quarry-art",
+    "pumpkin-regatta-art",
+    "quechee-gorge-art",
+    "lake-willoughby-art",
+    "notch-road-boulders-art"
+   ]
+  },
+  {
+   "id": "new-mexico",
+   "title": "New Mexico",
+   "description": "New Mexico in October: glowing balloons, white dunes, red chile on adobe and cottonwoods turned to gold, in animated pixel art.",
+   "soundtrack": "soundtrack-new-mexico",
+   "designs": [
+    "chile-ristras-adobe-art",
+    "ghost-ranch-cliffs-art",
+    "valles-caldera-elk-art",
+    "bosque-cottonwoods-art",
+    "rio-grande-gorge-art",
+    "carlsbad-big-room-art",
+    "balloon-glow-art",
+    "santa-fe-evening-art",
+    "sandia-tram-sunset-art",
+    "radio-telescopes-art",
+    "bisti-badlands-eggs-art",
+    "white-sands-dusk-art",
+    "organ-mountains-yucca-art",
+    "chile-roaster-art"
+   ]
+  },
+  {
+   "id": "massachusetts",
+   "title": "Massachusetts",
+   "description": "Massachusetts at the end of October: gaslit brick streets, rowers on the river, whales offshore and a gabled town on Halloween, in animated pixel art.",
+   "soundtrack": "soundtrack-massachusetts",
+   "designs": [
+    "charles-river-rowing-art",
+    "plum-island-swallows-art",
+    "gloucester-fleet-art",
+    "salem-halloween-street-art",
+    "beacon-hill-gaslight-art",
+    "north-end-bakery-art",
+    "chowder-galley-art",
+    "gingerbread-cottages-art",
+    "nantucket-cobbles-art",
+    "walden-pond-swimmer-art",
+    "stellwagen-humpback-art",
+    "rockport-red-shack-art",
+    "cape-cod-dunes-shack-art",
+    "berkshires-steam-art"
+   ]
   }
  ]
 }
