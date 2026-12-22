@@ -13370,5 +13370,165 @@
     "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
    }
   },
-  "intro": ["bridge.in+5"], "order": ["rainbow-row-morning.A","bridge.to+2","cape-romain-skimmers.A","bridge.to2+2","shem-creek-dusk.A","bridge.to+2","pawleys-porch-hammock.A","bridge.to2+5","oyster-roast.A","bridge.to+5","falls-park-bridge.A","bridge.to2+5","sweetgrass-baskets.A","bridge.to+2","congaree-boardwalk.A","bridge.to2+5","boiled-peanut-stand.A","bridge.to+5","jocassee-waterfall.A","bridge.to2+5","table-rock-autumn.A","bridge.to+5","edisto-shark-teeth.A","bridge.to2+2","harbour-bridge-dawn.A","bridge.to+5","fishing-pier-dawn.A","bridge.to2+5"]}
+  "intro": ["bridge.in+5"], "order": ["rainbow-row-morning.A","bridge.to+2","cape-romain-skimmers.A","bridge.to2+2","shem-creek-dusk.A","bridge.to+2","pawleys-porch-hammock.A","bridge.to2+5","oyster-roast.A","bridge.to+5","falls-park-bridge.A","bridge.to2+5","sweetgrass-baskets.A","bridge.to+2","congaree-boardwalk.A","bridge.to2+5","boiled-peanut-stand.A","bridge.to+5","jocassee-waterfall.A","bridge.to2+5","table-rock-autumn.A","bridge.to+5","edisto-shark-teeth.A","bridge.to2+2","harbour-bridge-dawn.A","bridge.to+5","fishing-pier-dawn.A","bridge.to2+5"]},
+ {"id": "soundtrack-galaxies", "title": "Spiral Arms", "bpm": 55, "gain": 1.73, "playlist": "galaxies", "sections": [{"design":"black-hole-glow-art","start":0,"bridge":64},{"design":"sombrero-galaxy-art","start":96,"bridge":160},{"design":"orion-nebula-art","start":192,"bridge":256},{"design":"ring-nebula-art","start":288,"bridge":352},{"design":"eagle-nebula-pillars-art","start":384,"bridge":448},{"design":"home-galaxy-art","start":480,"bridge":544},{"design":"whirlpool-galaxy-art","start":576,"bridge":640},{"design":"crab-nebula-art","start":672,"bridge":736},{"design":"antennae-galaxies-art","start":768,"bridge":832},{"design":"andromeda-galaxy-art","start":864,"bridge":928}],
+  "voices": {
+   "black-hole-glow.bell": {"wave":"sine","env":"bell","vol":0.479,"echo":0.55,"pan":-0.2},
+   "black-hole-glow.low": {"wave":"triangle","env":[0.15,0.7,0.4,1.2],"vol":0.288,"echo":0.4,"pan":0.35},
+   "black-hole-glow.glint": {"wave":"sine","env":"bell","vol":0.125,"echo":0.6,"pan":0.6},
+   "black-hole-glow.pad": {"wave":"sine","env":[1.5,0.8,0.75,1.9],"vol":0.173,"arp":6,"echo":0.25,"pan":-0.05},
+   "black-hole-glow.bass": {"wave":"triangle","env":[0.35,0.8,0.7,1.1],"vol":0.556,"pan":0},
+   "sombrero-galaxy.bell": {"wave":"sine","env":"bell","vol":0.497,"echo":0.5,"pan":0.15},
+   "sombrero-galaxy.answer": {"wave":"triangle","env":[0.15,0.6,0.45,1.2],"vol":0.268,"echo":0.4,"pan":-0.35},
+   "sombrero-galaxy.glass": {"wave":"sine","env":"bell","vol":0.149,"echo":0.55,"pan":0.6},
+   "sombrero-galaxy.pad": {"wave":"sine","env":[1.5,0.8,0.75,1.8],"vol":0.179,"arp":6,"echo":0.25,"pan":0.05},
+   "sombrero-galaxy.bass": {"wave":"triangle","env":[0.35,0.8,0.7,1],"vol":0.547,"pan":0},
+   "orion-nebula.bell": {"wave":"sine","env":"bell","vol":0.497,"echo":0.5,"pan":0.2},
+   "orion-nebula.answer": {"wave":"triangle","env":[0.15,0.6,0.45,1.2],"vol":0.268,"echo":0.4,"pan":-0.35},
+   "orion-nebula.glass": {"wave":"sine","env":"bell","vol":0.159,"echo":0.55,"pan":-0.6},
+   "orion-nebula.pad": {"wave":"sine","env":[1.4,0.8,0.75,1.8],"vol":0.179,"arp":6,"echo":0.25,"pan":0.05},
+   "orion-nebula.bass": {"wave":"triangle","env":[0.3,0.8,0.7,1],"vol":0.547,"pan":0},
+   "ring-nebula.bell": {"wave":"sine","env":"bell","vol":0.476,"echo":0.5,"pan":0.15},
+   "ring-nebula.reply": {"wave":"triangle","env":[0.18,0.7,0.45,1.2],"vol":0.276,"echo":0.4,"pan":-0.3},
+   "ring-nebula.glass": {"wave":"sine","env":"bell","vol":0.133,"echo":0.6,"pan":0.55},
+   "ring-nebula.pad": {"wave":"sine","env":[1.5,0.8,0.75,1.9],"vol":0.171,"arp":6,"echo":0.25,"pan":0},
+   "ring-nebula.bass": {"wave":"triangle","env":[0.35,0.8,0.7,1.1],"vol":0.533,"pan":0},
+   "eagle-nebula-pillars.bell": {"wave":"sine","env":"bell","vol":0.5,"echo":0.5,"pan":-0.2},
+   "eagle-nebula-pillars.answer": {"wave":"triangle","env":[0.2,0.6,0.45,1.3],"vol":0.27,"echo":0.4,"pan":0.35},
+   "eagle-nebula-pillars.glass": {"wave":"sine","env":"bell","vol":0.15,"echo":0.55,"pan":0.6},
+   "eagle-nebula-pillars.pad": {"wave":"sine","env":[1.5,0.8,0.75,1.8],"vol":0.18,"arp":6,"echo":0.25,"pan":-0.05},
+   "eagle-nebula-pillars.bass": {"wave":"triangle","env":[0.3,0.8,0.7,1],"vol":0.55,"pan":0},
+   "home-galaxy.bell": {"wave":"sine","env":"bell","vol":0.464,"echo":0.5,"pan":0.2},
+   "home-galaxy.answer": {"wave":"triangle","env":[0.12,0.6,0.5,1.2],"vol":0.279,"echo":0.4,"pan":-0.35},
+   "home-galaxy.glass": {"wave":"sine","env":"bell","vol":0.121,"echo":0.55,"pan":-0.6},
+   "home-galaxy.pad": {"wave":"sine","env":[1.4,0.8,0.8,1.8],"vol":0.195,"arp":6,"echo":0.25,"pan":0.05},
+   "home-galaxy.bass": {"wave":"triangle","env":[0.3,0.8,0.75,1],"vol":0.511,"pan":0},
+   "whirlpool-galaxy.bell": {"wave":"sine","env":"bell","vol":0.497,"echo":0.5,"pan":0.2},
+   "whirlpool-galaxy.answer": {"wave":"triangle","env":[0.12,0.6,0.45,1.1],"vol":0.278,"echo":0.4,"pan":-0.35},
+   "whirlpool-galaxy.glass": {"wave":"sine","env":"bell","vol":0.149,"echo":0.55,"pan":-0.6},
+   "whirlpool-galaxy.pad": {"wave":"sine","env":[1.4,0.8,0.75,1.8],"vol":0.179,"arp":6,"echo":0.25,"pan":0.05},
+   "whirlpool-galaxy.bass": {"wave":"triangle","env":[0.3,0.8,0.7,1],"vol":0.547,"pan":0},
+   "crab-nebula.bell": {"wave":"sine","env":"bell","vol":0.473,"echo":0.5,"pan":-0.15},
+   "crab-nebula.reply": {"wave":"triangle","env":[0.2,0.7,0.45,1.3],"vol":0.275,"echo":0.4,"pan":0.35},
+   "crab-nebula.pulse": {"wave":"sine","env":"bell","vol":0.085,"echo":0.6,"pan":-0.5},
+   "crab-nebula.pad": {"wave":"sine","env":[1.5,0.8,0.75,1.9],"vol":0.17,"arp":6,"echo":0.25,"pan":0},
+   "crab-nebula.bass": {"wave":"triangle","env":[0.35,0.8,0.7,1.1],"vol":0.53,"pan":0},
+   "antennae-galaxies.bell": {"wave":"sine","env":"bell","vol":0.494,"echo":0.5,"pan":0.25},
+   "antennae-galaxies.answer": {"wave":"triangle","env":[0.12,0.6,0.45,1.1],"vol":0.296,"echo":0.4,"pan":-0.3},
+   "antennae-galaxies.glass": {"wave":"sine","env":"bell","vol":0.148,"echo":0.55,"pan":0.6},
+   "antennae-galaxies.pad": {"wave":"sine","env":[1.4,0.8,0.75,1.8],"vol":0.178,"arp":6,"echo":0.25,"pan":-0.05},
+   "antennae-galaxies.bass": {"wave":"triangle","env":[0.3,0.8,0.7,1],"vol":0.543,"pan":0},
+   "andromeda-galaxy.bell": {"wave":"sine","env":"bell","vol":0.494,"echo":0.5,"pan":-0.2},
+   "andromeda-galaxy.answer": {"wave":"triangle","env":[0.12,0.6,0.45,1.1],"vol":0.267,"echo":0.4,"pan":0.35},
+   "andromeda-galaxy.glass": {"wave":"sine","env":"bell","vol":0.158,"echo":0.55,"pan":0.6},
+   "andromeda-galaxy.pad": {"wave":"sine","env":[1.4,0.8,0.75,1.8],"vol":0.178,"arp":6,"echo":0.25,"pan":-0.05},
+   "andromeda-galaxy.bass": {"wave":"triangle","env":[0.3,0.8,0.7,1],"vol":0.543,"pan":0},
+   "bridge.lead": {"wave":"sine","env":[0.03,0.4,0.5,0.5],"vol":0.32,"vibrato":0.25,"echo":0.45},
+   "bridge.pad": {"wave":"pulse12","env":"swell","vol":0.085,"arp":18,"pan":-0.35},
+   "bridge.bass": {"wave":"triangle","env":"bass","vol":0.497},
+   "bridge.wash": {"wave":"noise","vol":0.178,"pan":0.3}
+  },
+  "patterns": {
+   "black-hole-glow.A": {
+    "black-hole-glow.bell": "D5 . . . . . . G4 . . . . . . . . | . . . Bb4 . . . . . . . . F5 . . . | . . . . . Eb5 . . . . . . . . . . | . A4 . . . . . . . D5 . . . . . -",
+    "black-hole-glow.low": ". . . . . . . . . . . . . . . . | . . . . . . . . D4 . . . . . . . | . . Bb3 . . . . . . . . G3 . . . . | . . . . . . Gb3 . . . . . . . . .",
+    "black-hole-glow.glint": ". . . . . . . . . . . D6 . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . G6 . | . . . . . . . . . . . . . . . .",
+    "black-hole-glow.pad": "G2:min . . . . . . . . . . . . . . . | Bb2:maj . . . . . . . . . . . . . . . | Eb3:maj7 . . . . . . . . . . . . . . . | D3:sus4 . . . . . . . D3:maj . . . . . . .",
+    "black-hole-glow.bass": "G1 . . . . . . . . D2 . . . . . . | Bb1 . . . . . . . . . . . . . . . | Eb2 . . . . . . . . . Bb1 . . . . . | D2 . . . . . . . . . . . . . . ."
+   },
+   "sombrero-galaxy.A": {
+    "sombrero-galaxy.bell": "D5 . . . . . Bb5 . . . . . . . . . | A5 . . . . . . . . . . . F5 . . . | . . G5 . . . . . . . . . . . . . | C5 . . . . . . . Eb5 . . . . . . -",
+    "sombrero-galaxy.answer": ". . . . . . . . . . F4 . . . . . | . . . . D4 . . . . . . . . . . . | . . . . . . . . Bb4 . . . . . G4 . | . . . . A4 . . . . . . . . . . .",
+    "sombrero-galaxy.glass": ". . . . . . . . . . . . . . . . | . . . . . . . . D6 . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . F6 . . .",
+    "sombrero-galaxy.pad": "Bb2:maj . . . . . . . . . . . . . . . | D3:min . . . . . . . . . . . . . . . | Eb3:maj7 . . . . . . . . . . . . . . . | F2:sus4 . . . . . . . F2:maj . . . . . . .",
+    "sombrero-galaxy.bass": "Bb1 . . . . . . . . . . . . . . . | D2 . . . . . . . A1 . . . . . . . | Eb2 . . . . . . . . . Bb1 . . . . . | F1 . . . . . . . . . . . . . . ."
+   },
+   "orion-nebula.A": {
+    "orion-nebula.bell": "D5 . . . . . . . . Bb5 . . . . . . | . . . . A5 . . . . . . . . . . . | . . D5 . . . . . . . . . G5 . . . | . . . . . . F5 . . . . . . . . -",
+    "orion-nebula.answer": ". . . . . . . . . . . . . . . . | . . . . . . G4 . . . . . . D4 . . | . . . . . . . . . . . . . . . . | . . C5 . . . . . . . A4 . . . . .",
+    "orion-nebula.glass": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . D6 . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . A6 . . .",
+    "orion-nebula.pad": "G2:min . . . . . . . . . . . . . . . | Eb2:maj7 . . . . . . . . . . . . . . . | G2:min . . . . . . . . . . . . . . . | D3:min . . . . . . . . . . . . . . .",
+    "orion-nebula.bass": "G1 . . . . . . . . . . . . . . . | Eb1 . . . . . . . Bb1 . . . . . . . | G1 . . . . . . . . . D2 . . . . . | D2 . . . . . . . . . . . . . . ."
+   },
+   "ring-nebula.A": {
+    "ring-nebula.bell": "F5 . . . . . A5 . . . . . . . . . | . . D5 . . . . . . . . G5 . . . . | . . . . Bb5 . . . . . . . . . . . | . C5 . . . . . . . F5 . . . . . -",
+    "ring-nebula.reply": ". . . . . . . . . . . . . . . . | . . . . . . . Bb3 . . . . . . . . | . . Eb4 . . . . . . . . . D4 . . . | . . . . . . A3 . . . . . . . . .",
+    "ring-nebula.glass": ". . . . . . . . . . . D6 . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . G6 . . | . . . . . . . . . . . . . . . .",
+    "ring-nebula.pad": "Bb2:maj7 . . . . . . . . . . . . . . . | G2:min . . . . . . . . . . . . . . . | Eb2:maj7 . . . . . . . . . . . . . . . | F2:sus4 . . . . . . . F2:maj . . . . . . .",
+    "ring-nebula.bass": "Bb1 . . . . . . . . F1 . . . . . . | G1 . . . . . . . . . . . . . . . | Eb1 . . . . . . . . . Bb1 . . . . . | F1 . . . . . . . . . . . . . . ."
+   },
+   "eagle-nebula-pillars.A": {
+    "eagle-nebula-pillars.bell": "D5 . . . . . Bb5 . . . . . . . . . | . . . . A5 . . . . . . . . . F5 . | . . . . G5 . . . . . . . . . . . | . . C5 . . . . . . . D5 . . . . .",
+    "eagle-nebula-pillars.answer": ". . . . . . . . . . . . . . . . | . . . . . . . . C5 . . . . . . . | Bb4 . . . . . . . . . . . D4 . . . | . . . . . . . . F4 . . . . . . .",
+    "eagle-nebula-pillars.glass": ". . . . . . . . . . . . G6 . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . D7 . . . . . | . . . . . . . . . . . . . . . .",
+    "eagle-nebula-pillars.pad": "G3:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | Eb3:maj . . . . . . . . . . . . . . . | C3:min . . . . . . . . . . . . . . .",
+    "eagle-nebula-pillars.bass": "G2 . . . . . . . . . . . . . . . | F2 . . . . . . . . . C2 . . . . . | Eb2 . . . . . . . Bb1 . . . . . . . | C2 . . . . . . . . . . . . . . ."
+   },
+   "home-galaxy.A": {
+    "home-galaxy.bell": "D5 . . . . . F5 . . . Bb5 . . . . . | . . A5 . . . . . . . D5 . . . . . | Eb5 . . . . . . . G5 . . . C5 . . . | . . F5 . . . . . . . . . . . . -",
+    "home-galaxy.answer": ". . . . . . . . . . . . . . . . | . . . . . . F4 . . . . . A4 . . . | . . . . Bb4 . . . . . . . . . . . | . . . . . . . . A4 . . . C5 . . .",
+    "home-galaxy.glass": ". . . . . . . . . . . . F6 . . . | . . . . . . . . . . . . . . . . | . . . . . . Bb6 . . . . . . . . . | . . . . . . . . . . . . . . . .",
+    "home-galaxy.pad": "Bb2:maj . . . . . . . . . . . . . . . | D3:min . . . . . . . . . . . . . . . | Eb3:maj7 . . . . . . . . . . . . . . . | F3:sus4 . . . . . . . F3:maj . . . . . . .",
+    "home-galaxy.bass": "Bb1 . . . . . . . . . F2 . . . . . | D2 . . . . . . . . . . . . . . . | Eb2 . . . . . . . Bb1 . . . . . . . | F2 . . . . . . . . . . . . . . ."
+   },
+   "whirlpool-galaxy.A": {
+    "whirlpool-galaxy.bell": "G5 . . . . . D6 . . . . . . . . . | . . Bb5 . . . . . . . . . A5 . . . | . . . . Eb6 . . . . . . . . . . . | D6 . . . . . . . F5 . . . . . . -",
+    "whirlpool-galaxy.answer": ". . . . . . . . . . . . . . . . | . . . . . . G4 . . . . . . . . . | . . . . . . . . . . Bb4 . . . C5 . | . . . . . . A4 . . . . . . . . .",
+    "whirlpool-galaxy.glass": ". . . . . . . . . . . . Bb6 . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . . . D7 . . .",
+    "whirlpool-galaxy.pad": "G3:min . . . . . . . . . . . . . . . | Eb3:maj7 . . . . . . . . . . . . . . . | C3:min . . . . . . . . . . . . . . . | D3:min . . . . . . . . . . . . . . .",
+    "whirlpool-galaxy.bass": "G2 . . . . . . . . . D3 . . . . . | Eb2 . . . . . . . . . . . . . . . | C2 . . . . . . . G2 . . . . . . . | D2 . . . . . . . . . . . . . . ."
+   },
+   "crab-nebula.A": {
+    "crab-nebula.bell": "Bb5 . . . . . . D5 . . . . . . . . | . . . Eb6 . . . . . . . . . . . . | . C6 . . . . . . . . G5 . . . . . | . . . . A5 . . . . . . . . . . -",
+    "crab-nebula.reply": ". . . . . . . . . . . . . . . . | . . . . . . . . G4 . . . . . . . | . . . Eb4 . . . . . . . . Bb4 . . . | . . . . . . . Gb4 . . . . . . . .",
+    "crab-nebula.pulse": ". . . . G6 . . . . . . . D7 . . . | . . . . . . . . . . . . Bb6 . . . | . . . . C7 . . . . . . . . . . . | . . . . Gb6 . . . . . . . A6 . . .",
+    "crab-nebula.pad": "G3:min . . . . . . . . . . . . . . . | Eb3:maj7 . . . . . . . . . . . . . . . | C3:min . . . . . . . . . . . . . . . | D3:sus4 . . . . . . . D3:maj . . . . . . .",
+    "crab-nebula.bass": "G1 . . . . . . . . D2 . . . . . . | Eb2 . . . . . . . . . . . . . . . | C2 . . . . . . . . . G1 . . . . . | D2 . . . . . . . . . . . . . . ."
+   },
+   "antennae-galaxies.A": {
+    "antennae-galaxies.bell": "D5 . . . . . . . F5 . . . . . . . | . . . . C5 . . . . . . . . . . . | Eb5 . . . . . . . . . Bb5 . . . . . | . . . . A5 . . . . . . . F5 . . -",
+    "antennae-galaxies.answer": ". . . . Bb3 . . . . . . . . . . . | . . G3 . . . . . . . D4 . . . . . | . . . . . . C4 . . . . . . . . . | Eb4 . . . . . . . C4 . . . . . . .",
+    "antennae-galaxies.glass": ". . . . . . . . . . . . . . . . | . . . . . . . . G6 . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . . . . . C7 . . . . .",
+    "antennae-galaxies.pad": "Bb2:maj7 . . . . . . . . . . . . . . . | G2:min . . . . . . . . . . . . . . . | Eb2:maj7 . . . . . . . . . . . . . . . | F2:sus4 . . . . . . . F2:maj . . . . . . .",
+    "antennae-galaxies.bass": "Bb1 . . . . . . . . . F2 . . . . . | G1 . . . . . . . . . . . . . . . | Eb1 . . . . . . . Bb1 . . . . . . . | F1 . . . . . . . . . . . . . . ."
+   },
+   "andromeda-galaxy.A": {
+    "andromeda-galaxy.bell": "D5 . . . . . . . . . F5 . . . . . | . . . . Bb4 . . . . . . . . . . . | G5 . . . . . . . . . C5 . . . . . | . . . . F5 . . . . . . . . . . -",
+    "andromeda-galaxy.answer": ". . . . . . . . . . . . . . . . | . . . . . . . . F4 . . . . . A4 . | . . . . . . . . . . . . . . . . | . . . . . . Eb4 . . . . . D4 . . .",
+    "andromeda-galaxy.glass": ". . . . . . . . . . . . . . . . | . . . . . . . . . . . . . . . . | . . . . . . Bb5 . . . . . . . . . | . . . . . . . . . . A6 . . . . .",
+    "andromeda-galaxy.pad": "Bb2:maj . . . . . . . . . . . . . . . | G2:min . . . . . . . . . . . . . . . | Eb2:maj . . . . . . . . . . . . . . . | F2:sus4 . . . . . . . F2:maj . . . . . . .",
+    "andromeda-galaxy.bass": "Bb1 . . . . . . . F2 . . . . . . . | G1 . . . . . . . . . . . . . . . | Eb1 . . . . . . . Bb1 . . . . . . . | F1 . . . . . . . . . . . . . . ."
+   },
+   "bridge.in-5": {
+    "bridge.lead": "B4 . . . . . D5 . . . G5 . . . . . | Gb5 . . . D5 . . . A4 . . . . . . -",
+    "bridge.pad": "G3:add9 . . . . . . . . . . . . . . . | D3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "G1 . . . . . . . . . . . D1 . . . | D1 . . . . . . . . . . . Gb1 . . .",
+    "bridge.wash": "?O . . . . . . . . . . . . . . . | ?O . . . . . . . ?C . . . . . . ."
+   },
+   "bridge.to-2": {
+    "bridge.lead": "G5 . . . . . Eb5 . . . C5 . . . . . | D5 . . . C5 . . . A4 . . . . . . -",
+    "bridge.pad": "C4:min7 . . . . . . . . . . . . . . . | F3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "C2 . . . . . . . . . . . G1 . . . | F1 . . . . . . . . . . . A1 . . .",
+    "bridge.wash": "?O . . . . . . . . . . . . . . . | ?O . . . . . . . ?C . . . . . . ."
+   },
+   "bridge.to2-5": {
+    "bridge.lead": "G5 . . . . . E5 . . . C5 . . . . . | D5 . . . C5 . . . A4 . . . . . . -",
+    "bridge.pad": "C3:maj7 . . . . . . . . . . . . . . . | D3:sus4 . . . . . . . D3:7 . . . . . . -",
+    "bridge.bass": "C1 . . . . . . . . . . . G1 . . . | D1 . . . . . . . . . . . Gb1 . . .",
+    "bridge.wash": "?O . . . . . . . . . . . . . . . | ?O . . . . . . . ?C . . . . . . ."
+   },
+   "bridge.to-5": {
+    "bridge.lead": "E5 . . . . . C5 . . . A4 . . . . . | B4 . . . A4 . . . Gb4 . . . . . . -",
+    "bridge.pad": "A3:min7 . . . . . . . . . . . . . . . | D3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "A1 . . . . . . . . . . . E1 . . . | D1 . . . . . . . . . . . Gb1 . . .",
+    "bridge.wash": "?O . . . . . . . . . . . . . . . | ?O . . . . . . . ?C . . . . . . ."
+   },
+   "bridge.to2-2": {
+    "bridge.lead": "Bb5 . . . . . G5 . . . Eb5 . . . . . | F5 . . . Eb5 . . . C5 . . . . . . -",
+    "bridge.pad": "Eb3:maj7 . . . . . . . . . . . . . . . | F3:sus4 . . . . . . . F3:7 . . . . . . -",
+    "bridge.bass": "Eb1 . . . . . . . . . . . Bb1 . . . | F1 . . . . . . . . . . . A1 . . .",
+    "bridge.wash": "?O . . . . . . . . . . . . . . . | ?O . . . . . . . ?C . . . . . . ."
+   }
+  },
+  "intro": ["bridge.in-5"], "order": ["black-hole-glow.A","bridge.to-2","sombrero-galaxy.A","bridge.to2-5","orion-nebula.A","bridge.to-2","ring-nebula.A","bridge.to2-5","eagle-nebula-pillars.A","bridge.to-2","home-galaxy.A","bridge.to2-5","whirlpool-galaxy.A","bridge.to-5","crab-nebula.A","bridge.to2-2","antennae-galaxies.A","bridge.to-2","andromeda-galaxy.A","bridge.to2-5"]}
 ]}

@@ -192,9 +192,10 @@ playlist too, named after the place: its art versions, in the order
 `make place-order PLACE=<collection>` finds, with a soundtrack made of
 their tunes. Each film series (Film: After Dark through Film IV: Summer
 Matinee) is a playlist the same way, named after the series, and so is
-each themed week (Below the Surface, The Solar System). A playlist may
-leave out a few of its series' designs when no order through all of them
-stays within the colour-step limits the playlist checks set.
+each themed week (Below the Surface, The Solar System, and the rest as they
+are drawn). A playlist may leave out a few of its series' designs when no
+order through all of them stays within the colour-step limits the playlist
+checks set.
 
 ## Sharing to the Divoom app
 
