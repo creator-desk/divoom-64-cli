@@ -172,6 +172,8 @@ COLLECTIONS = [
      "Massachusetts in October: Salem at Halloween, gaslit Boston, rowers at dawn, a whale, red shacks and dune shacks."),
     ("south-carolina", "South Carolina",
      "South Carolina in November: pastel houses, golden cypress, oysters on the fire and a bridge over the falls."),
+    ("galaxies", "Galaxies and Nebulae",
+     "Real objects far beyond the Solar System, scenes of our own: spirals, star nurseries, a glowing ring and a black hole."),
 ]
 
 MEMBERS = {
@@ -407,6 +409,8 @@ MEMBERS = {
                  "pawleys-porch-hammock", "sweetgrass-baskets", "shem-creek-dusk", "cape-romain-skimmers",
                  "harbour-bridge-dawn", "edisto-shark-teeth", "fishing-pier-dawn", "table-rock-autumn",
                  "jocassee-waterfall", "boiled-peanut-stand"],
+    "galaxies": ["black-hole-glow", "whirlpool-galaxy", "andromeda-galaxy", "sombrero-galaxy", "ring-nebula",
+                 "orion-nebula", "eagle-nebula-pillars", "antennae-galaxies", "home-galaxy", "crab-nebula"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

@@ -1,6 +1,6 @@
 # Designs
 
-924 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
+934 animated designs for the Pixoo 64, built into `pixoo`. Each is a clock
 face, where the panel draws the time and date. All but the Holiday Hearth also
 come as an art version, with no clock and that space filled in. They are also
 on the
@@ -96,6 +96,7 @@ draws them and says how to change one or make your own.
 - [New Mexico](#new-mexico)
 - [Massachusetts](#massachusetts)
 - [South Carolina](#south-carolina)
+- [Galaxies and Nebulae](#galaxies)
 - [Playlists](#playlists)
 
 <a id="hearth"></a>
@@ -1134,6 +1135,19 @@ South Carolina in November: pastel houses, golden cypress, oysters on the fire a
 <tr><td align="center" valign="top"><img src="gallery/shem-creek-dusk.gif" width="120" alt="Creek at Dusk, clock face"> <img src="gallery/shem-creek-dusk-art.gif" width="120" alt="Creek at Dusk, art version"><br><b>Creek at Dusk</b><br><code>@shem-creek-dusk</code><br><code>@shem-creek-dusk-art</code></td><td align="center" valign="top"><img src="gallery/cape-romain-skimmers.gif" width="120" alt="Black Skimmers, clock face"> <img src="gallery/cape-romain-skimmers-art.gif" width="120" alt="Black Skimmers, art version"><br><b>Black Skimmers</b><br><code>@cape-romain-skimmers</code><br><code>@cape-romain-skimmers-art</code></td><td align="center" valign="top"><img src="gallery/harbour-bridge-dawn.gif" width="120" alt="Harbour Bridge, clock face"> <img src="gallery/harbour-bridge-dawn-art.gif" width="120" alt="Harbour Bridge, art version"><br><b>Harbour Bridge</b><br><code>@harbour-bridge-dawn</code><br><code>@harbour-bridge-dawn-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/edisto-shark-teeth.gif" width="120" alt="Shark Teeth, clock face"> <img src="gallery/edisto-shark-teeth-art.gif" width="120" alt="Shark Teeth, art version"><br><b>Shark Teeth</b><br><code>@edisto-shark-teeth</code><br><code>@edisto-shark-teeth-art</code></td><td align="center" valign="top"><img src="gallery/fishing-pier-dawn.gif" width="120" alt="The Long Pier, clock face"> <img src="gallery/fishing-pier-dawn-art.gif" width="120" alt="The Long Pier, art version"><br><b>The Long Pier</b><br><code>@fishing-pier-dawn</code><br><code>@fishing-pier-dawn-art</code></td><td align="center" valign="top"><img src="gallery/table-rock-autumn.gif" width="120" alt="Table Rock, clock face"> <img src="gallery/table-rock-autumn-art.gif" width="120" alt="Table Rock, art version"><br><b>Table Rock</b><br><code>@table-rock-autumn</code><br><code>@table-rock-autumn-art</code></td></tr>
 <tr><td align="center" valign="top"><img src="gallery/jocassee-waterfall.gif" width="120" alt="Lake Jocassee, clock face"> <img src="gallery/jocassee-waterfall-art.gif" width="120" alt="Lake Jocassee, art version"><br><b>Lake Jocassee</b><br><code>@jocassee-waterfall</code><br><code>@jocassee-waterfall-art</code></td><td align="center" valign="top"><img src="gallery/boiled-peanut-stand.gif" width="120" alt="Hot Boiled Peanuts, clock face"> <img src="gallery/boiled-peanut-stand-art.gif" width="120" alt="Hot Boiled Peanuts, art version"><br><b>Hot Boiled Peanuts</b><br><code>@boiled-peanut-stand</code><br><code>@boiled-peanut-stand-art</code></td></tr>
+</table>
+
+<a id="galaxies"></a>
+
+## Galaxies and Nebulae
+
+Real objects far beyond the Solar System, scenes of our own: spirals, star nurseries, a glowing ring and a black hole.
+
+<table>
+<tr><td align="center" valign="top"><img src="gallery/black-hole-glow.gif" width="120" alt="Black Hole, clock face"> <img src="gallery/black-hole-glow-art.gif" width="120" alt="Black Hole, art version"><br><b>Black Hole</b><br><code>@black-hole-glow</code><br><code>@black-hole-glow-art</code></td><td align="center" valign="top"><img src="gallery/whirlpool-galaxy.gif" width="120" alt="The Whirlpool, clock face"> <img src="gallery/whirlpool-galaxy-art.gif" width="120" alt="The Whirlpool, art version"><br><b>The Whirlpool</b><br><code>@whirlpool-galaxy</code><br><code>@whirlpool-galaxy-art</code></td><td align="center" valign="top"><img src="gallery/andromeda-galaxy.gif" width="120" alt="Andromeda, clock face"> <img src="gallery/andromeda-galaxy-art.gif" width="120" alt="Andromeda, art version"><br><b>Andromeda</b><br><code>@andromeda-galaxy</code><br><code>@andromeda-galaxy-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/sombrero-galaxy.gif" width="120" alt="The Sombrero, clock face"> <img src="gallery/sombrero-galaxy-art.gif" width="120" alt="The Sombrero, art version"><br><b>The Sombrero</b><br><code>@sombrero-galaxy</code><br><code>@sombrero-galaxy-art</code></td><td align="center" valign="top"><img src="gallery/ring-nebula.gif" width="120" alt="The Ring Nebula, clock face"> <img src="gallery/ring-nebula-art.gif" width="120" alt="The Ring Nebula, art version"><br><b>The Ring Nebula</b><br><code>@ring-nebula</code><br><code>@ring-nebula-art</code></td><td align="center" valign="top"><img src="gallery/orion-nebula.gif" width="120" alt="The Orion Nebula, clock face"> <img src="gallery/orion-nebula-art.gif" width="120" alt="The Orion Nebula, art version"><br><b>The Orion Nebula</b><br><code>@orion-nebula</code><br><code>@orion-nebula-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/eagle-nebula-pillars.gif" width="120" alt="Star Nursery, clock face"> <img src="gallery/eagle-nebula-pillars-art.gif" width="120" alt="Star Nursery, art version"><br><b>Star Nursery</b><br><code>@eagle-nebula-pillars</code><br><code>@eagle-nebula-pillars-art</code></td><td align="center" valign="top"><img src="gallery/antennae-galaxies.gif" width="120" alt="The Antennae, clock face"> <img src="gallery/antennae-galaxies-art.gif" width="120" alt="The Antennae, art version"><br><b>The Antennae</b><br><code>@antennae-galaxies</code><br><code>@antennae-galaxies-art</code></td><td align="center" valign="top"><img src="gallery/home-galaxy.gif" width="120" alt="Home, clock face"> <img src="gallery/home-galaxy-art.gif" width="120" alt="Home, art version"><br><b>Home</b><br><code>@home-galaxy</code><br><code>@home-galaxy-art</code></td></tr>
+<tr><td align="center" valign="top"><img src="gallery/crab-nebula.gif" width="120" alt="The Crab Nebula, clock face"> <img src="gallery/crab-nebula-art.gif" width="120" alt="The Crab Nebula, art version"><br><b>The Crab Nebula</b><br><code>@crab-nebula</code><br><code>@crab-nebula-art</code></td></tr>
 </table>
 
 <a id="playlists"></a>

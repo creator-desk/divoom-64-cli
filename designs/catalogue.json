@@ -390,6 +390,11 @@
    "id": "south-carolina",
    "title": "South Carolina",
    "about": "South Carolina in November: pastel houses, golden cypress, oysters on the fire and a bridge over the falls."
+  },
+  {
+   "id": "galaxies",
+   "title": "Galaxies and Nebulae",
+   "about": "Real objects far beyond the Solar System, scenes of our own: spirals, star nurseries, a glowing ring and a black hole."
   }
  ],
  "designs": [
@@ -21642,6 +21647,236 @@
     "title": "Hot Boiled Peanuts",
     "description": "A roadside stand under tall longleaf pines in the late afternoon sun: a big steel kettle of boiled peanuts steaming on its burner, paper bags on the counter, a pickup on the sandy shoulder and an old dog lying by the change jar.",
     "gif": "gallery/boiled-peanut-stand-art.gif"
+   }
+  },
+  {
+   "template": "black-hole-glow",
+   "title": "Black Hole",
+   "description": "A black hole ringed with hot orange gas, seen on a slant: gravity bends the far side of the disc up over the top, one side glows brighter, and nearby stars smear into arcs.",
+   "tags": [
+    "blackhole",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/black-hole-glow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "black-hole-glow-art",
+    "title": "Black Hole",
+    "description": "A black hole ringed with hot orange gas, seen on a slant: gravity bends the far side of the disc up over the top, one side glows brighter, and nearby stars smear into arcs.",
+    "gif": "gallery/black-hole-glow-art.gif"
+   }
+  },
+  {
+   "template": "whirlpool-galaxy",
+   "title": "The Whirlpool",
+   "description": "The Whirlpool Galaxy face on, two long arms dotted with pink star clouds that light one after another, out to its small yellow companion at the tip of one arm.",
+   "tags": [
+    "galaxy",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/whirlpool-galaxy.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "whirlpool-galaxy-art",
+    "title": "The Whirlpool",
+    "description": "The Whirlpool Galaxy face on, two long arms dotted with pink star clouds that light one after another, out to its small yellow companion at the tip of one arm.",
+    "gif": "gallery/whirlpool-galaxy-art.gif"
+   }
+  },
+  {
+   "template": "andromeda-galaxy",
+   "title": "Andromeda",
+   "description": "The Andromeda Galaxy, a long tilted disc with a golden core, dark dust lanes and blue outer arms, its two small companions beside it, as a slow swell of light travels outward.",
+   "tags": [
+    "galaxy",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/andromeda-galaxy.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "andromeda-galaxy-art",
+    "title": "Andromeda",
+    "description": "The Andromeda Galaxy, a long tilted disc with a golden core, dark dust lanes and blue outer arms, its two small companions beside it, as a slow swell of light travels outward.",
+    "gif": "gallery/andromeda-galaxy-art.gif"
+   }
+  },
+  {
+   "template": "sombrero-galaxy",
+   "title": "The Sombrero",
+   "description": "The Sombrero Galaxy almost edge on: a broad glowing bulge, a thin bright disc with one dark brim of dust and a faint halo of star clusters, as a slow light runs along the disc.",
+   "tags": [
+    "galaxy",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/sombrero-galaxy.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "sombrero-galaxy-art",
+    "title": "The Sombrero",
+    "description": "The Sombrero Galaxy almost edge on: a broad glowing bulge, a thin bright disc with one dark brim of dust and a faint halo of star clusters, as a slow light runs along the disc.",
+    "gif": "gallery/sombrero-galaxy-art.gif"
+   }
+  },
+  {
+   "template": "ring-nebula",
+   "title": "The Ring Nebula",
+   "description": "The Ring Nebula: a knotted oval ring of gas thrown off by an old star, blue-green inside, then gold, amber and red, with one tiny white star in the middle, as a slow glow passes through it.",
+   "tags": [
+    "nebula",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/ring-nebula.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "ring-nebula-art",
+    "title": "The Ring Nebula",
+    "description": "The Ring Nebula: a knotted oval ring of gas thrown off by an old star, blue-green inside, then gold, amber and red, with one tiny white star in the middle, as a slow glow passes through it.",
+    "gif": "gallery/ring-nebula-art.gif"
+   }
+  },
+  {
+   "template": "orion-nebula",
+   "title": "The Orion Nebula",
+   "description": "The Orion Nebula: rose and teal gas opened like a cave around four young white stars, dark dust curling in front, while three small new stars light one after another.",
+   "tags": [
+    "nebula",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/orion-nebula.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "orion-nebula-art",
+    "title": "The Orion Nebula",
+    "description": "The Orion Nebula: rose and teal gas opened like a cave around four young white stars, dark dust curling in front, while three small new stars light one after another.",
+    "gif": "gallery/orion-nebula-art.gif"
+   }
+  },
+  {
+   "template": "eagle-nebula-pillars",
+   "title": "Star Nursery",
+   "description": "Star Nursery: three tall columns of dark dust in the Eagle Nebula, their edges glowing gold against teal gas, while new stars light at their tips one after another.",
+   "tags": [
+    "nebula",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/eagle-nebula-pillars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "eagle-nebula-pillars-art",
+    "title": "Star Nursery",
+    "description": "Star Nursery: three tall columns of dark dust in the Eagle Nebula, their edges glowing gold against teal gas, while new stars light at their tips one after another.",
+    "gif": "gallery/eagle-nebula-pillars-art.gif"
+   }
+  },
+  {
+   "template": "antennae-galaxies",
+   "title": "The Antennae",
+   "description": "The Antennae: two galaxies colliding, gold cores close together, pink and blue star clouds lighting one after another where they meet, two long faint tails of stars curving away.",
+   "tags": [
+    "galaxy",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/antennae-galaxies.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "antennae-galaxies-art",
+    "title": "The Antennae",
+    "description": "The Antennae: two galaxies colliding, gold cores close together, pink and blue star clouds lighting one after another where they meet, two long faint tails of stars curving away.",
+    "gif": "gallery/antennae-galaxies-art.gif"
+   }
+  },
+  {
+   "template": "home-galaxy",
+   "title": "Home",
+   "description": "The Milky Way imagined from outside: a barred spiral with a golden bar and blue arms. Light drifts in along the arms, and one small warm point, our Sun's place, glows as it passes.",
+   "tags": [
+    "galaxy",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/home-galaxy.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "home-galaxy-art",
+    "title": "Home",
+    "description": "The Milky Way imagined from outside: a barred spiral with a golden bar and blue arms. Light drifts in along the arms, and one small warm point, our Sun's place, glows as it passes.",
+    "gif": "gallery/home-galaxy-art.gif"
+   }
+  },
+  {
+   "template": "crab-nebula",
+   "title": "The Crab Nebula",
+   "description": "The Crab Nebula: the wreck of an exploded star, torn threads of rose, ember and green gas around a soft blue light, where arcs of light drift out from a tiny pulsing star.",
+   "tags": [
+    "nebula",
+    "space",
+    "pixelart"
+   ],
+   "collection": "galaxies",
+   "category": "nature",
+   "face_gif": "gallery/crab-nebula.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF3DC",
+   "date": "#F6BFD6",
+   "art": {
+    "template": "crab-nebula-art",
+    "title": "The Crab Nebula",
+    "description": "The Crab Nebula: the wreck of an exploded star, torn threads of rose, ember and green gas around a soft blue light, where arcs of light drift out from a tiny pulsing star.",
+    "gif": "gallery/crab-nebula-art.gif"
    }
   }
  ]
