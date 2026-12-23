@@ -178,6 +178,8 @@ COLLECTIONS = [
      "The United Kingdom in January: frosty stone, a steam train on a viaduct, Tower Bridge at dawn and seals on a sandbar."),
     ("arkansas", "Arkansas",
      "Arkansas in November: copper oaks over a river bluff, mallards in flooded timber, a mill wheel and elk in the mist."),
+    ("japan", "Japan",
+     "Japan in spring: a white castle in blossom, bowing deer, a train through yellow fields and snow monkeys in a hot pool."),
 ]
 
 MEMBERS = {
@@ -423,6 +425,9 @@ MEMBERS = {
                  "boxley-elk-mist", "dulcimer-maker", "hot-springs-bathhouses", "cedar-falls-petit-jean",
                  "ouachita-sunrise-drive", "war-eagle-mill", "eureka-springs-steps", "catfish-supper",
                  "blanchard-caverns", "little-rock-bridges"],
+    "japan": ["himeji-blossom", "nara-deer", "rapeseed-train", "kiso-post-town", "ueno-picnic",
+                 "firefly-squid", "fukuoka-stalls", "sakurajima-ferry", "kenrokuen-pine", "yoshino-mountain",
+                 "shimanami-bridges", "snow-monkey-pool", "ginzan-gaslight", "sweet-maker"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

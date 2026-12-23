@@ -405,6 +405,11 @@
    "id": "arkansas",
    "title": "Arkansas",
    "about": "Arkansas in November: copper oaks over a river bluff, mallards in flooded timber, a mill wheel and elk in the mist."
+  },
+  {
+   "id": "japan",
+   "title": "Japan",
+   "about": "Japan in spring: a white castle in blossom, bowing deer, a train through yellow fields and snow monkeys in a hot pool."
   }
  ],
  "designs": [
@@ -22531,6 +22536,329 @@
     "title": "Little Rock Lights",
     "description": "Night on the Arkansas River at Little Rock: three bridges glow in colours that travel from one to the next, cyclists ride the river trail with their lights on, and a paddle boat's windows shake in the water.",
     "gif": "gallery/little-rock-bridges-art.gif"
+   }
+  },
+  {
+   "template": "himeji-blossom",
+   "title": "Himeji Castle",
+   "description": "The white castle of Himeji, Japan, stands above a cloud of cherry blossom in soft morning light. A small boat is poled along the moat, a low branch is lifted clear and a child catches a petal.",
+   "tags": [
+    "japan",
+    "castle",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/himeji-blossom.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "himeji-blossom-art",
+    "title": "Himeji Castle",
+    "description": "The white castle of Himeji, Japan, stands above a cloud of cherry blossom in soft morning light. A small boat is poled along the moat, a low branch is lifted clear and a child catches a petal.",
+    "gif": "gallery/himeji-blossom-art.gif"
+   }
+  },
+  {
+   "template": "nara-deer",
+   "title": "The Bowing Deer",
+   "description": "In the park at Nara, Japan, a deer bows for a cracker and a child bows back under the cherry trees, while a young deer noses at a grown-up's bag.",
+   "tags": [
+    "japan",
+    "deer",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "nature",
+   "face_gif": "gallery/nara-deer.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "nara-deer-art",
+    "title": "The Bowing Deer",
+    "description": "In the park at Nara, Japan, a deer bows for a cracker and a child bows back under the cherry trees, while a young deer noses at a grown-up's bag.",
+    "gif": "gallery/nara-deer-art.gif"
+   }
+  },
+  {
+   "template": "rapeseed-train",
+   "title": "The Yellow Line",
+   "description": "A small railcar runs between banks of yellow rapeseed and cherry trees in the hills of Chiba, Japan. Photographers on the slope take the picture, and a skylark flies into the shot.",
+   "tags": [
+    "japan",
+    "train",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "nature",
+   "face_gif": "gallery/rapeseed-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "rapeseed-train-art",
+    "title": "The Yellow Line",
+    "description": "A small railcar runs between banks of yellow rapeseed and cherry trees in the hills of Chiba, Japan. Photographers on the slope take the picture, and a skylark flies into the shot.",
+    "gif": "gallery/rapeseed-train-art.gif"
+   }
+  },
+  {
+   "template": "kiso-post-town",
+   "title": "The Old Post Road",
+   "description": "A stone lane climbs between dark timber inns in the Kiso Valley, Japan, in low April sun. A waterwheel turns, and two walkers stop to watch a swallow feed its young under the eaves.",
+   "tags": [
+    "japan",
+    "swallow",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/kiso-post-town.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "kiso-post-town-art",
+    "title": "The Old Post Road",
+    "description": "A stone lane climbs between dark timber inns in the Kiso Valley, Japan, in low April sun. A waterwheel turns, and two walkers stop to watch a swallow feed its young under the eaves.",
+    "gif": "gallery/kiso-post-town-art.gif"
+   }
+  },
+  {
+   "template": "ueno-picnic",
+   "title": "Blossom Picnic",
+   "description": "Friends share lunch boxes and tea on a blue sheet under the cherry trees of Ueno Park, Tokyo, at dusk. Paper lanterns glow in the boughs, and one petal lands in a cup.",
+   "tags": [
+    "japan",
+    "cherryblossom",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/ueno-picnic.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF7EC",
+   "date": "#FFDB96",
+   "art": {
+    "template": "ueno-picnic-art",
+    "title": "Blossom Picnic",
+    "description": "Friends share lunch boxes and tea on a blue sheet under the cherry trees of Ueno Park, Tokyo, at dusk. Paper lanterns glow in the boughs, and one petal lands in a cup.",
+    "gif": "gallery/ueno-picnic-art.gif"
+   }
+  },
+  {
+   "template": "firefly-squid",
+   "title": "Firefly Squid",
+   "description": "Before dawn in Toyama Bay, Japan, a boat's crew hauls in a net full of firefly squid. Blue light fills the mesh and spreads through the dark sea below the snowy Tateyama mountains.",
+   "tags": [
+    "japan",
+    "squid",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "nature",
+   "face_gif": "gallery/firefly-squid.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF7EC",
+   "date": "#FFDB96",
+   "art": {
+    "template": "firefly-squid-art",
+    "title": "Firefly Squid",
+    "description": "Before dawn in Toyama Bay, Japan, a boat's crew hauls in a net full of firefly squid. Blue light fills the mesh and spreads through the dark sea below the snowy Tateyama mountains.",
+    "gif": "gallery/firefly-squid-art.gif"
+   }
+  },
+  {
+   "template": "fukuoka-stalls",
+   "title": "River Stalls",
+   "description": "Small food stalls glow along the river in Fukuoka, Japan, at night. A cook lifts noodles from the steaming pot and fills a bowl, a cat waits on the quay and the lamps lie doubled in the dark water.",
+   "tags": [
+    "japan",
+    "food",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/fukuoka-stalls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF7EC",
+   "date": "#FFDB96",
+   "art": {
+    "template": "fukuoka-stalls-art",
+    "title": "River Stalls",
+    "description": "Small food stalls glow along the river in Fukuoka, Japan, at night. A cook lifts noodles from the steaming pot and fills a bowl, a cat waits on the quay and the lamps lie doubled in the dark water.",
+    "gif": "gallery/fukuoka-stalls-art.gif"
+   }
+  },
+  {
+   "template": "sakurajima-ferry",
+   "title": "Sakurajima",
+   "description": "The volcano Sakurajima puffs a small grey plume over Kagoshima's bay in Japan as a ferry crosses with dolphins ahead of it. Three passengers at a rail watch, a gust takes a straw hat and a child catches it.",
+   "tags": [
+    "japan",
+    "volcano",
+    "dolphin",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "nature",
+   "face_gif": "gallery/sakurajima-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "sakurajima-ferry-art",
+    "title": "Sakurajima",
+    "description": "The volcano Sakurajima puffs a small grey plume over Kagoshima's bay in Japan as a ferry crosses with dolphins ahead of it. Three passengers at a rail watch, a gust takes a straw hat and a child catches it.",
+    "gif": "gallery/sakurajima-ferry-art.gif"
+   }
+  },
+  {
+   "template": "kenrokuen-pine",
+   "title": "The Propped Pine",
+   "description": "Early spring in a garden in Kanazawa, Japan: gardeners take the winter ropes down from a great old pine that leans over a pond on wooden props, beside a stone lantern on two legs, while a grey heron watches.",
+   "tags": [
+    "japan",
+    "garden",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/kenrokuen-pine.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "kenrokuen-pine-art",
+    "title": "The Propped Pine",
+    "description": "Early spring in a garden in Kanazawa, Japan: gardeners take the winter ropes down from a great old pine that leans over a pond on wooden props, beside a stone lantern on two legs, while a grey heron watches.",
+    "gif": "gallery/kenrokuen-pine-art.gif"
+   }
+  },
+  {
+   "template": "yoshino-mountain",
+   "title": "Yoshino",
+   "description": "Wild cherry trees open up the slopes of Mount Yoshino in Japan, from the valley to the top, as the mist lifts between the ridges. Friends on a tea house veranda look up as the first sun reaches the summit.",
+   "tags": [
+    "japan",
+    "cherryblossom",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "nature",
+   "face_gif": "gallery/yoshino-mountain.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "yoshino-mountain-art",
+    "title": "Yoshino",
+    "description": "Wild cherry trees open up the slopes of Mount Yoshino in Japan, from the valley to the top, as the mist lifts between the ridges. Friends on a tea house veranda look up as the first sun reaches the summit.",
+    "gif": "gallery/yoshino-mountain-art.gif"
+   }
+  },
+  {
+   "template": "shimanami-bridges",
+   "title": "Island Bridges",
+   "description": "Three cyclists ride beside Japan's Inland Sea at gold hour, a long suspension bridge behind them and islands fading one behind another. A small white ferry comes out from under the bridge and gets a wave.",
+   "tags": [
+    "japan",
+    "cycling",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/shimanami-bridges.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "shimanami-bridges-art",
+    "title": "Island Bridges",
+    "description": "Three cyclists ride beside Japan's Inland Sea at gold hour, a long suspension bridge behind them and islands fading one behind another. A small white ferry comes out from under the bridge and gets a wave.",
+    "gif": "gallery/shimanami-bridges-art.gif"
+   }
+  },
+  {
+   "template": "snow-monkey-pool",
+   "title": "Snow Monkeys",
+   "description": "In a snowy valley in Nagano, Japan, a troop of macaques dozes in a steaming pool until two young ones roll a snowball over the edge.",
+   "tags": [
+    "japan",
+    "snowmonkey",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "nature",
+   "face_gif": "gallery/snow-monkey-pool.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0B1A46",
+   "date": "#4C0C2C",
+   "art": {
+    "template": "snow-monkey-pool-art",
+    "title": "Snow Monkeys",
+    "description": "In a snowy valley in Nagano, Japan, a troop of macaques dozes in a steaming pool until two young ones roll a snowball over the edge.",
+    "gif": "gallery/snow-monkey-pool-art.gif"
+   }
+  },
+  {
+   "template": "ginzan-gaslight",
+   "title": "Ginzan Onsen",
+   "description": "Gas lamps come on one after another along a stream between tall wooden inns in Ginzan Onsen, Japan, in the last snow of March. Friends on a red bridge turn to watch the light arrive, and snow slides off an eave.",
+   "tags": [
+    "japan",
+    "onsen",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/ginzan-gaslight.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF7EC",
+   "date": "#FFDB96",
+   "art": {
+    "template": "ginzan-gaslight-art",
+    "title": "Ginzan Onsen",
+    "description": "Gas lamps come on one after another along a stream between tall wooden inns in Ginzan Onsen, Japan, in the last snow of March. Friends on a red bridge turn to watch the light arrive, and snow slides off an eave.",
+    "gif": "gallery/ginzan-gaslight-art.gif"
+   }
+  },
+  {
+   "template": "sweet-maker",
+   "title": "The Sweet Maker",
+   "description": "In a small sweet shop in Japan a maker presses pink rice around red bean paste and wraps it in a salted cherry leaf. The kettle steams, petals blow in at the door, and a child is given the finished sweet.",
+   "tags": [
+    "japan",
+    "sakuramochi",
+    "pixelart"
+   ],
+   "collection": "japan",
+   "category": "creative",
+   "face_gif": "gallery/sweet-maker.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF7EC",
+   "date": "#FFDB96",
+   "art": {
+    "template": "sweet-maker-art",
+    "title": "The Sweet Maker",
+    "description": "In a small sweet shop in Japan a maker presses pink rice around red bean paste and wraps it in a salted cherry leaf. The kettle steams, petals blow in at the door, and a child is given the finished sweet.",
+    "gif": "gallery/sweet-maker-art.gif"
    }
   }
  ]
