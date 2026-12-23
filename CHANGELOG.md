@@ -30,8 +30,8 @@
   Lakes), Saskatchewan (14, Prairie Gold), Idaho (11, Sawtooth Light),
   Ontario (14, Red Maple), Vermont (14, Covered Bridge), New Mexico (14, High
   Desert), Massachusetts (14, Harbor Lights), South Carolina (14, Lowcountry
-  Tide) and the United Kingdom (14, Frost and Steam), each named after its
-  place.
+  Tide), the United Kingdom (14, Frost and Steam) and Arkansas (14, Dulcimer
+  Hollow), each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.

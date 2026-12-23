@@ -1166,6 +1166,28 @@
     "ribblehead-steam-art",
     "st-michaels-mount-art"
    ]
+  },
+  {
+   "id": "arkansas",
+   "title": "Arkansas",
+   "description": "Arkansas in November: a crag over gold hills, elk in the mist, steaming springs and a dulcimer maker's bench, in animated pixel art.",
+   "soundtrack": "soundtrack-arkansas",
+   "designs": [
+    "hawksbill-crag-art",
+    "diamond-field-diggers-art",
+    "flooded-timber-mallards-art",
+    "dulcimer-maker-art",
+    "blanchard-caverns-art",
+    "little-rock-bridges-art",
+    "eureka-springs-steps-art",
+    "catfish-supper-art",
+    "hot-springs-bathhouses-art",
+    "boxley-elk-mist-art",
+    "cedar-falls-petit-jean-art",
+    "buffalo-river-bluffs-art",
+    "war-eagle-mill-art",
+    "ouachita-sunrise-drive-art"
+   ]
   }
  ]
 }

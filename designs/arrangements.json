@@ -54,7 +54,8 @@
   "soundtrack-massachusetts": {"title": "Harbor Lights", "bridge": "tide"},
   "soundtrack-south-carolina": {"title": "Lowcountry Tide", "bridge": "postcard"},
   "soundtrack-galaxies": {"title": "Spiral Arms", "bridge": "tide"},
-  "soundtrack-united-kingdom": {"title": "Frost and Steam", "bridge": "seasons"}
+  "soundtrack-united-kingdom": {"title": "Frost and Steam", "bridge": "seasons"},
+  "soundtrack-arkansas": {"title": "Dulcimer Hollow", "bridge": "hearthside"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
