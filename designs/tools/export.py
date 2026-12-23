@@ -174,6 +174,8 @@ COLLECTIONS = [
      "South Carolina in November: pastel houses, golden cypress, oysters on the fire and a bridge over the falls."),
     ("galaxies", "Galaxies and Nebulae",
      "Real objects far beyond the Solar System, scenes of our own: spirals, star nurseries, a glowing ring and a black hole."),
+    ("united-kingdom", "United Kingdom",
+     "The United Kingdom in January: frosty stone, a steam train on a viaduct, Tower Bridge at dawn and seals on a sandbar."),
 ]
 
 MEMBERS = {
@@ -411,6 +413,10 @@ MEMBERS = {
                  "jocassee-waterfall", "boiled-peanut-stand"],
     "galaxies": ["black-hole-glow", "whirlpool-galaxy", "andromeda-galaxy", "sombrero-galaxy", "ring-nebula",
                  "orion-nebula", "eagle-nebula-pillars", "antennae-galaxies", "home-galaxy", "crab-nebula"],
+    "united-kingdom": ["cairngorm-reindeer", "giants-causeway", "cotswold-frost", "stonehenge-frost",
+                 "ribblehead-steam", "tower-bridge-dawn", "aberystwyth-starlings", "chippy-seafront",
+                 "tobermory-front", "whitby-harbour", "hadrians-wall", "st-michaels-mount", "blakeney-seals",
+                 "eryri-ponies"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
