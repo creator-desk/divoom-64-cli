@@ -1188,6 +1188,72 @@
     "war-eagle-mill-art",
     "ouachita-sunrise-drive-art"
    ]
+  },
+  {
+   "id": "japan",
+   "title": "Japan",
+   "description": "Japan in cherry blossom: a white castle, bowing deer, firefly squid glowing blue and supper at a river stall, in animated pixel art.",
+   "soundtrack": "soundtrack-japan",
+   "designs": [
+    "himeji-blossom-art",
+    "shimanami-bridges-art",
+    "nara-deer-art",
+    "rapeseed-train-art",
+    "sweet-maker-art",
+    "ginzan-gaslight-art",
+    "fukuoka-stalls-art",
+    "firefly-squid-art",
+    "ueno-picnic-art",
+    "yoshino-mountain-art",
+    "kiso-post-town-art",
+    "snow-monkey-pool-art",
+    "kenrokuen-pine-art",
+    "sakurajima-ferry-art"
+   ]
+  },
+  {
+   "id": "alabama",
+   "title": "Alabama",
+   "description": "Alabama in late November: sunset on the bay, pecans falling, a canyon river and an old iron furnace, in animated pixel art.",
+   "soundtrack": "soundtrack-alabama",
+   "designs": [
+    "eastern-shore-sunset-art",
+    "little-river-canyon-art",
+    "satsuma-grove-art",
+    "walls-of-jericho-art",
+    "pecan-harvest-art",
+    "guntersville-fog-art",
+    "bayou-la-batre-boatyard-art",
+    "cheaha-tower-art",
+    "pinhoti-ridge-art",
+    "bon-secour-pelicans-art",
+    "huntsville-overlook-art",
+    "orange-beach-dolphins-art",
+    "muscle-shoals-session-art",
+    "sloss-furnaces-dusk-art"
+   ]
+  },
+  {
+   "id": "germany",
+   "title": "Germany",
+   "description": "Germany at the end of winter: Carnival in Cologne, a castle in the Rhine, torches in an icy gorge and a cuckoo-clock bench, in animated pixel art.",
+   "soundtrack": "soundtrack-germany",
+   "designs": [
+    "rose-monday-art",
+    "moselle-loop-art",
+    "spreewald-punt-art",
+    "koenigssee-echo-art",
+    "hallig-storm-tide-art",
+    "partnach-torches-art",
+    "speicherstadt-dusk-art",
+    "oberbaum-bridge-art",
+    "cuckoo-clock-bench-art",
+    "rothenburg-snow-art",
+    "brocken-steam-art",
+    "bastei-fog-art",
+    "ruegen-chalk-art",
+    "rhine-castle-art"
+   ]
   }
  ]
 }
