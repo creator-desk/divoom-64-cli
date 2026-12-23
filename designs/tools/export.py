@@ -182,6 +182,8 @@ COLLECTIONS = [
      "Japan in spring: a white castle in blossom, bowing deer, a train through yellow fields and snow monkeys in a hot pool."),
     ("alabama", "Alabama",
      "Alabama in November: sunset over Mobile Bay, a pecan harvest, an old furnace at dusk and dolphins in a pass."),
+    ("germany", "Germany",
+     "Germany in late winter: a castle in the Rhine, a steam train in snow, torches in an icy gorge and a Carnival float."),
 ]
 
 MEMBERS = {
@@ -434,6 +436,9 @@ MEMBERS = {
                  "sloss-furnaces-dusk", "muscle-shoals-session", "bon-secour-pelicans", "orange-beach-dolphins",
                  "huntsville-overlook", "satsuma-grove", "pinhoti-ridge", "bayou-la-batre-boatyard",
                  "cheaha-tower", "guntersville-fog"],
+    "germany": ["rose-monday", "rhine-castle", "bastei-fog", "brocken-steam", "partnach-torches",
+                 "speicherstadt-dusk", "cuckoo-clock-bench", "hallig-storm-tide", "oberbaum-bridge",
+                 "rothenburg-snow", "ruegen-chalk", "moselle-loop", "spreewald-punt", "koenigssee-echo"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

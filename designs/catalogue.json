@@ -415,6 +415,11 @@
    "id": "alabama",
    "title": "Alabama",
    "about": "Alabama in November: sunset over Mobile Bay, a pecan harvest, an old furnace at dusk and dolphins in a pass."
+  },
+  {
+   "id": "germany",
+   "title": "Germany",
+   "about": "Germany in late winter: a castle in the Rhine, a steam train in snow, torches in an icy gorge and a Carnival float."
   }
  ],
  "designs": [
@@ -23186,6 +23191,328 @@
     "title": "Lake Guntersville",
     "description": "Morning fog on Lake Guntersville, Alabama: two friends drift in a small open boat below gold bluffs and cast to the stumps, and a great blue heron shows them how it is done.",
     "gif": "gallery/guntersville-fog-art.gif"
+   }
+  },
+  {
+   "template": "rose-monday",
+   "title": "Rose Monday",
+   "description": "Rose Monday in Cologne: a Carnival float with a huge laughing paper head comes by below the twin spires, sweets rain down, and the crowd catches them in umbrellas held upside down.",
+   "tags": [
+    "germany",
+    "carnival",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "holiday",
+   "face_gif": "gallery/rose-monday.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "rose-monday-art",
+    "title": "Rose Monday",
+    "description": "Rose Monday in Cologne: a Carnival float with a huge laughing paper head comes by below the twin spires, sweets rain down, and the crowd catches them in umbrellas held upside down.",
+    "gif": "gallery/rose-monday-art.gif"
+   }
+  },
+  {
+   "template": "rhine-castle",
+   "title": "The Castle in the River",
+   "description": "Late winter on the Rhine at Kaub: a barge slides past the small white castle on its rock in the middle of the river, bare vineyards above, and a grey heron watches its wash come in.",
+   "tags": [
+    "germany",
+    "rhine",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "creative",
+   "face_gif": "gallery/rhine-castle.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "rhine-castle-art",
+    "title": "The Castle in the River",
+    "description": "Late winter on the Rhine at Kaub: a barge slides past the small white castle on its rock in the middle of the river, bare vineyards above, and a grey heron watches its wash come in.",
+    "gif": "gallery/rhine-castle-art.gif"
+   }
+  },
+  {
+   "template": "bastei-fog",
+   "title": "The Bastei",
+   "description": "Sunrise in Saxon Switzerland: the stone bridge of the Bastei joins sandstone towers above a sea of fog on the Elbe, a few walkers watch the light come along it, and a peregrine glides past.",
+   "tags": [
+    "germany",
+    "sunrise",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/bastei-fog.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "bastei-fog-art",
+    "title": "The Bastei",
+    "description": "Sunrise in Saxon Switzerland: the stone bridge of the Bastei joins sandstone towers above a sea of fog on the Elbe, a few walkers watch the light come along it, and a peregrine glides past.",
+    "gif": "gallery/bastei-fog-art.gif"
+   }
+  },
+  {
+   "template": "brocken-steam",
+   "title": "Up the Brocken",
+   "description": "Low winter sun high in the Harz: a small green steam engine pulls its coaches up through spruces buried in snow, and a fox stops at the edge of the trees to watch it go.",
+   "tags": [
+    "germany",
+    "steamtrain",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/brocken-steam.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "brocken-steam-art",
+    "title": "Up the Brocken",
+    "description": "Low winter sun high in the Harz: a small green steam engine pulls its coaches up through spruces buried in snow, and a fox stops at the edge of the trees to watch it go.",
+    "gif": "gallery/brocken-steam-art.gif"
+   }
+  },
+  {
+   "template": "partnach-torches",
+   "title": "Torches in the Gorge",
+   "description": "Blue dusk in the Partnach Gorge: a small party follows a ledge along the rock with torches, and the ice above them turns gold as they go by; the river runs green below.",
+   "tags": [
+    "germany",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/partnach-torches.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "partnach-torches-art",
+    "title": "Torches in the Gorge",
+    "description": "Blue dusk in the Partnach Gorge: a small party follows a ledge along the rock with torches, and the ice above them turns gold as they go by; the river runs green below.",
+    "gif": "gallery/partnach-torches-art.gif"
+   }
+  },
+  {
+   "template": "speicherstadt-dusk",
+   "title": "Warehouse City",
+   "description": "Blue hour in Hamburg's Speicherstadt: brick warehouses rise straight out of the canal, a launch comes under the lit bridge, and its wake shakes the amber reflections until they close again behind it.",
+   "tags": [
+    "hamburg",
+    "speicherstadt",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "creative",
+   "face_gif": "gallery/speicherstadt-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "speicherstadt-dusk-art",
+    "title": "Warehouse City",
+    "description": "Blue hour in Hamburg's Speicherstadt: brick warehouses rise straight out of the canal, a launch comes under the lit bridge, and its wake shakes the amber reflections until they close again behind it.",
+    "gif": "gallery/speicherstadt-dusk-art.gif"
+   }
+  },
+  {
+   "template": "cuckoo-clock-bench",
+   "title": "The Clockmaker",
+   "description": "A Black Forest workshop with snow in the window: all the little doors open and the birds bow, and when everything is quiet again one cuckoo pops out late. The carver looks up from a leaf of limewood. The cat is not impressed.",
+   "tags": [
+    "germany",
+    "blackforest",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "creative",
+   "face_gif": "gallery/cuckoo-clock-bench.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "cuckoo-clock-bench-art",
+    "title": "The Clockmaker",
+    "description": "A Black Forest workshop with snow in the window: all the little doors open and the birds bow, and when everything is quiet again one cuckoo pops out late. The carver looks up from a leaf of limewood. The cat is not impressed.",
+    "gif": "gallery/cuckoo-clock-bench-art.gif"
+   }
+  },
+  {
+   "template": "hallig-storm-tide",
+   "title": "Hallig",
+   "description": "A storm tide has covered the meadows of a Hallig in the North Sea, as it does a few times each winter: the farm stands dry on its mound with every lamp lit, somebody watches the water with a warm mug, and brent geese pass low over the waves.",
+   "tags": [
+    "hallig",
+    "northsea",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/hallig-storm-tide.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "hallig-storm-tide-art",
+    "title": "Hallig",
+    "description": "A storm tide has covered the meadows of a Hallig in the North Sea, as it does a few times each winter: the farm stands dry on its mound with every lamp lit, somebody watches the water with a warm mug, and brent geese pass low over the waves.",
+    "gif": "gallery/hallig-storm-tide-art.gif"
+   }
+  },
+  {
+   "template": "oberbaum-bridge",
+   "title": "Oberbaum Bridge",
+   "description": "Dusk on the Spree in Berlin: a small train crosses between the brick towers of the Oberbaum Bridge, cyclists thread the lit arcade beneath it, and a swan draws its wake through the gold on the river.",
+   "tags": [
+    "berlin",
+    "oberbaumbruecke",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "creative",
+   "face_gif": "gallery/oberbaum-bridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "oberbaum-bridge-art",
+    "title": "Oberbaum Bridge",
+    "description": "Dusk on the Spree in Berlin: a small train crosses between the brick towers of the Oberbaum Bridge, cyclists thread the lit arcade beneath it, and a swan draws its wake through the gold on the river.",
+    "gif": "gallery/oberbaum-bridge-art.gif"
+   }
+  },
+  {
+   "template": "rothenburg-snow",
+   "title": "The Fork in the Road",
+   "description": "Snow falls on an old German town as the lamps are lit. Two lanes part at a crooked half-timbered house, a gate tower up each, and the step will not stay swept.",
+   "tags": [
+    "germany",
+    "rothenburg",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "creative",
+   "face_gif": "gallery/rothenburg-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "rothenburg-snow-art",
+    "title": "The Fork in the Road",
+    "description": "Snow falls on an old German town as the lamps are lit. Two lanes part at a crooked half-timbered house, a gate tower up each, and the step will not stay swept.",
+    "gif": "gallery/rothenburg-snow-art.gif"
+   }
+  },
+  {
+   "template": "ruegen-chalk",
+   "title": "Chalk Cliffs",
+   "description": "A clear late-winter morning on the island of Rügen: white chalk cliffs and bare leaning beeches above a jade Baltic, and somebody on the shore finds a fossil sea urchin among the flints, holds it up to the light and lays it back.",
+   "tags": [
+    "ruegen",
+    "baltic",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/ruegen-chalk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "ruegen-chalk-art",
+    "title": "Chalk Cliffs",
+    "description": "A clear late-winter morning on the island of Rügen: white chalk cliffs and bare leaning beeches above a jade Baltic, and somebody on the shore finds a fossil sea urchin among the flints, holds it up to the light and lays it back.",
+    "gif": "gallery/ruegen-chalk-art.gif"
+   }
+  },
+  {
+   "template": "moselle-loop",
+   "title": "The Bend in the Moselle",
+   "description": "Late on a clear winter afternoon the Moselle swings right round a hill of terraced vines at Bremm. High on the steep rows two growers prune: a cane falls, it goes on the little fire, and blue smoke drifts out over the valley.",
+   "tags": [
+    "moselle",
+    "vineyard",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/moselle-loop.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "moselle-loop-art",
+    "title": "The Bend in the Moselle",
+    "description": "Late on a clear winter afternoon the Moselle swings right round a hill of terraced vines at Bremm. High on the steep rows two growers prune: a cane falls, it goes on the little fire, and blue smoke drifts out over the valley.",
+    "gif": "gallery/moselle-loop-art.gif"
+   }
+  },
+  {
+   "template": "spreewald-punt",
+   "title": "Spreewald",
+   "description": "A misty morning at the end of winter in the Spreewald: a flat punt with blankets and a small stove glides down a still canal between alders, past a timber house and its woodpile, and a kingfisher dives for its breakfast.",
+   "tags": [
+    "spreewald",
+    "kingfisher",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/spreewald-punt.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "spreewald-punt-art",
+    "title": "Spreewald",
+    "description": "A misty morning at the end of winter in the Spreewald: a flat punt with blankets and a small stove glides down a still canal between alders, past a timber house and its woodpile, and a kingfisher dives for its breakfast.",
+    "gif": "gallery/spreewald-punt-art.gif"
+   }
+  },
+  {
+   "template": "koenigssee-echo",
+   "title": "The Echo",
+   "description": "A wooden boat stops on the deep green Königssee, and the boatman plays a trumpet to the cliffs. The echo comes back, a little snow slides off a ledge, and everybody looks up, the ducks too.",
+   "tags": [
+    "koenigssee",
+    "trumpet",
+    "pixelart"
+   ],
+   "collection": "germany",
+   "category": "nature",
+   "face_gif": "gallery/koenigssee-echo.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "koenigssee-echo-art",
+    "title": "The Echo",
+    "description": "A wooden boat stops on the deep green Königssee, and the boatman plays a trumpet to the cliffs. The echo comes back, a little snow slides off a ledge, and everybody looks up, the ducks too.",
+    "gif": "gallery/koenigssee-echo-art.gif"
    }
   }
  ]
