@@ -400,6 +400,11 @@
    "id": "united-kingdom",
    "title": "United Kingdom",
    "about": "The United Kingdom in January: frosty stone, a steam train on a viaduct, Tower Bridge at dawn and seals on a sandbar."
+  },
+  {
+   "id": "arkansas",
+   "title": "Arkansas",
+   "about": "Arkansas in November: copper oaks over a river bluff, mallards in flooded timber, a mill wheel and elk in the mist."
   }
  ],
  "designs": [
@@ -22204,6 +22209,328 @@
     "title": "Mountain Ponies",
     "description": "Wild ponies with frosted manes cross a rocky, snowy ridge in Eryri in low sun, one of them stopping to shake the frost off, a small lake far below catching the light.",
     "gif": "gallery/eryri-ponies-art.gif"
+   }
+  },
+  {
+   "template": "hawksbill-crag",
+   "title": "The Crag",
+   "description": "Early morning in the Ozarks: a hiker with a warm flask sits on Hawksbill Crag, a beak of sandstone over a valley of copper and gold oaks, while hawks circle below.",
+   "tags": [
+    "arkansas",
+    "ozarks",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/hawksbill-crag.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "hawksbill-crag-art",
+    "title": "The Crag",
+    "description": "Early morning in the Ozarks: a hiker with a warm flask sits on Hawksbill Crag, a beak of sandstone over a valley of copper and gold oaks, while hawks circle below.",
+    "gif": "gallery/hawksbill-crag-art.gif"
+   }
+  },
+  {
+   "template": "diamond-field-diggers",
+   "title": "Finders Keepers",
+   "description": "Low sun over the ploughed diamond field near Murfreesboro, Arkansas, where anyone may dig and keep what they find: a child holds a tiny bright stone up to the light while a parent looks up from the sieve.",
+   "tags": [
+    "arkansas",
+    "diamonds",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/diamond-field-diggers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "diamond-field-diggers-art",
+    "title": "Finders Keepers",
+    "description": "Low sun over the ploughed diamond field near Murfreesboro, Arkansas, where anyone may dig and keep what they find: a child holds a tiny bright stone up to the light while a parent looks up from the sieve.",
+    "gif": "gallery/diamond-field-diggers-art.gif"
+   }
+  },
+  {
+   "template": "flooded-timber-mallards",
+   "title": "Flooded Timber",
+   "description": "Sunrise in a flooded Arkansas oak wood: mallards drop through the bare trees on cupped wings and land in the gold ripples while a raccoon watches from its limb.",
+   "tags": [
+    "arkansas",
+    "mallards",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/flooded-timber-mallards.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "flooded-timber-mallards-art",
+    "title": "Flooded Timber",
+    "description": "Sunrise in a flooded Arkansas oak wood: mallards drop through the bare trees on cupped wings and land in the gold ripples while a raccoon watches from its limb.",
+    "gif": "gallery/flooded-timber-mallards-art.gif"
+   }
+  },
+  {
+   "template": "buffalo-river-bluffs",
+   "title": "Buffalo River",
+   "description": "Two canoes drift down a jade river under a towering striped bluff in the Ozarks, copper oak leaves on the water, while a kingfisher dives for its breakfast.",
+   "tags": [
+    "arkansas",
+    "ozarks",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/buffalo-river-bluffs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "buffalo-river-bluffs-art",
+    "title": "Buffalo River",
+    "description": "Two canoes drift down a jade river under a towering striped bluff in the Ozarks, copper oak leaves on the water, while a kingfisher dives for its breakfast.",
+    "gif": "gallery/buffalo-river-bluffs-art.gif"
+   }
+  },
+  {
+   "template": "boxley-elk-mist",
+   "title": "Boxley Valley",
+   "description": "Dawn in Boxley Valley in the Ozarks: a bull elk bugles in a misty hay meadow, an old barn stands half sunk in the mist and the bluffs go gold.",
+   "tags": [
+    "arkansas",
+    "elk",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/boxley-elk-mist.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "boxley-elk-mist-art",
+    "title": "Boxley Valley",
+    "description": "Dawn in Boxley Valley in the Ozarks: a bull elk bugles in a misty hay meadow, an old barn stands half sunk in the mist and the bluffs go gold.",
+    "gif": "gallery/boxley-elk-mist-art.gif"
+   }
+  },
+  {
+   "template": "dulcimer-maker",
+   "title": "The Dulcimer Maker",
+   "description": "A workshop in Mountain View, Arkansas: a maker planes a long mountain dulcimer at the bench, blows off the dust and plucks a string, with copper oaks and a wren at the window.",
+   "tags": [
+    "arkansas",
+    "dulcimer",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "creative",
+   "face_gif": "gallery/dulcimer-maker.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "dulcimer-maker-art",
+    "title": "The Dulcimer Maker",
+    "description": "A workshop in Mountain View, Arkansas: a maker planes a long mountain dulcimer at the bench, blows off the dust and plucks a string, with copper oaks and a wren at the window.",
+    "gif": "gallery/dulcimer-maker-art.gif"
+   }
+  },
+  {
+   "template": "hot-springs-bathhouses",
+   "title": "Bathhouse Row",
+   "description": "Dusk in Hot Springs, Arkansas: grand old bathhouses with a tiled dome and a long copper awning, lamps coming on, and steam rising from a hot stone fountain.",
+   "tags": [
+    "arkansas",
+    "hotsprings",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "creative",
+   "face_gif": "gallery/hot-springs-bathhouses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "hot-springs-bathhouses-art",
+    "title": "Bathhouse Row",
+    "description": "Dusk in Hot Springs, Arkansas: grand old bathhouses with a tiled dome and a long copper awning, lamps coming on, and steam rising from a hot stone fountain.",
+    "gif": "gallery/hot-springs-bathhouses-art.gif"
+   }
+  },
+  {
+   "template": "cedar-falls-petit-jean",
+   "title": "Cedar Falls",
+   "description": "A tall ribbon of water drops into a round sandstone canyon on Petit Jean Mountain, red leaves turning on the pool, two hikers looking up from a small wooden bridge.",
+   "tags": [
+    "arkansas",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/cedar-falls-petit-jean.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "cedar-falls-petit-jean-art",
+    "title": "Cedar Falls",
+    "description": "A tall ribbon of water drops into a round sandstone canyon on Petit Jean Mountain, red leaves turning on the pool, two hikers looking up from a small wooden bridge.",
+    "gif": "gallery/cedar-falls-petit-jean-art.gif"
+   }
+  },
+  {
+   "template": "ouachita-sunrise-drive",
+   "title": "Ridge Road",
+   "description": "Sunrise on the crest of the Ouachitas: a small camper follows the ridge road above a sea of fog, with russet ridges standing out of it like islands.",
+   "tags": [
+    "arkansas",
+    "roadtrip",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/ouachita-sunrise-drive.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "ouachita-sunrise-drive-art",
+    "title": "Ridge Road",
+    "description": "Sunrise on the crest of the Ouachitas: a small camper follows the ridge road above a sea of fog, with russet ridges standing out of it like islands.",
+    "gif": "gallery/ouachita-sunrise-drive-art.gif"
+   }
+  },
+  {
+   "template": "war-eagle-mill",
+   "title": "The Old Mill",
+   "description": "Late sun on an old red watermill in the Ozarks: the big wheel turns, sycamore leaves ride the pond past an iron bridge, and a white goose will not let the miller's helper by with a sack of meal.",
+   "tags": [
+    "arkansas",
+    "watermill",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "creative",
+   "face_gif": "gallery/war-eagle-mill.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "war-eagle-mill-art",
+    "title": "The Old Mill",
+    "description": "Late sun on an old red watermill in the Ozarks: the big wheel turns, sycamore leaves ride the pond past an iron bridge, and a white goose will not let the miller's helper by with a sack of meal.",
+    "gif": "gallery/war-eagle-mill-art.gif"
+   }
+  },
+  {
+   "template": "eureka-springs-steps",
+   "title": "The Crooked Town",
+   "description": "Misty dusk in Eureka Springs, Arkansas: painted Victorian houses climb a steep wooded hill, a long stone stair turns between them, shop windows glow and a small red tram comes round the bend.",
+   "tags": [
+    "arkansas",
+    "eurekasprings",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "creative",
+   "face_gif": "gallery/eureka-springs-steps.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "eureka-springs-steps-art",
+    "title": "The Crooked Town",
+    "description": "Misty dusk in Eureka Springs, Arkansas: painted Victorian houses climb a steep wooded hill, a long stone stair turns between them, shop windows glow and a small red tram comes round the bend.",
+    "gif": "gallery/eureka-springs-steps-art.gif"
+   }
+  },
+  {
+   "template": "catfish-supper",
+   "title": "Catfish Supper",
+   "description": "Dusk on a Delta lake: a small fish shack on stilts, catfish and hushpuppies coming golden out of the fryer, supper on the deck, and a great blue heron that is only looking.",
+   "tags": [
+    "arkansas",
+    "supper",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "creative",
+   "face_gif": "gallery/catfish-supper.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "catfish-supper-art",
+    "title": "Catfish Supper",
+    "description": "Dusk on a Delta lake: a small fish shack on stilts, catfish and hushpuppies coming golden out of the fryer, supper on the deck, and a great blue heron that is only looking.",
+    "gif": "gallery/catfish-supper-art.gif"
+   }
+  },
+  {
+   "template": "blanchard-caverns",
+   "title": "Underground River",
+   "description": "Deep under the Ozarks a lit path follows a dark river through a huge cave: a guide lifts a lamp and curtains of flowstone turn gold, fold by fold.",
+   "tags": [
+    "arkansas",
+    "cave",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "nature",
+   "face_gif": "gallery/blanchard-caverns.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "blanchard-caverns-art",
+    "title": "Underground River",
+    "description": "Deep under the Ozarks a lit path follows a dark river through a huge cave: a guide lifts a lamp and curtains of flowstone turn gold, fold by fold.",
+    "gif": "gallery/blanchard-caverns-art.gif"
+   }
+  },
+  {
+   "template": "little-rock-bridges",
+   "title": "Little Rock Lights",
+   "description": "Night on the Arkansas River at Little Rock: three bridges glow in colours that travel from one to the next, cyclists ride the river trail with their lights on, and a paddle boat's windows shake in the water.",
+   "tags": [
+    "arkansas",
+    "littlerock",
+    "pixelart"
+   ],
+   "collection": "arkansas",
+   "category": "creative",
+   "face_gif": "gallery/little-rock-bridges.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "little-rock-bridges-art",
+    "title": "Little Rock Lights",
+    "description": "Night on the Arkansas River at Little Rock: three bridges glow in colours that travel from one to the next, cyclists ride the river trail with their lights on, and a paddle boat's windows shake in the water.",
+    "gif": "gallery/little-rock-bridges-art.gif"
    }
   }
  ]
