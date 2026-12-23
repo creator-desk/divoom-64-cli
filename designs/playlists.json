@@ -1144,6 +1144,28 @@
     "antennae-galaxies-art",
     "andromeda-galaxy-art"
    ]
+  },
+  {
+   "id": "united-kingdom",
+   "title": "United Kingdom",
+   "description": "The United Kingdom in low winter sun: frosted cottages, starlings over a pier, sea cliffs and a steam train on a viaduct, in animated pixel art.",
+   "soundtrack": "soundtrack-united-kingdom",
+   "designs": [
+    "cairngorm-reindeer-art",
+    "stonehenge-frost-art",
+    "eryri-ponies-art",
+    "tower-bridge-dawn-art",
+    "chippy-seafront-art",
+    "tobermory-front-art",
+    "aberystwyth-starlings-art",
+    "whitby-harbour-art",
+    "giants-causeway-art",
+    "hadrians-wall-art",
+    "blakeney-seals-art",
+    "cotswold-frost-art",
+    "ribblehead-steam-art",
+    "st-michaels-mount-art"
+   ]
   }
  ]
 }

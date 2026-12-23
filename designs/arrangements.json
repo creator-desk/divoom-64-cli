@@ -53,7 +53,8 @@
   "soundtrack-new-mexico": {"title": "High Desert", "bridge": "anthem"},
   "soundtrack-massachusetts": {"title": "Harbor Lights", "bridge": "tide"},
   "soundtrack-south-carolina": {"title": "Lowcountry Tide", "bridge": "postcard"},
-  "soundtrack-galaxies": {"title": "Spiral Arms", "bridge": "tide"}
+  "soundtrack-galaxies": {"title": "Spiral Arms", "bridge": "tide"},
+  "soundtrack-united-kingdom": {"title": "Frost and Steam", "bridge": "seasons"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
