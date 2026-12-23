@@ -395,6 +395,11 @@
    "id": "galaxies",
    "title": "Galaxies and Nebulae",
    "about": "Real objects far beyond the Solar System, scenes of our own: spirals, star nurseries, a glowing ring and a black hole."
+  },
+  {
+   "id": "united-kingdom",
+   "title": "United Kingdom",
+   "about": "The United Kingdom in January: frosty stone, a steam train on a viaduct, Tower Bridge at dawn and seals on a sandbar."
   }
  ],
  "designs": [
@@ -21877,6 +21882,328 @@
     "title": "The Crab Nebula",
     "description": "The Crab Nebula: the wreck of an exploded star, torn threads of rose, ember and green gas around a soft blue light, where arcs of light drift out from a tiny pulsing star.",
     "gif": "gallery/crab-nebula-art.gif"
+   }
+  },
+  {
+   "template": "cairngorm-reindeer",
+   "title": "Cairngorm Reindeer",
+   "description": "A herd of reindeer walks in a loose line over a snowy shoulder of the Cairngorms in pink light, a cow stopping to scrape for heather with her calf beside her, a herder with a feed sack far ahead.",
+   "tags": [
+    "cairngorms",
+    "scotland",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/cairngorm-reindeer.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "cairngorm-reindeer-art",
+    "title": "Cairngorm Reindeer",
+    "description": "A herd of reindeer walks in a loose line over a snowy shoulder of the Cairngorms in pink light, a cow stopping to scrape for heather with her calf beside her, a herder with a feed sack far ahead.",
+    "gif": "gallery/cairngorm-reindeer-art.gif"
+   }
+  },
+  {
+   "template": "giants-causeway",
+   "title": "Giant's Causeway",
+   "description": "A green swell breaks over the six-sided stone columns of the Giant's Causeway in low winter sun, water draining down the joints, two walkers and an oystercatcher watching.",
+   "tags": [
+    "northernireland",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/giants-causeway.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "giants-causeway-art",
+    "title": "Giant's Causeway",
+    "description": "A green swell breaks over the six-sided stone columns of the Giant's Causeway in low winter sun, water draining down the joints, two walkers and an oystercatcher watching.",
+    "gif": "gallery/giants-causeway-art.gif"
+   }
+  },
+  {
+   "template": "cotswold-frost",
+   "title": "Cotswold Frost",
+   "description": "Sunrise on a frosty morning in Bibury: honey-stone cottages along a clear stream, every twig white, chimney smoke going straight up and ducks swimming through the reflections.",
+   "tags": [
+    "cotswolds",
+    "england",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "creative",
+   "face_gif": "gallery/cotswold-frost.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "cotswold-frost-art",
+    "title": "Cotswold Frost",
+    "description": "Sunrise on a frosty morning in Bibury: honey-stone cottages along a clear stream, every twig white, chimney smoke going straight up and ducks swimming through the reflections.",
+    "gif": "gallery/cotswold-frost-art.gif"
+   }
+  },
+  {
+   "template": "stonehenge-frost",
+   "title": "Stonehenge",
+   "description": "A cold bright winter morning at Stonehenge: low sun through the great grey stones, long blue shadows over white grass, and jackdaws hopping along a lintel.",
+   "tags": [
+    "stonehenge",
+    "england",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/stonehenge-frost.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "stonehenge-frost-art",
+    "title": "Stonehenge",
+    "description": "A cold bright winter morning at Stonehenge: low sun through the great grey stones, long blue shadows over white grass, and jackdaws hopping along a lintel.",
+    "gif": "gallery/stonehenge-frost-art.gif"
+   }
+  },
+  {
+   "template": "ribblehead-steam",
+   "title": "Ribblehead",
+   "description": "A steam train crosses the long stone viaduct at Ribblehead on a frosty Yorkshire morning, its steam lit gold by the low sun, sheep moving off across the moor below.",
+   "tags": [
+    "yorkshire",
+    "steamtrain",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/ribblehead-steam.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "ribblehead-steam-art",
+    "title": "Ribblehead",
+    "description": "A steam train crosses the long stone viaduct at Ribblehead on a frosty Yorkshire morning, its steam lit gold by the low sun, sheep moving off across the moor below.",
+    "gif": "gallery/ribblehead-steam-art.gif"
+   }
+  },
+  {
+   "template": "tower-bridge-dawn",
+   "title": "Tower Bridge",
+   "description": "First sun on a frosty morning on the Thames: Tower Bridge opens for an old sailing barge with rust-red sails, mist lies on the water and cormorants dry their wings on a buoy.",
+   "tags": [
+    "london",
+    "towerbridge",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "creative",
+   "face_gif": "gallery/tower-bridge-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "tower-bridge-dawn-art",
+    "title": "Tower Bridge",
+    "description": "First sun on a frosty morning on the Thames: Tower Bridge opens for an old sailing barge with rust-red sails, mist lies on the water and cormorants dry their wings on a buoy.",
+    "gif": "gallery/tower-bridge-dawn-art.gif"
+   }
+  },
+  {
+   "template": "aberystwyth-starlings",
+   "title": "Starlings over the Pier",
+   "description": "Thousands of starlings fold and stretch over the pier at Aberystwyth at sunset, then pour in under its deck to roost while a few people watch from the beach.",
+   "tags": [
+    "wales",
+    "starlings",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/aberystwyth-starlings.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "aberystwyth-starlings-art",
+    "title": "Starlings over the Pier",
+    "description": "Thousands of starlings fold and stretch over the pier at Aberystwyth at sunset, then pour in under its deck to roost while a few people watch from the beach.",
+    "gif": "gallery/aberystwyth-starlings-art.gif"
+   }
+  },
+  {
+   "template": "chippy-seafront",
+   "title": "Fish and Chips",
+   "description": "A windy British seafront at dusk: a steamy chip-shop window, a wave thumping over the wall, and a gull eyeing a hot paper parcel of fish and chips.",
+   "tags": [
+    "fishandchips",
+    "seaside",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "creative",
+   "face_gif": "gallery/chippy-seafront.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "chippy-seafront-art",
+    "title": "Fish and Chips",
+    "description": "A windy British seafront at dusk: a steamy chip-shop window, a wave thumping over the wall, and a gull eyeing a hot paper parcel of fish and chips.",
+    "gif": "gallery/chippy-seafront-art.gif"
+   }
+  },
+  {
+   "template": "tobermory-front",
+   "title": "Tobermory",
+   "description": "Dusk on the Isle of Mull: Tobermory's painted houses curve round the harbour and hang upside down in the still water, while a fishing boat comes in and an otter watches.",
+   "tags": [
+    "tobermory",
+    "isleofmull",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "creative",
+   "face_gif": "gallery/tobermory-front.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "tobermory-front-art",
+    "title": "Tobermory",
+    "description": "Dusk on the Isle of Mull: Tobermory's painted houses curve round the harbour and hang upside down in the still water, while a fishing boat comes in and an otter watches.",
+    "gif": "gallery/tobermory-front-art.gif"
+   }
+  },
+  {
+   "template": "whitby-harbour",
+   "title": "Whitby Harbour",
+   "description": "Dusk in Whitby: red pantile roofs climb from the harbour to the ruined abbey on the cliff, lamps come on one by one and gulls follow a coble home.",
+   "tags": [
+    "whitby",
+    "yorkshire",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "creative",
+   "face_gif": "gallery/whitby-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6EA",
+   "date": "#FFD482",
+   "art": {
+    "template": "whitby-harbour-art",
+    "title": "Whitby Harbour",
+    "description": "Dusk in Whitby: red pantile roofs climb from the harbour to the ruined abbey on the cliff, lamps come on one by one and gulls follow a coble home.",
+    "gif": "gallery/whitby-harbour-art.gif"
+   }
+  },
+  {
+   "template": "hadrians-wall",
+   "title": "Hadrian's Wall",
+   "description": "Hadrian's Wall runs over the Whin Sill crags under thin snow in pale low winter sun, two walkers and their dog on the path beside it, a curlew passing.",
+   "tags": [
+    "hadrianswall",
+    "northumberland",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/hadrians-wall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "hadrians-wall-art",
+    "title": "Hadrian's Wall",
+    "description": "Hadrian's Wall runs over the Whin Sill crags under thin snow in pale low winter sun, two walkers and their dog on the path beside it, a curlew passing.",
+    "gif": "gallery/hadrians-wall-art.gif"
+   }
+  },
+  {
+   "template": "st-michaels-mount",
+   "title": "St Michael's Mount",
+   "description": "Early morning at low tide off Cornwall: the last thin water slides off the stone causeway and the first walkers cross between the pools to St Michael's Mount.",
+   "tags": [
+    "stmichaelsmount",
+    "cornwall",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/st-michaels-mount.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "st-michaels-mount-art",
+    "title": "St Michael's Mount",
+    "description": "Early morning at low tide off Cornwall: the last thin water slides off the stone causeway and the first walkers cross between the pools to St Michael's Mount.",
+    "gif": "gallery/st-michaels-mount-art.gif"
+   }
+  },
+  {
+   "template": "blakeney-seals",
+   "title": "Blakeney Point",
+   "description": "Pale gold light on the Norfolk coast: grey seals and their white pups lie along the sandbar at Blakeney Point, one hauls out of the shallows, and a small boat keeps its distance.",
+   "tags": [
+    "seals",
+    "norfolk",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/blakeney-seals.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "blakeney-seals-art",
+    "title": "Blakeney Point",
+    "description": "Pale gold light on the Norfolk coast: grey seals and their white pups lie along the sandbar at Blakeney Point, one hauls out of the shallows, and a small boat keeps its distance.",
+    "gif": "gallery/blakeney-seals-art.gif"
+   }
+  },
+  {
+   "template": "eryri-ponies",
+   "title": "Mountain Ponies",
+   "description": "Wild ponies with frosted manes cross a rocky, snowy ridge in Eryri in low sun, one of them stopping to shake the frost off, a small lake far below catching the light.",
+   "tags": [
+    "eryri",
+    "wales",
+    "pixelart"
+   ],
+   "collection": "united-kingdom",
+   "category": "nature",
+   "face_gif": "gallery/eryri-ponies.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#081640",
+   "date": "#4C0C2A",
+   "art": {
+    "template": "eryri-ponies-art",
+    "title": "Mountain Ponies",
+    "description": "Wild ponies with frosted manes cross a rocky, snowy ridge in Eryri in low sun, one of them stopping to shake the frost off, a small lake far below catching the light.",
+    "gif": "gallery/eryri-ponies-art.gif"
    }
   }
  ]
