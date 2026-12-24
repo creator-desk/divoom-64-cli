@@ -44,7 +44,7 @@ x 10-54 above row 28 changes.
 
 Helpers: Tones (a painting kept as ramp and step per pixel), PLAN (each version laid out in pixels), street, tree, table, PIPS,
 tile_rows, flat, standing_face, standing_back, OURS and the timeline (LAID, FLIP, OUR_DOWN, GATHER, OUR_UP), the wash (wash_tiles,
-heap_places, wash_at), radio, cup, far_player, the hands (NEAR_HAND, FAR_HAND, sleeve, near_path, far_path)."""
+heap_places, wash_at), radio, cup, far_player, the hands (NEAR_HAND, FAR_HAND, sleeve, near_path, far_path, far_left, far_arms)."""
 import math
 import os
 import sys
@@ -612,11 +612,12 @@ FAR_BODY = {
 FAR_BODY_INK = dict(c=(SHIRT, 4.0), S=(SHIRT, 7.2), s=(SHIRT, 6.0), m=(SHIRT, 4.6))
 
 
-def far_player(T, art):
-    """The far player, an older man with short grey hair, sits behind the table's far side at the right, facing us."""
+def far_player(T, art, lean=0):
+    """The far player, an older man with short grey hair, sits behind the table's far side at the right, facing us. He leans in
+    for a far reach: his body goes `lean` px to our left under his head."""
     P = PLAN[art]
     hx, hy = P['head']
-    T.sprite(FAR_BODY[art], hx - 2, hy + len(FAR_HEAD[art]) - 1, FAR_BODY_INK)
+    T.sprite(FAR_BODY[art], hx - 2 - lean, hy + len(FAR_HEAD[art]) - 1, FAR_BODY_INK)
     T.sprite(FAR_HEAD[art], hx, hy, FAR_HEAD_INK)
     if P['legs']:
         # under the table: his shins and shoes on the pavement, the crate behind them
@@ -641,10 +642,14 @@ NEAR_HAND = {
     },
 }
 NEAR_INK = dict(S=(SKIN_N, 6.8), s=(SKIN_N, 5.8), m=(SKIN_N, 4.0), t=(SKIN_N, 5.0), w=(SKIN_N, 3.6), c=(SLEEVE, 6.0))
+# his right hand (at our left): 'rest' with the wrist at our left, where the forearm comes back in from the elbow; 'flat' and 'reach'
+# with the wrist at our right, toward his shoulder. His left hand is 'rest' turned about.
 FAR_HAND = {
-    False: {'rest': ['ccc.', 'wwww', 'mssss', 'sSsSt', 'S.S.'], 'reach': ['ccc..', 'wwww.', 'sssst', 'SsSsS', 'S.S.S']},
+    False: {'rest': ['ccc.', 'wwww', 'mssss', 'sSsSt', 'S.S.'], 'flat': ['..ccc', '.wwww', 'mssss', 'sSsSt', 'S.S.'],
+            'reach': ['..ccc', '.wwww', 'sssst', 'SsSsS', 'S.S.S']},
     True: {'rest': ['cccc..', 'wwwww.', 'msssss', 'ssssst', 'SsSsSt', 'S.S.S.'],
-           'reach': ['cccc...', 'wwwww..', 'ssssssm', 'sssssst', 'SsSsSst', 'S.S.S.S']},
+           'flat': ['..cccc', '.wwwww', 'msssss', 'ssssst', 'SsSsSt', 'S.S.S.'],
+           'reach': ['...cccc', '..wwwww', 'ssssssm', 'sssssst', 'SsSsSst', 'S.S.S.S']},
 }
 FAR_INK = dict(S=(SKIN_F, 6.4), s=(SKIN_F, 5.2), m=(SKIN_F, 3.4), t=(SKIN_F, 4.4), w=(SKIN_F, 3.0), c=(SHIRT, 5.0))
 
@@ -727,38 +732,90 @@ def near_hand(T, art, p):
     T.sprite(rows, x, y, NEAR_INK)
 
 
+FAR_BONE = {False: 7.0, True: 10.0}      # his upper arm, and his elbow to his wrist, in px: the same in every pose
+
+
 def far_path(art):
+    """His right hand: (pose, kind, x, y, lean), the hand's top left and how far he leans toward it at least. A tile is held by its
+    near end, so that his upper arm slopes down to the elbow and the forearm turns in to the hand."""
     P = PLAN[art]
     s = line_slots(P)
-    hx, hy = P['head']
-    rest = (hx + 9, P['top'] - 1) if not art else (hx - 9, P['top'] - 1)
     cx, cy = heap_centre(P)
-    up = 3 if not art else 5
-    return [(0, 'rest', *rest), (LAID['24'] - 1, 'reach', s['24'][3] + 2, s['24'][4] - up), (LAID['24'], 'flat', s['24'][3] + 2, s['24'][4] - 2),
-            (LAID['24'] + 1, 'rest', *rest),
-            (LAID['02'] - 2, 'reach', (s['02'][3] + rest[0]) // 2 + 1, (s['02'][4] - up + rest[1]) // 2),
-            (LAID['02'] - 1, 'reach', s['02'][3] + 2, s['02'][4] - up), (LAID['02'], 'flat', s['02'][3] + 2, s['02'][4] - 2),
-            (LAID['02'] + 1, 'rest', *rest),
-            (FLIP['24'], 'flat', s['24'][3] + 2, s['24'][4] - 1), (FLIP['02'], 'flat', s['02'][3] + 2, s['02'][4] - 1),
-            (22, 'flat', int(cx) - 10, int(cy) - 3), (29, 'rest', *rest)]
+    (x1, y1), (x2, y2) = s['24'][3:], s['02'][3:]
+    if art:
+        rest = ('rest', 42, P['top'] - 1, 0)
+        return [(0, *rest), (LAID['24'] - 1, 'reach', x1 + 5, y1 - 4, 0), (LAID['24'], 'flat', x1 + 6, y1 - 2, 0), (LAID['24'] + 1, *rest),
+                (LAID['02'] - 2, 'reach', x2 + 17, y2 - 5, 2), (LAID['02'] - 1, 'reach', x2 + 7, y2 - 4, 2),
+                (LAID['02'], 'flat', x2 + 8, y2 - 2, 2), (LAID['02'] + 1, *rest),
+                (FLIP['24'], 'flat', x1 + 6, y1 - 1, 0), (FLIP['02'], 'flat', x2 + 8, y2 - 2, 2),
+                (22, 'flat', int(cx) - 10, int(cy) - 3, 0), (29, *rest)]
+    rest = ('rest', 44, P['top'] - 2, 0)
+    return [(0, *rest), (LAID['24'] - 1, 'reach', x1 + 6, y1 - 2, 3), (LAID['24'], 'flat', x1 + 6, y1 - 1, 3), (LAID['24'] + 1, *rest),
+            (LAID['02'] - 2, 'reach', x2 + 8, y2 - 2, 1), (LAID['02'] - 1, 'reach', x2 + 6, y2 - 3, 3),
+            (LAID['02'], 'flat', x2 + 6, y2 - 2, 3), (LAID['02'] + 1, *rest),
+            (FLIP['24'], 'flat', x1 + 6, y1 - 1, 3), (FLIP['02'], 'flat', x2 + 6, y2 - 2, 3),
+            (22, 'flat', int(cx) - 6, int(cy) - 3, 0), (29, *rest)]
 
 
-def far_hand(T, art, p):
+def far_left(art):
+    """His left hand: it lies before him beside the right one, and stirs his side of the heap in the wash."""
+    y = PLAN[art]['top']
+    return ([(0, 'rest', 48, y - 2), (22, 'rest', 50, y + 1), (29, 'rest', 48, y - 2)] if not art else
+            [(0, 'rest', 47, y - 1), (22, 'rest', 51, y + 5), (29, 'rest', 47, y - 1)])
+
+
+def far_arms(art, p):
+    """Both his arms at pose p, the resting left one first: [(hand rows, x, y, shoulder, elbow, wrist)], and how far he leans in."""
     P = PLAN[art]
-    kind, x, y = at(far_path(art), p)
-    rows = FAR_HAND[art]['rest' if kind == 'flat' else kind]
-    if kind == 'reach':
-        # the tile pinched at his fingertips, on its way to the line
-        key = '24' if p < LAID['02'] - 2 else '02'
-        tk, ta, tb, _, _ = line_slots(P)[key]
-        flat(T, tk, ta, tb, x - 2, y + len(rows) - 2, P['n'])
     hx, hy = P['head']
-    shoulder = (hx - 1, hy + len(FAR_HEAD[art]) + 1)
-    sleeve(T, shoulder[0], shoulder[1], x + 1, y, 2.6 if not art else 3.6, SHIRT, 6.4)
-    on = mask(rows, x, y)
-    ring = (np.roll(on, -1, 1) | np.roll(on, 1, 0)) & ~on
-    T.lift(ring, -1.0, only=[TABLE, IVORY])
-    T.sprite(rows, x, y, FAR_INK)
+    bone = FAR_BONE[art]
+    out, lean = [], 0
+    for side, path in ((-1, far_path(art)), (1, far_left(art))):
+        kind, x, y, *least = at(path, p)
+        lean = max([lean] + least)
+        rows = FAR_HAND[art][kind]
+        if side > 0:
+            w = max(len(row) for row in rows)
+            rows = [row.ljust(w, '.')[::-1] for row in rows]
+            x -= lean                                           # it slides along the table with him
+        cuff = [i for i, ch in enumerate(rows[0]) if ch == 'c']
+        w = (x + (cuff[0] + cuff[-1]) / 2, y)
+        mid, half = (48, 4.5) if not art else (47, 5.5)
+        a = (mid + side * half - lean, hy + len(FAR_HEAD[art]) + (1 if not art else 2))
+        while side < 0 and math.hypot(w[0] - a[0], w[1] - a[1]) > 2 * bone:
+            lean, a = lean + 1, (a[0] - 1, a[1])
+        dx, dy = w[0] - a[0], w[1] - a[1]
+        d = math.hypot(dx, dy)
+        off = math.sqrt(max(0.0, bone ** 2 - d * d / 4))
+        turn = 1 if side * dy - 0.3 * dx > 0 else -1            # the elbow goes out to his side, and down
+        e = ((a[0] + w[0]) / 2 + turn * dy / d * off, (a[1] + w[1]) / 2 - turn * dx / d * off)
+        out.insert(0, (kind, rows, x, y, a, e, w))
+    return out, lean
+
+
+def far_hands(T, art, p):
+    """His arms, each from its shoulder over the elbow to the wrist, and his hands."""
+    for kind, rows, x, y, a, e, w in far_arms(art, p)[0]:
+        if kind == 'reach':
+            # the tile pinched at his fingertips, on its way to the line
+            key = '24' if p < LAID['02'] - 2 else '02'
+            tk, ta, tb, _, _ = line_slots(PLAN[art])[key]
+            flat(T, tk, ta, tb, x - (7 if key == '02' and art else 6 if key == '02' or not art else 5),
+                 min(y + len(rows) - 2, line_slots(PLAN[art])[key][4]), PLAN[art]['n'])
+        width = 2.6 if not art else 3.6
+        # the elbow's outer corner is rounded: nothing is painted at its very tip
+        ox, oy = 2 * e[0] - a[0] - w[0], 2 * e[1] - a[1] - w[1]
+        o = max(1e-6, math.hypot(ox, oy))
+        tip = ((XX - e[0]) * ox + (YY - e[1]) * oy) / o > width / 2 - 0.7
+        under = T.step[tip].copy(), T.name[tip].copy()
+        sleeve(T, *a, *e, width, SHIRT, 6.4)
+        sleeve(T, *e, *w, width, SHIRT, 7.0)
+        if kind != 'rest':
+            T.step[tip], T.name[tip] = under
+        on = mask(rows, x, y)
+        ring = (np.roll(on, -1, 1) | np.roll(on, 1, 0)) & ~on
+        T.lift(ring, -1.0, only=[TABLE, IVORY])
+        T.sprite(rows, x, y, FAR_INK)
 
 
 # ---- the whole scene
@@ -772,7 +829,6 @@ def still(art):
         street(T, art)
         tree(T, art)
         table(T, art)
-        far_player(T, art)
         radio(T, art)
         _STILL[art] = T
     return _STILL[art]
@@ -780,10 +836,11 @@ def still(art):
 
 def scene(art, p=0):
     T = still(art).copy()
+    far_player(T, art, far_arms(art, p)[1])
     radio_notes(T, art, p)
     tiles(T, art, p)
     cup(T, art)            # at the table's near edge, in front of the washed tiles
-    far_hand(T, art, p)
+    far_hands(T, art, p)
     near_hand(T, art, p)
     return T
 
