@@ -28,7 +28,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'utrecht-wharf'
 FRAMES, SPEED = 48, 200
 META = {"title": "Down by the Water", "category": "creative",
-        "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand free. "
+        "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand to spare. "
                        "#utrecht #netherlands #pixelart"}
 # the series' text pair for this light
 TEXT_LIGHT = ('#FFF8EA', '#FFDD98')

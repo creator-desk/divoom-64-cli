@@ -26,7 +26,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'sunken-trace'
 FRAMES, SPEED = 48, 200
 META = {"title": "The Sunken Trace", "category": "nature",
-        "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging free, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it. "
+        "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging bare, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it. "
                        "#natcheztrace #mississippi #pixelart"}
 # the series' dark text pair, for the hazy sky between the rims
 TEXT = ('#0A1844', '#4A0C28')

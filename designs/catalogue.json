@@ -490,6 +490,11 @@
    "id": "netherlands",
    "title": "Netherlands",
    "about": "The Netherlands in spring: orange boats on a canal, striped tulip fields, waiting cyclists and a walk over the sea floor."
+  },
+  {
+   "id": "ohio",
+   "title": "Ohio",
+   "about": "Ohio at the first thaw: a cave waterfall, salamanders crossing a road, sap by sled and herons high in bare trees."
   }
  ],
  "designs": [
@@ -27531,7 +27536,7 @@
   {
    "template": "sunken-trace",
    "title": "The Sunken Trace",
-   "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging free, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it.",
+   "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging bare, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it.",
    "tags": [
     "natcheztrace",
     "mississippi",
@@ -27547,7 +27552,7 @@
    "art": {
     "template": "sunken-trace-art",
     "title": "The Sunken Trace",
-    "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging free, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it.",
+    "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging bare, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it.",
     "gif": "gallery/sunken-trace-art.gif"
    }
   },
@@ -27831,7 +27836,7 @@
   {
    "template": "utrecht-wharf",
    "title": "Down by the Water",
-   "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand free.",
+   "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand to spare.",
    "tags": [
     "utrecht",
     "netherlands",
@@ -27847,7 +27852,7 @@
    "art": {
     "template": "utrecht-wharf-art",
     "title": "Down by the Water",
-    "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand free.",
+    "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand to spare.",
     "gif": "gallery/utrecht-wharf-art.gif"
    }
   },
@@ -27923,7 +27928,7 @@
   {
    "template": "wadden-walk",
    "title": "Walking to the Island",
-   "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes out in one sock, is pulled free, and waits until nobody is looking.",
+   "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes up in one sock, is pulled out, and waits until nobody is looking.",
    "tags": [
     "waddensea",
     "lowtide",
@@ -27939,7 +27944,7 @@
    "art": {
     "template": "wadden-walk-art",
     "title": "Walking to the Island",
-    "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes out in one sock, is pulled free, and waits until nobody is looking.",
+    "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes up in one sock, is pulled out, and waits until nobody is looking.",
     "gif": "gallery/wadden-walk-art.gif"
    }
   },
@@ -28102,6 +28107,328 @@
     "title": "Little Pancakes",
     "description": "A Dutch pancake stall in spring: a round black iron pan full of tiny pancakes, a warm lamp, one fork. The cook runs along the row like a drummer and six of them turn over. Then six of them jump. The last one has always wanted to fly. Butter, a flurry of powdered sugar, and this plate is for you.",
     "gif": "gallery/poffertjes-pan-art.gif"
+   }
+  },
+  {
+   "template": "toledo-glass",
+   "title": "Hot Glass",
+   "description": "A glass workshop in Toledo, Ohio. A glassblower rolls a long pipe on the rails of the bench and an orange bubble turns at its end, while a helper shades that hand with a wet wooden paddle. One look too long at the blue bowls on the shelf, and the soft glass sags. Half a turn, and it settles back into a round.",
+   "tags": [
+    "glassblowing",
+    "toledo",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "creative",
+   "face_gif": "gallery/toledo-glass.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "toledo-glass-art",
+    "title": "Hot Glass",
+    "description": "A glass workshop in Toledo, Ohio. A glassblower rolls a long pipe on the rails of the bench and an orange bubble turns at its end, while a helper shades that hand with a wet wooden paddle. One look too long at the blue bowls on the shelf, and the soft glass sags. Half a turn, and it settles back into a round.",
+    "gif": "gallery/toledo-glass-art.gif"
+   }
+  },
+  {
+   "template": "salamander-night",
+   "title": "Salamander Crossing",
+   "description": "The first warm rainy night of spring in Ohio. The park road is closed, and yellow-spotted salamanders walk across it through the light of low torches. A child counts them on wet fingers, until one stops at a boot that is in its way. The boot goes up, very slowly, and the count goes on.",
+   "tags": [
+    "salamander",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "nature",
+   "face_gif": "gallery/salamander-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "salamander-night-art",
+    "title": "Salamander Crossing",
+    "description": "The first warm rainy night of spring in Ohio. The park road is closed, and yellow-spotted salamanders walk across it through the light of low torches. A child counts them on wet fingers, until one stops at a boot that is in its way. The boot goes up, very slowly, and the count goes on.",
+    "gif": "gallery/salamander-night-art.gif"
+   }
+  },
+  {
+   "template": "coaster-asleep",
+   "title": "Coaster Asleep",
+   "description": "Lake Erie in March, before the season. A great white wooden coaster stands empty, a worker with a lamp climbs the lift hill, and gulls sit in the parked train. A gust comes off the lake and up go the wings, one a moment too late.",
+   "tags": [
+    "lakeerie",
+    "rollercoaster",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "creative",
+   "face_gif": "gallery/coaster-asleep.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "coaster-asleep-art",
+    "title": "Coaster Asleep",
+    "description": "Lake Erie in March, before the season. A great white wooden coaster stands empty, a worker with a lamp climbs the lift hill, and gulls sit in the parked train. A gust comes off the lake and up go the wings, one a moment too late.",
+    "gif": "gallery/coaster-asleep-art.gif"
+   }
+  },
+  {
+   "template": "erie-ice-shove",
+   "title": "The Ice Comes Ashore",
+   "description": "Mid-March on the Ohio shore of Lake Erie. The wind pushes the last ice onto the beach, one blue plate slides up over the others and tips, and a rust-coloured dog has plenty to say about it. When all is quiet it comes closer to sniff, and one small bit of ice slides right to its paws.",
+   "tags": [
+    "lakeerie",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "nature",
+   "face_gif": "gallery/erie-ice-shove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "erie-ice-shove-art",
+    "title": "The Ice Comes Ashore",
+    "description": "Mid-March on the Ohio shore of Lake Erie. The wind pushes the last ice onto the beach, one blue plate slides up over the others and tips, and a rust-coloured dog has plenty to say about it. When all is quiet it comes closer to sniff, and one small bit of ice slides right to its paws.",
+    "gif": "gallery/erie-ice-shove-art.gif"
+   }
+  },
+  {
+   "template": "pierogi-friday",
+   "title": "Pierogi Friday",
+   "description": "A wet Friday evening in a Cleveland community hall. Three neighbours pinch dumplings shut in a row, first one after the other, then faster, then all at once, until a puff of flour hides the table. When it settles the tray is full. It goes off to be boiled, the butter and onions hiss in the wide pan, and the first in the queue lifts a nose to the smell.",
+   "tags": [
+    "pierogi",
+    "cleveland",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "creative",
+   "face_gif": "gallery/pierogi-friday.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "pierogi-friday-art",
+    "title": "Pierogi Friday",
+    "description": "A wet Friday evening in a Cleveland community hall. Three neighbours pinch dumplings shut in a row, first one after the other, then faster, then all at once, until a puff of flour hides the table. When it settles the tray is full. It goes off to be boiled, the butter and onions hiss in the wide pan, and the first in the queue lifts a nose to the smell.",
+    "gif": "gallery/pierogi-friday-art.gif"
+   }
+  },
+  {
+   "template": "ash-cave",
+   "title": "Ash Cave",
+   "description": "Early March in the Hocking Hills, Ohio. From deep under a huge sandstone roof two walkers look out at misty hemlocks, and a thin thread of water falls from the lip onto melting ice. One holds out a hand for the drops, but they fall too far off. A lump of ice slides into the pool, both step back and look up, and then the wind brings the water over.",
+   "tags": [
+    "hockinghills",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "nature",
+   "face_gif": "gallery/ash-cave.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ash-cave-art",
+    "title": "Ash Cave",
+    "description": "Early March in the Hocking Hills, Ohio. From deep under a huge sandstone roof two walkers look out at misty hemlocks, and a thin thread of water falls from the lip onto melting ice. One holds out a hand for the drops, but they fall too far off. A lump of ice slides into the pool, both step back and look up, and then the wind brings the water over.",
+    "gif": "gallery/ash-cave-art.gif"
+   }
+  },
+  {
+   "template": "sap-sled",
+   "title": "Sap Run",
+   "description": "A mild March morning in a maple wood in Ohio, the last snow in patches. Two big draught horses wait with a sled while the farmer tips a full bucket of sap into the wooden tank. Nobody is watching the bay, and the next bucket hangs right there.",
+   "tags": [
+    "ohio",
+    "maple",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "creative",
+   "face_gif": "gallery/sap-sled.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "sap-sled-art",
+    "title": "Sap Run",
+    "description": "A mild March morning in a maple wood in Ohio, the last snow in patches. Two big draught horses wait with a sled while the farmer tips a full bucket of sap into the wooden tank. Nobody is watching the bay, and the next bucket hangs right there.",
+    "gif": "gallery/sap-sled-art.gif"
+   }
+  },
+  {
+   "template": "heron-treetops",
+   "title": "Heron Treetops",
+   "description": "Early March haze over the Cuyahoga in Ohio. Great blue herons stand on stick nests high in bare white sycamores. One lands with a branch much too long for the nest, turns it this way and that, and lays it down with its mate. While the two admire each other, the neighbour quietly draws it over to its own heap. A walker on the towpath looks up.",
+   "tags": [
+    "greatblueheron",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "nature",
+   "face_gif": "gallery/heron-treetops.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "heron-treetops-art",
+    "title": "Heron Treetops",
+    "description": "Early March haze over the Cuyahoga in Ohio. Great blue herons stand on stick nests high in bare white sycamores. One lands with a branch much too long for the nest, turns it this way and that, and lays it down with its mate. While the two admire each other, the neighbour quietly draws it over to its own heap. A walker on the towpath looks up.",
+    "gif": "gallery/heron-treetops-art.gif"
+   }
+  },
+  {
+   "template": "glacial-grooves",
+   "title": "Glacier Tracks",
+   "description": "Early March on Kelleys Island, Ohio. Ice carved this pale limestone into long smooth grooves that swing round a bend toward Lake Erie. A child in a yellow coat sends a boat of bark down the trickle and walks beside it, one hand on the stone. It catches in a side scratch, a finger nudges it loose, and then it rides home up the groove for another run.",
+   "tags": [
+    "kelleysisland",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "nature",
+   "face_gif": "gallery/glacial-grooves.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "glacial-grooves-art",
+    "title": "Glacier Tracks",
+    "description": "Early March on Kelleys Island, Ohio. Ice carved this pale limestone into long smooth grooves that swing round a bend toward Lake Erie. A child in a yellow coat sends a boat of bark down the trickle and walks beside it, one hand on the stone. It catches in a side scratch, a finger nudges it loose, and then it rides home up the groove for another run.",
+    "gif": "gallery/glacial-grooves-art.gif"
+   }
+  },
+  {
+   "template": "buckeye-candies",
+   "title": "Buckeyes",
+   "description": "A rainy night at a kitchen table in Ohio. Two hands dip a ball of peanut butter in melted chocolate, leave a pale round on top and set it in the last gap in the tray. Then a small hand comes up over the edge and feels about for it. One big finger gives the candy a push, the small hand sinks away with it, and there is a gap again.",
+   "tags": [
+    "buckeyes",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "creative",
+   "face_gif": "gallery/buckeye-candies.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "buckeye-candies-art",
+    "title": "Buckeyes",
+    "description": "A rainy night at a kitchen table in Ohio. Two hands dip a ball of peanut butter in melted chocolate, leave a pale round on top and set it in the last gap in the tray. Then a small hand comes up over the edge and feels about for it. One big finger gives the candy a push, the small hand sinks away with it, and there is a gap again.",
+    "gif": "gallery/buckeye-candies-art.gif"
+   }
+  },
+  {
+   "template": "skunk-cabbage-thaw",
+   "title": "The Plant That Melts Snow",
+   "description": "Early March in a small Ohio wetland. Skunk cabbage makes its own heat, and each maroon hood stands in a ring of thawed mud in the snow. The year's first honey bee sits on the rim, stiff with cold, then walks into the warmest hood and stays until a drop of meltwater splashes behind it. Out it comes, yellow with pollen, flies home, and soon is back for more.",
+   "tags": [
+    "skunkcabbage",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "nature",
+   "face_gif": "gallery/skunk-cabbage-thaw.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "skunk-cabbage-thaw-art",
+    "title": "The Plant That Melts Snow",
+    "description": "Early March in a small Ohio wetland. Skunk cabbage makes its own heat, and each maroon hood stands in a ring of thawed mud in the snow. The year's first honey bee sits on the rim, stiff with cold, then walks into the warmest hood and stays until a drop of meltwater splashes behind it. Out it comes, yellow with pollen, flies home, and soon is back for more.",
+    "gif": "gallery/skunk-cabbage-thaw-art.gif"
+   }
+  },
+  {
+   "template": "chili-spaghetti",
+   "title": "Chili on Spaghetti",
+   "description": "Late evening at a Cincinnati counter. The cook has two plates of spaghetti lined up along one arm, ladles chili over the last one and drops bright cheese on it, a handful, another, and one more, until the heap is as high as the customer's nose. The customer, bib just tucked in, leans back, then grins, takes the plate and passes it on to the next seat. There is another one coming.",
+   "tags": [
+    "cincinnatichili",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "creative",
+   "face_gif": "gallery/chili-spaghetti.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "chili-spaghetti-art",
+    "title": "Chili on Spaghetti",
+    "description": "Late evening at a Cincinnati counter. The cook has two plates of spaghetti lined up along one arm, ladles chili over the last one and drops bright cheese on it, a handful, another, and one more, until the heap is as high as the customer's nose. The customer, bib just tucked in, leans back, then grins, takes the plate and passes it on to the next seat. There is another one coming.",
+    "gif": "gallery/chili-spaghetti-art.gif"
+   }
+  },
+  {
+   "template": "woodcock-dance",
+   "title": "Sky Dance",
+   "description": "Dusk over a wet field in Ohio in March. A small round woodcock with a very long bill bobs beside a pool of pink light, springs up and spirals into the last glow until it is a speck. Three watchers lying in the grass follow it with their heads, and one loses it and looks the wrong way. Then it flutters down like a leaf and lands on the very spot it left.",
+   "tags": [
+    "woodcock",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "nature",
+   "face_gif": "gallery/woodcock-dance.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "woodcock-dance-art",
+    "title": "Sky Dance",
+    "description": "Dusk over a wet field in Ohio in March. A small round woodcock with a very long bill bobs beside a pool of pink light, springs up and spirals into the last glow until it is a speck. Three watchers lying in the grass follow it with their heads, and one loses it and looks the wrong way. Then it flutters down like a leaf and lands on the very spot it left.",
+    "gif": "gallery/woodcock-dance-art.gif"
+   }
+  },
+  {
+   "template": "dayton-hangar",
+   "title": "The Restorers",
+   "description": "Two volunteers lower a sheet of new cloth over the bare wooden ribs of an old yellow biplane in a lamplit hangar in Dayton, Ohio, and a third moves the propeller a quarter turn by hand. A sparrow building in the roof lets a straw fall, and is the first to land on the new wing.",
+   "tags": [
+    "aviation",
+    "ohio",
+    "pixelart"
+   ],
+   "collection": "ohio",
+   "category": "creative",
+   "face_gif": "gallery/dayton-hangar.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "dayton-hangar-art",
+    "title": "The Restorers",
+    "description": "Two volunteers lower a sheet of new cloth over the bare wooden ribs of an old yellow biplane in a lamplit hangar in Dayton, Ohio, and a third moves the propeller a quarter turn by hand. A sparrow building in the roof lets a straw fall, and is the first to land on the new wing.",
+    "gif": "gallery/dayton-hangar-art.gif"
    }
   }
  ]
