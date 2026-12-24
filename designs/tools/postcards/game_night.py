@@ -21,7 +21,7 @@ Scale. The table is about 1.5 m across in about 48 px, so 3 cm a pixel for the p
 are drawn at about twice their true size so a run of pips can be read.
 
 Story, 48 frames of 200 ms. The stock and the discard pile lie between the dealer and the winner, in reach of both; every arm
-keeps its true length (at most about 17 px, 50 cm, shoulder to wrist), and a shoulder leans in for a far reach.
+keeps one length (hers 12.6 px, 38 cm, the men's 17 px, 51 cm, shoulder to wrist) with an elbow, and a shoulder leans in for a far reach.
   0-4    the run of seven hearts lies on the near side of the table; she lays the two of spades she drew on the discard pile
   5-12   she raises her hand in joy; the friend at the right throws in his hand (5-6); the dealer drops his on the stock (6)
          and reaches for the discard pile; she pushes the run and the thrown hand toward him (10-12) and he pulls them in
@@ -37,7 +37,7 @@ the sweep comes back through the dealer's hands and the deal. Hands hold a place
 blinks faster than 2 Hz.
 
 Helpers: Tones paints in ramp steps; Fine supersamples a shape six times each way and lays down the majority ramp step; fan()
-draws a hand of cards as overlapping strips with a red pip at each corner; lean_in() keeps arms to length; story() returns everything that moves at a frame.
+draws a hand of cards as overlapping strips with a red pip at each corner; limb() keeps arms to length; story() returns everything that moves at a frame.
 """
 import math
 import os
@@ -473,12 +473,15 @@ def hand(T, rows, x, y, skin, flip=False):
     T.sprite(rows, x, y, dict(l=(skin, 5.8), L=(skin, 7.0), m=(skin, 4.0), t=(skin, 5.0), w=(skin, 3.8)))
 
 
-def torso_w(T, F, L):
-    """The winner across the table: shoulders and a blue cardigan down to the table's far edge, on a chair whose back shows."""
+def torso_w(T, F, L, st):
+    """The winner across the table: shoulders and a blue cardigan down to the table's far edge, on a chair whose back shows. A
+    shoulder that leans in for a far reach takes the cardigan with it."""
     x, y = L['head_w']
     cx = x + 3.5
     sh = y + 9.5
-    F.poly([(cx - 9.6, sh + 2), (cx - 7, sh - 0.6), (cx + 7, sh - 0.6), (cx + 9.6, sh + 2), (cx + 10.4, L['te'] + 1), (cx - 10.4, L['te'] + 1)], BLUE, 4.2)
+    (rx, ry), (lx, ly) = [next(limb(L, h)[1] for h in st['hands'] if h[:2] == ('w', which)) for which in 'RH']
+    F.poly([(cx - 9.6 + rx, sh + 2 + ry), (cx - 7 + rx, sh - 0.6 + ry), (cx - 2.2, sh - 0.6), (cx + 2.2, sh - 0.6), (cx + 7 + lx, sh - 0.6 + ly),
+            (cx + 9.6 + lx, sh + 2 + ly), (cx + 10.4, L['te'] + 1), (cx - 10.4, L['te'] + 1)], BLUE, 4.2)
     F.poly([(cx - 2.2, sh - 0.6), (cx + 2.2, sh - 0.6), (cx, sh + 3.0)], SKIN_W, 4.2)
     F.poly([(cx - 13, sh + 1), (cx - 10.5, sh + 1), (cx - 10.5, L['te'] + 1), (cx - 13, L['te'] + 1)], WOOD, 1.8)     # the chair's back posts
     F.poly([(cx + 10.5, sh + 1), (cx + 13, sh + 1), (cx + 13, L['te'] + 1), (cx + 10.5, L['te'] + 1)], WOOD, 1.8)
@@ -498,13 +501,13 @@ def torso_side(T, F, L, who):
             (bx - 0.5 * s, sh + 2)], cloth, 4.2)
 
 
-def arm(F, a, b, c, skin, cloth, r=1.2):
+def arm(F, a, b, c, skin, cloth, r=1.2, by=0.0):
     """Shoulder a, elbow b, wrist c: a sleeve to the wrist, a step lighter than the body behind it, with a darker cuff."""
-    F.rod(a, b, r + 0.2, r, cloth, 5.4)
-    F.rod(b, c, r, r * 0.9, cloth, 6.0)
+    F.rod(a, b, r + 0.2, r, cloth, 5.4 + by)
+    F.rod(b, c, r, r * 0.9, cloth, 6.0 + by)
     d = math.hypot(c[0] - b[0], c[1] - b[1]) + 1e-9
     cuff = (c[0] - (c[0] - b[0]) / d * 0.9, c[1] - (c[1] - b[1]) / d * 0.9)
-    F.rod(cuff, c, r * 0.95, r * 0.9, cloth, 3.4)
+    F.rod(cuff, c, r * 0.95, r * 0.9, cloth, 3.4 + by / 2)
 
 
 # ---- the story, frame by frame (48 frames at 200 ms)
@@ -602,32 +605,33 @@ def story(f, L):
     # the winner: R her right hand (our left) discards and draws; H her left hand cheers, pushes, holds her cards and lays the run
     rest_r, rest_h = (cx - 9, te + 1), (cx + 6, te + 2)
     near_r = rest_r
-    up = (cx + 6, te - 9)
+    up = (45, te - 13)
     st['hands'].append(('w', 'R', tween(f, [(0, near_r), (2, lerp(near_r, X, 0.5)), (3, (X[0] + 1, X[1] - 1)), (5, rest_r),
                                             (43, (S[0] + 1, S[1] - 1)), (45, rest_r)])))
     if f <= 1 or f >= 45:                       # the card she drew at 43-44: the two of spades she then discards
         st['ups'].append(((near_r[0] + 1, near_r[1] + 1), 2, INK))
     if f == 2:
         st['ups'].append((lerp((near_r[0] + 1, near_r[1] + 1), X, 0.5), 2, INK))
-    push0 = (sx + 26, sy + 1)
-    push1 = lerp(push0, G, 0.5)
-    st['hands'].append(('w', 'H', tween(f, [(0, (sx + 19, sy - 1)), (2, rest_h), (5, (cx + 9, te - 2)), (6, up), (9, (cx + 11, te + 4)),
+    push0 = (sx + 26, sy - 4)
+    push1 = (30, te + 8)
+    st['hands'].append(('w', 'H', tween(f, [(0, (sx + 21, sy - 4)), (2, rest_h), (5, (45, te - 6)), (6, up), (9, (cx + 8, te + 4)),
                                             (10, push0), (11, push1), (13, rest_h), (38, L['pile_w']), (40, L['grip_w']),
-                                            (45, (sx + 24, sy - 1)), (47, (sx + 19, sy - 1))])))
+                                            (45, (sx + 24, sy - 4)), (47, (sx + 21, sy - 4))])))
     if 40 <= f <= 44:
         st['fans'].append(('w', L['grip_w'], 0.15))
     # the friend at the right
     gr = L['grip_r']
-    st['hands'].append(('r', 'R', tween(f, [(0, gr), (5, lerp(gr, Tz, 0.5)), (6, Tz), (8, (gr[0] + 2, gr[1] + 3)), (40, L['pile_r']), (42, gr)])))
+    st['hands'].append(('r', 'R', tween(f, [(0, gr), (5, lerp(gr, Tz, 0.5)), (6, Tz), (8, (gr[0] + 1, gr[1] + 1)), (40, L['pile_r']), (42, gr)])))
     if f <= 4 or f >= 42:
         st['fans'].append(('r', gr, -0.2))
     # the dealer: his near hand all through, his far hand for the riffle; he reaches only the near end of the run
     gd = L['grip_d']
-    pull = lerp((sx + 2, sy + 1), G, 0.5)
+    pull = (15, te + 9)
     st['hands'].append(('d', 'R', tween(f, [(0, gd), (6, G), (8, (X[0] + 1, X[1])), (10, pull), (13, G), (15, (G[0], G[1] + 3)), (17, G),
                                             (40, (X[0] - 1, X[1] + 1)), (42, L['pile_d']), (44, gd)])))
-    if 15 <= f <= 16:
-        st['hands'].append(('d', 'F', (G[0], G[1] - 3)))
+    # the side friends' far hands lie on the table beyond the near ones, or behind the cards they hold; the dealer's holds the far half in the riffle
+    st['hands'].append(('d', 'F', (G[0], G[1] - 3) if 15 <= f <= 16 else (13, te - 1) if f <= 5 or f >= 42 else (16, te + 1)))
+    st['hands'].append(('r', 'F', (52, te) if f <= 4 or f >= 42 else (46, te + 1)))
     if f <= 5 or f >= 44:
         st['fans'].append(('d', gd, 0.2))
     return st
@@ -641,51 +645,61 @@ HAND_UP = [                    # a hand raised in joy, palm toward us, fingers t
     '.ww.']
 
 
-REACH, LEAN = 16.0, 3.0      # shoulder to wrist in px at 3 cm a pixel (about 48 cm), and how far a shoulder leans in
-LONGEST = [0.0]
+BONE = dict(w=6.3, d=8.5, r=8.5)     # upper arm, and elbow to wrist, in px: one length in every pose (12.6 px, 38 cm; 17 px, 51 cm)
+LEAN = 3.2                           # how far a shoulder leans in, at most
 
 
-def lean_in(a, w):
-    """The shoulder a, leant toward the wrist w by as much as the reach needs, up to LEAN px; records the longest arm drawn."""
-    d = math.hypot(w[0] - a[0], w[1] - a[1])
-    k = min(LEAN, max(0.0, d - REACH))
-    a = (a[0] + (w[0] - a[0]) / d * k, a[1] + (w[1] - a[1]) / d * k) if d else a
-    LONGEST[0] = max(LONGEST[0], d - k)
-    return a
+def limb(L, held):
+    """One arm to the hand it ends in: (shoulder, elbow, wrist), and how far the shoulder leans in for the reach."""
+    who, which, (x, y) = held
+    px, py = L['head_' + who]
+    bone = BONE[who]
+    if who == 'w':
+        side = -1 if which == 'R' else 1
+        a = (px + 3.5 + 7.2 * side, py + 11.1)
+        w = (x + 1.5, y + (4 if y < L['te'] - 4 else 0))
+        out = (side, 0.5)                    # her elbows go out to the sides
+    else:
+        s = 1 if who == 'd' else -1
+        a = (px + 3 + (2.5 if which == 'F' else 1.0) * s, py + (10 if which == 'F' else 11))
+        w = (x - 0.5 * s, y + 1.5)
+        out = (-s, 1.0)                      # theirs hang down and back
+    dx, dy = w[0] - a[0], w[1] - a[1]
+    d = math.hypot(dx, dy)
+    k = max(0.0, d - 2 * bone)
+    assert k <= LEAN, (held, d)
+    lean = (dx / d * k, dy / d * k)
+    a = (a[0] + lean[0], a[1] + lean[1])
+    off = math.sqrt(max(0.0, bone ** 2 - ((d - k) / 2) ** 2))
+    if out[0] * dy - out[1] * dx < 0:
+        off = -off
+    m = lerp(a, w, 0.5)
+    return (a, (m[0] + dy / d * off, m[1] - dx / d * off), w), lean
+
+
+def far_arms(F, L, st):
+    """The side friends' far arms, behind their bodies and a step darker than the near ones."""
+    for held in st['hands']:
+        if held[1] == 'F':
+            P = PEOPLE[held[0]]
+            arm(F, *limb(L, held)[0], P['skin'], P['cloth'], 1.25, -1.2)
 
 
 def arms(T, L, st):
     """Sleeves from each shoulder to its hand, then the hands and the fans they hold."""
-    te = L['te']
-    hx, hy = L['head_w']
-    cx, sh = hx + 3.5, hy + 9.5
     F = Fine()
     marks = []
-    for who, which, (x, y) in st['hands']:
+    for held in sorted(st['hands'], key=lambda h: h[1] != 'F'):
+        who, which, (x, y) = held
         P = PEOPLE[who]
+        if which == 'F':                     # a far hand lies under the near arms and the cards; its sleeve is drawn already
+            hand(T, HAND_SIDE, ip(x - 2), ip(y), P['skin'], who == 'r')
+            continue
+        arm(F, *limb(L, held)[0], P['skin'], P['cloth'], 1.3 if who == 'w' else 1.25)
         if who == 'w':
-            side = -1 if which == 'R' else 1
-            a = (cx + 7.2 * side, sh + 1.6)
-            raised = y < te - 4
-            w = (x + 1.5, y + (4 if raised else 0))
-            a = lean_in(a, w)
-            d = math.hypot(w[0] - a[0], w[1] - a[1])
-            m = lerp(a, w, 0.5)
-            e = (w[0] + 3.0 * side, te + 0.0) if raised else (m[0] + side * max(0.0, 5.0 - d / 4), m[1])
-            arm(F, a, e, w, P['skin'], P['cloth'], 1.3)
-            marks.append(('up' if raised else 'down', x, y, P['skin'], False))
+            marks.append(('up' if y < L['te'] - 4 else 'down', x, y, P['skin'], False))
         else:
-            s = 1 if who == 'd' else -1
-            px, py = L['head_' + who]
-            a = (px + 3 + 1.0 * s, py + 11)
-            far = which == 'F'
-            if far:
-                a = (a[0] + 1.5 * s, a[1] - 1)
-            w = (x - 0.5 * s, y + 1.5)
-            a = lean_in(a, w)
-            e = (a[0] + 1.2 * s, max(a[1] + 5, (a[1] + w[1]) / 2 + 3))
-            arm(F, a, e, w, P['skin'], P['cloth'], 1.25)
-            marks.append(('side', x - (2 if s > 0 else 2), y, P['skin'], s < 0))
+            marks.append(('side', x - 2, y, P['skin'], who == 'r'))
     for who, (gx, gy), lean in st['fans']:
         F.lay(T)
         F = Fine()
@@ -720,14 +734,15 @@ def picture(art, f):
     T = room(art)
     lamp(T, art)
     L = layout(art)
+    st = story(f, L)
     F = Fine()
-    torso_w(T, F, L)
+    torso_w(T, F, L, st)
+    far_arms(F, L, st)
     torso_side(T, F, L, 'd')
     torso_side(T, F, L, 'r')
     F.lay(T)
     for w in 'wdr':
         head(T, w, *L['head_' + w])
-    st = story(f, L)
     F = Fine()
     bowl(T, F, *L['bowl'])
     F = Fine()
