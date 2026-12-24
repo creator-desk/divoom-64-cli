@@ -1517,6 +1517,28 @@
     "bacalar-lagoon-art",
     "cortez-cactus-island-art"
    ]
+  },
+  {
+   "id": "mississippi",
+   "title": "Mississippi",
+   "description": "Mississippi in late February: a carnival float in the paint shed, a juke joint in the Delta, a rocket engine over the pines and tamales in the pot, in animated pixel art.",
+   "soundtrack": "soundtrack-mississippi",
+   "designs": [
+    "juke-joint-art",
+    "longleaf-burn-art",
+    "float-shed-art",
+    "jackson-camellias-art",
+    "shrimp-po-boy-art",
+    "horn-island-art",
+    "engine-test-art",
+    "bottle-tree-art",
+    "hot-tamales-art",
+    "sunken-trace-art",
+    "hollow-tree-bear-art",
+    "ocean-springs-potter-art",
+    "square-bookshop-art",
+    "peeper-pond-art"
+   ]
   }
  ]
 }
