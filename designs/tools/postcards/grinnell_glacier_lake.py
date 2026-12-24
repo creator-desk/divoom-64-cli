@@ -379,11 +379,12 @@ def marmot(T, x, foot, p):
     T.sprite(rows, x, foot, FUR)
 
 
-# the hikers, their boots on the last row: h hair or hat, i the hat's band, s skin, e a soft eye, c jacket, d its shaded side, p pack, q its shaded side, t trousers, u their shaded side, b boots
+# the hikers, their boots on the last row: h hair or hat, i the hat's band, s skin, e a soft eye, c jacket, d its shaded side, p pack, q its shaded side, t trousers, u their shaded side, b boots.
+# Every arm is a little over four pixels from shoulder to hand; seen from behind they need a column more on either side; seen from the side the near hand is on the pack's strap
 HIKER = {
-    'side': ['.hhh..', '.iss..', '.ies..', '.pcs..', 'ppccc.', 'pqccd.', 'pqcsd.', '..ttu.', '..t.u.', '..t.u.', '..b.bb'],
-    'point': ['.hhh.....', '.iss.....', '.ies.....', '.pcs...ss', 'ppcccccc.', 'pqccccd..', 'pqccd....', '..ttu....', '..t.u....', '..t.u....', '..b.bb...'],
-    'back': ['.hhh..', '.hhh..', '..s...', 'ccccd.', 'cpppd.', 'cpqpd.', 's.qqs.', '.ttu..', '.t.u..', '.t.u..', '.b.b..'],
+    'side': ['.hhh..', '.iss..', '.ies..', '.pcs..', 'ppccs.', 'pqdcs.', 'pqddd.', '..ttu.', '..t.u.', '..t.u.', '..b.bb'],
+    'point': ['.hhh.....', '.iss.....', '.ies.....', '.pcs..ss.', 'ppccccc..', 'pqccdd...', 'pqccd....', '..ttu....', '..t.u....', '..t.u....', '..b.bb...'],
+    'back': ['..hhh..', '..hhh..', '...s...', '.ccccd.', '.cpppd.', 'ccpqpdd', '.c.qqd.', 'ssttuss', '..t.u..', '..t.u..', '..b.b..'],
 }
 WEAR = {
     'A': dict(h=('mt_denim', 5.0), i=('mt_bison', 2.0), s=('mt_skin', 7.4), e=('mt_skin', 5.0), c=('mt_brush', 5.6), d=('mt_brush', 3.8), p=('mt_denim', 3.4), q=('mt_denim', 2.0), t=('mt_steel', 3.4), u=('mt_steel', 2.2), b=('mt_bison', 1.4)),
@@ -396,7 +397,7 @@ def hikers(T, places, p):
     """The three on the moraine. places: {who: (column, boots' row)}."""
     poses = {'A': 'side' if 9 <= p < 26 else 'point', 'B': 'side', 'C': 'side' if 11 <= p < 28 else 'back'}
     for who, (x, foot) in places.items():
-        T.sprite(HIKER[poses[who]], x, foot, WEAR[who])
+        T.sprite(HIKER[poses[who]], x - (poses[who] == 'back'), foot, WEAR[who])
 
 
 # ---- the picture
