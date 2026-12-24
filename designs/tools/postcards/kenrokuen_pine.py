@@ -17,7 +17,7 @@ limb down again by its pixel. The new coil lies on the larger of the two for a m
 
 The face. The tree is drawn lower, with its top in the right-hand columns past the date. There are two poles, as the great pine there has several: a tall one at the right edge whose ropes stand still, and a low one
 whose top is at row 28 and which holds the rope of the story, so nothing moves above row 28 between columns 10 and 54. That rope is one pixel wide
-and sags, steep at the pole and nearly level at its end; the ropes that stand are straight.
+and sags, steep at the pole and nearly level at its end, until the gardener below draws it straight; the ropes that stand are straight.
 
 Scale. About 10 px a metre at the bank: the gardeners 17 rows, the ladder 21 rows, the heron 10 rows. The pine is 44 rows and the pole 51, so this tree is about 4.5 m high where the oldest pine there is about 9 m; the lantern
 is 14 rows, about half the height of the real one; the props show 12 to 13 rows above the water.
@@ -221,13 +221,13 @@ PLAN = {
                limbs=[[(45, 36), (39, 33), (31, 31), (25, 28)], [(46, 35), (53, 36), (60, 35), (66, 36)], [(49, 28), (55, 27), (61, 27), (66, 26)], [(49, 24), (44, 22), (39, 22)]],
                pads=[(38, 20.6, 6, 4), (61, 25, 8, 4), (50, 16.4, 8, 4.6), (58, 19, 5, 3), (61, 34, 8, 4), (52, 34.6, 5, 3), (37, 29.6, 6, 4)], free=(27, 27, 7, 4),
                props=[(46, 38, 47, 50), (57, 37, 58, 50), (62, 36, 63, 49)], tip=(23, 28),
-               ropes=[(0, 47, 13), (0, 57, 17), (0, 73, 20)], back=(32, 25), high=(9, 52, 41), low=(26, 54), hand=15, heron=(52, 59), lamp=(0, 62), coil=(10, 57), plum=(3, 33), bare=[(58, 38), (52, 41)]),
+               ropes=[(0, 47, 13), (0, 57, 17), (0, 73, 20)], back=(32, 25), high=(9, 52, 41), low=(26, 54), hand=14, heron=(52, 59), lamp=(0, 62), coil=(10, 57), plum=(3, 33), bare=[(58, 38), (52, 41)]),
     False: dict(sky=[(0, 2.0), (26, 2.0), (32, 2.2), (40, 3.2), (48, 4.0)], far=49, foot=52, crest=37, hedge=47, pole=[(36, 28, 56), (56, 3, 24)], bank=60,
                 trunk=[(39, 54), (40, 49), (43, 45), (48, 39), (53, 32), (55, 26), (55, 21)],
                 limbs=[[(46, 42), (39, 38.6), (31, 37.6), (25, 36)], [(48, 40), (55, 41), (60, 40), (66, 41)], [(54, 31), (59, 30), (66, 30)], [(53, 33), (50, 30), (47, 30)]],
                 pads=[(56, 19.4, 7, 4), (63, 23, 5, 3), (61, 29, 7, 3.6), (50, 30.4, 5, 2.6), (62, 39, 7, 4), (54, 39.8, 4, 2.4), (38, 36.4, 6, 3)], free=(28, 35, 6, 3.6),
                 props=[(47, 43, 48, 51), (60, 41, 61, 51)], tip=(23, 35),
-                ropes=[(1, 60, 17), (1, 71, 22), (0, 44, 35)], back=(31, 33), high=(9, 54, 44), low=(26, 58), hand=18, heron=(52, 60), lamp=(0, 63), coil=(10, 59), plum=(3, 36), bare=[(58, 43)]),
+                ropes=[(1, 60, 17), (1, 71, 22), (0, 44, 35)], back=(31, 33), high=(9, 54, 44), low=(26, 58), hand=14, heron=(52, 60), lamp=(0, 63), coil=(10, 59), plum=(3, 36), bare=[(58, 43)]),
 }
 
 
@@ -445,14 +445,38 @@ LINK = dict(h=('jp_hair', 1.0), s=('jp_skin', 3.4), n=('jp_skin', 4.2), S=('jp_s
             b=('jp_cloth_blue', 2.4))
 
 
-def reach(T, a, b, ink, hand):
-    """An arm from the shoulder a to the hand b, two pixels thick."""
-    n = int(np.ceil(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1)))
-    for i in range(n + 1):
-        u, v = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
-        T.dot(u, v, *(hand if i == n else ink))
-        if i < n:
-            T.dot(u, v + 1, ink[0], ink[1] - 0.8)
+BONE = 3.35                                    # half an arm, the same for both gardeners and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b for somebody who faces `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def reach(T, a, b, side, ink, hand):
+    """An arm from the shoulder a over its elbow to the hand b: two pixels thick, one at the wrist, and a hand two pixels wide."""
+    path = []
+    pts = [a, elbow(a, b, side), b]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    steep = path[-1][2]
+    path = [q for q in path if q[:2] != (round(b[0]), round(b[1]))]
+    for u, v, up in path[:-1]:                 # the second pixel lies in front of a steep part and under a level one
+        T.dot(u + up * side, v + (not up), ink[0], ink[1] - 1.4)
+    for u, v, _ in path:
+        T.dot(u, v, *ink)
+    bx, by = round(b[0]), round(b[1])
+    if len(path) > 1 and path[-2][0] != u and path[-2][1] != v:    # nothing hangs on by a corner only: not the wrist on the sleeve
+        T.dot(path[-2][0], v, ink[0], ink[1] - 0.6)
+    if not (abs(u - bx) + abs(v - by) == 1 or (u, v) in ((bx + steep + 1, by), (bx - 1, by - (not steep)), (bx + 1, by - (not steep)))):    # nor the hand on the wrist
+        T.dot(bx, v, ink[0], ink[1] - 0.6)
+    T.dot(*b, *hand)
+    T.dot(b[0] + steep, b[1] - (not steep), hand[0], hand[1] - 0.6)
 
 
 def ladder(T, x, foot, top):
@@ -537,24 +561,24 @@ def rope(art, p):
     """The rope of the story at pose p: its upper end, its lower end and how far it sags to the left and down; None while there is none."""
     P = PLAN[art]
     (ax, ay), (ex, ey) = (P['pole'][0][0], P['pole'][0][1] + 1), P['tip']
-    hx, hy = P['low'][0] - 3, P['low'][1] - P['hand']
+    hx, hy = P['low'][0] - 2, P['low'][1] - P['hand'] - 1                      # just over his raised hand
     if p >= 22 or p <= 4:
         t = {0: 0.34, 1: 0.52, 2: 0.7, 3: 0.87, 4: 1.0}.get(p, 0.0) ** (1.0 if art else 0.6)
-        sag = {0: 4, 1: 6, 2: 7, 3: 7, 4: 6, 31: 2.4, 30: 1.2, 22: 3, 23: 1.4}.get(p, 0.0)
+        sag = {0: 4, 1: 6, 2: 7 if art else 3.2, 3: 7 if art else 2, 4: 6 if art else 1.4, 31: 2.4, 30: 1.2, 22: 3, 23: 1.4}.get(p, 0.0)
         return (ax, ay), (ex + (hx - ex) * t - 1.6 * np.sin(np.pi * t), ey + (hy - ey) * t), sag * 1.2
     if p <= 7:
-        return (ax, ay), (hx, hy), {5: 5, 6: 3.4, 7: 2}[p]
+        return (ax, ay), (hx, hy), {5: 5, 6: 3.4, 7: 2}[p] if art else 1.4
     if p == 10:
         return (hx + 4, hy - 3), (hx, hy), 0.6
     if p <= 9:                                     # its upper end has slipped off the pole and comes down after it
         t = {8: 0.28, 9: 0.58}[p]
-        return (ax + (hx - ax) * t ** 0.8, ay + (hy - ay) * t), (hx, hy), 3 + 3.0 * np.sin(np.pi * t)
+        return (ax + (hx - ax) * t ** 0.8, ay + (hy - ay) * t), (hx, hy), 3 + 3.0 * np.sin(np.pi * t) if art else 1.4
     if p <= 12:                                     # and hangs from his hand
-        return (hx, hy + 1), (hx - 2 + (p == 12), P['low'][1] - 2), 0.0
+        return (hx - 2, hy + 1), (hx - 3 + (p == 12), P['low'][1] - 2), 0.0
     if p <= 15:                                     # the last of it runs into the coil
-        return (hx, P['low'][1] - 6), (hx, P['low'][1] - {13: 1, 14: 3, 15: 5}[p]), 0.0
+        return (hx - 3, P['low'][1] - 6), (hx - 3, P['low'][1] - {13: 1, 14: 3, 15: 5}[p]), 0.0
     if 18 <= p <= 21:                               # the next one, drawn round from the far side of the limb
-        t = (p - 17) / 5.0
+        t = {18: 0.25, 19: 0.55, 20: 0.82, 21: 0.89}[p]
         bx, by = P['back']
         return (ax, ay), (bx + (ex - bx) * t, by + (ey - by) * t), 1.0 + 0.5 * (p - 18)
     return None
@@ -590,18 +614,16 @@ def gardeners(T, art, p):
     x, foot = P['high'][0], P['high'][2]
     ladder(T, x, P['high'][1], foot - 9)
     red, hand = ('jp_cloth_red', 6.6), ('jp_skin', 7.4)
-    T.sprite(HIGH, x + 1, foot, HINK)
-    T.sprite(HIGH_HEAD['on' if 5 <= p <= 16 else 'up'], x + 2, foot - 11, HINK)
-    if p <= 3 or p == 31:
-        to = (tx - 2, ty + 1 - (p in (1, 2)))
-    elif p <= 16:
-        to = (x + 9, foot - 6)
-    elif p in (18, 19, 20, 21):
-        a, b, _ = rope(art, p)
-        to = (min(b[0] - 1, tx + 3), b[1] + 1)
+    n = 0 if 4 <= p <= 17 else 2 if 19 <= p <= 21 else 1      # columns he leans over the ladder, one for the knot and two for the rope behind the limb
+    T.sprite(HIGH[5:], x + 1, foot, HINK)
+    T.sprite(HIGH[3:5], x + 1 + n // 2, foot - 6, HINK)
+    T.sprite(HIGH[:3], x + 1 + n, foot - 8, HINK)
+    T.sprite(HIGH_HEAD['on' if 5 <= p <= 16 else 'up'], x + 2 + n, foot - 11, HINK)
+    if 4 <= p <= 16:
+        to = (x + 9, foot - 5)                      # on the ladder's rail
     else:
-        to = (tx - 1, ty + 1 - p % 2 * (24 <= p <= 29))
-    reach(T, (x + 6, foot - 9), to, red, hand)
+        to = (tx - 2 + n, ty + 1 + (p in (1, 2, 23, 25, 27, 29)))
+    reach(T, (x + 6 + n, foot - 9), to, 1, red, hand)
     # on the grass
     cx, cy = P['coil']
     flat(T, SMALL, cx, cy)
@@ -615,19 +637,18 @@ def gardeners(T, art, p):
         T.sprite(LOW_HEAD['on'], x - 4, foot - 7, LINK)
         if p <= 18:
             flat(T, FLAT, cx + 5, cy - 1 + (p == 18))
-        reach(T, (x + 1, foot - 6), (cx + 14, cy - 4 + (p >= 18)), gold, palm)
+        reach(T, (x + 1, foot - 6), (cx + 14, cy - 4 + (p >= 18)), -1, gold, palm)
         return
     T.sprite(LOW, x, foot, LINK)
     up = p <= 9 or p >= 27
     T.sprite(LOW_HEAD['up' if up else 'on'], x, foot - 11, LINK)
     if p <= 12 or p >= 29:                           # a hand held out for the rope's end
-        reach(T, (x + 2, foot - 9), (x - 2, foot - 10), gold, gold)
-        reach(T, (x - 2, foot - 11), (x - 3, foot - P['hand']), gold, palm)
+        reach(T, (x + 1, foot - 9), (x - 3, foot - P['hand']), -1, gold, palm)
     elif p <= 15:                                   # winding it in
-        T.sprite(COIL[2 if p < 14 else 3], x - 3 - (p >= 14), foot - 5, RINK)
-        reach(T, (x + 2, foot - 9), (x, foot - 6 - p % 2), gold, palm)
+        T.sprite(COIL[2 if p < 14 else 3], x - 5 - (p >= 14), foot - 5, RINK)
+        reach(T, (x + 1, foot - 9), (x - 2, foot - 6 - p % 2), -1, gold, palm)
     else:
-        reach(T, (x + 2, foot - 9), (x, foot - 5), gold, palm)
+        reach(T, (x + 1, foot - 9), (x, foot - 3), -1, gold, palm)
 
 
 def heron(T, art, p):
