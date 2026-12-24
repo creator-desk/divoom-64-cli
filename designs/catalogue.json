@@ -425,6 +425,11 @@
    "id": "pennsylvania",
    "title": "Pennsylvania",
    "about": "Pennsylvania in December: a white gorge, an old brick alley, boathouses in lights, warm pretzels and eagles on the ice."
+  },
+  {
+   "id": "illinois",
+   "title": "Illinois",
+   "about": "Illinois in December: sea smoke on the lake, palms under glass, a great station hall and eagles on a cold river."
   }
  ],
  "designs": [
@@ -23842,6 +23847,329 @@
     "title": "The Market in Winter",
     "description": "Dusk on a Philadelphia market street: a shopper takes the one orange that holds up the pile, and the stallholder, warming her hands, stops the runaway with her heel without looking.",
     "gif": "gallery/italian-market-fires-art.gif"
+   }
+  },
+  {
+   "template": "lakefront-sea-smoke",
+   "title": "Sea Smoke",
+   "description": "At a bitter cold sunrise steam drifts off Lake Michigan past Chicago's far pink towers, and two gulls want the same patch of sun on the ice.",
+   "tags": [
+    "chicago",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "nature",
+   "face_gif": "gallery/lakefront-sea-smoke.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "lakefront-sea-smoke-art",
+    "title": "Sea Smoke",
+    "description": "At a bitter cold sunrise steam drifts off Lake Michigan past Chicago's far pink towers, and two gulls want the same patch of sun on the ice.",
+    "gif": "gallery/lakefront-sea-smoke-art.gif"
+   }
+  },
+  {
+   "template": "galena-snow",
+   "title": "Galena",
+   "description": "Early dusk in Galena, Illinois: fresh snow on the brick terraces, lamps just lit along the stairs, and a sled dog who has to stop at the hydrant.",
+   "tags": [
+    "snow",
+    "dog",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/galena-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "galena-snow-art",
+    "title": "Galena",
+    "description": "Early dusk in Galena, Illinois: fresh snow on the brick terraces, lamps just lit along the stairs, and a sled dog who has to stop at the hydrant.",
+    "gif": "gallery/galena-snow-art.gif"
+   }
+  },
+  {
+   "template": "deep-dish-pizza",
+   "title": "Deep Dish",
+   "description": "In a tavern booth on a snowy evening a wedge of deep-dish pizza goes up and up, and its one string of cheese will not break. Help comes with a fork.",
+   "tags": [
+    "pizza",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/deep-dish-pizza.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "deep-dish-pizza-art",
+    "title": "Deep Dish",
+    "description": "In a tavern booth on a snowy evening a wedge of deep-dish pizza goes up and up, and its one string of cheese will not break. Help comes with a fork.",
+    "gif": "gallery/deep-dish-pizza-art.gif"
+   }
+  },
+  {
+   "template": "chicago-river-snow",
+   "title": "River in the Snow",
+   "description": "Snow falls at dusk on the green-black Chicago River, winding away between gold-lit towers and under its low bridges. On the empty riverwalk one person's red umbrella catches more than it should.",
+   "tags": [
+    "chicago",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/chicago-river-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "chicago-river-snow-art",
+    "title": "River in the Snow",
+    "description": "Snow falls at dusk on the green-black Chicago River, winding away between gold-lit towers and under its low bridges. On the empty riverwalk one person's red umbrella catches more than it should.",
+    "gif": "gallery/chicago-river-snow-art.gif"
+   }
+  },
+  {
+   "template": "starved-rock-eagles",
+   "title": "Eagles on the River",
+   "description": "Below a lock and dam on the Illinois River a bald eagle swoops for a splendid fish. The fish has other plans, and the neighbour asleep on the lower limb gets the splash.",
+   "tags": [
+    "illinois",
+    "baldeagle",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "nature",
+   "face_gif": "gallery/starved-rock-eagles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "starved-rock-eagles-art",
+    "title": "Eagles on the River",
+    "description": "Below a lock and dam on the Illinois River a bald eagle swoops for a splendid fish. The fish has other plans, and the neighbour asleep on the lower limb gets the splash.",
+    "gif": "gallery/starved-rock-eagles-art.gif"
+   }
+  },
+  {
+   "template": "garfield-conservatory",
+   "title": "Palms under Glass",
+   "description": "Snow on the glass, palms underneath: in a Chicago conservatory a child is unwound from a very long scarf, until a drop from a palm leaf lands on its nose.",
+   "tags": [
+    "conservatory",
+    "palms",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "nature",
+   "face_gif": "gallery/garfield-conservatory.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "garfield-conservatory-art",
+    "title": "Palms under Glass",
+    "description": "Snow on the glass, palms underneath: in a Chicago conservatory a child is unwound from a very long scarf, until a drop from a palm leaf lands on its nose.",
+    "gif": "gallery/garfield-conservatory-art.gif"
+   }
+  },
+  {
+   "template": "union-station-hall",
+   "title": "The Great Hall",
+   "description": "Winter light falls through a barrel skylight in Chicago while a traveller sleeps on a long bench and a pigeon takes an interest in the ticket.",
+   "tags": [
+    "chicago",
+    "pigeon",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/union-station-hall.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "union-station-hall-art",
+    "title": "The Great Hall",
+    "description": "Winter light falls through a barrel skylight in Chicago while a traveller sleeps on a long bench and a pigeon takes an interest in the ticket.",
+    "gif": "gallery/union-station-hall-art.gif"
+   }
+  },
+  {
+   "template": "hot-dog-stand",
+   "title": "Everything On It",
+   "description": "At a hot dog stand on a snowy night the poppy-seed bun fills up: tomato, pickle, peppers, bright green relish. Then a red bottle comes out and everybody freezes.",
+   "tags": [
+    "hotdog",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/hot-dog-stand.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "hot-dog-stand-art",
+    "title": "Everything On It",
+    "description": "At a hot dog stand on a snowy night the poppy-seed bun fills up: tomato, pickle, peppers, bright green relish. Then a red bottle comes out and everybody freezes.",
+    "gif": "gallery/hot-dog-stand-art.gif"
+   }
+  },
+  {
+   "template": "skyline-from-the-point",
+   "title": "From the Point",
+   "description": "Blue hour over the frozen lake at Chicago. A walker points at the dark towers and their lights come on one by one, until the dog lifts a paw.",
+   "tags": [
+    "chicago",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/skyline-from-the-point.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "skyline-from-the-point-art",
+    "title": "From the Point",
+    "description": "Blue hour over the frozen lake at Chicago. A walker points at the dark towers and their lights come on one by one, until the dog lifts a paw.",
+    "gif": "gallery/skyline-from-the-point-art.gif"
+   }
+  },
+  {
+   "template": "lakefront-skiers",
+   "title": "After the Storm",
+   "description": "At dawn after a snowstorm two friends ski along Chicago's lakefront. One breaks the trail, puffing, while the other glides behind in the tracks, until it is time to swap.",
+   "tags": [
+    "chicago",
+    "skiing",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "nature",
+   "face_gif": "gallery/lakefront-skiers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "lakefront-skiers-art",
+    "title": "After the Storm",
+    "description": "At dawn after a snowstorm two friends ski along Chicago's lakefront. One breaks the trail, puffing, while the other glides behind in the tracks, until it is time to swap.",
+    "gif": "gallery/lakefront-skiers-art.gif"
+   }
+  },
+  {
+   "template": "frozen-harbour",
+   "title": "Winter Harbour",
+   "description": "In a frozen city harbour at pink dusk the wind creeps under a boat's winter cover, and it breathes. The gulls edge away, until the corner lifts and somebody yawns.",
+   "tags": [
+    "chicago",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/frozen-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "frozen-harbour-art",
+    "title": "Winter Harbour",
+    "description": "In a frozen city harbour at pink dusk the wind creeps under a boat's winter cover, and it breathes. The gulls edge away, until the corner lifts and somebody yawns.",
+    "gif": "gallery/frozen-harbour-art.gif"
+   }
+  },
+  {
+   "template": "shawnee-bluffs",
+   "title": "Shawnee Hills",
+   "description": "At a frosty sunrise in southern Illinois the first sun reaches sandstone pillars above a sea of bare hills, and two chickadees climb a warm lump to meet it. The lump is a hawk.",
+   "tags": [
+    "illinois",
+    "sunrise",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "nature",
+   "face_gif": "gallery/shawnee-bluffs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "shawnee-bluffs-art",
+    "title": "Shawnee Hills",
+    "description": "At a frosty sunrise in southern Illinois the first sun reaches sandstone pillars above a sea of bare hills, and two chickadees climb a warm lump to meet it. The lump is a hawk.",
+    "gif": "gallery/shawnee-bluffs-art.gif"
+   }
+  },
+  {
+   "template": "two-rivers-meet",
+   "title": "Where the Rivers Meet",
+   "description": "The brown Mississippi and the greener Ohio curl into each other at the southern tip of Illinois. A towboat's wash rolls the log, and two gulls change places.",
+   "tags": [
+    "illinois",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "nature",
+   "face_gif": "gallery/two-rivers-meet.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "two-rivers-meet-art",
+    "title": "Where the Rivers Meet",
+    "description": "The brown Mississippi and the greener Ohio curl into each other at the southern tip of Illinois. A towboat's wash rolls the log, and two gulls change places.",
+    "gif": "gallery/two-rivers-meet-art.gif"
+   }
+  },
+  {
+   "template": "cultural-center-dome",
+   "title": "The Glass Dome",
+   "description": "Daylight falls through a dome of blue and gold glass onto a marble hall in Chicago, and a child finds a patch of gold on one sleeve while someone tall only looks up.",
+   "tags": [
+    "chicago",
+    "stainedglass",
+    "pixelart"
+   ],
+   "collection": "illinois",
+   "category": "creative",
+   "face_gif": "gallery/cultural-center-dome.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "cultural-center-dome-art",
+    "title": "The Glass Dome",
+    "description": "Daylight falls through a dome of blue and gold glass onto a marble hall in Chicago, and a child finds a patch of gold on one sleeve while someone tall only looks up.",
+    "gif": "gallery/cultural-center-dome-art.gif"
    }
   }
  ]
