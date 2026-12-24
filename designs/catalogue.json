@@ -465,6 +465,11 @@
    "id": "nevada",
    "title": "Nevada",
    "about": "Nevada in December: red rock waves, ancient pines in the snow, a Basque supper and a diner on a lonely highway."
+  },
+  {
+   "id": "spain",
+   "title": "Spain",
+   "about": "Spain in February: almond blossom, storks on old towers, a snowy volcano above the clouds and churros at breakfast."
   }
  ],
  "designs": [
@@ -26459,6 +26464,328 @@
     "title": "The Loneliest Road",
     "description": "A two-lane road runs dead straight across a sagebrush basin in Nevada, dips out of sight and comes back smaller below a far range. A raven on an old fence post watches the only truck come, croaks at it as it passes, and has the road to itself again.",
     "gif": "gallery/loneliest-road-art.gif"
+   }
+  },
+  {
+   "template": "alhambra-evening",
+   "title": "The Alhambra",
+   "description": "The red walls of the Alhambra glow in the last sun below the snow of the Sierra Nevada. Across the valley a guitar is in tune at last, and then the light goes: two friends and a cat turn round to look.",
+   "tags": [
+    "alhambra",
+    "granada",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/alhambra-evening.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "alhambra-evening-art",
+    "title": "The Alhambra",
+    "description": "The red walls of the Alhambra glow in the last sun below the snow of the Sierra Nevada. Across the valley a guitar is in tune at last, and then the light goes: two friends and a cat turn round to look.",
+    "gif": "gallery/alhambra-evening-art.gif"
+   }
+  },
+  {
+   "template": "mallorca-almonds",
+   "title": "Almond Blossom",
+   "description": "Old almond trees in pale pink flower below the mountains of Mallorca, red earth and long morning shade. A lamb asks every sheep for its mother, and never looks at the drift of petals under the tree.",
+   "tags": [
+    "almondblossom",
+    "lamb",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "nature",
+   "face_gif": "gallery/mallorca-almonds.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "mallorca-almonds-art",
+    "title": "Almond Blossom",
+    "description": "Old almond trees in pale pink flower below the mountains of Mallorca, red earth and long morning shade. A lamb asks every sheep for its mother, and never looks at the drift of petals under the tree.",
+    "gif": "gallery/mallorca-almonds-art.gif"
+   }
+  },
+  {
+   "template": "ronda-bridge",
+   "title": "The Bridge at Ronda",
+   "description": "Late sun on the deep gorge at Ronda: choughs stream through the arch of the tall stone bridge, one after another. The small one goes first, full of courage, and turns off just before it.",
+   "tags": [
+    "ronda",
+    "chough",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/ronda-bridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "ronda-bridge-art",
+    "title": "The Bridge at Ronda",
+    "description": "Late sun on the deep gorge at Ronda: choughs stream through the arch of the tall stone bridge, one after another. The small one goes first, full of courage, and turns off just before it.",
+    "gif": "gallery/ronda-bridge-art.gif"
+   }
+  },
+  {
+   "template": "seville-oranges",
+   "title": "Orange Harvest",
+   "description": "Pickers bring in the bitter oranges from the street trees of Seville, between whitewashed walls with ochre bands. One slips out of the bag, a small dog races after it over the cobbles, and bites.",
+   "tags": [
+    "seville",
+    "orangeharvest",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/seville-oranges.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "seville-oranges-art",
+    "title": "Orange Harvest",
+    "description": "Pickers bring in the bitter oranges from the street trees of Seville, between whitewashed walls with ochre bands. One slips out of the bag, a small dog races after it over the cobbles, and bites.",
+    "gif": "gallery/seville-oranges-art.gif"
+   }
+  },
+  {
+   "template": "teide-snow",
+   "title": "Above the Clouds",
+   "description": "Snowy Teide at sunrise over a slow sea of cloud, its long shadow lying across it. The cloud comes up like a tide, and a walker on the black lava ridge scoops a mugful to taste.",
+   "tags": [
+    "teide",
+    "seaofclouds",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "nature",
+   "face_gif": "gallery/teide-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "teide-snow-art",
+    "title": "Above the Clouds",
+    "description": "Snowy Teide at sunrise over a slow sea of cloud, its long shadow lying across it. The cloud comes up like a tide, and a walker on the black lava ridge scoops a mugful to taste.",
+    "gif": "gallery/teide-snow-art.gif"
+   }
+  },
+  {
+   "template": "caceres-storks",
+   "title": "Storks of Cáceres",
+   "description": "White storks clatter their bills on a great nest of sticks, high on an old stone tower over the gold evening roofs of Cáceres. A sparrow on the rim throws its head back too, and goes over the edge.",
+   "tags": [
+    "storks",
+    "caceres",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "nature",
+   "face_gif": "gallery/caceres-storks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "caceres-storks-art",
+    "title": "Storks of Cáceres",
+    "description": "White storks clatter their bills on a great nest of sticks, high on an old stone tower over the gold evening roofs of Cáceres. A sparrow on the rim throws its head back too, and goes over the edge.",
+    "gif": "gallery/caceres-storks-art.gif"
+   }
+  },
+  {
+   "template": "churros-chocolate",
+   "title": "Churros and Chocolate",
+   "description": "Before dawn at a small Madrid counter a coil of dough turns golden in the oil. One guest watches the cook and forgets the churro in their hand; a slow drop of chocolate gathers, and a friend's cup slides in just in time.",
+   "tags": [
+    "madrid",
+    "churros",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/churros-chocolate.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "churros-chocolate-art",
+    "title": "Churros and Chocolate",
+    "description": "Before dawn at a small Madrid counter a coil of dough turns golden in the oil. One guest watches the cook and forgets the churro in their hand; a slow drop of chocolate gathers, and a friend's cup slides in just in time.",
+    "gif": "gallery/churros-chocolate-art.gif"
+   }
+  },
+  {
+   "template": "cuenca-hanging-houses",
+   "title": "The Hanging Houses",
+   "description": "Old houses lean their wooden balconies out over the gorge at Cuenca on a frosty morning. A sock slips off the line, lands on a vulture turning in the mist below, and comes round again.",
+   "tags": [
+    "cuenca",
+    "spain",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/cuenca-hanging-houses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "cuenca-hanging-houses-art",
+    "title": "The Hanging Houses",
+    "description": "Old houses lean their wooden balconies out over the gorge at Cuenca on a frosty morning. A sock slips off the line, lands on a vulture turning in the mist below, and comes round again.",
+    "gif": "gallery/cuenca-hanging-houses-art.gif"
+   }
+  },
+  {
+   "template": "retiro-rowing",
+   "title": "Rowing in the Retiro",
+   "description": "Bright winter noon on the lake of the Retiro park in Madrid. Two friends have one oar each; one of them watches the ducks instead, so the little blue boat goes round and round, and the ducks fall in behind.",
+   "tags": [
+    "madrid",
+    "rowing",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/retiro-rowing.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "retiro-rowing-art",
+    "title": "Rowing in the Retiro",
+    "description": "Bright winter noon on the lake of the Retiro park in Madrid. Two friends have one oar each; one of them watches the ducks instead, so the little blue boat goes round and round, and the ducks fall in behind.",
+    "gif": "gallery/retiro-rowing-art.gif"
+   }
+  },
+  {
+   "template": "andujar-lynx",
+   "title": "Lynx Country",
+   "description": "First light on the granite of the Sierra Morena, among cork oaks and rosemary in flower. An Iberian lynx only wants the one warm patch of sun on its boulder; three rabbits stand like statues until it shuts its eyes.",
+   "tags": [
+    "iberianlynx",
+    "rabbits",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "nature",
+   "face_gif": "gallery/andujar-lynx.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "andujar-lynx-art",
+    "title": "Lynx Country",
+    "description": "First light on the granite of the Sierra Morena, among cork oaks and rosemary in flower. An Iberian lynx only wants the one warm patch of sun on its boulder; three rabbits stand like statues until it shuts its eyes.",
+    "gif": "gallery/andujar-lynx-art.gif"
+   }
+  },
+  {
+   "template": "la-geria-vines",
+   "title": "Vines in Black Ash",
+   "description": "Round hollows in black volcanic ash on Lanzarote, each with a curved stone wall and one old vine coming into bud. A grower prunes, and a long-eared dog creeps nearer every time that back is turned.",
+   "tags": [
+    "lanzarote",
+    "vines",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "nature",
+   "face_gif": "gallery/la-geria-vines.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "la-geria-vines-art",
+    "title": "Vines in Black Ash",
+    "description": "Round hollows in black volcanic ash on Lanzarote, each with a curved stone wall and one old vine coming into bud. A grower prunes, and a long-eared dog creeps nearer every time that back is turned.",
+    "gif": "gallery/la-geria-vines-art.gif"
+   }
+  },
+  {
+   "template": "calcots-fire",
+   "title": "Calçots on the Fire",
+   "description": "Long spring onions blacken over a blaze of vine cuttings in a Catalan farmyard. One friend shows how to peel and dip them, the other pulls too hard, and the onion finds the red sauce by itself.",
+   "tags": [
+    "calcots",
+    "catalonia",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/calcots-fire.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "calcots-fire-art",
+    "title": "Calçots on the Fire",
+    "description": "Long spring onions blacken over a blaze of vine cuttings in a Catalan farmyard. One friend shows how to peel and dip them, the other pulls too hard, and the onion finds the red sauce by itself.",
+    "gif": "gallery/calcots-fire-art.gif"
+   }
+  },
+  {
+   "template": "galicia-barnacles",
+   "title": "Barnacle Gatherers",
+   "description": "Two barnacle gatherers work on ropes on a black rock on Galicia's Coast of Death. One watches the sea; the other gets up in time and leaves the full net bag behind, and somebody has thought of that.",
+   "tags": [
+    "galicia",
+    "sea",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "creative",
+   "face_gif": "gallery/galicia-barnacles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "galicia-barnacles-art",
+    "title": "Barnacle Gatherers",
+    "description": "Two barnacle gatherers work on ropes on a black rock on Galicia's Coast of Death. One watches the sea; the other gets up in time and leaves the full net bag behind, and somebody has thought of that.",
+    "gif": "gallery/galicia-barnacles-art.gif"
+   }
+  },
+  {
+   "template": "consuegra-mills",
+   "title": "The Mills at Consuegra",
+   "description": "A full moon comes up behind the white windmills on the ridge at Consuegra. One mill turns, and the shadows of its sails sweep down the hill over a flock of sheep: a lamb jumps over them, and soon it is not the only one.",
+   "tags": [
+    "consuegra",
+    "windmill",
+    "pixelart"
+   ],
+   "collection": "spain",
+   "category": "nature",
+   "face_gif": "gallery/consuegra-mills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "consuegra-mills-art",
+    "title": "The Mills at Consuegra",
+    "description": "A full moon comes up behind the white windmills on the ridge at Consuegra. One mill turns, and the shadows of its sails sweep down the hill over a flock of sheep: a lamb jumps over them, and soon it is not the only one.",
+    "gif": "gallery/consuegra-mills-art.gif"
    }
   }
  ]
