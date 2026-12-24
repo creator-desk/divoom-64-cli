@@ -249,12 +249,21 @@ def room(T, P):
 
 # ---- the people
 
-# a couple, 12 rows high. The man: h hair or hat, s skin, c shirt, C its lit edge, t jeans, u boots; the woman: g hair, z skin, d dress, D its lit edge, o shoes
+# a couple, 12 rows high, without their arms (ARMS). The man: h hair or hat, s skin, c shirt, C its lit edge, t jeans, u boots; the woman: g hair, z skin, d dress, D its lit edge, o shoes
 COUPLE = {
-    'face': ['.hhh...ggg.', '.hhss.zzgg.', '.hses.zegg.', '..ss..zzgg.', '.cCC...Dd..', 'cccCsszdddg', 'cccc...ddd.', '.ccc...ddd.', '.ttt..ddddd', '.ttt..ddddd', '.t.t...z.z.', '.u.uu.oo.o.'],
-    'back': ['..hhhh.....', '..hhhhggg..', '..hhhhzeg..', '...ss.zzg..', '..cCCCz....', '.ccccCCd...', '.cccccsd...', '.sccczdd...', '..ttttddd..', '..ttttddd..', '..t..t.z...', '..u..uuo...'],
-    'turn': ['...gggg....', '.hhgggg....', '.seggggg...', '.ssgggg....', '...zzDD....', '.cCdddDDz..', '.ccddddd.z.', '.sz.ddd....', '..tdddddd..', '..tdddddd..', '..t.z..z...', '.uu.oo.o...'],
-    'twirl': ['......ss...', '.hhh.cc....', '.hhssc.ggg.', '.hses.gggg.', '..ss..zegg.', '.cCC...zz..', '.ccc...Ddzz', '.ccc...ddd.', 'sccc...ddd.', '.ttt..ddddd', '.ttt.dddddd', '.t.t..z..z.', '.u.uu.o..oo'],
+    'face': ['.hhh...ggg.', '.hhss.zzgg.', '.hses.zegg.', '..ss..zzgg.', '.cCC...Dd..', '.ccc...dddg', '.ccc...ddd.', '.ccc...ddd.', '.ttt..ddddd', '.ttt..ddddd', '.t.t...z.z.', '.u.uu.oo.o.'],
+    'back': ['..hhhh.....', '..hhhhggg..', '..hhhhzeg..', '...ss.zzg..', '..cCCC.....', '..cccc.d...', '..cccc.d...', '..ccccdd...', '..ttttddd..', '..ttttddd..', '..t..t.z...', '..u..uuo...'],
+    'turn': ['...gggg....', '.hhgggg....', '.seggggg...', '.ssgggg....', '...zzDD....', '.cCdddDD...', '.ccddddd...', '.cc.ddd....', '..tdddddd..', '..tdddddd..', '..t.z..z...', '.uu.oo.o...'],
+    'twirl': ['...........', '.hhh.......', '.hhss..ggg.', '.hses.gggg.', '..ss..zegg.', '.cCC...zz..', '.ccc...Dd..', '.ccc...ddd.', '.ccc...ddd.', '.ttt..ddddd', '.ttt.dddddd', '.t.t..z..z.', '.u.uu.o..oo'],
+}
+
+
+# their arms, laid over them, by letter and (column, row from the top): each is a little over four pixels from the shoulder over the elbow to the hand. In the twirl her own hand lies in his, the arm behind her head
+ARMS = {
+    'face': (('c', [(0, 6), (0, 7)]), ('s', [(1, 8), (2, 8)]), ('C', [(2, 6), (3, 7), (4, 7)]), ('s', [(5, 6), (5, 7)]), ('z', [(7, 6), (7, 7), (6, 6), (6, 5), (5, 5)]), ('z', [(10, 6), (10, 7), (10, 8), (9, 8)])),
+    'back': (('c', [(1, 5), (0, 6), (0, 7)]), ('s', [(0, 8), (1, 8)]), ('z', [(6, 4), (5, 4), (4, 4), (4, 5)]), ('C', [(6, 5), (6, 6), (7, 7)]), ('s', [(8, 7), (8, 6)]), ('z', [(5, 7), (4, 7)])),
+    'turn': (('c', [(0, 6), (0, 7)]), ('s', [(0, 8), (1, 8)]), ('z', [(3, 6), (2, 7), (1, 7), (1, 6)]), ('z', [(8, 6), (9, 5), (10, 5), (10, 4)])),
+    'twirl': (('c', [(0, 7), (0, 8)]), ('s', [(1, 9), (2, 9)]), ('c', [(4, 4), (5, 3)]), ('s', [(5, 2), (5, 1), (6, 1)]), ('z', [(7, 1)]), ('z', [(9, 6), (10, 7), (10, 8), (10, 9), (9, 9)])),
 }
 
 
@@ -281,17 +290,21 @@ def dancers(T, P, p):
     x0, x1, _ = P['door']
     for k, left in ((0, x0 + 1), (1, x1 - 11)):
         what, flip, more = DANCE[k][((p - k) // 2) % 16]
-        T.sprite(shorter(COUPLE[what]) if P['squeeze'] else COUPLE[what], left + more, P['foot'] - 1, PAIRS[k], flip=flip)
+        rows = shorter(COUPLE[what]) if P['squeeze'] else COUPLE[what]
+        T.sprite(rows, left + more, P['foot'] - 1, PAIRS[k], flip=flip)
+        for ink, spots in ARMS[what]:
+            for a, b in spots:
+                T.dot(left + more + (10 - a if flip else a), P['foot'] - len(rows) + b, *PAIRS[k][ink])
 
 
 # the band, seen over the dancers' heads: the fiddler (two bowings), the guitarist, the bass player (two leans)
 BAND = {
-    'fiddle': (['.hhh....', '.hhss..w', '.hses.w.', '..ssfw..', '.cCCwff.', '.ccwcccs', '.cccccc.', '.ccc....', '.ttt....', '.t.t....'],
-               ['.hhh....', '.hhss...', '.hses...', '..ssf.w.', '.cCCfwf.', '.cccwccs', '.ccwccc.', '.cwc....', '.ttt....', '.t.t....']),
-    'guitar': (['..kkk...', '.kkkkk..', '..sse...', '..sss..n', '.cCCc.n.', 'cccccns.', 'cfffnc..', 'cffof...', '.sff....', '.ttt....'],
-               ['..kkk...', '.kkkkk..', '..sse...', '..sss..n', '.cCCc.n.', 'cccccns.', 'cfffnc..', 'sffof...', '.fff....', '.ttt....']),
-    'bass': (['..n.....', '..n.hhhh', '..nnsshh', '..n.essh', '..nscCcc', '.ffsccc.', '.ffffcc.', '..ff.cc.', '.ffff.t.', '.ffff.t.'],
-             ['..n.....', '..n.....', '..n.hhhh', '..nnsshh', '..n.essh', '.ffscCcc', '.ffffcc.', '..ff.cc.', '.ffff.t.', '.ffff.t.']),
+    'fiddle': (['.hhh....', '.hhss..w', '.hses.w.', '..ssfw..', '.cCCwff.', '.ccwcccs', '.Ccsccc.', '.CCc....', '.ttt....', '.t.t....'],
+               ['.hhh....', '.hhss...', '.hses...', '..ssf.w.', '.cCCfwf.', '.cccwccs', 'Cccwccc.', 'Ccwc....', '.Cst....', '.t.t....']),
+    'guitar': (['..kkk...', '.kkkkk..', '..sse...', '..sss..n', '.cCCc.ns', 'cccccns.', 'cfffnc..', 'cffof...', '.ssf....', '.ttt....'],
+               ['..kkk...', '.kkkkk..', '..sse...', '..sss..n', '.cCCc.ns', 'cccccns.', 'cfsfnc..', 'csfof...', '.fff....', '.ttt....']),
+    'bass': (['..n.....', '..n.hhhh', '..nnsshh', '..n.essh', '..nscCcc', '.fffccc.', '.fffcCc.', '..fsscc.', '.ffff.t.', '.ffff.t.'],
+             ['..n.....', '..n.....', '..n.hhhh', '..nnsshh', '..n.essh', '.ffscCcc', '.fffccc.', '..ffcCc.', '.ffss.t.', '.ffff.t.']),
 }
 PLAYERS = dict(fiddle=dict(h=('mt_bison', 4.2), s=('mt_skin', 6.6), e=('mt_skin', 2.4), c=('mt_bloom', 2.2), C=('mt_bloom', 4.2), f=('mt_plank', 5.6), w=('mt_steel', 1.0), t=('mt_steel', 2.0)),
                guitar=dict(k=('mt_bison', 2.4), s=('mt_skin', 5.6), e=('mt_skin', 1.0), c=('mt_denim', 1.8), C=('mt_denim', 4.4), f=('mt_plank', 6.6), o=('mt_bison', 1.4), n=('mt_plank', 2.2), t=('mt_steel', 2.6)),
