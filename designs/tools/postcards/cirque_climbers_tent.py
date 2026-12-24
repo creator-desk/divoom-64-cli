@@ -337,12 +337,13 @@ def dome(T, x, foot, kind, ramp, light=0.0, dim=None):
 
 
 # the two climbers, 1.7 m: 12 px standing, 10 px on a stone
+# the standing one's arms are 5 px from shoulder over elbow to hand in every pose: the near one, in shade, keeps hold of the coil; the far one takes the rope or the lamp L
 STAND = {
-    'coil': ['.....hhh..', '....hhhhh.', '....kkkkk.', '....sesbb.', '.....sss..', '....cccdd.', '.osccccddd', 'o.osscccdd', 'o.o..ttqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
-    'draw': ['.....hhh..', '....hhhhh.', '....kkkkk.', '....sesbb.', '..s..sss..', '..occcccd.', '..oscccddd', '.oosscccdd', 'o.o..ttqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
-    'look': ['......hhh.', '....shhhhh', '....eskkkk', '....sssbb.', '.....sss..', '....cccdd.', '.osccccddd', 'o.osscccdd', 'o.o..ttqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
-    'half': ['......hhh.', '....shhhhh', '....eskkkk', 'L...sssbb.', 'ss...sss..', '.ccccccdd.', '.osccccddd', 'o.osscccdd', 'o.o..ttqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
-    'lift': ['L.........', 'ss....hhh.', '.cc.shhhhh', '.cc.eskkkk', '..ccsssbb.', '..cc.sss..', '...ccccdd.', '.osccccddd', 'o.osscccdd', 'o.o..ttqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
+    'coil': ['.....hhh..', '....hhhhh.', '....kkkkk.', '....sesbb.', '.....sss..', '.ss.cccdd.', '.oc.cccddd', 'o.occccddd', 'o.ossddqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
+    'draw': ['.....hhh..', '....hhhhh.', '....kkkkk.', '....sesbb.', '.ss..sss..', '.oc.cccdd.', '.occcccddd', 'o.o.cccddd', 'o.ossddqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
+    'look': ['......hhh.', '....shhhhh', '....eskkkk', '....sssbb.', '.....sss..', '.ss.cccdd.', '.oc.cccddd', 'o.occccddd', 'o.ossddqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
+    'half': ['......hhh.', '....shhhhh', '....eskkkk', 'L...sssbb.', 'ss...sss..', '.c..cccdd.', '.occcccddd', 'o.o.cccddd', 'o.ossddqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
+    'lift': ['.L....hhh.', '.ss.shhhhh', '..c.eskkkk', '..ccsssbb.', '...c.sss..', '....cccdd.', '.o..cccddd', 'o.o.cccddd', 'o.ossddqq.', 'o.o..tt.q.', '.o...tt.q.', '....uu.uu.'],
 }
 STAND_INK = dict(h=('nt_violet_cloth', 6.2), k=('nt_violet_cloth', 4.6), s=('nt_skin', 7.0), e=('nt_skin', 2.6), b=('nt_hair', 3.0), c=('nt_yellow_cloth', 5.4), d=('nt_yellow_cloth', 3.4), t=('nt_iron', 5.0), q=('nt_iron', 3.6),
                  u=('nt_iron', 1.6), o=('nt_red_cloth', 6.4), L=('nt_iron', 6.0))
