@@ -485,8 +485,8 @@ def net(T, cam, X, Z):
 KID = {
     'glideA': ['....hh......', '...hhsg.....', '..kjjjj.....', '.kjjjjq.....', '..kjj..q....', '..pppp..t...', '.pp..p...t..', 'o....o....t.', 'o.....o...t.', 'bl....bl..uu'],
     'glideB': ['....hh......', '...hhsg.....', '..kjjjj.....', '.kjjjjq.....', '..kjj..q....', '..pppp..t...', '..p..pp..t..', '..o....o..t.', '.o.....o..t.', '.bl....bl.uu'],
-    'stumble': ['......hh....', '.....hhsg...', '..kjjjjj.q..', '.kjjjjjq..t.', '.ppp.......t', 'pp..pp.....u', 'o.....o.....', 'bl.....bl...'],
-    'down': ['....hh......', '...hhsg.....', '..kjjjjq....', '..kjjj..q...', '.pppp....t..', 'op..pp....t.', 'bl...pb...uu'],
+    'stumble': ['......hh....', '.....hhsg...', '..kjjjjj....', '.kjjjjjq....', '.ppp....q...', 'pp..pp...tt.', 'o.....o....tt', 'bl.....bl....uu'],
+    'down': ['....hh......', '...hhsg.....', '..kjjjj.....', '..kjjjq.....', '.pppp..q....', 'op..pp..tt..', 'bl...pb...ttuu'],
     'rise': ['...hh.......', '..hhsg......', '.kjjjj......', '.kjjjq......', '..kjj.q.....', '..ppp..t....', '.pp.pp..t...', '.o...o...t..', 'bl...bl..uu.'],
 }
 KID_FOOT_COL = 4                      # the sprite's column over the skater's place on the ice
