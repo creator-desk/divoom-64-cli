@@ -333,16 +333,17 @@ def crown(T, clumps, light=0.0, seed=9):
 
 # ---- people and ducks
 
+# Arms are bare, S near and s far, and as long in every pose: 3.5 to 4 px from the shoulder to the middle of the hand, the elbow on the side of the back.
 WADERS = {
     # a girl of about nine facing left, pointing at the ducks; then her arm down
-    'point': ['...hhh..', '..hhhhh.', '..SeShh.', '..SSShh.', '...Ss.h.', 'SScCCc..', '...CCCc.', '...CCcs.', '...CCcs.', '...TTt..', '...S.s..'],
-    'watch': ['...hhh..', '..hhhhh.', '..SeShh.', '..SSShh.', '...Ss.h.', '..cCCc..', '..SCCCc.', '..SCCcs.', '..SCCcs.', '...TTt..', '...S.s..'],
+    'point': ['....hhh..', '...hhhhh.', '...SeShh.', '...SSShh.', '....Ss.h.', 'SSScCCc..', '....CCCc.', '....CCcs.', '....CCss.', '....TTt..', '....S.s..'],
+    'watch': ['....hhh..', '...hhhhh.', '...SeShh.', '...SSShh.', '....Ss.h.', '...cCCc..', '...SCCCc.', '...SCCcs.', '..SSCCss.', '....TTt..', '....S.s..'],
     # a boy of about eight with his trousers rolled, facing left: upright, half way, hands in the water
-    'stand': ['...hhh..', '..hhhhh.', '..SeShh.', '..SSSh..', '...Ss...', '..CCCc..', '.SCCCcs.', '.SCCCcs.', '...TTt..', '...TTt..', '...S.s..'],
-    'stoop': ['........', '........', '.hhhh...', 'hhhhhCc.', 'hSehCCCc', '.SSsCCCc', '...SCCCt', '..S..TTt', '..S..TTt', '.....TTt', '.....S.s'],
-    'splash': ['........', '........', '........', '........', '..hhCCc.', '.hhhCCCc', '.hSeCCCt', '..SSCTTt', '.S.s.TTt', '.S.s.TTt', 'S..s.S.s'],
+    'stand': ['...hhh..', '..hhhhh.', '..SeShh.', '..SSSh..', '...Ss...', '..CCCc..', '.SCCCcs.', '.SCCCcs.', 'SS.TTss.', '...TTt..', '...S.s..'],
+    'stoop': ['........', '........', '.hhhh...', 'hhhhhCc.', 'hSehCCCc', '.SSsCCCc', '...SCCCt', '..S.sTTt', '.SS.sTTt', '....sTTt', '.....S.s'],
+    'splash': ['........', '........', '........', '........', '..hhCCc.', '.hhhCCCc', '.hSeCCCt', '..SSCTTt', '...SsTTt', '..S.sTTt', '.SS.sS.s'],
     # a small one of about five in a swimsuit with sleeves, facing left
-    'small': ['..hhh.', '.hhhhh', '.SeShh', '.SSSh.', '..CCc.', '.SCCcs', '..CCc.', '..Tt..', '..S.s.'],
+    'small': ['..hhh.', '.hhhhh', '.SeShh', '.SSSh.', '..CCc.', '.SCCcs', '.SCCcs', 'S.Tts.', '..S.s.'],
 }
 ADULT = ['..yyyy...', '.yYYYYy..', 'yyYYYyyy.', '..SeSh...', '..SSSh...', '...Ss....', '...CCCc..', '...CCCCc.', '...SCCCc.', '.TTSSCCc.', '.TTTTTTt.', '.Stttttt.', '.S.......', 'SS.......']
 HEN = {'side': ['.....RR..', '..rrRRRbb', '.r.rRRr..', '.....WW..', 'gGGGGGWw.', '.gGGGGGw.'],
@@ -466,7 +467,7 @@ def children(T, p, q, places):
     """The small one, the girl and the boy, far ones first, each with a waterline."""
     (gx, gy), (sx, sy), (bx, by) = places
     wade(T, 'small', sx, sy, KID[2])
-    wade(T, [v[1] for v in GIRL if v[0] <= q][-1], gx, gy, KID[0])
+    wade(T, [v[1] for v in GIRL if v[0] <= q][-1], gx - 1, gy, KID[0])
     _, kind, age = [v for v in BOY if v[0] <= p][-1]
     wade(T, kind, bx, by, KID[1], flip=True)
     for dx, up, step in DROPS.get(age, ()):
