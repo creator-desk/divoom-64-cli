@@ -7,12 +7,12 @@ moat wall and black pines, and in the water their broken reflection. A bough of 
 The roofs, from written sources (the city's own pages on each storey and the prefecture's museum page). On the south side a curved gable over a lattice window breaks the second roof, a pair of gables stands on the
 third and a single one on the fourth. On the west side one great gable climbs from the second roof through the third. The top roof runs east and west with a fish at each end, small enough here to be two points.
 
-The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The boatman holds the bough clear with one hand as the boat lies under it. Petals come loose and a child catches one. Leaning on the
-pole he sends the boat out from under the bough, lets the bough down behind him, sets the pole again, pushes with both hands and lifts it dripping. The child turns round to show the petal, and an older man points
+The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). The boatman holds the bough clear, ahead of him, with one hand as the boat lies under it, then lets it slide over his cap. Petals come loose and a child catches one. Leaning on the
+pole he sends the boat out from under the bough, which drops behind him, sets the pole again, pushes with both hands and lifts it dripping. The child turns round to show the petal, and an older man points
 up at the castle.
 
-How the loop closes. The boat never leaves the picture. Two pushes carry it 12 pixels forward, and a breath of air takes it back over the same water while the pole trails; he reaches for the bough behind him,
-lifts it, and the boat slides under it to where it began. His hand keeps to one place on the bough while he passes beneath. The rafts of petals sway with the boat's wash, and each falling petal ends on the water.
+How the loop closes. The boat never leaves the picture. Two pushes carry it 12 pixels forward, and a breath of air takes it back over the same water while the pole trails; his cap lifts the bough,
+the boat slides under it to where it began, and he takes hold of it again once it is ahead of him. His hand keeps to one place on the bough. The rafts of petals sway with the boat's wash, and each falling petal ends on the water.
 
 The face. The whole castle is drawn again, smaller, and moved to the right edge: the top storey begins at row 17, to the right of the date's last column with three columns of sky between, and the wide lower
 storeys spread below row 25. The clock and the date have plain pearl sky, and nothing moves above row 28 between columns 10 and 54.
@@ -534,11 +534,12 @@ def front(T, art):
 
 # ---- the hanging bough
 
-def bough(pts, r0, seed, lift):
-    """A bough that hangs out over the water: its wood, and the sprays of blossom along it as (x, row, radius); `lift` raises its outer end, in pixels."""
+def bough(pts, r0, seed, lift, pull=0):
+    """A bough that hangs out over the water: its wood, and the sprays of blossom along it as (x, row, radius); `lift` raises its outer end and `pull` draws it aside, in pixels."""
     pts = np.array(pts, float)
     n = len(pts)
     pts[:, 1] -= lift * (np.arange(n) / (n - 1.0)) ** 2.5
+    pts[:, 0] += pull * np.clip(2.5 * np.arange(n) / (n - 1.0) - 1.5, 0, 1) ** 1.5            # only its outer end
     wood = tube(pts, r0, 0.5)[2] <= 1.05
     puffs = []
     for k, a in enumerate(np.linspace(0, n - 1.001, 8 * (n - 1))):
@@ -653,17 +654,37 @@ MINK = dict(c=('jp_cloth_teal', 6.0), C=('jp_cloth_teal', 4.0), h=('jp_hair', 0.
 # where the pole's foot is at pose p, on the panel (column, rows below the gunwale) while it stands on the bottom, or from the boat's stern while it swings
 STAND = {**{p: 4 for p in (31, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9)}, **{p: 14 for p in (11, 12, 13, 14, 15)}}
 SWING = {10: (-5, 3), 16: (-12, 3), 17: (-11, 1), 18: (-9, 0), 19: (-8, 0), 20: (-7, 1), 21: (-6, 2), 22: (-5, 3), 23: (-5, 4), 24: (-4, 4), 25: (-4, 4), 26: (-4, 4), 27: (-4, 4), 28: (-4, 4), 29: (-4, 4), 30: (-4, 4)}
-HOLD = {23, 24, 25, 26, 27, 28, 29, 30, 31, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9}         # poses in which he holds the bough up
+GRASP = {30, 31, 0, 1, 2, 3, 4}                    # poses in which he holds the bough, ahead of him
+HOLD = {23, 24, 25, 26, 27, 28, 29, 30, 31, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9}         # poses in which the bough is off its rest: in his hand, or on his cap as he passes beneath
 
 
-def reach(T, a, b, ink, hand):
-    """An arm from the shoulder a to the hand b, two pixels thick."""
-    n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1))
-    for i in range(n + 1):
-        u, v = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
-        T.dot(u, v, *(hand if i == n else ink))
-        if i < n:
-            T.dot(u, v + 1, ink[0], ink[1] - 0.8)
+MAN_BONE, SEAT_BONE, CHILD_BONE = 4.15, 3.2, 2.5                                # half an arm, the same in every pose: the boatman's, the seated grown-ups', the child's
+
+
+def elbow(a, b, side, bone):
+    """The elbow between shoulder a and hand b for somebody who faces `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def reach(T, a, b, side, bone, ink, hand, rim=N):
+    """An arm from the shoulder a over its elbow to the hand b, two pixels thick; the hand is two pixels wide. Nothing is drawn from the row `rim` down, where the boat's side hides it."""
+    path = []
+    pts = [a, elbow(a, b, side, bone), b]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    for u, v, steep in path:                                                   # the second pixel lies beside a steep part and under a level one
+        if round(v) + (not steep) < rim:
+            T.dot(round(u) + steep, round(v) + (not steep), ink[0], ink[1] - 0.8)
+    for u, v, _ in path:
+        if round(v) < rim:
+            T.dot(round(u), round(v), *ink)
+    for i in (0, 1):
+        T.dot(round(b[0]) + i, round(b[1]), hand[0], hand[1] - 0.6 * i)
 
 
 def boatman(T, art, p, x, y):
@@ -676,17 +697,18 @@ def boatman(T, art, p, x, y):
     for i in range(n + 1):
         q = k * i / n
         T.dot(foot[0] + dx * q, foot[1] + dy * q, 'jp_rope', 6.4)
+    sleeve = ('jp_cloth_blue', 5.6)
+    if p in GRASP:                                  # the far arm holds the bough, in front of the face and clear of it
+        reach(T, (x + 6, y - 9), (PLAN[art]['boat'][0] + 11, y - 14), 1, MAN_BONE, sleeve, ('jp_skin', 6.8))
+    else:                                           # the far arm passes behind his back; its hand is above the other on the pole
+        T.dot(foot[0] + dx * k, foot[1] + dy * k + 1, 'jp_skin', 6.4)
+        T.dot(foot[0] + dx * k + 1, foot[1] + dy * k + 1, 'jp_skin', 5.8)
     T.sprite(MAN, x + 1, y - 1, MINK)
-    if p in HOLD:                                   # the hand keeps to one place on the bough while the boat carries him past beneath it
-        tip = PLAN[art]['boat'][0] + 8
-        up = y - 19 + int(round(6 * (1 - raised(p))))
-        el = (x + 10, y - 11) if tip - x > 6 else (x + 3, y - 12)
-        reach(T, (x + 6, y - 9), el, ('jp_cloth_blue', 5.6), ('jp_cloth_blue', 5.6))
-        reach(T, el, (tip, up), ('jp_cloth_blue', 5.6), ('jp_skin', 6.8))
     T.sprite(MAN_HEAD['up' if p in HOLD else 'on'], x + 1 + push, y - 11, MINK)
-    reach(T, (x + 2, y - 10), hand, ('jp_cloth_blue', 5.6), ('jp_skin', 6.6))
-    if p not in HOLD:
-        reach(T, (x + 6, y - 9), (hand[0] + 1, hand[1] - 2), ('jp_cloth_blue', 5.6), ('jp_skin', 6.4))
+    near = (x + 4, y - 10)                          # the near hand holds the pole as low as the arm reaches, down to the hip
+    grip = [(foot[0] + dx * q, foot[1] + dy * q) for q in np.linspace(0, 1, 60)]
+    grip = [g for g in grip if g[1] <= y - 4 and np.hypot(g[0] - near[0], g[1] - near[1]) <= 2 * MAN_BONE - 0.3]
+    reach(T, near, grip[0], 1, MAN_BONE, sleeve, ('jp_skin', 6.6))
 
 
 CHILD_HEAD = ['..hhhh.',
@@ -720,21 +742,21 @@ def people(T, art, p, x, y):
     T.sprite(A_BODY, x + 31, y - 1, BINK, flip=True)
     T.sprite(A_HEAD, x + 32, y - 6, BINK, flip=True)
     if 13 <= p <= 21:
-        reach(T, (x + 36, y - 4), (x + 41, y - 8 if p in (13, 21) else y - 10), ('jp_cloth_green', 6.2), ('jp_skin', 7.2))
+        reach(T, (x + 36, y - 4), (x + 41, y - 8) if p in (13, 21) else (x + 40, y - 9), 1, SEAT_BONE, ('jp_cloth_green', 6.2), ('jp_skin', 7.2))
     else:
-        reach(T, (x + 35, y - 3), (x + 38, y - 1), ('jp_cloth_green', 6.2), ('jp_skin', 7.2))
+        reach(T, (x + 35, y - 4), (x + 39, y - 1), 1, SEAT_BONE, ('jp_cloth_green', 6.2), ('jp_skin', 7.2), y)
     # the grown-up with the child: bends to look at the petal
     look = 11 <= p <= 18
     T.sprite(A_BODY, x + 21, y - 1, AINK)
     T.sprite(A_HEAD, x + 21, y - 6 + look, AINK)
-    reach(T, (x + 23, y - 3), (x + 20, y - 2), ('jp_cloth_red', 6.6), ('jp_skin', 3.6))
+    reach(T, (x + 24, y - 4), (x + 20, y - 1), -1, SEAT_BONE, ('jp_cloth_red', 6.6), ('jp_skin', 3.6), y)
     # the child: reaches up for a petal, looks at it, turns round to show it, puts it away
     show = 11 <= p <= 18
     T.sprite(CHILD, x + 11, y - 1, CINK)
     T.sprite(CHILD_HEAD, x + 11, y - 4, CINK, flip=show)
-    a, b = {**{q: ((x + 12, y - 3), (x + 9, y - 8)) for q in (28, 29, 30)}, **{q: ((x + 12, y - 3), (x + 9, y - 6)) for q in (31, 0, 1, 2, 3)}, **{q: ((x + 12, y - 3), (x + 9, y - 5)) for q in (27, 4, 5, 6, 7, 8, 9, 10)},
-            **{q: ((x + 14, y - 3), (x + 18, y - 2)) for q in range(11, 19)}}.get(p, ((x + 13, y - 3), (x + 11, y - 2)))
-    reach(T, a, b, ('jp_cloth_yellow', 7.0), ('jp_skin', 5.2))
+    a, b = {**{q: ((x + 12, y - 3), (x + 9, y - 7)) for q in (28, 29, 30)}, **{q: ((x + 12, y - 3), (x + 9, y - 6)) for q in (31, 0, 1, 2, 3)}, **{q: ((x + 12, y - 3), (x + 9, y - 5)) for q in (27, 4, 5, 6, 7, 8, 9, 10)},
+            **{q: ((x + 14, y - 3), (x + 18, y - 2)) for q in range(11, 19)}}.get(p, ((x + 13, y - 3), (x + 10, y - 1)))
+    reach(T, a, b, 1 if show else -1, CHILD_BONE, ('jp_cloth_yellow', 7.0), ('jp_skin', 5.2), y)
     if p == 31 or p <= 18:
         T.dot(b[0], b[1] - 1, 'jp_sakura', 9.4)
         T.dot(b[0] + (1 if show else -1), b[1] - 1, 'jp_sakura', 7.6)
@@ -828,7 +850,8 @@ def scene(p, art):
     P = PLAN[art]
     im = still(art).copy()
     B = Tones()
-    spray(B, [bough(pts, r, 60 + i, most * raised(p)) for i, (pts, r, most) in enumerate(P['boughs'])])
+    held = p in GRASP                                                     # the hand draws the bough three columns out, and in the art a row down
+    spray(B, [bough(pts, r, 60 + i, most * raised(p) - (held and art and most > 0), 3 * (held and most > 0)) for i, (pts, r, most) in enumerate(P['boughs'])])
     above = im.copy()
     B.lay(above)
     wet = YY >= P['bank']
@@ -846,12 +869,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '0E80 2280 3080 1080 2880 3480 1280 0E80 2080 1380 2E80 3880 1680 3480 3C80 1880 1280 2480 1880 3A80 4080 1C80 4180 4280 1E80 2680 3880 1E80 9280 9880 1F80 1780 2880 2180 4880 4480 2386 3B80 4286 2580 2E80 3F80 258A 3E6B 448A 2680 4F80 4680 2780 3480 5780 2880 1C80 2680 2880 3F0A 4780 2884 427E 478B 2A80 5680 4880 2A8A 4575 4A80 2C80 2480 3480 2C80 3580 4680 2C80 4875 4C80 2E80 2080 2880 2E80 3A80 5080 2E80 6980 4680 307E 4C7A 4F7E 3080 5180 9080 3380 2880 3880 3380 3C80 4D80 3380 4580 6A80 3380 5080 5280 3380 5F80 4B80 3680 2680 2A80 3680 4C80 5580 3680 537F 5480 3980 5080 5880 3A80 4480 5480 3A80 5780 5780 3C80 2E80 3C80 3C80 6880 4E80 3E80 2B80 2D80 3E80 4B80 6080 3E83 5B7F 5A83 3F80 6680 A480 4184 5E84 5C88 4480 3580 4180 4480 4D80 5C80 44A8 628A 5FA4 4580 7180 5180 4680 3080 3080 4680 5480 6880 4898 667E 62A8 4A80 7180 AD80 4ACC 66B6 6556 4B80 8880 5080 4D80 5680 6380 4DB5 6A79 66F2 4E80 3680 3280 4E80 5C80 7080 4E80 7A80 5480 4E91 66F4 6808 5080 6C62 68BB 5080 C480 B680 5180 68F0 6A80 5344 6FE2 69E2 5366 6E80 6B80 5380 6580 6D80 53C6 6B2C 6C10 5580 4280 4A80 5580 7C80 B680 55B3 714C 6CE7 5628 69D7 6ED1 565C 6E11 6FA3 5680 5F80 6A80 5680 9380 5480 5880 3E80 3680 5880 6680 7880 5880 7480 6C80 58B5 72EA 6E80 5985 6F4E 6FF7 5AF2 6D1E 73DD 5B6D 752D 7024 5C4A 70D5 730A 5C80 7480 7480 5E0D 7831 719E 5E37 716E 74E8 601C 7293 7911 606B 79BD 74C7 6080 6880 7280 60E2 7771 77F0 6180 7580 7B80 620C 7566 760C 6280 7080 7F80 6280 7C41 74BE 6280 9E80 5880 6425 75E7 7902 660B 7D6D 79A0 670F 7894 7A98 6880 3680 3080 6880 8180 7780 6903 7BD9 806B 695F 7A9D 7C65 6A80 5480 5480 6B80 7280 7980 6B87 8078 7D78 6C03 7C87 7DFC 6C80 7F80 8280 6CAB 7BAB 8203 6D80 8680 7A80 6E80 7E62 7FBA 708B 7F04 8523 716A 80C2 81E6 717E 8607 80FB 73BE 8580 8641 744E 823F 882F 7456 834E 8309 7480 5D80 5A80 7580 8980 8380 7680 7C80 8080 768E 8480 8CC1 76A1 848D 85AF 789F 8781 8704 7980 8F80 8280 79BD 87A9 8FA9 7A5E 86ED 8B64 7C2E 8936 88F1 7D4C 8CAF 8979 7E80 8E80 8C80 7EC4 8B3D 8CA3 7F80 9180 A880 8080 9480 8780 80E9 8D96 8C5D 8173 8D80 935B 8180 8680 8780 8180 9180 8E80 838B 8F8B 8D74 8420 8F20 9050 8480 9080 9580 8580 7480 9A80 8580 9680 AB80 8666 91AF 90A7 8680 4B80 3680 8780 9280 9780 8780 9A80 8C80 8880 9780 9280 88C2 933D 9370 8C54 9683 981A 8C76 9680 9380 8C80 9080 8E80 8C80 9A80 AE80 8E80 9880 9F80 8E80 9980 9A7C 8E80 9F80 9080 900D 991D 967E 9080 7D80 A180 9280 9F80 B280 92E8 9C33 99F4 9580 5680 3980 9680 9F76 9E11 9880 9A80 9580 9880 A480 B580 9983 A280 A07C 99A7 A0AD 9BF6 9B80 8680 A880 9E18 A530 A086 9E80 A880 B880 A280 A96E A46E A480 6080 3C80 A480 A480 9C80 A580 AD80 BC80 A5DE 9488 A706 A680 9080 B080 A680 AC80 A680 A880 A480 BE80 A8F0 9859 A9D9 AA80 A780 BC80 AC80 B280 BF80 ADE0 9B03 AAA3 B080 9880 B580 B080 AC80 BF80 B0C4 9E58 AD7E B280 B680 C280 B469 A1A7 AEB2 B480 3080 3680 B671 A455 B122 B680 9A80 6B80 B780 B880 C380 B880 BE80 AC80 B882 A66D B2D4 BA69 A655 B52A BACE A89B B2A3 BB80 A180 BA80 BC80 BA80 C480 BD49 A889 B6F5 BD9C ABE3 B5AA BE80 7B80 4F80 BE80 B680 C580 C058 ABB6 B8F5 C080 B480 AD80 C080 BD80 C480 C195 AFC1 B70B C4D5 B2E7 BA90 C516 AFF4 BC47 C580 BF80 C580 C680 AA80 BF80 C80B B70B BC6E C96D B3B7 BEED CA80 C180 C680 CB7D B7E2 C022 CB80 8880 5880 CE7C BB7A C1C3 CE80 C480 C680 D080 B280 C480 D284 BDD3 C51A D380 B980 8680 D380 C680 C780 D480 C880 CC80 D880 9680 6280 D880 BA80 C980 D88F C38F C8A9 DAA2 CA64 C880 DC80 D080 CE80 E080 5680 4280 E080 A280 7080 E080 A980 3980 E080 C380 CE80 E201 CE01 C980 E680 6680 4E80 E880 AE80 7E80 E880 CC80 D380 F080 D480 D880 F480 DB80 DD80 F880 E280 E280 F880 EC80 DB80 FA80 CA80 4E80 FC80 D880 7180 FC80 EA80 E780'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
