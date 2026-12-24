@@ -297,6 +297,51 @@ FACES = {
 }
 
 
+BONE = 3.7                           # a friend's upper arm, and the forearm to the middle of the hand
+
+
+def stroke(a, b):
+    """The pixels from a to b, one wide, with no step only corner to corner."""
+    (x, y), end = (math.floor(v + .5) for v in a), tuple(math.floor(v + .5) for v in b)
+    out, (x0, y0) = [(x, y)], (x, y)
+    dx, dy = end[0] - x0, end[1] - y0
+    while (x, y) != end:
+        across = abs((x + (dx > 0) - (dx < 0) - x0) * dy - (y - y0) * dx) if x != end[0] else math.inf
+        down = abs((x - x0) * dy - (y + (dy > 0) - (dy < 0) - y0) * dx) if y != end[1] else math.inf
+        if across < down:
+            x += 1 if dx > 0 else -1
+        else:
+            y += 1 if dy > 0 else -1
+        out.append((x, y))
+    return out
+
+
+def arm(shoulder, corner, sleeve, skin):
+    """An arm of two bones that never change length. corner: the top left of the hand, two pixels by two on a wrist
+    of one. The elbow is where the bones put it, on the lower side."""
+    (x0, y0), (hx, hy) = shoulder, corner
+    dx, dy = hx + .5 - x0, hy + .5 - y0
+    far = math.hypot(dx, dy)
+    if far > 2 * BONE:
+        raise ValueError(f'the hand at {corner} is {far:.1f} from the shoulder, the arm is {2 * BONE}')
+    bend = math.sqrt(BONE ** 2 - far ** 2 / 4) / far * (1 if dx > 0 else -1)
+    elbow = (x0 + dx / 2 - dy * bend, y0 + dy / 2 + dx * bend)
+    wrist = hx + (dx > 0 and dy < -2)                    # under the outer side of a hand held high
+    out = {p: skin for p in stroke(elbow, (wrist, hy))}
+    upper = stroke(shoulder, elbow)
+    for i, (x, y) in enumerate(upper):                    # a short sleeve, then the skin
+        out[(x, y)] = sleeve if i < len(upper) - 2 else skin
+        if i < len(upper) - 2 and hy < y0 - 1:
+            out[(x, y + 1)] = sleeve
+    out.update({(hx + i, hy + j): skin for i in (0, 1) for j in (0, 1)})
+    return out
+
+
+# the hand of the arm that goes up, from the left of the head and the seat: in the lap, half way up, high
+# (None: on the platform's edge)
+HANDS = {'boy': [(3, -2), (-4, -8), (-3, -10)], 'girl': [None, (6, -5), (6, -11)]}
+
+
 def friend(who, x, seat, up):
     """A friend sitting on the platform, x the left of the head: the girl on its near edge with her legs over it, the
     boy behind with his crossed. up: 0 hands down, 1 an arm half way up, 2 high."""
@@ -313,15 +358,28 @@ def friend(who, x, seat, up):
     out = -1 if who == 'boy' else 1                  # the arm that goes up is the one on the open side
     for side in (-1, 1):
         sx = x + 3 + side * 2
-        lift = up if side == out else 0
-        joints = [[(sx + side * 1.4, seat - 1)], [(sx + side * 2.6, seat - 4), (sx + side * 3, seat - 8)],
-                  [(sx + side * 2.6, seat - 7), (sx + side * (2.4 if side < 0 else 1.6), seat - 15)]][lift]
-        fig.update(thick([(sx, seat - 4)] + joints, pal['f'], 1.5 if lift == 0 else 2.1))
-        if lift:
-            fig.update(thick([(sx, seat - 4), joints[0]], top, 2.1))
+        if side == out and HANDS[who][up]:
+            hx, hy = HANDS[who][up]
+            raised = arm((sx, seat - 4), (x + hx, seat + hy), top, pal['f'])
+            fig.update(raised)
+        else:
+            fig.update(thick([(sx, seat - 4), (sx + side * 1.4, seat - 1)], pal['f'], 1.5))
         fig[(sx, seat - 4)] = top if side < 0 else shade
-    fig.update({(x + i, seat - 12 + j): c for (i, j), c in sprite(rows, pal).items()})
-    return outlined({(round(a), round(b)): c for (a, b), c in fig.items()}, INK)
+    head = {(x + i, seat - 12 + j): c for (i, j), c in sprite(rows, pal).items()}
+    fig.update(head)
+    if who == 'girl' and up:                             # her arm is in front of the edge of her hair
+        fig.update(raised)
+        for a, b in raised:                              # a dark line beside the hand, and hair beside the forearm
+            if (a - 1, b) in head and (a - 1, b) not in raised:
+                if head[(a - 1, b)] == pal['h'] and a < x + 7:
+                    fig[(a - 1, b)] = INK
+                elif a == x + 7:
+                    fig[(a - 1, b)] = pal['h']
+    fig = outlined({(round(a), round(b)): c for (a, b), c in fig.items()}, INK)
+    if up:                                               # no speck of sky in the bend of an arm
+        fig.update({(a, b): INK for a in range(x - 4, x + 9) for b in range(seat - 12, seat - 1) if (a, b) not in fig
+                    and all(p in fig for p in ((a - 1, b), (a + 1, b), (a, b - 1), (a, b + 1)))})
+    return fig
 
 
 def friends(plan, k):
