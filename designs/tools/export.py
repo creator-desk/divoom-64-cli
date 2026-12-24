@@ -180,6 +180,8 @@ COLLECTIONS = [
      "Arkansas in November: copper oaks over a river bluff, mallards in flooded timber, a mill wheel and elk in the mist."),
     ("japan", "Japan",
      "Japan in spring: a white castle in blossom, bowing deer, a train through yellow fields and snow monkeys in a hot pool."),
+    ("alabama", "Alabama",
+     "Alabama in November: sunset over Mobile Bay, a pecan harvest, an old furnace at dusk and dolphins in a pass."),
 ]
 
 MEMBERS = {
@@ -428,6 +430,10 @@ MEMBERS = {
     "japan": ["himeji-blossom", "nara-deer", "rapeseed-train", "kiso-post-town", "ueno-picnic",
                  "firefly-squid", "fukuoka-stalls", "sakurajima-ferry", "kenrokuen-pine", "yoshino-mountain",
                  "shimanami-bridges", "snow-monkey-pool", "ginzan-gaslight", "sweet-maker"],
+    "alabama": ["eastern-shore-sunset", "pecan-harvest", "little-river-canyon", "walls-of-jericho",
+                 "sloss-furnaces-dusk", "muscle-shoals-session", "bon-secour-pelicans", "orange-beach-dolphins",
+                 "huntsville-overlook", "satsuma-grove", "pinhoti-ridge", "bayou-la-batre-boatyard",
+                 "cheaha-tower", "guntersville-fog"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

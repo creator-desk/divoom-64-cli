@@ -410,6 +410,11 @@
    "id": "japan",
    "title": "Japan",
    "about": "Japan in spring: a white castle in blossom, bowing deer, a train through yellow fields and snow monkeys in a hot pool."
+  },
+  {
+   "id": "alabama",
+   "title": "Alabama",
+   "about": "Alabama in November: sunset over Mobile Bay, a pecan harvest, an old furnace at dusk and dolphins in a pass."
   }
  ],
  "designs": [
@@ -22859,6 +22864,328 @@
     "title": "The Sweet Maker",
     "description": "In a small sweet shop in Japan a maker presses pink rice around red bean paste and wraps it in a salted cherry leaf. The kettle steams, petals blow in at the door, and a child is given the finished sweet.",
     "gif": "gallery/sweet-maker-art.gif"
+   }
+  },
+  {
+   "template": "eastern-shore-sunset",
+   "title": "Eastern Shore",
+   "description": "Sunset on the marshy eastern shore of Mobile Bay, Alabama: a child swings out over the shallows from a live oak, a great egret hunts in the gold grass and a sailboat crosses the light.",
+   "tags": [
+    "alabama",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/eastern-shore-sunset.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E8",
+   "date": "#FFD98C",
+   "art": {
+    "template": "eastern-shore-sunset-art",
+    "title": "Eastern Shore",
+    "description": "Sunset on the marshy eastern shore of Mobile Bay, Alabama: a child swings out over the shallows from a live oak, a great egret hunts in the gold grass and a sailboat crosses the light.",
+    "gif": "gallery/eastern-shore-sunset-art.gif"
+   }
+  },
+  {
+   "template": "pecan-harvest",
+   "title": "Pecan Harvest",
+   "description": "Late sun in an Alabama pecan grove: a tree shaker rattles the nuts down, a sweeper gathers them behind it, a grower lets a handful run back into a burlap sack, and a dog races a squirrel to the nearest tree.",
+   "tags": [
+    "alabama",
+    "harvest",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/pecan-harvest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1744",
+   "date": "#520E2C",
+   "art": {
+    "template": "pecan-harvest-art",
+    "title": "Pecan Harvest",
+    "description": "Late sun in an Alabama pecan grove: a tree shaker rattles the nuts down, a sweeper gathers them behind it, a grower lets a handful run back into a burlap sack, and a dog races a squirrel to the nearest tree.",
+    "gif": "gallery/pecan-harvest-art.gif"
+   }
+  },
+  {
+   "template": "little-river-canyon",
+   "title": "Little River Canyon",
+   "description": "Mid-morning above Little River Canyon, Alabama: two hikers at an overlook watch a red-tailed hawk glide below them, over a clear green river running down wide sandstone ledges, the last copper leaves on the rims.",
+   "tags": [
+    "alabama",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/little-river-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1744",
+   "date": "#520E2C",
+   "art": {
+    "template": "little-river-canyon-art",
+    "title": "Little River Canyon",
+    "description": "Mid-morning above Little River Canyon, Alabama: two hikers at an overlook watch a red-tailed hawk glide below them, over a clear green river running down wide sandstone ledges, the last copper leaves on the rims.",
+    "gif": "gallery/little-river-canyon-art.gif"
+   }
+  },
+  {
+   "template": "walls-of-jericho",
+   "title": "Walls of Jericho",
+   "description": "Late November at the Walls of Jericho, Alabama: a creek steps out of a dark hollow into a clear pool under mossy limestone walls, a hiker rests on a boulder with one boot off, a cave salamander creeps over a wet stone.",
+   "tags": [
+    "alabama",
+    "waterfall",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/walls-of-jericho.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E8",
+   "date": "#FFD98C",
+   "art": {
+    "template": "walls-of-jericho-art",
+    "title": "Walls of Jericho",
+    "description": "Late November at the Walls of Jericho, Alabama: a creek steps out of a dark hollow into a clear pool under mossy limestone walls, a hiker rests on a boulder with one boot off, a cave salamander creeps over a wet stone.",
+    "gif": "gallery/walls-of-jericho-art.gif"
+   }
+  },
+  {
+   "template": "sloss-furnaces-dusk",
+   "title": "Sloss Furnaces",
+   "description": "Pink dusk at an old ironworks in Birmingham, Alabama, now an open-air museum: rust-red stoves and a blast furnace catch the last light, visitors look up, and pigeons wheel once round a stack.",
+   "tags": [
+    "alabama",
+    "birmingham",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "creative",
+   "face_gif": "gallery/sloss-furnaces-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E8",
+   "date": "#FFD98C",
+   "art": {
+    "template": "sloss-furnaces-dusk-art",
+    "title": "Sloss Furnaces",
+    "description": "Pink dusk at an old ironworks in Birmingham, Alabama, now an open-air museum: rust-red stoves and a blast furnace catch the last light, visitors look up, and pigeons wheel once round a stack.",
+    "gif": "gallery/sloss-furnaces-dusk-art.gif"
+   }
+  },
+  {
+   "template": "muscle-shoals-session",
+   "title": "Session Night",
+   "description": "After midnight in a small recording studio in Alabama: a singer leans in to the microphone, piano, bass and drums listen and nod in time, the tape turns and the coffee steams.",
+   "tags": [
+    "alabama",
+    "recordingstudio",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "creative",
+   "face_gif": "gallery/muscle-shoals-session.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E8",
+   "date": "#FFD98C",
+   "art": {
+    "template": "muscle-shoals-session-art",
+    "title": "Session Night",
+    "description": "After midnight in a small recording studio in Alabama: a singer leans in to the microphone, piano, bass and drums listen and nod in time, the tape turns and the coffee steams.",
+    "gif": "gallery/muscle-shoals-session-art.gif"
+   }
+  },
+  {
+   "template": "bon-secour-pelicans",
+   "title": "Brown Pelicans",
+   "description": "Late dusk on a calm inlet at Bon Secour, Alabama: a brown pelican folds and dives, others glide and float on the lilac water, and a great blue heron on the sandbar turns to watch.",
+   "tags": [
+    "alabama",
+    "pelicans",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/bon-secour-pelicans.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E8",
+   "date": "#FFD98C",
+   "art": {
+    "template": "bon-secour-pelicans-art",
+    "title": "Brown Pelicans",
+    "description": "Late dusk on a calm inlet at Bon Secour, Alabama: a brown pelican folds and dives, others glide and float on the lilac water, and a great blue heron on the sandbar turns to watch.",
+    "gif": "gallery/bon-secour-pelicans-art.gif"
+   }
+  },
+  {
+   "template": "orange-beach-dolphins",
+   "title": "Pass at Dusk",
+   "description": "Afterglow over the pass at Orange Beach, Alabama: a dolphin and her calf roll beside a small waiting boat, a child leans out to see them, and the first lights are on along the shore.",
+   "tags": [
+    "alabama",
+    "dolphins",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/orange-beach-dolphins.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E8",
+   "date": "#FFD98C",
+   "art": {
+    "template": "orange-beach-dolphins-art",
+    "title": "Pass at Dusk",
+    "description": "Afterglow over the pass at Orange Beach, Alabama: a dolphin and her calf roll beside a small waiting boat, a child leans out to see them, and the first lights are on along the shore.",
+    "gif": "gallery/orange-beach-dolphins-art.gif"
+   }
+  },
+  {
+   "template": "huntsville-overlook",
+   "title": "Above Huntsville",
+   "description": "Blue dusk on a mountain overlook in Alabama: a couple share one blanket on an old stone wall while the lights of Huntsville spread through the valley below, and a barred owl calls from the oak beside them.",
+   "tags": [
+    "alabama",
+    "dusk",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/huntsville-overlook.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF6E8",
+   "date": "#FFD98C",
+   "art": {
+    "template": "huntsville-overlook-art",
+    "title": "Above Huntsville",
+    "description": "Blue dusk on a mountain overlook in Alabama: a couple share one blanket on an old stone wall while the lights of Huntsville spread through the valley below, and a barred owl calls from the oak beside them.",
+    "gif": "gallery/huntsville-overlook-art.gif"
+   }
+  },
+  {
+   "template": "satsuma-grove",
+   "title": "Satsuma Grove",
+   "description": "Satsumas are ripe in a backyard grove near Mobile, Alabama: a picker on a short ladder drops one into a child's basket, and a mockingbird sings from the fence.",
+   "tags": [
+    "alabama",
+    "harvest",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/satsuma-grove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1744",
+   "date": "#520E2C",
+   "art": {
+    "template": "satsuma-grove-art",
+    "title": "Satsuma Grove",
+    "description": "Satsumas are ripe in a backyard grove near Mobile, Alabama: a picker on a short ladder drops one into a child's basket, and a mockingbird sings from the fence.",
+    "gif": "gallery/satsuma-grove-art.gif"
+   }
+  },
+  {
+   "template": "pinhoti-ridge",
+   "title": "Pinhoti Trail",
+   "description": "A windy bright afternoon on a rocky ridge of the Pinhoti Trail in Alabama: a hiker holds on to a hat as a gust flattens the grass, a dog waits ahead, and a red-tailed hawk hangs on the wind over folded blue hills.",
+   "tags": [
+    "alabama",
+    "hiking",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/pinhoti-ridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1744",
+   "date": "#520E2C",
+   "art": {
+    "template": "pinhoti-ridge-art",
+    "title": "Pinhoti Trail",
+    "description": "A windy bright afternoon on a rocky ridge of the Pinhoti Trail in Alabama: a hiker holds on to a hat as a gust flattens the grass, a dog waits ahead, and a red-tailed hawk hangs on the wind over folded blue hills.",
+    "gif": "gallery/pinhoti-ridge-art.gif"
+   }
+  },
+  {
+   "template": "bayou-la-batre-boatyard",
+   "title": "Boatyard",
+   "description": "A steel fishing boat stands on blocks in a boatyard at Bayou La Batre, Alabama: a painter rolls on the second coat, a welder closes a seam at the keel, and a gull keeps them company.",
+   "tags": [
+    "alabama",
+    "boats",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "creative",
+   "face_gif": "gallery/bayou-la-batre-boatyard.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1744",
+   "date": "#520E2C",
+   "art": {
+    "template": "bayou-la-batre-boatyard-art",
+    "title": "Boatyard",
+    "description": "A steel fishing boat stands on blocks in a boatyard at Bayou La Batre, Alabama: a painter rolls on the second coat, a welder closes a seam at the keel, and a gull keeps them company.",
+    "gif": "gallery/bayou-la-batre-boatyard-art.gif"
+   }
+  },
+  {
+   "template": "cheaha-tower",
+   "title": "Cheaha",
+   "description": "Early morning on Cheaha Mountain, the highest point in Alabama: an old stone lookout tower among bare oaks above a sea of fog, a hiker pouring something hot from a flask, a chickadee after the crumbs.",
+   "tags": [
+    "alabama",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/cheaha-tower.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1744",
+   "date": "#520E2C",
+   "art": {
+    "template": "cheaha-tower-art",
+    "title": "Cheaha",
+    "description": "Early morning on Cheaha Mountain, the highest point in Alabama: an old stone lookout tower among bare oaks above a sea of fog, a hiker pouring something hot from a flask, a chickadee after the crumbs.",
+    "gif": "gallery/cheaha-tower-art.gif"
+   }
+  },
+  {
+   "template": "guntersville-fog",
+   "title": "Lake Guntersville",
+   "description": "Morning fog on Lake Guntersville, Alabama: two friends drift in a small open boat below gold bluffs and cast to the stumps, and a great blue heron shows them how it is done.",
+   "tags": [
+    "alabama",
+    "heron",
+    "pixelart"
+   ],
+   "collection": "alabama",
+   "category": "nature",
+   "face_gif": "gallery/guntersville-fog.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1744",
+   "date": "#520E2C",
+   "art": {
+    "template": "guntersville-fog-art",
+    "title": "Lake Guntersville",
+    "description": "Morning fog on Lake Guntersville, Alabama: two friends drift in a small open boat below gold bluffs and cast to the stumps, and a great blue heron shows them how it is done.",
+    "gif": "gallery/guntersville-fog-art.gif"
    }
   }
  ]
