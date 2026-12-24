@@ -611,10 +611,10 @@ PALETTE = ('0B1C4B0F2C7D103C98113224123E9B12429F1337261410201444A214708014758315
            'EDB88CEE589EEF705CEFD6BBF05A50F0B848F361A4F3EEE9F4ECD8F4F1ECF4F4F0F57A61F66EABF6B27CF6E8D2F9E6CAFA82B7'
            'FEF2DCFFB03CFFFDF2FFFEF6')
 # colours halfway between two of them, each with the one it takes
-TIES = ('19452B1A482C 2F6D38317139 33743A35773B 387A3C3B7D3D 402431442632 462732482833 4C2C374B2A34 '
-        '4D2B354B2A34 502F39532E35 5A3539593336 5B3437593336 5B3438593336 5C363C5D3537 5E3C43603F45 '
-        '603C415C3A40 613B3D5C3A40 613B3E5C3A40 613B3F5C3A40 613D42603F45 623E43603F45 663B396A3A34 '
-        '664144643E41 674143643E41 735356735459 7C5A5C795759 7F86997C8498 866260895C5F E34693E64B96 ')
+TIES = ('19452B>1A482C 2F6D38>317139 33743A>35773B 387A3C>3B7D3D 402431>442632 462732>482833 4C2C37>4B2A34 '
+        '4D2B35>4B2A34 502F39>532E35 5A3539>593336 5B3437>593336 5B3438>593336 5C363C>5D3537 5E3C43>603F45 '
+        '603C41>5C3A40 613B3D>5C3A40 613B3E>5C3A40 613B3F>5C3A40 613D42>603F45 623E43>603F45 663B39>6A3A34 '
+        '664144>643E41 674143>643E41 735356>735459 7C5A5C>795759 7F8699>7C8498 866260>895C5F E34693>E64B96 ')
 INKS = np.array([rgb('#' + PALETTE[i:i + 6]) for i in range(0, len(PALETTE), 6)], float)
 
 
@@ -624,7 +624,7 @@ KEEP = {pk.stops_colour(sky_stops(art), y) for art in (False, True) for y in ran
 def inked(im):
     """The picture in its fixed colours: a kept colour stays, any other pixel takes the nearest of the palette."""
     exact = {tuple(rgb(c)): rgb(c) for c in KEEP}
-    exact.update({tuple(rgb('#' + t[:6])): rgb('#' + t[6:]) for t in TIES.split()})
+    exact.update({tuple(rgb('#' + t[:6])): rgb('#' + t[7:]) for t in TIES.split()})
     cols, back = np.unique(im.reshape(-1, 3), axis=0, return_inverse=True)
     near = np.argmin(((cols[:, None, :] - INKS[None]) ** 2).sum(-1), axis=1)
     out = np.array([exact.get(tuple(int(v) for v in c), INKS[n]) for c, n in zip(cols, near)], float)
