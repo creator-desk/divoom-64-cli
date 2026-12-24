@@ -278,10 +278,12 @@ FORMS = {
     'body': (0.0, 27.0, 10.2, 14.0),
 }
 EAR = (7.7, 4.4, 1.9)             # an ear: its middle (either side) and radius
-# Its forearms and paws, by pose: forearms (x, y, rx, ry, angle of the long axis), paws (x, y).
+# Its arms and paws, by pose: arms (x, y, rx, ry, angle of the long axis), paws (x, y). Flung up,
+# each arm shows its upper half too, from the shoulder out to the elbow.
 ARMS = {
     'chest': [(-4.6, 18.3, 3.3, 1.55, 0.42), (4.6, 18.3, 3.3, 1.55, -0.42)],
-    'up': [(-9.2, 14.2, 3.7, 1.85, 1.11), (9.2, 14.2, 3.7, 1.85, -1.11)],
+    'up': [(-9.2, 14.2, 3.7, 1.85, 1.11), (9.2, 14.2, 3.7, 1.85, -1.11),
+           (-6.2, 17.9, 3.2, 1.9, -0.25), (6.2, 17.9, 3.2, 1.9, 0.25)],
 }
 PAWS = {'chest': [(-2.0, 19.9), (2.0, 19.9)], 'up': [(-10.9, 10.4), (10.9, 10.4)]}
 
@@ -464,6 +466,9 @@ def arms(out, p):
             out[(i0 + i, j0 + j)] = PAW
         out[(i0, j0)] = '#6A4630' if sun else '#4A3022'
         if pose == 'up':
+            # the wrist, so that the paw sits on the end of its forearm
+            for i in ((1, 2) if sun else (0, -1)):
+                out[(i0 + i, j0 + 2)] = '#6A4630' if sun else '#4A3022'
             claw = CLAW if sun else '#8A7A68'
             out[(i0, j0 - 1)] = claw
             out[(i0 + 1, j0 - 1)] = claw
