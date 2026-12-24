@@ -326,11 +326,13 @@ def box(T, x, top, wide, tall, ramp, light=0.0, end=0, ribs=True):
 
 # ---- the watchers, seen from behind and to the side. M hat, h hair, s skin, c jacket in the sun, d its shade, t trousers, q their shade, u boots; a and b: the two places of a raised arm
 
-KID = {'left': ['.MMM.', '.shh.', '.ssh.', '.ccd.', 'cccdd', 's.cd.', '.t.q.', '.u.u.'],
-       'away': ['.MMM.', '.hhh.', '.hhh.', '.ccd.', 'cccdd', 's.cds', '.t.q.', '.u.u.']}
-ARMS = {'point': ((-1, 3, 's'), (0, 3, 'c'), (0, 4, '.'), (0, 5, '.')), 'up': ((-1, 0, 's'), (-1, 1, 'c'), (0, 2, 'c'), (0, 3, 'c'), (0, 4, '.'), (0, 5, '.')), 'out': ((-2, 1, 's'), (-1, 2, 'c'), (0, 3, 'c'), (0, 4, '.'), (0, 5, '.'))}
-GROWN = {'left': ['..hhh.', '.shhh.', '.sshh.', '..ss..', '.cccd.', 'cccccd', 'cccccd', 's.ccds', '..ttq.', '..t.q.', '..u.u.'],
-         'away': ['..hh..', '.hhhh.', '.hhhh.', '..ss..', '.cccd.', 'cccccd', 'cccccd', 's.ccds', '..ttq.', '..t.q.', '..u.u.']}
+KID = {'left': ['.MMM.', '.shh.', '.ssh.', '.ccd.', 'cccdd', 'c.cdd', 'st.qs', '.u.u.'],
+       'away': ['.MMM.', '.hhh.', '.hhh.', '.ccd.', 'cccdd', 'c.cdd', 'st.qs', '.u.u.']}
+# The left arm in other places: a child's arm is three pixels from the shoulder in each of them, the hand the last, and where it hung is bare.
+DOWN = ((0, 4, '.'), (0, 5, '.'), (0, 6, '.'))
+ARMS = {'point': ((-2, 2, 's'), (-1, 2, 'c'), (0, 3, 'c')) + DOWN, 'up': ((-1, 1, 's'), (-1, 2, 'c'), (0, 3, 'c')) + DOWN, 'out': ((-2, 2, 's'), (-1, 3, 'c'), (0, 3, 'c')) + DOWN}
+GROWN = {'left': ['..hhh.', '.shhh.', '.sshh.', '..ss..', '.cccd.', 'cccccd', 'cccccd', 'c.ccdd', 's.ttqs', '..t.q.', '..u.u.'],
+         'away': ['..hh..', '.hhhh.', '.hhhh.', '..ss..', '.cccd.', 'cccccd', 'cccccd', 'c.ccdd', 's.ttqs', '..t.q.', '..u.u.']}
 
 
 def figure(T, rows, x, foot, ink, arm=None):
