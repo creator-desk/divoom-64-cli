@@ -71,7 +71,8 @@
   "soundtrack-spain": {"title": "Almond Blossom", "bridge": "seasons", "bpm": 110},
   "soundtrack-france": {"title": "Mimosa Light", "bridge": "hearthside"},
   "soundtrack-mexico": {"title": "Monarch Season", "bridge": "tide"},
-  "soundtrack-mississippi": {"title": "Delta Night", "bridge": "nocturne"}
+  "soundtrack-mississippi": {"title": "Delta Night", "bridge": "nocturne"},
+  "soundtrack-netherlands": {"title": "Polder Wind", "bridge": "postcard"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
