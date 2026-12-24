@@ -214,6 +214,8 @@ COLLECTIONS = [
      "The Netherlands in spring: orange boats on a canal, striped tulip fields, waiting cyclists and a walk over the sea floor."),
     ("ohio", "Ohio",
      "Ohio at the first thaw: a cave waterfall, salamanders crossing a road, sap by sled and herons high in bare trees."),
+    ("nebraska", "Nebraska",
+     "Nebraska in March: cranes waking on the Platte, a calf warming up in a pickup, and tulips and a saxophone in the rain."),
 ]
 
 MEMBERS = {
@@ -521,6 +523,10 @@ MEMBERS = {
     "ohio": ["toledo-glass", "salamander-night", "coaster-asleep", "erie-ice-shove", "pierogi-friday",
                  "ash-cave", "sap-sled", "heron-treetops", "glacial-grooves", "buckeye-candies",
                  "skunk-cabbage-thaw", "chili-spaghetti", "woodcock-dance", "dayton-hangar"],
+    "nebraska": ["sorting-hill", "calf-in-the-cab", "platte-crane-roost", "chimney-rock-dusk",
+                 "omaha-soda-fountain", "kolache-kitchen", "prairie-chicken-bus", "planted-forest",
+                 "mammoth-parade", "old-market-rain", "sod-house-spring", "small-town-picture-house",
+                 "sandhills-mailbox", "white-crane-stubble"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
