@@ -504,7 +504,8 @@ def couple(T, art, st):
     # their coats, seen only where the blanket is not
     ta, tb = drape(XX, ax, 8.4 + grow, sa, 5.0), drape(XX, bx + 0.6, 7.4 + grow, sb, 4.6)
     T.put((YY >= ta) & (YY <= s), 'al_cloth_yellow', whole(2.6 + 0.10 * (XX - ax), 2))
-    T.put((YY >= tb) & (YY <= s), 'al_cloth_teal', whole(2.2 + 0.16 * (XX - bx), 2))
+    raised = (st['b'] == 'sip') & (YY > sb + 5) & (XX > bx + 5 + int(grow))         # while B drinks no sleeve hangs at the blanket's edge
+    T.put((YY >= tb) & (YY <= s) & ~raised, 'al_cloth_teal', whole(2.2 + 0.16 * (XX - bx), 2))
     T.put((YY >= tb) & (YY <= tb + 1) & (XX > bx + 1), 'al_cloth_teal', 4.4)
     # the blanket: one cloth from arm to arm, a fold where it hangs between two backs
     slip = st['slip']
