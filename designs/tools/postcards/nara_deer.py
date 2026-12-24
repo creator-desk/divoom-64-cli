@@ -683,14 +683,37 @@ ADULT = ['..jjjj..',
 AINK = dict(h=('jp_hair', 1.6), s=('jp_skin', 5.4), S=('jp_skin', 4.2), n=('jp_skin', 6.4), m=('jp_skin', 3.4), E=('jp_hair', 0.0), j=('jp_cloth_red', 5.4), J=('jp_cloth_red', 4.0), p=('jp_denim', 3.4), P=('jp_denim', 2.2), t=('jp_cloth_white', 7.0))
 
 
-def reach(T, a, b, ink, hand):
-    """An arm from the shoulder a to the hand b, two pixels thick."""
-    n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1))
-    for i in range(n + 1):
-        u, v = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
-        T.dot(u, v, *(hand if i == n else ink))
-        if i < n:
-            T.dot(u, v + 1, ink[0], ink[1] - 0.8)
+C_BONE, A_BONE = 2.8, 3.6                                                 # half an arm, shoulder to elbow and elbow to the middle of the hand, of the child and of the grown-up, both arms and every pose
+
+
+def elbow(a, b, side, bone):
+    """The elbow between shoulder a and hand b for an arm that goes to `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def reach(T, a, b, side, bone, ink, hand):
+    """An arm from the shoulder a over its elbow to the hand, whose middle b lies between pixels: two pixels thick, darker beneath, one at the wrist, and a hand of two by two."""
+    path = []
+    pts, (ramp, step) = [a, elbow(a, b, side, bone), b], ink
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(int(round(x0 + (x1 - x0) * i / n)), int(round(y0 + (y1 - y0) * i / n)), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    x, y = int(np.floor(b[0])), int(np.floor(b[1]))
+    path = [q for q in path if not (0 <= q[0] - x <= 1 and 0 <= q[1] - y <= 1)]
+    for u, v, steep in path[:-1]:                                               # the second pixel lies in front of a steep part and under a level one
+        T.dot(u + steep * side, v + (not steep), ramp, step - 1.2)
+    for u, v, _ in path:
+        T.dot(u, v, ramp, step)
+    if len(path) > 1 and path[-2][0] != u and path[-2][1] != v:                 # nor may the wrist hang on the sleeve by a corner
+        T.dot(path[-2][0], v, ramp, step - 0.6)
+    if not (0 <= u - x <= 1 or 0 <= v - y <= 1):                                # a wrist that would touch the hand by a corner only
+        T.dot(min(max(u, x), x + 1), v, ramp, step - 0.6)
+    for dx, dy, s in ((0, 0, 0.5), (1, 0, 0.5), (0, 1, 0), (1, 1, 0)):
+        T.dot(x + dx, y + dy, hand[0], hand[1] + s)
 
 
 def cracker(T, x, y, eaten=0):
@@ -718,31 +741,31 @@ def child(T, p):
     b = BOW.get(p, 0)
     if b == 2:
         T.sprite(C_BOW, x - 8, y, CINK)
-        reach(T, (x - 1, y - 9), (x - 1, y - 6), blue, hand)
         cracker(T, x - 5, y - 6)
+        reach(T, (x - 1, y - 9), (x - 1.5, y - 5.5), -1, C_BONE, blue, hand)
     elif b == 1:
         T.sprite(C_HALF, x - 5, y, CINK)
-        reach(T, (x + 1, y - 10), (x - 1, y - 7), blue, hand)
         cracker(T, x - 5, y - 7)
+        reach(T, (x + 1, y - 10), (x - 1.5, y - 6.5), -1, C_BONE, blue, hand)
     elif 21 <= p <= 23:                          # turns round to the grown-up for another cracker
         T.sprite(CHILD, x, y, CINK, flip=True)
         T.sprite(C_HEAD, x, y - 11, CINK, flip=True)
-        reach(T, (x + 4, y - 9), (x + 6, y - 7 - (p == 22)), blue, hand)
         if p == 23:
             cracker(T, x + 6, y - 10)
+        reach(T, (x + 3, y - 9), (x + 6.5 - (p == 23), y - 7.5 - (p == 22)), 1, C_BONE, blue, hand)
     else:
         T.sprite(CHILD, x, y, CINK)
         T.sprite(C_HEAD, x, y - 11, CINK, flip=16 <= p <= 20)
         if 8 <= p <= 10:                         # holds it out
-            reach(T, (x + 2, y - 9), (x - 3, y - 9), blue, hand)
+            reach(T, (x + 3, y - 9), (x - 2.5, y - 8.5), -1, C_BONE, blue, hand)
             cracker(T, x - 8, y - 12)
         elif 11 <= p <= 14:                      # shows an empty hand
-            reach(T, (x + 2, y - 9), (x - 3, y - 8), blue, hand)
+            reach(T, (x + 3, y - 9), (x - 1.5, y - 7.5), -1, C_BONE, blue, hand)
         elif p >= 24 or p <= 7:                  # keeps it at the chest
-            reach(T, (x + 3, y - 9), (x, y - 7), blue, hand)
             cracker(T, x - 4, y - 9)
+            reach(T, (x + 3, y - 9), (x + 0.5, y - 6.5), -1, C_BONE, blue, hand)
         else:
-            reach(T, (x + 4, y - 9), (x + 4, y - 5), blue, hand)
+            reach(T, (x + 3, y - 9), (x + 1.5, y - 7.5), -1, C_BONE, blue, hand)
 
 
 def adult(T, p):
@@ -756,16 +779,17 @@ def adult(T, p):
         T.dot(x + 6, q, 'jp_cloth_yellow', 4.0)
     T.sprite(['bbbb', 'kBBk', 'bBBB', 'BBBB'], x + 5, y - 4, dict(b=('jp_cloth_yellow', 6.0), B=('jp_cloth_yellow', 5.0), k=('jp_cloth_yellow', 3.4)))
     if p in (21, 22):
-        reach(T, (x + 2, y - 12), (x - 1, y - 6), coat, hand)
+        stack(T, x - 2, y - 12)
+        T.dot(x - 2, y - 10, 'jp_skin', 4.6)                                   # the far hand's fingers round the packet
+        T.dot(x - 2, y - 9, 'jp_skin', 4.6)
+        reach(T, (x + 3, y - 13), (x - 0.5, y - 7.5), -1, A_BONE, coat, hand)
         cracker(T, x - 5, y - 7)
-        stack(T, x + 1, y - 9)
     elif turned and p >= 15:
         stack(T, x - 6, y - 21)
-        reach(T, (x + 1, y - 13), (x - 3, y - 16), coat, hand)
-        T.dot(x - 4, y - 16, *hand)
+        reach(T, (x + 3, y - 13), (x - 3.5, y - 15.5), -1, A_BONE, coat, hand)
     else:
         stack(T, x - 2, y - 12)
-        reach(T, (x + 4, y - 13), (x + 1, y - 8), ('jp_cloth_red', 6.8), hand)
+        reach(T, (x + 3, y - 13), (x + 0.5, y - 7.5), -1, A_BONE, ('jp_cloth_red', 6.8), hand)
 
 
 def young(p):
