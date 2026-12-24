@@ -395,17 +395,17 @@ BODY = {
     'stand': '''
 ...nkkkkk...
 ..nnjjjjJ...
-..njjjjjJJ..
 ..naajjjJJ..
 ..aaajjjJJ..
+.aaadjjjJJ..
+.aaadjjjJJ..
+.aaadjjjJJ..
 ..aaajjjJJ..
-..aaajjjJJ..
-..aadjjjJJ..
-..wwdjjjJ...
-.ggdjjjjJ...
-.ggpppPPP...
-...ppqPPP...
-...ppqqPP...
+..aaadjjJ...
+...wwdjjJ...
+..gggpPPP...
+..gggqPPP...
+...gpqPPP...
 ...ppqqPP...
 ...pp.qPP...
 ...bib.BiB..
@@ -416,10 +416,10 @@ BODY = {
 ..njjjjjJJ..
 ..jaajjjJJ..
 ..jaaajjJJ..
-..jdaaaaaAw.gg
-..jjdaaaaawggg
-..jjjdddddwggg
-..jjjjjjJJ.gg
+..jdaaaaAwgg.
+..jjdaaaawggg
+..jjjddddwggg
+..jjjjjjJJgg.
 ...jjjjjJ...
 ...pppPPP...
 ...ppqPPP...
@@ -431,12 +431,12 @@ BODY = {
     'step': '''
 ...nkkkkk...
 ..nnjjjjJ...
-..njjajjJJ..
+..njaajjJJ..
 ..njaaajJJ..
-..jjaaaajJ..
-..jjjdaaaw..
-..jjjjdaagg.
-...jjjjdggg.
+..jjaaajJJ..
+..jjdaaaajgg
+..jjjdaaawggg
+...jjjdddwggg
 ...jjjjjPPP.
 ...pppPPPPPP
 ...ppqqqqPPP
@@ -448,16 +448,16 @@ BODY = {
     'tip': '''
 ...nkkkkk...
 ..nnjjjjJ...
-.njjajjjJJ..
-.njaaajjJJ..
-.jaaajjjJJ..
+.njaaajJJ...
+.naaajjjJJ..
 .aaadjjjJJ..
-waadjjjjJJ..
-ggdjjjjjJ...
-gg.jjjjjJ...
-...pppPPP...
-...ppqPPP...
-...ppqqPP...
+.aaadjjjJJ..
+aaadjjjjJJ..
+aaadjjjjJ...
+.wwjjjjjJ...
+ggg.ppPPP...
+ggg.pqPPP...
+.gg.pqqPP...
 ...ppqqPP...
 ...ppqqPP...
 ...bb.BBB...
@@ -466,20 +466,18 @@ gg.jjjjjJ...
 }
 # the arm that reaches up in front of the face, laid over a standing body; its shoulder lies on the body's third row
 ARM = '''
-...........gg.
-..........gggg
-..........gggg
-..........gggg
-..........www.
-..........aaA.
-..........aaA.
-..........aaA.
-..........aaA.
-..........aaA.
-.........aaaA.
-........aaaA..
-.......aaaA...
-......aaaa....'''
+..........gg.
+.........gggg
+.........gggg
+.........gggg
+.........www.
+.........aaA.
+.........aaA.
+.........aaA.
+........aaaA.
+.......aaaA..
+......aaaA...
+......aaa....'''
 
 
 # ---- the plan of each version
@@ -497,7 +495,7 @@ SUN = 57
 #        waits, cold               the bobble   the mitten     up on the rock        basks while the light runs down             looks at it      the bank comes up, the light leaves from the ground up      steps down
 WHAT = ['hug', 'stamp', 'hug', 'hug', 'look', 'reach', 'reach', 'step', 'on', 'tip', 'tip', 'tip', 'tip', 'tip', 'tip', 'tip', 'tip', 'on', 'see', 'see', 'see', 'see', 'see', 'on', 'tall', 'tall', 'tall', 'tall', 'after', 'back', 'hug', 'hug']
 # the lowest row that has sun, counted from the boots on the snow (below 0: higher); 99: none has any
-LINE = [-99, -99, -99, -25, -22, -22, -22, -21, -20, -20, -17, -13, -9, -5, -1, 3, 7, 12, 12, 12, 12, 7, 2, -3, -8, -14, -20, -26, -99, -99, -99, -99]
+LINE = [-99, -99, -99, -25, -22, -21, -21, -21, -20, -20, -17, -13, -9, -5, -1, 3, 7, 12, 12, 12, 12, 7, 2, -3, -8, -14, -20, -24, -99, -99, -99, -99]
 # rows the cloud bank stands above the horizon at its high end
 BANK = [8, 8, 7, 6, 5, 4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 8, 8]
 FIRST = 15                                            # the pose the loop opens with
@@ -513,7 +511,9 @@ def lay(im, name, step, on, per=4):
 def sky(im, art, s):
     P = PLAN[art]
     h = P['hor']
-    lay(im, 'nh_firstsun', sky_steps(P['sky'], YY), YY >= 0)
+    # behind the raised mitten the bright line of the horizon is hazier, in every frame, so that the mitten keeps its shape
+    haze = 3.6 * np.clip(np.minimum(XX - 18, 52 - XX) / 7.0, 0, 1) * (YY >= h - 1) * art
+    lay(im, 'nh_firstsun', sky_steps(P['sky'], YY) - haze, YY >= 0)
     r = np.hypot(XX - SUN, YY - (h - 5))
     lay(im, 'nh_firstsun', 10.0, (r < 2.6) & (YY < h))
     im[(r < 2.3) & (YY < h)] = rgb('#FFFBE6')
