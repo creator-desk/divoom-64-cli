@@ -330,17 +330,18 @@ def stone(T, ramp, light, x, top, rows):
     T.sprite(rows, x, foot, inks(ramp, light))
 
 
-# ---- the people: 11.2 px to the metre: the parent 19 px (1.7 m), the child 13 px (1.15 m), the stones 4 to 11 px
+# ---- the people: 11.2 px to the metre: the parent 19 px (1.7 m), the child 13 px (1.15 m), the stones 4 to 11 px.
+# Arms are as long in every pose, from the shoulder to the middle of the hand: 3.8 to 4.5 px on the child, 5.1 to 5.6 on the two grown-ups.
 
 CHILD = {
-    'stand': ['...kkkk...', '..kkkkkS..', '..kkkSeS..', '..kkSSSS..', '....SS....', '..cCCCC...', '.ScCCCCS..', '.s.cCCC.S.', '...tTTT...', '...tTTT...', '...s.S....', '...s.S....', '...oo.OO..'],
-    'bend': ['....kkkk...', '...kkkkkS..', '...kkkSeS..', '...kkSSSS..', '..cCCCS....', '.scCCCC....', 's.cCCCC....', 's..tTTTTT..', '....tt.SS..', '....ss.S...', '....oo.OO..'],
-    'leap': ['.....kkkk......', '....kkkkkS..SS.', '....kkkSeS.SS..', '.S..kkSSSS.S...', '.SS...sS..CS...', '..sscCCCCCC....', '....cCCCCC.....', '....cCCCC......', '....tTTTTTT....', '...ttT..TTSS...', '..ss......SSS..', '.ss.........SO.', 'oo..........OO.'],
-    'land': ['...kkkk.....', '..kkkkkS..S.', '..kkkSeS.SS.', '..kkSSSS.S..', '...cCCCCC...', 'SsccCCCC....', '...cCCCC....', '...tTTTTT...', '....tt.SS...', '....ss.S....', '....oo.OO...'],
+    'stand': ['...kkkk...', '..kkkkkS..', '..kkkSeS..', '..kkSSSS..', '....SS....', '..cCCCC...', '.ScCCCCS..', '.s.cCCCS..', '.s.tTTTS..', '.sstTTTSS.', '...s.S....', '...s.S....', '...oo.OO..'],
+    'bend': ['....kkkk...', '...kkkkkS..', '...kkkSeS..', '...kkSSSS..', '..cCCCS....', '.scCCCC..S.', 's.cCCCCSSS.', 's..tTTTTT..', '....tt.SS..', '....ss.S...', '....oo.OO..'],
+    'leap': ['.....kkkk......', '....kkkkkS..S..', '....kkkSeS.SS..', '.S..kkSSSS.S...', '.SS...sS..CS...', '..sscCCCCCC....', '....cCCCCC.....', '....cCCCC......', '....tTTTTTT....', '...ttT..TTSS...', '..ss......SSS..', '.ss.........SO.', 'oo..........OO.'],
+    'land': ['....kkkk......', '...kkkkkS..S..', '...kkkSeS.SS..', '...kkSSSS.S...', 'S...cCCCCC....', 'SssccCCCC.....', '....cCCCC.....', '....tTTTTT....', '.....tt.SS....', '.....ss.S.....', '.....oo.OO....'],
     'wobble': ['..kkkk......', '.kkkkkS.....', '.kkkSeS...S.', '.kkSSSS.SS..', '...sS.CCS...', '..cCCCCC....', 'S.cCCCC.....', '.ssCCCC.....', '....tTTT....', '....tTTTSS..', '....ss...SO.', '....ss......', '....oo......'],
-    'sway': ['....kkkk...', '...kkkkkS..', '...kkkSeS..', '.S.kkSSSS..', '.SS..sS....', '..scCCCC...', '...cCCCCS..', '...cCCC..S.', '...tTTT..S.', '...tTTT....', '...s.S.....', '...s.S.....', '...oo.OO...'],
-    'back': ['...kkkk...', '..Skkkkk..', '..SeSkkk..', '..SSSSkk..', '....SS....', '..CCCCc...', '.SCCCCcs..', '.S.CCCc.s.', '...TTTt...', '...TTTt...', '...S.s....', '...S.s....', '..OO.oo...'],
-    'wave': ['...kkkk...', 'S.Skkkkk..', 'S.SeSkkk..', 'SSSSSSkk..', '.SC.SS....', '..CCCCc...', '...CCCcs..', '...CCCc.s.', '...TTTt...', '...TTTt...', '...S.s....', '...S.s....', '..OO.oo...'],
+    'sway': ['....kkkk...', '...kkkkkS..', 'SS.kkkSeS..', '.S.kkSSSS..', '.SS..sS....', '..scCCCC...', '...cCCCCS..', '...cCCC..S.', '...tTTT.SS.', '...tTTT....', '...s.S.....', '...s.S.....', '...oo.OO...'],
+    'back': ['...kkkk...', '..Skkkkk..', '..SeSkkk..', '..SSSSkk..', '....SS....', '..CCCCc...', '.SCCCCcs..', '.S.CCCcs..', '.S.TTTts..', 'SS.TTTss..', '...S.s....', '...S.s....', '..OO.oo...'],
+    'wave': ['....kkkk....', '...Skkkkk...', 'SS.SeSkkk...', '.S.SSSSkk...', '.S...SS.....', '..CCCCCc....', '....CCCcs...', '....CCCcs...', '....TTTts...', '....TTTss...', '....S.s.....', '....S.s.....', '...OO.oo....'],
 }
 CHILD_INK = dict(k=('mn_hair', 1.4), S=('mn_skin', 6.2), s=('mn_skin', 4.8), e=('mn_skin', 1.6), C=('mn_yellow_cloth', 7.0), c=('mn_yellow_cloth', 5.0), T=('mn_red_cloth', 5.0), t=('mn_red_cloth', 3.6), o=('mn_iron', 1.6), O=('mn_iron', 2.6))
 
@@ -348,22 +349,22 @@ CHILD_INK = dict(k=('mn_hair', 1.4), S=('mn_skin', 6.2), s=('mn_skin', 4.8), e=(
 HOP = ((0, 'leap', 6, 4, 0), (1, 'leap', 10, 3, 0), (2, 'land', 14, 0, 0), (4, 'wobble', 14, 0, 0), (6, 'sway', 14, 0, 0), (8, 'stand', 14, 0, 0), (10, 'wave', 15, 0, 0), (14, 'back', 15, 0, 0), (16, 'bend', 16, 0, 1),
        (18, 'leap', 8, 4, 1), (19, 'leap', 4, 3, 1), (20, 'land', 1, 0, 1), (22, 'back', 1, 0, 0), (25, 'stand', 0, 0, 0), (29, 'bend', 0, 0, 0), (31, 'leap', 3, 2, 0))
 
-_LOW = ['...tTTTT.....', '...tTTTT.....', '...tT.TT.....', '...ss.SS.....', '...ss.SS.....', '...s..S......', '...oo.OOO....']
+_LOW = ['.sstTTTT.....', '...tTTTT.....', '...tT.TT.....', '...ss.SS.....', '...ss.SS.....', '...s..S......', '...oo.OOO....']
 _HEAD = ['...kkkk......', '..kkkkkk.....', '..kkkSSS.....', '.kkkSSeS.....', 'kkk.SSSS.....', 'kk..sSS......', '.k..sS.......']
 PARENT = {
     'reach': _HEAD + ['..cCCCCC.....', '.ccCCCCCCC...', '.scCCCC.CCSS.', '.s.CCCC....SS', '.s.cCCC......'] + _LOW,
-    'rest': _HEAD + ['..cCCCCC.....', '.ccCCCCCC....', '.scCCCC.C....', '.s.CCCC.SS...', '.s.cCCCSS....'] + _LOW,
-    'wave': ['...kkkk..S...', '..kkkkkk.SS..', '..kkkSSS..S..', '.kkkSSeS..S..', 'kkk.SSSS.SS..', 'kk..sSS..S...', '.k..sS..CC...', '..cCCCCCCC...', '.ccCCCCCC....', '.scCCCC......', '.s.CCCC......', '.s.cCCC......'] + _LOW,
+    'rest': _HEAD + ['..cCCCCC.....', '.ccCCCCCC....', '.scCCCC.CC...', '.s.CCCC..SS..', '.s.cCCCSSS...'] + _LOW,
+    'wave': ['...kkkk......', '..kkkkkk.....', '..kkkSSS.....', '.kkkSSeS.SS..', 'kkk.SSSS.SS..', 'kk..sSS..S...', '.k..sS..CC...', '..cCCCCCCC...', '.ccCCCCCC....', '.scCCCC......', '.s.CCCC......', '.s.cCCC......'] + _LOW,
 }
 PARENT_INK = dict(k=('mn_hair', 0.8), S=('mn_skin', 5.2), s=('mn_skin', 3.8), e=('mn_skin', 1.0), C=('mn_white', 7.4), c=('mn_white', 4.0), T=('mn_canoe', 4.4), t=('mn_canoe', 3.0), o=('mn_iron', 1.4), O=('mn_iron', 2.2))
 WAITS = ((0, 'reach'), (6, 'rest'), (11, 'wave'), (15, 'rest'), (17, 'reach'))
 
 # the one who wades, the water at the shins: 15 of 19 rows show
 WADER = {
-    'look': ['....YYY......', '...YYYYy.....', '.YYYYYYYyy...', '...SSSSg.....', '...eSSSg.....', '...SSSs......', '..CCCCCc.....', '.CCCCCCcc....', 'SS.CCCCcs....', 'S..CCCCcs....', '...CCCCcs....', '...TTTTt.....', '...TT.tt.....', '...SS.ss.....', '...SS.ss.....'],
-    'down': ['.............', '...YYY.......', '..YYYYy......', 'YYYYYYYyy....', '..SSSSg......', '..eSSSg......', '..CCCCCc.....', '.CCCCCCcc....', '.S.CCCCcs....', '.SSCCCCcs....', '...CCCCcs....', '...TTTTt.....', '...TT.tt.....', '...SS.ss.....', '...SS.ss.....'],
+    'look': ['......YYY....', '.....YYYYy...', '...YYYYYYYyy.', '.....SSSSg...', '.....eSSSg...', '.....SSSs....', '....CCCCCc...', '...CCCCCCcc..', '.S.S.CCCCcs..', '.SSS.CCCCcs..', '.....CCCCcs..', '.....TTTTss..', '.....TT.tt...', '.....SS.ss...', '.....SS.ss...'],
+    'down': ['.............', '.....YYY.....', '....YYYYy....', '..YYYYYYYyy..', '....SSSSg....', '....eSSSg....', '....CCCCCc...', '...CCCCCCcc..', '...S.CCCCcs..', '...S.CCCCcs..', '...S.CCCCcs..', '..SS.TTTTss..', '.....TT.tt...', '.....SS.ss...', '.....SS.ss...'],
+    'cheer': ['......YYY....', '.....YYYYy...', 'SS.YYYYYYYyy.', '.S...SSSSg...', '..S..eSSSg...', '..CC.SSSs....', '...CCCCCCc...', '....CCCCCcc..', '.....CCCCcs..', '.....CCCCcs..', '.....CCCCcs..', '.....TTTTss..', '.....TT.tt...', '.....SS.ss...', '.....SS.ss...'],
 }
-WADER['cheer'] = ['.S..YYY......', '.S.YYYYy.....', '.YYYYYYYyy...', '.SSSSSSg.....', '.SSeSSSg.....', '.CCSSSs......', '..CCCCCc.....', '..CCCCCcc....', '...CCCCcs....', '...CCCCcs....', '...CCCCcs....', '...TTTTt.....', '...TT.tt.....', '...SS.ss.....', '...SS.ss.....']
 WADER_INK = dict(y=('mn_canvas', 5.4), Y=('mn_canvas', 8.0), g=('mn_grey_hair', 4.6), S=('mn_skin', 7.6), s=('mn_skin', 6.0), e=('mn_skin', 3.4), C=('mn_violet_cloth', 6.4), c=('mn_violet_cloth', 4.4), T=('mn_blue_cloth', 2.6), t=('mn_blue_cloth', 1.4))
 WADES = ((0, 'look'), (3, 'cheer'), (9, 'look'), (14, 'down'), (24, 'look'))
 
@@ -451,7 +452,7 @@ def scene(art, p=0, q=0):
         if wet[y, at + 1 + c]:
             T.step[y, at + 1 + c] = max(0.4, T.step[y, at + 1 + c] - 2.8)
     T.sprite(PARENT[now(WAITS, p)[0]], 4, 42 + dy, PARENT_INK)
-    T.sprite(WADER[now(WADES, p)[0]], 48, 46 + dy, WADER_INK)
+    T.sprite(WADER[now(WADES, p)[0]], 46, 46 + dy, WADER_INK)
     for c, step in ((50, 7.4), (51, 7.4), (52, 8.2), (54, 7.4), (55, 7.4)):
         T.dot(c, 47 + dy, 'mn_lake', step)
     rows = CHILD[kind]
