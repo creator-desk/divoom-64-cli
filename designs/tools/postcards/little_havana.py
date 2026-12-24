@@ -19,8 +19,8 @@ The loop. 48 frames at 200 ms on the shared beat of three frames, two that may c
 (serve), three tiles are laid (dominoes), the jug is set down and the steam rises (STEAM_AT) while the customer sips;
 then the tiles are swept up, the jug is lifted to the first cup again, and all is as in frame 0.
 
-How it is drawn. The people, the jug and the parrot are hand-drawn sprites placed by whole pixels; arms are short lines
-from the shoulder to the hand, so that a hand always holds its cup or jug. Place holds where everything stands in each
+How it is drawn. The people, the jug and the parrot are hand-drawn sprites placed by whole pixels; arms are two
+parts of a fixed length each with the elbow between them, so that a hand holds its cup or jug at one arm's length. Place holds where everything stands in each
 version. The tree is a dark crown with overlapping billows lit on their sunny side.
 
 The face. The building and the tree stay below row 26, the clock and the date have the still sky to themselves, and
@@ -126,6 +126,25 @@ def stamp(im, x0, y0, rows, legend):
                 put(im, x0 + i, y0 + j, legend[ch])
 
 
+def elbow(a, b, upper, fore):
+    """The elbow of an arm between shoulder and hand, both parts at their own length, below the line of a reach to the right."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = max(math.hypot(dx, dy), .1)
+    along = (upper ** 2 - fore ** 2 + far ** 2) / (2 * far)
+    out = math.sqrt(max(upper ** 2 - along ** 2, 0))
+    side = 1 if dx > 0 else -1
+    return a[0] + (dx * along - side * dy * out) / far, a[1] + (dy * along + side * dx * out) / far
+
+
+def limb(im, a, b, lit, shade):
+    """Half an arm, two pixels thick: lit on its upper or left side, shaded on the other."""
+    (xa, ya), (xb, yb) = [tuple(int(math.floor(c + 0.5)) for c in q) for q in (a, b)]
+    flat = abs(xb - xa) >= abs(yb - ya)
+    for c, d in ((shade, 1), (lit, 0)):
+        for x, y in pk.line(xa, ya, xb, yb):
+            put(im, x + d * (not flat), y + d * flat, c)
+
+
 def dim(im, x, y, c, a):
     """Shade: multiply toward the colour c by a."""
     if 0 <= x < N and 0 <= y < N:
@@ -229,9 +248,9 @@ def tree(im, g, sway):
 # Domino players: each a small seated figure; no face detail.
 SKIN = {'a': ('#E0A274', '#B87450'), 'b': ('#B87850', '#8A5238'), 'c': ('#8E5A3E', '#663C2C'),
         'd': ('#EDB88C', '#C48660')}
-LEFT = ['.hhh..', 'hhhss.', 'hhsss.', '.Sss..', '.cc...', 'cccc..', 'ccccs.', 'CccSss', 'Cccc..', 'tttt..', 'ttttt.', '...tt.',
+LEFT = ['.hhh..', 'hhhss.', 'hhsss.', '.Sss..', '.cc...', 'cccc..', 'cccC..s', 'CccCSss', 'Cccc..', 'tttt..', 'ttttt.', '...tt.',
         '...tt.', '...ff.']
-LEFT_REACH = ['.hhh..', 'hhhss.', 'hhsss.', '.Sss..', '.ccc..', 'ccccc.', 'cccccSSsss', 'Cccc..', 'Cccc..', 'tttt..', 'ttttt.',
+LEFT_REACH = ['.hhh..', 'hhhss.', 'hhsss.', '.Sss..', '.ccc..', 'ccccc.', 'cccccSSsss', 'Cccc....s', 'Cccc..', 'tttt..', 'ttttt.',
               '...tt.', '...tt.', '...ff.']
 BACK = ['.hhh.', 'hhhhh', 'sssss', 'seses', '.ssS.', 'ccccc', 'cccCc', 'cccCc']
 
@@ -375,20 +394,21 @@ SERVER = ['...kkkk...',
           '...sssS...',
           '....SS....',
           '.cccwwccC.',
-          'cccaccacCC',
-          'cccaaaacCC',
-          'cccaaaacCC',
-          'cccaaaacCC',
-          'cccaaaacCC',
-          'cccaaaacCC',
-          'cccaaaacCC',
-          'cccaaaacCC']
+          'ccCaccacCC',
+          'ccCaaaacCC',
+          'ccCaaaacCC',
+          'ccCaaaacCC',
+          'ccCaaaacCC',
+          'ccCaaaacCC',
+          'ccCaaaacCC',
+          'ccCaaaacCC']
 WHO = {'k': '#6A3A34', 'h': '#8A5240', 's': '#D8966C', 'S': '#A86448', 'e': '#1E1018', 'm': '#9A4A40', 'n': '#C07C58', 'c': '#F6E8D2',
        'C': '#C8A8A4', 'w': '#D8966C', 'a': '#1E8C94'}
 POT_UP = ['..o...', '.lgG..', 'olgGGl', 'olgG..', '.lgG..']
 POT_TIP = ['.oo....', 'o.lg...', 'olllgG.', '.glggGG', '..ggG.G']
 METAL = {'l': '#F4F4F0', 'g': '#B4BCC8', 'G': '#7C8498', 'o': '#A0683C'}
 CUPS = (18, 22, 26)
+UPPER, FORE = 5, 7        # the server's arm, shoulder to elbow and elbow to hand: the same in every pose
 SPOUT = 6                 # the spout's column in POT_TIP
 
 
@@ -423,14 +443,20 @@ def server(im, g, p):
         cup(im, x, g.ledge)
     top = g.ledge - (11 if g.art else 10)
     px = int(cx) - SPOUT
+    stands = 18 <= p <= 26                                    # the jug stands on the counter, her arm hangs behind it
     if not pours:
-        px, top = px + 1, g.ledge - (5 if 18 <= p <= 26 else 8)
+        px, top = px + 1, g.ledge - (5 if stands else 8)
+    if p in (17, 27, 28, 29):                                 # lifted close to her
+        px, top = CUPS[0] - SPOUT + 1, g.ledge - (11 if g.art else 10)
     hand = (px, top + 2)
-    for q in pk.line(hx + 9, hy + 12, hand[0], hand[1] + 1):
-        put(im, *q, WHO['s'])
-        put(im, q[0], q[1] + 1, WHO['S'])
+    a = hx + 7, g.ledge - (7 if g.art else 6)               # her shoulder
+    e = (a[0] + 1, a[1] + UPPER) if stands else elbow(a, hand, UPPER, FORE)
+    limb(im, a, e, WHO['c'], WHO['C'])
+    if not stands:
+        limb(im, e, hand, WHO['s'], WHO['S'])
     stamp(im, px, top, POT_TIP if pours else POT_UP, METAL)
-    stamp(im, hand[0] - 1, hand[1], ['ss', 'sS'], WHO)
+    if not stands:
+        stamp(im, hand[0] - 1, hand[1] - 1, ['ss.', 'sss', 'sS.'], WHO)
     if pours and p != 30:
         for y in range(top + 5, g.ledge - 3):
             put(im, px + SPOUT, y, '#C87838' if y > top + 5 else '#E89C50')
@@ -490,15 +516,15 @@ def guest(im, g, p):
     stamp(im, x, y, GUEST, GUEST_C)
     up = 20 <= p <= 25
     mid = p in (19, 26)
-    ex, ey = x + 1, y + 11                                    # her elbow, then her hand with the cup
     if up or mid:
         hx, hy = x - 2, y + (5 if up else 7)
     else:
         hx, hy = x - 2, g.ledge - 2
-    for q in pk.line(x + 2, y + 8, ex, ey):
-        put(im, *q, GUEST_C['C'])
-    for q in pk.line(ex - 1, ey, hx + 1, hy + 1):
-        put(im, *q, GUEST_C['s'])
+    box(im, x - 2, g.ledge - 1, x - 1, g.ledge - 1, GUEST_C['S'])      # her far hand rests on the counter
+    a = x + 4, y + 8                                          # her shoulder, her elbow, her hand on the cup
+    e = elbow(a, (hx + 1, hy), 4, 4)
+    limb(im, e, (hx + 1, hy), GUEST_C['s'], GUEST_C['S'])
+    limb(im, a, e, GUEST_C['c'], GUEST_C['C'])
     stamp(im, hx - 1, hy - 1, ['ww', 'wv'], {'w': '#FFFEF6', 'v': '#CFC4D4'})
 
 
@@ -570,12 +596,47 @@ def frame_at(p, art):
     return im
 
 
+# the picture's colours, six hex digits each: fixed, so that a change to one figure moves no colour elsewhere
+PALETTE = ('0B1C4B0F2C7D103C98113224123E9B12429F1337261410201444A2147080147583153C281548A8164CAC167886167C89174FB0'
+           '183A8C18422B18818C1952B21A482C1C57B51C6CC01D4E2E1E10181E88481E8C941F5DBA205430223C78245C32249FA22667C1'
+           '28633528A3A42A16202C6A372CA7A62D71C830ABA831713934406C34589C34609C351E2E35773B3B7D3D3C22303C3450428440'
+           '4426324789414828334A2A284B2A344C8CC84CC8484F2C35532E3556303657353D5933365A2C285A98485C3A405D3537603F45'
+           '613738643E4165444B663C2C682C346844466A3A346A484D6E4D526F4C4F734B5973545974515478463C78D6C57957597A5059'
+           '7C545E7C84987D5F627F5D5E81889B82545B846567854E32863A3786595E86B75A87DCCA895C5F896B6C8A52388B5F618D6768'
+           '8E5A3E8F6F6F914138955D38957675986D6A9A4A409A7C7B9B643B9F3244A0683CA08381A2736CA67148A73545A84E3BA86448'
+           'A88C89AA8079AB694DAE6E54B03848B09591B3755CB37940B4BCC8B4EC54B57A61B5887AB87838B87850B89394B98069BABFC9'
+           'BE9A96BF8973C07C58C0907CC1C3CBC26343C28243C48660C5977FC79980C87838C8A8A4C8B0B4C8C0C8C9C8CCCA7E40CA9D82'
+           'CC8146CD3082CEA284CFA491CFC4D4D4774CD4B2A3D83689D8966CD8D0D0DA9B73DC8050DDA37FDE554CDEA784E04190E0A274'
+           'E0C2ACE1A44EE1AF90E25A4EE3A850E4B69BE4C6B0E64B96E65D50E66254E6D8D2E7CBB3E89C50E89F56E99966EB6957EBD1B7'
+           'EDB88CEE589EEF705CEFD6BBF05A50F0B848F361A4F3EEE9F4ECD8F4F1ECF4F4F0F57A61F66EABF6B27CF6E8D2F9E6CAFA82B7'
+           'FEF2DCFFB03CFFFDF2FFFEF6')
+# colours halfway between two of them, each with the one it takes
+TIES = ('19452B>1A482C 2F6D38>317139 33743A>35773B 387A3C>3B7D3D 402431>442632 462732>482833 4C2C37>4B2A34 '
+        '4D2B35>4B2A34 502F39>532E35 5A3539>593336 5B3437>593336 5B3438>593336 5C363C>5D3537 5E3C43>603F45 '
+        '603C41>5C3A40 613B3D>5C3A40 613B3E>5C3A40 613B3F>5C3A40 613D42>603F45 623E43>603F45 663B39>6A3A34 '
+        '664144>643E41 674143>643E41 735356>735459 7C5A5C>795759 7F8699>7C8498 866260>895C5F E34693>E64B96 ')
+INKS = np.array([rgb('#' + PALETTE[i:i + 6]) for i in range(0, len(PALETTE), 6)], float)
+
+
+KEEP = {pk.stops_colour(sky_stops(art), y) for art in (False, True) for y in range(0, 34, 2)}      # sky steps kept exact
+
+
+def inked(im):
+    """The picture in its fixed colours: a kept colour stays, any other pixel takes the nearest of the palette."""
+    exact = {tuple(rgb(c)): rgb(c) for c in KEEP}
+    exact.update({tuple(rgb('#' + t[:6])): rgb('#' + t[7:]) for t in TIES.split()})
+    cols, back = np.unique(im.reshape(-1, 3), axis=0, return_inverse=True)
+    near = np.argmin(((cols[:, None, :] - INKS[None]) ** 2).sum(-1), axis=1)
+    out = np.array([exact.get(tuple(int(v) for v in c), INKS[n]) for c, n in zip(cols, near)], float)
+    return out[back.reshape(-1)].reshape(im.shape)
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = [np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)]
+        poses = [inked(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)]
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
@@ -586,7 +647,6 @@ def paint_version(v):
 
 
 if __name__ == '__main__':
-    keep = {pk.stops_colour(sky_stops(art), y) for art in (False, True) for y in range(0, 34, 2)}
     _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT,
-                                 skies={'afternoon': sky_stops(False)[:3]}, keep=keep)
+                                 skies={'afternoon': sky_stops(False)[:3]}, keep=KEEP)
     pk.finish(problems, code)
