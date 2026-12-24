@@ -485,15 +485,16 @@ def garland(T, art):
             T.dot(x + 1, y + 1, n, s - 1.0)
 
 
-RIDER = {    # facing right; seen to the knee behind the garland
-    'rest': ['..pp....', '.GGGGg..', '.wwwww..', '.hhSSS..', '.hSSkS..', '.hSSSS..', '..CWWw..', '.CCCCCc.', 'aCCCCcA.', 'aCCCCcA.', '.CCCCcS.', '.qqqqq..'],
-    'wind': ['..pp....', '.GGGGg..', '.wwwww..', '.hhSSS..', '.hSSkS..', '.hSSSS..', 'S.CWWw..', 'aaCCCCc.', '.aCCCcAA', '..CCCc.S', '..CCCc..', '.qqqqq..'],
-    'throw': ['..pp...S', '.GGGGg.A', '.wwwww.A', '.hhSSS.A', '.hSSkSA.', '.hSSSSA.', '..CWWwA.', '.CCCCC..', 'aCCCCc..', 'aCCCCc..', 'SCCCCc..', '.qqqqq..'],
+# the arms are one length: hanging, their hands are behind the garland; the throwing arm is drawn back bent and flung up
+RIDER = {    # facing right, two columns of room on either side for the arms; seen to the knee behind the garland
+    'rest': ['....pp......', '...GGGGg....', '...wwwww....', '...hhSSS....', '...hSSkS....', '...hSSSS....', '....CWWw....', '..aCCCCcA...', '..aCCCCc.A..', '..aCCCCc.A..', '..aCCCCcA...', '...qqqqq....'],
+    'wind': ['....pp......', '...GGGGg....', '...wwwww....', '...hhSSS....', '...hSSkS....', '...hSSSS..SS', '....CWWw..A.', '..aCCCCcA.A.', '..aCCCCc.AA.', '..aCCCCc....', '..aCCCCc....', '...qqqqq....'],
+    'throw': ['....pp......', '...GGGGg....', '...wwwww....', '...hhSSS..SS', '...hSSkS..A.', '...hSSSS..A.', '....CWWw.A..', '..aCCCCcA...', '..aCCCCc....', '..aCCCCc....', '..aCCCCc....', '...qqqqq....'],
 }
 RIDER_SMALL = {
-    'rest': ['..pp..', '.GGGg.', '.hSSS.', '.hSkS.', '.hSSS.', '.WWw..', 'aCCcA.', 'aCCcA.', '.CCcS.', '.qqq..'],
-    'wind': ['..pp..', '.GGGg.', '.hSSS.', '.hSkS.', '.hSSS.', 'SWWw..', 'aCCcA.', '.CCcAS', '.CCc..', '.qqq..'],
-    'throw': ['..pp.S', '.GGGgA', '.hSSSA', '.hSkSA', '.hSSSA', '.WWwA.', 'aCCc..', 'aCCc..', '.CCc..', '.qqq..'],
+    'rest': ['....pp....', '...GGGg...', '...hSSS...', '...hSkS...', '...hSSS...', '...WWw....', '..aCCcA...', '..aCCc.A..', '..aCCcA...', '...qqq....'],
+    'wind': ['....pp....', '...GGGg...', '...hSSS...', '...hSkS...', '...hSSS...', '...WWw..SS', '..aCCcA.A.', '..aCCc.A..', '..aCCc....', '...qqq....'],
+    'throw': ['....pp....', '...GGGg...', '...hSSS...', '...hSkS.SS', '...hSSS.A.', '...WWw.A..', '..aCCcA...', '..aCCc....', '..aCCc....', '...qqq....'],
 }
 
 
@@ -630,24 +631,36 @@ FROG = ['.GG...GG..',
 FROG_SMALL = ['GG..GG..', 'wkG.wkG.', 'GGGGGGGg', 'GNNNNGGg', 'NeNeNSGg', 'NNNNNSGg', '.NMMSGg.', 'GGGGGGGg', 'GLLLGGGg', 'GLLLGGGg', 'GLLLGGGg', 'GLLLGGGg', 'GLLLGGGg']
 FROG_INK = dict(G=('de_paint_green', 5.2), g=('de_paint_green', 3.8), w=('de_plaster', 8.0), k=('de_hair', 0.6), N=('de_skin', 8.6), S=('de_skin', 7.6), n=('de_skin', 9.6), e=('de_hair', 0.4), M=('de_skin', 4.4), L=('de_paint_green', 7.6))
 
-def limb(T, x0, y0, x1, y1, name, step, skin, wide=2):
-    """An arm from the shoulder to the hand, its sleeve in the costume's colour."""
-    n = int(max(abs(x1 - x0), abs(y1 - y0)))
-    for i in range(n + 1):
-        x, y = x0 + (x1 - x0) * i / max(n, 1), y0 + (y1 - y0) * i / max(n, 1)
-        for j in range(wide):
-            T.dot(x, y + j, name, step - 1.2 * j)
+BONE = {True: 5.45, False: 5.05}    # half an arm in the crowd, shoulder to elbow and elbow to hand, the same in every pose
+
+
+def limb(T, a, b, side, bone, name, step, skin, edge=1.2):
+    """An arm two pixels thick from the shoulder a over its elbow to the hand b, its sleeve in the costume's colour; the elbow is on the clockwise side of the way from a to b for side 1; `edge` is how
+    much darker its lower side is. The build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    pts = [a, ((a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out), b]
+    path = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(np.floor(x0 + (x1 - x0) * i / n + 0.5), np.floor(y0 + (y1 - y0) * i / n + 0.5), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    for x, y, steep in path:                                    # the second pixel lies beside a steep part and under a level one
+        T.dot(x + steep, y + (not steep), name, step - edge)
+    for x, y, _ in path:
+        T.dot(x, y, name, step)
     for i in range(2):
         for j in range(2):
-            T.dot(x1 - 1 + i + (x1 > x0), y1 - 1 + j, 'de_skin', skin - 0.8 * j)
+            T.dot(b[0] - 1 + i + (dx > 0), b[1] - 1 + j, 'de_skin', skin - 0.8 * j)
 
 
 # ---- the story
 
 OFFSET = 18                         # the pose of the story that frame 0 shows
 CROWD = {
-    True: dict(berry=(-1, 63, (9, 54), (17, 47)), berry_umb=(18, 55, 7.6, 3.9, 6.6, 50), bee=(44, 64, (44, 57), (34, 49)), bee_umb=(34, 56, 8.6, 4.2, 6.6, 50), frog=(56, 62)),
-    False: dict(berry=(-1, 63, (6, 58), (13, 53)), berry_umb=(14, 57, 5.6, 2.9, 5.0, 53), bee=(42, 64, (42, 60), (34, 53)), bee_umb=(33, 58, 6.6, 3.1, 5.0, 54), frog=(56, 63)),
+    True: dict(berry=(-1, 63, (9, 54)), berry_umb=(18, 55, 7.6, 3.9, 6.6, 50), bee=(44, 64, (44, 57)), bee_umb=(34, 56, 8.6, 4.2, 6.6, 50), frog=(56, 62)),
+    False: dict(berry=(-1, 63, (6, 58)), berry_umb=(14, 57, 5.6, 2.9, 5.0, 53), bee=(42, 64, (42, 60)), bee_umb=(33, 58, 6.6, 3.1, 5.0, 54), frog=(56, 63)),
 }
 
 
@@ -712,24 +725,26 @@ def shower(T, art, s, behind):
 def crowd(T, art, s):
     P = CROWD[art]
     cheer = 18 <= s < 25
-    x, foot, a, b = P['berry']
+    x, foot, a = P['berry']
     ux, rim, rx, ry, deep, top = P['berry_umb']
     umbrella(T, ux, rim, rx, ry, deep, ('de_paint_blue', 5.0), top, 1, 0.4, 3)
     T.sprite(BERRY if art else BERRY_SMALL, x, foot, BERRY_INK)
-    limb(T, *a, ux, top + 1, 'de_paint_red', 6.0, 6.4)
-    x, foot, a, b = P['bee']
+    limb(T, a, (ux, top + 1), 1, BONE[art], 'de_paint_red', 6.0, 6.4)
+    x, foot, a = P['bee']
     ux, rim, rx, ry, deep, top = P['bee_umb']
     umbrella(T, ux, rim, rx, ry, deep, ('de_pink', 4.6), top, -1, filled(s), 5)
     T.sprite(FROG if art else FROG_SMALL, *P['frog'], FROG_INK)
     T.sprite((BEE if art else BEE_SMALL)['cheer' if cheer else 'look'], x, foot, BEE_INK)
-    limb(T, *a, ux + 1, top + 1, 'de_paint_yellow', 6.0, 3.6)
-    w = 8 if art else 6
-    if cheer:                                                   # the free arm goes up
-        up = (9 if art else 5) + int(20 <= s < 23)
-        limb(T, x + w - 1, a[1] + 1, x + w + 1, a[1] - up + 1, 'de_paint_yellow', 6.2, 3.6)
-        limb(T, x + w, a[1] + 1, x + w + 2, a[1] - up, 'de_paint_yellow', 5.2, 3.6)
-    elif 26 <= s < 31:                                          # and then down into the umbrella, for the bag
-        limb(T, x + 2, a[1] + 4, ux + 3 + (s % 2), rim + 1, 'de_paint_yellow', 6.6, 3.6)
+    free = (x + 7, 57) if art else (x + 5, 60)                  # the shoulder of the arm that does not hold the umbrella
+    if 17 <= s < 25:                                            # it goes up, clear of the face
+        to, side = (free[0] + (3 if 20 <= s < 23 else 2), 47 if art else 51), 1
+    elif 26 <= s < 31:                                          # and then across into the umbrella, for the bag
+        free = free[0] - 1, free[1] + 1
+        to, side = ((40 if art else 37) + (s % 2), rim + 2), -1
+    else:                                                       # it hangs, the hand below the picture
+        to, side = (free[0] + 1, free[1] + 9), -1
+    limb(T, a, (ux + 1, top + 1), -1, BONE[art], 'de_paint_yellow', 6.0, 3.6)
+    limb(T, free, to, side, BONE[art], 'de_paint_yellow', 6.6, 3.6, 3.2 if 26 <= s < 31 else 1.2)
 
 
 def scene(art, p=0):
@@ -742,7 +757,7 @@ def scene(art, p=0):
     dx, dy, laugh, swing = nod(s)
     head = paper_head(T, art, dx, dy, laugh, swing)
     for x, flip, ink, go in RIDERS[art]:
-        head |= T.sprite((RIDER if art else RIDER_SMALL)[rider_pose(s, go)], x, deck + 1 - int((s < 2 or s > 21) and (s + go) % 8 in (3, 4)), ink, flip)
+        head |= T.sprite((RIDER if art else RIDER_SMALL)[rider_pose(s, go)], x - 2, deck + 1 - int((s < 2 or s > 21) and (s + go) % 8 in (3, 4)), ink, flip)
     garland(T, art)
     shower(T, art, s, head)
     crowd(T, art, s)
