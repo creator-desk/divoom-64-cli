@@ -194,6 +194,8 @@ COLLECTIONS = [
      "North Dakota in January: wild horses in the snow, sun dogs over a farm, a night of curling and mountains of beets."),
     ("australia", "Australia",
      "Australia in January: kangaroos on a white beach, a road train at dusk, penguins coming home and country cricket."),
+    ("iowa", "Iowa",
+     "Iowa in February: a sandwich wider than its bun, piglets in the straw, a full snow moon and glass skywalks."),
 ]
 
 MEMBERS = {
@@ -468,6 +470,9 @@ MEMBERS = {
     "australia": ["kangaroo-beach", "road-train", "kakadu-storm", "cradle-mountain-wombat", "ocean-pool",
                  "penguin-parade", "harbour-bridge-ferry", "whitehaven-sandbars", "bathing-boxes",
                  "country-cricket", "murray-red-gums", "laneway-coffee", "opal-town", "daintree-cassowary"],
+    "iowa": ["tenderloin-cafe", "small-town-gym", "piglets-straw", "snow-moon-farm", "des-moines-skywalks",
+                 "loess-hills-snow", "farm-auction", "snake-alley-snow", "short-eared-owls", "amana-loom",
+                 "quilting-bee", "dutch-letters", "decorah-eagle-nest", "cardinal-windbreak"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
