@@ -491,14 +491,16 @@ def arms(*rows, foot=5):
     return list(rows) + ['.' * 31] * foot
 
 
-GRIP = arms('.........AAA...................', '.........AAAAA.................', '...........AAAAMM..............', '.............AAMM..............', foot=5)
+# an arm is 8 to 9 px from the shoulder over the elbow to the middle of the mitten in every drawing; FAR is the other arm, which stays on the bar while the near one is up
+GRIP = arms('.........AAA...................', '.........AAAA..................', '..........AAA.AAMM.............', '...........AAAAAMM.............', '...........JJJ.................', foot=4)
+FAR = arms('..............jjmm.............', '.............jjjmm.............', foot=5)
 RIDER = {
     'shut': upon(SHUT + BODY, GRIP),
     'ride': upon(OPEN + BODY, GRIP),
-    'open': upon(OPEN + BODY, arms('..................MM...........', '.................MMM...........', '.................MMM...........', '.................AA............', '................AA.............', '.........AAA...AAA.............', '.........AAAAAAAA..............', '..........AAAAA................', foot=7)),
-    'both': upon(OPEN + BODY, arms('............MMM................', '...........MMMMM...............', '............MMMMA..............', '..............AAA..............', '..............AAA..............', '.........AAA.AAA...............', '.........AAAAAA................', '...........AA..................', foot=7)),
-    'laugh': upon(OPEN[:3] + ['.........HHFFFF................', '.........HHffqF................', '.........HHfffFn...............', '..........Hffqq................', '..........HHff.................'] + BODY, arms('.........AAA...................', '.........AAAA..................', '..........AAMMM................', '...........MMMM................', foot=5)),
-    'wave': upon(OPEN + BODY, arms('..................MM...........', '.................MMMM..........', '.................MMM...........', '.................AA............', '................AAA............', '...............AAA.............', '..............AAA..............', '.........AAAAAAA...............', '.........AAAAAA................', foot=8)),
+    'open': upon(upon(OPEN + BODY, FAR), arms('.................MM............', '................MMM............', '.........AAA....MMM............', '.........AAAA..AA..............', '..........AAAAAA...............', '............AAA................', foot=5)),
+    'both': upon(OPEN + BODY, arms('............MMMm...............', '...........MMMMmm..............', '............MMAAj..............', '..............AAj..............', '..............AAj..............', '..............AAj..............', '.........AAA.AAA...............', '..........AAAAA................', foot=7)),
+    'laugh': upon(upon(OPEN[:3] + ['.........HHFFFF................', '.........HHffqF................', '.........HHfffFn...............', '..........Hffqq................', '..........HHff.................'] + BODY, FAR), arms('.........AA.MMM................', '.........AA.MM.................', '.........AA.AA.................', '.........AAAA..................', '.........AAA...................', foot=4)),
+    'wave': upon(upon(OPEN + BODY, FAR), arms('..................MM...........', '.................MMM...........', '.................MMM...........', '................AA.............', '.........AAA..AAA..............', '..........AAAAAA...............', '............JJ.................', foot=6)),
 }
 LOOKS = {1: dict(H=('nd_trim', 3.6), I=('nd_cloth_green', 5.2), J=('nd_paint_yellow', 3.5), C=('nd_cloth_green', 4.6), P=('nd_denim', 3.4), M=('nd_cloth_green', 5.6)),
          2: dict(H=('nd_cloth_rust', 6.4), I=('nd_trim', 6.0), J=('nd_paint_blue', 5.1), C=('nd_cloth_plum', 5.0), P=('nd_asphalt', 3.6), M=('nd_cloth_rust', 6.0)),
@@ -510,7 +512,7 @@ def inks(who):
     L = LOOKS[who]
     lo = lambda q, d: (q[0], q[1] + d)                                      # noqa: E731
     k = 2.9
-    return dict(H=L['H'], I=L['I'], h=lo(L['H'], -1.4), J=L['J'], j=lo(L['J'], -1.2), A=lo(L['J'], .9), M=L['M'], m=lo(L['M'], -1.4), P=L['P'], B=('nd_shutter_black', 3.0), v=('nd_slateroof', 2.6), g=('nd_glass', 6.0),
+    return dict(H=L['H'], I=L['I'], h=lo(L['H'], -1.4), J=L['J'], j=lo(L['J'], -1.2), A=lo(L['J'], .9), M=L['M'], m=lo(L['M'], -.9), P=L['P'], B=('nd_shutter_black', 3.0), v=('nd_slateroof', 2.6), g=('nd_glass', 6.0),
                 C=L['C'], c=lo(L['C'], -1.3), S=('nd_slateroof', 3.2), T=('nd_slateroof', 2.8), r=('nd_asphalt', 5.0), K=('nd_steel', 5.4), s=('nd_steel', 3.4), W=('nd_ice', 5.0), t=('nd_paint_red', 5.6), O=('nd_headlight', 9.0),
                 f=('nd_skin', k + 1.0), F=('nd_skin', k + 2.0), n=('nd_skin', k + 2.6), e=('nd_hair', 0.0), q=('nd_skin', k - .6))
 
@@ -718,12 +720,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1C80 8480 9080 2580 2880 3780 2A80 1480 2080 2E80 6980 4680 3080 3480 5F80 3480 3780 6280 3480 3E80 5880 3780 AB80 A780 3980 3A80 6680 3A80 6C80 AE80 3B80 4680 5F80 3C80 4480 5880 3CF5 3CF5 60F5 3E80 3D80 6A80 3F5D 3F5D 625D 3F80 5580 7C80 4080 7D80 4C80 428B 4086 6D7D 4380 427F 6580 4580 4480 6696 461C 4804 7204 4680 4C80 8880 4690 4283 7067 481C 4588 6288 4826 45C3 6907 4A60 5160 8D5E 4A82 486B 6A81 4B11 4C6D 75AB 4B80 8880 5080 4B93 4575 7458 4BEF 4E62 7B2B 4C80 502B 8083 4D75 5480 9089 4D80 4480 5A80 4D80 5C80 7080 4EA2 5656 92A2 4EC8 4AD0 668B 4F8D 505D 78CC 4FCD 52CD 840C 5080 5580 8980 5080 C480 B680 50BB 57BA 94A7 50FC 523C 7DBD 5265 5A3E 965D 527C 4679 755D 5282 55E8 864A 52E8 52BC 7A4E 5380 8480 BB80 5382 5A8A 9882 5480 5780 8B80 550E 5B0E 920E 5565 5065 6C65 55A5 45F6 6A98 55A8 553D 7D18 5680 9380 5480 575F 5E7A 9A7E 5780 5980 8680 5880 5F80 9D80 5882 5B81 9019 596B 5180 66FC 5980 5780 7880 5980 6080 6E80 5A78 4878 766C 5A80 5980 8080 5C6B 60A0 95C0 5C80 6480 A280 5CA4 62BF 9E40 5EA4 5743 6667 5F4C 584C 6D59 5F8B 6080 8FCD 5FD1 65F8 A0F8 6049 64C1 9AD1 60DD 4B33 6BD5 625E 4965 7735 6263 6466 9633 6280 697C A674 6387 5B83 6983 641C 687E 9FD9 651E 6782 994A 6580 3980 7D80 658B 658B 9368 6680 6C00 A4FF 6785 5C8A 7079 67F0 54C3 6C97 6841 6B02 9DC7 6880 6280 7680 6880 6E80 AA80 697F 6980 9780 6995 4A80 7870 6A25 5F6F 6863 6A80 6E3B A2E4 6A8F 58F4 6E35 6C80 9C80 C880 6D80 7380 AE7F 6DA8 6DA8 9C2F 6DF6 66F6 7A6C 6E80 6A80 9080 6EB6 6366 6BB2 6F23 71CD A5CF 7080 4080 8680 7097 4CCD 7897 7184 75BF AC38 727B 7190 9F97 7280 6D80 9580 7280 9880 AC80 736C 6829 6EB7 7380 6980 7680 7384 7882 B27D 747D 6880 7C80 757E 7680 AA7D 7580 3E80 3380 7580 7180 9980 77A5 6FCB 8E6D 7847 6B3E 6C3E 7876 6E63 7A80 7878 4D8B 7A5A 7880 8780 9380 78A3 6000 7385 78F6 735A 85BE 7983 7D81 B67E 7A3E 795F A680 7A80 7280 9280 7A80 7580 9C80 7A85 7C29 AF05 7E14 6F65 702F 7E80 7688 967A 7E92 8288 BA71 7FD0 73D0 78A8 8050 4EC0 7B40 8180 7580 8680 8180 7E80 AA80 8250 8280 B2FD 8286 7A9A 9993 837D 7788 8F74 8380 7E80 A380 8419 6080 7600 8559 87A0 BD72 8680 7A89 937E 8680 8380 AD80 869C 85CB B463 8771 5118 7C31 8881 8285 A67E 8A68 7E97 9597 8A80 8C80 C280 8B80 8180 9F80 8BC0 8A70 B870 8C73 86D9 A926 8EB0 81B7 98B3 8F1D 8088 9070 8F51 8BC5 ACDD 8F77 8596 A27C 9080 5480 7E80 9080 9080 C480 90BC 8821 8ED7 9180 9080 B080 9180 9080 BF80 9276 8C7C A483 9280 8280 9280 9380 60FF 79C0 9380 8880 A580 9480 6380 A380 9671 9462 B245 9673 8590 9588 9680 8880 9E80 9680 9580 C580 9780 8380 8C80 984F 59CC 7F33 999B 90A4 A16D 9A80 8680 8F80 9A80 8B80 A080 9A80 9780 B680 9B80 8F80 9A80 9D80 8B80 9A80 9E2A 6B2A 7BD5 9E80 8980 9180 9E80 8F80 A380 A041 5E9F 8041 A17D 897D 8A7D A180 8E80 9C80 A280 4680 1E80 A280 5E80 3C80 A280 9E80 C880 A380 6E80 2E80 A380 A680 B680 A480 8E80 9580 A480 9180 9F80 A780 9180 9880 A87C 9C7F A482 A880 8F80 8F80 A880 C080 CB80 A980 6280 8280 AA6D A3AA B4E1 AA80 9480 9A80 AB80 2B80 7080 ACB9 9FC8 97B9 AE80 9480 9380 AE80 A880 B880 AE80 A880 CB80 AF80 9280 8C80 B180 9680 9580 B280 6680 8480 B280 A680 AB80 B480 9980 9780 B780 9980 9180 BA80 9B80 9380 BA80 AD80 A680 BB80 B180 CE80 BC80 7980 4F80 BE5E B224 B1FD C280 7080 8680 C580 8A80 2C80 C600 82FF 8880 C680 3C80 8080 C6A4 BACD BA38 C880 B880 C880 C980 8680 5880 CB4F 74A4 8873 CB9B BE5B BAAE D080 7B80 8A80 D280 4980 3C80 D680 7C80 4880 D880 7680 3380 D880 D480 CC80 D94C 8842 8C75 DA80 5280 9080 DA80 CC80 B280 DE80 8980 5580 DE80 8F80 8E80 DE80 A480 3380 E480 8280 3A80 E880 9C80 9180 E980 9180 4C80 ED80 A39A 9272 F280 AAA5 945A F580 B880 9D5A F880 C680 4880 FC80 D780 AC80 FE80 F080 CF80 FE80 F580 DC80'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
