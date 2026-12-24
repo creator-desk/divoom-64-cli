@@ -727,25 +727,30 @@ def lift(rows, *edits):                                                    # noq
     return [''.join(r) for r in out]
 
 
-BODY = ['..rrrrrrr...', '....Rrrrrr..', '....Rrrrdr..', '....Rrrrdm..', '....rrrrr...', '....jjjjj...', '....jj.jj...', '...bbb.bb...']
+# each arm is six pixels from the shoulder to the middle of the mitten in every pose, three to the elbow
+BODY = ['..rrrrrrr...', '....Rrrrrr..', '....Rrrrdr..', '....Rrrrdrr.', '....rrrrr.r.', '....jjjjjmm.', '....jj.jj...', '...bbb.bb...']
 DEEP = ['..rrrrrrrr..', '....Rrrrr...', '....Rrrrd...', '....Rrrrd...', '....rrrrr...', '....jjjjj...', '....jj.jj...', '....bb.bb...']
+UP = (4, 0, 'mm'), (5, 0, 'mm'), (6, 0, 'r'), (7, 0, 'r'), (8, 0, 'rr')            # the arm on the left raised, and its other beat a row lower
+LOWER = tuple((y + 1, x, c) for y, x, c in UP)
+UP_BOTH = UP + ((4, 10, 'mm'), (5, 10, 'mm'), (6, 11, 'r'), (7, 11, 'r'), (8, 10, 'rr'))
+LOWER_BOTH = tuple((y + 1, x, c) for y, x, c in UP_BOTH)
 CHILD = {
     # one arm up toward the train
-    'wave': lift(HEAD, (2, 0, 'mm'), (3, 0, 'mm'), (4, 1, 'r'), (5, 1, 'r'), (6, 1, 'r'), (7, 1, 'r'), (8, 1, 'rr')) + BODY,
-    'wave2': lift(HEAD, (3, 0, 'mm'), (4, 0, 'mm'), (5, 1, 'r'), (6, 1, 'r'), (7, 1, 'r'), (8, 1, 'rr')) + BODY,
+    'wave': lift(HEAD + BODY, *UP),
+    'wave2': lift(HEAD + BODY, *LOWER),
     # running through snow
-    'run': GRIN + ['...rrrrrr...', '.mrrRrrrrr..', '....Rrrrdrm.', '....Rrrrd...', '....rrrrr...', '...jjjjjj...', '.bjj...jjj..', '.b.......bb.'],
-    'run2': GRIN + ['....rrrrr...', '...rRrrrr...', '..mmRrrrr...', '....Rrrrd...', '....rrrrr...', '.....jjj....', '....jjjjjb..', '....bb......'],
+    'run': GRIN + ['m..rrrrrr...', 'mm.rRrrrrrr.', '.r.rRrrrd.rr', '..rrRrrrd.r.', '....rrrrr.mm', '...jjjjjj...', '.bjj...jjj..', '.b.......bb.'],
+    'run2': GRIN + ['....rrrrr...', '...rRrrrr...', 'mm.rRrrrr...', '.r.rRrrrd...', '..rrrrrrr...', '.....jjj....', '....jjjjjb..', '....bb......'],
     # in up to the waist, both arms up
-    'whoa': lift(GRIN, (2, 0, 'mm'), (3, 0, 'mm'), (4, 1, 'r'), (5, 1, 'r'), (6, 1, 'r'), (7, 1, 'r'), (8, 1, 'rr'), (2, 10, 'mm'), (3, 10, 'mm'), (4, 10, 'r'), (5, 10, 'r'), (6, 10, 'r'), (7, 9, 'rr'), (8, 8, 'rr')) + DEEP,
-    'whoa2': lift(GRIN, (3, 0, 'mm'), (4, 0, 'mm'), (5, 1, 'r'), (6, 1, 'r'), (7, 1, 'r'), (8, 1, 'rr'), (3, 10, 'mm'), (4, 10, 'mm'), (5, 10, 'r'), (6, 10, 'r'), (7, 9, 'rr'), (8, 8, 'rr')) + DEEP,
+    'whoa': lift(GRIN + DEEP, *UP_BOTH),
+    'whoa2': lift(GRIN + DEEP, *LOWER_BOTH),
 }
 CHILD_INK = dict(z=('pa_wool', 7.0), y=('pa_cloth_yellow', 4.6), Y=('pa_cloth_yellow', 3.2), m=('pa_cloth_yellow', 5.4), l=('pa_skin', 7.4), s=('pa_skin', 6.6), S=('pa_skin', 5.8), n=('pa_skin', 7.8), q=('pa_skin', 5.4), o=('pa_skin', 3.8), e=('pa_hair', 0.0), h=('pa_hair', 4.5),
                  r=('pa_cloth_red', 4.6), R=('pa_cloth_red', 5.6), d=('pa_cloth_red', 3.2), j=('pa_denim', 4.5), b=('pa_bark', 2.4), w=('pa_snowshade', 7.6))
 # only the hat above the snow, then a mitten beside it, waving
 CHILD['hat'] = HEAD[:5] + ['............'] * 12
-CHILD['hat_a'] = lift(CHILD['hat'], (0, 0, 'mm'), (1, 0, 'mm'), (2, 0, '.r'), (3, 1, 'r'), (4, 1, 'r'))
-CHILD['hat_b'] = lift(CHILD['hat'], (1, 1, 'mm'), (2, 1, 'mm'), (3, 1, 'r'), (4, 1, 'r'))
+CHILD['hat_a'] = lift(CHILD['hat'], (2, 0, 'mm'), (3, 0, 'mm'), (4, 1, 'r'))
+CHILD['hat_b'] = lift(CHILD['hat'], (3, 0, 'mm'), (4, 0, 'mm'))
 CHILD['snowy'] = lift(CHILD['whoa2'], (1, 5, 'w'), (2, 6, 'ww'), (9, 3, 'w'), (9, 8, 'w'))
 
 
