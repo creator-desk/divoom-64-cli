@@ -633,19 +633,35 @@ INK = {
 }
 
 
-def limb(T, pts, ramp, step, skin=None):
-    """An arm through shoulder, elbow and hand: two pixels thick, darker beneath, the hand in skin at its end."""
+BONE = 2.8                                                # half an arm, the same for all three and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b for an arm that reaches towards `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, a, b, side, ramp, step, skin, flat=False, wide=True):
+    """An arm from the shoulder a over its elbow to the hand b: a lit pixel and a darker one behind or beneath it; the hand is two pixels wide, towards `side`, unless not `wide`, and one more below unless it lies `flat`."""
     path = []
+    pts = [a, elbow(a, b, side), b]
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
-        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
-    for x, y in path:
-        T.dot(round(x), round(y) + 1, ramp, step - 1.0)
-    for x, y in path:
-        T.dot(round(x), round(y), ramp, step)
-    if skin is not None:
-        T.dot(*pts[-1], 'jp_skin', skin + 0.6)
-        T.dot(pts[-1][0], pts[-1][1] + 1, 'jp_skin', skin)
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    for x, y, steep in path:
+        if steep or not flat or y < round(b[1]):
+            T.dot(x - side * steep, y + (not steep), ramp, step - (1.0 if steep else 1.6))
+    for x, y, _ in path:
+        T.dot(x, y, ramp, step)
+    x, y = round(b[0]), round(b[1])
+    if not flat:
+        T.dot(x, y + 1, 'jp_skin', skin)
+    for dx in (0, side) if wide else (0,):
+        T.dot(x + dx, y, 'jp_skin', skin + 0.6)
 
 
 def cup(T, x, y):
@@ -677,19 +693,24 @@ def friend_a(T, p):
     head = 'up' if p <= 5 or p >= 23 else 'down' if p in (20, 21) else 'on'
     T.sprite(HEADS['a'][head], x + (0 if left else 1), DECK - 8, INK['a'], flip=left)
     s = ('jp_cloth_teal', 5.8, 3.3)
+    one, other = (x + 2, SHOULDER + 1), (x + 5, SHOULDER + 1)               # her shoulders; a hand with nothing to do lies on its knee
     if left:
-        hx, hy = x - 1, SHOULDER + 1
-        limb(T, [(x + 2, SHOULDER + 1), (hx, hy)], *s)
+        limb(T, other, (x + 7, SHOULDER + 5), 1, *s, flat=True)
         if p in (6, 19):
-            cup(T, hx - 1, hy - 2)
-    elif 9 <= p <= 16:
-        limb(T, [(x + 5, SHOULDER + 1), (x + 6, SHOULDER + 3), (x + 8, SHOULDER + 3)], *s)
+            limb(T, one, (x, SHOULDER), -1, *s)
+            cup(T, x - 3, SHOULDER - 1)
+        else:
+            limb(T, one, (x - 1, SHOULDER + 1), -1, *s)
+        return
+    limb(T, one, (x + 1, SHOULDER + 5), -1, *s, flat=True)
+    if 9 <= p <= 16:
+        limb(T, other, (x + 7, SHOULDER + 5), 1, *s, flat=True)
     elif p in (20, 21):
-        limb(T, [(x + 5, SHOULDER + 1), (x + 7, SHOULDER + 2), (x + 8, SHOULDER)], *s)
         cup(T, x + 7, SHOULDER - 2)
+        limb(T, other, (x + 7, SHOULDER), 1, *s)
     else:
-        limb(T, [(x + 5, SHOULDER + 1), (x + 6, SHOULDER + 3), (x + 8, SHOULDER + 2)], *s)
         cup(T, x + 7, SHOULDER)
+        limb(T, other, (x + 7, SHOULDER + 2), 1, *s)
 
 
 def friend_b(T, p):
@@ -700,17 +721,16 @@ def friend_b(T, p):
     head = 'up' if away else 'down' if 12 <= p <= 16 else 'on'
     T.sprite(HEADS['b'][head], x + 1, DECK - 8, INK['b'], flip=not away)
     s = ('jp_cloth_red', 6.4, 7.0)
-    if p >= 26 or p <= 3:
-        up = {26: (x + 9, SHOULDER - 1), 3: (x + 9, SHOULDER - 1)}.get(p, (x + 11, SHOULDER - 5))
-        limb(T, [(x + 6, SHOULDER + 1), (x + 8, SHOULDER), up], *s)
-        if up[1] < SHOULDER - 2:
-            T.dot(up[0] + 1, up[1] - 1, 'jp_skin', 7.6)
+    one, other = (x + 3, SHOULDER + 1), (x + 6, SHOULDER + 1)               # his shoulders; a hand with nothing to do lies on its knee
+    if p in (3, 26):
+        limb(T, other, (x + 9, SHOULDER), 1, *s)
+    elif p >= 27 or p <= 2:
+        limb(T, (x + 7, SHOULDER), (x + 11, SHOULDER - 3.9), 1, *s)            # the shoulder comes up and forward with the arm
+        for i in (12, 13):                                # the finger goes on along the arm
+            T.dot(x + i, SHOULDER + 7 - i, 'jp_skin', 7.6)
     else:
-        limb(T, [(x + 6, SHOULDER + 1), (x + 7, SHOULDER + 3), (x + 5, SHOULDER + 3)], *s)
-    if 12 <= p <= 16:
-        limb(T, [(x + 2, SHOULDER + 1), (x + 1, SHOULDER + 3), (x - 1, SHOULDER + 2)], *s)
-    else:
-        limb(T, [(x + 2, SHOULDER + 1), (x + 2, SHOULDER + 3), (x + 4, SHOULDER + 3)], *s)
+        limb(T, other, (x + 7, SHOULDER + 5), 1, *s, flat=True)
+    limb(T, one, (x - 1, SHOULDER + 2) if 12 <= p <= 16 else (x + 1, SHOULDER + 5), -1, *s, flat=not 12 <= p <= 16)
 
 
 # the host's first column by pose, and which way she faces (True: to the left)
@@ -726,22 +746,38 @@ def host(T, p):
     T.sprite(HEADS['c'][head], x + (-1 if left else 1), DECK - 10, INK['c'], flip=left)
     s = ('jp_cloth_yellow', 6.4, 5.6)
     y = DECK - 8
-    if p in (6, 18, 19):                                 # holds the tray out
-        limb(T, [(x + 3, y), (x + 4, y + 2), (x + 6, y + 2)], *s)
-        T.put(box(x + 4, y + 4, x + 9, y + 4), 'jp_wood', 6.4)
-        if p == 18:
-            cup(T, x + 5, y + 2)
-    elif left:
-        limb(T, [(x + 3, y), (x + 2, y + 2), (x, y + 2)], *s)
-        T.put(box(x - 3, y + 4, x + 2, y + 4), 'jp_wood', 6.4)
-        cup(T, x - 2, y + 2)
-    elif 14 <= p <= 17:
-        limb(T, [(x + 3, y), (x + 4, y + 2), (x + 6, y + 2)], *s)
-        T.put(box(x + 4, y + 4, x + 9, y + 4), 'jp_wood', 6.4)
-        cup(T, x + 5, y + 2)
-    else:                                                # the empty tray held at her waist
-        T.put(box(x + 1, y + 3, x + 6, y + 3), 'jp_wood', 6.4)
-        limb(T, [(x + 3, y), (x + 3, y + 1), (x + 4, y + 2)], *s)
+    side = -1 if left else 1
+    a, sleeve = (x + 3, y), (s[0], 4.2)                  # her near shoulder; what shows of the far sleeve
+    if p in (10, 14):                                    # in the room the bowl stands on the counter; here her hand is at its rim
+        limb(T, a, (5 if left else 10, y), side, *s, flat=True)
+        cup(T, 4 if left else 8, y + 1)
+    elif p in (9, 11, 12, 13):                           # one hand at its near side, the other on its rim
+        cup(T, a[0] + (-5 if left else 2), y + 1)
+        rim = 4 if p == 12 else 3                        # it moves along the rim as she works
+        for i in range(2, rim):
+            T.dot(a[0] + i * side, y, *sleeve)
+        T.dot(a[0] + rim * side, y, 'jp_skin', 4.8)
+        limb(T, a, (a[0] + (2 if left else 1) * side, y + 1), side, *s, wide=False)
+    elif 6 <= p <= 19:                                   # she takes the bowl, carries it or gives it: a hand at its near side, the other under it
+        far = 2 if p in (6, 19) else 0                   # then it is still, or already, in her guest's hand, two columns farther out
+        if not far:
+            cup(T, x + 3 + (-4 if left else 2), y)
+        T.dot(a[0] + (2 + far) * side, y + 2, *sleeve)
+        T.dot(a[0] + (3 + far) * side, y + 2, 'jp_skin', 4.8)
+        limb(T, (a[0] - far // 2, y), (a[0] + (1 + far) * side, y + 1), side, *s, wide=False)
+        T.dot(a[0] + (1 + far) * side, y, 'jp_skin', 5.6)
+    else:                                                # she waits with folded arms
+        limb(T, a, (x + 4, y + 1), 1, *s, flat=True)
+        for i in (3, 4, 5):
+            T.dot(x + i, y + 2, *sleeve)
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1680 3080 2C80 1880 1280 2480 1985 2C85 3785 1C55 84AA 9080 1C80 3880 2E80 1D03 327C 3B03 210D 387A 3F0D 2180 4080 2F80 2680 3E80 3F80 2680 4880 3080 2951 3BAD 474E 2980 6080 4380 2A80 9E80 A080 2BC5 453A 421F 2C80 2080 3080 2C80 3C80 6080 2C80 5080 3280 2D9A 406E 4B85 2E80 2080 2880 3080 5180 9080 3107 4B70 44AE 3115 4519 4EAC 3380 4580 6A80 34D4 49E7 5023 3580 5A80 3280 366E 268B 2E31 3671 5045 489D 3780 AB80 A780 39F8 5004 5063 3A68 4AF6 5900 3A80 4E80 7480 3CCB 2EC2 3CAF 3DF2 502F 5B5D 3E80 2B80 2D80 3E80 6380 3380 3ED6 5540 517E 4080 7D80 4C80 4180 5780 7E80 421D 553B 5C06 44FF 5A5C 52D1 45BE 5363 6240 4680 3080 3080 4780 6C80 3480 483E 5B17 5CDA 498D 5807 6627 4E80 3680 3280 4EE3 5E6A 69F2 5032 618B 5CC0 5080 C480 B680 5361 40F8 4D9E 5459 4832 5CF8 545B 6569 68EB 5480 3880 2C80 55BF 6256 732D 5754 66EE 5CF6 5880 3E80 3680 5A80 3280 7480 5BA7 6955 6DE9 5C7A 5243 6845 5D66 6912 7907 5D72 4D03 6116 5E80 6C80 5D80 6080 4B80 4F80 62CD 56F3 6C27 6380 4580 3A80 63C9 6E65 81DE 647B 7087 7A06 6541 7084 6D4F 678A 537E 6747 6880 3680 3080 6A70 56A7 6ACA 6B4B 7553 85BC 6C24 5CC7 7200 6DE1 76AB 8BF2 6E3E 61C4 7834 6E80 3080 3480 6E80 4C80 3E80 703D 5409 6673 733C 6A72 81E3 736F 7BD3 87C0 739A 7B6C 9068 7476 5B95 6FB2 7684 5E99 7292 76CE 70ED A136 76D1 64AF 79F2 789A 548F 428B 7934 801F 94B6 7A14 70A8 8948 7C80 4880 9080 7D1F 831F 9D55 7DC4 74D8 A5DA 7E72 5CFC 6F11 7EA0 5FD5 5E35 7EBF 7760 90BF 80CB 6B1C 8032 80DD 86BB 97FB 80E6 6511 78FB 8361 869A A0F2 8390 7F01 984F 8494 711F 86D1 84EA 79F8 A88C 8680 4B80 3680 86FF 5B80 4080 87B1 78BF 8E94 87D5 8B62 A5EB 880E 660C 59B5 8AA8 8794 A1CF 8BC1 7E98 ABED 8C3E 6696 78AD 8C80 9080 8E80 8D37 8D0A A6A7 8D70 61F3 4DF8 8D72 90BF AD25 8D79 6CDE 80B5 8DB7 8329 9B29 8DF7 748F 892D 8E60 6948 5CB5 8F16 7CE9 9385 90FF 7191 6AF4 91F5 715B 858C 9216 8FEE A857 9266 886E A0A3 9284 8363 B05B 92FD 958C B01A 933D 7DC8 807D 9380 6C80 8080 940F 77EF 744E 94DB 6DDD 5FA0 9580 5680 3980 95AE 6985 55D3 961D 889A 935F 96D7 7C02 90AC 9859 93E9 AC98 98D8 9A2E B326 98DB 8216 979F 9964 885B B363 996E 7795 8AB5 998A 842A 8770 9A1B 893A 9F81 9A28 7318 8580 9A80 6B80 8080 9B9E 8E8B A5DF 9BD8 8DB7 97A6 9C53 7ADA 8E73 9D41 97C6 B0C0 9E1C 7FFC 7B40 9E7C 903B B4EB 9F0E 9E2D B628 9F48 7A7C 6F15 9F7C 767A 897E A071 8C8C B67C A071 93C6 AA7A A242 956A B3DA A302 850A 991C A3A5 7A81 8D7F A3B7 8A7C 9F50 A46F 9ABE B445 A480 6080 3C80 A4B3 A1C7 B8BD A54B 835F 7393 A5FB 821F 9525 A680 7680 8780 A7E3 91F5 B5C6 A803 7EFB 9176 A9F6 94EF AA31 AA47 8FB0 A3F0 AB65 9A8E B562 ACBA 82EA 934F AD9D 93D7 B654 AE69 9BA8 AF72 B180 6E80 4680 B1BC 8BF5 9EB8 B280 A480 9C80 B2D6 813E 903E B2F4 A538 B41E B380 8280 5A80 B461 96AD B56E B480 3080 3680 B613 984D AB78 B633 9447 A36A B75C 8B33 9B5D B980 8280 8E80 BA3D A26C AE38 BB49 9ABC B556 BE3E AEF3 B652 BE52 8B5B 96B7 BE80 7B80 4F80 BE80 8D80 6180 BF06 96FD A834 C196 A00B A9DC C2B9 953E A1A9 C3C5 A789 AC3A C49E 8B61 9280 C861 9E74 A641 C8F5 9499 9C69 C92C B2CD B3D9 C980 9880 6880 C9FD A2B4 B1B1 CA80 B880 A280 CAD2 A1B4 AAF2 CB80 8880 5880 CE22 A7FF AC87 CEC1 9395 9795 CEE7 9E0E A279 CF80 C580 BE80 D080 8880 4E80 D249 A820 A77C D417 9DBC 9CDB D43B AFC9 B378 D480 A480 7080 D50C BAD4 B63C D57C C19E BB5A D580 4C80 3F80 D580 C280 A780 D880 9680 6280 D880 9E80 3280 D880 A780 A280 D888 B0FA AD7F DA80 9580 5480 DB80 AE80 7A80 DDA2 B08F A75D DE80 BA80 B380 E080 BA80 C380 E247 C280 B5DD E280 CA80 BD80 E2A3 BA45 AD74 E480 A280 5A80 E680 6680 4E80 E880 AE80 7E80 EA80 C680 CC80 EB80 C080 B380 EC80 E680 E080 EE80 AF80 6080 EF80 DC80 B680 F080 BA80 8C80 F280 BF80 4780 F880 BC80 6680 FA80 C680 7580 FB80 D180 6080'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
 
 
 _CACHE = {}
@@ -756,7 +792,7 @@ def scene(p, art):
     if HOST[p][0] <= ROOM - 3:
         rest = T.copy()
         host(T, p)
-        on = XX > ROOM                               # nothing of her or her tray shows past the wall
+        on = XX > ROOM                               # nothing of her or her bowl shows past the wall
         T.step[on], T.name[on] = rest.step[on], rest.name[on]
     room(T)
     rail(T)
@@ -778,7 +814,7 @@ def scene(p, art):
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
