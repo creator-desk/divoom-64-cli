@@ -13,6 +13,7 @@ The face: plain sky for the clock and date; the far trees start at row 25, the l
 """
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -428,18 +429,19 @@ def near_spruce(T, x, top, foot, wide, seed=3):
 
 # ---- the visitors, 12 px to an adult (1.7 m), 13 to the tall man, 10 px to the child (1.3 m)
 
+# An arm keeps its length in every pose, from the shoulder over the elbow to the middle of the hand: 5.2 to 6.2 px on the two grown-ups, 3.3 on the child.
 WOMAN = {       # seen from her left side and a little behind
-    'point': ['ss....hhh.', '.cC...shhh', '..cCC.sshh', '....CC.zhh', '.....CCChd', '......CCCd', '......CCCd', '......CCCd', '......ttq.', '......ttq.', '......ttq.', '......u.u.'],
-    'half': ['......hhh.', '......shhh', '......sshh', '.......zhh', '.....CCChd', '..cCCCCCCd', '.s....CCCd', '......CCCd', '......ttq.', '......ttq.', '......ttq.', '......u.u.'],
-    'rest': ['......hhh.', '......shhh', '......sshh', '.......zhh', '......CChd', '.....CCCCd', '.....CcCCd', '....sCCCCd', '......ttq.', '......ttq.', '......ttq.', '......u.u.'],
+    'point': ['......hhh.', '.ss...shhh', '..scC.sshh', '....CC.zhh', '.....CCChd', '......CCCd', '......CCCd', '......CCCd', '......ttq.', '......ttq.', '......ttq.', '......u.u.'],
+    'half': ['......hhh.', '......shhh', '......sshh', '.......zhh', '..s...CChd', '..sc.CCCCd', '....CCcCCd', '......CCCd', '......ttq.', '......ttq.', '......ttq.', '......u.u.'],
+    'rest': ['......hhh.', '......shhh', '......sshh', '.......zhh', '......CChd', '.....CCCCd', '.....CcCCd', '.....CcCCd', '.....Cttq.', '....ssttq.', '......ttq.', '......u.u.'],
 }
-MAN = {         # from behind, his head turned toward the child; his hand holds hers
-    'rest': ['..hhh.', '.hhhh.', '.hhss.', '..hs..', '.CCcd.', 'CCCcdd', 'C.Ccdd', 'c.Ccdd', 's.Ccds', '..tq..', '..tq..', '..tq..', '..uu..'],
-    'wave': ['..hhh.', '.hhhh.', '.hhss.', '..hs..', '.CCcds', 'CCCcd.', 'C.Ccd.', 'c.Ccd.', 's.Ccd.', '..tq..', '..tq..', '..tq..', '..uu..'],
+MAN = {         # from behind, his head turned toward the child; his hand holds hers, in the wave with the elbow down
+    'rest': ['..hhh.', '.hhhh.', '.hhss.', '..hs..', '.CCcd.', 'CCCcdd', 'C.Ccdd', 'C.Ccdd', 'c.Ccdd', 'sstq.s', '..tq.s', '..tq..', '..uu..'],
+    'wave': ['..hhh.', '.hhhh.', '.hhss.', '..hs..', '.CCcds', 'CCCcdc', 'C.Ccdc', 'C.Ccdd', 'c.Ccd.', 'sstq..', '..tq..', '..tq..', '..uu..'],
 }
 CHILD = {       # in a knitted hat, looking up to the left at the fall
-    'rest': ['.kkl.', '.kkl.', '.ssh.', '.ssh.', '.CCd.', 'sCCdd', '.CCds', '.ttq.', '.t.q.', '.u.u.'],
-    'wave': ['.kkl.', 'skkl.', 'Cssh.', '.ssh.', 'CCCd.', '.CCdd', '.CCds', '.ttq.', '.t.q.', '.u.u.'],
+    'rest': ['.kkl.', '.kkl.', '.ssh.', '.ssh.', '.CCd.', 'CCCdd', 'CdCdd', 'sttqs', '.t.q.', '.u.u.'],
+    'wave': ['.kkl.', 'skkl.', 'Cssh.', 'Cssh.', '.CCd.', '.CCdd', '.CCdd', '.ttqs', '.t.q.', '.u.u.'],
 }
 INK = dict(
     woman=dict(h=('nt_hair', 1.4), s=('nt_skin', 6.6), z=('nt_skin', 5.0), C=('nt_red_cloth', 5.4), c=('nt_red_cloth', 4.0), d=('nt_red_cloth', 2.8), t=('nt_blue_cloth', 2.4), q=('nt_blue_cloth', 1.4), u=('nt_iron', 1.6)),
@@ -533,12 +535,22 @@ def scene(art, p=0, without=()):
     return im
 
 
+# The 240 colours the picture was first fitted to, twelve digits each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([[int(c[i:i + 4], 16) for i in (0, 4, 8)] for c in re.findall('.{12}', '0E812B86428210800E80268011803A80488015D51C2A3C2A1680428046801A80498043801E8016802C8022193E8078B3238058803E80287931785A6F2C8050808D802DD5385962FC330E40336C0B34805D809A80354244627145387F491875A53B9541F966F03C9A4E047B2E3EFA52A97FE4426C5673844042804AD3701B45808880DA804688560F759146E04FAC7D16470C5CBD8A4A4A808C80DC804D1B5EDA7DAE4D3D635890F050809180DE80518869EF97BB524A8472BCA852E759B68EBC55809680DF80558A8FDCC37655D86FF89CDE56C970F4852A574759C172AC5A4565F58AFA5A809A80E1805C5363FB9A945CC4760FA2AF5D3D614C80C25E804080388060809E80E38061527FB0928C61BA7C3FA7FB63F970FF936C64AC601775956580A380E480661768E2819566AE8284AE5767EC6ED2A7EA698C9623C34E6A80A880E6806C1E8DEF9A226D3C89B8B4006D804A8038806EC8A036CC4F6EE899B2C7256FBD80F0A3E6704B703D83D87080AC80E88071FC68E076037299AA8AD48973804E80A88073CE9100BAE474806380698074D77966B632752072D07EE0757F9D1CC83675CA7920906B771A9BCFA530798043803A807989A4BDCE9D799576F9863E7B4D9674BEDF7BC9A0F6CAE37C4E71D27A137C801E8044807C80538039807D9A85FC8EFC7F80838098807F808857A22F7FBDAE18D564808AA98AA3B5813083E4C2EA81806E806E8081ECA93BAECB826AA578CECE82C9B62DDC7284E67E37857787ADAC23D2B98970B7BFDCAD8A107C2C8FF98A33BD39D4238AEDA9AFCF308AFB8FEE8F888BB5B747AF748CE17B7677908D48AD5AD4998E47BECAE31290EA857D82E19125B2F9D64393AB8FDCD53C94F4A926C5B19606C60FB3B8961A9A9C94549671B2B6D5D098D7BE7DDCDF991A835891E59A7BB78AD91C9A8066803A809A8086807B809B5ACBEBC3029D70A7D9ABF19EB7926A87279F24D131B81A9F8DAB86B88DA050C92BE577A0F598D0AA95A155BCA3DAE7A22499EBE1E5A231A27B932DA376B190C4ECA3D6AB21E05BA42D96608BB3A42DCF70D143A480B480D080A4B9D899B6BDA4C7C0B2DE5BA4D0D4A8BE49A5E7C88BE138A6806A804880A7808480CF80A88074804080A98195698364AAE5ABF0A3C9AB1FC3A1DCB4AB80BC10D0A1AC75B0FDB046AE05D2A4DDC5AE96B4D2BA57AF41ACCF9458AF806B802B80AF8D8F5696D2AF9CB987C56EAFDCD23CE9D1B1B7CA8AE110B2F4D989D0DEB2F89E52A880B3AC9F718A49B3ECA8D5C960B4809A808080B5CBC100CD77B78081804580B8E8B47BA10AB936D02CE2CEB9C8D338B678BADDB8A3AE65BB6631E63F80BC33C163C50ABD0CBEA4BA4ABDBDDA73DB12BDC9D75CE7FBBE81DC63EE71BE91B3E8C985BECBCD9AD22CBFC5B5299820C00AAEE8B806C063A59C8695C0807A802680C237BCB8A5DAC3EDA7B0AB79C4F1C1C8B3D6C6808E804A80C764DDF6E814C7E5CA41BECEC8699E209CCBC91BCECDAD76C969D4C2C780CA488E486356CA72E271F072CBF1B2488BEECD82BF1EC3EBCF99E2CAE73FD161CC55D18BD1B1BDBF9A6AD2808A802280D2B1B659B556D35FD89ADE58D3A0C8D9A716D4809C805080D483CFA7B6DCD580CC609280D676E96CF166D6803A803C80D69BE125D23DD891A810A168DA80DD63B9F0DAD5BC6686C4DB44E7D5DFDADC3EDD4BC677DC70D444A17DDC7EAA81618DDC8097802480DC80C680A480DD82C470C090DD9EDEF5E198DDF7A6167872DEADDB93AE3BDF76D384D368E1F1C8079595E280F080F280E385B78A729EE415B591AD77E4AEE980D297E517D0ECA903E680A4802780E786D9A6BA6AE7CEAE71A20DE880AC803A80E9E7DD83A990EA17D1A799A8EAA0C47D83CBECE6E230BE90EDACC40CAA17EFDE60944B43F080B1802A80F1FBB3A5A396F2A2D25C94B5F2AFE3FCA407F57CDC90A876F680EE80DD80F6ACD415A715F868E58DBCDBF8C5D9DDB6BEF980BE802C80FA80C6803A80FC80CF804880FE80D6806080')])
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        pose = {p: np.clip(scene(art, p), 0, 255).round() for p in range(BEATS)}
+        pose = {p: hold(np.clip(scene(art, p), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([pose[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 def paint_version(v):
