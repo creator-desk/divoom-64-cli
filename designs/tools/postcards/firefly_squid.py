@@ -532,16 +532,27 @@ SLEEVE = {'a': ('jp_oilskin_orange', 6.2), 'b': ('jp_paint_yellow', 6.6), 'c': (
 PALM = {'a': 6.2, 'b': 3.4, 'c': 7.6, 'd': 6.6}
 
 
+BONE = 3.65                                                               # half an arm: 7.3 px from the shoulder over the elbow to the hand, near and far, in every pose
+
+
+def elbow(a, b, side):
+    """The elbow of an arm between shoulder a and hand b, behind and below the line between them for somebody who faces `side` (1 right, -1 left); the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
 def limb(T, pts, ramp, step, skin=None):
     """An arm: shoulder, elbow, hand, two pixels thick, darker beneath, the hand in skin at its end."""
     path = []
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
-        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
-    steep = abs(pts[-1][1] - pts[0][1]) > abs(pts[-1][0] - pts[0][0])
-    for x, y in path:                                                      # the second pixel lies under a level arm and beside a hanging one
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    for x, y, steep in path:                                               # the second pixel lies under a level part and beside a hanging one
         T.dot(round(x) + (1 if steep else 0), round(y) + (0 if steep else 1), ramp, step - 1.2)
-    for x, y in path:
+    for x, y, _ in path:
         T.dot(round(x), round(y), ramp, step)
     if skin is not None:
         x, y = pts[-1]
@@ -553,7 +564,7 @@ def limb(T, pts, ramp, step, skin=None):
 ACTS = 'LLLLLLLLLLMMMMEEEELLMMPPLLMMPPLL'
 assert len(ACTS) == BEATS
 WHO = [('a', 3, False, 0), ('b', 15, False, 0), ('c', 27, False, 1), ('d', 45, True, 1)]        # who, the body's column, facing left, poses late
-STANCE = {'L': ('down', 3), 'M': ('on', -1), 'P': ('on', -4), 'E': ('on', 1)}             # the head, the hands' rows below the rail
+STANCE = {'L': ('down', 3), 'M': ('on', -1), 'P': ('on', -3), 'E': ('on', 1)}             # the head, the hands' rows below the rail
 
 
 def stance(who, q):
@@ -592,7 +603,7 @@ def palm(p):
 
 
 def reaches(art, p):
-    """Both arms of each at a pose: who, then the far and the near arm as (column, row) points from shoulder to hand."""
+    """Both arms of each at a pose: who, then the far and the near arm as (column, row) points: shoulder, elbow, hand."""
     r = PLAN[art]['rail']
     out = []
     for who, x, left, late in WHO:
@@ -600,16 +611,22 @@ def reaches(art, p):
         q = palm(p)
         m = (lambda a, x=x: x + a) if not left else (lambda a, x=x: x + 9 - a)      # a column from the back forward; a hand is two wide
         if act == 'L':
-            far, near = [(8, -4), (10, -1), (10, hand)], [(4, -4), (5, -1), (5, hand + 1)]
+            far, near = [(9, -4), (10, hand)], [(4, -4), (4, hand)]
+        elif act == 'E' or hand > 0:
+            far, near = [(6, -5), (10, hand)], [(3, -4), (6, hand + 1)]
         elif act == 'P':
-            far, near = [(6, -4), (9, -3), (9, hand)], [(2, -4), (4, -2), (6, hand + 2)]
+            far, near = [(6, -5), (10, hand)], [(2, -5), (6, hand + 2)]
         else:
-            far, near = [(6, -4), (8, -2), (10, hand)], [(2, -4), (4, -1), (6, hand + 1)]
+            far, near = [(6, -5), (11, hand)], [(2, -5), (6, hand + 1)]
         if who == 'd' and q is not None:
-            far = [(6, -4), (8, max(q + 2, -3)), (10, q + 1)]
+            far = [(6, -5), (10, q + 1)]
         if who == 'c' and 8 <= p <= 11:                                     # she puts out a hand to the little light
-            far = [(6, -4), (9, -3), (12, -5)]
-        out.append((who, [(m(a), r + b) for a, b in far], [(m(a), r + b) for a, b in near]))
+            far = [(6, -5), (12, -5)]
+        arm = []
+        for a, b in (far, near):
+            a, b = (m(a[0]), r + a[1]), (m(b[0]), r + b[1])
+            arm.append([a, elbow(a, b, -1 if left else 1), b])
+        out.append((who, *arm))
     return out
 
 
@@ -763,12 +780,22 @@ def dark_marks(art, p):
     return [(int(y), int(x)) for y, x in np.argwhere(C.isa('jp_bean') | (C.isa('jp_skin') & (C.step <= 2.1) & (YY < r)))]
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '087A 156F 3B65 0880 1780 4180 0880 1980 4780 0980 1C82 4C7E 0A77 1E91 526E 0A80 2486 607D 0A84 27A8 696E 0A96 20A9 5875 0B81 2A99 726A 0B82 2E96 7A7D 0B82 3289 8279 0C80 3580 8B80 0C80 3880 9480 0C80 3C80 9C80 0D80 4280 A480 0E80 4980 AC80 0EA4 19A4 45EC 0F80 5080 B580 1080 5680 BD80 1180 5C80 C580 1271 1E83 4F38 1280 637E CE7E 1380 6A80 D680 1480 7080 DE80 15D4 31FF 70E9 15FE 3914 800E 1629 2B62 63F4 172A 3ECE 8DC8 179E 1610 2E5D 183F 1255 2455 1852 202C 4610 1880 1A80 3880 189A 4622 9CFA 192C 2568 559F 1B5C 51C3 AA3A 1B80 8980 9F80 1B80 8E80 AF80 1B80 9380 BE80 1B80 9880 CE80 1C80 7A80 E280 1DB8 5C55 B7B8 1EBC 2C87 5E43 205B 4937 56C9 22B0 33B0 67D0 2480 5080 5E80 2593 8493 E586 27BC 3AFD 7201 2850 BE9C FF80 2874 2914 4BA8 2880 B880 F180 2980 AE80 D080 2980 B380 E080 2A80 5A80 6680 2A80 A480 B080 2AAB 52C5 9A54 2B58 A9FE BFEF 2DBE 35AC 5F5E 2E2A 425B 7A13 2E80 2080 2880 2E80 8D80 E880 346A C5FE FAE9 3478 5274 849F 3480 C080 EA80 3580 BB80 D980 35EF 4B56 830E 363D 2788 3215 3680 6781 7180 3680 9780 EC80 3680 B680 C880 3A7D 5B78 8F88 3D91 3676 498C 3E76 5434 8B23 3E7E A17D F07E 3EFD 4A12 6CCE 3F4C D480 FF80 3F80 3080 3880 4080 2C80 2E80 4080 CD80 F380 4099 63FB 9B03 4180 1E80 3280 4180 C880 E280 4280 7480 7C80 4280 C280 D180 4380 BD80 C080 4580 5C80 9480 4783 AA84 F381 4B80 2780 4080 4C80 2380 3580 4E80 8180 8780 4FC9 4953 570A 5081 B483 F681 50DB 65BE 9BDF 50E6 59FC 840E 5233 4119 4300 5382 3C75 3665 5880 BE80 FA80 5B52 7142 A483 5E83 E74C FF80 605B 4136 3212 6180 DD80 F180 6280 D780 DF80 6380 4280 5080 6480 D280 CE80 6580 3E80 4580 6680 3A80 3B80 669B 7C51 AC25 6780 9980 9C80 6880 3680 3080 6A80 C680 FA80 7339 85E2 B302 7480 7340 8F40 7BB1 CD95 FB80 7D80 5C80 6180 7E80 2C80 2C80 7E80 9180 BC80 7F80 5880 5680 8280 5480 4C80 8480 4F80 4180 8680 4B80 3680 8680 6C80 4F80 8C8D D486 FC80 9068 8E88 BC8B 9080 3580 2880 9380 7880 5480 94ED 57A4 3CA4 9E80 6980 5280 9E80 DC80 FC80 A022 4BA7 802D A080 8480 5A80 A180 3E80 2580 A180 6580 4780 A180 9C80 A280 A328 9F01 B3DD A480 6080 3C80 A480 9780 9380 A690 4314 6898 A780 9280 8480 AA89 531E 3C0B AB80 3C80 5680 AB80 8F80 6280 AE9C 7203 51F7 AF61 3752 4943 AFC9 45DB 22BF B07A E47D FD80 B0DD 8768 A93A B180 6E80 4680 B280 6180 8A80 B380 6680 4E80 B580 5C80 7F80 B680 9A80 6B80 B780 6180 4480 B980 5880 7480 BA80 5D80 3B80 BC80 5480 6980 BD72 813A 5C79 BE05 58D9 3054 BE80 7B80 4F80 C080 5080 5D80 C169 EC6F FE79 C180 A580 7480 C380 4B80 5280 C780 4780 4780 C780 7E80 5680 C7F0 6534 36C4 C87C 557B 1F7F C904 8DAA 654D C934 AADE 9774 CB80 6080 2B80 CB80 7980 4C80 CB80 CB80 D080 CD40 6CD0 7C40 CD80 A580 8980 CD80 B380 5880 CE0C 5610 57BD CE99 8988 5904 CF80 7580 4280 CF80 C580 BE80 CF9C B480 80F1 D052 C4B9 6BFE D080 6880 7080 D180 5180 4A80 D180 5E80 2280 D180 A080 7C80 D180 AD80 4D80 D280 F380 FE80 D29E 9C07 ACF8 D30D 6FF2 371E D480 6380 6480 D480 9B80 6F80 D480 A880 4380 D480 BF80 6080 D580 8580 4F80 D680 7880 7E80 D880 A380 3880 D880 B980 5580 D936 9680 614F D937 5E9A 5758 D980 8180 4580 DA49 C4A3 B8D3 DA80 7480 7280 DC80 A780 7E80 DC80 B480 4B80 DD38 BCFE AB1E DD80 7C80 3B80 DE80 6C80 2580 DF70 6E8F 63AD DF80 9180 5380 DF80 DC80 7C80 E080 A280 7080 E080 AF80 4080 E080 B980 9B80 E168 F722 AC0B E180 7780 3180 E280 9A80 9B80 E380 8D80 4980 E380 D780 7180 E480 B380 8D80 E4FB E7BD 85E1 E680 9580 8E80 E6F4 EFB7 9B9B E780 D180 6580 E880 8880 3E80 E880 AE80 7E80 E8EB C514 AB21 E9BC EB34 8FDA EA80 9080 8180 EB80 CC80 5A80 EC80 BF80 9B80 EE80 8B80 7380 EF0E E404 8055 F02E 7EE6 2B4C F080 BA80 8C80 F080 C680 4E80 F0D4 D242 BA4F F180 DA80 C980 F28E DE1C 72C8 F480 CC80 AA80 F68B D744 636C F880 C680 9A80 FF80 F180 C780'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
