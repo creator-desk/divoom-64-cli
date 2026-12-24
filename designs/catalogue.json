@@ -430,6 +430,11 @@
    "id": "illinois",
    "title": "Illinois",
    "about": "Illinois in December: sea smoke on the lake, palms under glass, a great station hall and eagles on a cold river."
+  },
+  {
+   "id": "new-hampshire",
+   "title": "New Hampshire",
+   "about": "New Hampshire in December: rime on a summit, surfers in the snow, a steam train climbing and a snowy owl on its post."
   }
  ],
  "designs": [
@@ -24170,6 +24175,328 @@
     "title": "The Glass Dome",
     "description": "Daylight falls through a dome of blue and gold glass onto a marble hall in Chicago, and a child finds a patch of gold on one sleeve while someone tall only looks up.",
     "gif": "gallery/cultural-center-dome-art.gif"
+   }
+  },
+  {
+   "template": "swift-river-ledges",
+   "title": "Swift River",
+   "description": "The Swift River runs dark between snow-covered granite ledges in the White Mountains, and an otter shoots down its slide a little further than it meant to.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/swift-river-ledges.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "swift-river-ledges-art",
+    "title": "Swift River",
+    "description": "The Swift River runs dark between snow-covered granite ledges in the White Mountains, and an otter shoots down its slide a little further than it meant to.",
+    "gif": "gallery/swift-river-ledges-art.gif"
+   }
+  },
+  {
+   "template": "mount-washington-rime",
+   "title": "Rime",
+   "description": "Rime ice buries the summit buildings of Mount Washington while torn cloud races past, and two hikers in red lean on the wind until it stops.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/mount-washington-rime.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mount-washington-rime-art",
+    "title": "Rime",
+    "description": "Rime ice buries the summit buildings of Mount Washington while torn cloud races past, and two hikers in red lean on the wind until it stops.",
+    "gif": "gallery/mount-washington-rime-art.gif"
+   }
+  },
+  {
+   "template": "mountain-train-snow",
+   "title": "Mountain Train",
+   "description": "A stout little steam engine pushes one yellow car of skiers up a steep trestle on a snowy mountainside, until it runs out of puff and somebody has to help.",
+   "tags": [
+    "newhampshire",
+    "steamtrain",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "creative",
+   "face_gif": "gallery/mountain-train-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mountain-train-snow-art",
+    "title": "Mountain Train",
+    "description": "A stout little steam engine pushes one yellow car of skiers up a steep trestle on a snowy mountainside, until it runs out of puff and somebody has to help.",
+    "gif": "gallery/mountain-train-snow-art.gif"
+   }
+  },
+  {
+   "template": "amoskeag-mills-snow",
+   "title": "The Millyard",
+   "description": "The falls roar past the long brick mills of Manchester, New Hampshire, in the snow, so a friend at a lit window draws a cup on the fogged glass: come in for a refill.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "creative",
+   "face_gif": "gallery/amoskeag-mills-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "amoskeag-mills-snow-art",
+    "title": "The Millyard",
+    "description": "The falls roar past the long brick mills of Manchester, New Hampshire, in the snow, so a friend at a lit window draws a cup on the fogged glass: come in for a refill.",
+    "gif": "gallery/amoskeag-mills-snow-art.gif"
+   }
+  },
+  {
+   "template": "portsmouth-market-square",
+   "title": "Market Square",
+   "description": "Snow falls on the brick square in Portsmouth, New Hampshire, at dusk. A dog in a yellow coat snaps at the flakes, two shoppers look up to try it too, and nobody is watching the bread.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "creative",
+   "face_gif": "gallery/portsmouth-market-square.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "portsmouth-market-square-art",
+    "title": "Market Square",
+    "description": "Snow falls on the brick square in Portsmouth, New Hampshire, at dusk. A dog in a yellow coat snaps at the flakes, two shoppers look up to try it too, and nobody is watching the bread.",
+    "gif": "gallery/portsmouth-market-square-art.gif"
+   }
+  },
+  {
+   "template": "monadnock-summit",
+   "title": "Monadnock",
+   "description": "Before sunrise on the bare, snowy summit of Monadnock, a cold hiker sees the first sun touch one raised mitten, climbs the highest rock to meet it, and lets it run down to their boots while frozen ponds light up among the hills.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/monadnock-summit.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "monadnock-summit-art",
+    "title": "Monadnock",
+    "description": "Before sunrise on the bare, snowy summit of Monadnock, a cold hiker sees the first sun touch one raised mitten, climbs the highest rock to meet it, and lets it run down to their boots while frozen ponds light up among the hills.",
+    "gif": "gallery/monadnock-summit-art.gif"
+   }
+  },
+  {
+   "template": "rye-winter-surf",
+   "title": "Winter Surf",
+   "description": "Two surfers in hooded winter wetsuits share a small gold-lit wave at sunrise in Rye, with snow down to the tide line and a gull standing on the nose of one board.",
+   "tags": [
+    "newhampshire",
+    "surfing",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/rye-winter-surf.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "rye-winter-surf-art",
+    "title": "Winter Surf",
+    "description": "Two surfers in hooded winter wetsuits share a small gold-lit wave at sunrise in Rye, with snow down to the tide line and a gull standing on the nose of one board.",
+    "gif": "gallery/rye-winter-surf-art.gif"
+   }
+  },
+  {
+   "template": "snowy-owl-marsh",
+   "title": "Snowy Owl",
+   "description": "A snowy owl on an old post in the winter salt marsh at Hampton turns its head wherever a distant birdwatcher turns the scope, and is never seen.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/snowy-owl-marsh.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "snowy-owl-marsh-art",
+    "title": "Snowy Owl",
+    "description": "A snowy owl on an old post in the winter salt marsh at Hampton turns its head wherever a distant birdwatcher turns the scope, and is never seen.",
+    "gif": "gallery/snowy-owl-marsh-art.gif"
+   }
+  },
+  {
+   "template": "winnipesaukee-overlook",
+   "title": "Winnipesaukee",
+   "description": "On a bare granite top in New Hampshire, a hiker and a dog sit with their eyes shut in the wind above frozen Lake Winnipesaukee and its snowy islands. Then the wind drops, and out comes the map.",
+   "tags": [
+    "newhampshire",
+    "dog",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/winnipesaukee-overlook.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "winnipesaukee-overlook-art",
+    "title": "Winnipesaukee",
+    "description": "On a bare granite top in New Hampshire, a hiker and a dog sit with their eyes shut in the wind above frozen Lake Winnipesaukee and its snowy islands. Then the wind drops, and out comes the map.",
+    "gif": "gallery/winnipesaukee-overlook-art.gif"
+   }
+  },
+  {
+   "template": "cathedral-ledge-view",
+   "title": "Cathedral Ledge",
+   "description": "High above a small snowy town in New Hampshire, a raven rides the wind along Cathedral Ledge. It lets a pine cone fall, dives to catch it, and then brings it to a climber: your turn.",
+   "tags": [
+    "newhampshire",
+    "raven",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/cathedral-ledge-view.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "cathedral-ledge-view-art",
+    "title": "Cathedral Ledge",
+    "description": "High above a small snowy town in New Hampshire, a raven rides the wind along Cathedral Ledge. It lets a pine cone fall, dives to catch it, and then brings it to a climber: your turn.",
+    "gif": "gallery/cathedral-ledge-view-art.gif"
+   }
+  },
+  {
+   "template": "franconia-ridge-winter",
+   "title": "Franconia Ridge",
+   "description": "Four hikers cross the white crest of Franconia Ridge above a sea of cloud in the last sun. The smallest finds a cairn's fallen top stone, and it takes the tallest to put it back.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/franconia-ridge-winter.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "franconia-ridge-winter-art",
+    "title": "Franconia Ridge",
+    "description": "Four hikers cross the white crest of Franconia Ridge above a sea of cloud in the last sun. The smallest finds a cairn's fallen top stone, and it takes the tallest to put it back.",
+    "gif": "gallery/franconia-ridge-winter-art.gif"
+   }
+  },
+  {
+   "template": "moose-alley-snow",
+   "title": "Moose Alley",
+   "description": "Dusk on a snowy road in the far north of New Hampshire: a moose cow licks the salt off it, a small red car waits with dipped lights, and just as she moves on, her calf fills the gap.",
+   "tags": [
+    "newhampshire",
+    "moose",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/moose-alley-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "moose-alley-snow-art",
+    "title": "Moose Alley",
+    "description": "Dusk on a snowy road in the far north of New Hampshire: a moose cow licks the salt off it, a small red car waits with dipped lights, and just as she moves on, her calf fills the gap.",
+    "gif": "gallery/moose-alley-snow-art.gif"
+   }
+  },
+  {
+   "template": "presidential-alpenglow",
+   "title": "Alpenglow",
+   "description": "Alpenglow climbs the snowy Presidential Range in New Hampshire, and somebody with an armful of firewood forgets to hold on to it.",
+   "tags": [
+    "newhampshire",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "nature",
+   "face_gif": "gallery/presidential-alpenglow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "presidential-alpenglow-art",
+    "title": "Alpenglow",
+    "description": "Alpenglow climbs the snowy Presidential Range in New Hampshire, and somebody with an armful of firewood forgets to hold on to it.",
+    "gif": "gallery/presidential-alpenglow-art.gif"
+   }
+  },
+  {
+   "template": "general-store-stove",
+   "title": "The General Store",
+   "description": "Checkers by the woodstove in a New Hampshire country store: one player thinks, the other fetches a log, and the cat on the counter makes the move.",
+   "tags": [
+    "newhampshire",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "new-hampshire",
+   "category": "creative",
+   "face_gif": "gallery/general-store-stove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "general-store-stove-art",
+    "title": "The General Store",
+    "description": "Checkers by the woodstove in a New Hampshire country store: one player thinks, the other fetches a log, and the cat on the counter makes the move.",
+    "gif": "gallery/general-store-stove-art.gif"
    }
   }
  ]
