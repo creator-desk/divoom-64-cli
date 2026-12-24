@@ -271,16 +271,16 @@ def headland(T, H, light=0.0):
 
 # y straw hat, Y its lit top, b its band, h hair, s skin, n skin in shade, r coral shirt, R its lit edge, d its shade, j jeans, k jeans in shade, w shoes, t brush, p paint on the brush
 PAINTER = {
-    'stroke': ['...YYYY.......', '...yyyyy......', '...bbbbb......', '.YYYyyyyyy....', '...hhhss......', '...hhhss.....tp', '..hhrrr...sst.', '..Rrrrrssss...', '.Rrrrrdss.....', '.Rrrrrd.......',
+    'stroke': ['...YYYY.......', '...yyyyy......', '...bbbbb......', '.YYYyyyyyy....', '...hhhss......', '...hhhss.....tp', '..hhrrr...sst.', '..Rrrrrr..s...', '.RrrrrrRss....', '.Rrrrrdds.....',
                '..rrrdd.......', '..jjjjk.......', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
-    'lower': ['...YYYY.......', '...yyyyy......', '...bbbbb......', '.YYYyyyyyy....', '...hhhss......', '...hhhss......', '..hhrrr.......', '..Rrrrrss....tp', '.Rrrrrdsssst..', '.Rrrrrd.......',
-              '..rrrdd.......', '..jjjjk.......', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
-    'look': ['..YYYY........', '..yyyyy.......', '..bbbbb.......', 'YYYyyyyyy.....', '..hhhss.......', '..hhhss.......', '.hhrrr........', '.Rrrrrd.......', '.Rrrrss.......', '.Rrrrdss......',
-             '..rrrddst.....', '..jjjjk.tp....', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
-    'raise': ['..YYYY........', '..yyyyy.......', '..bbbbb.......', 'YYYyyyyyy.....', '..hhhss.......', '..hhhss.ss....', '.hhrrr.ss.....', '.Rrrrrss......', '.Rrrrrd.......', '.Rrrrdd.......',
-              '..rrrdd.......', '..jjjjk.......', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
-    'hold': ['...YYYY.......', '...yyyyyss....', '...bbbbbss....', '.YYyyyyyyns...', '..hhhss..s....', 'hhhhhss.ss....', '.hhrrr.ss.....', '.Rrrrrss......', '.Rrrrrd.......', '.Rrrrdd.......',
-             '..rrrdd.......', '..jjjjk.......', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
+    'lower': ['...YYYY.......', '...yyyyy......', '...bbbbb......', '.YYYyyyyyy....', '...hhhss......', '...hhhss......', '..hhrrr.......', '..Rrrrrr.....tp', '.Rrrrrr...sst.', '.RrrrrRR.ss...',
+               '..rrrddss.....', '..jjjjk.......', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
+    'look': ['..YYYY........', '..yyyyy.......', '..bbbbb.......', 'YYYyyyyyy.....', '..hhhss.......', '..hhhss.......', '.hhrrr........', '.Rrrrrd.......', '.RrrrRR.......', '.Rrrdss.......',
+               '..rrdss.......', '..jjjkss......', '..jjjkkss.....', '..jjj.kk.t....', '..jjj.kk..tp..', '..ww..www.....'],
+    'raise': ['..YYYY........', '..yyyyy.......', '..bbbbb.......', 'YYYyyyyyy...p.', '..hhhss....t..', '..hhhss....t..', '.hhrrr...ss...', '.RrrrrR..s....', '.RrrrrRRs.....', '.Rrrrdds......',
+               '..rrrdd.......', '..jjjjk.......', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
+    'hold': ['...YYYY....p..', '...yyyyy..t...', '...bbbbb..t...', '.YYyyyyyss....', '..hhhss..s....', 'hhhhhss..s....', '.hhrrr..s.....', '.RrrrrRRs.....', '.Rrrrrdd......', '.Rrrrdd.......',
+               '..rrrdd.......', '..jjjjk.......', '..jjjkk.......', '..jjj.kk......', '..jjj.kk......', '..ww..www.....'],
 }
 PAINTER_INK = dict(Y=('me_monhegan_straw', 8.4), y=('me_monhegan_straw', 6.6), b=('me_berry', 2.4), h=('me_moose', 3.6), s=('me_skin', 7.4), n=('me_skin', 6.0), r=('me_red', 5.6), R=('me_red', 7.2), d=('me_red', 3.6),
                    j=('me_berry', 4.0), k=('me_berry', 2.4), w=('me_white', 8.0), t=('me_moose', 1.6), p=('me_surf', 7.6))
