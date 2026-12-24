@@ -61,7 +61,9 @@
   "soundtrack-germany": {"title": "River Castles", "bridge": "postcard"},
   "soundtrack-pennsylvania": {"title": "Keystone Snow", "bridge": "nocturne"},
   "soundtrack-illinois": {"title": "Prairie Lakefront", "bridge": "seasons"},
-  "soundtrack-new-hampshire": {"title": "Granite Rime", "bridge": "hearthside", "bpm": 110}
+  "soundtrack-new-hampshire": {"title": "Granite Rime", "bridge": "hearthside", "bpm": 110},
+  "soundtrack-north-dakota": {"title": "Frozen Prairie", "bridge": "anthem"},
+  "soundtrack-australia": {"title": "Southern Summer", "bridge": "tide"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
