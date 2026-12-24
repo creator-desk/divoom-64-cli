@@ -200,6 +200,8 @@ COLLECTIONS = [
      "Wisconsin in January: iceboats on the lake, pond hockey, a Friday fish fry and blue ice caves."),
     ("italy", "Italy",
      "Italy in May: stone cone roofs, pasta made in the street, a volcano throwing sparks and a wood-fired pizza oven."),
+    ("nevada", "Nevada",
+     "Nevada in December: red rock waves, ancient pines in the snow, a Basque supper and a diner on a lonely highway."),
 ]
 
 MEMBERS = {
@@ -484,6 +486,10 @@ MEMBERS = {
     "italy": ["alberobello-trulli", "bari-orecchiette", "vernazza-harbour", "matera-dusk", "cremona-violin",
                  "dolomites-meadow", "stromboli-sparks", "como-ferry", "appian-way-pines", "bologna-porticoes",
                  "naples-pizza-oven", "abruzzo-bear", "sardinia-cove", "vercelli-rice-fields"],
+    "nevada": ["lonely-highway-diner", "basque-supper", "hoover-dam-arch", "fire-wave",
+                 "great-basin-bristlecones", "sand-harbor-tahoe", "red-rock-bighorn", "desert-city-lights",
+                 "elephant-rock", "ward-charcoal-ovens", "lamoille-canyon", "mount-charleston-snow",
+                 "cathedral-gorge", "loneliest-road"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
