@@ -353,45 +353,48 @@ CHILD_DOWN = ['.........',
               '.kksSSTTTTn',
               '...sSvSTTS',
               '....sSvvS.']
-ARM_UP = ['....gG',
-          '....gG',
-          '....JL',
-          '....JL',
-          '....JL',
-          '...jJL',
-          '...jJ.',
-          'LJJJJ.',
-          'JJJjj.',
-          '.jj...']
-ARM_MID = ['....gG',
-           '.LJJgG',
-           'JJJj..',
-           'JJj...']
-ARM_POCKET = ['LJ..',
-              'JJJ.',
-              '.jJ.',
-              '.jJ.',
-              'ggj.']
-ARM_DOWN = ['LJ.',
-            'JJ.',
-            'jJ.',
-            'jJ.',
-            'gG.']
+BONE = 4.25               # the child's upper arm, and the forearm to the middle of the hand: 8.5 px in every pose
+
+
+def child_arm(shoulder, hand, turn, thumb):
+    """The child's near arm as a part of a figure: two bones of one length with the elbow on the side `turn` (1 or -1), a hand two pixels wide and its thumb; points are (column, rows below the foot row)."""
+    (ax, ay), (bx, by) = shoulder, hand
+    far = np.hypot(bx - ax, by - ay)
+    if far > 2 * BONE:
+        raise ValueError(f'the hand at {hand} is {far:.1f} from the shoulder, the arm is {2 * BONE}')
+    bend = np.sqrt(BONE ** 2 - far ** 2 / 4) / far * turn
+    ex, ey = (ax + bx) / 2 - (by - ay) * bend, (ay + by) / 2 + (bx - ax) * bend
+    on = set()
+    for (x0, y0), (x1, y1) in (((ax, ay), (ex, ey)), ((ex, ey), (bx, by))):
+        for t in np.linspace(0, 1, 40):
+            x, y = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
+            on |= {(i, j) for i in range(20) for j in range(-22, 1) if np.hypot(i - x, j - y) <= 1.05}
+    fist = {(int(bx + i), int(np.floor(by)) + j) for i in (0, 1) for j in (0, 1)}
+    fist.add((int(bx) + thumb[0], int(np.floor(by)) + thumb[1]))
+    on -= fist
+    out = [['.'] * 20 for _ in range(23)]
+    for i, j in on:
+        out[j + 22][i] = 'L' if (i + 1, j) not in on | fist and (i, j - 1) not in on else 'j' if (i, j + 1) not in on | fist else 'J'
+    for i, j in fist:
+        out[j + 22][i] = 'G' if i > int(bx) else 'g'
+    return [''.join(r) for r in out], 0, 22
+
+
 CHILD_SQUAT = ['...lLLLl......',
                '..jJLLJJJ.....',
-               '.jjJLJJJJJJ...',
-               '.jjJJJJJjJJJ..',
-               '.jjjJJPPPPjjJ.',
-               '.ppjpPPPPPPjgG',
-               '.pppp.bPMP..G.',
+               '.jjJLJJJJ.....',
+               '.jjJJJJJj.....',
+               '.jjjJJPPPP....',
+               '.ppjpPPPPPP...',
+               '.pppp.bPMP....',
                '..bbB.bbB.....',
                '..bbBBbbBB....']
 CHILD_STOOP = ['....lLLLl....',
                '..jJJLLJJJ...',
-               '.jjJJLJJJJJ..',
-               '.jjJJJJJjJJ..',
-               '..jjJJJj.jJ..',
-               '..ppPPPP.gG..',
+               '.jjJJLJJJJ...',
+               '.jjJJJJJj....',
+               '..jjJJJj.....',
+               '..ppPPPP.....',
                '..ppPPPPP....',
                '..pMp.PMP....',
                '..bbB.bbB....',
@@ -478,12 +481,13 @@ EARTH = [(1, 2, 'cb'), (1, 5, 'bac'), (2, 1, 'abc'), (2, 5, 'b'), (1, 3, 'ab'), 
 
 
 # pose: (rows, columns right of the figure's left edge, top row above the foot)
-CHILD = {'hold': [(CHILD_BODY, 0, 12), (CHILD_LOOK, 0, 21), (ARM_UP, 9, 18)],
-         'mid': [(CHILD_BODY, 0, 12), (CHILD_HEAD, 0, 21), (ARM_MID, 9, 13)],
-         'pocket': [(CHILD_BODY, 0, 12), (CHILD_HEAD, 0, 21), (ARM_POCKET, 8, 11)],
-         'stand': [(CHILD_BODY, 0, 12), (CHILD_DOWN, 0, 21), (ARM_DOWN, 9, 11)],
-         'stoop': [(CHILD_STOOP, 0, 10), (CHILD_DOWN, 2, 19)],
-         'squat': [(CHILD_SQUAT, 0, 8), (CHILD_DOWN, 1, 17)]}
+CHILD = {'hold': [(CHILD_BODY, 0, 12), (CHILD_LOOK, 0, 21), child_arm((9, -10), (14.5, -12.5), 1, (-1, 0))],
+         'mid': [(CHILD_BODY, 0, 12), (CHILD_HEAD, 0, 21), child_arm((9, -10), (14.5, -9.5), 1, (0, -1))],
+         'rise': [(CHILD_BODY, 0, 12), (CHILD_HEAD, 0, 21), child_arm((9, -10), (12.5, -4.5), 1, (0, -1))],
+         'pocket': [(CHILD_BODY, 0, 12), (CHILD_HEAD, 0, 21), child_arm((9, -10), (9.5, -5.5), -1, (0, -1))],
+         'stand': [(CHILD_BODY, 0, 12), (CHILD_DOWN, 0, 21), child_arm((9, -10), (12.5, -3.5), 1, (0, -1))],
+         'stoop': [(CHILD_STOOP, 0, 10), (CHILD_DOWN, 2, 19), child_arm((9, -8), (12.5, -4.5), 1, (0, -1))],
+         'squat': [(CHILD_SQUAT, 0, 8), (CHILD_DOWN, 1, 17), child_arm((8, -7), (12.5, -2.5), 1, (0, -1))]}
 ADULT = {'up': [(ADULT_BODY, 0, 15), (ADULT_UP, 4, 23), (ARMS_HOLD, -2, 13)],
          'down': [(ADULT_BODY, 0, 15), (ADULT_DOWN, 3, 23), (ARMS_HOLD, -2, 13)],
          'dig': [(ADULT_BODY, 0, 15), (ADULT_DOWN, 3, 23), (ARMS_DIG, -3, 13)],
@@ -636,7 +640,7 @@ def told(*runs):
     return out
 
 
-STORY = told(('hold', 10), ('mid', 1), ('pocket', 3), ('stand', 6), ('stoop', 1), ('squat', 4), ('stoop', 1), ('mid', 1), ('hold', 5))
+STORY = told(('hold', 10), ('mid', 1), ('pocket', 3), ('stand', 6), ('stoop', 1), ('squat', 4), ('stoop', 1), ('rise', 1), ('hold', 5))
 WORK = told(('up', 11), ('down', 9), ('dig', 2), ('tip', 2), ('dig', 2), ('tip', 2), ('up', 4))
 SHAKE = told((0, 12), (1, 2), (0, 2), (1, 2), (0, 14))                                  # columns the sieve is pushed over
 FULL = told((12, 13), (10, 1), (8, 1), (5, 1), (3, 1), (1, 1), (0, 4), (6, 4), (12, 6))   # clods of earth left in it
@@ -756,13 +760,15 @@ def scene(art, p=0):
                     out[y, sx + i] = colours('ar_bark', np.array(3.4 if j else 4.4))
     A.lay(out)
     B.lay(out)
-    x, y = P['child'][0] + 13, P['child'][1] - 20
+    x, y = P['child'][0] + 14, P['child'][1] - 14
     if STORY[p] == 'hold':
         out[y, x + 1] = colours('ar_white', np.array(10.0))
         out[y, x] = colours('ar_paint_blue', np.array(8.6))
         flash(out, x, y, GLINT.get(p, 0))
     elif STORY[p] == 'mid':
-        out[P['child'][1] - 14, P['child'][0] + 14] = colours('ar_white', np.array(10.0))
+        out[P['child'][1] - 11, P['child'][0] + 15] = colours('ar_white', np.array(10.0))
+    elif STORY[p] == 'rise':
+        out[P['child'][1] - 6, P['child'][0] + 13] = colours('ar_white', np.array(10.0))
     if p in LYING and STORY[p] != 'pocket':
         x, y = P['child'][0] + 14, P['child'][1] - 2
         out[y, x] = colours('ar_white', np.array(9.0))
