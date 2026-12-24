@@ -470,6 +470,11 @@
    "id": "spain",
    "title": "Spain",
    "about": "Spain in February: almond blossom, storks on old towers, a snowy volcano above the clouds and churros at breakfast."
+  },
+  {
+   "id": "france",
+   "title": "France",
+   "about": "France in winter: flamingos in the Camargue, a storm at the lighthouse, pancakes and yellow mimosa above the bay."
   }
  ],
  "designs": [
@@ -26786,6 +26791,329 @@
     "title": "The Mills at Consuegra",
     "description": "A full moon comes up behind the white windmills on the ridge at Consuegra. One mill turns, and the shadows of its sails sweep down the hill over a flock of sheep: a lamb jumps over them, and soon it is not the only one.",
     "gif": "gallery/consuegra-mills-art.gif"
+   }
+  },
+  {
+   "template": "camargue-flamingos",
+   "title": "Flamingo Dance",
+   "description": "Rose dusk on a shallow Camargue lagoon: flamingos march in step with their necks held high, and the one in front has not noticed that everybody has turned round.",
+   "tags": [
+    "flamingo",
+    "camargue",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "nature",
+   "face_gif": "gallery/camargue-flamingos.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "camargue-flamingos-art",
+    "title": "Flamingo Dance",
+    "description": "Rose dusk on a shallow Camargue lagoon: flamingos march in step with their necks held high, and the one in front has not noticed that everybody has turned round.",
+    "gif": "gallery/camargue-flamingos-art.gif"
+   }
+  },
+  {
+   "template": "la-jument-storm",
+   "title": "The Lighthouse at Sea",
+   "description": "A stone lighthouse stands alone in the Atlantic off Ushant while a wave climbs its side, and a gannet picks the wrong moment to sit down for a rest.",
+   "tags": [
+    "lighthouse",
+    "brittany",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "nature",
+   "face_gif": "gallery/la-jument-storm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "la-jument-storm-art",
+    "title": "The Lighthouse at Sea",
+    "description": "A stone lighthouse stands alone in the Atlantic off Ushant while a wave climbs its side, and a gannet picks the wrong moment to sit down for a rest.",
+    "gif": "gallery/la-jument-storm-art.gif"
+   }
+  },
+  {
+   "template": "chandeleur-crepes",
+   "title": "Crêpe Day",
+   "description": "Crêpe Day in a farmhouse kitchen in Brittany: a child flips a crêpe with a coin in the other hand, for luck all year, and three heads follow it up and down. It misses the pan.",
+   "tags": [
+    "crepes",
+    "chandeleur",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "holiday",
+   "face_gif": "gallery/chandeleur-crepes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "chandeleur-crepes-art",
+    "title": "Crêpe Day",
+    "description": "Crêpe Day in a farmhouse kitchen in Brittany: a child flips a crêpe with a coin in the other hand, for luck all year, and three heads follow it up and down. It misses the pan.",
+    "gif": "gallery/chandeleur-crepes-art.gif"
+   }
+  },
+  {
+   "template": "mimosa-hills",
+   "title": "Mimosa Hills",
+   "description": "A mild February morning above the sea near Bormes: the best branch of mimosa slips out of the picker's hand, and the donkey dozing below wakes up yellow, with a tickle in its nose.",
+   "tags": [
+    "mimosa",
+    "donkey",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "nature",
+   "face_gif": "gallery/mimosa-hills.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mimosa-hills-art",
+    "title": "Mimosa Hills",
+    "description": "A mild February morning above the sea near Bormes: the best branch of mimosa slips out of the picker's hand, and the donkey dozing below wakes up yellow, with a tickle in its nose.",
+    "gif": "gallery/mimosa-hills-art.gif"
+   }
+  },
+  {
+   "template": "seine-bookstalls",
+   "title": "Bookstalls on the Seine",
+   "description": "After the rain on a Paris quay: a passer-by reads a book from the green stall page after page, and the bookseller, who only wanted to sell it, is soon reading along.",
+   "tags": [
+    "paris",
+    "books",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "creative",
+   "face_gif": "gallery/seine-bookstalls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "seine-bookstalls-art",
+    "title": "Bookstalls on the Seine",
+    "description": "After the rain on a Paris quay: a passer-by reads a book from the green stall page after page, and the bookseller, who only wanted to sell it, is soon reading along.",
+    "gif": "gallery/seine-bookstalls-art.gif"
+   }
+  },
+  {
+   "template": "mont-blanc-ridge",
+   "title": "The White Valley",
+   "description": "Sunrise below Mont Blanc: three roped skiers step down a snow ridge, all eyes on their boots, until a chough lands on the rope and walks along it to somebody's breakfast.",
+   "tags": [
+    "montblanc",
+    "chough",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "nature",
+   "face_gif": "gallery/mont-blanc-ridge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "mont-blanc-ridge-art",
+    "title": "The White Valley",
+    "description": "Sunrise below Mont Blanc: three roped skiers step down a snow ridge, all eyes on their boots, until a chough lands on the rope and walks along it to somebody's breakfast.",
+    "gif": "gallery/mont-blanc-ridge-art.gif"
+   }
+  },
+  {
+   "template": "truffle-oaks",
+   "title": "The Truffle Dog",
+   "description": "A frosty morning in a Provence oak grove: a curly dog digs up a black truffle, puts a paw on it and looks the other way until the price is right.",
+   "tags": [
+    "dog",
+    "truffle",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "nature",
+   "face_gif": "gallery/truffle-oaks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "truffle-oaks-art",
+    "title": "The Truffle Dog",
+    "description": "A frosty morning in a Provence oak grove: a curly dog digs up a black truffle, puts a paw on it and looks the other way until the price is right.",
+    "gif": "gallery/truffle-oaks-art.gif"
+   }
+  },
+  {
+   "template": "pont-du-gard-frost",
+   "title": "The Old Aqueduct",
+   "description": "A frosty sunrise at the Pont du Gard: a flat stone hops four times across the green river, a kingfisher dives in the same line, and the one who counts gets to seven.",
+   "tags": [
+    "aqueduct",
+    "kingfisher",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "creative",
+   "face_gif": "gallery/pont-du-gard-frost.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "pont-du-gard-frost-art",
+    "title": "The Old Aqueduct",
+    "description": "A frosty sunrise at the Pont du Gard: a flat stone hops four times across the green river, a kingfisher dives in the same line, and the one who counts gets to seven.",
+    "gif": "gallery/pont-du-gard-frost-art.gif"
+   }
+  },
+  {
+   "template": "chenonceau-mist",
+   "title": "Chenonceau",
+   "description": "A white castle crosses its river on five arches in pale gold morning mist, and a heron on a mooring post takes a drifting boat for the ferry.",
+   "tags": [
+    "castle",
+    "heron",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "creative",
+   "face_gif": "gallery/chenonceau-mist.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "chenonceau-mist-art",
+    "title": "Chenonceau",
+    "description": "A white castle crosses its river on five arches in pale gold morning mist, and a heron on a mooring post takes a drifting boat for the ferry.",
+    "gif": "gallery/chenonceau-mist-art.gif"
+   }
+  },
+  {
+   "template": "petanque-planes",
+   "title": "Pétanque",
+   "description": "Low winter sun on a Provence village square: friends play pétanque under bare plane trees, and an old dog lies exactly in the way.",
+   "tags": [
+    "petanque",
+    "provence",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "creative",
+   "face_gif": "gallery/petanque-planes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "petanque-planes-art",
+    "title": "Pétanque",
+    "description": "Low winter sun on a Provence village square: friends play pétanque under bare plane trees, and an old dog lies exactly in the way.",
+    "gif": "gallery/petanque-planes-art.gif"
+   }
+  },
+  {
+   "template": "menton-lemons",
+   "title": "Lemon Terraces",
+   "description": "A warm winter afternoon on the lemon terraces above Menton: the last empty crate has a cat asleep in it. A picker tries to pack round it, one careful lemon at a time, and the cat hands them back.",
+   "tags": [
+    "menton",
+    "lemons",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "creative",
+   "face_gif": "gallery/menton-lemons.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "menton-lemons-art",
+    "title": "Lemon Terraces",
+    "description": "A warm winter afternoon on the lemon terraces above Menton: the last empty crate has a cat asleep in it. A picker tries to pack round it, one careful lemon at a time, and the cat hands them back.",
+    "gif": "gallery/menton-lemons-art.gif"
+   }
+  },
+  {
+   "template": "auvergne-volcanoes",
+   "title": "Chain of Volcanoes",
+   "description": "Bright noon over the old volcanoes of Auvergne, green in the sun and white with new snow: a paraglider pilot borrows a buzzard's warm air, and the two of them try out each other's way of flying.",
+   "tags": [
+    "volcano",
+    "paragliding",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "nature",
+   "face_gif": "gallery/auvergne-volcanoes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "auvergne-volcanoes-art",
+    "title": "Chain of Volcanoes",
+    "description": "Bright noon over the old volcanoes of Auvergne, green in the sun and white with new snow: a paraglider pilot borrows a buzzard's warm air, and the two of them try out each other's way of flying.",
+    "gif": "gallery/auvergne-volcanoes-art.gif"
+   }
+  },
+  {
+   "template": "carcassonne-snow",
+   "title": "Carcassonne",
+   "description": "Snow is rare on the old walls of Carcassonne. At dusk a fox shakes a cold paw among the bare vines and follows some very interesting tracks: its own.",
+   "tags": [
+    "carcassonne",
+    "fox",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "creative",
+   "face_gif": "gallery/carcassonne-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "carcassonne-snow-art",
+    "title": "Carcassonne",
+    "description": "Snow is rare on the old walls of Carcassonne. At dusk a fox shakes a cold paw among the bare vines and follows some very interesting tracks: its own.",
+    "gif": "gallery/carcassonne-snow-art.gif"
+   }
+  },
+  {
+   "template": "paris-arcade",
+   "title": "The Arcade",
+   "description": "Rain on the glass roof of a Paris arcade, seen from inside a toy-shop window: a little train runs round, and two people who really must go stay for once more.",
+   "tags": [
+    "paris",
+    "toytrain",
+    "pixelart"
+   ],
+   "collection": "france",
+   "category": "creative",
+   "face_gif": "gallery/paris-arcade.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "paris-arcade-art",
+    "title": "The Arcade",
+    "description": "Rain on the glass roof of a Paris arcade, seen from inside a toy-shop window: a little train runs round, and two people who really must go stay for once more.",
+    "gif": "gallery/paris-arcade-art.gif"
    }
   }
  ]
