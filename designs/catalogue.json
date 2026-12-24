@@ -450,6 +450,11 @@
    "id": "iowa",
    "title": "Iowa",
    "about": "Iowa in February: a sandwich wider than its bun, piglets in the straw, a full snow moon and glass skywalks."
+  },
+  {
+   "id": "wisconsin",
+   "title": "Wisconsin",
+   "about": "Wisconsin in January: iceboats on the lake, pond hockey, a Friday fish fry and blue ice caves."
   }
  ],
  "designs": [
@@ -25478,6 +25483,328 @@
     "title": "Red Birds in the Cedars",
     "description": "Soft snow over an Iowa farmyard: a dozen cardinals flit in and out of the cedar windbreak, and whoever lands high up dumps the snow on somebody lower down. Then the hen from the corn feeder sits down on the very top.",
     "gif": "gallery/cardinal-windbreak-art.gif"
+   }
+  },
+  {
+   "template": "mendota-iceboats",
+   "title": "Iceboats",
+   "description": "Slim wooden iceboats with tall white sails race over Lake Mendota on a bright January morning, Madison's white dome small on the shore. A gust takes a skater's red hat and lifts a runner off the ice, and the runner catches the hat.",
+   "tags": [
+    "iceboat",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/mendota-iceboats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "mendota-iceboats-art",
+    "title": "Iceboats",
+    "description": "Slim wooden iceboats with tall white sails race over Lake Mendota on a bright January morning, Madison's white dome small on the shore. A gust takes a skater's red hat and lifts a runner off the ice, and the runner catches the hat.",
+    "gif": "gallery/mendota-iceboats-art.gif"
+   }
+  },
+  {
+   "template": "pond-hockey",
+   "title": "Pond Hockey",
+   "description": "Late sun on a shovelled pond in the north woods of Wisconsin: sticks clatter, the puck flies into the snowbank, and the dog runs off with it. The smallest player has guarded the goal all day for nothing, until something comes sliding at last.",
+   "tags": [
+    "pondhockey",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/pond-hockey.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "pond-hockey-art",
+    "title": "Pond Hockey",
+    "description": "Late sun on a shovelled pond in the north woods of Wisconsin: sticks clatter, the puck flies into the snowbank, and the dog runs off with it. The smallest player has guarded the goal all day for nothing, until something comes sliding at last.",
+    "gif": "gallery/pond-hockey-art.gif"
+   }
+  },
+  {
+   "template": "cranberry-ice",
+   "title": "Sand on the Ice",
+   "description": "A small truck crawls over a frozen cranberry bed in Wisconsin under a pink evening sky and spreads a fan of sand, and dark red vines show through the clear ice. A wild turkey has found a berry it can see but cannot reach.",
+   "tags": [
+    "cranberry",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "nature",
+   "face_gif": "gallery/cranberry-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "cranberry-ice-art",
+    "title": "Sand on the Ice",
+    "description": "A small truck crawls over a frozen cranberry bed in Wisconsin under a pink evening sky and spreads a fan of sand, and dark red vines show through the clear ice. A wild turkey has found a berry it can see but cannot reach.",
+    "gif": "gallery/cranberry-ice-art.gif"
+   }
+  },
+  {
+   "template": "superior-ice-caves",
+   "title": "The Ice Caves",
+   "description": "Low sun comes through an arch in the red sandstone sea caves of Lake Superior, hung with blue and honey icicles. A child calls into the cave, and a small hound behind a column of ice answers for the echo.",
+   "tags": [
+    "icecaves",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "nature",
+   "face_gif": "gallery/superior-ice-caves.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "superior-ice-caves-art",
+    "title": "The Ice Caves",
+    "description": "Low sun comes through an arch in the red sandstone sea caves of Lake Superior, hung with blue and honey icicles. A child calls into the cave, and a small hound behind a column of ice answers for the echo.",
+    "gif": "gallery/superior-ice-caves-art.gif"
+   }
+  },
+  {
+   "template": "supper-club-fish-fry",
+   "title": "Friday Fish Fry",
+   "description": "Friday night at a Wisconsin supper club: lamplight on knotty pine, blue snow past the window, a relish tray and a plate of golden fish. Two hungry fencers cross celery and carrot for the first piece, and one keeps eating the sword.",
+   "tags": [
+    "fishfry",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/supper-club-fish-fry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "supper-club-fish-fry-art",
+    "title": "Friday Fish Fry",
+    "description": "Friday night at a Wisconsin supper club: lamplight on knotty pine, blue snow past the window, a relish tray and a plate of golden fish. Two hungry fencers cross celery and carrot for the first piece, and one keeps eating the sword.",
+    "gif": "gallery/supper-club-fish-fry-art.gif"
+   }
+  },
+  {
+   "template": "ski-jump-night",
+   "title": "The Big Hill",
+   "description": "A ski jumper hangs over a floodlit hill in the snowy coulees near Westby, Wisconsin, on a January night. Far below, the crowd round the bonfires throws its mittens up, the jumper cannot help waving back, and the skis wobble.",
+   "tags": [
+    "skijumping",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/ski-jump-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ski-jump-night-art",
+    "title": "The Big Hill",
+    "description": "A ski jumper hangs over a floodlit hill in the snowy coulees near Westby, Wisconsin, on a January night. Far below, the crowd round the bonfires throws its mittens up, the jumper cannot help waving back, and the skis wobble.",
+    "gif": "gallery/ski-jump-night-art.gif"
+   }
+  },
+  {
+   "template": "morning-milking",
+   "title": "Morning Milking",
+   "description": "Before dawn in a warm Wisconsin barn: black and white cows steam in the lamplight, blue snow lies past the open door, and a farmer pours milk for the barn cats. One is missing, until the cow brings the kitten down on its head.",
+   "tags": [
+    "dairyfarm",
+    "barncats",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/morning-milking.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "morning-milking-art",
+    "title": "Morning Milking",
+    "description": "Before dawn in a warm Wisconsin barn: black and white cows steam in the lamplight, blue snow lies past the open door, and a farmer pours milk for the barn cats. One is missing, until the cow brings the kitten down on its head.",
+    "gif": "gallery/morning-milking-art.gif"
+   }
+  },
+  {
+   "template": "flying-squirrels",
+   "title": "Night Visitors",
+   "description": "Flying squirrels glide one after another from a pine to the lamplit porch of a cabin in Wisconsin's north woods, big dark eyes, snow puffing off the rail. There is only room for two: whoever is pushed off sails round to the bird feeder.",
+   "tags": [
+    "flyingsquirrel",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "nature",
+   "face_gif": "gallery/flying-squirrels.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "flying-squirrels-art",
+    "title": "Night Visitors",
+    "description": "Flying squirrels glide one after another from a pine to the lamplit porch of a cabin in Wisconsin's north woods, big dark eyes, snow puffing off the rail. There is only room for two: whoever is pushed off sails round to the bird feeder.",
+    "gif": "gallery/flying-squirrels-art.gif"
+   }
+  },
+  {
+   "template": "custard-stand-snow",
+   "title": "Custard in January",
+   "description": "Neon glows on falling snow at a frozen custard stand on a January night in Wisconsin. A child's scoop tips off its cone and lands whole in a mitten. The child licks the mitten and nods, so the next in line holds out a mitten too, and the one behind a whole hat.",
+   "tags": [
+    "frozencustard",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/custard-stand-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "custard-stand-snow-art",
+    "title": "Custard in January",
+    "description": "Neon glows on falling snow at a frozen custard stand on a January night in Wisconsin. A child's scoop tips off its cone and lands whole in a mitten. The child licks the mitten and nods, so the next in line holds out a mitten too, and the one behind a whole hat.",
+    "gif": "gallery/custard-stand-snow-art.gif"
+   }
+  },
+  {
+   "template": "snow-carvers",
+   "title": "Snow Carvers",
+   "description": "By a frozen Wisconsin lake at blue dusk, three carvers on ladders scrape a giant sleeping bear out of a tall block of snow. Their crumbs roll down onto its nose, and the bear blows them off. Only a child sees it, and asks the carvers to work more quietly.",
+   "tags": [
+    "snowsculpture",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/snow-carvers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "snow-carvers-art",
+    "title": "Snow Carvers",
+    "description": "By a frozen Wisconsin lake at blue dusk, three carvers on ladders scrape a giant sleeping bear out of a tall block of snow. Their crumbs roll down onto its nose, and the bear blows them off. Only a child sees it, and asks the carvers to work more quietly.",
+    "gif": "gallery/snow-carvers-art.gif"
+   }
+  },
+  {
+   "template": "kites-on-ice",
+   "title": "Kites on the Ice",
+   "description": "A fish, an octopus and a long dragon, all of soft bright cloth, sway over a frozen Wisconsin lake at noon. Children lie on their backs to look, and a dog hunts the shadow of the dragon's tail, until the tail itself comes down behind it.",
+   "tags": [
+    "kites",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/kites-on-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "kites-on-ice-art",
+    "title": "Kites on the Ice",
+    "description": "A fish, an octopus and a long dragon, all of soft bright cloth, sway over a frozen Wisconsin lake at noon. Children lie on their backs to look, and a dog hunts the shadow of the dragon's tail, until the tail itself comes down behind it.",
+    "gif": "gallery/kites-on-ice-art.gif"
+   }
+  },
+  {
+   "template": "fresh-curds",
+   "title": "Squeaky Curds",
+   "description": "Early morning in a Wisconsin cheese make room: warm curds in a long steel vat, steam in the window light. A visitor bites one and hears a squeak. Was that the boot? The cheesemaker? Then something squeaks and nobody is chewing.",
+   "tags": [
+    "cheesecurds",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "creative",
+   "face_gif": "gallery/fresh-curds.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "fresh-curds-art",
+    "title": "Squeaky Curds",
+    "description": "Early morning in a Wisconsin cheese make room: warm curds in a long steel vat, steam in the window light. A visitor bites one and hears a squeak. Was that the boot? The cheesemaker? Then something squeaks and nobody is chewing.",
+    "gif": "gallery/fresh-curds-art.gif"
+   }
+  },
+  {
+   "template": "willow-river-swans",
+   "title": "Winter Swans",
+   "description": "Trumpeter swans crowd a patch of open river between shelves of ice at Hudson, Wisconsin. Two are bowing to each other when a third drifts through between them, fast asleep, again and again.",
+   "tags": [
+    "swans",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "nature",
+   "face_gif": "gallery/willow-river-swans.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "willow-river-swans-art",
+    "title": "Winter Swans",
+    "description": "Trumpeter swans crowd a patch of open river between shelves of ice at Hudson, Wisconsin. Two are bowing to each other when a third drifts through between them, fast asleep, again and again.",
+    "gif": "gallery/willow-river-swans-art.gif"
+   }
+  },
+  {
+   "template": "cana-island-ice",
+   "title": "Cana Island",
+   "description": "A white lighthouse and its keeper's house stand among cedars on the Door County shore, every branch and stone glazed with ice. Spray freezes on a walker's waving mitten, and the coat of ice slips off whole and waves back.",
+   "tags": [
+    "lighthouse",
+    "wisconsin",
+    "pixelart"
+   ],
+   "collection": "wisconsin",
+   "category": "nature",
+   "face_gif": "gallery/cana-island-ice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "cana-island-ice-art",
+    "title": "Cana Island",
+    "description": "A white lighthouse and its keeper's house stand among cedars on the Door County shore, every branch and stone glazed with ice. Spray freezes on a walker's waving mitten, and the coat of ice slips off whole and waves back.",
+    "gif": "gallery/cana-island-ice-art.gif"
    }
   }
  ]
