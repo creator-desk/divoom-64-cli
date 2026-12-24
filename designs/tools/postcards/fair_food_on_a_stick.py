@@ -1,10 +1,10 @@
 """On a Stick: a bright food stall at a fair on a late-summer night, for the Minnesota series on a 64x64 LED panel.
 
-The picture: a stall under a pink and cream awning with a tube of teal neon along its hem. Six foods on sticks stand in a row at the front of the counter: a corn dog with a wavy line of mustard, a pickle, a cob of corn in its pulled-back husk, a frozen banana dipped in chocolate with sprinkles, a candy apple with its stick up, and a skewer of strawberries. Behind them the cook works at a steel fryer and a pot of mustard; at the end of the counter stand a woman, a child with spun sugar and an older man, with a lit big wheel behind them. Nothing is lettered: the menu board shows two foods, the sign is a plain arrow.
+The picture: a stall under a pink and cream awning with a tube of teal neon along its hem. Six foods on sticks stand in a row at the front of the counter: a cob of corn in its pulled-back husk, a pink-iced ring doughnut with sprinkles, a square golden waffle with one corner dipped in chocolate, a candy apple with its stick up, a skewer of strawberries, and an ice lolly, raspberry over cream, with a bite out of it. Behind them the cook works at a steel fryer and a pot of mustard; at the end of the counter stand a woman, a child with spun sugar and an older man, with a lit big wheel behind them. Nothing is lettered: the menu board shows two foods, the counter's border is a row of bulbs.
 
-Scale: people are drawn at 16 to 17 px to the metre (the grown-ups 28 px, the child 19 px). The food on the rack is nearest to us and is drawn far larger than life, 12 to 15 px with its stick, because it is the subject; the corn dogs in people's hands are 8 px.
+Scale: people are drawn at 16 to 17 px to the metre (the grown-ups 28 px, the child 19 px). The food on the rack is nearest to us and is drawn far larger than life, 12 to 15 px with its stick, because it is the subject; the corn dogs in people's hands are 5 px and their stick.
 
-The story, once a loop: the cook lifts a corn dog out of the oil in a puff of steam, lets it drip, dips it in the mustard and hands it over; the woman bites and smiles; he lowers the next one into the oil, and it comes up as the loop closes. She has finished hers by then. The wheel turns three cabins on, and the cabins repeat their three colours, so every light ends where one like it began. Its lights never blink.
+The story, once a loop: the cook lifts a corn dog out of the oil with tongs in a puff of steam, lets it drip, rolls it in the mustard and hands it over by its stick; the woman bites and smiles; he lowers the next one into the oil, and it comes up as the loop closes. She has finished hers by then. The wheel turns three cabins on, and the cabins repeat their three colours, so every light ends where one like it began. Its lights never blink.
 
 The face: the same stall, people and food under a plain night sky, the wheel smaller in the right-hand column; nothing changes at columns 10 to 54 above row 28.
 
@@ -73,7 +73,7 @@ pk.register_ramps({
     'mn_fair_crust': pk.make_ramp(['#4E2034', '#8C3C2C', '#BE6424', '#E8923A', '#FFD27C', '#FFF2C4']),
     # chocolate: ink plum (0-1), dark (2-3), milk (4-5), shine (6-10)
     'mn_fair_choc': pk.make_ramp(['#1C0C28', '#40202E', '#6C3832', '#9C6048', '#D4A480', '#FFE8D0']),
-    # pickle: blue green (0-1), deep green (2-3), green (4-5), yellow green (6-7), pale (8-10)
+    # ice lolly: blue green (0-1), deep green (2-3), green (4-5), yellow green (6-7), pale (8-10)
     'mn_fair_pickle': pk.make_ramp(['#0A2C34', '#145434', '#2E8236', '#70B03C', '#BCDC68', '#F4FCC0']),
     # candy glaze and strawberries: wine (0-1), crimson (2-3), red (4-5), bright red (6-7), shine (8-10)
     'mn_fair_candy': pk.make_ramp(['#440A34', '#94103C', '#DC2038', '#FF5048', '#FFA494', '#FFF4EC']),
@@ -218,18 +218,18 @@ def ground(T, top, pools):
 
 STICK = {'T': ('mn_canvas', 7.6), 't': ('mn_canvas', 5.0)}
 FOOD = {
-    # corn dog: golden batter with a crisp uneven foot and one wavy line of mustard
-    'corndog': (['..qq..', '.qqpo.', 'qqpoYn', 'qppYom', 'qpYonm', 'qYpoom', 'qYpoom', 'qpYonm', 'qppYom', 'qqpoYm', 'qppoYm', '.noYm.', '..Tt..', '..Tt..', '..Tt..'],
-                inks('mn_fair_crust', Y=('mn_yellow', 8.4), **STICK)),
+    # waffle: a square golden grid, one corner dipped in chocolate
+    'waffle': (['qqqqqcCCc', 'qnqnqccCC', 'qqqqqqccc', 'qnqnqnqcc', 'qqqqqqqqp', 'qnqnqnqnp', 'qqqqqqqqp', 'qnqnqnqnp', 'ppppppppo', '...Tt....', '...Tt....', '...Tt....', '...Tt....'],
+               inks('mn_fair_crust', c=('mn_fair_choc', 2.6), C=('mn_fair_choc', 4.4), **STICK)),
     # corn on the cob: rows of kernels out of step, the husk pulled back below
     'corn': (['..qp...', '.prqo..', '.qorpn.', 'prqoqn.', 'qorqpm.', 'prqorn.', 'qorqom.', 'prqopnH', 'GorqogH', 'gGporGh', '.gGgGh.', '..hgh..', '...Tt..', '...Tt..', '...Tt..'],
              inks('mn_corn', G=('mn_husk', 6.4), g=('mn_husk', 4.2), H=('mn_husk', 3.2), h=('mn_husk', 2.0), **STICK)),
-    # pickle: a plump green gherkin, a little bent, with warts on its outline and pale broken streaks
-    'pickle': (['..opo.', '.oqqon', '.prpon', 'pqrpom', 'oqrqon', 'pqrponm', 'oqqpom', 'opqqon', '.opqpnm', '.noppom', '..nonm', '...ml.', '...Tt.', '...Tt.', '...Tt.'],
-               inks('mn_fair_pickle', **STICK)),
-    # frozen banana dipped in chocolate: sprinkles, and the bare fruit showing below an uneven edge
-    'banana': (['...pn.', '..pnnl', '.qPnml', '.pnmCl', 'qnYnml', 'pnnmPl', 'pCnnml', 'pnnYml', 'pnBmml', 'BBBBbm', '.BBBba', '..BBba', '...Tt.', '...Tt.', '...Tt.'],
-               inks('mn_fair_choc', P=('mn_pink', 8.0), Y=('mn_yellow', 7.4), C=('mn_teal', 7.4), B=('mn_corn', 9.0), b=('mn_corn', 7.4), a=('mn_corn', 4.6), **STICK)),
+    # ice lolly: a flat block with square shoulders, raspberry over cream, and a bite out of its corner
+    'lolly': (['QPPP..', 'QPPP..', 'QPPPo.', 'QPPPPo', 'QPPPPo', 'QPPPPo', 'WWWWWw', 'WWWWWw', 'WWWWWw', 'WWWWWw', 'WWWWWw', 'wwwwww', '..Tt..', '..Tt..', '..Tt..'],
+              dict(Q=('mn_pink', 7.4), P=('mn_pink', 6.0), o=('mn_pink', 4.6), W=('mn_yellow', 9.4), w=('mn_corn', 9.0), **STICK)),
+    # ring doughnut: pink icing with sprinkles over a golden foot, the wall seen through its hole
+    'doughnut': (['..QQP..', '.QYPPP.', 'QPPPCPo', 'QP...Yo', 'PC...Po', 'PPYPPPo', 'nPPPCom', '.nnnnm.', '...Tt..', '...Tt..', '...Tt..', '...Tt..', '...Tt..'],
+                 dict(Q=('mn_pink', 7.8), P=('mn_pink', 6.6), o=('mn_pink', 5.0), n=('mn_fair_crust', 5.6), m=('mn_fair_crust', 4.2), Y=('mn_yellow', 8.0), C=('mn_teal', 7.4), **STICK)),
     # candy apple: it stands on its own pool of red sugar with the stick up
     'apple': (['...Tt...', '...Tt...', '...Tt...', '...Tt...', '.oo..on.', 'oqqonool', 'qsrppoon', 'qrpppoom', 'pqpppoom', 'opppoonm', '.oooonl.', 'lmmmmmlk'],
               inks('mn_fair_candy', **STICK)),
@@ -246,7 +246,7 @@ FLOSS = ['..rrq.', '.rsrqq', 'rsrqrq', 'rrqqqp', '.qqpqo', '..qpo.', '...T..', '
 HEADS = {
     # the cook: brown skin, a folded white paper cap; looking at the fryer, at the customer, smiling
     'cook': ['.wWWWW.', '.vwwwww', '.hssss.', '.hsesex', '.zssssS', '.sssmm.', '..zss..'],
-    'cook glad': ['.wWWWW.', '.vwwwww', '.hssss.', '.hsesex', '.zssssS', '.ssmrm.', '..zss..'],
+    'cook glad': ['.wWWWW.', '.vwwwww', '.hssss.', '.hsesex', '.zssssS', '.smrrm.', '..zss..'],
     # a woman with dark hair in a tail, turned to the stall on the left
     'woman': ['..hhhh..', '.hhhhhh.', '.Sssshhh', '.esesshh', '.sssszhh', '.smmsz.h', '..sszz..'],
     'woman bite': ['..hhhh..', '.hhhhhh.', '.Sssshhh', '.lslsshh', '.sssszhh', '.mmssz.h', '..sszz..'],
@@ -257,7 +257,7 @@ HEADS = {
 WEAR = {
     'cook': dict(w=('mn_white', 6.4), W=('mn_white', 8.0), v=('mn_white', 3.4), h=('mn_hair', 1.0), s=('mn_skin', 4.6), S=('mn_skin', 5.6), x=('mn_skin', 4.6), z=('mn_skin', 3.0), e=('mn_hair', 0.4), m=('mn_skin', 3.7), r=('mn_skin', 3.0)),
     'woman': dict(h=('mn_hair', 2.0), s=('mn_skin', 7.4), S=('mn_skin', 8.4), z=('mn_skin', 6.0), e=('mn_hair', 1.8), l=('mn_skin', 5.0), m=('mn_skin', 5.4), r=('mn_red_cloth', 7.0)),
-    'child': dict(h=('mn_hair', 0.8), s=('mn_skin', 3.2), S=('mn_skin', 4.2), z=('mn_skin', 2.0), e=('mn_hair', 0.0), m=('mn_skin', 2.2)),
+    'child': dict(h=('mn_hair', 0.8), s=('mn_skin', 4.2), S=('mn_skin', 5.2), z=('mn_skin', 3.0), e=('mn_hair', 0.0), m=('mn_skin', 3.2)),
     'man': dict(g=('mn_grey_hair', 7.4), s=('mn_skin', 6.4), S=('mn_skin', 7.4), z=('mn_skin', 5.0), e=('mn_hair', 2.0), m=('mn_skin', 4.4)),
 }
 
@@ -275,41 +275,110 @@ def limb(T, pts, wide, ramp, step, shade=1.4):
     T.put(best < wide / 2, ramp, np.where(side > 0.3, step - shade, step))
 
 
-def hot_dog(T, x, y, up, look='plain', left=6, low=N):
-    """The corn dog in someone's hand at (x, y), three pixels thick: hanging from its stick (up=False) or held upright; look: raw, plain or dressed with mustard; left: how many of its six rows are not eaten yet; low: nothing shows from this row down (the oil)."""
-    d = -1 if up else 1
-    light = 2.6 if look == 'raw' else 0.0
-    for j in range(1, 3):
-        if y + d * j < low:
-            T.dot(x, y + d * j, 'mn_canvas', 7.6)
+def elbow_of(a, b, bone, turn):
+    """The elbow between a shoulder and a hand, for two bones of one length; turn: 1 or -1, the side it bends to."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = math.hypot(dx, dy)
+    if far > 2 * bone:
+        raise ValueError(f'the hand at {b} is {far:.1f} from the shoulder at {a}, the arm is {2 * bone}')
+    bend = math.sqrt(bone ** 2 - far ** 2 / 4) / far * turn
+    return a[0] + dx / 2 - dy * bend, a[1] + dy / 2 + dx * bend
+
+
+def fist(T, x, y, step, left=False):
+    """A closed hand three pixels across, its thumb on top, over the end of a forearm of two."""
+    T.sprite(['.S.', 'SSs', 'Sss'] if left else ['.S.', 'SSs', 'SSs'], int(round(x)) - 1, int(round(y)) + 1, dict(S=('mn_skin', step + 1.2), s=('mn_skin', step - 0.4)))
+
+
+def grip(T, x, y, step):
+    """The hand closed on the tongs: they begin under its fingers."""
+    T.sprite(['.SS.', 'SSSS', 'SssS'], int(round(x)) - 1, int(round(y)) + 1, dict(S=('mn_skin', step + 1.2), s=('mn_skin', step - 0.4)))
+
+def hanging_hand(T, x, y, step):
+    """An empty hand hanging down: two pixels wide, the thumb at its near side."""
+    T.sprite(['.Ss', 'SSs', '.Ss'], int(round(x)) - 1, int(round(y)) + 1, dict(S=('mn_skin', step + 1.2), s=('mn_skin', step - 0.4)))
+
+
+def open_hand(T, x, y, step, left=False, tilted=False):
+    """An open hand, empty: a palm of two, two fingers apart above it and the thumb out to the side; tilted: leaning to the right."""
+    rows = ['...S.S', 'S.SSSs', 'SSSSs.', '.SSs..'] if tilted else ['..S.s', 'S.S.s', 'SSSSs', '.SSs.']
+    T.sprite([row[::-1] for row in rows] if left else rows, int(round(x)) - 2, int(round(y)) + 1, dict(S=('mn_skin', step + 1.2), s=('mn_skin', step - 0.4)))
+
+
+BATTER = {'raw': ('mn_yellow', 8.0, 7.0, 5.6), 'plain': ('mn_fair_crust', 7.4, 6.2, 4.6), 'dressed': ('mn_fair_crust', 5.4, 4.6, 3.6)}
+
+
+def lying_dog(T, x, y, look, low=N):
+    """A corn dog on its side, its middle at (x, y): five by three, its pale stick out at the right; look: raw, plain or dressed with mustard; low: nothing shows from this row down (the oil)."""
+    ramp, *steps = BATTER[look]
+    for j, step in zip((-1, 0, 1), steps):
+        for i in range(-2, 3):
+            if y + j < low and not (j and i == -2):
+                T.dot(x + i, y + j, ramp, step)
+    if y < low:
+        T.dot(x + 3, y, 'mn_canvas', 8.4)
+        T.dot(x + 4, y, 'mn_canvas', 7.6)
+    if look == 'dressed':
+        for i, j in ((-2, 0), (-1, -1), (0, 0), (1, -1), (2, 0)):
+            T.dot(x + i, y + j, 'mn_yellow', 8.6)
+
+
+GRIP = {False: (5, 6), True: (5, 4)}     # from the hand to the middle of what his tongs hold; True: the face's short tongs
+
+
+def tongs(T, x, y, short):
+    """Steel tongs from the hand at (x, y) down to the right: a light prong and a dark one."""
+    x, y = (x + 1, y - 1) if short else (x, y)
+    for i in range(3 if short else 4):
+        T.dot(x + 1 + i, y + 2 + i, 'mn_steel', 9.0)
+        if i < 3:
+            T.dot(x + 2 + i, y + 2 + i, 'mn_steel', 3.0)
+
+
+def hung_tongs(T, x, y):
+    """The tongs hung on the pot's side, one pixel wide, down to row y."""
+    for j in range(5):
+        T.dot(x, y - j, 'mn_steel', 5.0 if j < 4 else 8.0)
+
+
+def hot_dog(T, x, y, look='plain', left=5, lean=0):
+    """The corn dog held up by its stick, the hand at (x, y): two pixels of stick between hand and food; left: how many of its five rows are not eaten yet (0: the bare stick); lean: columns the food's top leans to the right."""
+    ramp, *steps = BATTER[look]
+    for j in range(1, 4 if left else 6):
+        T.dot(x + lean * j / 8, y - j, 'mn_canvas', 8.0 if left else 9.6)
     for j in range(left):
-        at = y + d * (3 + j)
-        for i, step in ((-1, 7.2), (0, 5.8), (1, 4.0)):
-            if at < low and not (j == 5 and i and left == 6):
-                T.dot(x + i, at, 'mn_fair_crust', step + light)
-        if look == 'dressed' and 0 < j < 5:
-            T.dot(x + (0, 1, 0, -1)[j % 4], at, 'mn_yellow', 8.4)
-    if up and 0 < left < 6:
+        at, mid = y - 4 - j, x + lean * (4 + j) / 8
+        for i, step in zip((-1, 0, 1), steps):
+            if not (j == 4 and i):
+                T.dot(mid + i, at, ramp, step)
+        if look == 'dressed':
+            T.dot(mid + (1, 0, -1, 0, 0)[j], at, 'mn_yellow', 9.0)
+    if 0 < left < 5:
         for i, step in ((-1, 8.6), (0, 7.0), (1, 8.6)):
-            T.dot(x + i, y - 2 - left, *(('mn_fair_crust', step) if i else ('mn_red_cloth', step)))
+            T.dot(x + lean * (3 + left) / 8 + i, y - 3 - left, *(('mn_fair_crust', step) if i else ('mn_red_cloth', step)))
 
 
-# what the cook does in each of the 32 poses: the hand from his place (column, row above the counter), how far he has stepped to the right, the corn dog (plain, raw, dressed; hanging or up; in: left in the oil; None: gone), his head
-COOK = {0: (19, -13, 0, 'plain', 'cook glad'), 6: (15, -12, 0, 'plain', 'cook'), 7: (11, -12, 0, 'plain', 'cook'), 8: (11, -9, 0, 'plain', 'cook'), 10: (11, -12, 0, 'dressed', 'cook'), 11: (16, -8, 2, 'up', 'cook'), 12: (21, -6, 5, 'up', 'cook glad'),
-        13: (27, -4, 8, 'up', 'cook glad'), 15: (24, -5, 8, None, 'cook glad'), 17: (17, -5, 4, None, 'cook glad'), 18: (13, -2, 0, None, 'cook'), 19: (14, -12, 0, 'raw', 'cook'), 20: (19, -13, 0, 'raw', 'cook'), 21: (19, -9, 0, 'raw', 'cook'),
-        22: (19, -5, 0, 'raw', 'cook'), 23: (13, -5, 0, 'in', 'cook glad'), 29: (19, -5, 0, 'in', 'cook'), 30: (19, -8, 0, 'plain', 'cook'), 31: (19, -11, 0, 'plain', 'cook')}
-# what the customer does: rows of the corn dog left (None: no corn dog), the hand from her place (None: at the counter, where the cook hands it over), the head
-GUEST = {0: (None, (0, -12), 'woman'), 12: (None, (-2, -17), 'woman'), 13: (None, None, 'woman glad'), 15: (6, None, 'woman glad'), 16: (6, (1, -15), 'woman glad'), 17: (6, (2, -14), 'woman bite'), 19: (5, (3, -12), 'woman glad'), 22: (5, (2, -15), 'woman bite'),
-         23: (3, (3, -12), 'woman glad'), 26: (3, (2, -17), 'woman bite'), 27: (0, (3, -12), 'woman glad'), 30: (None, (0, -12), 'woman glad'), 31: (None, (0, -12), 'woman')}
+# what the cook does in each of the 32 poses: the hand from his place (column, row above the counter), how far he has stepped to the right, what he holds, his head. raw, plain, dressed: a corn dog lying in his tongs; tongs: empty; up: the corn dog by its stick; None: nothing
+COOK = {0: (14, -11, 2, 'plain', 'cook glad'), 6: (10, -11, -1, 'plain', 'cook'), 7: (6, -11, -4, 'plain', 'cook'), 8: (6, -10, -4, 'plain', 'cook'), 10: (9, -11, -2, 'dressed', 'cook'), 11: (17, -11, 5, 'dressed', 'cook'), 12: (24, -8, 9, 'up', 'cook glad'),
+        13: (28, -3, 12, 'up', 'cook glad'), 15: (22, -7, 9, None, 'cook glad'), 16: (19, -7, 6, None, 'cook glad'), 17: (14, -7, 2, None, 'cook glad'), 18: (7, -9, -3, 'tongs', 'cook'), 19: (10, -11, 0, 'raw', 'cook'), 20: (14, -11, 2, 'raw', 'cook'), 21: (14, -11, 2, 'raw', 'cook'),
+        22: (14, -9, 2, 'raw', 'cook'), 23: (12, -11, 1, 'tongs', 'cook glad'), 29: (14, -9, 2, 'plain', 'cook'), 30: (14, -10, 2, 'plain', 'cook'), 31: (14, -11, 2, 'plain', 'cook')}
+# the face's awning hangs lower: there his tongs are shorter, the hand two rows lower, and he carries the corn dog under the scallops
+COOK_FACE = {**{p: (x, y + 2 * (more[1] != 'up'), *more) for p, (x, y, *more) in COOK.items()}, 12: (27, -5, 12, 'up', 'cook glad'), 15: (22, -6, 9, None, 'cook glad'), 16: (19, -6, 6, None, 'cook glad'), 17: (14, -6, 2, None, 'cook glad')}
+FRYING = (22, 29)      # the poses in which the corn dog lies in the oil
+# what the customer does: rows of the corn dog left (0: the bare stick, None: nothing), the hand from her place (None: at the counter, where the cook hands it over; REST: beside the thigh), the head. She eats with the elbow at her ribs and the forearm up
+REST = (1, -9.5)
+GUEST = {0: (None, REST, 'woman'), 12: (None, (-1, -20), 'woman'), 13: (None, None, 'woman glad'), 15: (5, None, 'woman glad'), 16: (5, (-1, -17), 'woman glad'), 17: (5, (0, -18), 'woman bite'), 19: (4, (-1, -17), 'woman glad'), 22: (4, (0, -18), 'woman bite'),
+         23: (2, (-1, -17), 'woman glad'), 26: (2, (0, -18), 'woman bite'), 27: (0, (-1, -17), 'woman glad'), 29: (None, REST, 'woman glad'), 31: (None, REST, 'woman')}
+COOK_BONE, GUEST_BONE = 4.85, 4.75     # upper arm, and forearm to the hand: an arm never changes length
 
 
 def now(table, p):
     return table[max(k for k in table if k <= p)]
 
 
-def cook(T, x, row, sink, p):
+def cook(T, x, row, sink, does):
     """The cook behind the counter whose top is `row`, seen to the waist, `sink` rows lower where there is less room."""
-    _, _, lean, _, head = now(COOK, p)
+    _, _, lean, _, head = does
     b, low = x + lean, row + sink
     blue, pale = 'mn_blue_cloth', 'mn_white'
     T.put((YY >= low - 9) & (YY <= row) & (XX >= b) & (XX <= b + 9) & ~((YY == low - 9) & ((XX < b + 2) | (XX > b + 7))), blue, np.where(XX > b + 7, 3.0, 4.6))
@@ -317,17 +386,32 @@ def cook(T, x, row, sink, p):
     for y in (low - 8, low - 7):
         T.dot(b + 3, y, pale, 6.4)
         T.dot(b + 6, y, pale, 5.0)
-    T.sprite(HEADS[head], b + 1, low - 9, WEAR['cook'])
-    limb(T, ((b + 1, low - 7), (b - 0.4, low - 4), (b + 1.5, low - 1)), 2.6, blue, 4.2)
+    T.sprite(HEADS[head][sink > 0:], b + 1, low - 9, WEAR['cook'])     # under the face's low awning a flatter cap
+    limb(T, ((b + 1, low - 7), (b - 0.4, min(low - 4, row - 3))), 2.6, blue, 4.2)     # his other arm hangs, the hand at the counter
+    T.sprite(['Ss', 'Ss.', 'SSs'], int(b) - 1, row, dict(S=('mn_skin', 5.6), s=('mn_skin', 4.4)))
 
 
-def arm(T, x, row, sink, p):
+def arm(T, x, row, sink, p, does):
     """The arm he works with, over everything on the counter."""
-    hx, hy, lean, _, _ = now(COOK, p)
-    sx, sy, hx, hy = x + lean + 8, row + sink - 7.4, x + hx, row + hy
-    ex, ey = (sx + hx) / 2, max((sy + hy) / 2 + 1.6, sy)
-    limb(T, ((ex - 0.5, ey), (hx, hy)), 2.2, 'mn_skin', 5.0)
+    hx, hy, lean, dog, _ = does
+    sx, sy, hx, hy = x + lean + 8, row + sink - 8 - 0.4 * (sink > 0), x + hx, row + hy
+    ex, ey = elbow_of((sx, sy), (hx, hy), COOK_BONE, 1)
+    limb(T, ((ex, ey), (hx, hy)), 2.2, 'mn_skin', 5.0)
     limb(T, ((sx, sy), (ex, ey)), 3.2, 'mn_blue_cloth', 5.4)
+    if dog and dog != 'up':                                   # the wrist, over the sleeve's end, so that the hand is never loose
+        far = math.hypot(ex - hx, ey - hy)
+        limb(T, ((hx + (ex - hx) * 3.6 / far, hy + (ey - hy) * 3.6 / far), (hx, hy)), 2.2, 'mn_skin', 5.0)
+    if dog == 'up':
+        hot_dog(T, hx + (p in (13, 14)), hy, 'dressed', lean=0 if p in (13, 14) else 2)
+    elif dog:
+        if dog != 'tongs' and not FRYING[0] <= p <= FRYING[1]:
+            gx, gy = GRIP[sink > 0]
+            lying_dog(T, hx + gx, hy + gy, dog)
+        tongs(T, hx, hy, sink > 0)
+    if p in (15, 16, 17):                                         # a small wave beside the shoulder
+        open_hand(T, hx, hy, 5.0, tilted=True)
+    else:
+        (grip if dog and dog != 'up' else fist)(T, hx, hy, 5.0)
 
 
 def steam(T, x, row, hem, p):
@@ -373,9 +457,9 @@ def person(T, kind, x, foot, tall, top, legs, hold=None, flip=False):
 
 PLAN = {
     True: dict(stars=((51, 1, 7.0), (61, 14, 6.0)), sky=((0, 1.0), (14, 2.4), (28, 4.2), (40, 6.4)), hub=(57, 20), reach=17, small=False, land=41, awning=(2, 11), waist=34, sink=0, shelf=51, foot=59, cook=14),
-    False: dict(stars=((5, 5, 7.0), (11, 17, 6.0), (2, 14, 5.6), (52, 3, 6.0), (60, 8, 7.4)), sky=((0, 0.6), (14, 1.6), (24, 2.8), (34, 4.6), (42, 6.4)), hub=(63.5, 26.5), reach=8.5, small=True, land=44, awning=(25, 29), waist=44, sink=2, shelf=58, foot=60, cook=14),
+    False: dict(stars=((5, 5, 7.0), (11, 17, 6.0), (2, 14, 5.6), (52, 3, 6.0), (60, 8, 7.4)), sky=((0, 0.6), (14, 1.6), (24, 2.8), (34, 4.6), (42, 6.4)), hub=(63.5, 26.5), reach=8.5, small=True, land=44, awning=(25, 29), waist=44, sink=4, shelf=58, foot=60, cook=14),
 }
-RACK = (('corndog', 1), ('pickle', 7), ('corn', 14), ('banana', 21), ('apple', 29), ('berries', 38))
+RACK = (('corn', 0), ('doughnut', 7), ('waffle', 14), ('apple', 23), ('berries', 32), ('lolly', 39))
 EDGE = 45             # the stall's last column
 
 
@@ -391,21 +475,17 @@ def stall(T, P, art):
 
 
 def front(T, P, art):
-    """The steel edge of the counter, the rack that holds the sticks and the painted front of the stall with a plain neon arrow."""
+    """The steel edge of the counter, the rack that holds the sticks and the painted front of the stall with a border of round bulbs."""
     shelf = P['shelf']
     T.put((XX <= EDGE + 1) & (YY == shelf), 'mn_white', 8.0)
     T.put((XX <= EDGE + 1) & (YY == shelf + 1), 'mn_white', 4.6)
     T.put((XX <= EDGE) & (YY > shelf + 1) & (YY <= 61), 'mn_pink', 2.6)
     T.put((XX <= EDGE) & (YY == shelf + 2), 'mn_pink', 1.2)
     if art:
-        mid = shelf + 6
-        for x in range(8, 36):
-            for y in (mid - 1, mid + 1):
-                if x < 31:
-                    T.dot(x, y, 'mn_yellow', 7.0)
-            T.dot(x, mid, 'mn_yellow', 1.6)
-        T.sprite(['YY.....', 'YyYY...', 'YyyyYY.', 'yyyyyyY', 'YyyyYY.', 'YyYY...', 'YY.....'], 30, mid + 3, dict(Y=('mn_yellow', 7.0), y=('mn_yellow', 1.6)))
-        T.dot(7, mid, 'mn_yellow', 7.0)
+        for y in (shelf + 4, shelf + 9):                  # a plain painted border: a row of round bulbs between two lines
+            T.put((XX <= EDGE) & (YY == y), 'mn_pink', 4.4)
+        for x in range(2, EDGE, 5):
+            T.sprite(['Yy', 'yy'], x, shelf + 7, dict(Y=('mn_yellow', 8.4), y=('mn_yellow', 6.4)))
 
 
 def awning(T, P, art):
@@ -448,15 +528,14 @@ def scene(art, p=0):
     stall(T, P, art)
     x, row, sink = P['cook'], P['waist'], P['sink']
     steam(T, x, row, P['awning'][1], p)
-    cook(T, x, row, sink, p)
+    does = now(COOK if art else COOK_FACE, p)
+    cook(T, x, row, sink, does)
     station(T, x, row, p)
-    ax, ay, _, dog, _ = now(COOK, p)
-    if dog == 'in':
-        T.dot(x + 19, row - 5, 'mn_canvas', 7.6)
-        T.dot(x + 19, row - 4, 'mn_canvas', 7.6)
-    elif dog:
-        hot_dog(T, x + ax, row + ay, dog == 'up', 'dressed' if dog == 'up' else dog, low=row - 3)
-    arm(T, x, row, sink, p)
+    if FRYING[0] <= p <= FRYING[1]:                          # on its side in the oil, its stick over the rim
+        lying_dog(T, x + 19, row - 4, 'raw' if p < 26 else 'plain', row - 3)
+    if 12 <= p <= 17:                                         # the tongs hang on the mustard pot's side
+        hung_tongs(T, x + 13, row)
+    arm(T, x, row, sink, p, does)
     T.put((XX <= EDGE) & (YY == row + 1), 'mn_steel', 8.0)
     T.put((XX <= EDGE) & (YY == row + 2), 'mn_steel', 4.0)
     food(T, P)
@@ -464,24 +543,62 @@ def scene(art, p=0):
     awning(T, P, art)
     left, hand, head = now(GUEST, p)
     foot = P['foot']
-    gx, gy = (x + 27, row - 3) if hand is None else (46 + hand[0], foot + hand[1])
+    gx, gy = (x + 30, row - 2) if hand is None else (46 + hand[0], foot + hand[1])
     person(T, 'man', 57, foot - 2, 28, ('mn_violet_cloth', 4.6), ('mn_canvas', 3.0))
     person(T, head, 47, foot, 28, ('mn_canoe', 5.6), ('mn_blue_cloth', 3.4))
+    # her other arm hangs along her far side, the hand behind the child
+    ex, ey = elbow_of((53, foot - 18.5), (54, foot - 9.6), GUEST_BONE, -1)
+    limb(T, ((53, foot - 18.5), (ex, ey)), 3.0, 'mn_canoe', 4.2)
+    limb(T, ((ex, ey), (54, foot - 9.6)), 2.2, 'mn_skin', 6.0)
     sx, sy = 48, foot - 18.5
-    ex, ey = (sx + gx) / 2 + (1.0 if gy > sy else 0), max((sy + gy) / 2 + 2.4, sy + 1.5)
-    limb(T, ((sx, sy), (ex, ey)), 3.0, 'mn_canoe', 6.6)
+    ex, ey = elbow_of((sx, sy), (gx, gy), GUEST_BONE, 1 if hand == REST else -1)
+    limb(T, ((sx, sy), (ex, ey)), 2.6 if hand is None else 3.0, 'mn_canoe', 6.6)
     if left is not None:
-        hot_dog(T, gx, gy, True, 'dressed', left)
-    limb(T, ((ex, ey), (gx, gy)), 2.2, 'mn_skin', 7.4)
+        hot_dog(T, gx, gy, 'dressed', left)
+    limb(T, ((ex, ey), (gx, gy)), 1.9 if hand is None else 2.2, 'mn_skin', 7.4)
+    if hand == REST:
+        hanging_hand(T, gx, gy, 7.4)
+    else:
+        (open_hand if p == 12 else fist)(T, gx, gy, 7.4, True)
     person(T, 'child', 51, foot + 2, 19, ('mn_orange_cloth', 5.0), ('mn_teal', 3.0))
     T.sprite(FLOSS, 58, foot - 6, inks('mn_pink', T=('mn_canvas', 8.0)))
-    limb(T, ((56.6, foot - 8), (58.4, foot - 6), (60.6, foot - 7)), 2.0, 'mn_skin', 3.6)
+    limb(T, ((56.6, foot - 8), (58.4, foot - 6), (60.6, foot - 7)), 2.0, 'mn_skin', 4.6)
     T.lay(im)
     return im
 
 
 def frame_at(p, art):
     return scene(art, p)
+
+
+# The colours the picture was approved in, fitted to it once: written down, so that a change to one figure cannot
+# shift a colour anywhere else. TIES: the tones that lay between two of them.
+PALETTE = """
+    120E24 134971 145434 14587C 166A86 181854 187C90 191127 1A8E9A 1B1B5A 1CA0A4 1D1D60 1E2A46 1E8A48 1F1F66 216B35
+    22226C 242472 26182E 262678 2A297D 2C508A 2E2C82 2E8236 323087 345C96 36338C 383179 3A3691 3B3482 3BA34E 3C2D72
+    3C68A2 3E3786 3E3A96 3F2D7D 40202E 423A8A 423D9B 4474AE 453C8F 4640A0 473387 48803E 493F93 4A3373 4AB051 4C4298
+    4C43A4 4CDCC8 4E3990 4EB8B6 4F9939 50459C 51428B 516889 5281B8 5346A7 5348A0 551964 562C30 57419B 583A76 584BA5
+    588C42 593B80 594997 5A3585 5B4AAA 5C7494 5F398B 604DAD 614FA1 62438F 624D8F 664179 6650B0 665197 6754A8 679845
+    684799 6AC4BF 6B4CAA 6B559D 6C0D38 6D3A33 6D53B4 6E4DA0 6E9BCA 6EC65D 7059A3 70B03C 743D8B 744789 74487C 744AA4
+    7456B7 755CAA 765898 783E4A 7A58BB 7B5E9F 7B60B0 7C4594 7C54AC 7E5E60 8062A6 825EBC 83499E 8364B3 8466AB 855177
+    869BB2 86B04C 86D0C8 884DA4 8869B0 8A533D 8A5CB3 8A63BE 8B5BAB 8E4491 8E68B8 8E6BA7 9051A9 905395 916DAB 922580
+    92F0DA 936EB9 94103C 94B958 9570B0 9655AC 965A72 965AA0 9662BA 96C652 985E42 9B74B8 9B7765 9FDAD1 A153A8 A164AD
+    A26ABD A2C263 A55028 A579BD A57BB4 A66A46 A74C98 A7636D A97EB9 A984CB AA59AD AB519D AD61A1 AE6EB3 B081BF B255A6
+    B2764F B466A9 B6C4DC B8183A B86C68 B86FBA B886C1 B8906A B8E4DA B959AB BA6EB1 BCDC68 BE6424 BE8258 BECAD4 BED47A
+    BF7BB7 C45FB0 C4D0E2 C67B65 C683BC C76DA9 C8DA88 CA8E61 CC9658 CCD6DD CEA877 CFECE2 D37B2F D48A62 D69A6A D9DDE2
+    DC2038 DC3A98 DC9030 DD5E2A DE8634 DEA576 E2995F E47BB5 E5489F E5B083 E6F4EA E77DB9 E8923A ECBB90 ED81BD EE3840
+    EE57A6 EEA24A F0D29A F2EEE4 F4B25B F5B72F F6DBA5 F7CFAA F88438 FA8969 FAC43D FAF4E6 FBE4B0 FF5048 FF74B4 FF7A6E
+    FF86BD FF94C4 FF9E48 FFA494 FFB4D4 FFCCC0 FFD2E5 FFD350 FFDA63 FFDA8E FFE073 FFE684 FFEE9E FFF2C4 FFF3B7 FFF8E8
+""".split()
+TIES = {'#AD6CAA': '#B466A9', '#A77CB7': '#A57BB4', '#75529E': '#6E4DA0', '#8F6CB2': '#916DAB', '#8667B4':
+        '#8869B0', '#955CA8': '#965AA0', '#684C97': '#684799', '#A35AAA': '#AA59AD'}
+
+
+def approved(c, near=dict(TIES)):
+    """The approved colour nearest to c."""
+    if c not in near:
+        near[c] = '#' + min(PALETTE, key=lambda q: sum((a - b) ** 2 for a, b in zip(rgb(c), rgb('#' + q))))
+    return near[c]
 
 
 _CACHE = {}
@@ -494,7 +611,7 @@ def film(art):
 
 
 def paint_version(v):
-    pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in film(v.art)], 'stall')
+    pk.press(v, [{(x, y): approved(hexc(im[y, x])) for y in range(N) for x in range(N)} for im in film(v.art)], 'stall')
 
 
 if __name__ == '__main__':
