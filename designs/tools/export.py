@@ -212,6 +212,8 @@ COLLECTIONS = [
      "Mississippi in late winter: a juke joint at night, hot tamales, camellias in bloom and an island of white sand."),
     ("netherlands", "Netherlands",
      "The Netherlands in spring: orange boats on a canal, striped tulip fields, waiting cyclists and a walk over the sea floor."),
+    ("ohio", "Ohio",
+     "Ohio at the first thaw: a cave waterfall, salamanders crossing a road, sap by sled and herons high in bare trees."),
 ]
 
 MEMBERS = {
@@ -516,6 +518,9 @@ MEMBERS = {
     "netherlands": ["storm-barrier", "giethoorn-punt", "utrecht-wharf", "kings-day-boats", "tulip-heading",
                  "godwit-meadow", "wadden-walk", "drawbridge-bikes", "frisian-sails", "afsluitdijk-headwind",
                  "veluwe-piglets", "blanket-market", "flower-auction", "poffertjes-pan"],
+    "ohio": ["toledo-glass", "salamander-night", "coaster-asleep", "erie-ice-shove", "pierogi-friday",
+                 "ash-cave", "sap-sled", "heron-treetops", "glacial-grooves", "buckeye-candies",
+                 "skunk-cabbage-thaw", "chili-spaghetti", "woodcock-dance", "dayton-hangar"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
