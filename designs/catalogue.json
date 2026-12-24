@@ -475,6 +475,11 @@
    "id": "france",
    "title": "France",
    "about": "France in winter: flamingos in the Camargue, a storm at the lighthouse, pancakes and yellow mimosa above the bay."
+  },
+  {
+   "id": "mexico",
+   "title": "Mexico",
+   "about": "Mexico in early spring: grey whales, purple jacarandas, butterflies in the firs and flower boats on old canals."
   }
  ],
  "designs": [
@@ -27114,6 +27119,333 @@
     "title": "The Arcade",
     "description": "Rain on the glass roof of a Paris arcade, seen from inside a toy-shop window: a little train runs round, and two people who really must go stay for once more.",
     "gif": "gallery/paris-arcade-art.gif"
+   }
+  },
+  {
+   "template": "grey-whale-lagoon",
+   "title": "Whale Nursery",
+   "description": "A grey whale and her calf rest in a glassy desert lagoon in Baja California, pale dunes behind them. She breathes out a tall heart of mist; the calf tries, rolls over her back, tries again, and with a lift from below at last blows a small one of its own, just as three pelicans glide past.",
+   "tags": [
+    "greywhale",
+    "bajacalifornia",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "nature",
+   "face_gif": "gallery/grey-whale-lagoon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "grey-whale-lagoon-art",
+    "title": "Whale Nursery",
+    "description": "A grey whale and her calf rest in a glassy desert lagoon in Baja California, pale dunes behind them. She breathes out a tall heart of mist; the calf tries, rolls over her back, tries again, and with a lift from below at last blows a small one of its own, just as three pelicans glide past.",
+    "gif": "gallery/grey-whale-lagoon-art.gif"
+   }
+  },
+  {
+   "template": "balloon-seller",
+   "title": "The Balloon Seller",
+   "description": "Half hidden under a huge bright bunch, a balloon seller crosses a Mexico City park beneath violet jacarandas. One balloon slips away and a child points at it, but the seller sees nothing except balloons and goes to look on the wrong side. The child takes it by the string and brings it back.",
+   "tags": [
+    "mexicocity",
+    "jacaranda",
+    "balloons",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "creative",
+   "face_gif": "gallery/balloon-seller.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "balloon-seller-art",
+    "title": "The Balloon Seller",
+    "description": "Half hidden under a huge bright bunch, a balloon seller crosses a Mexico City park beneath violet jacarandas. One balloon slips away and a child points at it, but the seller sees nothing except balloons and goes to look on the wrong side. The child takes it by the string and brings it back.",
+    "gif": "gallery/balloon-seller-art.gif"
+   }
+  },
+  {
+   "template": "cortez-cactus-island",
+   "title": "Cactus Island",
+   "description": "Giant cardón cacti stand in the last sun on a red desert island in the Sea of Cortez, above a turquoise cove with a kayak on the sand. Three blue-footed boobies fold up and dive, one after another. The fourth lifts one blue foot, then the other, and thinks about it.",
+   "tags": [
+    "seaofcortez",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "nature",
+   "face_gif": "gallery/cortez-cactus-island.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "cortez-cactus-island-art",
+    "title": "Cactus Island",
+    "description": "Giant cardón cacti stand in the last sun on a red desert island in the Sea of Cortez, above a turquoise cove with a kayak on the sand. Three blue-footed boobies fold up and dive, one after another. The fourth lifts one blue foot, then the other, and thinks about it.",
+    "gif": "gallery/cortez-cactus-island-art.gif"
+   }
+  },
+  {
+   "template": "blue-corn-tortillas",
+   "title": "Hot off the Griddle",
+   "description": "Blue corn tortillas puff up one after another on a round clay griddle over a wood fire, in the morning smoke of an Oaxaca courtyard. A passing hen ducks at every puff, and when the last one swells into a balloon she fluffs herself up to exactly the same size.",
+   "tags": [
+    "tortillas",
+    "oaxaca",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "creative",
+   "face_gif": "gallery/blue-corn-tortillas.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "blue-corn-tortillas-art",
+    "title": "Hot off the Griddle",
+    "description": "Blue corn tortillas puff up one after another on a round clay griddle over a wood fire, in the morning smoke of an Oaxaca courtyard. A passing hen ducks at every puff, and when the last one swells into a balloon she fluffs herself up to exactly the same size.",
+    "gif": "gallery/blue-corn-tortillas-art.gif"
+   }
+  },
+  {
+   "template": "xochimilco-boats",
+   "title": "Flower Boats",
+   "description": "Flat boats under bright flower arches drift on a green canal in Xochimilco, below tall slim willows. The floating kitchen passes a bowl across on a paddle, and its wake rocks the marimba boat: the marimba slides along the deck, the players hurry after it and never miss a note.",
+   "tags": [
+    "xochimilco",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "creative",
+   "face_gif": "gallery/xochimilco-boats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "xochimilco-boats-art",
+    "title": "Flower Boats",
+    "description": "Flat boats under bright flower arches drift on a green canal in Xochimilco, below tall slim willows. The floating kitchen passes a bowl across on a paddle, and its wake rocks the marimba boat: the marimba slides along the deck, the players hurry after it and never miss a note.",
+    "gif": "gallery/xochimilco-boats-art.gif"
+   }
+  },
+  {
+   "template": "monarch-firs",
+   "title": "A Forest of Butterflies",
+   "description": "Monarch butterflies sleep in long orange bunches under the firs of Michoacán. A shaft of sun finds one bough, it bursts into the air, and two walkers look up: one butterfly has chosen a hat, and nobody dares to breathe until it goes home.",
+   "tags": [
+    "monarchbutterfly",
+    "michoacan",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "nature",
+   "face_gif": "gallery/monarch-firs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "monarch-firs-art",
+    "title": "A Forest of Butterflies",
+    "description": "Monarch butterflies sleep in long orange bunches under the firs of Michoacán. A shaft of sun finds one bough, it bursts into the air, and two walkers look up: one butterfly has chosen a hat, and nobody dares to breathe until it goes home.",
+    "gif": "gallery/monarch-firs-art.gif"
+   }
+  },
+  {
+   "template": "guanajuato-dusk",
+   "title": "Hill of Colours",
+   "description": "Houses in every colour climb both sides of a ravine in Guanajuato at dusk, and two small funicular cars pass on the slope. Somebody waters a roof garden, and each time the can tips, windows light up across the ravine. The neighbour opposite holds up a pot and points at a dark window.",
+   "tags": [
+    "guanajuato",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "creative",
+   "face_gif": "gallery/guanajuato-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "guanajuato-dusk-art",
+    "title": "Hill of Colours",
+    "description": "Houses in every colour climb both sides of a ravine in Guanajuato at dusk, and two small funicular cars pass on the slope. Somebody waters a roof garden, and each time the can tips, windows light up across the ravine. The neighbour opposite holds up a pot and points at a dark window.",
+    "gif": "gallery/guanajuato-dusk-art.gif"
+   }
+  },
+  {
+   "template": "bacalar-lagoon",
+   "title": "Lagoon of Seven Blues",
+   "description": "Bacalar's clear lagoon lies in bands from white sand to deep blue. A small sailing boat slides over its own shadow, a child cannonballs off the end of a wooden jetty, and the splash lands on somebody dozing in a hammock over the water, who has a foot trailing and knows how to answer.",
+   "tags": [
+    "bacalar",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "nature",
+   "face_gif": "gallery/bacalar-lagoon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "bacalar-lagoon-art",
+    "title": "Lagoon of Seven Blues",
+    "description": "Bacalar's clear lagoon lies in bands from white sand to deep blue. A small sailing boat slides over its own shadow, a child cannonballs off the end of a wooden jetty, and the splash lands on somebody dozing in a hammock over the water, who has a foot trailing and knows how to answer.",
+    "gif": "gallery/bacalar-lagoon-art.gif"
+   }
+  },
+  {
+   "template": "talavera-painter",
+   "title": "The Tile Painter",
+   "description": "In a sunny workshop in Puebla a potter paints a blue swirl on a white tile, stroke by stroke, while a kiln glows at the back. The parrot on the plates looks at it and shakes its head. Then it dips one toe in the blue and adds the missing dot itself.",
+   "tags": [
+    "puebla",
+    "mexico",
+    "parrot",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "creative",
+   "face_gif": "gallery/talavera-painter.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "talavera-painter-art",
+    "title": "The Tile Painter",
+    "description": "In a sunny workshop in Puebla a potter paints a blue swirl on a white tile, stroke by stroke, while a kiln glows at the back. The parrot on the plates looks at it and shakes its head. Then it dips one toe in the blue and adds the missing dot itself.",
+    "gif": "gallery/talavera-painter-art.gif"
+   }
+  },
+  {
+   "template": "blue-agave-rows",
+   "title": "Blue Agave",
+   "description": "Rows of spiky blue agave climb the red hills of Jalisco toward a dark old volcano at sunset. A farm worker trims the low leaves and hangs a hat on a post. The horse in the shade picks it up, holds it high while the worker looks for it, and sets it back on its owner's head.",
+   "tags": [
+    "jalisco",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "nature",
+   "face_gif": "gallery/blue-agave-rows.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "blue-agave-rows-art",
+    "title": "Blue Agave",
+    "description": "Rows of spiky blue agave climb the red hills of Jalisco toward a dark old volcano at sunset. A farm worker trims the low leaves and hangs a hat on a post. The horse in the shade picks it up, holds it high while the worker looks for it, and sets it back on its owner's head.",
+    "gif": "gallery/blue-agave-rows-art.gif"
+   }
+  },
+  {
+   "template": "copper-canyon-rail",
+   "title": "Copper Canyon",
+   "description": "A small train eases out of a tunnel onto a ledge high in Mexico's Copper Canyon, green and rust ridges folding away below. Three passengers lean from the open window; then a gust takes hold of a hat, and three hands go up to three heads.",
+   "tags": [
+    "coppercanyon",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "nature",
+   "face_gif": "gallery/copper-canyon-rail.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "copper-canyon-rail-art",
+    "title": "Copper Canyon",
+    "description": "A small train eases out of a tunnel onto a ledge high in Mexico's Copper Canyon, green and rust ridges folding away below. Three passengers lean from the open window; then a gust takes hold of a hat, and three hands go up to three heads.",
+    "gif": "gallery/copper-canyon-rail-art.gif"
+   }
+  },
+  {
+   "template": "axolotl-canal",
+   "title": "Under the Canal",
+   "description": "Under a garden island in Xochimilco small wild axolotls walk over the canal bed among willow roots and water plants. One of them leans on a reed that turns out to be a heron's leg. When a boat's shadow slides over, everybody stops with a foot in the air, the heron too.",
+   "tags": [
+    "axolotl",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "nature",
+   "face_gif": "gallery/axolotl-canal.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "axolotl-canal-art",
+    "title": "Under the Canal",
+    "description": "Under a garden island in Xochimilco small wild axolotls walk over the canal bed among willow roots and water plants. One of them leans on a reed that turns out to be a heron's leg. When a boat's shadow slides over, everybody stops with a foot in the air, the heron too.",
+    "gif": "gallery/axolotl-canal-art.gif"
+   }
+  },
+  {
+   "template": "mole-market",
+   "title": "Mole Market",
+   "description": "Bars of sun fall through the roof of a covered market in Oaxaca onto tall cones of red, black, green and golden mole paste. A customer tastes the red and nods, tastes the black and fans, and holds out a hand for the green. The seller looks at that one for a while, then eats it.",
+   "tags": [
+    "oaxaca",
+    "mole",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "creative",
+   "face_gif": "gallery/mole-market.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mole-market-art",
+    "title": "Mole Market",
+    "description": "Bars of sun fall through the roof of a covered market in Oaxaca onto tall cones of red, black, green and golden mole paste. A customer tastes the red and nods, tastes the black and fans, and holds out a hand for the green. The seller looks at that one for a while, then eats it.",
+    "gif": "gallery/mole-market-art.gif"
+   }
+  },
+  {
+   "template": "quebrada-divers",
+   "title": "The Cliff Divers",
+   "description": "Dusk at La Quebrada in Acapulco. A diver leaps from a high dark cliff with arms spread and folds together above the narrow cleft just as the swell fills it. The crowd's lights go up on the terraces, and the second diver, still dry, takes the bows. Then the first one climbs back up.",
+   "tags": [
+    "acapulco",
+    "mexico",
+    "pixelart"
+   ],
+   "collection": "mexico",
+   "category": "creative",
+   "face_gif": "gallery/quebrada-divers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "quebrada-divers-art",
+    "title": "The Cliff Divers",
+    "description": "Dusk at La Quebrada in Acapulco. A diver leaps from a high dark cliff with arms spread and folds together above the narrow cleft just as the swell fills it. The crowd's lights go up on the terraces, and the second diver, still dry, takes the bows. Then the first one climbs back up.",
+    "gif": "gallery/quebrada-divers-art.gif"
    }
   }
  ]

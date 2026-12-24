@@ -206,6 +206,8 @@ COLLECTIONS = [
      "Spain in February: almond blossom, storks on old towers, a snowy volcano above the clouds and churros at breakfast."),
     ("france", "France",
      "France in winter: flamingos in the Camargue, a storm at the lighthouse, pancakes and yellow mimosa above the bay."),
+    ("mexico", "Mexico",
+     "Mexico in early spring: grey whales, purple jacarandas, butterflies in the firs and flower boats on old canals."),
 ]
 
 MEMBERS = {
@@ -501,6 +503,9 @@ MEMBERS = {
                  "seine-bookstalls", "mont-blanc-ridge", "truffle-oaks", "pont-du-gard-frost",
                  "chenonceau-mist", "petanque-planes", "menton-lemons", "auvergne-volcanoes",
                  "carcassonne-snow", "paris-arcade"],
+    "mexico": ["grey-whale-lagoon", "balloon-seller", "cortez-cactus-island", "blue-corn-tortillas",
+                 "xochimilco-boats", "monarch-firs", "guanajuato-dusk", "bacalar-lagoon", "talavera-painter",
+                 "blue-agave-rows", "copper-canyon-rail", "axolotl-canal", "mole-market", "quebrada-divers"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
