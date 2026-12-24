@@ -295,7 +295,7 @@ SORTER_INK = dict(c=('pe_marram', 7.0), C=('pe_marram', 5.0), h=('pe_fox', 1.6),
 
 
 def seg(T, a, b, name, step):
-    n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1))
+    n = math.ceil(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1))
     for i in range(n + 1):
         T.dot(math.floor(a[0] + (b[0] - a[0]) * i / n + 0.5), math.floor(a[1] + (b[1] - a[1]) * i / n + 0.5), name, step)
 
@@ -403,40 +403,53 @@ def tonger(T, p, x0, r):
     T.sprite(TONGER['back' if pose == 'back' else 'work'], x0 + 24 - 4 * (pose == 'over'), r, TONGER_INK)
 
 
+REACH = dict(tonger=4.15, sorter=3.15)          # the upper arm, and as long the forearm
+
+
+def elbow(a, b, bone, side):
+    """The elbow of an arm of two equal bones between shoulder and hand; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = max(math.hypot(dx, dy), 0.1)
+    if far > 2 * bone + 0.05:
+        raise ValueError(f'out of reach: {a} to {b} is {far:.1f}')
+    out = side * math.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
 def sleeve(T, joints, ink, shade):
-    """An arm two rows deep through shoulder, elbow and wrist."""
+    """An arm two pixels thick through shoulder, elbow and wrist, the lower or hinder pixel in shade."""
     for lower, c in ((1, shade), (0, ink)):
         for a, b in zip(joints, joints[1:]):
-            seg(T, (a[0], a[1] + lower), (b[0], b[1] + lower), *c)
+            steep = abs(b[1] - a[1]) > abs(b[0] - a[0])
+            seg(T, (a[0] + lower * steep, a[1] + lower * (not steep)), (b[0] + lower * steep, b[1] + lower * (not steep)), *c)
 
 
 def grips(p, x0, r):
-    """Where the far hand holds the left shaft and the near hand the right one."""
+    """Where the far hand holds the left shaft and the near hand the right one: the middle of each fist."""
     bx, by, left, right = tongs_at(p, x0, r)
     pin = (bx, by - 4)
-    row = min(r - 7, pin[1] - 2)
-    return (pole_at(left, pin, row - 2), row - 2), (pole_at(right, pin, row), row)
+    row = max(r - 12, min(r - 6 - (WORK[p][5] == 'back'), pin[1] - 2))
+    return (pole_at(left, pin, row - 3), row - 3), (pole_at(right, pin, row), row)
 
 
 def arms(T, p, x0, r, near):
-    """One arm of the tonger, from the shoulder to the hand on its shaft."""
-    far_hand, near_hand = grips(p, x0, r)
+    """One arm of the tonger, from the shoulder to the hand on its shaft; the elbow hangs below the line between them."""
+    hand = grips(p, x0, r)[near]
     x = x0 + 24 + (2 if WORK[p][5] == 'back' else -4 if WORK[p][5] == 'over' else 0)
-    hand = near_hand if near else far_hand
-    sh = (x + 5, r - 9) if near else (x + 1, r - 10)
-    elbow = (x + 3, max(r - 7, hand[1])) if near else ((sh[0] + hand[0]) // 2 + 1, max(r - 8, hand[1]))
-    sleeve(T, (sh, elbow, (hand[0] + 2, hand[1])), TONGER_INK['l'], TONGER_INK['L'])
+    sh, to = (x + 4 - (WORK[p][5] == 'over'), r - 9) if near else (x + 1, r - 10), (hand[0] + 1, hand[1])
+    sleeve(T, (sh, elbow(sh, to, REACH['tonger'], -1), to), TONGER_INK['l'], TONGER_INK['L'])
 
 
 def hands(T, p, x0, r):
+    """Two fists round the shafts, a pixel taller than the wrists."""
     for (x, y), s in zip(grips(p, x0, r), (6.6, 7.6)):
-        for a, b, c in ((0, 0, 0), (1, 0, 0), (0, 1, -1.2), (1, 1, -1.2)):
-            T.dot(x + a, y + b, 'pe_skin', s + c)
+        for b, c in ((-1, 0), (0, 0), (1, -1.2)):
+            T.dot(x, y + b, 'pe_skin', s + c), T.dot(x + 1, y + b, 'pe_skin', s + c)
 
 
 # the sorter's hands by pose: the near hand's place from the bow and the rail, and what it holds
-SORT = [((10, -4), 0), ((10, -4), 0), ((9, -6), 1), ((9, -6), 1), ((9, -6), 1), ((4, -4), 1), ((4, -4), 0), ((9, -6), 0), ((10, -4), 0), ((10, -4), 0), ((9, -6), 1), ((9, -6), 1), ((4, -4), 1), ((4, -4), 0),
-        ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((9, -6), 0), ((10, -4), 0), ((10, -4), 0), ((9, -6), 1), ((9, -6), 1), ((4, -4), 1), ((4, -4), 0), ((9, -6), 0),
+SORT = [((10, -4), 0), ((10, -4), 0), ((9, -6), 1), ((9, -6), 1), ((9, -6), 1), ((7, -3), 1), ((7, -3), 0), ((9, -6), 0), ((10, -4), 0), ((10, -4), 0), ((9, -6), 1), ((9, -6), 1), ((7, -3), 1), ((7, -3), 0),
+        ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((8, -5), 0), ((9, -6), 0), ((10, -4), 0), ((10, -4), 0), ((9, -6), 1), ((9, -6), 1), ((7, -3), 1), ((7, -3), 0), ((9, -6), 0),
         ((10, -4), 0), ((10, -4), 0), ((10, -4), 0), ((10, -4), 0)]
 HEAPS = [0] * 18 + [1] * 5 + [0] * 9          # the fresh oysters land, and the sorter takes the odd one off again
 
@@ -447,8 +460,11 @@ def sorter(T, p, x0, r):
 
 def sorting_arm(T, p, x0, r):
     (hx, hy), held = SORT[p]
-    sleeve(T, ((x0 + 4, r - 5), ((x0 + 4 + x0 + hx) // 2, r - 4), (x0 + hx - 1, r + hy)), SORTER_INK['l'], SORTER_INK['L'])
-    T.dot(x0 + hx, r + hy, *SORTER_INK['p']), T.dot(x0 + hx, r + hy + 1, *SORTER_INK['s'])
+    sh, to = (x0 + 4, r - 5), (x0 + hx, r + hy)
+    e = elbow(sh, to, REACH['sorter'], 1)
+    sleeve(T, (sh, e, (e[0] + (to[0] - e[0]) * 0.6, e[1] + (to[1] - e[1]) * 0.6)), SORTER_INK['l'], SORTER_INK['L'])
+    for a, b, c in ((0, -1, 'p'), (-1, 0, 's'), (0, 0, 'p'), (-1, 1, 'z'), (0, 1, 's')):          # the fist, its thumb up
+        T.dot(to[0] + a, to[1] + b, *SORTER_INK[c])
     if held:
         T.dot(x0 + hx + 1, r + hy, *SHELL['p']), T.dot(x0 + hx + 1, r + hy - 1, *SHELL['O'])
 
