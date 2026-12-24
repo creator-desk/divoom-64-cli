@@ -447,7 +447,8 @@ def limb(f, shoulder, hand, bone, upper, fore, side=1):
     upper and fore are (lit, dark) pairs; the dark edge lies under a level bone and behind an upright one."""
     dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
     d = math.hypot(dx, dy)
-    assert d <= 2 * bone + 0.01, (shoulder, hand, d)
+    if d > 2 * bone + 0.01:
+        raise ValueError(f'the hand at {hand} is {d:.1f} from {shoulder}, the arm is {2 * bone}')
     h = side * math.sqrt(max(0.0, bone ** 2 - d * d / 4))
     elbow = (shoulder[0] + dx / 2 - h * dy / d, shoulder[1] + dy / 2 + h * dx / d)
     for a, b, (lit, dark) in ((shoulder, elbow, upper), (elbow, hand, fore)):

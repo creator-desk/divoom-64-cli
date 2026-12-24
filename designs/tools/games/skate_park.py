@@ -356,6 +356,7 @@ def friend(who, x, seat, up):
             fig.update({(lx + i, seat + 4): '#FFF4E0' for i in (0, 1)})
     fig.update({(x + i, seat - 5 + j): shade if i == 5 or j == 3 else top for i in range(1, 6) for j in range(4)})
     out = -1 if who == 'boy' else 1                  # the arm that goes up is the one on the open side
+    raised = {}
     for side in (-1, 1):
         sx = x + 3 + side * 2
         if side == out and HANDS[who][up]:
