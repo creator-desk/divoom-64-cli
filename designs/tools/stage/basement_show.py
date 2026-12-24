@@ -23,6 +23,8 @@ import math
 import os
 import sys
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage_kit as sk  # noqa: E402
 from stage_kit import C, M, N, INK, lay, line, mix, moved, outlined, put, rect, shade, sprite  # noqa: E402
@@ -186,7 +188,7 @@ def singer(k):
     pose = at(SINGER, b)
     beat = b % 2
     lean = {'sing': -beat, 'crouch': 0, 'jump': 0, 'ouch': 0}.get(pose, 0)
-    low = {'crouch': 3, 'jump': -5, 'ouch': 2}.get(pose, beat if pose == 'sing' else 0)
+    low = {'crouch': 3, 'jump': -5, 'ouch': 2, 'pat': -1}.get(pose, beat if pose == 'sing' else 0)
     head = {'sing': 'soft' if beat else 'sing', 'crouch': 'soft', 'jump': 'sing', 'ouch': 'ouch', 'look': 'look',
             'pat': 'grin'}[pose]
     skin, dark = SING['f'], SING['F']
@@ -209,11 +211,11 @@ def singer(k):
     far = {**{q: plaid(*q) for q in limb([(11, 14), (14, 18)], skin)}, **limb([(14, 18), (14, 20)], skin)}
     fig.update(far)
     if pose == 'pat':
-        up = at(PAT, b)
-        near = {**{q: plaid(*q) for q in limb([(0, 13), (-3, 9)], skin)}, **limb([(-3, 8), (-2, -1 - up)], skin)}
+        up = at(PAT, b) - 1                          # on tiptoe, or the pillow is out of reach
+        near = {**{q: plaid(*q) for q in limb([(0, 12), (-3, 7)], skin)}, **limb([(-3, 6), (-2, -1 - up)], skin)}
         near.update({(-3, -2 - up): skin, (-2, -2 - up): skin, (-1, -2 - up): skin, (0, -2 - up): skin})
     elif pose == 'ouch':
-        near = {**{q: plaid(*q) for q in limb([(0, 13), (-3, 9)], skin)}, **limb([(-3, 8), (0, 1)], skin, 2)}
+        near = {**{q: plaid(*q) for q in limb([(0, 12), (-3, 7)], skin)}, **limb([(-3, 6), (0, 1)], skin, 2)}
         near.update({(1, 0): skin, (2, 0): skin, (2, 1): skin})
     else:
         swipe = 0 if beat else 3
@@ -305,10 +307,7 @@ def bassist(k):
     fig.update(neck)
     fig.update(limb([(11, 15), (12, 17), (10, 13 + (b % 2) * 1)], dark))
     pluck = b % 2
-    if foot:
-        fig.update(limb([(0, 15), (0, 18), (3, 21 + pluck)], skin))
-    else:
-        fig.update(limb([(-1, 15), (-3, 19), (2, 21 + pluck)], skin))
+    fig.update(limb([(-1, 15), (-3, 19), (2, 21 + pluck)], skin))
     if foot:                                           # a red boot against the amplifiers, wherever they are
         toe = at(WALK, b) - 4
         leg = {**limb([(4, 28), (toe + 3, 24)], denim, 3), **limb([(4, 27), (toe + 3, 23)], denim, 3)}
@@ -421,6 +420,10 @@ def lady(pose):
     dy = 1 if pose == 'low' else 0
     fig.update(moved(sprite(LADY_HEAD[head], LADY_KEY), 0, dy))
     sleeve, skin, dark = LADY_KEY['c'], LADY_KEY['f'], LADY_KEY['C']
+    # her arms: about three and a half pixels to the elbow and as much again to the wrist, in every pose
+    if pose != 'up' and pose != 'low':                  # the far one hangs in front of the belt
+        fig.update({(x, y): dark for y in range(11, 18) for x in (8, 9)})
+        fig.update({(8, 18): skin, (9, 18): LADY_KEY['F'], (7, 19): skin, (8, 19): skin, (9, 19): LADY_KEY['F']})
     if pose in ('hips', 'listen', 'nod'):
         fig.update({(-1, 11): sleeve, (-2, 12): sleeve, (-1, 12): sleeve, (-3, 13): sleeve, (-2, 13): sleeve, (-2, 14): sleeve,
                     (-1, 15): skin, (0, 15): skin})
@@ -430,12 +433,14 @@ def lady(pose):
         fig.update({(-3, 8): skin, (-3, 7): skin, (-3, 12): sleeve, (-2, 12): sleeve, (-3, 11): sleeve, (-2, 11): sleeve})
     elif pose in ('up', 'low'):
         for s in (0, 1):
-            high = (s == 0) == (pose == 'up')             # one hand up, the other down, in turn
-            arm = limb([(0, 13), (0, 8 if high else 12)], dark if s else sleeve)
-            arm.update(moved(sprite(['f.f', 'fff', 'fff'], LADY_KEY), -1, 4 if high else 9))
+            high = (s == 0) == (pose == 'up')             # one hand up, the other at her chest, in turn
+            arm = limb([(0, 11), (-2, 8), (-1, 5)] if high else [(0, 11), (-1, 14), (1, 13)], dark if s else sleeve)
+            arm.update(moved(sprite(['f.f', 'fff', 'fff'], LADY_KEY), *((-1, 2) if high else (1, 10))))
             fig.update(outlined({(9 - x if s else x, y): p for (x, y), p in arm.items()}))
     elif pose == 'thumb':
-        fig.update(outlined(sprite(['.f..', '.f..', 'fffF', 'fffF', 'fffF'], LADY_KEY, -1, 3)))
+        arm = limb([(0, 12), (-3, 10), (-1, 8)], sleeve)
+        arm.update(sprite(['.f..', '.f..', 'fffF', 'fffF', 'fffF'], LADY_KEY, -1, 3))
+        fig.update(outlined(arm))
     return fig
 
 
@@ -840,7 +845,7 @@ def frames(art):
                   (held(lambda x, y, j: throw(x, y, k)), WARM)]
         if art:
             lights.append((lambda x, y, j: lamp(x, y, 0), WARM))
-        out.append(sk.render(f, lights, k, .13))
+        out.append({q: hold(c) for q, c in sk.render(f, lights, k, .13).items()})
     return out
 
 
@@ -851,6 +856,19 @@ def bulb(x, y):
 
 
 KEEP = {INK} | {sk.paint_kit.stops_colour(CEILING, y).upper() for y in range(25)}     # no bands behind the clock
+
+
+# The 215 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1180 7180 7780 125F 0C73 185F 130B 7E3A 823A 1570 8BAC 8D70 1A47 0ED0 192A 1B80 1780 2380 1C80 2880 4880 2280 9F80 9A80 2512 12C9 10A4 27D5 1E74 2DEC 2A88 1A80 2511 2B80 4780 9980 2C80 4880 4880 2D50 1731 1324 2E16 2816 3616 2F0D B06C A60D 3080 1A80 4C80 35F5 3C54 5156 394F 1D97 1DB5 3A69 1E74 1480 3B80 6280 BC80 3C80 5E80 5C80 3C80 6C80 8C80 3D37 255D 31DB 3D80 2180 5D80 3F2C 2571 20F4 40D3 4127 5758 41E6 98E6 66B3 4480 5F80 9880 4680 C780 B580 46AB 3491 2F65 47DC 2C0C 2682 4A41 24FC 1273 4A4D 25C8 1FF5 4A80 3A80 4880 4C80 5480 8880 4CA1 4F24 5B37 4D53 2ECC 39E9 4D80 4480 5080 4E80 2A80 7180 5080 1880 1280 512B 6634 3A06 5180 A680 622A 5480 6080 9C80 5480 B480 E880 5575 2B29 29A3 5580 1080 232B 581C 3535 3E81 58FF C6FF 8580 5ACB 74BD 3CD8 5B36 3A43 1AE5 5BBA 333F 2689 5DC4 6892 8207 5E80 4A80 4280 5EF7 59DE 5E80 6080 9280 E080 6119 B480 5E4C 6275 1EAA 148C 6295 96CC 92C8 64D5 76FF 50AA 64EC 8524 3F52 64F5 4E31 5345 66D7 6F78 8950 6780 3980 8C80 67DF 40B2 2A8E 6BC1 148E 288E 6BC3 232A 14D8 6BF2 761D 8E77 6C00 D0FF 76FF 6C6B 3379 1A97 6E8C 951D 41ED 6F86 4A77 1F7F 7080 3E80 9580 70CF AA0F 8298 7296 8B6E 5392 74FC 7248 69EB 7646 3446 2D15 774B 7DB9 963C 7978 2B14 179B 7A66 4866 3064 7A80 1C80 3080 7C53 7134 815A 7C80 9480 C480 7D1A 9FFA 530A 7E0C 8781 3195 7ED3 72CE 31E9 8462 3061 2204 8560 4B79 3037 8680 5180 A880 875A 8544 780B 8922 389C 3113 8980 6080 2680 8A08 AF20 86A4 8A68 5A80 7468 8A88 4155 1E85 8ABE 9993 398C 8CB4 1C46 300D 8D80 9880 B180 8D82 A666 6DFC 8E9E 85E3 3A05 925A 8794 9065 928D 533E 4558 9372 B714 7663 946F A3F2 3DD4 9470 BA60 6503 956F 651B 3C2E 95FE 570D 364A 9692 5B5A 14AC 9880 A380 BA80 98DA 3711 2609 991E 3EC8 34EA 9AFF 68C1 5925 9C80 2480 6480 9EB3 5929 6A3A A06F 7E08 59DA A080 9325 57B9 A080 F080 4B80 A180 6A80 BF80 A480 BC80 E080 A4FC B68A 8188 A5BA C6D1 7447 A5E3 9846 4023 A63E 441D 35CF A65A 6FC8 4711 A7E6 B441 3903 A980 7B80 3080 A9BA 9C21 A0CC A9CE A1BF 2DD2 AB6C 3CCA 299C AC80 2480 3280 AD2E 749C 8F6C AD4C B25A 49EF AD9D 6B11 3FF4 ADC8 50C1 4085 ADCC 7AC6 44F2 AECD 492B 1D3E AED0 786D 24E2 B12F 4D88 2AAB B1D0 5702 60A8 B4A2 4F16 78C4 B580 7480 1780 B63F A83F A8B1 B704 CB75 88E9 B7DB C1DB D22F B86E A256 4B66 B880 38EF 381E B8FE 98D3 60FA BC80 7480 4B80 BD03 5564 40E2 BD5F 78F7 3E66 BE05 6EFA 7CD4 BE80 2E80 3880 BF0E DFD5 A980 BF57 E719 9270 C157 B9E0 B98D C1DB B2DB AF1F C3AA 4F0E 2E4D C3EA CBE7 5C91 C576 CF9E 40C8 C6E7 895C 4B39 C72F 821B 562F C7D0 6053 887A C86D 4E12 6132 CAC8 3BB4 3A99 CB8D BDC5 645B CD80 8880 5480 CE80 D680 E180 CF30 DE77 74A1 CF64 C548 3BB4 D080 4880 8080 D285 8E69 6DFE D3EF 5FA7 3D6C D56C 446D 3F3A D5E4 63A3 2CBD D765 8D2C 43B9 D84B D04D 7E72 D880 9880 5080 D8BD 5ABE 6E25 DC80 B480 5580 DD80 E380 EA80 E038 80E2 75A1 E083 4478 3881 E2F5 6EBC 454D E31B A11F 9679 E577 A71C 7377 E580 B380 3E80 E680 AC80 2F80 E880 4680 8C80 EA80 DB80 C880 EB6B F0FC F856 EC80 BE80 4C80 EDEC 8580 47CD F080 6080 7C80 F280 BC80 7080 F2B8 8098 33CD F380 BC80 9780 F380 D380 9A80 F3D2 E853 D54D F480 C880 4C80 F499 7D58 599B F4B6 BBEC 60A6 F5A9 4E25 38A9 F7A4 DD80 9002 F944 8F65 6DC7 F993 9BAC 7FCD FA21 D02F 6D6D FCFD D883 8012 FDE9 B0AD A288 FE21 59AF 4980 FF33 E889 A9C5 FF80 6C87 7054 FF80 755B 82E8 FF80 8C80 B480 FF80 F680 E080 FF80 FF80 F080'.split()]).reshape(-1, 3)
+
+
+@functools.lru_cache(maxsize=None)
+def hold(colour):
+    """The nearest of the held colours; the kept ones stay."""
+    if colour in KEEP:
+        return colour
+    near = ((np.array(sk.rgb(colour)) - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin()
+    return sk.hexc(HELD[near] // 256)
 
 
 @functools.lru_cache(maxsize=None)
