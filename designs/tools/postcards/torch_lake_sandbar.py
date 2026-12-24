@@ -323,12 +323,20 @@ KNEEL = ['..hhhh.',
          '.ttttT.',
          '.ttttT.',
          '.ssszzz']
-# paddle and arms for each part of a stroke, laid over the kneeling body: top of the shaft, its blade end, then the arm pixels, from the body's left column and top row
+# paddle and arms for each part of a stroke, laid over the kneeling body: top of the shaft, its blade end, then the pixels of the far and of the near arm, from the body's left column and top row; each arm is about five pixels long from the shoulder over the elbow to the hand
 STROKE = {
-    'rest': ((-1, 4), (13, 13), [(0, 6), (-1, 5), (4, 6), (5, 7), (4, 8), (3, 8)]),
-    'reach': ((0, 3), (-4, 15), [(0, 5), (4, 6), (3, 7), (2, 7), (1, 8), (0, 8), (-1, 8)]),
-    'pull': ((-4, 4), (3, 15), [(0, 6), (-1, 6), (-2, 5), (4, 6), (3, 7), (2, 8), (1, 8), (0, 9)]),
-    'out': ((-2, 5), (12, 14), [(0, 6), (4, 6), (5, 7), (4, 9), (3, 9)]),
+    'rest': ((-1, 4), (13, 13),
+             [(0, 6), (0, 7), (-1, 5), (-1, 4)],
+             [(5, 6), (6, 6), (5, 7), (4, 8), (4, 7)]),
+    'reach': ((-1, 2), (-2, 15),
+              [(0, 5), (-1, 5), (-2, 5), (-2, 4), (-1, 3), (-2, 3)],
+              [(3, 6), (2, 6), (1, 7), (0, 7), (-1, 7), (-1, 8)]),
+    'pull': ((-3, 4), (4, 15),
+             [(0, 6), (-1, 6), (-2, 5), (-3, 4), (-3, 5)],
+             [(4, 6), (3, 7), (2, 7), (1, 8), (0, 8), (0, 9)]),
+    'out': ((-2, 5), (12, 14),
+            [(0, 6), (0, 7), (-1, 6), (-2, 5), (-2, 6)],
+            [(5, 6), (6, 7), (5, 8), (4, 9), (3, 9)]),
 }
 DOG = {'ahead': ['..dDD....',
                  'nddDD....',
@@ -373,7 +381,7 @@ def boarder(T, P, p):
     for a, b in [(8, 2), (9, 3), (10, 4)] if p in (2, 4, 14, 16, 18) else [(8, 2), (9, 2), (10, 3)]:
         T.dot(x + a, y - b, 'mi_fur', 4.0)
     bx, top = x + 14, y - 1 - len(KNEEL) + 1
-    a, b, arm = STROKE[part]
+    a, b, far, near = STROKE[part]
     T.sprite(KNEEL, bx, y - 1, BOARD_INK)
     shaft = pk.line(bx + a[0], top + a[1], bx + b[0], top + b[1])
     for n, (c, d) in enumerate(shaft):
@@ -382,8 +390,12 @@ def boarder(T, P, p):
         if blade:
             T.dot(c, d + 1, 'mi_cherry', 3.6)
     T.dot(shaft[-2][0], shaft[-2][1] - 1, 'mi_cherry', 5.4)
-    for c, d in arm:
-        T.dot(bx + c, top + d, 'mi_skin', 6.6)
+    for c, d in near:                                                    # the near arm's own shade on the vest
+        if d < 8 and 0 < c < 7:
+            T.dot(bx + c, top + d + 1, 'mi_coral', 3.0)
+    for arm, step in ((far, 5.6), (near, 7.2)):
+        for c, d in arm:
+            T.dot(bx + c, top + d, 'mi_skin', step)
 
 
 FAR_PADDLER = ['.hh....', '.sh....', 'scc....', '.scc...', '.cc....', '.tt....', '.t.t...', 'BBBBBBB', '.bbbbb.']
@@ -405,14 +417,16 @@ RING = ['...hhh....',
         '..hhses...',
         '.hhhsss...',
         '.h..ss....',
-        '.rsccccsr.',
-        'rrsccccsrr',
+        '.rrccccrr.',
+        'rrrccccrrr',
         'RrrrrrrrrR',
         '.RRrrrrRR.',
         '...RRRR...']
 RING_INK = dict(e=('mi_fur', 0.4), h=('mi_fur', 1.0), s=('mi_skin', 4.8), z=('mi_skin', 3.8), c=('mi_butter', 6.4), r=('mi_bloom', 6.4), R=('mi_bloom', 4.2))
 
 
+# her arms, from the ring's left column and the rows above its foot: lying over the ring, reaching down to the water, flicking up
+RING_ARMS = dict(left=[(2, 4), (1, 3), (1, 2), (1, 1), (2, 1)], rest=[(7, 4), (8, 3), (8, 2), (8, 1), (7, 1)], down=[(7, 4), (8, 3), (9, 3), (10, 2), (10, 3)], up=[(7, 4), (8, 4), (9, 4), (9, 5), (9, 6), (10, 6)])
 # the splash her hand throws, by age: (columns right of the ring, rows above its foot, step of mi_white)
 SPRAY = [[(1, 2, 9), (2, 3, 9), (2, 2, 8), (3, 2, 8)],
          [(1, 1, 8), (2, 2, 8), (2, 3, 9), (3, 3, 9), (3, 4, 9), (4, 5, 9), (4, 2, 9), (5, 3, 9)],
@@ -430,26 +444,27 @@ def ring(T, P, p):
     T.sprite(RING, x, y, RING_INK)
     glint(T, x + 2, y + 1, 3, 7.6)
     age = p - SPLASH_AT
-    if -2 <= age <= 2:                                                   # the arm goes down to the water, then flicks up
-        for a, b in (((8, 4), (9, 3), (10, 2)) if age < 0 else ((8, 5), (9, 5), (10, 6))):
+    for pose in ('left', 'rest' if not -2 <= age <= 2 else 'down' if age < 0 else 'up'):          # the arm goes down to the water, then flicks up
+        for a, b in RING_ARMS[pose]:
             T.dot(x + a, y - b, 'mi_skin', 4.8)
     if 0 <= age < len(SPRAY):
         for a, b, s in SPRAY[age]:
             T.dot(x + 9 + a, P['ring'][1] - b, 'mi_white', s)
 
 
+# each two columns wider than the body on both sides, for the arms
 WADERS = {
-    'woman': ['.hhh.', '.hhss', '.hhes', '.hhs.', '.ccc.', 'sccCs', 'sccCs', '.ccC.', '.s.z.'],
-    'man': ['.hhh.', '.shh.', '.seh.', '..s..', '.sssz', 'ssszz', 's.ssz', '.tttT', '.ttTT', '.s.z.'],
-    'man_up': ['..hhh.', 's.shh.', 's.seh.', 'ss.s..', '.sssssz', '..ssszz', '...sszz', '..tttT', '..ttTT', '..s.z.'],              # a hand up, one column wider on the left
-    'woman_up': ['.hhh.', '.hhss', '.hhes', '.hhss', '.cccs', 'sccC.', 'sccC.', '.ccC.', '.s.z.'],
+    'woman': ['...hhh...', '...hhss..', '...hhes..', '...hhs...', '...ccc...', '..sccCs..', '.s.ccCs..', '.ssccCss.', '...s.z...'],
+    'man': ['...hhh...', '...shh...', '...seh...', '....s....', '...sssz..', '...szzz..', '...sss.z.', '...tttTz.', '...ttTzz.', '...s.z...'],
+    'man_up': ['..shhh...', '.s.shh...', '.s.seh...', '.s..s....', '..ssssz..', '...sssz..', '...sss.z.', '...tttTz.', '...ttTzz.', '...s.z...'],
+    'woman_up': ['...hhh...', '...hhss..', '...hhes..', '...hhs.ss', '...ccc..s', '..sccCss.', '.s.ccC...', '.ssccC...', '...s.z...'],
 }
 WOMAN = dict(e=('mi_fur', 2.0), h=('mi_fur', 4.4), s=('mi_skin', 7.4), z=('mi_skin', 6.0), c=('mi_denim', 2.8), C=('mi_denim', 1.6))
 MAN = dict(e=('mi_fur', 0.2), h=('mi_ink', 0.8), s=('mi_skin', 4.8), z=('mi_skin', 3.6), t=('mi_cherry', 4.8), T=('mi_cherry', 3.4))
 def wading(T, x, y, rows, ink):
     """Someone knee-deep, the waterline on row y: the shadow lies on the sand, two pale rows of leg show through the water and a broken ripple rings the knees."""
     cast(T, ['XXXX..', '.XXXXX', '...XXX'], x + 2, y, 0, 4, 1.8)
-    T.sprite(rows, x - (rows[0][:2] == '..'), y, ink)
+    T.sprite(rows, x - 2, y, ink)
     for a in (1, 3):
         T.dot(x + a, y + 1, 'mi_torch_water', 4.0)
         T.dot(x + a, y + 2, 'mi_torch_water', 4.6)
