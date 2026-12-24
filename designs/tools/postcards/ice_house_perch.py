@@ -2,7 +2,7 @@
 
 The picture. A tiny room of dark upright boards with ice for a floor. A small iron stove glows at the left, its pipe going up and out through the roof; snow falls past a small pale window. A woman in dungarees sits facing us on an upturned pail, her friend sideways on another, and in the ice between them a ragged hole glows green with the daylight that comes through the lake's ice. On the wall hang a spare rod, a thermos, a mug, an alarm and an open vent.
 
-The story (48 frames at 200 ms, on a three-frame beat, 32 poses). She holds her hands wide apart: so big. He holds what came up: a perch, fat and striped, no longer than a hand. She looks at it and her hands come together, smaller and smaller, until they fit it, and he laughs. He lets it down into the water, it dives with a flick of its tail, and he drops the line in again. She thinks, and her hands begin to go apart, further and further, while he nods with a straight face.
+The story (48 frames at 200 ms, on a three-frame beat, 32 poses). She holds her hands wide apart: so big. He holds what came up: a perch, fat and striped, no longer than a hand. She looks at it and her hands come together, smaller and smaller, until they fit it, and he laughs. He lets it down and it slips into the water, it dives with a flick of its tail, and he drops the line in again. She thinks, and her hands begin to go apart, further and further, while he nods with a straight face.
 Behind the tale the bobber dips and goes under and the rod slides over the ice to the hole. Both dive for it, he takes the line, she lifts the rod, and up comes a perch.
 
 How the loop closes. The perch that comes up at the end is the one in his hands at the start, and her hands are on their way apart when it does, so the last pose runs into the first. Rod and bobber are back on the ice by then.
@@ -274,16 +274,16 @@ TELL = [(14, 'glad'), (14, 'glad'), (10, 'down'), (7, 'down'), ('fit', 'down'), 
 # Of the listener: what his hands do, and his look
 FRIEND_AT = [('hold', 'down'), ('hold', 'down'), ('hold', 'down'), ('hold', 'calm'), ('hold', 'calm'), ('hold', 'laugh'), ('hold', 'laugh'), ('hold', 'laugh'), ('lower', 'down'), ('dip', 'down'), ('free', 'down'),
              ('lift', 'down'), ('drop', 'down'), ('knee', 'calm'), ('knee', 'calm'), ('knee', 'nod'), ('knee', 'nod'), ('knee', 'calm'), ('back', 'nod'), ('back', 'nod'), ('knee', 'gape'), ('knee', 'gape'), ('knee', 'gape'),
-             ('knee', 'gape'), ('knee', 'gape'), ('lift', 'gape'), ('line', 'gape'), ('line', 'gape'), ('line', 'gape'), ('take', 'gape'), ('mid', 'down'), ('mid', 'down')]
+             ('knee', 'gape'), ('knee', 'gape'), ('lift', 'gape'), ('line', 'gape'), ('line', 'gape'), ('line', 'gape'), ('take', 'gape'), ('rise', 'down'), ('mid', 'down')]
 FISH = {28: 'nose', 29: 'nose', 30: 'mid', 31: 'mid', 8: 'lower', 9: 'low', 10: 'dive', **{p: 'hold' for p in range(8)}}
 IN_WATER = range(12, 20)                           # the poses in which the bobber floats; at the last it dips
 SLIDE = {20: 1, 21: 4, 22: 7, 23: 9, 24: 8, 25: 8, 26: 8}   # how far the rod has slid
-BEND = {21: 2, 22: 4, 23: 7, 24: 9, 25: 11, 26: 9, 27: 7, 28: 3}  # how far she bends down after it
+BEND = {21: 2, 22: 4, 23: 7, 24: 9, 25: 10, 26: 9, 27: 7, 28: 3}  # how far she bends down after it
 assert len(TELL) == len(FRIEND_AT) == BEATS, (len(TELL), len(FRIEND_AT))
 
 # how far he leans forward and down for each of these
-LEAN = {'dip': 3, 'lower': 1, 'lift': 2, 'free': 2, 'line': 3, 'take': 2, 'drop': 2, 'back': -1}
-DOWN = {'dip': 3, 'lower': 1, 'lift': 1, 'free': 2, 'line': 3, 'take': 2, 'drop': 1}
+LEAN = {'dip': 3, 'lower': 1, 'rise': 1, 'lift': 2, 'free': 2, 'line': 3, 'take': 2, 'drop': 2, 'back': -1}
+DOWN = {'dip': 3, 'lower': 1, 'rise': 1, 'lift': 1, 'free': 2, 'line': 3, 'take': 2, 'drop': 1}
 
 
 def thick(a, b, ra, rb):
@@ -466,6 +466,28 @@ def sleeve(T, a, b, c, name, v):
     solid(T, on, name, v)
 
 
+HER_BONE, HIS_BONE = 5.4, 6.0                                             # half an arm, shoulder to elbow and elbow to wrist: hers and his, the same in every pose
+
+
+def her_elbow(a, c, s):
+    """Her elbow for shoulder a and wrist c on side s: it hangs as near to straight down as it can, and swings out or in only as far as the forearm needs; a forearm that comes toward us may look up to a fifth shorter."""
+    for turn in sorted(range(-100, 101, 4), key=lambda d: abs(d - 8)):
+        w = np.radians(turn)
+        el = (a[0] + s * HER_BONE * np.sin(w), a[1] + HER_BONE * np.cos(w))
+        if 0.82 * HER_BONE <= np.hypot(c[0] - el[0], c[1] - el[1]) <= 1.01 * HER_BONE:
+            return el
+    raise AssertionError(('out of reach', a, c, s))
+
+
+def his_elbow(a, c):
+    """His elbow for shoulder a and wrist c: he faces left, so it lies behind and below the line between them."""
+    dx, dy = c[0] - a[0], c[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * HIS_BONE, ('out of reach', a, c, round(float(far), 1))
+    out = np.sqrt(HIS_BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + c[0]) / 2 + dy * out, (a[1] + c[1]) / 2 - dx * out
+
+
 # a mitten held upright, its thumb inward
 MITT = ['.mm.', '.mm.', '.mmM', '.mmM', '.mm.', '.cc.']
 
@@ -501,6 +523,11 @@ def teller(T, art, p):
     head(T, 'teller', CX - 5, y, kind, look)
 
 
+def grasp(p, art):
+    """The row of her mittens as she goes for the rod: on it where her arms reach down to the ice, else as low as they reach."""
+    return min(PLAN[art]['rod'] - 2, PLAN[art]['B'] + 27 + (BEND.get(p, 0) if art else min(8, BEND.get(p, 0))))
+
+
 def teller_arms(T, art, p):
     """Sleeves and mittens: held up to show a size, in her lap, or on the rod."""
     q = PLAN[art]
@@ -509,25 +536,31 @@ def teller_arms(T, art, p):
     k = b + 21 + t
     name, v = 'nd_cloth_rust', 4.8
     mitt = dict(m=('nd_wool', 7.4), M=('nd_wool', 6.2), c=('nd_cloth_plum', 4.4))
-    y = b + 15 + (BEND.get(p, 0) if art else min(8, BEND.get(p, 0)))
+    bend = BEND.get(p, 0) if art else min(8, BEND.get(p, 0))
+    y = b + 15 + bend
     if arms == 'lap':
         for s in (-1, 1):
-            sleeve(T, (CX + 7.5 * s, y), (CX + 9 * s, y + 5), (CX + 6 * s, k - 1), name, v)
-            solid(T, thick((CX + 5 * s, k), (CX + 4 * s, k + 1), 1.6, 1.5), 'nd_wool', 7.0)
+            low = b + 24.5 + 0.8 * bend                                    # the wrists: between her knees, and on their way down when she bends
+            a, c = (CX + 7.5 * s, y), (CX + 5 * s, low)
+            sleeve(T, a, her_elbow(a, c, s), c, name, v)
+            solid(T, thick((CX + 4.4 * s, low + 1.4), (CX + 3.6 * s, low + 2.4), 1.6, 1.5), 'nd_wool', 7.0)
         return
     if arms in ('grab', 'rod'):
-        x, r = (15 + SLIDE.get(p, 0), q['rod'] - 2) if arms == 'grab' else (CX + 4, k - 1)
-        sleeve(T, (CX - 7.5, y), (CX - 8, y + 6), (x - 5, r - 2), name, v)
-        sleeve(T, (CX + 7.5, y), (CX + 8, y + 7), (x + 4.5, r - 2.6), name, v)
+        x, r = (15 + SLIDE.get(p, 0), grasp(p, art)) if arms == 'grab' else (CX + 4, k - 1)
+        for s, c in ((-1, (x - 5, r - 2) if arms == 'grab' else (x - 3, r - 0.5)), (1, (x + 4.5, r - 2.6) if arms == 'grab' else (x + 2.5, r - 0.5))):
+            a = (CX + 7.5 * s, y)
+            sleeve(T, a, her_elbow(a, c, s), c, name, v)
         if arms == 'rod':
             solid(T, thick((x - 1, r), (x + 2, r - 0.4), 1.9, 1.7), 'nd_wool', 7.2)
         else:
             solid(T, thick((x - 5, r), (x - 4, r), 1.7, 1.7), 'nd_wool', 7.2)
             solid(T, thick((x + 4, r - 1), (x + 5, r - 1), 1.7, 1.7), 'nd_wool', 7.2)
         return
-    gl, gr, r = (min(arms, 13), arms, b + 19) if arms != 'fit' else (-3, 20, b + 18)
+    # small sizes are shown with the forearms up; for the fish's own length the hands stand as far apart as it is long
+    gl, gr, r = (min(arms, 13), arms, b + (16 if arms < 9 else 17 if arms < 12 else 18)) if arms != 'fit' else (-1, 17, b + 18)
     for s, g in ((-1, gl), (1, gr)):
-        sleeve(T, (CX + 7.5 * s, y), (CX + (max(9, g - 2) if arms != 'fit' else 9 if s < 0 else 12) * s, b + (21 if s < 0 else 20)), (CX + g * s, r), name, v)
+        a, c = (CX + 7.5 * s, y), (CX + g * s, r)
+        sleeve(T, a, her_elbow(a, c, s), c, name, v)
         T.sprite(MITT if s < 0 else [w[::-1] for w in MITT], CX + g * s - (2 if s < 0 else 1), r + 1, mitt)
 
 
@@ -553,6 +586,19 @@ def friend(T, art, p):
     head(T, 'friend', x + (1 if look == 'laugh' else 0), y + up, 'side', look, left=True)
 
 
+def his_hand(p, art):
+    """His near shoulder and his hand (its middle) at pose p, with the hand no lower than his arm reaches."""
+    q = PLAN[art]
+    b, t, y = q['B'], q['t'], q['hole'][1]
+    act, _ = FRIEND_AT[p]
+    s = (52 - LEAN.get(act, 0), b + 17 + DOWN.get(act, 0))
+    if act in ('knee', 'back'):
+        return s, (47.5, b + 21.7 + t)
+    mid = round((b + 19 + t + y) / 2)
+    hx, hy = {'hold': (43, b + 25 + t), 'lower': (43, y - 6), 'mid': (43, mid), 'rise': (43, mid), 'lift': (43, y - 10), 'free': (44, y - 5), 'dip': (42, y - 1), 'drop': (41, y - 8), 'line': (39, y - 9), 'take': (40, y - 8)}[act]
+    return s, (hx, min(hy, np.floor(s[1] + np.sqrt((1.97 * HIS_BONE) ** 2 - (s[0] - hx - 3) ** 2))))
+
+
 def perch(T, art, p):
     """The fish: held level, let down into the water to its back, or coming up nose first; the water hides what is under its line."""
     q = PLAN[art]
@@ -567,7 +613,7 @@ def perch(T, art, p):
     elif at == 'dive':
         on = U.sprite(DIVING, 34, round(y) + 1, leg)
     else:
-        foot = {'hold': q['B'] + 28 + q['t'], 'lower': y - 3, 'mid': round((q['B'] + 25 + q['t'] + y) / 2), 'low': y + 1.5}[at]
+        foot = y + 1.5 if at == 'low' else his_hand(p, art)[1][1] + 3          # it lies in his hand until he lets it go
         on = U.sprite(PERCH, 30, round(foot), leg)
         if at == 'low':
             on &= YY < y + 0.6
@@ -578,29 +624,28 @@ def perch(T, art, p):
 def friend_arms(T, art, p, front):
     """His sleeves and bare wet hands; front False: the far arm."""
     q = PLAN[art]
-    b, t = q['B'], q['t']
     act, _ = FRIEND_AT[p]
-    k = b + 22 + t
-    lean = LEAN.get(act, 0)
-    down = DOWN.get(act, 0)
-    s = (56 - lean, b + 16 + down)
-    y = q['hole'][1]
+    k = q['B'] + 22 + q['t']
+    s, (hx, hy) = his_hand(p, art)
     name, v = 'nd_steel', 4.2
     if act in ('knee', 'back'):
         if front:
-            sleeve(T, s, (55, b + 22 + t), (51, k - 1), name, v)
-            T.put(thick((50, k - 2.4), (50, k - 0.4), 0.6, 0.6), 'nd_steel', 2.6)
+            c = (51, k - 1)
+            sleeve(T, s, his_elbow(s, c), c, name, v)
+            T.put(box(49, k - 2, 50, k), 'nd_steel', 4.8)                          # the cuff, up to the hand
             solid(T, thick((48, k - 0.6), (47, k), 1.5, 1.4), 'nd_skin', 7.5)
         return
-    hx, hy = {'hold': (43, b + 25 + t), 'lower': (43, y - 6), 'mid': (43, round((b + 19 + t + y) / 2)), 'lift': (44, y - 10), 'free': (45, y - 5), 'dip': (43, y - 1), 'drop': (41, y - 8), 'line': (39, y - 9), 'take': (40, y - 8)}[act]
+    holds = act in ('hold', 'mid', 'rise', 'lower')
     if front:
-        sleeve(T, s, (52 - lean / 2, (s[1] + hy) / 2 + 2), (hx + 3, hy), name, v)
-        T.put(box(hx + 2, hy - 1, hx + 2, hy + 1), 'nd_steel', 1.8)
+        c = (hx + 3, hy)
+        sleeve(T, s, his_elbow(s, c), c, name, v)
+        T.put(box(hx + 2, hy - 1, hx + 2, hy + 1), 'nd_steel', 4.8)            # the cuff, up to the hand
         solid(T, thick((hx, hy), (hx - 1.5, hy), 1.5, 1.4), 'nd_skin', 7.5)
-        if act in ('hold', 'mid', 'lower'):
+        if holds:
             T.put(box(hx - 7, hy + 2, hx - 2, hy + 2), 'nd_skin', 7.0)          # the other hand under its belly
-    elif act in ('hold', 'mid', 'lower'):
-        sleeve(T, (s[0] - 2, s[1] + 1), (50 - lean / 2, (s[1] + hy) / 2 + 4), (hx + 2, hy + 3), name, v - 1.4)
+    elif holds:
+        a, c = (s[0] - 1, s[1] + 1), (hx + 3.5, hy + 1.5)
+        sleeve(T, a, his_elbow(a, c), c, name, v - 1.4)
 
 
 def rod(T, art, p):
@@ -611,7 +656,8 @@ def rod(T, art, p):
         a, c = (CX + 5, k - 2), (CX + 14, k - 12)
     else:
         d = SLIDE.get(p, 0)
-        a, c = (10 + d, q['rod']), (26 + d, q['rod'] - (4 if art else 2) + d * 0.2)
+        r = grasp(p, art) + 2 if p in (25, 26) else q['rod']                  # once she has it, it comes up with her hands
+        a, c = (10 + d, r), (26 + d, r - (4 if art else 2) + d * 0.2)
     n = int(max(abs(c[0] - a[0]), abs(c[1] - a[1]))) + 1
     for i in range(n):
         u = i / (n - 1)
@@ -673,7 +719,7 @@ def tackle(im, art, p, tip):
         if p in FISH and p != 10:
             if p == 30:
                 bob = None
-            fy = {'hold': PLAN[art]['B'] + 23 + PLAN[art]['t'], 'mid': (PLAN[art]['B'] + 14 + PLAN[art]['t'] + y) / 2, 'lower': y - 8, 'low': y - 4}[FISH[p]]
+            fy = y - 4 if FISH[p] == 'low' else his_hand(p, art)[1][1] - 2
             ends = [tip, (28, fy + 5), (30, fy + 1)] if p != 30 else [tip, (30, fy + 1)]
     if ends:
         for (xa, ya), (xb, yb) in zip(ends, ends[1:]):
@@ -692,12 +738,22 @@ def tackle(im, art, p, tip):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '153C 11BF 1EF6 198A 14DF 1FAD 1E80 9280 9880 21D0 1AFF 25AF 24FF 1EA9 29B2 292B 21B2 2B79 3027 A8D8 A1F8 30C4 2194 2CB6 30C9 807B 5815 33B6 2E01 376D 352E 8B6F 5D89 37A0 93BB 6292 37B5 461D 6AE5 39AB 4436 57AC 3A7C 4A34 70D2 3B44 9CB2 674C 3B62 31E0 386E 3DB6 2628 2DBE 3E03 4F38 7491 3F9F 6CAB A590 3FE7 4BD7 5FAD 41B0 54C0 7900 41DB 34E2 393B 42AB 27E8 2E80 42B8 4F3B 7099 4340 A5D0 6D9B 4426 5A3E 72CF 4480 B880 AE80 4509 5A13 7C72 45C2 61BF 7631 4733 52CC 73B4 47B8 2B0F 2F1B 4854 209D 2E23 48E4 673B 7879 4A32 84F8 9D41 4A4C 65BC 6939 4A7F 5643 682F 4A83 56B4 7722 4A86 4DF0 1D80 4B4A 7025 7870 4BCB AF84 7374 4DEB 5BCB 7D91 4E96 8A39 9D8A 4F0F 5B43 7948 4FC5 6951 7940 5002 3122 3061 514E 76F4 7B09 5153 6209 8162 51C7 6F3A 7D24 523D 425E 4380 52D1 82D4 B80E 52E8 5FE7 70B1 53B4 2929 629B 53E2 B84A 79BD 550E 7BD1 7F8B 5520 5D5E 4A12 5577 3347 3136 56D5 7A40 3F40 579A 86D9 B921 596F 34D8 3180 59E2 4600 4480 5A28 6B9E 90E5 5A64 2B33 63B0 5CB1 6A4F 797A 5CC7 3A47 3280 5CFB C290 7E90 5E17 361B 3180 5E33 5907 45B1 5EAA 6C13 4FCA 6022 7E4D 79BF 6127 6CEB 79E2 61B5 6FA1 924B 622F 37BC 3198 6352 303C 6D53 64A3 5D6F 46D5 667A 681E 217A 67E2 397A 327D 68D5 8480 3B47 69B5 74BA 93CC 6A46 764D 82B2 6AB2 4330 3487 6C65 C9EA 8773 6EBE 3B4A 3273 6FD8 3855 76C4 709F 9DE2 C580 73BB 5BA2 3EAC 73F8 7AA7 956A 7445 4B35 3582 76C4 A262 C6C4 7774 8250 8BC6 79A1 4CE1 366A 7A08 3F32 7F85 7AE0 D091 8EAD 7F1D AE9D A344 7F31 9A58 3F80 8032 412B 80D2 8079 8015 82F3 81BD 4AD5 35C4 8399 8DC9 94C3 8506 83C9 2580 871F 4339 81AD 8730 A33E C3E9 87CB 47C4 89B4 888E D6F4 95B7 893A B7A9 A842 8AC8 71A2 6880 8B34 C024 939E 8C2F 4E69 3688 8C99 A780 C64E 8DEF 78EF 6F80 8E93 6C1D 5D3B 8FFC 4653 348A 906B 4A54 8AB3 937A C13E AF20 938A 77B8 96FF 941A ADF0 CA9D 945B 95D7 983F 9585 76BE 6973 96CB 6B1C 4C61 979B DD83 9C78 9A18 A620 B138 9A1A 92EB 6628 9ACB 7FE8 716A 9B05 7132 5E53 9B18 50A3 9201 9BBB B453 CEA2 9C82 2783 3685 9CB2 6A3E 4380 9CFD 82DA 3F22 9D05 C80D B399 9D3F AA85 9E36 9F5D E3E5 9EA2 A109 B4BB C331 A15A 71AC 4E7B A38E B9A1 D0C5 A580 BB80 4E80 A624 6CC1 4459 A6EE D002 B814 A89F A092 9A5A A90F 7323 4DDF A980 A780 8480 A9B7 609C 9D42 A9FA 915E 7D80 AAFE 7128 2E80 AB3D 33EF 2280 AB42 D894 A6D8 ACA4 6C19 A5EA AD6B 5BAB 3A80 AEB3 86E6 9F4C B027 93E2 7E80 B0BD 6F5A 446C B25A A5DA 9B7C B41B 766A 4D54 B45B 4C5B 3380 B59E 5E26 3A94 B5C5 E8E5 AB96 B630 A8BB 3480 B80E 8141 4EB2 B980 7E3C 2D80 BC2A 86FE 5A6A BCEB 31A1 3680 BD32 C9EF 9BCD C011 53FE 3380 C036 A79E 8D9C C103 683E 3DDB C2F5 EBD1 B28A C40B 8424 4F33 C440 C126 AFF3 C5BD 8A1B 5B80 C642 D1F3 C0C6 CA4C 56A4 3380 CB53 8C95 2D80 CB8C B1B2 9445 CD36 3D80 2212 CDB0 D3FD DE22 CF0E CF63 A263 CF8C 60FB 3880 CF97 C1F4 733A D087 8E6A 2D80 D13A BB59 9F42 D1BE 8E87 5C0E D5BF B163 8F35 D634 599F 338D D646 3A57 379B D69E 62E7 3965 D73D 6BF1 3E80 D7CB DB88 E105 D99C C8CB 7380 DA3E B861 9577 DB96 43A1 2180 DBE6 94E6 7319 DD31 B8BB B531 DD36 6D8A 3E80 DE1D E66C C580 DE4E 804E 48D5 DF9A 654A 3980 E080 ED80 9FD5 E116 C161 9E49 E42B E289 E19E E454 6F93 3E91 E531 D125 B33C E6A6 BE07 8C6D E864 57FC 2518 E920 4CD9 3C62 E923 A7D2 3380 E96C A492 7153 EA80 4649 2180 EBB7 C3FC 9B87 EDDF 7E26 4626 EDE6 C14A 8C80 EE97 7262 3F16 EF5E 8DB7 77CD F037 CE6B A6A4 F29F A800 7180 F2B6 D774 B482 F3D5 E12A 9980 F3FE 4F3F 3CB9 F58B EE77 E380 F74A 75B8 3FE1 F858 DD11 7526 F96B DAA5 B4E4 FA2C 6735 27A5 FAF1 BDC6 8D65 FB80 5800 2480 FC05 91CD 7880 FC3F 50FB 3D80 FC42 882E 4989 FD40 F5AE E654 FD47 745D 2A5A FE5A CD3D 9D09 FED7 D68D AAF1 FEE9 B709 8004 FF4B EB97 C34B FF69 E221 B6DE FF80 8886 2D80 FF80 9C12 3880 FF80 AD6F 43BD FF80 C400 4F80 FF80 D880 5A80 FF80 F621 AC9A'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
