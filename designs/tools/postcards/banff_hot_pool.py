@@ -360,9 +360,9 @@ RIGHT = {
 }
 WADING = {
     'rest': ['.....hhhhh.......', '....hhhhhHh......', '....hhhsSSH......', '....hhssSSS......', '....hsesSeS......', '....bssSSSS......', '....bbsmmS.......', '.....bbbbb.......', '......zss........',
-             '...cccsssCCC.....', '..cccccsCCCCCC...', '.ccccCCCCCCCCCC..', '.cccCCCCCCCCCCCSS', '.cc.cCCCCCCCC.SSS'],
+             '...cccsssCCC.....', '..cccccsCCCCCC...', '.ccccCCCCCCCCCC..', '.cccCCCCCCCCCCCSS', 'zzc.cCCCCCCCC.SSS'],
     'push': ['.....hhhhh.......', '....hhhhhHh......', '....hhhsSSH......', '....hhssSSS......', '....hsesSeS......', '....bssSSSS......', '....bbsmmS.......', '.....bbbbb.......', '......zss........',
-             '...cccsssCCC.....', '..cccccsCCCCCC...', '.ccccCCCCCCCCC...', 'zzccCCCCCCCCC....', 'zz..cCCCCCCCC....'],
+             '...cccsssCCC.....', '..cccccsCCCCCC...', '.ccccCCCCCCCCCC..', 'zcccCCCCCCCCCCC..', 'zzc.cCCCCCCCC.SSS'],
 }
 WEAR = {
     'leaning': dict(h=('ab_fur', 0.8), H=('ab_fur', 2.6), z=('ab_skin', 3.4), s=('ab_skin', 4.6), S=('ab_skin', 5.6), e=('ab_skin', 1.4), m=('ab_skin', 3.4), c=('ab_yellow', 4.0), C=('ab_yellow', 5.8)),
