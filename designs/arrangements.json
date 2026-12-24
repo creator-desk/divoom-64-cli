@@ -55,7 +55,10 @@
   "soundtrack-south-carolina": {"title": "Lowcountry Tide", "bridge": "postcard"},
   "soundtrack-galaxies": {"title": "Spiral Arms", "bridge": "tide"},
   "soundtrack-united-kingdom": {"title": "Frost and Steam", "bridge": "seasons"},
-  "soundtrack-arkansas": {"title": "Dulcimer Hollow", "bridge": "hearthside"}
+  "soundtrack-arkansas": {"title": "Dulcimer Hollow", "bridge": "hearthside"},
+  "soundtrack-japan": {"title": "Paper Lanterns", "bridge": "anthem"},
+  "soundtrack-alabama": {"title": "Pecan Grove", "bridge": "golden", "bpm": 110},
+  "soundtrack-germany": {"title": "River Castles", "bridge": "postcard"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
