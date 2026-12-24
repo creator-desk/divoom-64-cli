@@ -1320,6 +1320,50 @@
     "snowy-owl-marsh-art",
     "rye-winter-surf-art"
    ]
+  },
+  {
+   "id": "north-dakota",
+   "title": "North Dakota",
+   "description": "North Dakota in deep winter: wild horses in snowy badlands, a curling rink on a Friday night, a hut on the ice and sunflowers under snow, in animated pixel art.",
+   "soundtrack": "soundtrack-north-dakota",
+   "designs": [
+    "ground-blizzard-plough-art",
+    "sugar-beet-piles-art",
+    "ice-house-perch-art",
+    "knoephla-soup-art",
+    "curling-night-art",
+    "cannonball-concretions-art",
+    "lefse-griddle-art",
+    "dike-sledding-art",
+    "sun-dogs-farm-art",
+    "wind-canyon-horses-art",
+    "sharptail-snow-roost-art",
+    "winter-sunflowers-art",
+    "turtle-mountain-trail-art",
+    "capitol-tower-snow-art"
+   ]
+  },
+  {
+   "id": "australia",
+   "title": "Australia",
+   "description": "Australia at midsummer: kangaroos on the sand, an ocean pool, a road train in red dust and penguins coming home, in animated pixel art.",
+   "soundtrack": "soundtrack-australia",
+   "designs": [
+    "kangaroo-beach-art",
+    "laneway-coffee-art",
+    "penguin-parade-art",
+    "ocean-pool-art",
+    "harbour-bridge-ferry-art",
+    "whitehaven-sandbars-art",
+    "bathing-boxes-art",
+    "country-cricket-art",
+    "murray-red-gums-art",
+    "daintree-cassowary-art",
+    "cradle-mountain-wombat-art",
+    "kakadu-storm-art",
+    "opal-town-art",
+    "road-train-art"
+   ]
   }
  ]
 }
