@@ -293,15 +293,14 @@ ARM = {
             '.......vvvff.....',
             '..........f......'],
 }
-# the far arm, up in front of the face to the brim
-HOLD = ['............ff.....',
-        '............ffT....',
-        '.............TTR...',
-        '.............TTR...',
-        '..............TTR..',
-        '..............TTR..',
-        '...........vvTTR...',
-        '.........vvvTT.....']
+# the far arm, up in front of the face to the brim: as long as the near one, 6 px over the elbow
+HOLD = ['...........fff.....',
+        '............ff.....',
+        '............TR.....',
+        '............TR.....',
+        '...........TTTR....',
+        '..........vTTT.....',
+        '..........v........']
 HINK = dict(c=('al_canvas', 7.6), C=('al_canvas', 5.4), b=('al_cloth_teal', 2.6), n=('al_skin', 3.9), s=('al_skin', 3.1), S=('al_skin', 2.1), h=('al_hair', 0.6), j=('al_skin', 2.4), e=('al_hair', 0.0), m=('al_skin', 1.7),
             r=('al_cloth_red', 6.0), R=('al_cloth_red', 4.2), v=('al_cloth_red', 7.0), T=('al_cloth_red', 5.0), P=('al_cloth_teal', 4.4), p=('al_cloth_teal', 2.8), Q=('al_cloth_teal', 5.8), f=('al_skin', 3.8), F=('al_skin', 2.6),
             d=('al_bark', 3.2), D=('al_bark', 1.6), k=('al_copper', 3.4), K=('al_copper', 1.8))
@@ -608,7 +607,7 @@ def hiker(T, art, p):
     T.sprite(BODY, x, f - 9, HINK)
     T.sprite(HEAD[head], x + 1, f - 16, HINK)
     if stand and 3 <= q <= 5:
-        T.sprite(HOLD, x, f - 13, HINK)
+        T.sprite(HOLD, x, f - 14, HINK)
     T.sprite(ARM[arm], x, f - 10, HINK)
 
 
