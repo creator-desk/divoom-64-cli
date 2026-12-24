@@ -353,11 +353,20 @@ def sleeve(T, who, a, b, c, r, by=0.4):
     T.lift(on & ~shifted(on, 0, -1), -1.2)
 
 
-def arm(T, who, sh, hand, r, s, by=0.4, sag=0.5):
-    """An arm from the shoulder to a hand, the elbow hanging as far as its length leaves over; s: the way the body faces."""
-    hx, hy = hand
-    drop = max(0.0, 10.5 * r / 1.7 - np.hypot(hx - sh[0], hy - sh[1])) * sag
-    sleeve(T, who, sh, ((sh[0] + hx) / 2 - s * drop * 0.3, (sh[1] + hy) / 2 + drop), (hx - s * 0.9, hy + 0.3), r, by)
+BONE = {'red': 4.6, 'friend': 4.5}                       # upper arm and forearm of the walker and of anybody in the window: one length each in every pose
+
+
+def arm(T, who, sh, hand, r, s, by=0.4, bone=BONE['red'], back=False):
+    """An arm of two equal bones from the shoulder to the middle of a hand; s: the way the body faces. The elbow hangs under the line between them, or goes behind the body when back."""
+    dx, dy = hand[0] - sh[0], hand[1] - sh[1]
+    d = np.hypot(dx, dy)
+    if d > 2 * bone:
+        raise ValueError(f'{who}: a hand {d:.1f} px from the shoulder, but the arm is {2 * bone} long')
+    out = np.sqrt(bone ** 2 - d * d / 4)
+    side = -s * np.sign(-dy) if back else (1 if dx > 0 else -1)
+    e = ((sh[0] + hand[0]) / 2 - side * dy / d * out, (sh[1] + hand[1]) / 2 + side * dx / d * out)
+    k = 1 - 0.9 / bone                                       # the sleeve ends where the hand begins
+    sleeve(T, who, sh, e, (e[0] + (hand[0] - e[0]) * k, e[1] + (hand[1] - e[1]) * k), r, by)
 
 
 def mug(T, x, y, s, way='up'):
@@ -628,26 +637,26 @@ def tale(art, p):
         r.update(hand=(x + 9, n + 1), mug='down', full=False, drop={4: 4, 5: 7}.get(p))
     elif p <= 9:                                             # the friend holds up a mug: more?
         r.update(full=False)
-        f.update(hand=(mx - 6, mt + 3))
+        f.update(hand=(mx - 6, mt + 4))
         if p >= 8:
             r.update(ear=True, nod=1)
     elif p <= 13:                                            # what? a breath on the glass, and a finger draws a cup
         r.update(full=False, ear=p <= 12, nod=int(p <= 12))
         fog, drawn = min(1.0, 0.5 * (p - 9)), max(0, p - 10)
-        f.update(x=mx + 2, hand=(mx - (2, 6, 5, 0)[p - 10], mt + (12, 10, 7, 12)[p - 10]), mug=False)
+        f.update(x=mx + 2, hand=(mx - (2, 6 if art else 4, 5 if art else 4, 0)[p - 10], mt + (12, 10, 7, 12)[p - 10]), mug=False)
     elif p <= 16:                                            # oh! yes
-        r.update(full=False, glad=True, nod=(0, 2, 0)[p - 14], shut=p == 15, hand=(x + 9, n - (4 if p != 15 else 1)))
+        r.update(full=False, glad=True, nod=(0, 2, 0)[p - 14], shut=p == 15, hand=(x + 7, n - 2) if p != 15 else (x + 8, n))
         fog, drawn = 1.0, 3
         f.update(x=mx + 2, glad=True, mug=False, hand=(mx, mt + 12))
     elif p in OUT:
         c = OUT[p]
-        r.update(x=c, full=False, glad=True, hand=(c + 7, n + 2), nod=p % 2)
+        r.update(x=c, full=False, glad=True, hand=(c + 8, n + 2), nod=p % 2)
         fog, drawn = max(0.0, 1.0 - 0.25 * (p - 17)), 3 if p < 19 else 0
         f.update(mug=False, hand=(mx - 3, mt + 12), glad=True)
         door = {20: 0.5, 21: 1.0, 22: 1.0}.get(p, 0.0)
     if p in BACK:
         c = BACK[p]
-        r.update(x=c, turn=-1, glad=True, hand=(c - 7, n + 3), nod=p % 2)
+        r.update(x=c, turn=-1, glad=True, hand=(c - 7, n + 5) if p % 2 or not art else (c - 8, n + 4), nod=p % 2)
         door = {26: 1.0, 27: 1.0, 28: 0.5}.get(p, 0.0)
     if 22 <= p <= 25:
         r['x'] = 90
@@ -685,8 +694,8 @@ def friend(T, art, f, who='friend'):
     head(M, True, who, x, top, s, f['glad'], f['shut'])
     if f['mug']:
         mug(M, f['hand'][0] + s, f['hand'][1] - 1, s)
-    arm(M, who, (x + 0.6, n + 3.0), f['hand'], 1.25, s)
     hx, hy = (int(round(c)) for c in f['hand'])
+    arm(M, who, (x + 0.6, n + 3.0), (hx + 0.5, hy + 0.5), 1.25, s, bone=BONE['friend'])
     M.put(box(hx, hy, hx + 1, hy + 1), 'nh_skin', WHO[who]['skin'] + 0.4)
     on = (M.step >= 0) & box(x0, a, x1, b)
     for i, nm in enumerate(M.names):
@@ -701,7 +710,7 @@ def red(T, art, r):
     name, v = WHO['red']['coat']
     w = 5.6 * k
     if r['ear']:
-        arm(T, 'red', (x - 2.5, n + 4), (x - 4.6, n - 2.4), 1.5 * k, 1, -0.6, 0.9)
+        arm(T, 'red', (x - 2.5, n + 4), (x - 2.6, n - 4), 1.5 * k, 1, -0.6, back=True)
     coat = poly([(x - 2.4, n), (x + 3.4, n), (x + w - 0.4, n + 3), (x + w + 0.6, 64), (x - w + 0.4, 64), (x - w + 1.4, n + 3)])
     T.put(coat, name, whole(v + 0.6 * (XX > x + 2) - 0.7 * (XX < x - 2) - 0.03 * (YY - n), 2))
     nm, u = WHO['red']['scarf']
