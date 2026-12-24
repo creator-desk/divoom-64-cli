@@ -1254,6 +1254,72 @@
     "ruegen-chalk-art",
     "rhine-castle-art"
    ]
+  },
+  {
+   "id": "pennsylvania",
+   "title": "Pennsylvania",
+   "description": "Pennsylvania in December: an incline car over the rivers, a snowy old alley, a gorge train and a cheesesteak grill, in animated pixel art.",
+   "soundtrack": "soundtrack-pennsylvania",
+   "designs": [
+    "pine-creek-gorge-snow-art",
+    "lehigh-gorge-train-art",
+    "duquesne-incline-snow-art",
+    "boathouse-row-lights-art",
+    "cheesesteak-griddle-art",
+    "italian-market-fires-art",
+    "elfreths-alley-snow-art",
+    "pretzel-bakery-art",
+    "hex-sign-barns-art",
+    "ohiopyle-falls-art",
+    "three-sisters-bridges-art",
+    "kinzua-skywalk-art",
+    "water-gap-eagles-art",
+    "rockville-bridge-snow-art"
+   ]
+  },
+  {
+   "id": "illinois",
+   "title": "Illinois",
+   "description": "Illinois in winter: sea smoke on the great lake, palms under glass, a grand station hall and eagles on the river, in animated pixel art.",
+   "soundtrack": "soundtrack-illinois",
+   "designs": [
+    "lakefront-sea-smoke-art",
+    "cultural-center-dome-art",
+    "frozen-harbour-art",
+    "galena-snow-art",
+    "starved-rock-eagles-art",
+    "skyline-from-the-point-art",
+    "chicago-river-snow-art",
+    "deep-dish-pizza-art",
+    "hot-dog-stand-art",
+    "shawnee-bluffs-art",
+    "union-station-hall-art",
+    "two-rivers-meet-art",
+    "garfield-conservatory-art",
+    "lakefront-skiers-art"
+   ]
+  },
+  {
+   "id": "new-hampshire",
+   "title": "New Hampshire",
+   "description": "New Hampshire at the turn of the year: rime on the summit, winter surfers, old mills in the snow and a mountain train, in animated pixel art.",
+   "soundtrack": "soundtrack-new-hampshire",
+   "designs": [
+    "swift-river-ledges-art",
+    "mountain-train-snow-art",
+    "moose-alley-snow-art",
+    "presidential-alpenglow-art",
+    "amoskeag-mills-snow-art",
+    "general-store-stove-art",
+    "portsmouth-market-square-art",
+    "monadnock-summit-art",
+    "franconia-ridge-winter-art",
+    "cathedral-ledge-view-art",
+    "mount-washington-rime-art",
+    "winnipesaukee-overlook-art",
+    "snowy-owl-marsh-art",
+    "rye-winter-surf-art"
+   ]
   }
  ]
 }

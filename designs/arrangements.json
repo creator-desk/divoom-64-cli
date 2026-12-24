@@ -58,7 +58,10 @@
   "soundtrack-arkansas": {"title": "Dulcimer Hollow", "bridge": "hearthside"},
   "soundtrack-japan": {"title": "Paper Lanterns", "bridge": "anthem"},
   "soundtrack-alabama": {"title": "Pecan Grove", "bridge": "golden", "bpm": 110},
-  "soundtrack-germany": {"title": "River Castles", "bridge": "postcard"}
+  "soundtrack-germany": {"title": "River Castles", "bridge": "postcard"},
+  "soundtrack-pennsylvania": {"title": "Keystone Snow", "bridge": "nocturne"},
+  "soundtrack-illinois": {"title": "Prairie Lakefront", "bridge": "seasons"},
+  "soundtrack-new-hampshire": {"title": "Granite Rime", "bridge": "hearthside", "bpm": 110}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

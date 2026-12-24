@@ -31,8 +31,10 @@
   Ontario (14, Red Maple), Vermont (14, Covered Bridge), New Mexico (14, High
   Desert), Massachusetts (14, Harbor Lights), South Carolina (14, Lowcountry
   Tide), the United Kingdom (14, Frost and Steam), Arkansas (14, Dulcimer
-  Hollow), Japan (14, Paper Lanterns), Alabama (14, Pecan Grove) and Germany
-  (14, River Castles), each named after its place.
+  Hollow), Japan (14, Paper Lanterns), Alabama (14, Pecan Grove), Germany
+  (14, River Castles), Pennsylvania (14, Keystone Snow), Illinois (14,
+  Prairie Lakefront) and New Hampshire (14, Granite Rime), each named after
+  its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.
