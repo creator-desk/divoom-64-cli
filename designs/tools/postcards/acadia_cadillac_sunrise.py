@@ -399,10 +399,10 @@ PAIR = ['...kkk.......',
         'Bbbbbdbbbbbbb',
         'bbb.bbbbdbbbb']
 CUP = {'hold': ['..ttt.', '..TTT.', '..ssk.', '..ssk.', '..yyY.', 'wwyyyY', 'wsyYyY', '..yyyY', '..yyyY', '..n.n.', '..n.n.', '.nn.n.'],
-       'sip': ['..ttt.', '..TTT.', '.wssk.', '.wssk.', '.syyY.', '..YyyY', '..yyyY', '..yyyY', '..yyyY', '..n.n.', '..n.n.', '.nn.n.']}
-CHILD = {'point': ['.....hhh', '.....hhh', 's....ssh', '.oo..ssh', '...ooooO', '.....ooO', '.....ooO', '.....T.T', '.....T.T'],
+       'sip': ['..ttt.', '..TTT.', '.wssk.', '.wssk.', '.syyY.', '.yyYyY', '..YyyY', '..yyyY', '..yyyY', '..n.n.', '..n.n.', '.nn.n.']}
+CHILD = {'point': ['.....hhh', '.....hhh', '.s...ssh', '..o..ssh', '...ooooO', '.....ooO', '.....ooO', '.....T.T', '.....T.T'],
          'lift': ['.....hhh', '.....hhh', '.....ssh', '.....ssh', '...ooooO', '.so..ooO', '.....ooO', '.....T.T', '.....T.T'],
-         'rest': ['.....hhh', '.....hhh', '.....ssh', '.....ssh', '.....ooO', '....oooO', '....sooO', '.....T.T', '.....T.T']}
+         'rest': ['.....hhh', '.....hhh', '.....ssh', '.....ssh', '....oooO', '....oooO', '...o.ooO', '...s.T.T', '.....T.T']}
 
 
 # a stunted spruce, pressed low by the wind, and tufts of blueberry: steps of the ramps as j (0) to s (9)
