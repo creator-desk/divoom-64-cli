@@ -1473,6 +1473,28 @@
     "consuegra-mills-art",
     "la-geria-vines-art"
    ]
+  },
+  {
+   "id": "france",
+   "title": "France",
+   "description": "France in the heart of winter: crêpes in a Breton kitchen, flamingos on the lagoon, a lighthouse in a storm and hills of yellow mimosa, in animated pixel art.",
+   "soundtrack": "soundtrack-france",
+   "designs": [
+    "camargue-flamingos-art",
+    "carcassonne-snow-art",
+    "mont-blanc-ridge-art",
+    "auvergne-volcanoes-art",
+    "truffle-oaks-art",
+    "petanque-planes-art",
+    "chenonceau-mist-art",
+    "pont-du-gard-frost-art",
+    "menton-lemons-art",
+    "seine-bookstalls-art",
+    "mimosa-hills-art",
+    "la-jument-storm-art",
+    "chandeleur-crepes-art",
+    "paris-arcade-art"
+   ]
   }
  ]
 }

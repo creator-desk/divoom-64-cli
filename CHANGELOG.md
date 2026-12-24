@@ -36,7 +36,8 @@
   Prairie Lakefront), New Hampshire (14, Granite Rime), North Dakota (14,
   Frozen Prairie), Australia (14, Southern Summer), Iowa (14, Snow Moon),
   Wisconsin (14, Blue Ice), Italy (13, Umbrella Pines), Nevada (14, Basin
-  and Range) and Spain (14, Almond Blossom), each named after its place.
+  and Range), Spain (14, Almond Blossom) and France (14, Mimosa Light), each
+  named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.

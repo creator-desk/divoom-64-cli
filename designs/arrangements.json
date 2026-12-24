@@ -68,7 +68,8 @@
   "soundtrack-wisconsin": {"title": "Blue Ice", "bridge": "postcard"},
   "soundtrack-italy": {"title": "Umbrella Pines", "bridge": "golden"},
   "soundtrack-nevada": {"title": "Basin and Range", "bridge": "anthem"},
-  "soundtrack-spain": {"title": "Almond Blossom", "bridge": "seasons", "bpm": 110}
+  "soundtrack-spain": {"title": "Almond Blossom", "bridge": "seasons", "bpm": 110},
+  "soundtrack-france": {"title": "Mimosa Light", "bridge": "hearthside"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
