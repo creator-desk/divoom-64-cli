@@ -691,29 +691,56 @@ INK = dict(H=('nh_helmet', 7.0), h=('nh_helmet', 5.2), d=('nh_helmet', 3.0), v=(
 CLIMBER = (46, 54)               # the head's left column, the row of the shoulders
 
 
-def climber(T, look, reach):
-    """Behind the rim up to the chest, elbows on the rock; `reach`: columns the near hand goes out along the edge."""
-    x, y = CLIMBER
+# the middle of the near hand, pose by pose, from CLIMBER: at rest on the rock, and out to the cone
+HAND = {26: (-2.6, 3), 27: (-4.6, 3), 28: (-4.6, 3), 29: (-1.6, 3.5)}
+REST = (0.4, 3.5)
+LEAN = {27: 1, 28: 1}            # columns the head and chest lean after it
+BONE = 6.0                       # half the near arm, shoulder to elbow and elbow to the middle of the hand, the same in every pose
+
+
+def climber(T, look, lean):
+    """Behind the rim up to the chest, leaning out over the rock by `lean` columns."""
+    x, y = CLIMBER[0] - lean, CLIMBER[1]
     T.put(poly([(x + 0.5, y + 3), (x + 1.5, y - 1), (x + 4, y - 2), (x + 8, y - 2), (x + 11, y), (x + 12, y + 4)]), 'nh_paint_yellow', 4.8)
     T.put(poly([(x + 9, y - 1.6), (x + 11, y), (x + 12, y + 4), (x + 9, y + 4)]), 'nh_paint_yellow', 3.2)
     T.sprite(HEADS[look].strip('\n').split('\n'), x - 1, y - 2, INK)
 
 
-def arms(T, reach):
-    """The rope, and a forearm along the edge with the hand on the rock; `reach`: columns the hand goes out to the cone, one finger ahead."""
+def elbow(a, b):
+    """The elbow of somebody who looks left, below the line from shoulder a to hand b; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(float(far), 1))
+    out = np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 + dy * out, (a[1] + b[1]) / 2 - dx * out
+
+
+def bar(a, b, r):
+    """The pixels within r of the line from a to b."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    q = np.clip(((XX - a[0]) * dx + (YY - a[1]) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
+    return np.hypot(XX - a[0] - q * dx, YY - a[1] - q * dy) <= r
+
+
+def arms(T, hand, lean):
+    """The rope, and the near arm on the rock: from the shoulder down to the elbow and along the edge to the glove; `hand`: its middle, from CLIMBER."""
     x, y = CLIMBER
     rope = [(x + 8, y + 3), (x + 9, y + 5), (x + 12, y + 7), (x + 13, y + 9), (x + 12, y + 11)]
     for (a, b), (c, e) in zip(rope, rope[1:]):
         for t in np.linspace(0, 1, 12):
             T.dot(np.floor(a + (c - a) * t), np.floor(b + (e - b) * t), 'nh_paint_green', 6.0)
-    T.put(box(x + 2, y, x + 9, y + 1), 'nh_paint_yellow', 4.8)                                # the chest leans on the rock
-    T.put(box(x + 1 - reach, y + 2, x + 8, y + 3), 'nh_paint_yellow', 5.8)
-    T.put(box(x + 1 - reach, y + 3, x + 7, y + 3), 'nh_paint_yellow', 4.0)
-    T.put(box(x + 8, y + 2, x + 8, y + 3), 'nh_paint_yellow', 3.0)
-    T.put(box(x - 1 - reach, y + 2, x - reach, y + 3), 'nh_cloth_teal', 4.6)
-    T.put(box(x - 1 - reach, y + 3, x - reach, y + 3), 'nh_cloth_teal', 3.0)
-    if reach:
-        T.dot(x - 2 - reach, y + 2, 'nh_cloth_teal', 4.6)
+    T.put(box(x + 2 - lean, y, x + 9 - lean, y + 1), 'nh_paint_yellow', 4.8)                  # the chest leans on the rock
+    sh, h = (x + 8 - lean, y), (x + hand[0], y + hand[1])
+    el = elbow(sh, h)
+    for a, b, r in ((sh, el, 1.6), (el, (h[0] + (el[0] - h[0]) * 0.3, h[1] + (el[1] - h[1]) * 0.3), 1.3)):
+        on = bar(a, b, r)
+        T.put(on, 'nh_paint_yellow', 5.8)
+        T.put(on & ~shifted(on, 0, -1), 'nh_paint_yellow', 4.0)
+    c, r = int(np.floor(h[0])), int(np.floor(h[1]))
+    T.put(box(c - 1, r - 1, c + 1, r + 1), 'nh_cloth_teal', 4.6)                               # the glove, its thumb and a finger ahead
+    T.put(box(c - 1, r + 1, c + 1, r + 1), 'nh_cloth_teal', 3.0)
+    T.dot(c - 2, r, 'nh_cloth_teal', 4.6)
+    T.dot(c + 1, r - 2, 'nh_cloth_teal', 5.2)
 
 
 # ---- the play, pose by pose
@@ -725,11 +752,10 @@ FALL = {3: (36, 0.14, 3), 4: (37, 0.36, 2), 5: (38, 0.58, 2), 6: (39, 0.76, 1), 
 
 
 def cast(p, art):
-    """Who does what in a pose: (the raven's part, loose cone or None, the climber's look, reach)."""
+    """Who does what in a pose: (the raven's part, loose cone or None, the climber's look)."""
     hy = 22 if art else 40                                                                    # the row on which the raven hangs
     cy = row_of(0.44, art)                                                                    # the row of the catch, far down over the fields
     look = (['side'] * 7 + ['down'] * 6 + ['side'] * 7 + ['smile'] * 3 + ['front'] * 3 + ['smile'] * 2 + ['down'] * 2 + ['smile'] * 2)[p]
-    reach = {26: 3, 27: 5, 28: 5, 29: 2}.get(p, 0)
     loose = None
     if p in FALL:
         x, t, n = FALL[p]
@@ -757,7 +783,7 @@ def cast(p, art):
         part = ('rock', dict(y=FOOT, **rock[p]))
     else:
         part = ('air', {'scale': g, **air[p]})
-    return part, loose, look, reach
+    return part, loose, look
 
 
 BANK = {False: '''
@@ -796,7 +822,8 @@ def still(art):
 def scene(p, art):
     p %= BEATS
     T, V, F = still(art)
-    (kind, bird), loose, look, reach = cast(p, art)
+    (kind, bird), loose, look = cast(p, art)
+    lean = LEAN.get(p, 0)
     im = np.zeros((N, N, 3))
     T.lay(im)
     veil = np.zeros((N, N, 3))
@@ -811,12 +838,12 @@ def scene(p, art):
         raven(B, **bird)
     if kind == 'turn':
         B.sprite(BANK[bird['big']].strip('\n').split('\n'), bird['x'] - (6 if bird['big'] else 3), int(round(bird['y'])) + (4 if bird['big'] else 2), dict(f=('nh_raven', 4.4), n=('nh_raven', 2.0), b=('nh_raven', 1.4), t=('nh_raven', 1.6), O=('nh_cone', 6.4)))
-    climber(B, look, reach)
+    climber(B, look, lean)
     B.lay(im)
     F.lay(im)
     H = Tones()
     pine(H, art)
-    arms(H, reach)
+    arms(H, HAND.get(p, REST), lean)
     if kind == 'rock':
         perched(H, **bird)
     if loose and p >= 20:
@@ -825,12 +852,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '0A80 0E80 2580 0D80 1180 2C80 1080 1480 3380 1280 0E80 2080 1280 1880 3A80 1480 4280 8880 1580 4680 8D80 1680 1E80 4280 1680 4A80 9280 1880 3880 3280 1880 4E80 9680 1980 7780 8880 1A80 5280 9980 1B80 5580 9C80 1C80 3980 5E80 1D80 4080 3680 1D80 5980 A080 1E80 3E80 6280 1F80 1780 2880 1F80 5D80 A480 2080 6080 A780 2280 3080 5C80 2280 4480 6680 2280 4880 3A80 2280 6480 AA80 2480 6880 AE80 2680 5080 3E80 2780 4A80 6B80 2980 4080 5F80 2980 6E80 B180 2A80 3B80 6A80 2A80 9E80 A080 2C88 5085 7082 2E80 4880 6680 2E80 7480 B480 2F80 5A80 4480 3085 5681 7480 3480 5080 6E80 3480 7A80 B880 383A 5BAE 77F4 3881 5E7F 7B7F 3980 8080 BB80 3A28 496A 6683 3E16 6307 7E8F 3E80 8680 BE80 3EE6 6019 7AE6 3F80 5A80 7680 3F80 6680 8280 3F80 6AFE A6FE 4180 3980 4580 42B3 64B3 7ECC 4480 8C80 C280 4580 678E 8155 4680 6E80 8980 4980 9280 C580 4C36 725B 8BC9 4CA2 6C19 83E6 4E80 9880 C880 4E81 7680 9080 50BC 6FBC 86AD 5259 7928 9202 532A 7680 8E1C 5617 7B7A 9394 5680 9E80 CA80 5719 74D9 8AA6 5880 7C80 B080 5980 6A02 8480 599E 6B80 869E 5A81 8081 9981 5A8A 7E7C 9555 5C75 7923 8D75 5EA0 816A 9749 5F71 8428 9BB3 5F80 A480 CD80 6080 5A80 7580 6142 7209 8C09 6280 8680 B880 6280 9080 C080 62D5 8426 9903 639E 7E38 90D1 6480 9E80 6280 654E 8828 9E03 6581 8A80 A280 6701 8726 9AFE 6780 5B80 5E80 6A2A 825D 93AA 6AAA 89E2 9D34 6B47 8E2A A480 6B80 6380 7C80 6C80 3580 2280 6E25 8C51 9E89 6E80 7A80 8B90 6E80 7B80 8CC2 6E80 9180 BB80 7036 9180 A6A4 7080 9480 AB80 70C5 8717 96C5 71A4 8EB1 A037 7386 9683 BE82 7449 9161 A318 75BB 8C13 9A93 7680 6C80 8380 7721 923D A22B 7793 9644 A931 7889 9A7D C26A 7A45 94C5 A449 7A80 1480 5880 7B80 9C80 C680 7B93 8F6F 9C52 7C80 4C04 5145 7CC5 9868 A8DD 7D4E 9D2A C140 7D6E 9678 A4A8 7F77 9419 A0A2 803D 9180 9CAC 80B4 98C2 A67D 8192 9B09 AA1B 81E7 A01F C248 8280 7680 8A80 8280 A480 C880 82D5 946D 9FCB 8476 98B8 A4C2 8480 4980 3680 84A2 9B6D A7A8 84AA 9D34 AB46 872F A357 C30D 8880 A780 CD80 8919 9DB3 A8DF 8B11 A072 ABA6 8C43 A630 C34F 8C80 AC80 CC80 8CE8 A431 B11C 8E29 A2B1 ADF1 8E80 8080 8F80 8F12 9680 A05B 9072 A902 C452 9080 AB80 D080 91AA AEFF CC80 932A 9A00 A2D5 933E A562 AE45 9480 9080 9B80 9480 A880 B380 9480 B280 D480 9563 ABB4 C471 9668 A763 AF8E 9681 B481 D080 9980 1C80 6480 9980 8980 9480 9983 B62A D080 9A00 AEC2 C5A8 9A99 A000 A6FF 9B36 AAFF B1C9 9CF6 B7CE D080 9F7E 9A80 9E80 9FC9 B250 C661 A03A A53A AA68 A080 AE80 B436 A080 BA80 D880 A083 BC81 D480 A10E B7B8 CFB8 A135 BA03 D080 A280 5C80 2480 A280 5E80 3C80 A380 6780 5C50 A480 9280 9980 A49D BB9D D080 A4F1 660E 5480 A55B B176 B664 A588 BECD D459 A598 B5D8 C6E0 A6E6 AA33 AE33 A790 BD24 D080 A812 B412 B72A A976 B7BE C793 A980 4C80 5680 AA0B C0FB D380 AA81 C480 D880 AAFF BEF9 D080 AB80 4A80 5380 ABA6 BA0D C82E AC42 A580 A180 AC80 6F80 5AA3 AC80 C380 DC80 ACAA AF2A B180 AE85 C2E2 D46C AE94 BB99 C95A AEEC C105 D080 AFD5 C69C D79C B080 9C80 9E80 B0D5 B2AA B40E B1A1 C26E D080 B1B8 BD88 C940 B280 8C80 4C80 B337 C51D D34B B480 51FE 5580 B480 7C80 2D80 B480 CA80 DA80 B59A C4EE D114 B680 7880 5D80 B783 C857 D74C B816 C134 C970 B880 CA80 D980 B880 CC80 E080 B8F7 C68E D0F0 B9A3 C9C4 D7B3 BA80 A680 A480 BA80 B480 A8FD BC62 C883 D13F BC6E C36E CA6E BC80 7980 4F80 BF58 CCCE D50E BF80 D180 DB80 BFFE CA10 D146 C2A2 BBBE AC80 C380 B080 AB80 C380 D180 DC80 C42E CD55 D1D9 C869 CED2 D1D2 C980 8680 5880 CC80 3A80 7F80 CC80 7E80 3480 CC80 BA80 B280 CD69 D261 D29E CD9A C4BE AF80 CE80 D880 DF80 D180 D480 D280 D380 B180 5C80 D480 8C80 4280 D480 D580 D22A D680 9880 2C80 D980 E080 E680 E780 AF80 3A80 EB80 7380 A180 EC80 EA80 E280 EE80 B680 6C80 EE80 E080 D280 EE80 EC80 E880 F27D EF7D E87D F680 F280 E880 F880 C680 4880'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
