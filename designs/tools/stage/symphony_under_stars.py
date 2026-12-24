@@ -529,13 +529,13 @@ def orchestra(im, t, art):
 # ---- the conductor, from behind, on a little podium at the front of the stage
 
 POSES = {  # (left hand, right hand, baton tip) from the shoulders' middle; the right hand holds the baton
-    'high': ((-4.6, -4.2), (4.6, -5.0), (6.2, -9.0)),
-    'mid': ((-5.6, -1.2), (5.6, -2.0), (8.4, -4.6)),
-    'low': ((-4.8, 1.6), (5.0, 1.0), (8.6, -.6)),
-    'wide': ((-6.6, -5.6), (6.4, -6.4), (7.8, -10.4)),
-    'cut': ((-7.0, -1.6), (7.2, -2.2), (10.8, -3.2)),
-    'soft': ((-3.8, 2.0), (4.4, 1.4), (7.4, -1.2)),
-    'soft2': ((-4.4, 1.0), (4.8, .4), (7.8, -2.4)),
+    'high': ((-4.6, -4.4), (4.6, -4.4), (5.6, -8.6)),
+    'mid': ((-7.2, -1.4), (7.2, -1.4), (5.7, -5.4)),
+    'low': ((-7.8, 2.4), (7.8, 2.4), (7.0, -1.8)),
+    'wide': ((-6.6, -3.4), (6.6, -3.4), (6.9, -7.8)),
+    'cut': ((-8.0, -.4), (8.0, -.4), (6.8, -4.4)),
+    'soft': ((-6.8, 4.2), (6.8, 4.2), (6.7, .0)),
+    'soft2': ((-7.1, 3.8), (7.1, 3.8), (6.8, -.4)),
 }
 RANK = {'low': 0, 'soft': 0, 'soft2': 1, 'cut': 1, 'mid': 1, 'high': 2, 'wide': 3}
 TIMELINE = [(0, 'high'), (3, 'mid'), (5, 'low'), (7, 'mid'), (9, 'high'), (11, 'mid'), (12, 'wide'), (15, 'cut'),
@@ -545,6 +545,19 @@ MAESTRO = {False: (32.0, 41.6, .82), True: (32.0, 39.4, .9)}    # the shoulders'
 
 def pose(t):
     return sk.pose_at(TIMELINE, t % STEPS)
+
+
+BONE = 3.0                          # an upper arm, and a forearm to the hand, at size 1
+
+
+def elbow_of(sh, hand, bone):
+    """The conductor's elbow: the two bones never change length, and it is on the lower side."""
+    dx, dy = hand[0] - sh[0], hand[1] - sh[1]
+    far = math.hypot(dx, dy)
+    if far > 2 * bone:
+        raise ValueError(f'the hand at {hand} is {far:.1f} from the shoulder, the arm is {2 * bone:.1f}')
+    bend = math.sqrt(bone ** 2 - far ** 2 / 4) / far * (1 if dx > 0 else -1)
+    return sh[0] + dx / 2 - dy * bend, sh[1] + dy / 2 + dx * bend
 
 
 def conductor(im, t, art):
@@ -568,15 +581,15 @@ def conductor(im, t, art):
     sl, sr = (sx - 2.4 * s, sy + .5), (sx + 2.4 * s, sy + .5)
 
     def arm(sh, hand):
-        el = (sh[0] + (hand[0] - sh[0]) * .5 + (1.0 if hand[0] > sh[0] else -1.0) * .5, sh[1] + (hand[1] - sh[1]) * .5 + .5)
-        return seg(*sh, *el, 1.6 * s) | seg(*el, *hand, 1.4 * s)
-    al, ar = arm(sl, hl), arm(sr, hr)
-    cuffs = disc(sl[0] + (hl[0] - sl[0]) * .84, sl[1] + (hl[1] - sl[1]) * .84, .65) | \
-        disc(sr[0] + (hr[0] - sr[0]) * .84, sr[1] + (hr[1] - sr[1]) * .84, .65)
+        el = elbow_of(sh, hand, BONE * s)
+        wrist = (hand[0] - (hand[0] - el[0]) * .45, hand[1] - (hand[1] - el[1]) * .45)
+        return seg(*sh, *el, 1.6 * s) | seg(*el, *wrist, 1.4 * s), wrist
+    (al, cl), (ar, cr) = arm(sl, hl), arm(sr, hr)
     body = legs | coat | al | ar
     im = over(im, body, col('#100E18'))
     im = over(im, (tops(coat) | edge(body, -1, 0) | edge(body, 1, 0)) & ~legs, col('#34303E'))
-    im = over(im, cuffs & (al | ar), col('#F2ECE2') * (.85 + .15 * L))
+    for x, y in (cl, cr):
+        put(im, x - .5, y - .5, col('#F2ECE2') * (.85 + .15 * L))
     im = over(im, disc(*hl, .7) | disc(*hr, .7), col('#EAB894') * (.85 + .15 * L))
     # a bare round head of short dark hair, the ears and the nape showing, a white collar under it
     put(im, sx - .5, sy - .8, col('#F2ECE2') * (.85 + .15 * L))
