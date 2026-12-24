@@ -34,14 +34,17 @@
   Hollow), Japan (14, Paper Lanterns), Alabama (14, Pecan Grove), Germany
   (14, River Castles), Pennsylvania (14, Keystone Snow), Illinois (14,
   Prairie Lakefront), New Hampshire (14, Granite Rime), North Dakota (14,
-  Frozen Prairie), Australia (14, Southern Summer), Iowa (14, Snow Moon) and
-  Wisconsin (14, Blue Ice), each named after its place.
+  Frozen Prairie), Australia (14, Southern Summer), Iowa (14, Snow Moon),
+  Wisconsin (14, Blue Ice) and Italy (13, Umbrella Pines), each named after
+  its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.
   Idaho leaves out Bruneau Dunes, Creek Hot Spring and Above Boise, its
   three dark scenes: they are near in colour only to each other and Silver
   Town, so no loop through them stays within the limit.
+  Italy leaves out Stromboli at Night: every other design in the series is
+  further from it in colour than one step may be.
   `make place-order PLACE=<collection>` orders a place's art versions so each
   is nearest the next in colour, within the playlist checks' limits. A
   soundtrack may now declare up to 192 voices (was 96); at most 6 still play

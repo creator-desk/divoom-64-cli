@@ -1408,6 +1408,27 @@
     "cana-island-ice-art",
     "kites-on-ice-art"
    ]
+  },
+  {
+   "id": "italy",
+   "title": "Italy",
+   "description": "Italy in late May: flower meadows under the Dolomites, a violin maker's bench, a ferry on Lake Como and pasta made in the street, in animated pixel art.",
+   "soundtrack": "soundtrack-italy",
+   "designs": [
+    "alberobello-trulli-art",
+    "sardinia-cove-art",
+    "abruzzo-bear-art",
+    "dolomites-meadow-art",
+    "como-ferry-art",
+    "naples-pizza-oven-art",
+    "matera-dusk-art",
+    "bologna-porticoes-art",
+    "appian-way-pines-art",
+    "vernazza-harbour-art",
+    "cremona-violin-art",
+    "bari-orecchiette-art",
+    "vercelli-rice-fields-art"
+   ]
   }
  ]
 }
