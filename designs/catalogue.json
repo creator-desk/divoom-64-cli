@@ -435,6 +435,11 @@
    "id": "new-hampshire",
    "title": "New Hampshire",
    "about": "New Hampshire in December: rime on a summit, surfers in the snow, a steam train climbing and a snowy owl on its post."
+  },
+  {
+   "id": "north-dakota",
+   "title": "North Dakota",
+   "about": "North Dakota in January: wild horses in the snow, sun dogs over a farm, a night of curling and mountains of beets."
   }
  ],
  "designs": [
@@ -24497,6 +24502,328 @@
     "title": "The General Store",
     "description": "Checkers by the woodstove in a New Hampshire country store: one player thinks, the other fetches a log, and the cat on the counter makes the move.",
     "gif": "gallery/general-store-stove-art.gif"
+   }
+  },
+  {
+   "template": "ground-blizzard-plough",
+   "title": "Ground Blizzard",
+   "description": "Blue dusk on the prairie, and the snow streams low over a dead straight road: a snowplough comes through with its amber lamp turning, and a white jackrabbit waits for it to pass.",
+   "tags": [
+    "snowplow",
+    "jackrabbit",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "nature",
+   "face_gif": "gallery/ground-blizzard-plough.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ground-blizzard-plough-art",
+    "title": "Ground Blizzard",
+    "description": "Blue dusk on the prairie, and the snow streams low over a dead straight road: a snowplough comes through with its amber lamp turning, and a white jackrabbit waits for it to pass.",
+    "gif": "gallery/ground-blizzard-plough-art.gif"
+   }
+  },
+  {
+   "template": "winter-sunflowers",
+   "title": "Winter Sunflowers",
+   "description": "Sunrise over a field of dry sunflowers, every bowed head wearing a cap of snow: a pheasant flies up to the seeds, and his weight brings them down to somebody else.",
+   "tags": [
+    "sunflower",
+    "pheasant",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "nature",
+   "face_gif": "gallery/winter-sunflowers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "winter-sunflowers-art",
+    "title": "Winter Sunflowers",
+    "description": "Sunrise over a field of dry sunflowers, every bowed head wearing a cap of snow: a pheasant flies up to the seeds, and his weight brings them down to somebody else.",
+    "gif": "gallery/winter-sunflowers-art.gif"
+   }
+  },
+  {
+   "template": "wind-canyon-horses",
+   "title": "Wild Horses in the Snow",
+   "description": "Wild horses with frosted backs above a frozen bend of the Little Missouri in North Dakota: a foal paws for grass, copies its mother's slow stroke, and is startled by what it finds.",
+   "tags": [
+    "wildhorses",
+    "badlands",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "nature",
+   "face_gif": "gallery/wind-canyon-horses.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "wind-canyon-horses-art",
+    "title": "Wild Horses in the Snow",
+    "description": "Wild horses with frosted backs above a frozen bend of the Little Missouri in North Dakota: a foal paws for grass, copies its mother's slow stroke, and is startled by what it finds.",
+    "gif": "gallery/wind-canyon-horses-art.gif"
+   }
+  },
+  {
+   "template": "dike-sledding",
+   "title": "The Only Hill in Town",
+   "description": "Fargo has one hill, and it is the flood dike: goggles down, scarf back, one second of ride. Then the sled glides on over the flat, and on, and on, and somebody has a long walk home.",
+   "tags": [
+    "sledding",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "creative",
+   "face_gif": "gallery/dike-sledding.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "dike-sledding-art",
+    "title": "The Only Hill in Town",
+    "description": "Fargo has one hill, and it is the flood dike: goggles down, scarf back, one second of ride. Then the sled glides on over the flat, and on, and on, and somebody has a long walk home.",
+    "gif": "gallery/dike-sledding-art.gif"
+   }
+  },
+  {
+   "template": "curling-night",
+   "title": "Friday Night Curling",
+   "description": "Friday night at a small-town curling rink: two sweepers bring a stone down to the rings, it stops a hair short, and everybody behind the glass leans to help it along.",
+   "tags": [
+    "northdakota",
+    "curling",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "creative",
+   "face_gif": "gallery/curling-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "curling-night-art",
+    "title": "Friday Night Curling",
+    "description": "Friday night at a small-town curling rink: two sweepers bring a stone down to the rings, it stops a hair short, and everybody behind the glass leans to help it along.",
+    "gif": "gallery/curling-night-art.gif"
+   }
+  },
+  {
+   "template": "knoephla-soup",
+   "title": "Knoephla Soup",
+   "description": "Scissors snip a rope of dough into a pot of creamy potato soup on a North Dakota farm stove, and a wooden spoon creeps in for a taste while the cat looks on.",
+   "tags": [
+    "northdakota",
+    "soup",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "creative",
+   "face_gif": "gallery/knoephla-soup.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "knoephla-soup-art",
+    "title": "Knoephla Soup",
+    "description": "Scissors snip a rope of dough into a pot of creamy potato soup on a North Dakota farm stove, and a wooden spoon creeps in for a taste while the cat looks on.",
+    "gif": "gallery/knoephla-soup-art.gif"
+   }
+  },
+  {
+   "template": "ice-house-perch",
+   "title": "Inside the Ice House",
+   "description": "A snug hut on a frozen prairie lake in North Dakota: one friend tells of the huge fish that got away, and up comes a small, fat, striped perch.",
+   "tags": [
+    "northdakota",
+    "icefishing",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "creative",
+   "face_gif": "gallery/ice-house-perch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ice-house-perch-art",
+    "title": "Inside the Ice House",
+    "description": "A snug hut on a frozen prairie lake in North Dakota: one friend tells of the huge fish that got away, and up comes a small, fat, striped perch.",
+    "gif": "gallery/ice-house-perch-art.gif"
+   }
+  },
+  {
+   "template": "cannonball-concretions",
+   "title": "Cannonballs",
+   "description": "Great round stones at the foot of a banded badlands slope in North Dakota, in low gold winter sun. A magpie wants to put a red rose hip by for later, but nothing stays on a ball.",
+   "tags": [
+    "magpie",
+    "badlands",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "nature",
+   "face_gif": "gallery/cannonball-concretions.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "cannonball-concretions-art",
+    "title": "Cannonballs",
+    "description": "Great round stones at the foot of a banded badlands slope in North Dakota, in low gold winter sun. A magpie wants to put a red rose hip by for later, but nothing stays on a ball.",
+    "gif": "gallery/cannonball-concretions-art.gif"
+   }
+  },
+  {
+   "template": "sun-dogs-farm",
+   "title": "Sun Dogs",
+   "description": "Twenty below on the northern plains: a ring of light and two bright mock suns stand round the low sun over a farmyard. A farmer comes back for a forgotten pail, and the dog knows where to look.",
+   "tags": [
+    "sundogs",
+    "halo",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "nature",
+   "face_gif": "gallery/sun-dogs-farm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "sun-dogs-farm-art",
+    "title": "Sun Dogs",
+    "description": "Twenty below on the northern plains: a ring of light and two bright mock suns stand round the low sun over a farmyard. A farmer comes back for a forgotten pail, and the dog knows where to look.",
+    "gif": "gallery/sun-dogs-farm-art.gif"
+   }
+  },
+  {
+   "template": "sharptail-snow-roost",
+   "title": "Out of the Snow",
+   "description": "A smooth drift at sunrise on the North Dakota prairie. A little snow slips off a blade of grass, and one after another sharp-tailed grouse burst out of the drift where they slept. One of them sleeps on.",
+   "tags": [
+    "grouse",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "nature",
+   "face_gif": "gallery/sharptail-snow-roost.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "sharptail-snow-roost-art",
+    "title": "Out of the Snow",
+    "description": "A smooth drift at sunrise on the North Dakota prairie. A little snow slips off a blade of grass, and one after another sharp-tailed grouse burst out of the drift where they slept. One of them sleeps on.",
+    "gif": "gallery/sharptail-snow-roost-art.gif"
+   }
+  },
+  {
+   "template": "lefse-griddle",
+   "title": "Lefse Day",
+   "description": "A grandmother holds a round of lefse up to the snowy window to see if it is thin enough, and somebody waves through it. Flour, a hot griddle and a warm stack under a cloth in North Dakota.",
+   "tags": [
+    "northdakota",
+    "baking",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "creative",
+   "face_gif": "gallery/lefse-griddle.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "lefse-griddle-art",
+    "title": "Lefse Day",
+    "description": "A grandmother holds a round of lefse up to the snowy window to see if it is thin enough, and somebody waves through it. Flour, a hot griddle and a warm stack under a cloth in North Dakota.",
+    "gif": "gallery/lefse-griddle-art.gif"
+   }
+  },
+  {
+   "template": "turtle-mountain-trail",
+   "title": "Turtle Mountains Trail",
+   "description": "Sundown over a frozen lake in the Turtle Mountains. Three snowmobiles wind through the white birches and aspens, and a fox hides its face behind a very thin tree.",
+   "tags": [
+    "snowmobile",
+    "fox",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "nature",
+   "face_gif": "gallery/turtle-mountain-trail.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "turtle-mountain-trail-art",
+    "title": "Turtle Mountains Trail",
+    "description": "Sundown over a frozen lake in the Turtle Mountains. Three snowmobiles wind through the white birches and aspens, and a fox hides its face behind a very thin tree.",
+    "gif": "gallery/turtle-mountain-trail-art.gif"
+   }
+  },
+  {
+   "template": "sugar-beet-piles",
+   "title": "Mountains of Beets",
+   "description": "Floodlights on a snowy night in the Red River Valley: a loader fills truck after truck from a mountain range of sugar beets, and a white jackrabbit in front has one beet to itself, or so it thinks.",
+   "tags": [
+    "sugarbeets",
+    "jackrabbit",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "creative",
+   "face_gif": "gallery/sugar-beet-piles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "sugar-beet-piles-art",
+    "title": "Mountains of Beets",
+    "description": "Floodlights on a snowy night in the Red River Valley: a loader fills truck after truck from a mountain range of sugar beets, and a white jackrabbit in front has one beet to itself, or so it thinks.",
+    "gif": "gallery/sugar-beet-piles-art.gif"
+   }
+  },
+  {
+   "template": "capitol-tower-snow",
+   "title": "Tower on the Prairie",
+   "description": "Blue hour in Bismarck, and lamplight on the long snowy lawn: high in the tall pale Capitol a floor lights up, then the one below it, and a skier waiting with a spare pair of skis knows who is on the way down.",
+   "tags": [
+    "bismarck",
+    "northdakota",
+    "pixelart"
+   ],
+   "collection": "north-dakota",
+   "category": "creative",
+   "face_gif": "gallery/capitol-tower-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "capitol-tower-snow-art",
+    "title": "Tower on the Prairie",
+    "description": "Blue hour in Bismarck, and lamplight on the long snowy lawn: high in the tall pale Capitol a floor lights up, then the one below it, and a skier waiting with a spare pair of skis knows who is on the way down.",
+    "gif": "gallery/capitol-tower-snow-art.gif"
    }
   }
  ]
