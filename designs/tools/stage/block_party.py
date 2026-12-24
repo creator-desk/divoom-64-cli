@@ -46,7 +46,7 @@ BOX = {False: (0, 30), True: (1, 8)}                 # the boombox's top left co
 BOX_W, BOX_H = 27, 16
 PAVE = {False: 50, True: 47}                         # the first row of the pavement
 BREAKER = {False: 36, True: 13}
-CLAPPER = {False: (56, 57), True: (35, 26)}         # and the row she stands on: in the art, the top step
+CLAPPER = {False: (55, 57), True: (35, 26)}         # and the row she stands on: in the art, the top step
 JUMPER = 48
 HAND = {False: 37, True: 14}                         # where the freeze is planted
 
@@ -57,14 +57,14 @@ STEP, DROP, KICK, FREEZE, DOWN, LOW, HOP, HOME = 13, 16, 19, 21, 32, 34, 37, 39
 BREAK = [(0, (-2, 1, 'sway_l')), (3, (0, 0, 'low')), (5, (2, 1, 'sway_r')), (8, (0, 0, 'low')), (10, (-2, 1, 'sway_l')),
          (STEP, 'step'), (DROP, 'drop'), (KICK, 'kick'), (FREEZE, 'freeze'), (DOWN, 'kick'), (LOW, 'drop'),
          (HOP, 'hop'), (HOME, (0, 1, 'proud')), (43, (2, 1, 'sway_r')), (46, (0, 0, 'low')), (FRAMES, None)]
-CLAP = [(0, (0, 1, 'clap')), (3, (-1, 0, 'open')), (5, (-2, 1, 'clap')), (8, (-1, 0, 'open')), (10, (0, 1, 'clap')),
-        (13, (0, 0, 'open')), (16, (0, 1, 'clap')), (FREEZE, (0, 1, 'up')), (FREEZE + 2, (0, 0, 'up')),
+CLAP = [(0, (0, 1, 'clap')), (3, (-1, 0, 'open')), (5, (0, 1, 'clap')), (8, (-1, 0, 'open')), (10, (0, 1, 'clap')),
+        (13, (0, 0, 'up')), (16, (0, 1, 'clap')), (FREEZE, (0, 1, 'up')), (FREEZE + 2, (0, 0, 'up')),
         (DOWN + 1, (0, 1, 'up')), (35, (0, 1, 'clap')), (38, (-1, 0, 'open')), (40, (-2, 1, 'clap')),
-        (43, (-1, 0, 'open')), (45, (0, 1, 'clap')), (FRAMES, None)]
+        (43, (0, 0, 'up')), (45, (0, 1, 'clap')), (FRAMES, None)]
 # and how far off the ground
-JUMP = [(0, (0, 1, 'low', 0)), (3, (0, 3, 'low', 0)), (5, (0, 0, 'half', 4)), (9, (0, 3, 'low', 0)),
-        (12, (0, 1, 'low', 0)), (18, (0, 3, 'low', 0)), (FREEZE, (0, 0, 'up', 5)), (27, (0, 3, 'low', 0)),
-        (30, (0, 0, 'up', 0)), (DOWN + 2, (0, 1, 'half', 0)), (37, (0, 1, 'low', 0)), (FRAMES, None)]
+JUMP = [(0, (0, 1, 'low', 0)), (3, (0, 3, 'low', 0)), (6, (0, 0, 'half', 4)), (9, (0, 3, 'low', 0)),
+        (12, (0, 1, 'low', 0)), (18, (0, 3, 'low', 0)), (FREEZE + 1, (0, 0, 'up', 5)), (27, (0, 3, 'low', 0)),
+        (30, (0, 0, 'up', 0)), (DOWN + 4, (0, 1, 'half', 0)), (41, (0, 1, 'low', 0)), (FRAMES, None)]
 BEAT = 6
 
 
@@ -200,16 +200,26 @@ def thick(points, p, w=2.0):
     return out
 
 
-# each arm from its shoulder as (elbow, hand), outwards
-ARMS = {'down': ((2, 3), (2, 6)), 'bent': ((3, 3), (5, 0)), 'out': ((3, 1), (6, 1)), 'half': ((3, 0), (5, -4)),
-        'up': ((1, -4), (1, -9)), 'hip': ((3, 3), (0, 5))}
+# each arm from its shoulder as (elbow, hand), outwards: 7.5 to 8 px along the bones in every pose, 9 for the one that carries him
+ARMS = {'down': ((2, 3), (2, 7)), 'bent': ((3, 3), (5, 0)), 'out': ((3, 2), (7, 1)), 'half': ((3, 0), (5, -4)),
+        'up': ((2, -3), (3, -7)), 'hip': ((3, 3), (0, 5))}
 WAYS = {'sway_l': ('bent', 'down'), 'sway_r': ('down', 'bent'), 'low': ('down', 'down'), 'wide': ('out', 'out'),
         'half': ('half', 'half'), 'up': ('up', 'up'), 'proud': ('hip', 'up')}
 
 
+def forearm(a, b, p):
+    """From the elbow to the hand: 2 px wide, and the hand a block of 3 by 3 at its end."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    sx, sy = ((.5 if a[0] < b[0] else -.5), 0) if abs(dy) > abs(dx) else (0, .5)
+    out = thick([(a[0] + sx, a[1] + sy), (b[0] + sx, b[1] + sy)], p, 1.9)
+    hx, hy = round(b[0]), round(b[1])
+    out.update({(hx + i, hy + j): p for i in (-1, 0, 1) for j in (-1, 0, 1)})
+    return out
+
+
 def arm(x, y, way, side, g):
     (ex, ey), (hx, hy) = ARMS[way]
-    out = thick([(x + side * ex, y + ey), (x + side * hx, y + hy)], g['f' if side > 0 else 'F'], 2.1)
+    out = forearm((x + side * ex, y + ey), (x + side * hx, y + hy), g['f' if side > 0 else 'F'])
     out.update(thick([(x, y), (x + side * ex * .8, y + ey * .8)], g['t' if side > 0 else 'T'], 2.6))
     return out
 
@@ -254,11 +264,16 @@ def upright(who, cx, soles, pose, lift=0, feet=(-4, 4), tail=-1):
     top = hip - 15
     shoulder = hip - 6
     if way in ('clap', 'open'):
-        wide = 1 if way == 'clap' else 5
+        (ex, ey), (hx, hy) = ((5, 4), (2, 2)) if way == 'clap' else ((6, 3), (8, -1))
         for side in (-1, 1):
-            fig.update(thick([(x + side * 4, shoulder), (x + side * 5, shoulder + 3)], g['t' if side > 0 else 'T'], 2.6))
-            fig.update(thick([(x + side * 5, shoulder + 3), (x + side * wide, shoulder + (1 if way == 'clap' else 0))],
-                             g['f' if side > 0 else 'F'], 2.1))
+            skin = g['f' if side > 0 else 'F']
+            if way == 'clap':                          # the palms meet: two flat hands, a dark line between them
+                fig.update(thick([(x + side * ex, shoulder + ey), (x + side * hx, shoulder + hy)], skin, 1.9))
+                fig.update({(x + side * i, shoulder + j): skin for i in (1, 2) for j in (1, 2, 3)})
+                fig.update({(x, shoulder + j): C('#4A2420') for j in (1, 2, 3)})
+            else:
+                fig.update(forearm((x + side * ex, shoulder + ey), (x + side * hx, shoulder + hy), skin))
+            fig.update(thick([(x + side * 4, shoulder), (x + side * ex * .95, shoulder + ey * .8)], g['t' if side > 0 else 'T'], 2.6))
         fig.update(sprite(HEADS[who], g, x - 4, top))
         return fig
     arms = {}
@@ -302,7 +317,8 @@ def breaker(art, k):
         return upright('boy', cx, s, (2, 2, 'wide'), 0, (-4, 8))
     fig = {}
     if pose == 'drop':                                 # on both feet and one hand, low
-        fig.update(thick([(hx - 5, s - 10), (hx - 10, s - 11), (hx - 12, s - 16)], g['F'], 2.1))
+        fig.update(forearm((hx - 10, s - 9), (hx - 13, s - 12), g['F']))
+        fig.update(thick([(hx - 6, s - 10), (hx - 9, s - 9)], g['T'], 2.6))
         fig.update(leg((cx + 5, s - 8), (cx, s - 6), (cx - 3, s - 2), g, -1))
         fig.update(leg((cx + 5, s - 8), (cx + 10, s - 7), (cx + 8, s - 2), g, 1))
         fig.update(shoe(cx - 3, s, -1, g))
@@ -313,18 +329,22 @@ def breaker(art, k):
         return fig
     # the freeze: one straight arm under a level body, and two legs in a V; the kick is the same with the legs tucked
     if pose == 'kick':
-        fig.update(leg((hx - 4, s - 15), (hx - 3, s - 19), (hx - 6, s - 21), g, -1))
-        fig.update(sole(hx - 7, s - 23, 2, 0, g, True))
-        fig.update(leg((hx - 5, s - 15), (hx - 1, s - 19), (hx + 1, s - 21), g, 1))
-        fig.update(sole(hx + 1, s - 23, 1, 0, g, True))
+        fig.update(leg((hx - 4, s - 13), (hx - 3, s - 17), (hx - 6, s - 19), g, -1))
+        fig.update(sole(hx - 7, s - 21, 2, 0, g, True))
+        fig.update(leg((hx - 5, s - 13), (hx - 1, s - 17), (hx + 1, s - 19), g, 1))
+        fig.update(sole(hx + 1, s - 21, 1, 0, g, True))
     else:
-        fig.update(leg((hx - 4, s - 15), (hx - 5, s - 20), (hx - 6, s - 24), g, -1))
-        fig.update(sole(hx - 6, s - 26, 1, 0, g, True))
-        fig.update(leg((hx - 4, s - 15), (hx + 1, s - 19), (hx + 5, s - 22), g, 1))
-        fig.update(sole(hx + 5, s - 25, 1, 1, g, True))
-    fig.update(torso((hx, s - 13), (hx - 4, s - 13), g, 6.4))
-    over(fig, planted(hx, s, (hx, s - 11), g))
-    over(fig, sideways(hx + 2, s - 18))
+        fig.update(leg((hx - 4, s - 13), (hx - 5, s - 18), (hx - 6, s - 22), g, -1))
+        fig.update(sole(hx - 6, s - 24, 1, 0, g, True))
+        fig.update(leg((hx - 4, s - 13), (hx + 1, s - 17), (hx + 5, s - 20), g, 1))
+        fig.update(sole(hx + 5, s - 23, 1, 1, g, True))
+    fig.update(torso((hx, s - 11), (hx - 4, s - 11), g, 6.4))
+    # the other arm, from the shoulder down past his chest and out for balance
+    free = forearm((hx - 5, s - 6), (hx - 9, s - 6), g['F'])
+    free.update(thick([(hx - 1, s - 9), (hx - 5, s - 6)], g['T'], 2.6))
+    over(fig, free)
+    over(fig, planted(hx, s, (hx, s - 9), g))
+    over(fig, sideways(hx + 2, s - 16))
     return fig
 
 
