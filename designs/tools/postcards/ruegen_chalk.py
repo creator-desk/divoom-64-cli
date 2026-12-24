@@ -564,41 +564,47 @@ BODY = {
 INK = dict(H=('de_cloth_plum', 4.6), h=('de_cloth_plum', 2.8), c=('de_cloth_plum', 8.4), C=('de_cloth_plum', 6.8), b=('de_cloth_plum', 6.4), k=('de_hair', 1.0), S=('de_skin', 5.6), s=('de_skin', 4.6), t=('de_skin', 3.4), D=('de_cloth_yellow', 2.0),
            e=('de_hair', 0.0), m=('de_skin', 2.4), J=('de_cloth_yellow', 7.4), j=('de_cloth_yellow', 5.6), d=('de_cloth_yellow', 3.6), P=('de_denim', 5.4), p=('de_denim', 4.0), q=('de_denim', 2.4),
            O=('de_timber', 6.4), o=('de_timber', 4.4), x=('de_timber', 2.6))
-# each pose: head and its shift from its place, body, elbow and hand from the shoulder, (right, down)
+# each pose: head and its shift from its place, body, hand from the shoulder of the body that does not lean further, (right, down)
 POSE = {
-    'show': ('up', (0, 0), 'sat', (-4, 1), (-9, -5)),
-    'raise': ('level', (0, 0), 'sat', (-4, 3), (-9, -1)),
-    'near': ('down', (-1, 1), 'sat', (-2, 4), (-6, 2)),
-    'lay': ('down', (-3, 2), 'bent', (-5, 4), (-11, 8)),
-    'watch': ('level', (0, 0), 'sat', (-1, 4), (-4, 5)),
-    'reach': ('down', (-3, 2), 'bent', (-4, 4), (-7, 7)),
-    'lift': ('down', (-2, 1), 'bent', (-4, 4), (-8, 4)),
-    'far': ('down', (-3, 2), 'bent', (-5, 4), (-11, 6)),
-    'tilt': ('down', (-3, 2), 'bent', (-5, 3), (-12, 4)),
-    'push': ('down', (-3, 2), 'bent', (-6, 4), (-13, 6)),
+    'show': ('up', (0, 0), 'sat', (-9, -5)),
+    'raise': ('level', (0, 0), 'sat', (-9, -1)),
+    'near': ('down', (-1, 1), 'sat', (-8, 1)),
+    'lay': ('down', (-3, 2), 'bent', (-11, 6)),
+    'watch': ('level', (0, 0), 'sat', (-4, 5)),
+    'reach': ('down', (-3, 2), 'bent', (-7, 7)),
+    'lift': ('down', (-2, 1), 'bent', (-8, 4)),
+    'far': ('down', (-3, 2), 'bent', (-11, 6)),
+    'tilt': ('down', (-3, 2), 'bent', (-13, 4)),
+    'push': ('down', (-3, 2), 'bent', (-12, 5)),
 }
+LEAN_IN = {6: 1, 7: 2, 8: 2, 9: 2, 10: 1, 24: 1, 25: 2, 26: 2, 27: 1}         # how far the back bends on toward the farther stone, pose by pose
+BONE = 5.9                                                                  # half an arm, shoulder to elbow and elbow to hand, the same in every pose
 
 
-def hunter(T, x0, foot, pose):
-    """The fossil hunter, 17 columns wide with the boots on row `foot`. Returns where the hand is."""
-    head, (hx, hy), body, elbow, hand = POSE[pose]
+def hunter(T, x0, foot, pose, lean):
+    """The fossil hunter, 17 columns wide with the boots on row `foot`, back and head `lean` columns further forward. Returns where the hand is."""
+    head, (hx, hy), body, hand = POSE[pose]
     rows = BODY[body]
     top = foot - len(rows) + 1
-    T.sprite(rows, x0, foot, INK)
-    lean = 0 if body == 'sat' else -1
-    T.sprite(HEAD[head], x0 + 2 + hx, top + hy, INK)
-    # the arm, two pixels thick: sleeve lit above, folded dark below
-    sx, sy = x0 + 6 + lean, top + 2
-    pts = [(sx, sy), (sx + elbow[0], sy + elbow[1]), (sx + hand[0], sy + hand[1])]
-    way = pk.line(*pts[0], *pts[1]) + pk.line(*pts[1], *pts[2])[1:]
-    for x, y in way[:-1]:
-        T.dot(x, y + 1, 'de_cloth_yellow', 3.4)
-        T.dot(x + 1, y + 1, 'de_cloth_yellow', 3.4)
-    for x, y in way[:-1]:
-        T.dot(x, y, 'de_cloth_yellow', 8.0)
-        T.dot(x + 1, y, 'de_cloth_yellow', 6.4)
-    x, y = way[-1]
-    for q, s in (((x, y), 5.8), ((x + 1, y), 4.8), ((x, y + 1), 4.4), ((x + 1, y + 1), 3.6)):
+    for i, row in enumerate(rows):
+        T.sprite([row], x0 - max(0, lean - (i > 2)) * (i < 5), top + i, INK)
+    T.sprite(HEAD[head], x0 + 2 + hx - lean, top + hy, INK)
+    # the arm, two pixels thick: sleeve lit above, folded dark below; the elbow hangs below the way from the shoulder to the hand
+    sx, sy = x0 + 6 - (body == 'bent'), top + 2
+    x, y = sx + hand[0], sy + hand[1]
+    sx -= lean
+    far = np.hypot(x - sx, y - sy)
+    assert far <= 2 * BONE, ('out of reach', pose, round(float(far), 1))
+    out = np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    elbow = int(np.floor((sx + x) / 2 + (y - sy) * out + 0.5)), int(np.floor((sy + y) / 2 - (x - sx) * out + 0.5))
+    way = pk.line(sx, sy, *elbow) + pk.line(*elbow, x, y)[1:]
+    for u, v in way[:-1]:
+        T.dot(u, v + 1, 'de_cloth_yellow', 3.4)
+        T.dot(u + 1, v + 1, 'de_cloth_yellow', 3.4)
+    for u, v in way[:-1]:
+        T.dot(u, v, 'de_cloth_yellow', 8.0)
+        T.dot(u + 1, v, 'de_cloth_yellow', 6.4)
+    for q, s in (((x, y), 5.8), ((x + 1, y), 4.8), ((x - 1, y + 1), 5.2), ((x, y + 1), 4.4), ((x + 1, y + 1), 3.6)):        # three pixels wide at the fingers
         T.dot(q[0], q[1], 'de_skin', s)
     return x, y
 
@@ -757,13 +763,15 @@ def folk(T, art, p):
     r = F['row']
     if fossil == 'open':
         T.sprite(AMMONITE, b + 2, r, AMMONITE_INK)
-    T.sprite(STONE[far], b - (7 if far == 'far over' else 3 if far == 'far up' else 0), r - (1 if far == 'far up' else 0), STONE_INK)
+    T.sprite(STONE[far], b - (7 if far == 'far over' else 2 if far == 'far up' else 0), r - (1 if far == 'far up' else 0), STONE_INK)
     if near == 'near':
         T.sprite(STONE['near'], a, r + 1, STONE_INK)
-    x, y = hunter(T, *F['hunter'], pose)
+    x, y = hunter(T, *F['hunter'], pose, LEAN_IN.get(p, 0))
     T.sprite(HAMMER, F['hammer'][0], F['hammer'][1], HAMMER_INK)
     if near == 'near up':
-        T.sprite(STONE['near up'], x - 4, y + 2, STONE_INK)
+        T.sprite(STONE['near up'], x - 5, y + 2, STONE_INK)
+        T.dot(x, y, 'de_skin', 5.8)                                         # the thumb on the stone
+        T.dot(x + 1, y, 'de_skin', 4.8)
     if fossil == 'hand':
         T.sprite(AMMONITE, x - 2, y, AMMONITE_INK)
     kind, right, up, flip = gull_at(p)
