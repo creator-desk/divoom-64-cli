@@ -20,7 +20,7 @@ Sizes. The sweepers stand 27-28 rows tall, about 16 pixels to a metre at their f
 Where it departs from them. The stone glides about 1.1 m in the picture instead of the length of a sheet, and the handle goes round once. The tee line and the centre line are left out, since they would lay a cross in the middle of the rings. The long window is at the side of the sheet; it is as often at the end. A stone at rest does not start again because a child has jumped: that is the
 joke. Pushing a stone back out with a broom is what players do between ends, but not before the other stones are thrown. No club, team, brand or score is shown.
 
-Set here: `ice` (rings flat on ice by ray), `warm` (the window's bloom on it), `hall` and `boards`, `thick` and `cloth` (limbs from joint to joint), `sweeper` with POSES, `stone` (a handle that turns), `folk` (neighbours who lean, each head drawn upright and leaning), `script`; ramps nd_rinkwall, nd_stonegrey, nd_clubroom, nd_silver, nd_pinkwool.
+Set here: `ice` (rings flat on ice by ray), `warm` (the window's bloom on it), `hall` and `boards`, `thick`, `sleeve` (with its `elbow`) and `cloth` (limbs from joint to joint), `sweeper` with POSES, `stone` (a handle that turns), `folk` (neighbours who lean, each head drawn upright and leaning), `script`; ramps nd_rinkwall, nd_stonegrey, nd_clubroom, nd_silver, nd_pinkwool.
 """
 import os
 import sys
@@ -336,6 +336,21 @@ def thick(a, b, ra, rb):
     return np.hypot(XX - x0 - t * dx, YY - y0 - t * dy) <= ra + (rb - ra) * t
 
 
+def elbow(a, b, bone, side):
+    """The elbow of an arm of two equal bones between shoulder a and hand b: behind and below the line between them for somebody who faces `side` (1 right, -1 left); the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(bone ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def sleeve(a, b, bone, side, r=(1.8, 1.5, 1.0)):
+    """The pixels of a sleeve from shoulder a over the elbow to the wrist of hand b; half widths r at the shoulder, the elbow and the wrist."""
+    el = elbow(a, b, bone, side)
+    return thick(a, el, r[0], r[1]) | thick(el, (b[0] - (b[0] - el[0]) * 0.2, b[1] - (b[1] - el[1]) * 0.2), r[1], r[2])
+
+
 def cloth(T, on, name, v, lit=0.9, dark=0.8):
     """A piece of clothing: light from the hall's lamps above, shade along its lower edge."""
     T.put(on, name, v)
@@ -402,14 +417,17 @@ WHO = {
 
 # a pose: hip, shoulder, head's lower left corner, the two feet, the two hands, the broom's pad and the shaft's other end; columns ahead of the figure's own place and rows above its feet's row
 POSES = {
-    'sweep': dict(hip=(-1.0, 10.5), sho=(4.5, 16.5), head=(4, 17), feet=((-6.5, 0), (3.0, 0)), hands=((10.0, 7.5), (7.0, 12.0)), pad=(14.5, -2.0), end=(5.2, 15.0), look='side'),
-    'tip': dict(hip=(0.5, 10.5), sho=(4.5, 17.0), head=(3, 18), feet=((-4.5, 0), (2.0, 0)), hands=((8.5, 9.5), (7.0, 12.5)), pad=(13.0, 2.5), end=(5.5, 16.0), look='side'),
-    'lean': dict(hip=(2.0, 10.5), sho=(8.0, 16.0), head=(7, 17), feet=((-6.5, 4), (1.5, 0)), hands=((11.0, 8.5), (9.5, 11.5)), pad=(16.0, 4.5), end=(7.5, 14.5), look='side'),
-    'pull': dict(hip=(-2.0, 10.5), sho=(-4.5, 17.5), head=(-7, 18), feet=((-3.0, 0), (3.0, 0)), hands=((1.0, 10.5), (-0.5, 14.0)), pad=(5.5, 2.5), end=(-2.0, 18.0), look='side'),
-    'back': dict(hip=(-3.0, 10.0), sho=(-7.0, 16.0), head=(-10, 17), feet=((-1.5, 0), (5.0, 3)), hands=((-1.0, 9.5), (-2.5, 12.5)), pad=(8.0, 6.5), end=(-5.5, 15.5), look='side'),
-    'stand': dict(hip=(0.0, 11.0), sho=(0.0, 18.0), head=(-4, 19), feet=((-2.5, 0), (2.5, 0)), hands=((4.5, 10.5), (3.8, 14.0)), pad=(5.0, -1.0), end=(5.0, 18.0), look='side'),
-    'cheer': dict(hip=(0.0, 11.0), sho=(0.0, 18.0), head=(-4, 19), feet=((-2.5, 0), (2.5, 0)), hands=((4.5, 11.0), (-7.5, 25.0)), pad=(5.0, -1.0), end=(5.0, 18.0), look='front'),
+    'sweep': dict(hip=(-1.0, 10.5), sho=(4.5, 16.5), head=(4, 17), feet=((-6.5, 0), (3.0, 0)), hands=((9.2, 7.8), (7.4, 11.0)), pad=(14.5, -2.0), end=(5.2, 15.0), look='side'),
+    'tip': dict(hip=(0.5, 10.5), sho=(4.5, 17.0), head=(3, 18), feet=((-4.5, 0), (2.0, 0)), hands=((9.4, 8.5), (7.5, 12.0)), pad=(13.0, 2.5), end=(5.5, 16.0), look='side'),
+    'lean': dict(hip=(2.0, 10.5), sho=(8.0, 16.0), head=(7, 17), feet=((-6.5, 4), (1.5, 0)), hands=((12.7, 8.0), (10.2, 11.0)), pad=(16.0, 4.5), end=(7.5, 14.5), look='side'),
+    'pull': dict(hip=(-2.0, 10.5), sho=(-4.5, 17.5), head=(-7, 18), feet=((-3.0, 0), (3.0, 0)), hands=((1.8, 9.5), (0.0, 13.2)), pad=(5.5, 2.5), end=(-2.0, 18.0), look='side'),
+    'back': dict(hip=(-3.0, 10.0), sho=(-7.0, 16.0), head=(-10, 17), feet=((-1.5, 0), (5.0, 3)), hands=((0.8, 11.0), (-1.8, 12.8)), pad=(8.0, 6.5), end=(-5.5, 15.5), look='side'),
+    'stand': dict(hip=(0.0, 11.0), sho=(0.0, 18.0), head=(-4, 19), feet=((-2.5, 0), (2.5, 0)), hands=((4.5, 9.5), (4.1, 13.0)), pad=(5.0, -1.0), end=(5.0, 18.0), look='side'),
+    'cheer': dict(hip=(0.0, 11.0), sho=(0.0, 18.0), head=(-4, 19), feet=((-2.5, 0), (2.5, 0)), hands=((5.0, 9.5), (-7.0, 24.0)), pad=(5.0, -1.0), end=(5.0, 18.0), look='front'),
 }
+
+
+BONE = 4.75                                                 # half a sweeper's arm: 9.5 px from the shoulder over the elbow to the hand, in every pose
 
 
 def sweeper(T, art, who, x, face, pose, rub=0, step=0, turn=False):
@@ -432,21 +450,23 @@ def sweeper(T, art, who, x, face, pose, rub=0, step=0, turn=False):
         g = f - foot[1]                                                                                      # a foot may be off the ice
         T.put(box(b, g - 1, b + 3, g), 'nd_shutter_black', 2.6)
         T.put(box(b, g, b + 3, g), 'nd_wool', 5.0)
-    h1, h2 = at(Q['hands'][0], rub * 0.6), at(Q['hands'][1], rub * 0.3)
+    h1, h2 = at(Q['hands'][0], rub * 0.5), at(Q['hands'][1], rub * 0.3)
     pad, end = at(Q['pad'], rub), at(Q['end'], rub * 0.2)
+    cheer = pose == 'cheer'
+    if cheer:                                                                                                # from the front: one arm out to the broom, the other up, both elbows away from the body
+        cloth(T, sleeve((sho[0] + face * 2.0, sho[1] + 1), h1, BONE, -face), W['sleeve'][0], W['sleeve'][1] - 0.4, 0.6, 0.9)
     T.put(thick(end, (pad[0], pad[1] - 0.6), 0.55, 0.55), 'nd_timber', 7.0)
-    if pose != 'cheer':
-        s1 = (sho[0] + face, sho[1] + 1)
-        cloth(T, thick(s1, (s1[0] + (h1[0] - s1[0]) * 0.8, s1[1] + (h1[1] - s1[1]) * 0.8), 1.7, 1.3), W['sleeve'][0], W['sleeve'][1] - 1.1, 0, 0)
+    if not cheer:
+        cloth(T, sleeve((sho[0] + face, sho[1] + 1), h1, BONE, face, (1.7, 1.4, 1.0)), W['sleeve'][0], W['sleeve'][1] - 1.1, 0, 0)
     cloth(T, thick(hip, sho, 2.9, 3.3), *W['top'])
     px, py = round(pad[0]), round(pad[1])
     T.put(box(px - 2, py, px + 2, py), 'nd_shutter_black', 4.0)
     T.put(box(px - 3, py + 1, px + 3, py + 1), 'nd_paint_blue' if who == 'a' else 'nd_cloth_teal', 3.4)
-    el = ((sho[0] + h2[0]) / 2 - face * 0.6, (sho[1] + h2[1]) / 2 + 1.6) if pose != 'cheer' else ((sho[0] + h2[0]) / 2 - face * 1.5, sho[1] + 0.5)
-    cloth(T, thick(sho, el, 1.8, 1.5) | thick(el, (h2[0] - (h2[0] - el[0]) * 0.2, h2[1] - (h2[1] - el[1]) * 0.2), 1.5, 1.1), W['sleeve'][0], W['sleeve'][1] + 0.4, 0.6, 0.9)
+    a = (sho[0] - face * 1.5, sho[1] + 0.5) if cheer else sho
+    cloth(T, sleeve(a, h2, BONE, -face if cheer else face), W['sleeve'][0], W['sleeve'][1] + 0.4, 0.6, 0.9)
     for h in (h1, h2):
         hx, hy = round(h[0]), round(h[1])
-        T.put(box(hx - (face < 0), hy - 1, hx + (face > 0), hy), W['hand'][0], W['hand'][1] + 0.4)
+        T.put(box(hx - (face < 0 or h[1] < sho[1]), hy - 1, hx + (face > 0 or h[1] < sho[1]), hy), W['hand'][0], W['hand'][1] + 0.4)
     rows = HEADS[who][Q['look']]
     hx = x + face * Q['head'][0]
     T.sprite(rows, round(hx) if face > 0 else round(hx) - 8, round(f - Q['head'][1]), W['ink'], flip=(face < 0) != turn)
@@ -523,7 +543,7 @@ def folk(T, art, p, room, sill):
         S.sprite(F['over' if d > 1 else 'up'] + F['face'][look + 1] + [F['neck']], x + d, neck - 1, dict(skin(F['v']), **F['ink']))
         if up:                                                                                               # out to the side, past the brim of a cap
             mx, my = x + 9, neck - 3 + (up == 1) * 3
-            S.put(thick((x + 7, min(neck + 4, base - 1)), (mx + 1, my + 2), 1.4, 1.2), F['coat'][0], F['coat'][1] + 0.8)
+            S.put(sleeve((x + 7, min(neck + 3.6, base - 1)), (mx + 0.5, my + 1), 3.3, -1, (1.4, 1.3, 1.0)), F['coat'][0], F['coat'][1] + 0.8)
             S.put(box(mx, my + 1, mx + 1, my + 1), 'nd_skin', F['v'] + 0.4)
         else:
             mx, my = x + 4 + d, min(neck + 5, base)
