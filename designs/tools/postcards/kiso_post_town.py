@@ -22,7 +22,7 @@ Scale. One camera per version, the eye 1.6 m up. The near inn stands 4.5 m to th
 the wheel is 21 rows, some 2.6 m if it stood a little beyond them. The swallow is 11 or 12 px across near the nest and 5 at the bend, several times its real size, as the story hangs on it.
 
 New here: the ramps marked "this design's own" in the list; `wall`, `spot`, `eave`, `pent`, `rim` (inns along a lane from one camera), `lane` with `ground` and `middle` (a climb and a bend), `wheel` (a drum of paddles laid in slices), `water`, `bend` (houses with stone-weighted shingle roofs),
-`swallows` with `BIRD` and `FLIGHT`. `tube` and the jp_* ramps are from himeji_blossom.py, `limb` from ueno_picnic.py.
+`swallows` with `BIRD` and `FLIGHT`. `tube` and the jp_* ramps are from himeji_blossom.py, `limb` here has its own `elbow`.
 """
 import os
 import sys
@@ -725,20 +725,35 @@ INK = {
 }
 
 
-def limb(T, pts, ramp, step, skin=None):
-    """An arm: shoulder, elbow, hand, two pixels thick, darker beneath, the hand in skin at its end."""
+BONE = 3.2                                          # half an arm, shoulder to elbow and elbow to the middle of the hand, the same for everybody and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b for an arm that goes to `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, a, b, side, ramp, step, skin):
+    """An arm from the shoulder a over its elbow to the hand, whose middle b lies between pixels: two pixels thick, darker beneath, one at the wrist, and a hand of two by two."""
     path = []
+    pts = [a, elbow(a, b, side), b]
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
-        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
-    for x, y in path:
-        T.dot(round(x), round(y) + 1, ramp, step - 1.2)
-    for x, y in path:
-        T.dot(round(x), round(y), ramp, step)
-    if skin is not None:
-        x, y = pts[-1]
-        for dx, dy, s in ((0, 0, 0.5), (1, 0, 0.5), (0, 1, 0), (1, 1, 0)):
-            T.dot(x + dx, y + dy, 'jp_skin', skin + s)
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(int(round(x0 + (x1 - x0) * i / n)), int(round(y0 + (y1 - y0) * i / n)), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    x, y = int(np.floor(b[0])), int(np.floor(b[1]))
+    path = [q for q in path if not (0 <= q[0] - x <= 1 and 0 <= q[1] - y <= 1)]
+    for u, v, steep in path[:-1]:                                               # the second pixel lies in front of a steep part and under a level one
+        T.dot(u + steep * side, v + (not steep), ramp, step - 1.2)
+    for u, v, _ in path:
+        T.dot(u, v, ramp, step)
+    if not (0 <= u - x <= 1 or 0 <= v - y <= 1):                                # a wrist that would touch the hand by a corner only
+        T.dot(min(max(u, x), x + 1), v, ramp, step - 0.6)
+    for dx, dy, s in ((0, 0, 0.5), (1, 0, 0.5), (0, 1, 0), (1, 1, 0)):
+        T.dot(x + dx, y + dy, 'jp_skin', skin + s)
 
 
 def person(T, who, x, foot, head, flip, turn=None, rows=PACK):
@@ -759,17 +774,18 @@ def people(T, art, p):
     for i in range(14):
         T.dot(a[0] + (b[0] - a[0]) * i / 13.0, a[1] + (b[1] - a[1]) * i / 13.0, 'jp_rope', 6.6)
     T.sprite(['.R.', '.b.', 'bbB', 'bBb'], b[0] - 1, f + 1, dict(b=('jp_wood', 5.6), B=('jp_wood', 3.8), R=('jp_cloth_red', 3.6)))
-    limb(T, [(x + 4, f - 9), (x + 5, f - 7), (x + 8, f - 8)], 'jp_cloth_white', 6.8, 6.2)
+    grip = min(10, round(9 + 0.55 * (b[0] - a[0]) - 0.6))                       # the hand goes with the handle
+    limb(T, (x + 5, f - 9), (x + grip + 0.5, f - 7.5), 1, 'jp_cloth_white', 6.8, 6.2)
     # the walker who points
     x, f = 24, 61
     left = p >= 28 or p <= 9
     person(T, 'a', x, f, 'up' if up else 'on', left, turn=left or 15 <= p <= 21)
     if p >= 30 or p <= 6:
-        limb(T, [(x + 3, f - 9), (x - 1, f - 12), (x - 3, f - 16)], 'jp_cloth_yellow', 6.8, 3.6)
+        limb(T, (x + 2, f - 9), (x - 2.5, f - 13.5), -1, 'jp_cloth_yellow', 6.8, 3.6)
     elif left:
-        limb(T, [(x + 3, f - 9), (x + 2, f - 6), (x, f - 6)], 'jp_cloth_yellow', 6.8, 3.6)
+        limb(T, (x + 2, f - 9), (x + 0.5, f - 4.5), -1, 'jp_cloth_yellow', 6.8, 3.6)
     else:
-        limb(T, [(x + 5, f - 9), (x + 6, f - 6), (x + 7, f - 6)], 'jp_cloth_yellow', 6.8, 3.6)
+        limb(T, (x + 6, f - 9), (x + 7.5, f - 4.5), 1, 'jp_cloth_yellow', 6.8, 3.6)
     # the older walker at the trough
     x, f = 33, 62
     left = p >= 29 or p <= 8
@@ -781,17 +797,17 @@ def people(T, art, p):
 def bottle(T, p, x, f, left, sip):
     sleeve = ('jp_cloth_red', 6.4, 7.2)
     if left:
-        limb(T, [(x + 3, f - 9), (x + 2, f - 6), (x, f - 6)], *sleeve)
-        T.sprite(['K', 'k', 'k', 'k'], x - 1, f - 5, dict(K=('jp_steel', 8.0), k=('jp_cloth_teal', 6.4)))
+        limb(T, (x + 2, f - 9), (x + 0.5, f - 4.5), -1, *sleeve)
+        T.sprite(['K', 'k', 'k', 'k'], x - 1, f - 4, dict(K=('jp_steel', 8.0), k=('jp_cloth_teal', 6.4)))
     elif sip:
-        limb(T, [(x + 5, f - 9), (x + 8, f - 7), (x + 8, f - 11)], *sleeve)
+        limb(T, (x + 6, f - 9), (x + 9.5, f - 11.5), 1, *sleeve)
         T.sprite(['..kk', '.kk.', 'K...'], x + 8, f - 12, dict(K=('jp_steel', 8.0), k=('jp_cloth_teal', 6.4)))
     elif 13 <= p <= 16:
-        limb(T, [(x + 5, f - 9), (x + 7, f - 7), (x + 9, f - 6)], *sleeve)
-        T.sprite(['K', 'k', 'k', 'k'], x + 10, f - 3, dict(K=('jp_steel', 8.0), k=('jp_cloth_teal', 6.4)))
+        limb(T, (x + 6, f - 9), (x + 9.5, f - 4.5), 1, *sleeve)
+        T.sprite(['K', 'k', 'k', 'k'], x + 11, f - 3, dict(K=('jp_steel', 8.0), k=('jp_cloth_teal', 6.4)))
     else:
-        limb(T, [(x + 5, f - 9), (x + 6, f - 6), (x + 7, f - 6)], *sleeve)
-        T.sprite(['K', 'k', 'k', 'k'], x + 8, f - 5, dict(K=('jp_steel', 8.0), k=('jp_cloth_teal', 6.4)))
+        limb(T, (x + 6, f - 9), (x + 7.5, f - 4.5), 1, *sleeve)
+        T.sprite(['K', 'k', 'k', 'k'], x + 9, f - 4, dict(K=('jp_steel', 8.0), k=('jp_cloth_teal', 6.4)))
 
 
 # ---- the swallows
