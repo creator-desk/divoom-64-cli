@@ -628,6 +628,7 @@ def painter(T, art, p):
 
 
 def welder(T, art, p):
+    """Down on one knee; the near arm is 6.4 px from the shoulder over the elbow to the glove, at the seam and on the knee."""
     P = PLAN[art]
     x, foot = P['welder']
     ax, ay = P['arc']
@@ -636,10 +637,12 @@ def welder(T, art, p):
     T.sprite(WELDER, x, foot, WINK)
     T.sprite(WHEAD[head], x, sh - 1 + (1 if p == 17 else 0), WINK)
     if p < 12 or p >= 22:                                          # both gloves up at the seam, the torch in them
-        limb(T, (x + 4, sh + 1), (x + 1, sh + 3), (ax + 3, ay + 1), ('al_cloth_green', 7.0), ('al_rust', 5.0), 0.55)
+        limb(T, (x + 4, sh + 1), (x + 2, sh + 2), (ax + 3, ay + 1), ('al_cloth_green', 7.0), ('al_rust', 5.0), 0.6)
+        T.dot(ax + 4, ay + 1, 'al_rust', 5.0)
         T.dot(ax + 2, ay + 1, 'al_steel', 3.0)
     else:                                                          # the gloves at rest on the knee
-        limb(T, (x + 4, sh + 1), (x + 2, sh + 3), (x, sh + 5), ('al_cloth_green', 7.0), ('al_rust', 5.0), 0.6)
+        limb(T, (x + 4, sh + 1), (x + 3, sh + 4), (x, sh + 5), ('al_cloth_green', 7.0), ('al_rust', 5.0), 0.7)
+        T.dot(x, sh + 4, 'al_rust', 5.0)
 
 
 def weld(T, art, p):
