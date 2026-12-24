@@ -571,14 +571,14 @@ def tale(art, p):
         L = path[p]
     kx = 36
     if 3 <= p <= 7:
-        G = (g, chest)
-        gran.update(near=(g, chest + 3), mood='glad' if p == 3 else 'oh')
+        G = (g, chest + 2)
+        gran.update(near=(g, chest + 5), mood='glad' if p == 3 else 'oh')
     if 8 <= p <= 22:
-        G = (g + 2, chest)
-        gran.update(near=(g + 2, chest + 3), turn=1, mood='oh' if p < 16 else 'glad' if p > 18 else 'flat')
+        G = (g + 2, chest + 2)
+        gran.update(near=(g + 2, chest + 5), turn=1, mood='oh' if p < 16 else 'glad' if p > 18 else 'flat')
         if p == 8:
-            gran.update(turn=0, near=(g, chest + 3))
-            G = (g, chest)
+            gran.update(turn=0, near=(g - 1, chest + 6), far=(g + 2, chest + 6))
+            G = (g, chest + 3)
     if 13 <= p:
         L = (33, roll, 7.7)
     air = {14: (34, f - 10, 9.2), 15: (35, f - 18, 10.6), 16: (kx, f - 16, 11.6), 17: (kx, f - 16, 11.6), 18: (kx + 1, f - 16, 12.0)}
@@ -591,18 +591,18 @@ def tale(art, p):
         L = (g + 7, chest, 12.566)
         gran.update(far=(g + 7, chest + 3))
     if p == 23:
-        gran.update(turn=0, near=(g - 3, chest + 3), far=(g + 3, chest + 3))
-        G, L = (g - 3, chest), (g + 3, chest, 12.566)
+        gran.update(turn=0, near=(g - 3, chest + 6), far=(g + 3, chest + 6))
+        G, L = (g - 3, chest + 3), (g + 3, chest + 3, 12.566)
     if p >= 24:
         G = slot
-        L = (g - 1, chest + 1, 12.566)
+        L = (g - 1, chest + 2, 12.566)
         gran.update(turn=-1, near=(slot[0] + 3, slot[1]), eyes='open')
     if p == 25:
-        gran.update(near=(g - 2, chest + 3))
-        L = (g - 2, chest, 12.566)
+        gran.update(near=(g - 2, chest + 5))
+        L = (g - 2, chest + 2, 12.566)
     if p >= 26:
         L = (*top, 0.0)
-        gran.update(near=(top[0] + 3, top[1] + 1))
+        gran.update(near=(top[0] + 4, top[1] + 2), lean=-1 if p == 26 else 0)
     if p >= 27:
         gran.update(near=rest, mood='glad', eyes='shut' if p == 28 else 'open')
     if p == 30:
@@ -643,7 +643,8 @@ def shopper(T, art, a):
         T.put(box(x + dx, f - 7, x + dx + 1, f - 3), 'pa_denim', 1.6)
         T.put(box(x + dx - (s < 0), f - 2, x + dx + 1 + (s > 0), f), 'pa_paint_red', 2.0 if dx < 0 else 1.6)
     h = 5 if art else 4.4
-    coat = poly([(x - 2.6, n), (x + 3.6, n), (x + h + 0.4, n + 3), (x + h + 1.8, f - 6), (x - h - 0.8, f - 6), (x - h + 0.6, n + 3)])
+    x0, x = x, x + a.get('lean', 0)                         # from the hem up
+    coat = poly([(x - 2.6, n), (x + 3.6, n), (x + h + 0.4, n + 3), (x0 + h + 1.8, f - 6), (x0 - h - 0.8, f - 6), (x - h + 0.6, n + 3)])
     T.put(coat, 'pa_wool', whole(6.4 - 0.10 * np.clip(YY - n - 6, 0, 30) - 0.9 * (XX > x + 2) + 0.2 * (XX < x - 2), 2))
     T.lift(coat & ~shifted(coat, 0, -1), -1.2)
     T.lift(coat & (XX == x - 1) & (YY > n + 4), -0.8)       # its front edge
@@ -657,17 +658,24 @@ def shopper(T, art, a):
     head(T, art, 'gran', x, t, s, a['mood'], a['eyes'])
 
 
+def elbow(a, b, bone, side):
+    """The elbow of an arm of two equal bones between shoulder a and hand b, below and behind the line between them (side -1 for someone facing left, 1 for right); the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(bone ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
 def reach(T, art, a):
-    """Her near arm and mitten."""
+    """Her near arm, from the front both: 10.2 px from shoulder over elbow to mitten in every pose."""
     W = WHERE[art]
-    x, n = W['gran'], W['gtop'] + (9 if art else 8)
-    s = a['turn'] or -1
-    hx, hy = a['near']
-    sh = (x + s * 2.0, n + (4.2 if art else 3.6))
-    gap = np.hypot(hx - sh[0], hy - sh[1])
-    drop = max(0.0, 10.5 - gap) * 0.55
-    el = ((sh[0] + hx) / 2 - s * drop * 0.3, (sh[1] + hy) / 2 + drop)
-    sleeve(T, art, 'gran', sh, el, (hx - s * 1.0, hy + 0.3))
+    x, n = W['gran'] + a.get('lean', 0), W['gtop'] + (9 if art else 8)
+    s = a['turn']
+    for (hx, hy), at, side in ([(a['near'], -2.0, 1), (a['far'], 2.0, -1)] if s == 0 else [(a['near'], s * 2.0, s)]):
+        sh = (x + at, n + (4.2 if art else 3.6) - (hy < n))   # the shoulder rises with a high hand
+        el = elbow(sh, (hx, hy), 5.1, side)
+        sleeve(T, art, 'gran', sh, el, (hx + (el[0] - hx) * 0.22, hy + (el[1] - hy) * 0.22))
 
 
 def keeper(T, art, a, p):
@@ -808,12 +816,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '12AB 0EEC 20D6 1580 2980 6380 1780 2C80 6880 1880 3080 6E80 1A80 3380 7380 1A89 2184 3629 1C80 3680 7880 1D80 2980 4980 1F80 3B80 7D80 2280 4080 8280 2457 2B01 3CD4 2480 4580 8680 24E1 3216 54E1 2654 3080 48FD 2680 3680 5A80 2780 4A80 8B80 2980 6580 3880 2A80 4F80 9080 2A88 3A88 5E88 2BBC 1DB8 39AD 2C80 2E80 3B80 2C80 5480 9480 2D25 2115 2C87 2EDF 3484 43D2 2F80 5980 9980 3060 2AA2 301B 3280 5E80 9E80 3458 3AE9 4C42 3463 3E8E 5863 3480 4F80 3080 35E9 49E9 735C 3880 6480 A180 38B2 29D3 2CD2 39BE 2348 3CEC 3AB4 46E1 614B 3B0C 4251 54DD 3C5B 5351 805B 3D80 5180 3080 3D80 6880 3880 3DF9 5C72 3480 3E80 2980 4680 3E80 3C80 3880 3E80 6A80 A480 4066 2680 3E66 4080 2C80 2B80 4180 4580 5180 4180 5880 8580 42DB 4F8F 67A9 4591 326F 3486 459B 756B 3D6B 4675 4B17 5D73 4680 2980 3E80 4680 5D80 8A80 4780 2E80 4980 4780 5E80 3580 4780 6980 3980 4880 4580 3A80 4A80 3280 2D80 4A80 6280 8E80 4B80 7780 A980 4CCE 8258 4158 4D80 2C80 3E80 4D80 5C80 7080 4E80 6780 9280 4F80 6080 8480 4FFA 5407 643E 5080 3380 4C80 5080 7680 3D80 50C3 8D57 4557 50E5 3858 36FE 5180 6A80 3980 5280 4E80 3C80 5380 6580 8980 5380 6C80 9780 5480 3080 3E80 57C3 5D9B 6C80 581C 62D3 7E93 5880 3AFF 3580 5880 6A80 8D80 5880 7180 9C80 5880 8480 AE80 5980 8280 4180 5A80 3380 3E80 5A80 3880 5080 5A80 9080 C080 5B80 7780 3D80 5C80 5780 3E80 5C80 7680 A080 5D80 6780 8380 5D80 6F80 9180 5DE6 3DA4 368A 5E80 8E80 4580 5F18 60E7 6980 5F80 5980 5F80 5F80 6980 7480 6080 1780 3080 6080 3680 3E80 6180 6580 7A80 6180 9980 4980 618E 4371 3684 6280 6C80 8880 6280 7480 9680 6380 7C80 A480 6480 9080 B480 65E6 5E78 3FBF 6680 6A80 7E80 6680 7980 9A80 6780 3A80 3E80 6780 7180 8C80 6799 4717 370C 6880 6280 6680 6980 8E80 4680 6A65 6849 7482 6A80 8280 A880 6B80 703E 81C1 6C80 7680 9080 6C9B 4B04 3896 6D80 6380 4080 6D80 7F80 9E80 6E80 1A80 3280 6F8B 3E05 3E80 6FA5 99B1 49B1 7080 6D80 7980 7080 7480 8680 7080 7B80 9480 7080 8880 AD80 7280 4E80 395A 7280 6A80 4480 7380 A880 CE80 73A6 6713 65DD 7480 B080 5080 7573 72B2 7D4D 7580 3E80 3380 7580 6580 4080 75F4 86B6 A378 7680 7980 8A80 7769 8FB9 B1D9 77BF 4A3B 3BB2 7828 8376 975D 7903 52A5 398C 790C 700C 7423 7A22 A560 4D80 7A80 2980 2A80 7A80 7780 8180 7B80 7E80 8E80 7C88 6850 4194 7E80 7580 4980 7F80 7480 7780 8080 7C80 8480 8080 B480 D580 8180 7280 6D80 8280 8480 9280 8480 4980 3680 8480 7980 7B80 8480 9A80 BA80 8580 8080 8880 8599 8D99 A094 8616 5234 3EF9 8680 7880 4980 8680 A580 4E80 8880 7780 7280 8980 8A80 9680 8A80 7E80 7F80 8A80 8080 4E80 8C80 8680 8C80 8D80 7A80 4A80 8E80 7CC3 755E 8F80 2480 3380 8F80 8380 8280 8F80 8F80 9A80 9225 5B6D 4159 9280 7A80 6C80 9280 9E80 A480 9280 A680 C280 9380 8C80 9080 93B3 8080 4CE6 93CB 54BC 398F 9480 8180 7980 9680 8980 8680 986E C86C E06C 9880 7F80 7080 9980 9180 9380 99BB 71E2 5080 9A2E 893A 7CD1 9CEF 861B 4E80 9E80 2A80 6480 9E80 8380 7380 A012 90C1 8B71 A180 8C80 8080 A180 9619 94B3 A280 8180 6A80 A280 B480 CA80 A29B 5F1A 3CAE A2C2 34D1 3544 A430 8904 77C2 A6A4 9549 8480 A780 6580 3480 A8CA 86CA 6DBB AC80 B480 B680 AF67 6C66 4674 B280 8980 6880 B280 A080 8C80 B380 C180 D380 BA80 3A80 7280 BA80 C080 BE80 BC80 7980 4F80 BE80 6C80 3680 BE80 AC80 9480 C186 7984 4901 C680 4680 7B80 C780 4080 3980 C780 CA80 C680 C864 B65B 9E9B C9A8 869E 5880 CD07 8504 5080 CE80 6080 2180 D180 C180 A880 D280 5180 8480 D280 C380 B680 D680 8980 3F80 D680 9480 6280 DA83 CC7C B278 DE80 5C80 8C80 E080 6C80 2080 E08C 549C 2983 E480 D680 BC80 E680 AC80 7E80 ED84 837D 2A85 EE80 B880 8C80 EF7D 768B 2EA1 F480 8E80 2F80 F880 CD80 A880 FA80 D680 B680 FB80 A080 3E81 FB80 A580 4480 FC80 B080 5380 FE80 C080 5480 FF80 C680 7280 FF80 D080 8680 FF80 E680 A580'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
