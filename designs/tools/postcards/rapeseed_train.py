@@ -583,14 +583,31 @@ def near_tree(T, art):
 
 # ---- the people on the slope
 
-def reach(T, a, b, ink, hand=None):
-    """An arm from the shoulder a to the hand b, two pixels thick."""
-    n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1))
-    for i in range(n + 1):
-        u, v = a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n
-        T.dot(u, v, *(hand if hand and i == n else ink))
-        if i < n:
-            T.dot(u, v + 1, ink[0], ink[1] - 0.8)
+BONE, CHILD_BONE = 3.5, 3.0            # half an arm, shoulder to elbow and elbow to hand, the same in every pose: the grown-ups', the child's
+
+
+def elbow(a, b, side, bone):
+    """The elbow between shoulder a and hand b, on the clockwise side of the way from a to b for side 1; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def reach(T, a, b, side, bone, ink, hand, more=(1, 0), thick=True):
+    """An arm from the shoulder a over its elbow to the hand b, two pixels thick (the child's: one); the hand is two pixels, the second one `more` from the first."""
+    path = []
+    pts = [a, elbow(a, b, side, bone), b]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(int(np.floor(x0 + (x1 - x0) * i / n + 0.5)), int(np.floor(y0 + (y1 - y0) * i / n + 0.5))) for i in range(n + 1)]
+    for u, v in path if thick else ():
+        T.dot(u, v + 1, ink[0], ink[1] - 0.8)
+    for u, v in path:
+        T.dot(u, v, *ink)
+    T.dot(*b, *hand)
+    T.dot(b[0] + more[0], b[1] + more[1], hand[0], hand[1] - 0.4)
 
 
 # a kneeling woman at the camera, facing right
@@ -713,23 +730,19 @@ def friends(T, art, p):
     T.sprite(B_BODY[:5], 7 + (near > 0), f - 7, BINK)
     T.sprite(B_BODY[5:], 7, f - 2, BINK)
     T.sprite(B_HEAD['laugh' if laugh else 'down' if look else 'on'], 7 + near, f - 12 + near // 2, BINK)
-    if near:
-        reach(T, (12 + near // 2, f - 8), (17, f - 5), ('jp_cloth_teal', 6.4), ('jp_skin', 7.2))
-    else:
+    if not near:
         T.put(box(17, f - 17, 18, f - 15), 'jp_tile', 1.6)
         T.dot(17, f - 16, 'jp_day', 6.5)
-        reach(T, (12, f - 9), (16, f - 14), ('jp_cloth_teal', 6.4), ('jp_skin', 7.2))
+        reach(T, (12, f - 9), (16, f - 14), 1, BONE, ('jp_cloth_teal', 6.4), ('jp_skin', 7.2))
     tripod(T, 28, f - 10, f)
     if 7 <= p <= 18:
         T.dot(26, f - 11, 'jp_day', 7.0)                                          # the picture on the camera's screen
         T.dot(26, f - 10, 'jp_celadon', 6.0)
     T.sprite(A_BODY, 15, f, AINK)
     T.sprite(A_HEAD['laugh' if laugh else 'down' if look else 'on'], 17 - (7 <= p <= 18), f - 8, AINK)
-    if laugh:
-        reach(T, (20, f - 6), (23, f - 5), ('jp_cloth_plum', 6.4))
-        reach(T, (23, f - 5), (24, f - 8), ('jp_cloth_plum', 6.4), ('jp_skin', 3.6))
-    else:
-        reach(T, (20, f - 6), (26, f - 9), ('jp_cloth_plum', 6.4), ('jp_skin', 3.6))
+    if near:                                                                      # his hand on her shoulder
+        reach(T, (12, f - 9), (17, f - 6), 1, BONE, ('jp_cloth_teal', 6.4), ('jp_skin', 7.2))
+    reach(T, (20, f - 6), (24, f - 8) if laugh else (26, f - 9), 1, BONE, ('jp_cloth_plum', 6.4), ('jp_skin', 3.6), (0, -1) if laugh else (0, 1))
 
 
 def riders(T, art, p):
@@ -745,18 +758,19 @@ def riders(T, art, p):
         T.dot(x + c, f - r, 'jp_cloth_blue', 4.6)
         T.dot(x + c + 1, f - r, 'jp_cloth_blue', 3.4)
     T.put(box(x + 3, f - 7, x + 5, f - 7), 'jp_cloth_green', 3.4)
-    reach(T, (x + 6, f - 7), (x + 6, f - 6), ('jp_cloth_white', 4.4))
+    T.dot(x + 6, f - 7, 'jp_cloth_white', 4.4)
+    T.put(box(x + 6, f - 6, x + 6, f - 6), 'jp_cloth_white', 4.4)
     T.put(box(x + 4, f - 6, x + 5, f - 6), 'jp_skin', 6.6)
-    arm = (x + 2, f - 16)                                # the arm goes beside the face, never over it
+    red, skin = ('jp_cloth_red', 6.6), ('jp_skin', 6.0)
+    # the front arm goes beside the face, never over it; the other holds the hat; at rest a hand lies on the grown-up's hair, the elbow out
     if p >= 27 or p <= 3:
-        to = (x - 3, f - 20 + (p // 2 % 2))
-    elif 4 <= p <= 8:
-        arm, to = (x + 5, f - 17), (x + 7, f - 22)
+        reach(T, (x + 2, f - 17), (x - 3, f - 19 + (p // 2 % 2)), -1, CHILD_BONE, red, skin, (0, -1), False)
     elif up:
-        arm, to = (x + 1, f - 16), (x - 4, f - 24)
+        reach(T, (x + 2, f - 17), (x - 3, f - 20), -1, CHILD_BONE, red, skin, (-1, -1), False)
     else:
-        to = (x, f - 14)
-    reach(T, arm, to, ('jp_cloth_red', 6.6), ('jp_skin', 6.0))
+        reach(T, (x + 2, f - 17), (x + 3, f - 15), 1, CHILD_BONE, red, skin, (1, 0), False)
+    if 4 <= p <= 8:
+        reach(T, (x + 5, f - 17), (x + 7, f - 22), 1, CHILD_BONE, red, skin, (-1, 0), False)
 
 
 # ---- the skylark: it goes up out of the flowers, across in front of the railcar, sings high up, and drops back into the field
