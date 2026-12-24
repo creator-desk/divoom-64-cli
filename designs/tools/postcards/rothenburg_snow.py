@@ -512,7 +512,7 @@ BODY = {
              '.ssSSk.....',
              '..yyyy.....',
              '..yYrrrr...',
-             '.rrrrrrrr..',
+             '..rrrrrrr..',
              '..rrrrrRR..',
              '...rrrrRR..',
              '...rrrRRR..',
@@ -529,7 +529,7 @@ BODY = {
               'ssSSk......',
               '.yyyyr.....',
               '.yYrrrrr...',
-              'rrrrrrrrr..',
+              '..rrrrrrr..',
               '..rrrrrRR..',
               '...rrrrRRR.',
               '...rrrRRR..',
@@ -545,8 +545,8 @@ BODY = {
              '..sessk....',
              '..ssSSk....',
              '...yyyy....',
-             '..rYyrrr...',
-             '.rrrrrrrr..',
+             '...Yyrrr...',
+             '...rrrrrr..',
              '...rrrrRR..',
              '...rrrrRR..',
              '...rrrRRR..',
@@ -562,8 +562,8 @@ BODY = {
            '..ssssuk...',
            '..ssSSk....',
            '...yyyy....',
-           '..rYyrrr...',
-           '.rrrrrrrr..',
+           '...Yyrrr...',
+           '...rrrrrr..',
            '...rrrrRR..',
            '...rrrrRR..',
            '...rrrRRR..',
@@ -584,41 +584,61 @@ EDGE = EDGE[:BEATS]
 FALL = 18                               # the pose at which the slab starts to slide
 
 
+BONE = 3.6                              # half an arm of the sweeper, shoulder to elbow and elbow to mitten, the same for both arms and in every pose
+HANDLE = 9.0                            # the broom's handle above its straw
+
+
+def arm(T, a, b, step, edge):
+    """A sleeve two pixels thick from the shoulder a over its elbow, which hangs below, to the wrist at b. The build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    pts = [a, ((a[0] + b[0]) / 2 + dy * out, (a[1] + b[1]) / 2 - dx * out), b]
+    path = [(np.floor(x0 + (x1 - x0) * i / 9 + 0.5), np.floor(y0 + (y1 - y0) * i / 9 + 0.5), abs(y1 - y0) > abs(x1 - x0)) for (x0, y0), (x1, y1) in zip(pts, pts[1:]) for i in range(10)]
+    for x, y, steep in path:
+        T.dot(x + steep, y + (not steep), 'de_paint_red', edge)
+    for x, y, _ in path:
+        T.dot(x, y, 'de_paint_red', step)
+
+
 def sweeper(T, art, p):
-    """The sweeper and the broom."""
+    """The sweeper and the broom: the near hand at the upper part of the handle, the far one below it; the handle's end passes behind the coat."""
     P = PLAN[art]
     act, foot, r = ACT[p], P['foot'], P['step']
     x = SWEEP - (2 if act in ('rest', 'up') else {27: 2, 24: 4, 20: 5}.get(EDGE[p], 0))
     top = foot - 15
     if act in ('back', 'reach'):
-        tip = (EDGE[p] + (1 if act == 'reach' else 4), r + 2)
-        T.sprite(BODY[act], x, foot, INK)
-        high = (x + (3 if act == 'back' else 1), top + 6)
-        broom(T, tip, high)
-        reach = 0.6 if EDGE[p] > 20 else 0.75
-        low = (tip[0] + 2 + reach * (high[0] - tip[0] - 2), tip[1] - 3 + reach * (high[1] - tip[1] + 3))
-        for (ax, ay), (bx, by), t in (((x + 6, top + 7), (low[0] + 1, low[1]), 6.4),):
-            for i in range(9):
-                cx, cy = ax + (bx - ax) * i / 8.0, ay + (by - ay) * i / 8.0
-                T.dot(cx, cy, 'de_paint_red', t)
-                T.dot(cx, cy + 1, 'de_paint_red', 3.4)
-        T.dot(high[0], high[1], *INK['g'])
-        T.dot(low[0], low[1], *INK['g'])
-        T.dot(low[0], low[1] + 1, *INK['g'])
+        tip = (EDGE[p] + ((4 if EDGE[p] < 33 else 2) if act == 'back' else 1 if EDGE[p] > 20 else 2), r + 2)
+        near = (x + 1, top + 7.6) if act == 'back' else (x - (EDGE[p] == 20), top + 8)
+        shoulders = ((x + 5.5, top + 7), (x + 3, top + 6)) if act == 'back' else ((x + 5, top + 7), (x + 2.5, top + 6))
     else:
-        T.sprite(BODY[act], x, foot, INK)
-        T.put(box(x - 1, top + 8, x - 1, foot - 3), 'de_timber', 3.4)
-        T.sprite(['.MM.', '.nm.', 'nnmn', 'nmnm'], x - 3, foot, dict(n=('de_thatch', 7.0), m=('de_thatch', 5.4), M=('de_paint_red', 4.4)))
-        T.put(box(x - 1, top + 6, x, top + 7), *INK['g'])                      # both hands on the end of the handle
+        tip, near = (x - 3, foot), (x - 1, top + 8)
+        shoulders = (x + 5.5, top + 7), (x + 3, top + 6)
+    joint = np.array([tip[0] + 2, tip[1] - 3], float)
+    along = (np.array(near, float) - joint) / np.hypot(*(np.array(near, float) - joint))
+    far = np.array(near) - (2.2 if act in ('back', 'reach') else -2) * along                       # standing, the far hand is the upper one
+    broom(T, tip, joint + HANDLE * along)
+    arm(T, shoulders[1], far, 4.4, 3.0)
+    T.sprite(BODY[act], x, foot, INK)
+    mitten(T, far, 4.6)
+    arm(T, shoulders[0], near, 6.4, 3.4)
+    mitten(T, near, 5.4)
+
+
+def mitten(T, at, step):
+    """A hand closed round the handle, two pixels each way."""
+    x, y = np.floor(np.array(at) + 0.5)
+    T.put(box(x - 1, y, x, y), 'de_paint_yellow', step)
+    T.put(box(x - 1, y + 1, x, y + 1), 'de_paint_yellow', step - 1.0)
 
 
 def broom(T, tip, end):
-    """A straw broom at work: a handle from the hands down to a slanting fan of straw whose ends touch the step at `tip`."""
+    """A straw broom: a handle from its end down to a slanting fan of straw whose ends touch the step at `tip`."""
     (tx, ty), (hx, hy) = tip, end
-    n = int(max(abs(hx - tx), abs(hy - ty)))
-    for i in range(n + 1):
-        T.dot(tx + 2 + (hx - tx - 2) * i / n, ty - 3 + (hy - ty + 3) * i / n, 'de_timber', 3.4)
-    for j, row in enumerate(['...M.', '..mm.', '.nmnm', 'nnmnm', 'nmnm.']):
+    for i in range(19):
+        T.dot(np.floor(tx + 2 + (hx - tx - 2) * i / 18 + 0.5), np.floor(ty - 3 + (hy - ty + 3) * i / 18 + 0.5), 'de_timber', 3.4)
+    for j, row in enumerate(['...M.', '..mm.', '.nmnm', 'nnmnm', 'nmnm.'] if abs(hx - tx - 2) > 1 else ['..M..', '..MM.', '..nm.', '.nnmn', '.nmnm']):
         for i, ch in enumerate(row):
             if ch != '.':
                 T.dot(tx + i - 1, ty - 4 + j, *dict(n=('de_thatch', 8.0), m=('de_thatch', 5.4), M=('de_paint_red', 4.4))[ch])
@@ -808,12 +828,22 @@ def frame_at(p, art):
     return scene(art, p)
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '0E80 1880 3280 1082 1B82 3883 1280 0E80 1680 1880 1280 1980 1C80 8C80 9280 1ED7 24D7 34D7 1F80 1680 1C80 2180 5380 3C80 2680 3680 5480 2680 5C80 3F80 2880 9980 9A80 2A54 3212 4854 2A80 3180 4180 2B80 6580 4280 2C13 1E37 2249 2D80 3E80 5E80 2E80 3480 4D80 3080 2380 2A80 3080 6E80 4480 32FC 3A82 5174 3448 4896 6880 3580 A680 A380 3680 2480 2480 3880 2880 2E80 3A80 4E80 7F80 3B58 4280 5A11 3B80 7980 4880 3C80 5180 8280 3F80 5480 8480 4280 2E80 3080 4280 5780 8680 4280 B380 AC80 4437 4B1F 6168 44B7 5AD3 892C 4680 5480 7080 4680 8480 4C80 4780 5D80 8C80 4A80 6080 8E80 4B80 3580 3380 4E80 2980 3980 4E80 C080 B480 4F35 65AA 90EA 4F75 551F 68F1 507E 5E7E 787F 5180 8F80 5080 5480 3C80 3680 54EC 69C1 94AB 5580 5780 7380 5680 3680 2880 56D2 71DA 9880 5806 5B43 7080 5880 7480 7480 5A80 2E80 3C80 5A80 6080 7080 5A80 7080 8480 5B3B 668C 8052 5D88 7280 9B7B 5E80 4280 3880 5E80 5880 6680 61AE 625A 77D3 6273 6B80 8573 6280 3F80 2C80 6280 8080 7880 6326 77B7 9E80 6480 6A80 7887 6519 7D33 A1CC 6580 667F 777F 672A 812A B12A 6780 4980 5680 6880 3580 3D80 6880 4F80 7780 6980 6180 6A80 6A80 6680 8180 6B2A 6B80 8A80 6B80 8080 A580 6D80 6980 7F80 6DC8 6DC8 7DC8 6E80 8C80 7E80 707E 7C7C 907E 7080 7480 7E80 7136 8580 A84B 714F 7174 8EED 7180 8280 B080 7280 8D80 BA80 7480 5280 5480 7480 6A80 6E80 7580 3C80 3E80 759D 76D7 9028 7780 5880 7C80 7880 D180 C180 78A4 934F BE4F 7984 7E83 9379 7992 73A5 84FF 7A80 9780 8380 7B80 8580 9480 7C80 7980 8180 7E80 9980 C280 7E85 86F5 B1BE 7F79 8AE5 A8EF 8081 7481 7289 8180 5B80 5280 8180 9480 BD80 81B8 7F34 965A 8280 4380 3F80 8280 6680 6380 8380 7780 8B80 84A5 7D11 87C8 8580 9E80 C680 8680 6180 8180 8683 8E7A 99A1 868E 9288 AEEA 8771 887F 95BC 8780 9280 B980 8882 9A98 C198 8980 7780 8E80 8A80 8180 9980 8C2A 7412 7E8C 8C80 7C80 7480 8C80 A480 CA80 8D80 DA80 C880 8E80 6480 5080 8F95 8F68 9966 9080 4A80 4080 9080 A080 C580 9131 982C BBE5 91A2 97C5 9ECD 9280 5280 3880 9280 AA80 CE80 9380 7400 5F80 9407 84DE 8980 9480 6A80 8680 9580 8080 8E80 9580 8280 5E80 95B6 9CFE BF4F 9693 A56C C856 9780 8580 7580 9880 AE80 D080 9884 917A 9923 9977 7A7B 7FBE 9A80 6E80 AC80 9ACC 89FF 97E6 9B06 AAE9 CB48 9B80 8980 8C80 9C72 9A72 BBCC 9CDD 9997 9B97 9DD8 A334 B3D8 9E7F B281 D27E 9F85 952E B52E A080 2680 3380 A080 5C80 3C80 A080 7480 8B80 A080 7C80 5C80 A080 8C80 6480 A0DB A799 C339 A180 8980 8D80 A27C 8E83 76A3 A285 929F 9980 A494 B78D D486 A680 7C80 B680 A6AF A150 BA50 A780 7680 7180 A822 AA40 C08A A970 B280 CB82 A9CD 8326 8180 AB80 9D80 B380 ABF6 B980 B293 AC80 7E80 5480 AC80 8680 5980 ACFB A2DD A0FA AD25 B82C D026 AE52 95BC A970 AE80 9280 8C80 AE80 9680 7880 AFB0 A8AB B78B B080 2A80 3480 B197 B1AD C3E8 B256 989B 955A B280 8A80 BE80 B68F C46D DA56 B780 8A80 5C80 B7EF A5B8 B1D7 B7F7 B8B6 C261 B980 9180 5680 B998 A349 992C BB07 A2E7 AB0C BB17 BFE1 D109 BB80 7780 4F80 BC80 3280 3680 BCCF B188 B5EE BD0C C88B DC18 BD80 9580 6C80 C085 BB82 C205 C16E AD4C 80A7 C38E C24B CC74 C680 9C80 5380 C880 3A80 3980 C880 7C80 3480 C880 8480 5880 C897 A070 9315 C9E4 B7A3 A707 CAC4 C095 C3AC CC1F C879 CD5F CC34 CE20 D89A CC8C B819 8AF9 D244 C06A BA19 D480 4280 3C80 D480 8A80 3A80 D584 C276 967C D64B C747 C2F1 D681 B478 8680 D768 D59E DB00 D880 AE80 7480 D943 BE70 B06D DA80 9C80 2C80 DBE3 D32C CB4B DC7E C78E BA7F DD81 BA80 A77D DE8F CD89 A3FC DF82 B87A 8075 E080 9880 3F80 E1A2 C6A7 9B90 E26E C634 B182 E280 A880 3280 E58E C3B3 A889 E680 5A80 4A80 EB80 B380 7180 EC80 A680 4480 EDC9 C0ED 8580 EE6C CB44 A209 F480 C080 4080 F880 B480 4A80 FA80 BE80 5A80 FC80 C880 6B80 FC80 CB80 4680 FD80 D280 5880 FE80 D280 7C80 FE80 D980 6980 FF80 E380 A080 FF80 EA80 B480 FF80 F080 C880'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
