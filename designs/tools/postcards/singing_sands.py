@@ -373,21 +373,21 @@ def far_people(T, art, p):
 
 KIDS = {
     # the leaps: a running leap, a straight jump with the feet trailing, a side-on cannonball
-    'runner': ['..s..hhhh...', '..s..gffhHH.', '..ss.eses.HH', '...s.ssss...', '...tttttt.s.', '....ttttttss', '....tttT....', '..ccccdd....', '.kcc..dddl..', '.s......lzz.', 'ss........zz'],
-    'pencil': ['s..hhhh.', 's..gffh.', 's..eses.', 'ss.ssss.', '.s..zz..', '.ttttttT', '..ttttTs', '...cccds', '...cccd.', '...kkll.', '....ssz.', '.....szz'],
+    'runner': ['..ss.hhhh...', '..s..gffhHH.', '..s..eses.HH', '...s.ssss...', '...tttttt...', '....tttttts.', '....tttT..s.', '..ccccdd.ss.', '.kcc..dddl..', '.s......lzz.', 'ss........zz'],
+    'pencil': ['....hhhh..', '.ss.gffh..', '.s..eses..', '.s..ssss..', '..s..zz...', '..ttttttT.', '...ttttTs.', '....cccd.s', '....cccds.', '....kklss.', '.....ssz..', '......szz.'],
     'ball': ['...hhhh..', '..hhhhhh.', '..eshhhh.', '..ssshtt.', '.cc.ztttT', 'zccssstTT', 'zsssccTTT', '.zzcccdT.', '.zz.ddd..'],
     # and the falls that follow from them
-    'runner_fall': ['.s.hhhhH.', '.s.gffhHH', '.s.eses.H', '.ssssss..', '..tttttts', '...tttT.s', '...tttT..', '...cccd..', '...cccd..', '...kkl...', '....sz...', '....sz...'],
-    'pencil_fall': ['s..hhhh.', 's..gffh.', 's..eses.', 'ss.ssss.', '.s..zz..', '.ttttttT', '..ttttTs', '...cccds', '...cccd.', '...kkll.', '...sszz.', '...ss...'],
+    'runner_fall': ['..sshhhhH..', '..s.gffhHH.', '..s.eses.H.', '...sssss...', '...tttttts.', '....tttT..s', '....tttT..s', '....cccdss.', '....cccd...', '....kkl....', '.....sz....', '.....sz....'],
+    'pencil_fall': ['....hhhh..', '.ss.gffh..', '.s..eses..', '.s..ssss..', '..s..zz...', '..ttttttT.', '...ttttTs.', '....cccd.s', '....cccds.', '....kklss.', '....sszz..', '....ss....'],
     'ball_fall': ['..hhhh...', '.hhhhhh..', '.eshhhhh.', '.ssshttt.', 'cc.ztttTT', 'ccssstTTT', 'zsssccTTT', 'zz.cccdT.', '.zz.dd...'],
-    'stand': ['.hhhh.', '.gffhH', '.esesH', '.ssss.', '..zz..', '.ttttT', 'sttTTz', 'sttTTz', '.cccd.', '.cccd.', '.k..l.', '.s..z.'],
-    'walk1': ['.hhhh.', '.gffhH', '.esesH', '.ssss.', '..zz..', '.ttttT', 'stttTz', 's.tTTz', '.cccd.', '.ccdd.', '.k..l.', 's....z'],
-    'walk2': ['.hhhh.', '.gffhH', '.esesH', '.ssss.', '..zz..', '.ttttT', '.tttTz', '.sttTz', '.cccd.', '.cccd.', '..kl..', '..sz..'],
-    'crouch': ['.hhhh...', '.gffhH..', '.esesH..', '.ssss...', '..zttt..', '..tttTz.', '..ttTT.z', '.ccccd..', '..cccd..', '..kk.l..', '.ss.zz..'],
-    'climb': ['..hhhh..', '..gffhH.', '..esesH.', '..ssss..', '...zz...', 's.ttttT.', '.stttTz.', '...tTT.z', '..cccd..', '.ccc.dd.', '.k...l..', 'ss...zz.'],
-    'pop': ['..hhhh..', '..gffhH.', 's.esesHs', '.ssssss.', '..tttT..'],
+    'stand': ['...hhhh...', '...gffhH..', '...esesH..', '...ssss...', '....zz....', '...ttttT..', '..stttTz..', '..sttTT.z.', '.s.cccd.z.', '.sscccdzz.', '...k..l...', '...s..z...'],
+    'walk1': ['...hhhh...', '...gffhH..', '...esesH..', '...ssss...', '....zz....', '...ttttT..', '..stttTz..', 's.sttTT.z.', 'ss.cccd.z.', '...ccdd.zz', '...k..l...', '..s....z..'],
+    'walk2': ['...hhhh...', '...gffhH..', '...esesH..', '...ssss...', '....zz....', '...ttttT..', '..stttTz..', '..sttTT.z.', '.s.cccd.z.', '.sscccdzz.', '....kl....', '....sz....'],
+    'crouch': ['...hhhh.....', '...gffhH....', '...esesH....', '...ssss.....', '....zttt....', '...stttTzz..', '...sttTT..zz', '..sccccd...z', '.ss.cccd....', '....kk.l....', '...ss.zz....'],
+    'climb': ['...hhhh...', '...gffhH..', '...esesH..', '...ssss...', '....zz....', 's..ttttT..', 's.stttTz..', '.ssttTT.z.', '...cccd.z.', '..ccc.ddzz', '..k...l...', '.ss...zz..'],
+    'pop': ['...hhhh...', '...gffhH..', 'ss.esesHss', '.s.ssss.s.', '.sstttTss.'],
     'swim1': ['..hhhhH..', '..seshh..', 'ssssttttT'],
-    'swim2': ['s.hhhhH..', '.sseshh..', '..sstttt.'],
+    'swim2': ['s.hhhhH..', 'ssseshh..', '..sstttt.'],
 }
 LOOKS = [dict(h=('pe_fox', 1.8), f=('pe_fox', 2.4), g=('pe_fox', 1.8), H=('pe_fox', 1.6), e=('pe_fox', 2.0), s=('pe_skin', 7.6), z=('pe_skin', 6.2), t=('pe_basin_pink', 6.2), T=('pe_basin_pink', 5.0),
               c=('pe_blue', 1.2), d=('pe_blue', 0.4), k=('pe_skin', 7.6), l=('pe_skin', 6.2)),
@@ -478,8 +478,8 @@ def children(T, art, p):
 # ---- the one who makes the sand sing
 
 SHUFFLER = {
-    0: ['..hhh..', '..hss..', '..hss..', '..kkk..', '.skkks.', 's.kkk.s', '..bbb..', '..bbb..', '..s.s..', '..s.ss.'],
-    1: ['..hhh..', '..hss..', '..hss..', '..kkk..', '.skkks.', '.skkk.s', '..bbb..', '..bbb..', '..ss...', '..sss..'],
+    0: ['...hhh...', '...hss...', '...hss...', '...kkk...', '..skkks..', '.s.kkks..', '.s.bbb.s.', '.ssbbbss.', '...s.s...', '...s.ss..'],
+    1: ['...hhh...', '...hss...', '...hss...', '...kkk...', '..skkks..', '..skkks.s', '..sbbb.ss', '..ssbb...', '...ss....', '...sss...'],
 }
 SHUFFLER_INK = dict(h=('pe_fox', 1.0), s=('pe_skin', 5.6), k=('pe_bay', 5.6), b=('pe_mussel', 3.4))
 
@@ -495,7 +495,7 @@ def shuffler(T, art, p):
     for q in range(2, 12, 3):
         T.dot(q, foot + 1, 'pe_sand', 4.0)
         T.dot(q + 1, foot + 1, 'pe_sand', 4.4)
-    T.sprite(SHUFFLER[(t // 2) % 2], x, foot, SHUFFLER_INK, flip=not out)
+    T.sprite(SHUFFLER[(t // 2) % 2], x - 1, foot, SHUFFLER_INK, flip=not out)
     s = 1 if out else -1
     fx = x + 3 + 3 * s
     fan = ((1, 0), (2, 1), (3, 1)) if t % 2 == 0 else ((1, 1), (2, 2), (3, 3), (4, 2), (3, 0))
