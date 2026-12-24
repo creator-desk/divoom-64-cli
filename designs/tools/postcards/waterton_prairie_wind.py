@@ -328,15 +328,15 @@ FLYER = {
     True: {
         'lean': ['..ihhhh.h......', '.ihhhhhg.......', '.ihses.........', '..hsss......ss.', '..ccs.....ddss.', '.ccccccdddd....', '.cccccddd......', '..cccd.........', '..cccdd..d.....', '...cccdddd.....', '....ttqq.......', '....tttqq......', '.....tt.qq.....', '......tt.qq....', '.......tt.qq...', '.......uuu.uuu.'],
         'pull': ['.ihhhhgh.......', 'ihhhhh..g......', 'ihses..........', '.hsss..........', '.ccs........ss.', 'ccccc....dddss.', 'cccccddddd.....', '.ccccddd.......', '.cccdd..dd.....', '..cccddddd.....', '...ccddd.......', '....tttqqq.....', '.....tttqqq....', '.......tt.qq...', '........tt.qq..', '........uuu.uuu'],
-        'stand': ['....ihhhh......', '...ihhhhhg.....', '...ihses.......', '....hsss.......', '....ccs...ss...', '...cccccddss...', '...cccccddd....', '...cccdd.......', '...cccdd.d.....', '...cccdddd.....', '....ttqq.......', '....ttqq.......', '....tt.qq......', '.....tt.qq.....', '.....tt..qq....', '.....uuu.uuu...'],
+        'stand': ['....ihhhh......', '...ihhhhhg.....', '...ihses.......', '....hsss...ss..', '....ccs....ss..', '...cccccd.dd...', '...cccccdddd...', '...cccdd.......', '...cccdd.d.....', '...cccdddd.....', '....ttqq.......', '....ttqq.......', '....tt.qq......', '.....tt.qq.....', '.....tt..qq....', '.....uuu.uuu...'],
     },
     False: {
         'lean': ['...hhgg....', '.ihhhh.....', '.ihse......', '..hss....s.', '.ccs...dds.', '.ccccddd...', '.cccdd.....', '..ccdd.d...', '..cccddd...', '...ttqq....', '....tt.q...', '.....tt.q..', '.....uu.uu.'],
         'pull': ['..hhgg.....', 'ihhhh......', 'ihse.......', '.hss.....s.', 'ccs....dds.', 'cccccddd...', '.cccdd.....', '.cccdd.dd..', '..ccdddd...', '...tttqq...', '....tt.qq..', '.....tt.qq.', '......uu.uu'],
-        'stand': ['....hhg....', '..ihhhh....', '..ihse.....', '...hss.....', '..ccs..s...', '..cccdds...', '..cccdd....', '..cccdd....', '..cccddd...', '...ttqq....', '...tt.q....', '....tt.q...', '....uu.uu..'],
+        'stand': ['....hhg....', '..ihhhh....', '..ihse.....', '...hss..s..', '..ccs...s..', '..cccd.dd..', '..cccddd...', '..cccdd....', '..cccddd...', '...ttqq....', '...tt.q....', '....tt.q...', '....uu.uu..'],
     },
 }
-HANDS = {True: {'lean': (13, 3), 'pull': (13, 4), 'stand': (11, 4)}, False: {'lean': (9, 3), 'pull': (9, 3), 'stand': (7, 4)}}
+HANDS = {True: {'lean': (13, 3), 'pull': (13, 4), 'stand': (12, 3)}, False: {'lean': (9, 3), 'pull': (9, 3), 'stand': (8, 3)}}
 FLYER_INK = dict(h=('ab_fur', 1.6), i=('ab_fur', 3.6), g=('ab_fur', 3.0), s=('ab_skin', 7.2), e=('ab_fur', 2.6), c=('ab_denim', 6.4), d=('ab_denim', 4.4), t=('ab_steel', 4.6), q=('ab_steel', 3.0), u=('ab_fur', 3.0))
 
 
