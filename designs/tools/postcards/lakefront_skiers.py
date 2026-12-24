@@ -435,32 +435,44 @@ LOOKS = {
     'rasp': dict(lift=1.4, coat='il_raspberry', hat=('il_skyhat', 4.9), band=('il_skyhat', 3.2), skin=7.0, hair=('il_hair', 3.4)),
 }
 
-# every pose as points from the foot: x to the right, y up is negative. hip, neck, head (its left column, its top row), near and far arm (elbow, hand), near and far leg (knee, ankle),
+# every pose as points from the foot: x to the right, y up is negative. hip, neck, head (its left column, its top row), near and far hand, near and far leg (knee, ankle),
 # near and far pole (its tip), skis: how far each is pushed ahead and how high its tail is lifted
 POSES = {
     # gliding in the made track, hands behind the back, the poles held there
-    'ease': dict(hip=(-2, -10), neck=(1, -17), head=(-2, -27), na=((-4, -13), (-5, -10)), fa=None, nl=((1, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=(-16, -7), fp=None, ns=(-1, 0), fs=(2, 0)),
-    'easeN': dict(hip=(-1, -10), neck=(3, -16), head=(0, -26), na=((-3, -13), (-4, -10)), fa=None, nl=((-3, -6), (-8, -3)), fl=((4, -6), (2, -2)), np=(-15, -9), fp=None, ns=(-8, 3), fs=(3, 0)),
-    'easeF': dict(hip=(-1, -10), neck=(3, -16), head=(0, -26), na=((-3, -13), (-4, -10)), fa=None, nl=((4, -6), (2, -2)), fl=((-3, -6), (-8, -3)), np=(-15, -9), fp=None, ns=(3, 0), fs=(-8, 3)),
+    'ease': dict(hip=(-2, -10), neck=(1, -17), head=(-2, -27), na=(-5, -9), fa=None, nl=((1, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=(-16, -6), fp=None, ns=(-1, 0), fs=(2, 0)),
+    'easeN': dict(hip=(-1, -10), neck=(3, -16), head=(0, -26), na=(-4, -9), fa=None, nl=((-3, -6), (-8, -3)), fl=((4, -6), (2, -2)), np=(-15, -8), fp=None, ns=(-8, 3), fs=(3, 0)),
+    'easeF': dict(hip=(-1, -10), neck=(3, -16), head=(0, -26), na=(-4, -9), fa=None, nl=((4, -6), (2, -2)), fl=((-3, -6), (-8, -3)), np=(-15, -8), fp=None, ns=(3, 0), fs=(-8, 3)),
     # the full stride, opposite arm and leg
-    'strideN': dict(hip=(-1, -10), neck=(4, -16), head=(1, -26), na=((6, -13), (10, -15)), fa=((-1, -12), (-6, -11)), nl=((-3, -6), (-8, -3)), fl=((4, -6), (3, -2)), np=(4, -4), fp=(-15, -6), ns=(-8, 3), fs=(3, 0)),
-    'strideF': dict(hip=(-1, -10), neck=(4, -16), head=(1, -26), na=((-2, -13), (-7, -11)), fa=((7, -13), (10, -15)), nl=((4, -6), (3, -2)), fl=((-3, -6), (-8, -3)), np=(-16, -5), fp=(5, -5), ns=(3, 0), fs=(-8, 3)),
+    'strideN': dict(hip=(-1, -10), neck=(4, -16), head=(1, -26), na=(10, -15), fa=(-4, -12), nl=((-3, -6), (-8, -3)), fl=((4, -6), (3, -2)), np=(4, -4), fp=(-13, -7), ns=(-8, 3), fs=(3, 0)),
+    'strideF': dict(hip=(-1, -10), neck=(4, -16), head=(1, -26), na=(-5, -12), fa=(10, -15), nl=((4, -6), (3, -2)), fl=((-3, -6), (-8, -3)), np=(-14, -6), fp=(5, -5), ns=(3, 0), fs=(-8, 3)),
     # breaking the trail
-    'digN': dict(hip=(-1, -10), neck=(4, -17), head=(1, -26), na=((-1, -12), (-6, -11)), fa=((8, -13), (11, -15)), nl=((4, -9), (4, -4)), fl=((-3, -6), (-5, -2)), np=(-11, -10), fp=(6, -5), ns=None, fs=None),
-    'digF': dict(hip=(-1, -10), neck=(4, -17), head=(1, -26), na=((7, -12), (11, -14)), fa=((-1, -12), (-6, -11)), nl=((-3, -6), (-5, -2)), fl=((4, -9), (4, -4)), np=(5, -4), fp=(-11, -10), ns=None, fs=None),
-    'dig': dict(hip=(-2, -11), neck=(3, -17), head=(1, -27), na=((3, -12), (7, -12)), fa=((5, -13), (9, -13)), nl=((1, -6), (-1, -2)), fl=((1, -6), (0, -2)), np=(4, -4), fp=None, ns=None, fs=None),
+    'digN': dict(hip=(-1, -10), neck=(4, -17), head=(1, -26), na=(-4, -11), fa=(11, -15), nl=((4, -9), (4, -4)), fl=((-3, -6), (-5, -2)), np=(-9, -10), fp=(6, -5), ns=None, fs=None),
+    'digF': dict(hip=(-1, -10), neck=(4, -17), head=(1, -26), na=(11, -14), fa=(-4, -13), nl=((-3, -6), (-5, -2)), fl=((4, -9), (4, -4)), np=(5, -4), fp=(-9, -12), ns=None, fs=None),
+    'dig': dict(hip=(-2, -11), neck=(3, -17), head=(1, -27), na=(7, -12), fa=(8, -13), nl=((1, -6), (-1, -2)), fl=((1, -6), (0, -2)), np=(4, -4), fp=None, ns=None, fs=None),
     # standing aside, seen whole; the gesture
-    'stand': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -27), na=((-4, -14), (-5, -11)), fa=((4, -14), (6, -12)), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-14, -9), fp=None, ns=None, fs=None),
-    'offer': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -27), na=((-4, -14), (-3, -11)), fa=((5, -15), (11, -14)), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-9, 0), fp=None, ns=None, fs=None),
-    'sweep': dict(hip=(-2, -10), neck=(1, -15), head=(0, -23), na=((-4, -12), (-3, -9)), fa=((6, -13), (12, -11)), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-9, 0), fp=None, ns=None, fs=None),
-    'bow': dict(hip=(-1, -10), neck=(2, -14), head=(2, -21), na=((-2, -11), (-2, -8)), fa=((7, -12), (13, -10)), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-8, 0), fp=None, ns=None, fs=None),
+    'stand': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -27), na=(-4, -9), fa=(6, -11), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-13, -7), fp=None, ns=None, fs=None),
+    'offer': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -27), na=(-4, -9), fa=(8, -14), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-10, 0), fp=None, ns=None, fs=None),
+    'sweep': dict(hip=(-2, -10), neck=(1, -15), head=(0, -23), na=(-3, -6), fa=(9, -11), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-9, 0), fp=None, ns=None, fs=None),
+    'bow': dict(hip=(-1, -10), neck=(2, -14), head=(2, -21), na=(-2, -5), fa=(10, -10), nl=((1, -6), (-1, -2)), fl=((4, -6), (3, -2)), np=(-8, 0), fp=None, ns=None, fs=None),
     # tall, both poles pushed back: the one who passes
-    'pass': dict(hip=(-1, -12), neck=(2, -18), head=(0, -27), na=((-2, -15), (-6, -14)), fa=((0, -15), (-4, -16)), nl=((0, -7), (-1, -2)), fl=((3, -7), (2, -2)), np=(-16, -8), fp=None, ns=(-1, 0), fs=(2, 0)),
+    'pass': dict(hip=(-1, -12), neck=(2, -18), head=(0, -27), na=(-5, -11), fa=(-6, -15), nl=((0, -7), (-1, -2)), fl=((3, -7), (2, -2)), np=(-15, -5), fp=None, ns=(-1, 0), fs=(2, 0)),
     # the snow gives way
-    'sink': dict(hip=(-2, -10), neck=(1, -17), head=(-1, -27), na=((4, -13), (8, -15)), fa=((-4, -14), (-7, -14)), nl=((1, -6), (0, -2)), fl=((3, -6), (3, -2)), np=(14, -11), fp=None, ns=None, fs=None),
+    'sink': dict(hip=(-2, -10), neck=(1, -17), head=(-1, -27), na=(8, -15), fa=(-7, -16), nl=((1, -6), (0, -2)), fl=((3, -6), (3, -2)), np=(14, -11), fp=None, ns=None, fs=None),
     # both poles ahead
-    'both': dict(hip=(-1, -10), neck=(3, -17), head=(0, -27), na=((5, -12), (9, -14)), fa=((6, -14), (11, -15)), nl=((1, -6), (-1, -2)), fl=((4, -6), (2, -2)), np=(5, -4), fp=None, ns=(-1, 0), fs=(2, 0)),
+    'both': dict(hip=(-1, -10), neck=(3, -17), head=(0, -27), na=(9, -14), fa=(10, -15), nl=((1, -6), (-1, -2)), fl=((4, -6), (2, -2)), np=(5, -4), fp=None, ns=(-1, 0), fs=(2, 0)),
 }
+
+
+BONE = 4.2                                                                   # half an arm, shoulder to elbow and elbow to mitten, the same in every pose
+
+
+def elbow(a, b):
+    """The elbow between shoulder a and hand b of somebody who looks right: below an arm held forward, behind one that hangs, above one swung back. The build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(float(far), 1))
+    out = np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
 
 
 def limb(on, pts, r):
@@ -506,17 +518,20 @@ def skier(who, pose, x, foot, p, mood='open', back=False, art=True):
         S.put(limb(none.copy(), [k, a], 1.1), ramp, s)
         S.put(box(a[0] - 1, a[1], a[0] + 2, a[1] + 1), 'il_shutter_black', 8.0 if side == 0 else 7.6)
 
-    def arm(joints, tip, side):
-        if joints is None:
+    def arm(hand, tip, side):
+        if hand is None:
             return
-        e, h = (at(q) for q in joints)
+        start = at((sh[0] + (0 if side else -1), sh[1]))
+        h = at(hand)
+        e = elbow(start, h)
         if tip:
             line(S, h, at(tip), 'il_steel', 6.2 if side else 6.0)
-        on = limb(none.copy(), [at((sh[0] + (0 if side else -1), sh[1])), e, h], 1.2)
+        on = limb(none.copy(), [start, e], 1.2)
+        limb(on, [e, (h[0] + (e[0] - h[0]) * 0.35, h[1] + (e[1] - h[1]) * 0.35)], 1.05)
         if not side:
-            S.lift(limb(none.copy(), [at((sh[0] - 1, sh[1])), e, h], 1.9) & S.isa(L['coat']), -1.0)
+            S.lift(limb(none.copy(), [start, e, h], 1.9) & S.isa(L['coat']), -1.0)
         S.put(on, L['coat'], up + (5.4 if not side else 4.0))
-        S.put(box(h[0], h[1] - 1, h[0] + 1, h[1]), 'il_wool', 6.5 if not side else 6.0)
+        S.put(box(h[0], h[1] - 1, h[0] + 1, h[1]) | box(h[0] + (h[0] < start[0]), h[1] - 2, h[0] + (h[0] < start[0]), h[1]), 'il_wool', 6.5 if not side else 6.0)       # a mitten and its thumb
 
     ski(Q['fs'], -2)
     arm(Q['fa'], Q['fp'], 1)
