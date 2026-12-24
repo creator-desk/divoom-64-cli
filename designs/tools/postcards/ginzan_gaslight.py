@@ -628,20 +628,31 @@ INK = {
 }
 
 
-def limb(T, pts, ramp, step, skin=None, wide=(0, 1)):
-    """An arm: shoulder, elbow, hand, two pixels thick (`wide`: where the second pixel lies), the hand in skin at its end."""
+BONE = 3.4                                                                    # half an arm: 6.8 px from the shoulder over the elbow to the hand, for everybody and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b, below and behind the line between them for somebody who faces `side` (1 right, -1 left); the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, a, b, side, ramp, step, skin):
+    """An arm from shoulder a over its elbow to hand b, two pixels thick, the hand in skin at its end."""
+    pts = [a, elbow(a, b, side), b]
     path = []
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
-        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
-    for x, y in path:
-        T.dot(round(x) + wide[0], round(y) + wide[1], ramp, step - 1.0)
-    for x, y in path:
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    for x, y, steep in path:                                                  # the second pixel lies beside a hanging part and under a level one
+        T.dot(round(x) + steep, round(y) + (not steep), ramp, step - 1.0)
+    for x, y, _ in path:
         T.dot(round(x), round(y), ramp, step)
-    if skin is not None:
-        x, y = pts[-1]
-        for dx, dy, s in ((0, 0, 0.6), (1, 0, 0.6), (0, 1, 0), (1, 1, 0)):
-            T.dot(x + dx, y + dy, 'jp_skin', skin + s)
+    for dx, dy, s in ((0, 0, 0.6), (1, 0, 0.6), (0, 1, 0), (1, 1, 0)):
+        T.dot(b[0] + dx, b[1] + dy, 'jp_skin', skin + s)
 
 
 def person(T, who, look, x, foot, flip, p, turn=False):
@@ -662,22 +673,22 @@ def friends(T, art, p):
     look = 'glad' if 9 <= p <= 14 else 'away' if 16 <= p <= 24 else 'on'
     person(T, 'a', look, 8, a, round_, p)
     if round_:
-        limb(T, [(12, a - 8), (11, a - 6), (10, a - 6)], 'jp_cloth_teal', 5.0, 3.0)
+        limb(T, (12.4, a - 8), (9, a - 6), -1, 'jp_cloth_teal', 5.0, 3.0)
     else:
-        limb(T, [(14, a - 8), (15, a - 6), (16, a - 6)], 'jp_cloth_teal', 5.0, 3.0)
+        limb(T, (13.6, a - 8), (17, a - 6), 1, 'jp_cloth_teal', 5.0, 3.0)
     for x, y, s in {7: [(9, 9, 4.6), (10, 9, 5.4), (11, 9, 5.0), (10, 8, 4.0), (9, 8, 3.6)], 8: SNOWY, 9: SNOWY, 10: SNOWY, 11: SNOWY[:4], 12: SNOWY[:2]}.get(p, []):
         T.dot(x, a - y, 'jp_snow', s)
     # the friend beside: turns, laughs, brushes the snow off his back, turns to the street again
     left = 9 <= p <= 14
     person(T, 'b', 'glad' if 10 <= p <= 15 else 'away' if 17 <= p <= 25 else 'on', 20, b, left, p)
     if 10 <= p <= 12:
-        limb(T, [(23, b - 8), (20, b - 6), {10: (18, a - 9), 11: (17, a - 7), 12: (18, a - 6)}[p]], 'jp_cloth_red', 6.2, 7.0)
+        limb(T, (22.4, b - 8), {10: (18, a - 9), 11: (17, a - 7), 12: (18, a - 6)}[p], -1, 'jp_cloth_red', 6.2, 7.0)
         for x, y in {11: [(18, 4)], 12: [(16, 4), (19, 3)]}.get(p, []):
             T.dot(x, a - y, 'jp_snow', 4.6)
     elif left:
-        limb(T, [(23, b - 8), (22, b - 6), (21, b - 6)], 'jp_cloth_red', 6.2, 7.0)
+        limb(T, (22.4, b - 8), (19, b - 6), -1, 'jp_cloth_red', 6.2, 7.0)
     else:
-        limb(T, [(26, b - 8), (27, b - 6), (27, b - 6)], 'jp_cloth_red', 6.2, 7.0)
+        limb(T, (25.6, b - 8), (29, b - 6), 1, 'jp_cloth_red', 6.2, 7.0)
 
 
 SNOWY = [(16, 7, 4.2), (15, 7, 3.6), (16, 8, 5.4), (15, 8, 4.8), (15, 9, 5.8), (14, 9, 5.0)]
@@ -702,7 +713,7 @@ def worker(T, art, p):
     a, b = hold, (54, f - 8 if hold[1] < f - 3 else f - 7)
     for k in range(7):
         T.dot(a[0] + (b[0] - a[0]) * k / 6, a[1] + (b[1] - a[1]) * k / 6, 'jp_dusktimber', 8.4)
-    limb(T, [(56, f - 8), (54, f - 6), (51, round((a[1] + b[1]) / 2))], 'jp_cloth_yellow', 5.4, 6.0)
+    limb(T, (56, f - 8), (51, round((a[1] + b[1]) / 2)), -1, 'jp_cloth_yellow', 5.4, 6.0)
 
 
 def tipped(T, art, p):
@@ -753,12 +764,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1828 1245 25A0 1880 2280 5680 1993 7789 8889 1A05 38B3 5EB3 1AFA 2F75 38FA 1D84 1682 2E72 1E80 3E80 6480 1E80 9280 9880 1EE5 2CE4 6E9D 2180 4380 6880 2280 3280 7A80 2480 4880 6D80 26AD 303B 511F 271D 1E43 382D 274F 3A51 3E49 2880 4D80 7280 28D9 3A73 814A 2A74 37DD 5468 2A81 9E7E A07F 2ACA 20DF 3055 2B83 527F 7681 2DF7 23C5 3CE5 2E83 5780 7B80 2F83 379D 6E96 30FB 45CE 8DCE 3282 5C7F 8080 3380 2D80 4880 3480 7280 4880 34CE 409E 5FEB 365A 29A1 3D0A 370E 43DD 5371 3726 5A47 9CF1 3735 461E 7C86 37DD 3503 50C5 3860 AA18 A753 38F2 516E 986E 39A0 47FC 41FC 3A1D 4728 663D 3B71 2DF5 3471 3B7F 4DB1 865A 3C75 5FA7 80F1 3CB7 2EF1 407F 406E 3C3A 58BC 4080 8A80 9B80 4174 2CA7 2E79 418B 36F5 4DEF 4403 4DCD 6CF3 4436 56D0 8E85 4598 3531 4083 45D3 5316 639C 46F4 5180 7EBE 4755 62D4 8149 4925 4D7F 5497 49DE 4454 5E89 4A61 6261 A516 4B2A A6C7 ABC7 4B2B 5466 7366 4C7A 3AD1 3923 4E80 2A80 6A80 4E95 5BB9 7ACD 4ED8 3821 4421 4EF7 5CA8 8B66 4F95 41F6 4FFC 5038 646C 9ABF 5166 C3B3 B688 5280 1980 2A80 5330 64B9 7F6A 5402 5B3D 64F7 5541 4D3A 6252 55A1 4216 41C9 5605 5838 72A6 578C 6BA5 A26E 592A 55C1 5893 5B63 6973 8A39 5B8A 4256 4615 5C3E 6817 7F8E 5D6E 4D10 5387 5D9D 719A A759 5E80 1C80 2C80 6080 8880 BE80 60D1 5806 69EA 6293 76A2 AC68 62C7 6152 7784 639B 6366 65A1 63D6 AE3C B580 653A 43B1 4076 6580 2B80 3D80 6580 737D 9883 666B 6AE7 8017 677B 5FE8 59AE 67AB 4E2C 479C 67CD 54CC 53F1 6880 3680 3080 68BC 7CA3 B117 6B80 3A80 4F80 6C80 2080 2D80 6E84 8266 B64A 6F2A 747C 9910 7080 4080 8680 7081 497E 3F86 7100 64B8 6CD3 7213 6C7A 65D7 7232 6DBD 7C62 7280 4880 6080 734D 7548 8E6A 75A2 58E6 4A8E 75DA 5FB2 5874 76CD 84FB B5FA 76E5 69A1 5B30 7780 4080 3380 7943 7D60 A2B2 795E BD05 C096 7A80 2580 2E80 7BA6 8C3E BC94 7CC2 727E 7D79 7E80 3380 3F80 807C 5474 4099 80A4 72CE 67AD 80B7 885D B41A 817A 60CF 4E5B 8180 4180 5180 8355 8180 9BF6 842A 95D1 C579 8580 4F80 6280 8590 745A 5B7E 8643 8686 A983 8680 4B80 3680 8735 9237 BDC2 8784 73F3 7F79 8880 2A80 2F80 8898 8B44 B0FF 8980 5D80 7380 8CC1 86A4 978E 8D77 9B48 C7F9 8DFC 8C8C A6F4 8E05 6B41 5198 8E80 4E80 4C80 8F5F 5E55 40EA 8FAD 7C08 782D 917C 8CCA B1A8 9221 7E0F 61C8 9480 6380 A380 9540 986C BE46 9540 A32A C21D 9580 5680 3980 95FB A284 CDBE 9680 2E80 3080 968E 8B57 9481 9765 9195 A20C 9780 3B80 4180 9880 4880 5280 9897 562B 6265 9A4C 8F16 AF85 9A80 6280 7480 9AF9 7BFD 975F 9B80 6F80 8580 9B86 7214 5772 9CD5 82A9 76B2 9DDF 5CCB 4D7E A11C 9155 8EF6 A261 AE16 CA50 A26E 91D9 AE1D A280 3880 3480 A38A 96CA 9CD8 A480 6080 3C80 A5B8 9C3F BC0D A831 87FB 7547 A980 8780 9B80 AACC 941B AD54 ABF0 7847 6626 AC00 7F28 8AAB AD59 A5C1 C1A4 AD80 4180 3780 AE80 7380 7B80 AEBB 6C6E 4BAA B0B4 72D8 5600 B10A 90FC 853E B180 6980 6B80 B27B A3EB 9BC3 B2A8 91F9 6072 B380 5F80 5B80 B41B 8E33 7224 B449 96C8 ACFE B480 3080 3680 B625 C422 D43D B680 5580 4B80 B780 8180 3380 B78A 85A6 6A02 B7A8 A5D1 B4AE B880 4A80 3A80 BC0E 9B9F A648 BC2F A109 869A BC80 8680 4E80 BE1D 80C1 5B9A BF30 9501 6C1D C0A2 7BF0 4FA1 C0FD ADC0 AEA7 C450 A097 A1C7 C480 5480 3E80 C4EE CFD1 DAB5 C8BC 8B76 5DDD CAAC 43A4 3C8C CB1E 9BAA 68C4 CB44 A694 9CC7 CC80 6280 4880 CF59 C585 BE8E D071 892B 4F88 D314 ABBB 964A D3B0 BD2E 9B90 D480 7180 5380 D5FE A204 65E3 D801 96C5 6262 D880 9E80 3280 DA2D C024 83EE DB79 AFE6 8E64 DBBB 96DA 54FE DE10 D323 BDA8 DFCF A2D9 70BD E080 A980 3980 E0B5 570E 42EA E0D1 A7B4 627F E25B CBCF A387 E27F B6AD 8BAA E30E C798 9237 E3DF B0D0 6C0B E709 BD10 733E E828 AEE1 7E79 EC80 7680 5A80 EC80 E680 E080 ED53 C4A8 7F52 EDE3 BAF3 89E8 F1DB DE59 B6D3 F280 BF80 4780 F30F C6AF 5C09 F360 CE5A 84F0 F5F7 D021 6B72 F880 C680 9A80 FDE3 D127 7AC7 FF64 D895 928E FF80 E7F2 B2C9'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
