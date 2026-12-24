@@ -207,6 +207,19 @@ def tumbling(turn):
     return outlined(d, INK)
 
 
+BONE = {3: 4.0, 2: 2.9}                           # half an arm at each size, shoulder to elbow and elbow to hand, the same in every pose
+HAND = {'cheer': {3: (-3, -7), 2: (-2, -5)}, 'shrug': {3: (-5, -1), 2: (-4, -2)}, 'reach': {3: (-5, -4), 2: (-4, -4)}}     # from the shoulder, for the arm at our left
+
+
+def bend(size, hand):
+    """The elbow of an arm from (0, 0) to `hand`, up at our left: out and below the straight way there."""
+    (x, y), bone = hand, BONE[size]
+    far = math.hypot(x, y)
+    assert far <= 2 * bone, ('out of reach', size, hand)
+    out = math.sqrt(bone ** 2 - far ** 2 / 4) / far
+    return x / 2 + y * out, y / 2 - x * out
+
+
 def driver(team, size, pose, look, back, wave, hatted=True):
     """A driver from the waist up, outlined, round (0, 0), the middle of the waist. pose: 'ride', 'cheer', 'shrug',
     'oh' or 'reach'; look: -1, 0, 1, the way the face is turned; back: seen from behind; wave: the scarf's pose."""
@@ -253,29 +266,30 @@ def driver(team, size, pose, look, back, wave, hatted=True):
     sh = -trunk[1] + 1                            # the shoulders' row
     a, b = trunk[0] // 2 + 1, t['skin']
 
-    def arm(points, thick):
-        for (x0, y0), (x1, y1) in zip(points, points[1:]):
-            n = max(abs(x1 - x0), abs(y1 - y0), 1)
-            for i in range(n + 1):
-                for u in range(thick):
-                    arms[(round(x0 + (x1 - x0) * i / n) + u, round(y0 + (y1 - y0) * i / n))] = b[0] if u == 0 or thick == 1 else b[1]
     th = 2 if size == 3 else 1
+
+    def arm(side, elbow, hand):
+        """An arm of bare skin from the shoulder; side: -1 at our left, 1 at our right. The hand is wider than the wrist."""
+        way = [(0, 0), elbow, hand]
+        for (x0, y0), (x1, y1) in zip(way, way[1:]):
+            n = max(math.ceil(max(abs(x1 - x0), abs(y1 - y0))), 1)
+            for i in range(n + 1):
+                x, y = math.floor(x0 + (x1 - x0) * i / n + 0.5), math.floor(y0 + (y1 - y0) * i / n + 0.5)
+                for u in range(th):
+                    arms[((-a - th + 1 + x if side < 0 else a - x) + u, sh + 1 + y)] = b[u]
+        x = -a - th + 1 + hand[0] if side < 0 else a - hand[0]
+        for u in range(th + 1):
+            for v in range(2):
+                arms[(x + u - (side < 0), sh + 1 + hand[1] - v)] = b[u == th]
+
     if size > 1:
-        up = 8 if size == 3 else 5
-        if pose == 'cheer':
-            arm([(-a - th + 1, sh + 1), (-a - th - 1, sh - 3), (-a - th - 1, sh - up)], th)
-            arm([(a, sh + 1), (a + 2, sh - 3), (a + 2, sh - up)], th)
-        elif pose == 'shrug':
-            out = 4 if size == 3 else 3
-            arm([(-a - th + 1, sh + 1), (-a - out, sh + 2), (-a - out - 1, sh - 1)], th)
-            arm([(a, sh + 1), (a + out - th + 1, sh + 2), (a + out, sh - 1)], th)
-        elif pose == 'reach':
-            arm([(-a - th + 1, sh + 1), (-a - up // 2, sh - 1), (-a - up // 2 - 2, sh - 3)], th)
-            arm([(a, sh + 1), (a, sh + 3)], th)
-        else:
-            arm([(-a - th + 1, sh + 1), (-a - th + 1, sh + trunk[1] - 2)], th)
-            arm([(a, sh + 1), (a, sh + trunk[1] - 2)], th)
-    px = outlined({**body, **arms}, INK)
+        wheel = ((-1, 2), (2, 3)) if size == 3 else ((-1, 1), (0, 1))          # the hands on the wheel, behind the cockpit's edge
+        for side in (-1, 1):
+            if pose in HAND and not (pose == 'reach' and side > 0):
+                arm(side, bend(size, HAND[pose][size]), HAND[pose][size])
+            else:
+                arm(side, *wheel)
+    px = outlined({**arms, **body} if back else {**body, **arms}, INK)
     px = {**px, **outlined(head, INK)}
     if team == 'purple':                          # the knot of the scarf; its tail is drawn by boat()
         for x in range(-(trunk[0] // 2), trunk[0] // 2 + 1):
@@ -284,6 +298,10 @@ def driver(team, size, pose, look, back, wave, hatted=True):
                 px[(x, sh)] = SCARF[1]
     if team == 'mint' and hatted:
         px.update({(x, y + hy + (2 if size > 1 else 1)): c for (x, y), c in outlined(hat(size), INK).items()})
+    if team == 'mint' and pose == 'reach':        # the hat by its brim in his hand, the fingers over it
+        x0, y0 = -a - th + 1 + HAND['reach'][size][0], sh + 1 + HAND['reach'][size][1]
+        px.update({(x0 - 3 + x, y0 - 1 + y): c for (x, y), c in outlined(hat(2, -0.4), INK).items()})
+        px.update({(x0 + u, y0 - v): b[u == th - 1] for u in range(th) for v in range(2)})
     return px
 
 
@@ -678,8 +696,6 @@ def compose(plan, k, back, point):
                 afloat(d, round(x + f * math.sin(a)), round(yy + f * math.cos(a) * SIN) + 1, round(long * 0.20), round(long * 0.10), 0.85)
             hatted = team != 'mint' or n < HAT_LOST or n >= HAT_OFF + 2
             put(d, boat(team, long, way, lean, {'smile': 'ride'}.get(pose, pose), None, n, hatted), x, yy)
-            if team == 'mint' and n in (HAT_OFF, HAT_OFF + 1):      # the hat in his hand
-                put(d, outlined(hat(2, -0.4), INK), x - round(long * 0.42), yy - round(long * 0.78))
         things.append((plan.row(y), draw))
     things.append((plan.row(43.9), lambda: swag(plan, d)))        # every boat near the line is in front of it
     things.append((plan.row(45.5), lambda: spray(plan, d, k, lake)))
@@ -705,6 +721,23 @@ KEEP = {INK, PIT, GLASS, *FOAM, *SCARF, *STRAW, '#201838', *(c for t in TEAMS.va
         *(stops_colour(SKY, y) for y in range(29))}
 
 
+# The 236 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = [int(v, 16) for v in '1880 5C80 5480 1A51 746A B596 1AA5 7A40 B879 1B39 8540 BE6D 1B3B 7F26 BB89 1C2A 89DC C0E5 1C80 2180 4880 1C80 6C80 5880 1C80 8F46 C3E3 1E80 9480 C680 2080 1880 3880 2080 8880 B080 20BE 998A C74C 228D 9E8D C880 2480 5080 8C80 2480 6880 B080 2480 7C80 5C80 24BD A2BD CA42 268D A69B CC64 28C2 AB80 CD3D 2A80 B080 CE80 2C80 2080 4080 2C80 8480 7080 2C80 8C80 6080 2C80 9C80 E080 2C80 B480 D080 3080 B180 CD80 312B 8268 BC7F 3250 86F4 BF2F 3308 9210 C532 337D 8C95 C247 3414 975F C79D 3480 AC80 9480 3480 BA80 D180 3507 9CD1 CAF6 3786 A3A9 CD49 3797 B676 CEA6 3C44 AEB9 D0EC 3C80 3080 5880 3C80 4280 6880 3C80 4480 7080 3C80 9C80 7C80 3C80 A080 6880 3C80 C080 D280 3C80 C880 DC80 3DED 8D61 C2B8 4081 B9E5 D388 4580 C680 D380 4680 C180 D080 4706 93B7 C5A7 4880 A480 5C80 4880 B080 7080 48B3 C158 D677 4BB9 995B C88E 4C80 3880 6080 4C80 AE80 E880 4D80 CC80 D480 4D9D A635 CF21 503F 9CF5 CAEA 5069 C67A D5F4 5180 B180 E980 5280 5880 7680 52E2 AEB9 D3C1 5580 D280 D680 5732 BC0E D7F7 5780 B480 E980 58A3 CC62 D79E 5C80 6480 8880 5C80 B680 EA80 5C80 E080 A880 5CA5 CC88 D396 5F85 A40E CDFF 6093 B095 D493 6280 B980 EB80 6480 3880 AC80 65A4 D8EE D8DC 65B7 A946 D0F8 66F2 B93E D8CA 6780 BC80 EB80 684A C7DC DCB5 6C80 E480 B880 6D0D D356 D6CE 6D80 BF80 EC80 7280 C280 EC80 7475 DD4A DC96 74F2 BC8B DB35 756A D1D9 DFAE 7803 B4E3 D6E8 7880 7F80 9580 7880 C580 ED80 7880 CC80 6C80 788C E075 DA95 78D5 94D5 C7F1 7C53 C633 DF5D 7C80 4080 2880 7C80 4880 3080 7D80 C780 EE80 7DDA 9C88 CA2D 7F7C DA72 D7CC 8278 A2F5 CAFC 8380 CA80 EE80 8675 E33C DEEB 876E A9E5 CCF7 87DA BD00 DB9B 8880 9080 A380 8880 CD80 EF80 88D9 C4DD DFA9 8AF2 CD44 E305 8C55 B0BF CEEA 8C80 D080 F280 8C80 DC80 F480 8C80 E880 DC80 8C80 E880 FF80 8D80 D080 F080 8E80 D180 F280 8E80 EB80 CA80 9041 B741 D0C0 9080 D280 F280 9080 F080 CC80 9280 D380 F280 9380 D380 F080 9382 C49E DF86 9433 D11D E58F 9480 6080 E480 9580 AFC9 DB80 9580 D480 F280 9714 B3A9 DB80 9780 D580 F280 9825 E9F9 E15A 9880 D580 F180 98FD B77B DB80 9980 D680 F280 9AC5 E0E7 E87C 9AC6 BC42 DA80 9B80 D780 F280 9C80 2C80 4080 9CF2 C267 DA72 9D80 D880 F380 9E80 D880 F280 A080 D980 F380 A15B EE5B D15B A180 8D80 CF80 A280 DA80 F380 A380 DB80 F280 A480 DB80 F380 A680 DC80 F380 A702 E6B6 EB35 A880 5C80 3480 A880 6880 3C80 A880 7880 4880 A880 DD80 F380 A909 D792 E80E AA80 DE80 F380 AC80 7C80 F480 AC80 DF80 F380 AC80 E480 EE80 AD2C E0A2 EFBF AD80 B580 C280 AF80 E080 F380 B177 DD1A E9FD B180 E180 F380 B380 E280 F380 B47E F280 E477 B480 2480 4880 B480 FA80 D880 B580 E380 F380 B780 E480 F380 B880 E280 DA80 BA80 E580 F380 BC80 E680 F380 BE80 E780 F480 C080 7C80 5480 C080 8A80 3480 C080 E880 F480 C280 E980 F480 C478 DC91 F478 C480 9C80 FC80 C480 EA80 F480 C680 3C80 5080 C680 EB80 F480 C880 5080 3C80 C880 A880 7880 C980 AA80 DB80 C980 EC80 F480 CB80 B480 F880 CC80 5C80 2880 D280 FC80 EA4C D480 DE80 E380 D4E8 EDE5 F4C4 D880 FB80 FF80 DC80 D480 FB80 DD80 F680 F880 E080 5A80 4C80 E080 9080 2080 E080 B480 7880 E085 F4F2 F7D1 E280 A080 7080 E483 FF7A F481 E494 FB70 FF5B E880 A080 2080 E880 A880 8C80 EBB0 B2A3 AE90 F005 FD13 FD30 F080 3C80 4480 F080 7480 2C80 F080 8C80 4480 F280 8F80 9380 F280 C780 5C80 F280 D080 9080 F480 5080 6C80 F480 7C80 4C80 F651 EB51 E9F4 F680 F98F E1CD F69F FDAB FDA2 F780 C980 CE80 F880 6080 4C80 F8B5 F892 F620 FA80 A180 AA80 FA80 E663 8BD5 FF7E F27E A080 FF80 5C80 6C80 FF80 7C80 6480 FF80 8C80 7C80 FF80 9A80 8080 FF80 B080 2C80 FF80 CC80 3080 FF80 D480 B480 FF80 D880 3C80 FF80 E080 6080 FF80 E480 5C80 FF80 E880 F480 FF80 E980 A480 FF80 E980 B480 FF80 F280 E080 FF80 F880 EC80 FF80 FF80 FF80'.split()]
+HELD = [HELD[i:i + 3] for i in range(0, len(HELD), 3)]
+
+
+FITTED_ONLY = [c for c in HELD if '#%02X%02X%02X' % tuple(v // 256 for v in c) not in KEEP]
+
+
+@functools.lru_cache(None)
+def hold(colour):
+    """A colour in the nearest of the held ones."""
+    if colour in KEEP:
+        return colour
+    near = min(FITTED_ONLY, key=lambda c: sum((v - h // 256 - (h % 256 - 127.5) / 256) ** 2 for v, h in zip(rgb(colour), c)))
+    return '#' + ''.join(f'{h // 256:02X}' for h in near)
+
+
 def all_frames():
     """Both versions' frames, {art: frames}, fitted to one set of colours."""
     out = {}
@@ -715,7 +748,8 @@ def all_frames():
         for k in range(1, FRAMES, 2):             # an odd frame shows no colour that neither frame beside it has
             before, now, after = out[art][k - 1], out[art][k], out[art][(k + 1) % FRAMES]
             now.update({p: after[p] for p, c in now.items() if c not in (before[p], after[p])})
-    gk.fit_palette(out[False] + out[True], 236, keep=KEEP)
+    for f in out[False] + out[True]:
+        f.update({p: hold(c) for p, c in f.items()})
     return out
 
 
