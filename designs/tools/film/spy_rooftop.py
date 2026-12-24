@@ -300,11 +300,13 @@ MAN = ["...hhhh....",
        "..ppp.ppp.."]
 TONES = {
     'A': {'h': '#0B0B12', 'b': '#2A2C3E', 'c': '#222434', 'f': '#2A1D20', 's': '#141622', 'd': '#0B0C14',
-          'l': '#262A3E', 'B': '#07070C', 'p': '#08080E', 'H': '#A87458', 'a': '#262B42'},
+          'l': '#262A3E', 'B': '#07070C', 'p': '#08080E', 'H': '#D09A78', 'g': '#A0745C', 'z': '#6A483A', 'a': '#7486BC', 'm': '#3E4A74',
+          'u': '#0B0C14', 'n': '#2A3048', 'o': '#07080E'},
     'B': {'h': '#100C0E', 'b': '#32282C', 'c': '#2C2428', 'f': '#2A1D20', 's': '#1C1719', 'd': '#100C0E',
-          'l': '#322A2C', 'B': '#0A0708', 'p': '#0B090B', 'H': '#A87458', 'a': '#362C30'},
+          'l': '#322A2C', 'B': '#0A0708', 'p': '#0B090B', 'H': '#D09A78', 'g': '#A0745C', 'z': '#6A483A', 'a': '#A08478', 'm': '#64524E',
+          'u': '#100C0E', 'n': '#3C3234', 'o': '#0A0708'},
 }
-SLEEVE = {'A': '#4A5A8C', 'B': '#64504E'}          # the top of a reaching sleeve
+UPPER = FORE = 6           # an arm: shoulder to elbow, elbow to hand, the same in every pose
 CASE = ["...kk...",
         "tttttttt",
         "wywwwwyw",
@@ -318,11 +320,11 @@ CASE_LIT = {'k': '#5A3420', 't': '#FFDCA4', 'w': '#A4663A', 'y': '#FFF0B8', 'q':
 # behind the right man. None: out of sight.
 CASE_AT = [None, None, (20, 47), (22, 47), (25, 46), (27, 45), (29, 44), (30, 43), (31, 43), (31, 43),
            (31, 43), (31, 43), (32, 43), (33, 44), (35, 45), (37, 46), (40, 47), (43, 47), None, None]
-# Each man's reaching hand, frame by frame (None: at his side).
-HAND_A = [None, None, None, (22, 47), (25, 46), (27, 45), (28, 44), (29, 43), (30, 43), (30, 43),
-          (30, 43), (30, 43), (28, 44), (26, 45), (24, 46), None, None, None, None, None]
-HAND_B = [None, None, None, None, None, None, (38, 46), (36, 45), (34, 44), (33, 43),
-          (32, 43), (32, 43), (33, 43), (34, 44), (36, 45), (38, 46), (40, 47), None, None, None]
+# Each man's far hand, frame by frame, on the handle while he has the case (None: behind his coat).
+HAND_A = [None, None, None, (22, 47), (25, 46), (27, 45), (29, 44), (30, 43), (30, 43), (30, 43),
+          (30, 43), (30, 43), (28, 45), (25, 47), None, None, None, None, None, None]
+HAND_B = [None, None, None, None, None, None, None, (37, 47), (35, 45), (33, 43),
+          (32, 43), (32, 43), (32, 43), (33, 44), (35, 45), (37, 46), (40, 47), None, None, None]
 
 CASE_AT, HAND_A, HAND_B = opened(CASE_AT), opened(HAND_A), opened(HAND_B)
 
@@ -331,6 +333,48 @@ def line(a, b):
     (x0, y0), (x1, y1) = a, b
     n = max(abs(x1 - x0), abs(y1 - y0), 1)
     return [(int(round(x0 + (x1 - x0) * t / n)), int(round(y0 + (y1 - y0) * t / n))) for t in range(n + 1)]
+
+
+def elbow(shoulder, hand):
+    """Where the elbow is, below the line from shoulder to hand, with both halves of the arm at
+    their own length."""
+    (x0, y0), (x1, y1) = shoulder, hand
+    d = min(math.hypot(x1 - x0, y1 - y0), UPPER + FORE - 0.01) or 0.01
+    along = (UPPER ** 2 - FORE ** 2 + d * d) / (2 * d)
+    out = math.sqrt(max(0.0, UPPER ** 2 - along ** 2))
+    ux, uy = (x1 - x0) / d, (y1 - y0) / d
+    side = 1 if ux > 0 else -1
+    return x0 + ux * along - uy * out * side, y0 + uy * along + ux * out * side
+
+
+def reaching(shoulder, hand):
+    """An arm held out: {(x, y): letter}, the sleeve three deep (lit top, cloth, dark underside),
+    a cuff and a hand of two by two on what it holds."""
+    e = tuple(int(round(c)) for c in elbow(shoulder, hand))
+    way = 1 if hand[0] > shoulder[0] else -1
+    arm = {(x, y + dy) for (x, y) in line(shoulder, e) + line(e, (hand[0] - 2 * way, hand[1])) for dy in (-1, 0, 1)}
+    f = {(x, y): 'a' if (x, y - 1) not in arm else 'u' if (x, y + 1) not in arm else 'm' for (x, y) in arm}
+    for x in (hand[0], hand[0] - way):
+        for y in (hand[1] - 1, hand[1]):
+            f[(x, y)] = 'H'
+    return f
+
+
+# The near arm, hanging: elbow a little back, the hand at mid-thigh. From (A_X + 3, 41); o the
+# seam of the sleeve, n its cloth, g and z the hand, light and shade.
+HANGING = [".nn.",
+           "onno",
+           "onno",
+           "onno",
+           "onno",
+           "onno",
+           ".onno",
+           ".onno",
+           ".onno",
+           ".onno",
+           ".zgz",
+           ".zgg",
+           "..zz"]
 
 
 def men(k):
@@ -343,17 +387,18 @@ def men(k):
             for i, ch in enumerate(row):
                 if ch != '.':
                     px[(hx - 3 + i, hy + j)] = ('case', ch)
-    for who, hand, root in (('A', HAND_A[k], (A_X + 7, 44)), ('B', HAND_B[k], (B_X + w - 8, 44))):
+    for who, hand, shoulder in (('A', HAND_A[k], (A_X + 4, 43)), ('B', HAND_B[k], (B_X + w - 5, 43))):
         if hand:
-            for (x, y) in line(root, hand):
-                for dy in (-1, 0):
-                    px[(x, y + dy)] = (who, 'a')
-            px[hand] = (who, 'H')
+            px.update({p: (who, ch) for p, ch in reaching(shoulder, hand).items()})
     for who, x0, flip in (('A', A_X, False), ('B', B_X, True)):
         for j, row in enumerate(MAN):
             for i, ch in enumerate(row):
                 if ch != '.':
                     px[(x0 + (w - 1 - i if flip else i), HAT_Y + j)] = (who, ch)
+        for j, row in enumerate(HANGING):
+            for i, ch in enumerate(row):
+                if ch != '.':
+                    px[(x0 + (w - 4 - i if flip else 3 + i), 41 + j)] = (who, ch)
     return px
 
 
@@ -456,9 +501,9 @@ def paint(v):
                     c = CASE_LIT[ch] if a > 0.2 else CASE_TONES[ch]
                 else:
                     c = TONES[who][ch]
-                    if ch == 'a':
-                        if (p[0], p[1] - 1) not in mine:
-                            c = EDGE_HALF if a > 0.12 else SLEEVE[who]
+                    if ch in 'amunoHgz':
+                        if ch == 'a' and a > 0.12:
+                            c = EDGE_LIT if a > 0.3 else EDGE_HALF
                     elif p in rim and ch not in 'pH' and (p[0] + 1, p[1]) not in mine:
                         c = EDGE_LIT if a > 0.3 else EDGE_HALF if a > 0.1 else EDGE_DIM
                     elif p in rim and ch == 'h' and (p[0], p[1] - 1) not in mine and a > 0.1:

@@ -153,23 +153,23 @@ def desk(v):
 
 # ---- the man at the desk
 
-FIGURE = ["........kkkk........",
-          ".......kkkkkkK......",
-          ".......bbbbbbb......",
-          "....rrrrrrrrrrrR....",
-          ".......fffffF.......",
-          ".......fffffF.......",
-          ".......fffffF.......",
-          "........fffF.hhHwwe.",
-          ".........ctc.hhH....",
-          "......sssctcsdsS....",
-          "....ssssctcsssdsS...",
-          "...sssssstssssdsS...",
-          "..sdssssstsssssdsS..",
-          "..sdssssstsssssdsS..",
-          "..sdsssssssssssdsS..",
-          ".ssdssssssssssssdsS.",
-          ".ssdssssssssssssdsSS"]
+FIGURE = ["........kkkk.........",
+          ".......kkkkkkK.......",
+          ".......bbbbbbb.......",
+          "....rrrrrrrrrrrR.....",
+          ".......fffffF........",
+          ".......fffffF........",
+          ".......fffffF..hhH...",
+          "........fffF...hhHwwe",
+          ".........ctc...hhH...",
+          "......sssctcss.ccc...",
+          "....ssssctcsssdaaQ...",
+          "...sssssstssssdaaaQ..",
+          "..sdssssstsssssdaaQ..",
+          "..sdssssstsssssdaaaQ.",
+          "..sdssssssssssssdaaQ.",
+          ".ssdssssssssssssdaaaQ",
+          ".ssdsssssssssssssaaaQ"]
 ARM = ["ssssss..",          # his other forearm, lying on the desk, and the hand at its end
        "....hhhH"]
 FIGURE_LEGEND = {
@@ -178,10 +178,11 @@ FIGURE_LEGEND = {
     'f': M('skin', 1.3, 0.8), 'F': M('skin', 4.4, 0.9),
     'c': M('paper', 3.4, 0.9), 't': M('velvet', 1.4, 0.9),
     's': M('suit', 1.6, 0.9), 'S': M('suit', 4.2, 0.9), 'd': M('suit', 0.5, 0.9),
+    'a': M('suit', 5.2, 0.9), 'Q': M('suit', 6.6, 0.9),            # the sleeve of the raised forearm, elbow on the desk
     'h': M('skin', 2.8, 0.9), 'H': M('skin', 4.8, 0.9),
     'w': M('paper', 6.6, 0.9), 'e': C('#FF7A2C'),
 }
-RIM = 'KRFSH'             # the letters the lamp catches
+RIM = 'KRFSHQ'            # the letters the lamp catches
 
 
 def sprite(v, x0, y0, rows, legend):
