@@ -408,9 +408,9 @@ GRAND = {
            '.djjJJ.',
            '.djjjJ.',
            '.djjjJ.',
-           '.fjjjJ.',
-           '..jjjj.',
-           '..pppq.',
+           '.djjjJ.',
+           '.djjjj.',
+           '.fpppq.',
            '..pp.q.',
            '..pp.q.',
            '..pp.q.',
@@ -424,9 +424,9 @@ GRAND = {
               '.n.djjjJJ',
               '...d.jjjJ',
               '...d..jjj',
-              '...f.pppq',
-              '.....pp.q',
-              '.....pp.q',
+              '...d.pppq',
+              '..d..pp.q',
+              '..f..pp.q',
               '.....pp.q',
               '.....ww.w',
               '....kkk.kk'],
@@ -439,9 +439,9 @@ GRAND = {
              '..djjjJ.',
              '..djjjJJ',
              '..d.jjjJ',
-             '..f.pppq',
-             '....pp.q',
-             '....pp.q',
+             '..d.pppq',
+             '..d.pp.q',
+             '..f.pp.q',
              '....pp.q',
              '....pp.q',
              '....ww.w',
@@ -450,7 +450,7 @@ GRAND = {
 # The child faces right, toward the grandparent: dark hair on the crown and the back of the head, brown skin, a yellow sweatshirt, jeans rolled to the shin, bare ankles, dark shoes.
 # Each head, from the top: hair; a lit forehead with the hair rounding the back; the eye one pixel in from the front, lit skin before it and the ear behind; the nose on the row below,
 # one pixel past the face line; the chin beside the collar. Nothing dark at the back on the eye's row or the one below. h hair, H its lit edge; s ear and the side of the head; y shirt,
-# Y its lit edge; d jeans, D far leg; t the tooth
+# Y its lit edge; d jeans, D far leg; t the tooth. The arm is 3.5 px from shoulder over elbow to hand in every pose (5.3 on the grandparent)
 CHILD = {
     # standing, 12 rows (1.15 m)
     'stand': ['hhhH.',
@@ -460,8 +460,8 @@ CHILD = {
               '.ynY.',
               'yyyYy',
               'yyyYy',
-              'fyyYf',
-              '.ddD.',
+              'yyyYy',
+              'fddDf',
               '.dd.D',
               '.ss.s',
               '.kk.kk'],
@@ -475,20 +475,20 @@ CHILD = {
                '.dDd.y',
                'kkk.kf'],
     # squatting, the hand coming up with something in it
-    'lift': ['......t',
-             'hhhH..f',
-             'hhnn..y',
-             'hsen..y',
-             'ssnnN.y',
-             '.ynYyy.',
-             '.yYddd.',
+    'lift': ['.......',
+             'hhhH...',
+             'hhnn...',
+             'hsen..t',
+             'ssnnN.f',
+             '.ynYy.y',
+             '.yYddy.',
              'kkkD.kk'],
-    # squatting, holding the tooth up toward the grandparent at arm's length, clear of the face
-    'hold': ['......t',
-             '......f',
-             'hhhH..y',
-             'hhnn..y',
-             'hsen..y',
+    # squatting, holding the tooth up toward the grandparent at the height of the eyes, clear of the face
+    'hold': ['.......',
+             '.......',
+             'hhhH...',
+             'hhnn..t',
+             'hsen..f',
              'ssnnN.y',
              '.ynYyy.',
              '.yYddd.',
@@ -499,8 +499,8 @@ CHILD = {
              'hhnn...',
              'hsen...',
              'ssnnN..',
-             '.ynYyy.',
-             '.yYdd.f',
+             '.ynYy..f',
+             '.yYddyy.',
              '.dDd.d.',
              'kkk.kk.'],
 }
@@ -779,11 +779,22 @@ def frame_at(p, art):
     stamp(im, bk, K['x'], K['foot'])
     if glint > 0 and cp == 'hold':
         rows = CHILD['hold']
-        tx, ty = C['x'] + rows[0].index('t'), C['foot'] - len(rows) + 1
+        j = next(j for j, r in enumerate(rows) if 't' in r)
+        tx, ty = C['x'] + rows[j].index('t'), C['foot'] - len(rows) + 1 + j
         gl = colours('sc_lamp', np.array(9.6))
         for (x, y, w) in ((tx + 1, ty - 1, 1.0), (tx, ty - 1, 0.45), (tx + 1, ty, 0.45)):
             im[y, x] = mix(im[y, x], gl, glint * w)
     return im
+
+
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '0E80 1180 2680 1280 0C80 1480 1280 1680 2D80 1480 1280 1480 1880 1080 1780 1880 1C80 2A80 1880 3680 4080 1A80 3780 7780 2480 4A80 9080 2680 2280 2480 2880 4A80 4980 2C80 1C80 2080 2C80 5280 5080 3123 3480 43AE 3480 2E80 2D80 3480 5B80 5780 3680 2680 1880 3B80 6480 5E80 3E80 2C80 1C80 4280 4380 4F22 4280 6D80 6580 4880 5380 6F80 4980 3480 2080 4A80 4180 3C80 4A80 5780 7580 4C14 5D14 8180 4C80 5280 6580 4DD6 60CD 8780 4F80 5780 6D80 5000 5BA8 7728 5065 653C 8D80 5142 5D42 78D6 5280 5C80 7580 5280 5E80 7B80 5380 6080 7D80 5380 65D0 8A80 5400 5CFF 7380 5480 3F80 3580 555F 5EFA 75FA 5680 6280 7C80 5680 6880 8E80 56FA 6080 77FA 56FF 44AA 2E80 5780 6180 7971 5980 6180 7880 5980 6780 8480 59C2 6110 7380 5A80 0F80 3180 5A80 6380 7A80 5A80 7880 7680 5B80 62A7 7513 5C80 6C80 8C80 5E80 6480 7680 5E80 7E80 7580 5F80 4480 2880 5F80 6480 7180 5FF0 5CF0 7880 6080 5E80 7980 6080 7E80 7B80 6082 547A 727D 617D 6E7E 8881 6280 7F80 A680 6380 5D80 7480 6380 5F80 7280 6480 5F80 7680 6480 8280 AA76 6580 5EA8 79A8 6580 6380 7880 6580 8080 A780 6580 8580 8080 664A 5C2F 77B5 6680 5765 7465 6680 6F80 8480 6680 7180 8680 6780 8380 AB80 6880 5380 3A80 6880 5B80 7A80 68FF 8400 A880 6980 5480 7080 6980 5E80 7480 6980 6038 7680 6980 6180 7B80 6980 6580 7580 6980 7580 8F80 6A80 4C80 2C80 6A80 5D80 7380 6A80 7080 7F80 6A80 8680 AB80 6A92 692A 789C 6B60 5FA0 7980 6B80 5880 7680 6B80 6B80 7C61 6B80 8C80 8580 6B89 8E7B BC72 6C80 7080 7B80 6C80 7480 8780 6C80 7B66 A699 6C80 7CDD A7F7 6D7A 6E80 81A8 6DA4 6A80 7A5B 6DB6 7849 A349 6E75 7080 84CE 6E80 5B80 3D80 6E80 6191 7691 6E80 6980 7580 6EFD 6C80 7974 6F80 7880 8B80 6FD9 6D80 7C80 6FF6 6EAB 805F 7080 7180 8380 7080 7980 8C80 7080 9380 C080 7120 7180 8180 7180 6B80 7880 7180 7080 7480 7195 7D95 94C0 726A 7475 7B95 7280 7B80 A632 7280 7C80 A780 7280 7D80 A880 7280 7E80 A980 72B6 7180 8280 736D 724F 80AC 737D 6F80 7E80 7380 5B80 6680 7380 7080 7C80 7380 708D 7380 7380 7680 8180 7380 8780 AA80 7463 7480 7A79 746B 7D4F 8FC7 7480 7580 8780 7480 7780 A180 7480 7880 9180 74D5 7280 7E2A 7580 7180 7180 7580 754A 7A14 7680 7680 8780 7680 8080 9480 76A7 7580 78BB 7780 7E80 A861 7780 7F80 A980 7780 8780 A680 7780 9880 C280 77F6 77F6 7680 7880 7580 7280 7880 758A 7780 7880 7C80 A580 7880 7D80 A710 7880 8A80 AB2A 7950 5F50 67B0 7980 7B80 7D80 7980 9280 8580 7A80 1280 3280 7A80 7B80 7B80 7B80 8F80 B080 7C20 6280 6CB0 7C26 7CF3 7B80 7C80 7780 7480 7D1E 8F80 AE80 7DC0 7CFF 79C0 7E80 6880 5080 7E80 9E80 C480 7FB3 9180 B04C 8080 9480 AA80 8180 9980 9080 823C 953C B33C 8280 9380 B180 8280 9480 A780 8480 9580 B280 8580 4780 3680 8580 A380 C780 8780 7380 5A80 8780 9A80 AA80 8880 9780 AA80 8880 9D80 9B80 8980 9F80 9080 8A80 7280 5880 8C80 A280 9E80 8C80 A880 C980 8E80 9B80 AC80 9080 A680 A280 9380 A680 9680 9380 AD80 CB80 9480 5280 3980 9480 9F80 AE80 9680 A980 9D80 9A80 B280 CE80 9B80 1880 3080 A280 5C80 3C80 A280 B780 D080 A280 C680 C380 A680 A280 9E80 A980 BC80 D280 AA80 9480 7580 AE80 B480 BD80 B180 BF80 CF80 B880 C280 CC80 B880 C580 C280 B880 C780 D780 BA80 C680 C780 BA80 C780 C480 BD80 C980 C980 BE80 7880 5080 C080 C680 CA80 C0CC CC80 CBCC C3C0 CEC0 CEC0 C480 CB80 B680 C780 D080 D080 C880 2880 3080 C880 C980 C580 C880 C980 C780 C880 D180 D780 C880 DE80 D980 CA6A D36A D8C0 CC80 8680 5A80 CE80 D280 D880 D080 CC80 C480 D0A4 D8A4 DC36 D3A2 DBA2 DEC5 D580 D480 CE80 D780 D080 C280 D780 DE80 E080 D880 9680 3080 D880 E780 E280 DAE3 E171 E371 DB80 D680 CC80 DC63 E363 E480 DE80 D380 BF80 DE80 E380 E580 E00E E5D5 E6D5 E1D3 E7D3 E88B E280 A080 7280 E4B3 E9B3 E9B3 E680 B080 AA80 E680 D680 BC80 E980 D980 BE80 EC80 DC80 C080 F480 BC80 3D80 FF80 F780 DB80'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
 
 
 _CACHE = {}
@@ -791,7 +802,7 @@ _CACHE = {}
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
