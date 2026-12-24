@@ -1561,6 +1561,28 @@
     "frisian-sails-art",
     "afsluitdijk-headwind-art"
    ]
+  },
+  {
+   "id": "ohio",
+   "title": "Ohio",
+   "description": "Ohio at the first thaw: salamanders crossing in the rain, a waterfall in a giant cave, hot glass in Toledo and a roller coaster fast asleep, in animated pixel art.",
+   "soundtrack": "soundtrack-ohio",
+   "designs": [
+    "toledo-glass-art",
+    "dayton-hangar-art",
+    "pierogi-friday-art",
+    "skunk-cabbage-thaw-art",
+    "ash-cave-art",
+    "sap-sled-art",
+    "heron-treetops-art",
+    "glacial-grooves-art",
+    "erie-ice-shove-art",
+    "coaster-asleep-art",
+    "buckeye-candies-art",
+    "chili-spaghetti-art",
+    "woodcock-dance-art",
+    "salamander-night-art"
+   ]
   }
  ]
 }
