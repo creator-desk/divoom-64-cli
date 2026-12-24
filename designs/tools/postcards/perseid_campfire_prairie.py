@@ -310,17 +310,17 @@ def blanket(T, P, p):
     T.put(on & (((across > a) & (across < b)) | ((across > c) & (across < d))), 'ab_plum', 2.6 + 0.5 * ember_light(P, p))
 
 
-# on one elbow behind the others, the far arm free to point: h hair, s S skin, c C top, t T trousers, u shoes; capitals face the embers
+# on one elbow behind the others, the far arm, as long as the near one, free to point: h hair, s S skin, c C top, t T trousers, u shoes; capitals face the embers
 PROPPED = {
     'rest': ['...hsS..........', '..hheS..........', '..hhss..........', '...hs...........', '..cccC..........', '.ccccCC....tT...', '.cc.cccCttttTT..', 'cc...cccttttttT.', 'ss....ccttt..tuu'],
-    'half': ['...hsS..........', '..hheS..........', '..hhss..sS......', '...hs.cC........', '..cccCC.........', '.ccccC.....tT...', '.cc.cccCttttTT..', 'cc...cccttttttT.', 'ss....ccttt..tuu'],
-    'point': ['..........SS....', '..........s.....', '...hsS...cC.....', '..hheS..cC......', '..hhss.cC.......', '...hs.cC........', '..cccCC.........', '.ccccC.....tT...', '.cc.cccCttttTT..', 'cc...cccttttttT.', 'ss....ccttt..tuu'],
+    'half': ['...hsS..........', '..hheS..........', '..hhss..........', '...hs....SS.....', '..cccCCCs.......', '.ccccC.....tT...', '.cc.cccCttttTT..', 'cc...cccttttttT.', 'ss....ccttt..tuu'],
+    'point': ['...hsS...S......', '..hheS..SS......', '..hhss..C.......', '...hs..cC.......', '..cccCCC........', '.ccccC.....tT...', '.cc.cccCttttTT..', 'cc...cccttttttT.', 'ss....ccttt..tuu'],
 }
 # on their backs, faces up, knees bent; the one on the left has the head to the right and an elbow out behind it, the other lifts an arm to point later
 FLAT = {
     'right': ['..........TT.....', '.........tTTT....', '..ss....ttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
-    'raise': ['...SS............', '....s............', '....cC....TT.....', '.....cC..tTTT....', '..ss..cCttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
-    'lift': ['..........TT.....', '....sS...tTTT....', '..ss.cCcttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
+    'raise': ['....SS...........', '....sC....TT.....', '.....cC..tTTT....', '..ss..cCttttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
+    'lift': ['....S.....TT.....', '....sSCc.tTTT....', '..ss...cCtttTT...', '.hseS..cttt.tTT..', 'hhssSsccCCt..tTT.', 'hhhsscccccc...TT.', '.hh.cccccc....uuu'],
     'left': ['.....TT..........', '....TTTt.........', '...TTtttt....ss..', '..TTt.tttCC.Sesh.', '.TTt..tCCCCsSsshh', '.TT...ccccccsshhh', 'uuu....cccccc.hh.'],
 }
 WEAR = {
