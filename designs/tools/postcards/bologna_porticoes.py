@@ -200,7 +200,6 @@ PLAN = {
 }
 SPOUT = {True: 17, False: 23}          # the row of the broken downpipe's mouth
 BAY, RIB, FAR = .62, .13, 3.62          # from arch to arch, an arch's thickness, and where the arcade ends, in distances of the near arch from the eye
-DEEP = 48.0          # one such distance in near-plane pixels
 
 
 def arch(P, X, Y, more=0.0):
@@ -693,7 +692,6 @@ def customer(T, art, p):
     T.sprite(SMALL + PACES[p % 2 if walking else 0], x, foot, dict(h=('it_hair', 3.4), s=('it_skin', 6.0), c=('it_cloth_green', 4.0), t=('it_wool', 3.0), k=('it_hair', 1.4)), flip=q >= 17)
     back = (Z < z) & (kind != 5)          # behind an arch, never in the floor
     T.step[back], T.name[back] = was.step[back], was.name[back]
-    T.name[back] = was.name[back]
 
 
 FARMEN = {5: ['r', 'b', 'b'], 7: ['.r.', '.s.', 'bbb', 'bbb', '.y.'], 9: ['.rr.', '.ss.', 'bbbb', 'bbbb', 'bLLb', '.kk.', '.kk.']}

@@ -460,6 +460,11 @@
    "id": "italy",
    "title": "Italy",
    "about": "Italy in May: stone cone roofs, pasta made in the street, a volcano throwing sparks and a wood-fired pizza oven."
+  },
+  {
+   "id": "nevada",
+   "title": "Nevada",
+   "about": "Nevada in December: red rock waves, ancient pines in the snow, a Basque supper and a diner on a lonely highway."
   }
  ],
  "designs": [
@@ -26132,6 +26137,328 @@
     "title": "The Chequered Sea",
     "description": "Flooded rice fields near Vercelli lie like square mirrors at the foot of snowy Monte Rosa at sunrise. On a narrow bank a farmer and an egret keep stopping for each other.",
     "gif": "gallery/vercelli-rice-fields-art.gif"
+   }
+  },
+  {
+   "template": "lonely-highway-diner",
+   "title": "The Lonely Highway",
+   "description": "A small diner glows beside an empty Nevada highway under a sky full of stars. The cook pours, the guest drinks, and only the dog outside sees one star drift over, slow down above the painted tin saucer and slip away behind the range.",
+   "tags": [
+    "nevada",
+    "night",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "creative",
+   "face_gif": "gallery/lonely-highway-diner.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "lonely-highway-diner-art",
+    "title": "The Lonely Highway",
+    "description": "A small diner glows beside an empty Nevada highway under a sky full of stars. The cook pours, the guest drinks, and only the dog outside sees one star drift over, slow down above the painted tin saucer and slip away behind the range.",
+    "gif": "gallery/lonely-highway-diner-art.gif"
+   }
+  },
+  {
+   "template": "basque-supper",
+   "title": "Basque Supper",
+   "description": "Snow falls outside an old hotel dining room in Elko, Nevada. At one long table a steaming bowl of beans goes round from hand to hand, past soup, lamb and bread, while the bartender fills a tall glass.",
+   "tags": [
+    "nevada",
+    "supper",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "creative",
+   "face_gif": "gallery/basque-supper.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "basque-supper-art",
+    "title": "Basque Supper",
+    "description": "Snow falls outside an old hotel dining room in Elko, Nevada. At one long table a steaming bowl of beans goes round from hand to hand, past soup, lamb and bread, while the bartender fills a tall glass.",
+    "gif": "gallery/basque-supper-art.gif"
+   }
+  },
+  {
+   "template": "hoover-dam-arch",
+   "title": "The Great Dam",
+   "description": "Hoover Dam's great curved wall drops from its crest road into Black Canyon, half in sun and half in blue shade. A red-tailed hawk circles up on the warm air, and beyond it a slender concrete arch carries the highway across the gap.",
+   "tags": [
+    "hooverdam",
+    "nevada",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "creative",
+   "face_gif": "gallery/hoover-dam-arch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "hoover-dam-arch-art",
+    "title": "The Great Dam",
+    "description": "Hoover Dam's great curved wall drops from its crest road into Black Canyon, half in sun and half in blue shade. A red-tailed hawk circles up on the warm air, and beyond it a slender concrete arch carries the highway across the gap.",
+    "gif": "gallery/hoover-dam-arch-art.gif"
+   }
+  },
+  {
+   "template": "fire-wave",
+   "title": "Fire Wave",
+   "description": "A great curl of red, pink and cream sandstone rises like a breaking wave in the Valley of Fire, Nevada. A hiker looks out from its crest while a small lizard does push-ups on the warm rock below.",
+   "tags": [
+    "nevada",
+    "desert",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/fire-wave.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "fire-wave-art",
+    "title": "Fire Wave",
+    "description": "A great curl of red, pink and cream sandstone rises like a breaking wave in the Valley of Fire, Nevada. A hiker looks out from its crest while a small lizard does push-ups on the warm rock below.",
+    "gif": "gallery/fire-wave-art.gif"
+   }
+  },
+  {
+   "template": "great-basin-bristlecones",
+   "title": "Bristlecones in Snow",
+   "description": "Bristlecone pines thousands of years old stand twisted in fresh snow below Wheeler Peak, Nevada. A Clark's nutcracker leaves its silver branch to dig up a seed it hid in autumn.",
+   "tags": [
+    "nevada",
+    "greatbasin",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/great-basin-bristlecones.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "great-basin-bristlecones-art",
+    "title": "Bristlecones in Snow",
+    "description": "Bristlecone pines thousands of years old stand twisted in fresh snow below Wheeler Peak, Nevada. A Clark's nutcracker leaves its silver branch to dig up a seed it hid in autumn.",
+    "gif": "gallery/great-basin-bristlecones-art.gif"
+   }
+  },
+  {
+   "template": "sand-harbor-tahoe",
+   "title": "Sand Harbor",
+   "description": "A still December morning on the Nevada side of Lake Tahoe: smooth granite boulders in glass-clear water, snow on the peaks across, and a kayaker watching a merganser dive and swim right under the boat.",
+   "tags": [
+    "nevada",
+    "laketahoe",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/sand-harbor-tahoe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "sand-harbor-tahoe-art",
+    "title": "Sand Harbor",
+    "description": "A still December morning on the Nevada side of Lake Tahoe: smooth granite boulders in glass-clear water, snow on the peaks across, and a kayaker watching a merganser dive and swim right under the boat.",
+    "gif": "gallery/sand-harbor-tahoe-art.gif"
+   }
+  },
+  {
+   "template": "red-rock-bighorn",
+   "title": "Red Rock Canyon",
+   "description": "Desert bighorn sheep pick their way along a striped sandstone ledge at Red Rock Canyon, Nevada, in the last gold light. Two climbers share a rope on the sunny wall, and a city lies far off in the haze.",
+   "tags": [
+    "nevada",
+    "wildlife",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/red-rock-bighorn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "red-rock-bighorn-art",
+    "title": "Red Rock Canyon",
+    "description": "Desert bighorn sheep pick their way along a striped sandstone ledge at Red Rock Canyon, Nevada, in the last gold light. Two climbers share a rope on the sunny wall, and a city lies far off in the haze.",
+    "gif": "gallery/red-rock-bighorn-art.gif"
+   }
+  },
+  {
+   "template": "desert-city-lights",
+   "title": "Lights in the Desert",
+   "description": "A desert city's lights fill a dark Nevada valley at dusk, seen from the bend of a mountain road under a thin crescent moon. A coyote trots along the gravel shoulder, sits down and howls, and another answers from a far rock.",
+   "tags": [
+    "nevada",
+    "coyote",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/desert-city-lights.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "desert-city-lights-art",
+    "title": "Lights in the Desert",
+    "description": "A desert city's lights fill a dark Nevada valley at dusk, seen from the bend of a mountain road under a thin crescent moon. A coyote trots along the gravel shoulder, sits down and howls, and another answers from a far rock.",
+    "gif": "gallery/desert-city-lights-art.gif"
+   }
+  },
+  {
+   "template": "elephant-rock",
+   "title": "Elephant Rock",
+   "description": "The first sun catches Elephant Rock, a red sandstone arch in Nevada's Valley of Fire with a trunk of stone resting on the ground. A roadrunner stops dead, looks up at it, warms its back in the light and runs round for another look.",
+   "tags": [
+    "nevada",
+    "roadrunner",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/elephant-rock.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "elephant-rock-art",
+    "title": "Elephant Rock",
+    "description": "The first sun catches Elephant Rock, a red sandstone arch in Nevada's Valley of Fire with a trunk of stone resting on the ground. A roadrunner stops dead, looks up at it, warms its back in the light and runs round for another look.",
+    "gif": "gallery/elephant-rock-art.gif"
+   }
+  },
+  {
+   "template": "ward-charcoal-ovens",
+   "title": "Charcoal Ovens",
+   "description": "Six stone charcoal ovens, tall as houses and shaped like beehives, stand in a row in a snowy sage valley near Ely, Nevada. A patch of winter sun slides down the row while elk graze below.",
+   "tags": [
+    "nevada",
+    "elk",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/ward-charcoal-ovens.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "ward-charcoal-ovens-art",
+    "title": "Charcoal Ovens",
+    "description": "Six stone charcoal ovens, tall as houses and shaped like beehives, stand in a row in a snowy sage valley near Ely, Nevada. A patch of winter sun slides down the row while elk graze below.",
+    "gif": "gallery/ward-charcoal-ovens-art.gif"
+   }
+  },
+  {
+   "template": "lamoille-canyon",
+   "title": "Lamoille Canyon",
+   "description": "A mountain goat on its ledge watches a skier link turns down the far side of Lamoille Canyon in Nevada's Ruby Mountains. The skier climbs back up, and the wind fills the track with fresh snow.",
+   "tags": [
+    "nevada",
+    "rubymountains",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/lamoille-canyon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "lamoille-canyon-art",
+    "title": "Lamoille Canyon",
+    "description": "A mountain goat on its ledge watches a skier link turns down the far side of Lamoille Canyon in Nevada's Ruby Mountains. The skier climbs back up, and the wind fills the track with fresh snow.",
+    "gif": "gallery/lamoille-canyon-art.gif"
+   }
+  },
+  {
+   "template": "mount-charleston-snow",
+   "title": "Snow above the Desert",
+   "description": "A family builds a snowman among snowy pines on Mount Charleston, Nevada, high above a wide desert valley in warm haze. The smallest child tops it with a sun hat, a bough lets go its load of snow, and the head rolls off to be built again.",
+   "tags": [
+    "nevada",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/mount-charleston-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "mount-charleston-snow-art",
+    "title": "Snow above the Desert",
+    "description": "A family builds a snowman among snowy pines on Mount Charleston, Nevada, high above a wide desert valley in warm haze. The smallest child tops it with a sun hat, a bough lets go its load of snow, and the head rolls off to be built again.",
+    "gif": "gallery/mount-charleston-snow-art.gif"
+   }
+  },
+  {
+   "template": "cathedral-gorge",
+   "title": "Cathedral Gorge",
+   "description": "A child with a lamp explores a narrow passage between pale fluted clay walls at Cathedral Gorge, Nevada. Daylight falls from above, and the light finds an owl asleep on a ledge.",
+   "tags": [
+    "nevada",
+    "canyon",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/cathedral-gorge.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFE09A",
+   "art": {
+    "template": "cathedral-gorge-art",
+    "title": "Cathedral Gorge",
+    "description": "A child with a lamp explores a narrow passage between pale fluted clay walls at Cathedral Gorge, Nevada. Daylight falls from above, and the light finds an owl asleep on a ledge.",
+    "gif": "gallery/cathedral-gorge-art.gif"
+   }
+  },
+  {
+   "template": "loneliest-road",
+   "title": "The Loneliest Road",
+   "description": "A two-lane road runs dead straight across a sagebrush basin in Nevada, dips out of sight and comes back smaller below a far range. A raven on an old fence post watches the only truck come, croaks at it as it passes, and has the road to itself again.",
+   "tags": [
+    "nevada",
+    "raven",
+    "pixelart"
+   ],
+   "collection": "nevada",
+   "category": "nature",
+   "face_gif": "gallery/loneliest-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "loneliest-road-art",
+    "title": "The Loneliest Road",
+    "description": "A two-lane road runs dead straight across a sagebrush basin in Nevada, dips out of sight and comes back smaller below a far range. A raven on an old fence post watches the only truck come, croaks at it as it passes, and has the road to itself again.",
+    "gif": "gallery/loneliest-road-art.gif"
    }
   }
  ]
