@@ -560,21 +560,32 @@ INK = {
 }
 
 
-def limb(T, pts, ramp, step, skin=None, thick=2):
-    """An arm: shoulder, elbow, hand, two pixels thick, darker beneath, the hand in skin at its end."""
-    path = []
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
-        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
-    for x, y in path:
-        T.dot(round(x), round(y) + 1, ramp, step - 1.0)
-    for x, y in path:
-        T.dot(round(x), round(y), ramp, step)
-    if skin is not None:
-        x, y = pts[-1]
-        for dx, dy, s in ((0, 0, 0.6), (1, 0, 0.6), (0, 1, 0), (1, 1, 0)):
-            T.dot(x + dx, y + dy, 'jp_skin', skin + s)
+BONE = 4.2                                                # half an arm, the same for all four friends and in every pose
 
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b for somebody who faces `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, a, b, side, ramp, step, skin, thumb=None):
+    """An arm from the shoulder a over its elbow to the hand b, two pixels thick, darker beneath; the hand is two pixels square with a thumb at `thumb` from its upper left pixel."""
+    path = []
+    pts = [a, elbow(a, b, side), b]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    for x, y, steep in path:                              # the second pixel lies behind a steep part and under a level one
+        T.dot(x - side * steep, y + (not steep), ramp, step - 1.6)
+    for x, y, _ in path:
+        T.dot(x, y, ramp, step)
+    x, y = round(b[0]), round(b[1])
+    for dx, dy, s in ((0, 0, 0.6), (1, 0, 0.6), (0, 1, 0), (1, 1, 0)) + ((thumb + (0.6,),) if thumb else ()):
+        T.dot(x + dx, y + dy, 'jp_skin', skin + s)
 
 
 def person(T, who, x, foot, head, flip=False, turn=None, hx=0, hy=0):
@@ -614,21 +625,21 @@ def pourer(T, p):
     sleeve = ('jp_cloth_plum', 6.6, 7.4)
     if p == 17:
         T.sprite(FLASK, 14, 53, STEEL)
-        limb(T, [(5, A - 8), (7, A - 5), (13, A - 7)], *sleeve)
+        limb(T, (5.5, A - 8), (13, A - 7), 1, *sleeve, thumb=(1, -1))
     elif p in POUR:
         T.sprite(TILTED, 10, 51, STEEL)
-        limb(T, [(5, A - 8), (6, A - 5), (12, A - 7)], *sleeve)
+        limb(T, (5.5, A - 8), (12, A - 7), 1, *sleeve, thumb=(1, -1))
         if 19 <= p <= 22:
             for y in range(52, 54):
                 T.dot(18, y, 'jp_tea', 7.8)
     elif p in (15, 16, 25):
-        limb(T, [(5, A - 8), (6, A - 4), (12, A - 3)], *sleeve)
+        limb(T, (5.5, A - 8), (11, A - 4), 1, *sleeve, thumb=(2, 1))
     elif 2 <= p <= 5:                                     # a sip of her own
         T.sprite(['.ww.', 'wwwW', 'wwW.'], 8, A - 11, PLAIN)
-        limb(T, [(5, A - 8), (7, A - 5), (9, A - 9)], *sleeve)
+        limb(T, (5.5, A - 8), (9, A - 10), 1, *sleeve, thumb=(2, 0))
     else:
         T.sprite(['wggw', 'wwwW', '.wW.'], 10, A - 6, PLAIN)
-        limb(T, [(5, A - 8), (5, A - 4), (9, A - 5)], *sleeve)
+        limb(T, (5.5, A - 8), (9, A - 7), 1, *sleeve, thumb=(2, 1))
 
 
 def owner(T, p):
@@ -638,18 +649,20 @@ def owner(T, p):
     person(T, 'b', 16, B, head, turn=left, hx=2 if left else 0, hy=-1 if 8 <= p <= 9 else 0)
     cup = cup_of(p)
     sleeve = ('jp_cloth_yellow', 7.0, 3.4)
+    if not left:                                          # the other hand lies on the knee, behind the flask
+        limb(T, (19.5, B - 7), (16, B - 2), -1, 'jp_cloth_yellow', 5.0, 3.4)
     if cup is None:                                       # the tea is drunk, petal and all
         T.sprite(['..ww.', 'wwwwW', 'wwwWW', '.wWW.'], 24, B - 11, CUPINK)
-        limb(T, [(23, B - 7), (26, B - 5), (26, B - 10)], *sleeve)
+        limb(T, (24, B - 8), (26, B - 10), 1, *sleeve, thumb=(2, 0))
         return
     x, y, tea = cup
     if left:
-        limb(T, [(25, B - 7), (25, B - 4), (24, B - 3)], *sleeve)
-        limb(T, [(19, B - 7), (22, B - 4), (21, B - 2)], 'jp_cloth_yellow', 5.0, 3.4)
+        limb(T, (24, B - 8), (28, B - 2), 1, *sleeve, thumb=(2, 1))
         T.sprite([tea] + CUP[1:], x, y + 3, CUPINK)
+        limb(T, (19.5, B - 7), (20, B), -1, 'jp_cloth_yellow', 5.0, 3.4)
         return
-    limb(T, [(23, B - 8), (23, B - 4), (x - 1, B - 4)], *sleeve)
     T.sprite([tea] + CUP[1:], x, y, CUPINK)
+    limb(T, (24, B - 8), (x - 1, B - 4), 1, *sleeve, thumb=(2, 1))
 
 
 def neighbour(T, p):
@@ -662,14 +675,17 @@ def neighbour(T, p):
         x, y = HELD[p]
         T.sprite(DISH, x, y, FOOD)
         if 19 <= p <= 21:                                 # a strawberry on the way to the mouth
-            limb(T, [(38, C_ - 8), (37, C_ - 5), (33, C_ - 10)], *sleeve)
+            limb(T, (39.5, C_ - 8), (34, C_ - 10), -1, *sleeve, thumb=(-1, 0))
+            T.dot(39, C_ - 4, 'jp_cloth_red', 3.8)            # the other hand is under the box
+            T.dot(37, C_ - 4, 'jp_skin', 6.4)
+            T.dot(38, C_ - 4, 'jp_skin', 6.4)
             T.sprite(['gg', 'bb', 'bb'], 34, C_ - 11, dict(g=('jp_youngleaf', 7.4), b=('jp_cloth_red', 4.2)))
         else:
-            limb(T, [(39, C_ - 8), (41, C_ - 5), (x + 4, y)], *sleeve)
+            limb(T, (39.5, C_ - 8), (x + 6, y - 2) if p == 24 else (x + 4, y) if p == 23 else (min(x + 3, 39), y + 1), -1, *sleeve)
     elif p in (12, 13):
-        limb(T, [(39, C_ - 8), (40, C_ - 5), (41, C_ - 4)], *sleeve)
+        limb(T, (39.5, C_ - 8), (39, C_ - 4), -1, *sleeve)
     else:
-        limb(T, [(38, C_ - 8), (39, C_ - 4), (35, C_ - 6)], *sleeve)
+        limb(T, (39.5, C_ - 8), (34, C_ - 7), -1, *sleeve, thumb=(-1, 1))
 
 
 def youngest(T, p):
@@ -680,15 +696,14 @@ def youngest(T, p):
     if p in HELD and p <= 13:
         x, y = HELD[p]
         T.sprite(DISH, x, y, FOOD)
-        limb(T, [(54, D_ - 8), (52, D_ - 5), (x + 7, y)], *sleeve)
+        limb(T, (54, D_ - 8), (x + 8 if p == 10 else x + 7, min(y, 53)), -1, *sleeve, thumb=(0, -1))
     elif p in (9, 14):
-        limb(T, [(54, D_ - 8), (52, D_ - 5), (47, D_ - 6)], *sleeve)
+        limb(T, (54, D_ - 8), (48, D_ - 6), -1, *sleeve, thumb=(-1, 0))
     elif 24 <= p <= 29:
-        for dx in (1, 0):                                 # a steep arm needs its width across, not down
-            limb(T, [(54 + dx, D_ - 8), (50 + dx, D_ - 9), (47 + dx, D_ - 16)], sleeve[0], sleeve[1] - 0.9 * dx)
-        T.sprite(['s..', 'ss.', 'sss', '.SS'], 46, D_ - 16, dict(s=('jp_skin', 5.5), S=('jp_skin', 4.4)))
+        limb(T, (54, D_ - 8), (47, D_ - 12), -1, *sleeve, thumb=(0, -1))
+        T.dot(46, D_ - 14, 'jp_skin', 5.5)                # the finger
     else:
-        limb(T, [(54, D_ - 8), (53, D_ - 5), (50, D_ - 9)], *sleeve)
+        limb(T, (54, D_ - 8), (49, D_ - 10), -1, *sleeve, thumb=(-1, 1))
 
 
 # ---- petals and steam
