@@ -101,7 +101,7 @@ STRIPES = [
 ]
 STRIPE = {False: 3, True: 4}
 TOP = {False: 29.6, True: 22.0}           # the flag's top row at the pole, at rest
-LIFT = {False: 1.4, True: 4.0}            # how far it goes up in the cheer
+LIFT = {False: 1.4, True: 2.0}            # how far it goes up in the cheer: no further than the arms reach
 ROLL = {False: 0.8, True: 1.5}            # how deep its folds are at rest, and what the swell adds
 SWELL = {False: 0.9, True: 1.7}
 POLE, TIP = 3, 61                         # the pole's column, and the flag's last one
@@ -353,16 +353,37 @@ def colours(who):
     return {'f': f, 'F': F, 'h': h, 'H': H, 't': t, 'T': T, 'p': p, 'P': P, 's': shoe, 'm': mouth, 'w': '#FFF8F0', 'e': '#20101C'}
 
 
-def reach(fig, g, shoulder, hand):
-    """An arm from the shoulder up to a hand: the sleeve, then bare."""
-    (x0, y0), (x1, y1) = shoulder, hand
-    elbow = (x1, y0 - 1)
-    fig.update(thick(elbow, (x1, y1), g['f'], 1))
-    fig.update(thick((x0, y0), elbow, g['t'], 1))
-    fig.update(thick((x0, y0 + 1), (x1, y0), g['t'], 1))
-    fig[(x1, y0 - 2)] = g['t']
-    side = 1 if x0 > x1 else -1
-    fig[(x1 + side, y1)] = g['f']                      # the hand, closed on the flag's edge
+BONE = 5.5                               # an upper arm, and a forearm with its hand: the same in every frame
+
+
+def raised(g, shoulder, column, edge):
+    """An arm up to the flag's lower edge: {(x, y): colour}. The bones never change length: the elbow
+    is wherever they put it, on the side away from the head. The fist is two pixels wide on a wrist
+    of one, and `column` is its side nearer the head; where the flag hangs low the fist holds it a
+    little above the edge, so that the arm does not fold up."""
+    x0, y0 = shoulder
+    out = 1 if column > x0 else -1
+    top = min(edge, y0 - 9)
+    x1, y1 = column + out * 0.5, top + 0.5
+    far = math.hypot(x1 - x0, y1 - y0)
+    if far > 2 * BONE:
+        raise ValueError(f'the flag is out of reach: {far:.1f} from {shoulder}, the arm is {2 * BONE}')
+    bend = math.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    elbow = ((x0 + x1) / 2 + out * abs(y1 - y0) * bend, (y0 + y1) / 2 + abs(x1 - x0) * bend)
+    elbow = tuple(int(math.floor(v + 0.5)) for v in elbow)
+    fig, x, wrist = {}, elbow[0], column + out
+    for y in range(elbow[1], top + 1, -1):                    # the forearm, with no gap where it steps aside
+        to = round(elbow[0] + (wrist - elbow[0]) * (elbow[1] - y) / max(1, elbow[1] - top - 2))
+        for a in range(min(x, to), max(x, to) + 1):
+            fig[(a, y)] = g['f']
+        x = to
+    for (x, y), c in thick((x0, y0), elbow, g['t'], 1).items():        # the sleeve, two pixels thick
+        fig[(x, y)] = fig[(x, y + 1)] = c
+    fig[elbow] = g['f']
+    for x in (column, column + out):
+        for y in (top, top + 1):
+            fig[(x, y)] = g['f']
+    return fig
 
 
 def standing(who, cx, soles, half, torso, legs, step, dress=False):
@@ -459,8 +480,8 @@ def step(k, first):
 def people(f, k, art):
     s = SOLES + (0 if art else 1)
 
-    def grip(x):
-        return x, flag_edge(x, k, art) - 1
+    def hold(g, shoulder, x):
+        return raised(g, shoulder, x, flag_edge(x, k, art))
 
     def lay(fig, feet=None):
         for (x, y), c in outlined(fig, feet).items():
@@ -475,27 +496,32 @@ def people(f, k, art):
     lay({**thick((5, sh), (4, sh - 1 - up), g['t']), **thick((POLE - 1, sh - 2 - up), (POLE - 1, sh - 3 - up), g['f'], 3)})
     # the young woman in the wheelchair
     fig, wheel, g, sh = wheelchair(20, s)
-    reach(fig, g, (16, sh), grip(14))
+    fig.update(hold(g, (17, sh - 1), 16))
     fig.update(thick((22, sh), (24, sh + 1), g['t'], 1))
     fig[(25, sh + 2)] = fig[(24, sh + 2)] = g['f']
     lay(fig)
     lay(wheel)
     # the two who hold hands
     old, g, sh = standing('elder', 32, s, 3, 4, 4, step(k, 2))
-    reach(old, g, (28, sh), grip(26))
+    old.update(hold(g, (28, sh - 1), 27))
     young, g2, sh2 = standing('friend', 41, s, 3, 5, 3, step(k, 2), True)
-    reach(young, g2, (43, sh2), grip(46))
+    arm = hold(g2, (43, sh2 - 1), 44)
     old.update(thick((35, sh), (36, sh + 2), g['t'], 1))
     young.update(thick((37, sh2), (37, sh2 + 1), g2['t'], 1))
     old[(36, sh + 3)] = g['f']
     young[(37, sh + 2)] = young[(37, sh + 3)] = g2['f']
+    for x, y in ((26, sh - 4), (26, sh - 3), (27, sh - 3), (27, sh - 2)):        # no specks of street in the bend of her arm
+        old.setdefault((x, y), INK)
     lay(old, s - 3)
-    lay(young, s - 2)
+    lay({**young, **arm}, s - 2)
     # the child, with the dog
     fig, g, sh = standing('child', 51, s, 3, 3, 3, step(k, 1))
     high = at_frame(k, WAVE)
     fig.update(thick((54, sh), (55, sh - high), g['f'], 1) if high else thick((54, sh), (54, sh + 1), g['f'], 1))
     lay(fig, s - 2)
+    for (x, y), c in outlined(arm).items():                 # her elbow is in front of the child's hair
+        if (x, y) not in young or (x, y) in arm:
+            put(f, x, y, c)
     pup = dog(54, s + 1, k)
     feet = max(y for _, y in pup)
     edge = {p: c for p, c in outlined(pup).items() if p in pup or p[1] < feet}
