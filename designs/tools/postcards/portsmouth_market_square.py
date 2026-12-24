@@ -366,6 +366,24 @@ def hand(T, who, x, y):
     T.dot(x, y, n, v + 1.2)
 
 
+BONE = 5.5                                                # the passer-by's upper arm and forearm
+
+
+def reach(T, who, sh, x, y, back=False):
+    """An arm of two equal bones from the shoulder sh to a mitten whose upper left corner is (x, y); the elbow hangs below, or goes behind when back."""
+    hx, hy = x + 0.5, y + 0.5
+    dx, dy = hx - sh[0], hy - sh[1]
+    d = np.hypot(dx, dy)
+    if d > 2 * BONE:
+        raise ValueError(f'{who}: a mitten {d:.1f} px from the shoulder, but the arm is {2 * BONE} long')
+    out = np.sqrt(BONE ** 2 - d * d / 4)
+    side = -1 if back else (1 if dx > 0 else -1)
+    e = ((sh[0] + hx) / 2 - side * dy / d * out, (sh[1] + hy) / 2 + side * dx / d * out)
+    k = 1 - 1.2 / BONE                                       # the sleeve ends where the mitten begins
+    sleeve(T, who, sh, e, (e[0] + (hx - e[0]) * k, e[1] + (hy - e[1]) * k))
+    hand(T, who, x, y)
+
+
 def person(T, who, x, foot, turn, look, bend=0):
     """Somebody standing on row `foot`, 29 rows with the bobble; look: 'on', 'down', 'up' or 'shut'. bend: columns the shoulders lean ahead."""
     W = WHO[who]
@@ -685,7 +703,8 @@ def cast(T, p, art):
     sleeve(T, 'owner', (OWNER + 1, f - 13), (OWNER - 0.5, f - 8), (OWNER + 4.5, f - 7.2), 1.5)
     hand(T, 'owner', OWNER + 6, f - 8)
     # the passer-by
-    person(T, 'passer', PASSER, f, turn, look, 1 if p in (11, 12, 25, 26, 27, 28) else 0)
+    px, lean = PASSER, {11: 1, 12: 1, 24: 1, 25: 3, 26: 3, 27: 2, 28: 1}.get(p, 0)
+    person(T, 'passer', px, f, turn, look, lean)
     y = {'arm': f - 6, 'low': f - 3, 'ground': f}[b]
     if lf == 'bag':
         loaf(T, 40, y - 12, 7)
@@ -703,20 +722,16 @@ def cast(T, p, art):
         T.put(box(DOGX + 8, f - 11, DOGX + 10, f - 11), 'nh_hair', 0.4)
     elif lf == 'out':
         loaf(T, DOGX + 20, f - 17, 10)
-    sh = (PASSER - 3, f - 13.5)
-    if b == 'ground' and 25 <= p <= 26:
-        sleeve(T, 'passer', sh, (PASSER - 8, f - 11), (PASSER - 14, f - 10.4))
-        hand(T, 'passer', PASSER - 16, f - 11)
+    sh = (px - 3 - lean, f - 13.5)
+    if p in (25, 26):                                        # leaning to the loaf in the dog's mouth
+        reach(T, 'passer', sh, PASSER - 17, f - 11)
     elif lf == 'hand':
         loaf(T, 40, f - 19, 12)
-        sleeve(T, 'passer', sh, (PASSER - 7, f - 10), (PASSER - 9, f - 13.4))
-        hand(T, 'passer', PASSER - 12, f - 14)
+        reach(T, 'passer', sh, PASSER - 12, f - 14)
     elif b != 'ground':
-        sleeve(T, 'passer', sh, (PASSER - 5, y - 2), (PASSER - 9, y - 1.5))
-        hand(T, 'passer', PASSER - 12, y - 2)
+        reach(T, 'passer', sh, PASSER - 11, y - 3)
     else:
-        sleeve(T, 'passer', sh, (PASSER - 5, f - 9), (PASSER - 4.4, f - 6))
-        hand(T, 'passer', PASSER - 5, f - 5)
+        reach(T, 'passer', sh, PASSER - 5, f - 4, back=True)
 
 
 def shopper(T, x, foot, coat, bagged):
