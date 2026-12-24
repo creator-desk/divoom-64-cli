@@ -445,6 +445,11 @@
    "id": "australia",
    "title": "Australia",
    "about": "Australia in January: kangaroos on a white beach, a road train at dusk, penguins coming home and country cricket."
+  },
+  {
+   "id": "iowa",
+   "title": "Iowa",
+   "about": "Iowa in February: a sandwich wider than its bun, piglets in the straw, a full snow moon and glass skywalks."
   }
  ],
  "designs": [
@@ -25151,6 +25156,328 @@
     "title": "Cassowary Crossing",
     "description": "A cassowary leads two striped chicks over a creek in the Daintree rainforest, under dripping fan palms. A blue butterfly rides across on the tall bird's casque, then flies back for the next one.",
     "gif": "gallery/daintree-cassowary-art.gif"
+   }
+  },
+  {
+   "template": "tenderloin-cafe",
+   "title": "Bigger than the Bun",
+   "description": "A breaded pork tenderloin three times as wide as its bun slides along the counter of a small-town Iowa cafe, and the farmers turn round on their stools. Where do you bite? At the edges, left and right, until it fits. Then the next plate comes.",
+   "tags": [
+    "iowa",
+    "food",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/tenderloin-cafe.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "tenderloin-cafe-art",
+    "title": "Bigger than the Bun",
+    "description": "A breaded pork tenderloin three times as wide as its bun slides along the counter of a small-town Iowa cafe, and the farmers turn round on their stools. Where do you bite? At the edges, left and right, until it fits. Then the next plate comes.",
+    "gif": "gallery/tenderloin-cafe-art.gif"
+   }
+  },
+  {
+   "template": "small-town-gym",
+   "title": "Home Game",
+   "description": "A basketball lies on the rim in a packed little Iowa gym and will not drop. The wooden bleachers stamp in vain, until one piece of popcorn hops out of the machine by the door and lands on the ball. A child in the heap of coats is ready.",
+   "tags": [
+    "basketball",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/small-town-gym.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "small-town-gym-art",
+    "title": "Home Game",
+    "description": "A basketball lies on the rim in a packed little Iowa gym and will not drop. The wooden bleachers stamp in vain, until one piece of popcorn hops out of the machine by the door and lands on the ball. A child in the heap of coats is ready.",
+    "gif": "gallery/small-town-gym-art.gif"
+   }
+  },
+  {
+   "template": "piglets-straw",
+   "title": "Piglets in the Straw",
+   "description": "A lamplit Iowa barn on a snowy evening: a big pink sow sleeps in deep gold straw while her piglets chase something that burrows underneath, only a curly tail showing. It comes up under her chin, she sighs, and the straw buries them all.",
+   "tags": [
+    "piglets",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "nature",
+   "face_gif": "gallery/piglets-straw.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "piglets-straw-art",
+    "title": "Piglets in the Straw",
+    "description": "A lamplit Iowa barn on a snowy evening: a big pink sow sleeps in deep gold straw while her piglets chase something that burrows underneath, only a curly tail showing. It comes up under her chin, she sighs, and the straw buries them all.",
+    "gif": "gallery/piglets-straw-art.gif"
+   }
+  },
+  {
+   "template": "snow-moon-farm",
+   "title": "Snow Moon",
+   "description": "A huge full moon comes up behind a silo and a red barn on rolling Iowa snow, and the fence posts throw long blue shadows. A farmer crosses the yard with a torch and hears small steps behind: only the barn cat, looking at the moon.",
+   "tags": [
+    "fullmoon",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "nature",
+   "face_gif": "gallery/snow-moon-farm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "snow-moon-farm-art",
+    "title": "Snow Moon",
+    "description": "A huge full moon comes up behind a silo and a red barn on rolling Iowa snow, and the fence posts throw long blue shadows. A farmer crosses the yard with a torch and hears small steps behind: only the barn cat, looking at the moon.",
+    "gif": "gallery/snow-moon-farm-art.gif"
+   }
+  },
+  {
+   "template": "des-moines-skywalks",
+   "title": "Skywalks",
+   "description": "Blue hour in Des Moines. Up in the warm glass bridge people stroll in shirtsleeves with an ice cream; down in the snow somebody leans into the wind. Then a gust takes the red hat, and it sticks to the glass just where it fits.",
+   "tags": [
+    "winter",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/des-moines-skywalks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "des-moines-skywalks-art",
+    "title": "Skywalks",
+    "description": "Blue hour in Des Moines. Up in the warm glass bridge people stroll in shirtsleeves with an ice cream; down in the snow somebody leans into the wind. Then a gust takes the red hat, and it sticks to the glass just where it fits.",
+    "gif": "gallery/des-moines-skywalks-art.gif"
+   }
+  },
+  {
+   "template": "loess-hills-snow",
+   "title": "The Loess Hills",
+   "description": "Sunset on the Loess Hills of Iowa: knife-sharp grassy ridges, stepped by nature like stairs and dusted with snow, above the wide Missouri plain. Two deer share a crest, until one white tail goes up under the other one's nose.",
+   "tags": [
+    "deer",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "nature",
+   "face_gif": "gallery/loess-hills-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "loess-hills-snow-art",
+    "title": "The Loess Hills",
+    "description": "Sunset on the Loess Hills of Iowa: knife-sharp grassy ridges, stepped by nature like stairs and dusted with snow, above the wide Missouri plain. Two deer share a crest, until one white tail goes up under the other one's nose.",
+    "gif": "gallery/loess-hills-snow-art.gif"
+   }
+  },
+  {
+   "template": "farm-auction",
+   "title": "Farm Auction",
+   "description": "An auctioneer on a hay wagon chants to a row of caps and thick coats in a snowy Iowa farmyard, and an old armchair is for sale. One mitten goes up, then another. Then the dog in the front row scratches its ear: sold!",
+   "tags": [
+    "iowa",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/farm-auction.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "farm-auction-art",
+    "title": "Farm Auction",
+    "description": "An auctioneer on a hay wagon chants to a row of caps and thick coats in a snowy Iowa farmyard, and an old armchair is for sale. One mitten goes up, then another. Then the dog in the front row scratches its ear: sold!",
+    "gif": "gallery/farm-auction-art.gif"
+   }
+  },
+  {
+   "template": "snake-alley-snow",
+   "title": "Snake Alley",
+   "description": "Fresh snow on Snake Alley in Burlington, Iowa: a brick lane in tight curves, too slippery for cars, with the lamps on and the Mississippi beyond. A postal worker plods round every bend while the dog hops straight up the banks and is always there first.",
+   "tags": [
+    "iowa",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/snake-alley-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "snake-alley-snow-art",
+    "title": "Snake Alley",
+    "description": "Fresh snow on Snake Alley in Burlington, Iowa: a brick lane in tight curves, too slippery for cars, with the lamps on and the Mississippi beyond. A postal worker plods round every bend while the dog hops straight up the banks and is always there first.",
+    "gif": "gallery/snake-alley-snow-art.gif"
+   }
+  },
+  {
+   "template": "short-eared-owls",
+   "title": "Owls at Dusk",
+   "description": "Last light on a snowy Iowa prairie: short-eared owls drift over the tall grass like big moths, a farm light far behind them. One drops into the grass and comes up with the longest ears on the prairie.",
+   "tags": [
+    "owl",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "nature",
+   "face_gif": "gallery/short-eared-owls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "short-eared-owls-art",
+    "title": "Owls at Dusk",
+    "description": "Last light on a snowy Iowa prairie: short-eared owls drift over the tall grass like big moths, a farm light far behind them. One drops into the grass and comes up with the longest ears on the prairie.",
+    "gif": "gallery/short-eared-owls-art.gif"
+   }
+  },
+  {
+   "template": "amana-loom",
+   "title": "The Loom",
+   "description": "A big old loom clatters in a brick mill in the Amana villages of Iowa, winter sun slanting through tall dusty windows, and a striped wool blanket grows row by row. Then one thread stands up. The weaver lifts a finger, and the whole machine waits for a nod.",
+   "tags": [
+    "iowa",
+    "weaving",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/amana-loom.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "amana-loom-art",
+    "title": "The Loom",
+    "description": "A big old loom clatters in a brick mill in the Amana villages of Iowa, winter sun slanting through tall dusty windows, and a striped wool blanket grows row by row. Then one thread stands up. The weaver lifts a finger, and the whole machine waits for a nod.",
+    "gif": "gallery/amana-loom-art.gif"
+   }
+  },
+  {
+   "template": "quilting-bee",
+   "title": "Quilting Bee",
+   "description": "A snowy afternoon in a village hall in Iowa: neighbours sit round a long frame and stitch a bright patchwork quilt. Something bumps along underneath, and every hand lifts to let it by, until the last one gives it a pat. Out looks a child with a toy truck and a scrap of cloth for a hat.",
+   "tags": [
+    "iowa",
+    "quilting",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/quilting-bee.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "quilting-bee-art",
+    "title": "Quilting Bee",
+    "description": "A snowy afternoon in a village hall in Iowa: neighbours sit round a long frame and stitch a bright patchwork quilt. Something bumps along underneath, and every hand lifts to let it by, until the last one gives it a pat. Out looks a child with a toy truck and a scrap of cloth for a hat.",
+    "gif": "gallery/quilting-bee-art.gif"
+   }
+  },
+  {
+   "template": "dutch-letters",
+   "title": "Almond Pastries",
+   "description": "A bright winter morning in a bakery in Pella, Iowa: almond paste is rolled into flaky dough, the dough is bent into long curls, and sugar falls on the golden ones like snow. Outside the steamed window a child in the queue sighs so hard that the peephole mists over.",
+   "tags": [
+    "iowa",
+    "bakery",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "creative",
+   "face_gif": "gallery/dutch-letters.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "dutch-letters-art",
+    "title": "Almond Pastries",
+    "description": "A bright winter morning in a bakery in Pella, Iowa: almond paste is rolled into flaky dough, the dough is bent into long curls, and sugar falls on the golden ones like snow. Outside the steamed window a child in the queue sighs so hard that the peephole mists over.",
+    "gif": "gallery/dutch-letters-art.gif"
+   }
+  },
+  {
+   "template": "decorah-eagle-nest",
+   "title": "The Big Nest",
+   "description": "Near Decorah, Iowa, two bald eagles work a long stick into a nest as big as a car, with snow on its rim and a red barn and a trout stream far below. A bit to the left, a bit to the right: at last it lies just so. Then one of them has another idea.",
+   "tags": [
+    "baldeagle",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "nature",
+   "face_gif": "gallery/decorah-eagle-nest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "decorah-eagle-nest-art",
+    "title": "The Big Nest",
+    "description": "Near Decorah, Iowa, two bald eagles work a long stick into a nest as big as a car, with snow on its rim and a red barn and a trout stream far below. A bit to the left, a bit to the right: at last it lies just so. Then one of them has another idea.",
+    "gif": "gallery/decorah-eagle-nest-art.gif"
+   }
+  },
+  {
+   "template": "cardinal-windbreak",
+   "title": "Red Birds in the Cedars",
+   "description": "Soft snow over an Iowa farmyard: a dozen cardinals flit in and out of the cedar windbreak, and whoever lands high up dumps the snow on somebody lower down. Then the hen from the corn feeder sits down on the very top.",
+   "tags": [
+    "cardinal",
+    "iowa",
+    "pixelart"
+   ],
+   "collection": "iowa",
+   "category": "nature",
+   "face_gif": "gallery/cardinal-windbreak.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "cardinal-windbreak-art",
+    "title": "Red Birds in the Cedars",
+    "description": "Soft snow over an Iowa farmyard: a dozen cardinals flit in and out of the cedar windbreak, and whoever lands high up dumps the snow on somebody lower down. Then the hen from the corn feeder sits down on the very top.",
+    "gif": "gallery/cardinal-windbreak-art.gif"
    }
   }
  ]
