@@ -605,10 +605,21 @@ def wheel(im, P, phi, light):
 
 # ---- the spinner
 
+def elbow(a, b, upper, fore):
+    """The elbow of an arm from shoulder a to hand b with bones of fixed length, on the side below and behind for someone facing left."""
+    d = np.hypot(b[0] - a[0], b[1] - a[1])
+    turn = np.arctan2(b[1] - a[1], b[0] - a[0]) + np.arccos(np.clip((upper ** 2 + d ** 2 - fore ** 2) / (2 * upper * d), -1, 1))
+    return a[0] + upper * np.cos(turn), a[1] + upper * np.sin(turn)
+
+
 def body(P, t):
     """The spinner, seated side on, facing the wheel on the left, in metres from the front of the seat: a plain teal jumper and dark jeans, the near foot on the treadle and the other
-    flat on the floor. The front hand pinches the yarn at the orifice; the back hand, with the fibre in it, has drawn back t of the way."""
+    flat on the floor. The front hand pinches the yarn at the orifice; the back hand, with the fibre in it, has drawn back t of the way: upper arm
+    and forearm keep their lengths, so the elbow goes behind the back."""
     hand = (-0.30 + 0.24 * t, 0.79 + 0.03 * t)
+    shoulder, upper, fore = (0.0, 0.90), 0.24, 0.26
+    bend = elbow(shoulder, hand, upper, fore)
+    wrist = tuple(h + 0.14 * (b - h) for h, b in zip(hand, bend))
     skin = P['skin']
     return [
         ('stool_seat', 'box', ((-0.06, 0.42), (0.24, 0.47)), 'vt_loft_wood', 3.0),
@@ -625,8 +636,8 @@ def body(P, t):
         ('near_thigh', 'cap', ((0.05, 0.49), (-0.38, 0.49), 0.075), 'vt_denim', 1.3),
         ('near_shin', 'cap', ((-0.38, 0.47), (-0.47, 0.10), 0.055), 'vt_denim', 1.1),
         ('near_foot', 'cap', ((-0.47, 0.075), (-0.61, 0.07 + 0.02 * P['tread']), 0.04), 'vt_hair', 0.8),
-        ('near_upper', 'cap', ((0.0, 0.90), (-0.03, 0.70), 0.05), 'vt_cloth_teal', 2.6),
-        ('near_fore', 'cap', ((-0.03, 0.70), (hand[0] + 0.03, hand[1] - 0.02), 0.045), 'vt_cloth_teal', 2.6),
+        ('near_upper', 'cap', (shoulder, bend, 0.05), 'vt_cloth_teal', 2.6),
+        ('near_fore', 'cap', (bend, wrist, 0.045), 'vt_cloth_teal', 2.6),
         ('back_hand', 'ell', (hand, 0.05, 0.04), 'vt_skin', skin),
     ], hand
 
@@ -814,12 +825,22 @@ def uncross_rgb(im, lum=12, rounds=4):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 5D80 7C80 1280 6C80 8680 1480 2680 6380 1680 7A80 8D80 1880 1880 2380 1880 3080 7080 1980 8880 9480 1C6B 1457 1B6B 1C80 3A80 7D80 1C80 9680 9B80 2080 4480 8A80 2080 A480 A280 20C1 15FD 1DFD 2480 1980 2080 2480 2480 3080 2680 4F80 9780 2880 1C80 2280 2C89 1E76 2572 2D80 5A80 A480 2F80 2180 2880 3380 2480 2A80 3480 4480 1C80 3480 6580 B180 3880 2780 2C80 3A80 7080 BE80 3B80 5280 8380 3C80 2A80 2D80 3C80 4D80 1E80 3F80 5B80 8E80 4180 2E80 2E80 4180 8480 8A80 4480 5680 2080 4480 9080 9080 4680 2680 7B80 4680 3180 3080 4680 5480 7880 4780 9B80 9580 4980 5C80 8380 4A80 6E80 A580 4B80 3480 3280 4C80 6080 2280 4D80 6480 8D80 4D80 B180 A080 507C 3880 3380 5280 2C80 8680 5580 8180 BB80 5588 3B80 3481 5680 6A80 2580 5780 7680 A280 5809 4438 3A50 5AA1 3E98 3677 5C80 3480 2180 5C80 4680 2880 5C80 7F80 AC80 5D80 7280 9380 5F0F 3C87 2E78 5F80 3580 9280 608F 498F 3B9A 609C 438C 3874 6180 7480 2880 6290 3F80 3060 6358 3A68 25B4 668D 486B 3A55 66E7 3CB9 25E3 67E6 430C 3059 6880 2680 2680 6A80 3480 3680 6A80 5180 2A80 6C63 4C73 3C3B 6C6A 3E80 2485 6C80 3E80 9D80 6C80 7E80 2B80 6D72 46E8 30F9 7073 4F81 3C40 7080 9280 B880 71D6 4BB1 3433 727C 519E 3E79 7380 1680 2C80 7496 4BE9 31D9 761E 5417 3E0C 7680 8880 2E80 771B 45D6 2780 7880 5C80 2C80 7904 56BC 4022 7980 4780 A880 7A06 4CD5 2E80 7A80 2C80 2680 7AB7 5048 3430 7B80 5E80 4980 7C80 8980 9780 7EA8 5ABD 41EF 7EBD 4CB4 2ABD 8075 52BB 32FD 825B 574B 38C5 8478 5FFF 4417 8480 1980 2B80 8579 53E2 309A 864C 5080 2A99 8680 5080 B480 8680 6880 2E80 8680 7880 7C80 86BC 59A5 3778 8780 9C80 AE80 8922 6AAE 4F0B 89C0 6122 3F74 8A25 5546 2E99 8A98 6550 4604 8B80 A280 B680 8C80 3680 2480 8D80 6880 2080 8DA2 5766 2E1F 8E67 6008 39EF 8E7C 6F75 5075 8E9B 6856 4614 90AE 5C8A 317A 9189 6B49 484D 9280 5E80 BC80 9280 8480 8380 9380 7380 5280 9480 5C80 3080 9480 7480 3280 94D2 67A5 3F73 9580 1C80 2A80 9680 5480 3C80 976B 7049 4A4C 987D 7681 5485 9980 9B80 9680 9B80 A080 9B80 9B9F 6DA2 41F0 9CF3 7384 4A22 9D80 7A80 5580 9E80 7680 1F80 9E80 7885 5285 9E80 9080 8A80 9F80 3F80 2280 9F80 6D80 C480 A05C 77C8 4D31 A175 687D 3585 A180 8180 3780 A1A3 7E82 5779 A376 7307 4309 A380 AE80 AD80 A480 5E80 3E80 A48B 7623 46C7 A610 6E9C 3AF9 A680 1E80 2A80 A680 B380 B380 A685 7E80 5375 A6A3 7C9D 4EAE A76D 838A 5A9E A880 9880 AE80 AA19 8E19 69B3 AA80 9C80 9180 AC19 88E6 5E4C AC3A 7A3A 45E7 AC80 7C80 CC80 ACFB 81CB 50B9 AE80 8E80 3C80 AE92 74A6 3ABA AF80 8480 1E80 B172 8E76 6086 B280 4880 2080 B280 6C80 4880 B287 86A7 52E3 B2C0 9540 6B80 B47A 812D 48E7 B480 2480 2A80 B480 D180 EA80 B680 A880 9880 B738 92E6 636B B880 9FE6 7719 B8D5 8BE7 5548 BAC0 9AA0 6C40 BACE 84E3 4883 BBD6 897C 4E83 BC80 9A80 4080 BC80 D680 EC80 BC90 8090 4090 BF7C 915B 5719 C080 7A80 5280 C080 9280 1C80 C080 B280 A080 C08E 8867 48AA C10A A5A0 7800 C136 A080 6FED C280 2A80 2980 C3AD 8F58 5086 C480 5280 1E80 C480 DB80 ED80 C508 9618 5945 C5AA A855 7800 C633 8C59 49C7 C840 94B3 542C C880 9E80 6580 C980 BB80 A780 CA80 AD2A 7A63 CACA 91DD 4DD7 CC50 9C0C 5B52 CC80 9E80 2280 CC80 A880 7280 CC80 E080 EE80 CE80 8880 5C80 CEE3 9841 5350 D080 3080 2880 D080 6080 1E80 D09C B59C 8298 D0C0 B0FF 5980 D180 E280 EC80 D280 C480 AE80 D3A2 9DCF 5774 D442 A2CE 5E56 D514 B9F5 849E D59A B080 754A D680 E480 EA80 D880 AB80 2780 D8B3 B54C 7AB3 DA13 A771 603D DAF3 A490 5B04 DC80 6D80 1D80 DC80 9680 6680 DC80 C180 8980 DC80 CE80 B680 DE80 3680 2880 DEFF E680 E680 DFE9 AC5C 6231 E119 BFB3 8219 E180 BB80 7A80 E480 A280 7480 E480 B880 2C80 E580 C580 8680 E5B2 B12F 6419 E680 4680 3080 E880 7A80 1C80 EA80 BA80 6E80 EB80 AD80 8280 ED80 C280 7880 EDB3 CBCC 88CC F080 C480 3280 F480 8880 1C80 F480 CC80 4480'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
