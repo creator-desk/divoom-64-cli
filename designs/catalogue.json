@@ -420,6 +420,11 @@
    "id": "germany",
    "title": "Germany",
    "about": "Germany in late winter: a castle in the Rhine, a steam train in snow, torches in an icy gorge and a Carnival float."
+  },
+  {
+   "id": "pennsylvania",
+   "title": "Pennsylvania",
+   "about": "Pennsylvania in December: a white gorge, an old brick alley, boathouses in lights, warm pretzels and eagles on the ice."
   }
  ],
  "designs": [
@@ -23513,6 +23518,330 @@
     "title": "The Echo",
     "description": "A wooden boat stops on the deep green Königssee, and the boatman plays a trumpet to the cliffs. The echo comes back, a little snow slides off a ledge, and everybody looks up, the ducks too.",
     "gif": "gallery/koenigssee-echo-art.gif"
+   }
+  },
+  {
+   "template": "pine-creek-gorge-snow",
+   "title": "Pine Creek Gorge",
+   "description": "Pine Creek Gorge in Pennsylvania under snow. A child points at the bald eagle gliding past behind a grown-up who is searching the gorge with binoculars, the wrong way every time.",
+   "tags": [
+    "pennsylvania",
+    "baldeagle",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "nature",
+   "face_gif": "gallery/pine-creek-gorge-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "pine-creek-gorge-snow-art",
+    "title": "Pine Creek Gorge",
+    "description": "Pine Creek Gorge in Pennsylvania under snow. A child points at the bald eagle gliding past behind a grown-up who is searching the gorge with binoculars, the wrong way every time.",
+    "gif": "gallery/pine-creek-gorge-snow-art.gif"
+   }
+  },
+  {
+   "template": "elfreths-alley-snow",
+   "title": "Elfreth's Alley",
+   "description": "Blue hour and fresh snow in Elfreth's Alley, Philadelphia: a neighbour taps at a lit window, and the cat turns its back, until the neighbour has gone home.",
+   "tags": [
+    "philadelphia",
+    "snow",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/elfreths-alley-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "elfreths-alley-snow-art",
+    "title": "Elfreth's Alley",
+    "description": "Blue hour and fresh snow in Elfreth's Alley, Philadelphia: a neighbour taps at a lit window, and the cat turns its back, until the neighbour has gone home.",
+    "gif": "gallery/elfreths-alley-snow-art.gif"
+   }
+  },
+  {
+   "template": "cheesesteak-griddle",
+   "title": "Cheesesteak",
+   "description": "A cheesesteak goes from a hot griddle out into a cold Philadelphia night, and the first in the queue eats it on the spot and asks for another.",
+   "tags": [
+    "philadelphia",
+    "streetfood",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/cheesesteak-griddle.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "cheesesteak-griddle-art",
+    "title": "Cheesesteak",
+    "description": "A cheesesteak goes from a hot griddle out into a cold Philadelphia night, and the first in the queue eats it on the spot and asks for another.",
+    "gif": "gallery/cheesesteak-griddle-art.gif"
+   }
+  },
+  {
+   "template": "boathouse-row-lights",
+   "title": "Boathouse Row",
+   "description": "White lights draw the old boathouses of Philadelphia on the black Schuylkill. A runner would have gone by without looking up, but the dog has seen a duck.",
+   "tags": [
+    "philadelphia",
+    "night",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/boathouse-row-lights.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "boathouse-row-lights-art",
+    "title": "Boathouse Row",
+    "description": "White lights draw the old boathouses of Philadelphia on the black Schuylkill. A runner would have gone by without looking up, but the dog has seen a duck.",
+    "gif": "gallery/boathouse-row-lights-art.gif"
+   }
+  },
+  {
+   "template": "duquesne-incline-snow",
+   "title": "Incline in the Snow",
+   "description": "A child rides the Duquesne Incline up and down Mount Washington in Pittsburgh on a snowy evening, just to pass the dog in the other car.",
+   "tags": [
+    "pittsburgh",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/duquesne-incline-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "duquesne-incline-snow-art",
+    "title": "Incline in the Snow",
+    "description": "A child rides the Duquesne Incline up and down Mount Washington in Pittsburgh on a snowy evening, just to pass the dog in the other car.",
+    "gif": "gallery/duquesne-incline-snow-art.gif"
+   }
+  },
+  {
+   "template": "lehigh-gorge-train",
+   "title": "Gorge Train",
+   "description": "An old steam train winds along the snowy Lehigh Gorge below the hill town of Jim Thorpe. A child on the bank races it, meets a snowdrift, and goes on waving.",
+   "tags": [
+    "pennsylvania",
+    "steamtrain",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/lehigh-gorge-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "lehigh-gorge-train-art",
+    "title": "Gorge Train",
+    "description": "An old steam train winds along the snowy Lehigh Gorge below the hill town of Jim Thorpe. A child on the bank races it, meets a snowdrift, and goes on waving.",
+    "gif": "gallery/lehigh-gorge-train-art.gif"
+   }
+  },
+  {
+   "template": "kinzua-skywalk",
+   "title": "Kinzua Skywalk",
+   "description": "High above a snowy Pennsylvania valley, the Kinzua Skywalk ends in a glass floor. The child jumps on it, the grown-up tries one toe, the dog would rather not.",
+   "tags": [
+    "pennsylvania",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/kinzua-skywalk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "kinzua-skywalk-art",
+    "title": "Kinzua Skywalk",
+    "description": "High above a snowy Pennsylvania valley, the Kinzua Skywalk ends in a glass floor. The child jumps on it, the grown-up tries one toe, the dog would rather not.",
+    "gif": "gallery/kinzua-skywalk-art.gif"
+   }
+  },
+  {
+   "template": "hex-sign-barns",
+   "title": "Hex Signs",
+   "description": "Under the eaves of a red Pennsylvania barn a bluebird bows to a painted bluebird, offers it a straw and forgets what happens when you open your bill to sing.",
+   "tags": [
+    "hexsigns",
+    "bluebird",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/hex-sign-barns.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "hex-sign-barns-art",
+    "title": "Hex Signs",
+    "description": "Under the eaves of a red Pennsylvania barn a bluebird bows to a painted bluebird, offers it a straw and forgets what happens when you open your bill to sing.",
+    "gif": "gallery/hex-sign-barns-art.gif"
+   }
+  },
+  {
+   "template": "ohiopyle-falls",
+   "title": "Ohiopyle Falls",
+   "description": "Ohiopyle Falls on the Youghiogheny pours brown and white over its broken ledge between snowy banks. A kayak waits in the snow for spring, and two otters have found a use for it.",
+   "tags": [
+    "pennsylvania",
+    "otter",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "nature",
+   "face_gif": "gallery/ohiopyle-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "ohiopyle-falls-art",
+    "title": "Ohiopyle Falls",
+    "description": "Ohiopyle Falls on the Youghiogheny pours brown and white over its broken ledge between snowy banks. A kayak waits in the snow for spring, and two otters have found a use for it.",
+    "gif": "gallery/ohiopyle-falls-art.gif"
+   }
+  },
+  {
+   "template": "three-sisters-bridges",
+   "title": "Three Sisters",
+   "description": "Three yellow bridges stand in a row over the Allegheny in Pittsburgh, and every bus that crosses throws some snow over the edge. A deckhand shields the snowman on the barge and becomes a snowman too.",
+   "tags": [
+    "pittsburgh",
+    "snow",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/three-sisters-bridges.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "three-sisters-bridges-art",
+    "title": "Three Sisters",
+    "description": "Three yellow bridges stand in a row over the Allegheny in Pittsburgh, and every bus that crosses throws some snow over the edge. A deckhand shields the snowman on the barge and becomes a snowman too.",
+    "gif": "gallery/three-sisters-bridges-art.gif"
+   }
+  },
+  {
+   "template": "water-gap-eagles",
+   "title": "Delaware Water Gap",
+   "description": "Low winter sun lights the great notch the Delaware cut through its ridge. On a bare snag a bald eagle brings home a stick far too long, its mate helps lay it down, and the river takes it, once again.",
+   "tags": [
+    "pennsylvania",
+    "baldeagle",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "nature",
+   "face_gif": "gallery/water-gap-eagles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "water-gap-eagles-art",
+    "title": "Delaware Water Gap",
+    "description": "Low winter sun lights the great notch the Delaware cut through its ridge. On a bare snag a bald eagle brings home a stick far too long, its mate helps lay it down, and the river takes it, once again.",
+    "gif": "gallery/water-gap-eagles-art.gif"
+   }
+  },
+  {
+   "template": "rockville-bridge-snow",
+   "title": "The Stone Bridge",
+   "description": "A freight train crosses the long stone arches of the Rockville Bridge over the icy Susquehanna in snow. A great blue heron fishing in the shallows gets a hat of snow, and goes on fishing.",
+   "tags": [
+    "pennsylvania",
+    "heron",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/rockville-bridge-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "rockville-bridge-snow-art",
+    "title": "The Stone Bridge",
+    "description": "A freight train crosses the long stone arches of the Rockville Bridge over the icy Susquehanna in snow. A great blue heron fishing in the shallows gets a hat of snow, and goes on fishing.",
+    "gif": "gallery/rockville-bridge-snow-art.gif"
+   }
+  },
+  {
+   "template": "pretzel-bakery",
+   "title": "Pretzel Twist",
+   "description": "Before sunrise in a Pennsylvania bakery, two old hands twist pretzels in one swing, the apprentice ties a hopeless knot, and that is the one they eat first.",
+   "tags": [
+    "pretzel",
+    "baking",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/pretzel-bakery.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "pretzel-bakery-art",
+    "title": "Pretzel Twist",
+    "description": "Before sunrise in a Pennsylvania bakery, two old hands twist pretzels in one swing, the apprentice ties a hopeless knot, and that is the one they eat first.",
+    "gif": "gallery/pretzel-bakery-art.gif"
+   }
+  },
+  {
+   "template": "italian-market-fires",
+   "title": "The Market in Winter",
+   "description": "Dusk on a Philadelphia market street: a shopper takes the one orange that holds up the pile, and the stallholder, warming her hands, stops the runaway with her heel without looking.",
+   "tags": [
+    "market",
+    "winter",
+    "pixelart"
+   ],
+   "collection": "pennsylvania",
+   "category": "creative",
+   "face_gif": "gallery/italian-market-fires.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "italian-market-fires-art",
+    "title": "The Market in Winter",
+    "description": "Dusk on a Philadelphia market street: a shopper takes the one orange that holds up the pile, and the stallholder, warming her hands, stops the runaway with her heel without looking.",
+    "gif": "gallery/italian-market-fires-art.gif"
    }
   }
  ]
