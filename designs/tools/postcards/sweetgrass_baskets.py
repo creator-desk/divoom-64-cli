@@ -621,11 +621,11 @@ _MAKER_TOP = ['.....hhhH.........',
 # the arms and the work, by pose: 'down' the far hand at the coil, 'mid' drawing the strand up, 'up' the strand drawn through and held high
 _MAKER_WORK = {
     'down': ['.w..ccdcCff.......',
-             '.w..cccdcCfFBBOB..',
-             '.w..ccccdffBmOmoBg',
+             '.w..cccdcCfFfBOB..',
+             '.w..ccccdffBmFmoBg',
              '.w..cccccfFbBBBBbG',
              '.w..ccccc...bbbbgg'],
-    'mid':  ['.w..ccdcCff...fF..',
+    'mid':  ['.w..ccdcCfffffF...',
              '.w..cccdcC..BBOB..',
              '.w..ccccdffBmOmoBg',
              '.w..cccccfFbBBBBbG',
@@ -636,7 +636,8 @@ _MAKER_WORK = {
              '.w..cccccfFbBBBBbG',
              '.w..ccccc...bbbbgg'],
 }
-_MAKER_UP_HIGH = {8: {15: 'f', 16: 'F'}, 9: {12: 'f', 13: 'f', 15: 'l'}, 10: {14: 'l'}}
+# above the work: the forearm goes on from the sleeve to the hand, as long as when it is down at the coil
+_MAKER_HIGH = {'down': {}, 'mid': {10: {14: 'f'}}, 'up': {9: {13: 'f', 14: 'F'}, 10: {10: 'f', 11: 'f', 12: 'f', 14: 'l'}}}
 _MAKER_LEGS = ['.wppppppppprrrrpgP',
                '.wwwwwwwwwwwwpppgG',
                '.w........w.ppP.g.',
@@ -650,10 +651,9 @@ _MAKER_LEGS = ['.wppppppppprrrrpgP',
 
 def maker_rows(pose):
     rows = [list(r) for r in _MAKER_TOP + _MAKER_WORK[pose] + _MAKER_LEGS]
-    if pose == 'up':
-        for j, cols in _MAKER_UP_HIGH.items():
-            for i, ch in cols.items():
-                rows[j][i] = ch
+    for j, cols in _MAKER_HIGH[pose].items():
+        for i, ch in cols.items():
+            rows[j][i] = ch
     return [''.join(r) for r in rows]
 
 
