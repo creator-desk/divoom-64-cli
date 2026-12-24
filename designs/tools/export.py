@@ -186,6 +186,8 @@ COLLECTIONS = [
      "Germany in late winter: a castle in the Rhine, a steam train in snow, torches in an icy gorge and a Carnival float."),
     ("pennsylvania", "Pennsylvania",
      "Pennsylvania in December: a white gorge, an old brick alley, boathouses in lights, warm pretzels and eagles on the ice."),
+    ("illinois", "Illinois",
+     "Illinois in December: sea smoke on the lake, palms under glass, a great station hall and eagles on a cold river."),
 ]
 
 MEMBERS = {
@@ -445,6 +447,10 @@ MEMBERS = {
                  "duquesne-incline-snow", "lehigh-gorge-train", "kinzua-skywalk", "hex-sign-barns",
                  "ohiopyle-falls", "three-sisters-bridges", "water-gap-eagles", "rockville-bridge-snow",
                  "pretzel-bakery", "italian-market-fires"],
+    "illinois": ["lakefront-sea-smoke", "galena-snow", "deep-dish-pizza", "chicago-river-snow",
+                 "starved-rock-eagles", "garfield-conservatory", "union-station-hall", "hot-dog-stand",
+                 "skyline-from-the-point", "lakefront-skiers", "frozen-harbour", "shawnee-bluffs",
+                 "two-rivers-meet", "cultural-center-dome"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
