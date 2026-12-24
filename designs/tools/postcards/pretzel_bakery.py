@@ -17,9 +17,10 @@ salt is the usual topping; until the machines of the 1930s all were twisted by h
 Where it departs from them. The people are about 55 px a metre in the art, cut off by the table, and 40 in the face. A pretzel is 13 px across there, 24 cm, about half as large again as a soft pretzel sold by hand, so that its strands show. The tray is 78 cm long and its rim square. The bake takes two poses instead of a quarter of an hour, the dip is left out,
 and nobody waits for the dough to rise. The pretzels lie with one hole over two, seen from the side of their loops, because raw dough with two holes over one is a skull at this size. The bakery is invented.
 
-Who touches what. The tray moves only on its peel, by the pole; pretzels are taken by hand only when the tray has been out of the oven since before the loop's beginning.
+Who touches what. The tray moves only on its peel, by the pole; pretzels are taken by hand only when the tray has been out of the oven since before the loop's beginning. An arm has one length in every pose (`ARM`): to reach the tray or the pole a baker
+drops that shoulder and the apron's bib hangs with it (`BOW`).
 
-New here for the series: the ramps pa_ovenwall, pa_floury, pa_blueglass and pa_frost; the helpers `oven`, `window`, `table`, `pretzel` with `_lean` and `_lit`, `tray`, `peel`, `head`, `torso`, `arm`, `held`, `rope`, `ball`, `bite`.
+New here for the series: the ramps pa_ovenwall, pa_floury, pa_blueglass and pa_frost; the helpers `oven`, `window`, `table`, `pretzel` with `_lean` and `_lit`, `tray`, `peel`, `head`, `bow`, `torso`, `arm`, `tidy`, `held`, `rope`, `ball`, `bite`.
 """
 import os
 import sys
@@ -320,7 +321,7 @@ def head(T, art, who, x, y, turn=0, mood='flat', eyes='open'):
 
 
 # ---- the room. middle: the three bakers' columns; cap: the rows their caps begin on; board: the table's back edge; work: the row dough lies on; front: the tray's last row; pitch: from pretzel to pretzel on the tray
-PLAN = {True: dict(man=18, boy=37, woman=55, cap=dict(man=8, boy=12, woman=8), neck=dict(man=21, boy=25, woman=21), wide=9, board=37, work=47, front=61, tray=12, pitch=14, k=1.0),
+PLAN = {True: dict(man=18, boy=37, woman=55, cap=dict(man=8, boy=12, woman=8), neck=dict(man=21, boy=25, woman=21), wide=9, board=37, work=47, front=59, tray=12, pitch=14, k=1.0),
         False: dict(man=20, boy=35, woman=50, cap=dict(man=28, boy=31, woman=28), neck=dict(man=37, boy=40, woman=37), wide=7, board=46, work=53, front=62, tray=11, pitch=12, k=0.78)}
 WHO = ('man', 'boy', 'woman')
 
@@ -535,23 +536,42 @@ HANDS = {True: {'grip': ['.ll.', 'llss', 'lssS', '.SS.'], 'flat': ['.lll.', 'lss
          False: {'grip': ['ll.', 'lsS', '.SS'], 'flat': ['.ll.', 'lsss', 'sSsS'], 'open': ['l.l', 'lss', '.S.']}}
 
 
-def torso(T, art, who):
+ARM = {True: dict(man=19.5, boy=14.5, woman=19.5), False: dict(man=12.5, boy=10.0, woman=12.5)}       # shoulder to hand, one length in every pose
+# how each bends to the tray or the peel at a pose: columns to the side, and rows down of the head, the left and the right shoulder, in the art and in the face
+UPRIGHT = (0, 0, 0, 0)
+PEEL = ((0, 0, 0, 6), (0, 0, 0, 3))
+BOW = {
+    'man': {15: ((0, 0, 0, 6), (0, 0, 0, 5)), 17: ((0, 0, 6, 0), (0, 0, 3, 0))},
+    'boy': {16: ((0, 0, 0, 6), (0, 0, 0, 2)), 18: ((0, 0, 6, 0), (0, 0, 2, 0))},
+    'woman': {14: ((-1, 0, 7, 0), (-3, 1, 5, 0)), 19: ((0, 0, 0, 7), (-1, 0, 0, 4)), 20: ((0, 0, 0, 7), (0, 0, 0, 4)), **{p: PEEL for p in (21, 22, 23, 25, 26, 27, 28, 29)}},
+}
+
+
+def bow(art, who, p):
+    return BOW[who].get(p, (UPRIGHT, UPRIGHT))[0 if art else 1]
+
+
+def torso(T, art, who, bent=UPRIGHT):
     P = PLAN[art]
-    x, n, w, b = P[who], P['neck'][who], P['wide'], P['board']
+    x, n, w, b = P[who] + bent[0], P['neck'][who] + bent[1], P['wide'], P['board']
+    nl, nr = P['neck'][who] + bent[2], P['neck'][who] + bent[3]          # the shoulders
     name, v = CLOTH[who]
-    body = poly([(x - 2, n), (x + 3, n), (x + w - 1, n + 1), (x + w + 1, n + 4), (x + w + 1, b), (x - w, b), (x - w, n + 4), (x - w + 2, n + 1)])
+    body = poly([(x - 2, n), (x + 3, n), *([(x + w - 3, n + 2)] if nr > n + 2 else []), (x + w - 1, nr + 1), (x + w + 1, nr + 4), (x + w + 1, b), (x - w, b), (x - w, nl + 4), (x - w + 2, nl + 1), *([(x - w + 4, n + 2)] if nl > n + 2 else [])])
     T.put(body, name, whole(v - 0.9 * (XX > x + w - 3) - 0.6 * (XX < x - w + 2) + 0.7 * (YY <= n + 1), 2))
     T.put(box(x - 1, n - 1, x + 1, n), 'pa_skin', SHADE[who] - 0.7)
     # the apron's bib on two bands
     a = w - (4 if art else 3)
-    T.put(poly([(x - a, n + (4 if art else 3)), (x + a + 1, n + (4 if art else 3)), (x + a + 2, b), (x - a - 1, b)]), 'pa_denim', whole(2.6 - 0.6 * (XX > x + a - 2), 2))
-    T.put(box(x - a, n + (4 if art else 3), x + a, n + (4 if art else 3)), 'pa_denim', 4.0)
+    top = n + (4 if art else 3)
+    dl, dr = (max(0, 0.35 * (m - n)) for m in (nl, nr))                     # the bib hangs with the shoulders
+    bib = poly([(x - a, top + dl), (x + a + 1, top + dr), (x + a + 2, b), (x - a - 1, b)]) & (YY < b + 1)
+    T.put(bib, 'pa_denim', whole(2.6 - 0.6 * (XX > x + a - 2), 2))
+    T.put(bib & ~shifted(bib, 0, 1), 'pa_denim', 4.0)
     for u, r in dict(man=((-2, 7), (-1, 7), (2, 10)), boy=((1, 6), (2, 6), (2, 7), (-3, 9)), woman=((-3, 9), (-2, 9), (-2, 10), (1, 12)))[who]:      # flour on it
         if n + r < b:
             T.dot(x + u, n + r, 'pa_denim', 4.6)
-    for r in range(n + 1, n + (4 if art else 3)):
-        T.dot(x - a + 1, r, 'pa_denim', 3.0)
-        T.dot(x + a - 1, r, 'pa_denim', 3.0)
+    for u, m in ((1 - a, dl), (a - 1, dr)):
+        for r in range(n + 1 + int(m / 3), int(round(top + m))):
+            T.dot(x + u, r, 'pa_denim', 3.0)
 
 
 def thick(a, b, ra, rb):
@@ -562,35 +582,68 @@ def thick(a, b, ra, rb):
     return np.hypot(XX - x0 - t * dx, YY - y0 - t * dy) <= ra + (rb - ra) * t
 
 
-def arm(T, art, who, side, x, y, kind):
+CAP = (4.0, 2.2)                                          # where the shoulder of the face begins: columns from the middle, rows below the neck
+
+
+def arm(T, art, who, side, x, y, kind, bent=UPRIGHT):
     """One arm: a sleeve rolled above the elbow, the bare forearm and the whole hand at (x, y)."""
     P = PLAN[art]
-    c, n, w = P[who], P['neck'][who], P['wide']
+    c, n, w = P[who] + bent[0], P['neck'][who] + bent[2 if side < 0 else 3], P['wide']
     name, v = CLOTH[who]
     s = SHADE[who]
     sh = np.array((c + side * (w - 1.5), n + (4.0 if art else 3.2)))
     to = np.array((x, y), float)
-    mid = (sh + to) / 2
-    gap = float(np.hypot(*(to - sh)))
-    long = 17.0 if art else 13.0
-    bend = np.sqrt(max(0.0, long * long - gap * gap)) / 2.6
-    el = mid + np.array((side * 0.62, 0.78)) * bend         # elbows hang out and down
-    el[1] = min(el[1], P['board'] + 1)
-    el[0] = np.clip(el[0], c - w - 2.5, c + w + 2.5) if abs(x - c) < w + 4 else el[0]
+    # upper arm and forearm are equal; of the two ways an elbow can bend, down and out
+    dx, dy = to - sh
+    gap = max(float(np.hypot(dx, dy)), 0.1)
+    assert gap <= ARM[art][who] + 0.3, (who, side, 'cannot reach', x, y, round(gap, 1))
+    off = np.sqrt(max(0.0, ARM[art][who] ** 2 - gap * gap)) / 2 / gap
+    el = max(((sh + to) / 2 + np.array((-dy, dx)) * off * u for u in (-1, 1)), key=lambda e: e[1] + 0.6 * side * e[0])
     r = 1.7 if art else 1.25
     f = REACH[who]
     fore = thick(tuple(el), tuple(to), r, r - 0.3)
-    T.put(fore, 'pa_skin', f)
-    T.lift(fore & ~shifted(fore, 0, 1), 0.6)
-    T.lift(fore & ~shifted(fore, 0, -1), -0.9)
     sl = thick(tuple(sh), tuple(el), 2.4 if art else 1.8, 2.1 if art else 1.6)
-    T.put(sl, name, v)
-    T.lift(sl & ~shifted(sl, 0, 1), 0.9)
-    T.lift(sl & ~shifted(sl, 0, -1), -1.0)
+    parts = [(fore, 'pa_skin', f, 0.6, -0.9), (sl, name, v, 0.9, -1.0)]
+    if n - P['neck'][who] - bent[1] > 2:                   # a dropped shoulder: a seam shows where the sleeve begins
+        seam = thick(tuple(sh), tuple(el), 3.5 if art else 2.7, 2.2 if art else 1.7) & T.isa(name) & (YY < sh[1] + 5)
+        if art:
+            T.lift(seam & ~sl, -1.0)
+        else:                                             # so small, the shoulder is drawn with the sleeve, over a neighbour's arm
+            cap = thick((c + side * CAP[0], P['neck'][who] + bent[1] + CAP[1]), tuple(sh), 1.5, 1.8)
+            T.put(cap, name, v)
+            T.lift(cap & ~shifted(cap, 0, 1), 0.9)
+    for on, what, tone, up, down in parts if to[1] > el[1] else parts[::-1]:      # a raised forearm lies over the sleeve
+        T.put(on, what, tone)
+        T.lift(on & ~shifted(on, 0, 1), up)
+        T.lift(on & ~shifted(on, 0, -1), down)
     if kind is None:                                      # the hand is out of sight
         return
     rows = HANDS[art][kind]
     T.sprite(rows, int(round(x - (len(rows[0]) - 1) / 2)), int(round(y)) + len(rows) // 2, dict(s=('pa_skin', s + 0.2), l=('pa_skin', s + 0.9), S=('pa_skin', s - 0.9)), flip=side > 0)
+
+
+def tidy(T, before):
+    """Where a neighbour's sleeve lies across an arm, the bit of cloth that shows on its far side is taken out: it would float."""
+    cloth = {who: T.isa(CLOTH[who][0]) for who in WHO}
+    for who in WHO:
+        others = np.any([cloth[o] for o in WHO if o != who], axis=0)
+        y = PLAN[False]['neck'][who]
+        left = cloth[who] & ((YY > y + 3) | (np.abs(XX - PLAN[False][who]) > PLAN[False]['wide']))
+        own = cloth[who] & ~left
+        while left.any():
+            bit = np.zeros((N, N), bool)
+            bit[np.unravel_index(np.argmax(left), left.shape)] = True
+            while True:
+                more = left & np.any([shifted(bit, i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
+                if (more == bit).all():
+                    break
+                bit = more
+            left &= ~bit
+            near = np.any([shifted(bit, i, j) for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
+            wide = np.any([shifted(bit, i, j) for i in range(-3, 4) for j in range(-3, 4)], axis=0) if bit.sum() > 4 else near
+            if bit.sum() <= 16 and (wide & others).any() and not (near & own).any():
+                for now, was in zip((T.step, T.name), before):
+                    now[bit] = was[bit]
 
 
 def smooth(pts, n=60):
@@ -623,26 +676,26 @@ def rope(T, art, pts, on_table):
     T.lift(shifted(cross, 1, 1) & low & ~top, -2.4)
 
 
-def held(art, what, x):
+def held(art, what, x, neck):
     """The rope's course for each stage of the twist, and where the two hands hold it: (points, left hand, right hand)."""
     P = PLAN[art]
-    k, w, b = P['k'], P['work'], P['board']
-    a = b - (7 if art else 5)                             # the hands' row in the air
+    k, w = P['k'] - (0 if art else 0.06 if what == 'twist' else 0.13), P['work']
+    a = neck + {21: 8, 25: 8, 37: 6, 40: 6}.get(neck, 0) # the hands' row in the air
     if what == 'curve':
         pts = [(-7.5, w - 4), (-5, w - 1.5), (0, w - 0.5), (5, w - 1.5), (7.5, w - 4)]
         L, R = (-8, w - 5), (8, w - 5)
     elif what == 'hang':
-        pts = [(-6, a), (-5.5, a + 6 * k), (0, a + 11 * k), (5.5, a + 6 * k), (6, a)]
-        L, R = (-6, a - 1), (6, a - 1)
+        pts = [(-4.5, a), (-6, a + 6 * k), (0, a + 13 * k), (6, a + 6 * k), (4.5, a)]
+        L, R = (-4.5, a - 1), (4.5, a - 1)
     elif what == 'kick':                                  # the loop flung out to one side
         pts = [(-4.5, a - 1), (-1, a + 6 * k), (5, a + 11 * k), (10, a + 8 * k), (8, a + 3 * k), (4.5, a)]
-        L, R = (-5, a - 2), (5, a - 1)
+        L, R = (-4.5, a - 1), (4.5, a - 1)
     elif what == 'twist':                                 # and swung back, the strands crossed above it
-        pts = [(-6, a - 1), (-2, a + 2 * k), (3, a + 6 * k), (4, a + 10 * k), (-1, a + 13 * k), (-7.5, a + 12 * k), (-9, a + 8 * k), (-4, a + 5 * k), (1, a + 1.5 * k), (6, a - 3)]
-        L, R = (-7, a - 2), (7, a - 4)
+        pts = [(-4.5, a - 1), (-2, a + 2 * k), (3, a + 6 * k), (4, a + 10 * k), (-1, a + 13 * k), (-7.5, a + 12 * k), (-9, a + 8 * k), (-4, a + 5 * k), (1, a + 1.5 * k), (4.5, a - 1)]
+        L, R = (-4.5, a - 1), (4.5, a - 1)
     elif what == 'tangle':
-        pts = [(-6, a + 1), (-2, a + 5 * k), (5, a + 5 * k), (6, a + 10 * k), (-1, a + 11 * k), (-5, a + 8 * k), (1, a + 2 * k), (4, a - 4 * k)]
-        L, R = (-7, a + 1), (5, a - 4 * k - 1)
+        pts = [(-4.5, a), (-2, a + 5 * k), (5, a + 5 * k), (6, a + 10 * k), (-1, a + 11 * k), (-5, a + 8 * k), (1, a + 2 * k), (4.5, a - 1)]
+        L, R = (-4.5, a), (4.5, a - 1)
     return [(x + u * (1 if art else 0.84), v) for u, v in pts], (L[0] * (1 if art else 0.84), L[1]), (R[0] * (1 if art else 0.84), R[1])
 
 
@@ -651,7 +704,7 @@ def ball(T, art, what, x):
     w = PLAN[art]['work']
     big = {'lump': (3.9, 2.2), 'ball': (3.6, 2.6), 'roll': (5.6, 1.5)}
     if what == 'rope':
-        rope(T, art, held(art, 'curve', x)[0], True)
+        rope(T, art, held(art, 'curve', x, 0)[0], True)
         return
     a, b = big[what]
     k, tall = (1, 1) if art else (0.85, 0.7)
@@ -684,24 +737,26 @@ def bite(T, art, kind, n, x, y, flip=False):
 def act(art, who, p):
     """What one baker does at pose p: (look, left hand, right hand, dough in the hands, bread). Hands are (column from the baker's middle, row, kind)."""
     P = PLAN[art]
-    b, w, f, n, cap = P['board'], P['work'], P['front'], P['neck'][who], P['cap'][who]
+    aside, down = bow(art, who, p)[:2]
+    b, w, f, n, cap = P['board'], P['work'], P['front'], P['neck'][who] + down, P['cap'][who] + down
     k = 1 if art else 0.8
     x = P[who]
-    flat = ((-8 * k, w - 3, 'flat'), (8 * k, w - 3, 'flat'))
+    flat = ((-8 * k, w - 4, 'flat'), (8 * k, w - 4, 'flat'))
     by = lambda slot: P['tray'] + P['pitch'] * (slot + 0.5) - x       # noqa: E731
-    on_tray = f - (5 if art else 4)
+    on_tray = f - (10 if art else 8)                       # the back edge of what lies there
+    pole = (5, f - (9 if art else 8), 'grip')
     look, L, R, dough, bread = dict(turn=0), *flat, None, None
 
     def hold(what):
-        _, l, r = held(art, what, x)
+        _, l, r = held(art, what, x, n)
         return (l[0], l[1], 'grip'), (r[0], r[1], 'grip'), what
 
     def eat(side, stage, kind):
         """Bread at the mouth in the hand on `side`, or held at the chest (stage -1)."""
         if stage < 0:
-            return (side * 4 * k, n + (6 if art else 4), 'grip'), (side * 4 * k, n + (4 if art else 2), 0, kind)
+            return (aside + side * 4 * k, n + (6 if art else 4), 'grip'), (aside + side * 4 * k, n + (4 if art else 2), 0, kind)
         y = cap + (14 if art else 9)
-        return (side * 5 * k, y + 2, 'grip'), (side * 4 * k, y + (0 if stage < 2 else -1), stage, kind)
+        return (aside + side * 3.5 * k, y + 4 * k, 'grip'), (aside + side * 3.5 * k, y + 1 + (0 if stage < 2 else 1 if art else -1), stage, kind)
 
     t = {'man': 1, 'woman': -1, 'boy': 0}[who]            # toward the middle
     stage = p - {'man': 17, 'woman': 17, 'boy': 18}[who]  # how far the bread is eaten
@@ -711,9 +766,9 @@ def act(art, who, p):
         q = (p - (29 if who == 'man' else 30)) % 32
         if q <= 3:
             L, R, dough = hold('twist' if q > 1 else 'hang')
-            look = dict(turn=-1 if p == 30 and who == 'woman' else 0, mood='glad' if q > 1 or p == 30 else 'flat')
+            look = dict(turn=-1 if p == 30 - (who == 'man') else 0, mood='glad' if q > 1 or p in (29, 30) else 'flat')
         elif q == 4:
-            L, R = (-6 * k, w - 7 * k, 'grip'), (6 * k, w - 7 * k, 'grip')
+            L, R = (-6 * k, w - 5 * k, 'grip'), (6 * k, w - 5 * k, 'grip')
             look = dict(turn=0, eyes='low')
         elif p in (2, 3):                                      # he admires his own
             look = dict(turn=0, eyes='low')
@@ -733,7 +788,7 @@ def act(art, who, p):
             look = dict(turn=-1, mood='glad')
     if who == 'man':
         if p == 10:
-            R = (10 * k, n - (6 if art else 3), 'grip')
+            R = (9, n - 12, 'grip') if art else (6, n - 6, 'grip')
         elif 11 <= p <= 13:                               # his hand over the knot
             R = (P['boy'] - x - (1 if p == 12 else 2), P['neck']['boy'] + (5 if art else 3), 'grip')
         elif p == 15:
@@ -742,20 +797,20 @@ def act(art, who, p):
             R, bread = eat(1, stage, kind)
         elif p == 21:                                     # his hands go down behind the table for more dough
             look = dict(turn=0, eyes='low')
-            L, R = (-7 * k, b + 1, None), (7 * k, b + 1, None)
+            L, R = (-6 * k, w - 4, None), (6 * k, w - 4, None)
         elif p == 22:
             L, R = (-6 * k, w - 3, 'grip'), (6 * k, w - 3, 'grip')
         if p == 17:
-            L = (by(0) - 2, on_tray - 1, 'flat')
+            L = (by(0) - 3, on_tray, 'flat')
     elif who == 'woman':
         if p == 14:
-            L = (by(1) + 1, on_tray, 'grip')
+            L = (by(1) + 4, on_tray, 'grip')
         elif 15 <= p <= 20:
             L, bread = eat(-1, -1 if p == 15 else max(0, stage), kind)
         if p == 19:
-            R = (by(2) + 6, on_tray - 1, 'grip')
+            R = (by(2) + 6, on_tray, 'grip')
         elif 20 <= p <= 23 or 25 <= p <= 29:
-            R = (by(2) + 6, f - (6 if art else 5), 'grip')
+            R = (pole[0] - 5, *pole[1:]) if p == 20 else pole
     else:
         if p >= 30 or p <= 2:
             L, R, dough = hold('curve')
@@ -764,7 +819,7 @@ def act(art, who, p):
             L, R, dough = hold({3: 'hang', 4: 'kick', 5: 'tangle'}[p])
             look = dict(turn=0, eyes='low') if p == 3 else dict(turn=0, mood='worry')
         elif p == 6:
-            L, R = (-8 * k, b - 4, 'open'), (8 * k, b - 4, 'open')
+            L, R = (-4.5 * k, n + (7 if art else 5), 'open'), (4.5 * k, n + (7 if art else 5), 'open')
             look = dict(turn=0, mood='worry', eyes='low')
         elif p <= 9:
             look = dict(turn=0, mood='worry', eyes='low', dy=1)
@@ -778,6 +833,7 @@ def act(art, who, p):
             look = dict(turn=0, mood='glad' if p % 4 < 2 else 'chew')
         elif p == 22:
             look = dict(turn=0, mood='glad')
+            R = eat(1, 3, kind)[0]                        # the last crumb
         elif 26 <= p <= 29:
             look = dict(turn=-1, mood='glad' if p > 27 else 'flat')
         if p == 16:
@@ -785,11 +841,11 @@ def act(art, who, p):
         elif 17 <= p <= 21:
             R, bread = eat(1, stage, kind)
         if p == 18:
-            L = (by(1) - 1, on_tray - 1, 'flat')
+            L = (by(1) - 2, on_tray, 'flat')
     at = ROLL[who]
     if p in (at, at + 1):
         a = (5 if p == at else 8) * k
-        L, R = (-a, w - 3, 'flat'), R if p == 25 and t < 0 else (a, w - 3, 'flat')
+        L, R = (-a, w - 4, 'flat'), R if p == 25 and t < 0 else (a, w - 4, 'flat')
         look = dict(turn=0, eyes='low')
     return look, L, R, dough, bread
 
@@ -832,7 +888,7 @@ def on_front(art, p):
 def peel(T, art, at):
     """A long wooden peel: the tray lies on its blade, square and straight, whose end shows behind it; the pole runs along the table to her hand."""
     P = PLAN[art]
-    y = P['front'] - (6 if art else 5)
+    y = P['front'] - (8 if art else 7)                    # toward the back of the tray, where her hand reaches the pole
     x0 = at + 3 * P['pitch'] + 1
     h = 3 if art else 2
     blade = box(x0 - 3, y - h, x0 + 2, y + h + 1)
@@ -862,11 +918,12 @@ def scene(p, art):
     for who in WHO:
         look = dict(acts[who][0])
         dy, dx = look.pop('dy', 0), look.pop('dx', 0)
-        torso(T, art, who)
-        head(T, art, who, P[who] + dx, P['cap'][who] + dy, **look)
+        bent = bow(art, who, p)
+        torso(T, art, who, bent)
+        head(T, art, who, P[who] + dx + bent[0], P['cap'][who] + dy + bent[1], **look)
         for side, h in zip((-1, 1), acts[who][1:3]):
             if not h[2]:
-                arm(T, art, who, side, P[who] + h[0], h[1], h[2])
+                arm(T, art, who, side, P[who] + h[0], h[1], h[2], bent)
     table(T, art, hole)
     for who in WHO:
         what = lying(who, p)
@@ -882,17 +939,20 @@ def scene(p, art):
         for name, by in (('pa_paint_cream', 2.7), ('pa_dough', 2.0)):
             m = lit & T.isa(name)
             T.put(m, 'pa_ovenwall', T.step + by)
-    for who in ('man', 'boy', 'woman'):
+    before = T.step.copy(), T.name.copy()
+    for who in ('boy', 'man', 'woman') if 10 <= p <= 13 or p == 15 and not art else WHO:   # his hand over the knot, and to the tray, is in front
         _, L, R, dough, bread = acts[who]
         x = P[who]
         if dough:
-            rope(T, art, held(art, dough, x)[0], dough == 'curve')
+            rope(T, art, held(art, dough, x, P['neck'][who])[0], dough == 'curve')
         for side, h in ((-1, L), (1, R)):
             if h[2]:
-                arm(T, art, who, side, x + h[0], h[1], h[2])
+                arm(T, art, who, side, x + h[0], h[1], h[2], bow(art, who, p))
         if bread:
             u, y, stage, kind = bread
             bite(T, art, kind, stage, x + u, y, flip=u > 0)
+    if not art:
+        tidy(T, before)
     if 11 <= p <= 13:
         top = P['neck']['boy'] + (8 if art else 5)
         for q, u, v in GRAINS:
