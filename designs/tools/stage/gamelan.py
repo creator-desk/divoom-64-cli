@@ -449,6 +449,33 @@ def metallophone(im, art, t):
 
 # ---- the two players
 
+def elbow_of(shoulder, hand, bone):
+    """Where an elbow is: upper arm and forearm never change length, and it is on the lower side."""
+    dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
+    far = math.hypot(dx, dy)
+    if far > 2 * bone:
+        raise ValueError(f'the hand at {hand} is {far:.1f} from the shoulder, the arm is {2 * bone}')
+    bend = math.sqrt(bone ** 2 - far ** 2 / 4) / far * (1 if dx > 0 else -1)
+    return shoulder[0] + dx / 2 - dy * bend, shoulder[1] + dy / 2 + dx * bend
+
+
+def limb(im, shoulder, hand, bone, cloth):
+    """An arm two pixels thick, sleeved to the elbow, shaded below or behind, and a hand of three pixels."""
+    el = tuple(int(math.floor(v + .5)) for v in elbow_of(shoulder, hand, bone))
+    upper, fore = sk.line(*shoulder, *el), sk.line(*el, *hand)[1:]
+    parts = [(upper, el, shoulder, cloth, 8.5 if cloth == 'cream' else 7, 4.6 if cloth == 'cream' else 4),
+             (fore, hand, el, 'skin', 7.2, 4.8)]
+    for points, a, b, ramp, _, dark in parts:
+        steep = abs(a[1] - b[1]) > abs(a[0] - b[0])
+        for p in points:
+            put(im, p[0] + steep, p[1] + (not steep), tone(ramp, dark))
+    for points, _, _, ramp, light, _ in parts:
+        for p in points:
+            put(im, *p, tone(ramp, light))
+    for j, st in ((-1, 7.6), (0, 8.2), (1, 6)):
+        put(im, hand[0], hand[1] + j, tone('skin', st))
+
+
 def gong_player(im, art, t):
     """The gong's player, from the side, facing left: dark hair, a cream shirt, the padded mallet in his hand."""
     x, y = LAYOUT[art]['gonger']
@@ -464,21 +491,23 @@ def gong_player(im, art, t):
         rows = ['..hHH.', '.hhhhH', '.sshhH', '.sssh.', '..ccC.', '.dcccC', '.dcccC', '.dcccC', '.dcccC', 'ppppPP',
                 'pppppP', 'pppppp', 'pppppp', 'pppppp']
         shoulder = (x + 3, y + 5)
-    spr(im, rows, x, y, lg)
     s = t - STRIKE
-    if s == 0:
-        hand, head = (gx + gb + 4.5, gy + 3), (gx + gb + .8, gy + .6)
+    lean = 0
+    if s == 0:                                                    # he leans in to the stroke
+        lean = 1 if art else 2
+        hand, head = ((47, 30), (42.1, 27.6)) if art else ((46, 41), (40.2, 38.6))
     elif s in (-1, 1):
-        hand, head = (gx + gr - .5, gy + 3), (gx + gr - 4.0, gy - .5)
+        lean = 1 if art else 2
+        hand, head = ((48, 30), (44, 26.5)) if art else ((47, 41), (42.4, 38))
     elif s in (-3, -2):
-        hand, head = (x + 1, y + (11 if art else 8)), (x - 1, y + (5 if art else 3))
+        hand, head = (x + 1, y + (11 if art else 8)), (x - 1, y + (6 if art else 3))
     else:
-        hand, head = (x - .5, y + (12 if art else 9)), (x - 2.0, y + (8 if art else 6))
-    arm = sk.line(*shoulder, round(hand[0]), round(hand[1]))
-    for i, p in enumerate(arm):
-        sleeve = i < len(arm) * .45
-        put(im, *p, tone('cream', 8.5) if sleeve else tone('skin', 7))
-        put(im, p[0], p[1] + 1, tone('cream', 4.6) if sleeve else tone('skin', 4.6))
+        hand, head = (x - (0 if art else 1), y + (12 if art else 9)), (x - (2 if art else 3), y + (7 if art else 4))
+    hips = 13 if art else 9
+    spr(im, rows[hips:], x, y + hips, lg)
+    for j, row in enumerate(rows[:hips]):
+        spr(im, [row], x - (lean if j < hips - 3 else (lean + 1) // 2), y + j, lg)
+    limb(im, (shoulder[0] - lean, shoulder[1]), hand, 4.15 if art else 3.3, 'cream')
     for p in sk.line(round(hand[0]), round(hand[1]), round(head[0]), round(head[1])):
         put(im, *p, tone('wood', 8))
     hx_, hy_ = round(head[0]), round(head[1])
@@ -502,15 +531,17 @@ def key_player(im, art, t):
         rows = ['..mHH..', '.hhmHH.', '.hhhmH.', '.shhhS.', '..ssS..', '.dbbbB.', 'dbbbbbB', 'dbbbbbB', 'dbbbbbB',
                 'dbbbbbB', 'dbbbbbB', '.bbbbB.', 'ppppppP', 'ppppppp', 'ppppppp']
         shoulder, hand_y, tip_y = (x + 6, y + 7), y + 8, y + 7
-    spr(im, rows, x, y, lg)
     q = LAYOUT[art]['keys']
     s = t - KEY_START
     reach = q['x'] + (1 if not 0 <= s < 6 else 1 + q['w'] * min(1, int(s)))
     down = 1 if 0 <= s < 4 else 0
-    hand = (max(shoulder[0] + 2, reach - 4), hand_y - 1)
-    for i, p in enumerate(sk.line(*shoulder, *hand)):
-        put(im, *p, tone('blue', 7) if i < 2 else tone('skin', 7.4))
-        put(im, p[0], p[1] + 1, tone('blue', 4) if i < 2 else tone('skin', 4.8))
+    lean = 0 if reach == q['x'] + 1 else 2                        # he leans after the ripple
+    seat = 17 if art else 12
+    spr(im, rows[seat:], x, y + seat, lg)
+    for j, row in enumerate(rows[:seat]):
+        spr(im, [row], x + (lean if j < seat - 5 else lean // 2), y + j, lg)
+    hand = (reach - (3 if art else 4), hand_y - 1)
+    limb(im, (shoulder[0] + lean, shoulder[1]), hand, 4.1 if art else 3.6, 'blue')
     tip = (reach, q['y'] - 2 + down)
     for p in sk.line(*hand, *tip):
         put(im, *p, tone('wood', 8.4))
