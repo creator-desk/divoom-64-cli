@@ -228,6 +228,20 @@ CHILD_POSE = {3: ('tip', -7, 0), 4: ('tip', 1, 1), 5: ('tip', 9, 0), 6: ('tip', 
               20: ('stand', 29, 0), 21: ('run', 13, 0), 22: ('run', -2, 1)}
 
 
+BONE = 4.1                    # the child's upper arm, and the forearm to the middle of the hand
+
+
+def bent(shoulder, hand, side):
+    """An arm of the child as (shoulder, elbow, hand). The bones never change length; side: 1 or -1, which side
+    of the line from shoulder to hand the elbow is on."""
+    dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
+    far = math.hypot(dx, dy)
+    if far > 2 * BONE:
+        raise ValueError(f'the hand at {hand} is {far:.1f} from {shoulder}, the arm is {2 * BONE}')
+    bend = side * math.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return [shoulder, (shoulder[0] + dx / 2 - dy * bend, shoulder[1] + dy / 2 + dx * bend), hand]
+
+
 def child(what, x, step):
     """The child on their feet, the head's top left at x; their soles are on row 63 (the face's rows).
     Tiptoeing to the right with the drawing behind the back; or turned to him, hiding it, holding
@@ -240,33 +254,34 @@ def child(what, x, step):
         legs = ([[(cx - 1, y + 17), (cx - 4, y + 20)], [(cx + 1, y + 17), (cx + 4, y + 19), (cx + 4, y + 21)]] if step == 0 else
                 [[(cx - 1, y + 17), (cx - 1, y + 21)], [(cx + 1, y + 17), (cx + 5, y + 17), (cx + 4, y + 20)]])
         paper = stamp(DRAWING, PAPER, cx - 15, y + 9)
-        arm = [(cx - 3, y + 13), (cx - 6, y + 14)]
-        fore = [(cx + 3, y + 13), (cx + 7, y + 11)]
+        arm = bent((cx - 3, y + 13), (cx - 9, y + 14), -1)
+        fore = bent((cx + 3, y + 13), (cx + 9, y + 12), 1)
         eyes, mouth, look, flip = ('open', 'open'), 'small', 1, False
     elif what == 'run':
         y = 41 - step
         legs = ([[(cx - 1, y + 16), (cx - 5, y + 18), (cx - 6, y + 21)], [(cx + 1, y + 16), (cx + 4, y + 19), (cx + 7, y + 18)]] if step == 0
                 else [[(cx - 1, y + 16), (cx - 2, y + 21)], [(cx + 1, y + 16), (cx + 5, y + 17), (cx + 6, y + 20)]])
         paper = {}
-        arm = [(cx - 3, y + 13), (cx - 7, y + 11)]
-        fore = [(cx + 3, y + 13), (cx + 7, y + 14)]
+        arm = bent((cx - 3, y + 13), (cx - 8, y + 14), -1)
+        fore = bent((cx + 3, y + 13), (cx + 8, y + 15), 1)
         eyes, mouth, look, flip = ('glad', 'glad'), 'smile', 0, True
     else:
         legs = [[(cx - 2, y + 17), (cx - 2, y + 22)], [(cx + 2, y + 17), (cx + 2, y + 22)]]
         paper = {}
-        arm, fore = [(cx - 3, y + 13), (cx - 5, y + 16)], [(cx + 3, y + 13), (cx + 5, y + 16)]
+        arm, fore = bent((cx - 3, y + 13), (cx - 6.5, y + 18.5), 1), bent((cx + 3, y + 13), (cx + 6.5, y + 18.5), -1)
         eyes, mouth, look, flip = ('open', 'open'), 'smile', 0, True
         if what == 'hide':
             paper = stamp(DRAWING, PAPER, cx + 2, y + 10)
-            arm, fore = [(cx - 3, y + 13), (cx - 5, y + 16)], [(cx + 3, y + 13), (cx + 5, y + 15)]
+            arm = bent((cx - 3.5, y + 13), (cx - 1.5, y + 16.5), 1)          # the forearms go behind the back
+            fore = bent((cx + 3.5, y + 13), (cx + 1.5, y + 16.5), -1)
         elif what == 'show':
-            arm, fore = [(cx - 4, y + 13), (cx - 8, y + 8), (cx - 7, y + 1)], [(cx + 4, y + 13), (cx + 8, y + 8), (cx + 7, y + 1)]
+            arm, fore = bent((cx - 4, y + 13), (cx - 7.5, y + 6), -1), bent((cx + 4, y + 13), (cx + 7.5, y + 6), 1)
         elif what in ('give', 'climb'):
-            arm, fore = [(cx - 4, y + 13), (cx - 9, y + 7)], [(cx + 4, y + 13), (cx + 9, y + 7)]
+            arm, fore = bent((cx - 4, y + 13), (cx - 9, y + 7), -1), bent((cx + 4, y + 13), (cx + 9, y + 7), 1)
     if what == 'climb':
         y -= 6
-        arm = [(cx - 3, y + 13), (cx - 10, y + 8)]
-        fore = [(cx + 2, y + 13), (cx - 5, y + 12)]
+        arm = bent((cx - 3, y + 13), (cx - 9.5, y + 8.5), -1)
+        fore = bent((cx + 2, y + 13), (cx - 5, y + 12), -1)
         legs = [[(cx - 2, y + 17), (cx - 1, y + 23)], [(cx + 2, y + 16), (cx + 7, y + 15), (cx + 9, y + 18)]]
     if what in ('tip', 'hide'):
         out.update(paper)
@@ -276,24 +291,36 @@ def child(what, x, step):
         fx, fy = leg[-1]
         toe = 1.5 if what == 'tip' else -1.5
         body.update(stroke([(fx, fy + 1), (fx + toe, fy + 1)], 2.9, SHOE))
+
+    def limb(points):
+        """The arm's skin with a hand wider than the wrist, then the sleeve to the middle of the upper arm."""
+        (x0, y0), (x1, y1), hand = points
+        skin = {**stroke(points, 2.4, SKIN), **stroke([hand, hand], 3.2, SKIN)}
+        for p in rimmed(skin, INK):                       # a dark edge where it passes over a leg
+            if p not in skin and body.get(p) in SKIN:
+                body[p] = INK
+        body.update(skin)
+        body.update(stroke([(x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2)], 3.2, SUNNY))
+    if what == 'hide':
+        limb(arm)
+        limb(fore)
     body.update(stroke([(cx - 1.5, y + 16), (cx + 1.5, y + 16)], 5.2, DENIM))
     if what == 'tip':
-        body.update(stroke(arm, 2.4, SKIN))
+        limb(arm)
     body.update(stroke([(cx - 0.5, y + 12), (cx + 0.5, y + 14)], 7.6, SUNNY))
-    if what != 'tip':
-        body.update(stroke(arm, 2.6, SKIN))
-        body.update(stroke(arm[:1] + [((arm[0][0] * 2 + arm[1][0]) / 3, (arm[0][1] * 2 + arm[1][1]) / 3)], 3.2, SUNNY))
+    if what not in ('tip', 'hide'):
+        limb(arm)
     if what != 'hide':
-        body.update(stroke(fore, 2.6, SKIN))
-        body.update(stroke(fore[:1] + [((fore[0][0] * 2 + fore[1][0]) / 3, (fore[0][1] * 2 + fore[1][1]) / 3)], 3.2, SUNNY))
+        limb(fore)
     out.update(rimmed(body, INK))
     if what == 'give':
         eyes = ('glad', 'glad')
     out.update(head(CHILD, x, y, eyes, mouth, look, flip))
     if what == 'show':
-        out.update(stamp(DRAWING, PAPER, cx - 6, y - 10))
-        for hx in (cx - 7, cx + 7):
-            out.update(rimmed(stroke([(hx, y - 2), (hx, y - 1)], 2.0, SKIN), INK))
+        out.update(stamp(DRAWING, PAPER, cx - 6, y - 4))         # in front of the hair, in reach of both hands
+        for _, elbow, hand in (arm, fore):
+            out.update(rimmed(stroke([hand, hand], 3.2, SKIN), INK))
+            out.update(stroke([elbow, hand], 2.4, SKIN))
     return out
 
 

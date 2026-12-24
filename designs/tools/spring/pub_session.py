@@ -442,14 +442,35 @@ BOW_LEN = 11
 BOW_AT = [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 0]
 
 
+def limb(f, shoulder, hand, bone, upper, fore, side=1):
+    """A sleeve from the shoulder to the hand: two bones of one length, the elbow worked out.
+    upper and fore are (lit, dark) pairs; the dark edge lies under a level bone and behind an upright one."""
+    dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
+    d = math.hypot(dx, dy)
+    if d > 2 * bone + 0.01:
+        raise ValueError(f'the hand at {hand} is {d:.1f} from {shoulder}, the arm is {2 * bone}')
+    h = side * math.sqrt(max(0.0, bone ** 2 - d * d / 4))
+    elbow = (shoulder[0] + dx / 2 - h * dy / d, shoulder[1] + dy / 2 + h * dx / d)
+    for a, b, (lit, dark) in ((shoulder, elbow, upper), (elbow, hand, fore)):
+        n = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1) + 0.5)
+        flat = abs(b[0] - a[0]) > abs(b[1] - a[1])
+        run = [(int(a[0] + (b[0] - a[0]) * m / n + 0.5), int(a[1] + (b[1] - a[1]) * m / n + 0.5)) for m in range(n + 1)]
+        for (x, y) in run:
+            f[(x, y + 1) if flat else (x - side, y)] = dark
+        for q in run:
+            f[q] = lit
+
+
 def bow(f, k):
     i = BOW_AT[k]
     pts = BOW_TRACK[i:i + BOW_LEN]
+    limb(f, (8, 36), pts[0], 5.0, ('#6E9052', '#26381F'), ('#7C9E5E', '#2E4426'))
     for j, (x, y) in enumerate(pts):
         f[(x, y)] = '#E6DCC4' if j < BOW_LEN - 1 else '#6A4A30'
     hx, hy = pts[0]
     f[(hx, hy)] = SKIN
     f[(hx + 1, hy)] = SKIN_SH
+    f[(hx, hy + 1)] = SKIN_SH
 
 
 # Whistle player, facing left, behind the table. e/E hair, s/S skin, j/J/q knitted jumper.
@@ -485,15 +506,21 @@ def whistler(f, k):
     sk_sprite(f, x0, y0, WHISTLER, leg)
     for i, (x, y) in enumerate(WHISTLE):
         f[(x, y)] = '#2E5A3A' if i == 0 else '#C6CCCE' if i % 2 else '#9AA2A6'
+    # the far forearm out of the jumper to the upper hand, the near arm from the shoulder to the lower one
+    sleeve = (leg['J'], leg['q'])
+    for (x, y, c) in [(26, 37, 'q'), (25, 37, 'j'), (26, 36, 'j')]:
+        f[(x, y)] = leg[c]
+    limb(f, (30, 37), (24, 39), 4.2, (leg['J'], leg['J']), sleeve, -1)
+    hands = ((25, 36), (24, 37)), ((24, 39), (23, 40))
+    for (a, b) in hands:
+        f[a], f[b] = SKIN, SKIN_SH
+    for i, (x, y) in enumerate(WHISTLE):
+        f[(x, y)] = '#2E5A3A' if i == 0 else '#C6CCCE' if i % 2 else '#9AA2A6'
+    # the fingers on the far side of the whistle, over the holes or lifted
     up, low = FINGERS[FINGER_AT[k]]
     for i in up + low:
-        if i < len(WHISTLE):
-            x, y = WHISTLE[i]
-            f[(x - 1, y)] = SKIN if i in up else SKIN_SH
-    # the near arm: the upper arm down from the shoulder, the forearm up to the whistle
-    for (x, y, c) in [(29, 37, 'j'), (29, 38, 'j'), (29, 39, 'q'), (28, 40, 'q'), (27, 40, 'q'),
-                      (26, 39, 'q'), (28, 39, 'J'), (27, 39, 'J'), (26, 38, 'J'), (25, 39, 'q')]:
-        f[(x, y)] = leg[c]
+        x, y = WHISTLE[i]
+        f[(x - 1, y)] = SKIN if i in up else SKIN_SH
 
 
 # Drummer, facing left, in front of the hearth. y/Y hair, s/S skin, r/R/x jumper,
@@ -527,7 +554,7 @@ DRUMMER = [
 ]
 DRUMMER_AT = (39, 29)
 DRUM = (42.0, 40.0, 3.1, 5.6)      # the frame drum, upright, turned a little to us
-# the tapping hand: up or on the skin, frame by frame (each pose held 3-4 frames)
+# the striking hand: up or down the skin, frame by frame (each pose held 3-4 frames)
 TAP_AT = [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]
 
 
@@ -547,17 +574,12 @@ def drummer(f, k):
                     f[(x, y)] = mix('#B89A6E', '#F0DEB4', max(0.0, min(1.0, s)))
                 else:
                     f[(x, y)] = '#4A2A16' if x > cx else '#7A4A26'
-    # the hand: raised beside the rim, or flat on the skin
-    if TAP_AT[k]:
-        f[(42, 39)] = SKIN
-        f[(43, 39)] = SKIN_SH
-        f[(44, 39)] = '#B4502E'
-        f[(45, 38)] = '#8A3424'
-    else:
-        f[(44, 35)] = SKIN
-        f[(45, 36)] = SKIN_SH
-        f[(45, 37)] = '#B4502E'
-        f[(46, 38)] = '#8A3424'
+    # the striking arm: the hand low on the skin, or up at the top of its stroke
+    sleeve = ('#CC6238', '#5E2218')
+    hand = (43, 41) if TAP_AT[k] else (42, 37)
+    limb(f, (47, 37), hand, 3.6, sleeve, sleeve, -1)
+    for (i, j, c) in ((0, 0, SKIN), (-1, 0, SKIN), (0, 1, SKIN_SH), (-1, 1, SKIN_SH)):
+        f[(hand[0] + i, hand[1] + j)] = c
 
 
 # ---- the art version's window
