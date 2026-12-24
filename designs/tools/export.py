@@ -188,6 +188,8 @@ COLLECTIONS = [
      "Pennsylvania in December: a white gorge, an old brick alley, boathouses in lights, warm pretzels and eagles on the ice."),
     ("illinois", "Illinois",
      "Illinois in December: sea smoke on the lake, palms under glass, a great station hall and eagles on a cold river."),
+    ("new-hampshire", "New Hampshire",
+     "New Hampshire in December: rime on a summit, surfers in the snow, a steam train climbing and a snowy owl on its post."),
 ]
 
 MEMBERS = {
@@ -451,6 +453,10 @@ MEMBERS = {
                  "starved-rock-eagles", "garfield-conservatory", "union-station-hall", "hot-dog-stand",
                  "skyline-from-the-point", "lakefront-skiers", "frozen-harbour", "shawnee-bluffs",
                  "two-rivers-meet", "cultural-center-dome"],
+    "new-hampshire": ["swift-river-ledges", "mount-washington-rime", "mountain-train-snow", "amoskeag-mills-snow",
+                 "portsmouth-market-square", "monadnock-summit", "rye-winter-surf", "snowy-owl-marsh",
+                 "winnipesaukee-overlook", "cathedral-ledge-view", "franconia-ridge-winter", "moose-alley-snow",
+                 "presidential-alpenglow", "general-store-stove"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
