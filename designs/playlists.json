@@ -1364,6 +1364,50 @@
     "opal-town-art",
     "road-train-art"
    ]
+  },
+  {
+   "id": "iowa",
+   "title": "Iowa",
+   "description": "Iowa in February: a full moon over a snowy farm, a packed small-town gym, piglets in deep straw and a farm auction, in animated pixel art.",
+   "soundtrack": "soundtrack-iowa",
+   "designs": [
+    "tenderloin-cafe-art",
+    "cardinal-windbreak-art",
+    "quilting-bee-art",
+    "loess-hills-snow-art",
+    "short-eared-owls-art",
+    "snake-alley-snow-art",
+    "decorah-eagle-nest-art",
+    "des-moines-skywalks-art",
+    "snow-moon-farm-art",
+    "piglets-straw-art",
+    "small-town-gym-art",
+    "amana-loom-art",
+    "dutch-letters-art",
+    "farm-auction-art"
+   ]
+  },
+  {
+   "id": "wisconsin",
+   "title": "Wisconsin",
+   "description": "Wisconsin on the ice: iceboats before the Capitol dome, caves hung with icicles, pond hockey, a night ski jump and Friday fish fry, in animated pixel art.",
+   "soundtrack": "soundtrack-wisconsin",
+   "designs": [
+    "mendota-iceboats-art",
+    "pond-hockey-art",
+    "superior-ice-caves-art",
+    "fresh-curds-art",
+    "willow-river-swans-art",
+    "cranberry-ice-art",
+    "supper-club-fish-fry-art",
+    "morning-milking-art",
+    "flying-squirrels-art",
+    "ski-jump-night-art",
+    "custard-stand-snow-art",
+    "snow-carvers-art",
+    "cana-island-ice-art",
+    "kites-on-ice-art"
+   ]
   }
  ]
 }
