@@ -10,6 +10,7 @@ The face: the same people and fire; the point overhead lies beyond the top right
 """
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -194,23 +195,24 @@ HEADS = {
 SEAT = ['.kkqttttTTT...', '.kkqqtttttTT..', '..vvvvvvvqtT..', '..l....l.qtT..', '.l......lqtT..', '.l.......uuUU.']
 KID = ['.kkqttttTT...', '..vvvvvqtT...', '..l...lqtT...', '.l.....uUU...']
 # the rows of each body, with its chair; a body may reach above the neck (a raised arm, a mug at the lips)
+# An arm is as long in every pose, from the shoulder over the elbow to the hand: about 6.1 px on the child, 7.4 on the two with mugs, 6.4 to 7.1 on the man.
 BODIES = {
     'woman': {
         'hold': ['K..ffccC......', 'Kk.fcccC..ww..', 'kkffcccc..wW..', '.kffcfcccCsW..', '.kkfccfffCs...'] + SEAT,
-        'sip': ['........ww....', '.......swW....', 'K..ffccCsC....', 'Kk.fcccCCC....', 'kkffcccfC.....', '.kffccccC.....', '.kkffcccC.....'] + SEAT,
+        'sip': ['........ww....', '.......swW....', 'K..ffccCsC....', 'Kk.fcccfCC....', 'kkffcfccCC....', '.kffccfffC....', '.kkffcccC.....'] + SEAT,
     },
     'elder': {
         'hold': ['K..ffccC......', 'Kk.fccccC.ww..', 'kkffccccC.wW..', '.kffcfcccCsW..', '.kkffcfffCs...'] + SEAT,
-        'sip': ['........ww....', '.......swW....', 'K..ffccCsC....', 'Kk.fccccCC....', 'kkffcccffC....', '.kffcccccC....', '.kkffccccC....'] + SEAT,
+        'sip': ['........ww....', '.......swW....', 'K..ffccCsC....', 'Kk.fcccfCC....', 'kkffcfccCC....', '.kffccfffC....', '.kkffccccC....'] + SEAT,
     },
     'child': {
-        'point': ['...........s.', '...........S.', '..........cC.', '..........cC.', 'K..ffcC..cC..', 'Kk.fccccCC...', '.kffcccCC....', '.kkffccC.....'] + KID,
+        'point': ['..........s..', '.........sS..', '.........cC..', 'K..ffcC.cC...', 'Kk.fccccC....', '.kffcccC.....', '.kkffccC.....'] + KID,
         'rest': ['K..ffcC......', 'Kk.fccC......', '.kffccccC....', '.kkffcffssS..'] + KID,
     },
     'man': {
-        'stand': ['..ffccC...', '.ffcccCC..', '.ffccccC..', '.ffcccc.ww', '.fffcfcCsW', '.fffcfffsW', '.zfccccC..', '..ffcccC..', '..qqttT...', '..qqttT...', '..qqttT...', '..qq.tT...', '..qq.tT...', '..qq.tT...', '..uu.uUU..'],
-        'reach': ['....ffccC.....', '..ffccccCC....', '.ffcccccccC...', '.ffccccffccC..', 'zffccc..fcC...', 'wwqqtT...cC...', 'wWqqttT..fC...', '..qqttTT.sS...', '..qq.tTT..s...', '..uu..uUU.....'],
-        'lay': ['....ffccC.....', '..ffccccCC....', '.ffccccccCC...', '.ffcccc.fCCs..', 'zffccc.....S..', 'wwqqtT........', 'wWqqttT.......', '..qqttT.......', '..qq.tT.......', '..qq.tT.......', '..uu.uUU......'],
+        'stand': ['..ffccC...', '.ffcccCC..', '.ffccccC..', '.ffcccc.ww', '.fffcfcCsW', '.fffcfffsW', '.ffccccC..', '.fffcccC..', '.zzqttT...', '..qqttT...', '..qqttT...', '..qq.tT...', '..qq.tT...', '..qq.tT...', '..uu.uUU..'],
+        'reach': ['....ffccC.....', '..ffccccCC....', '.ffcccccccC...', '.ffccccffccC..', 'fffccc..fcC...', 'ffqqtT...cC...', 'zzqqttT..fC...', 'wwqqttTT.sS...', 'wWqq.tTT..s...', '..uu..uUU.....'],
+        'lay': ['....ffccC.....', '..ffccccCC....', '.ffccccccC.s..', '.ffcccc.fC.sS.', 'fffccc..fCcC..', 'ffqqtT..fcC...', 'zzqqttT.......', 'wwqqttT.......', 'wWqq.tT.......', '..qq.tT.......', '..uu.uUU......'],
     },
 }
 # where the neck joins: (the head's first column, rows from the foot up to the head's last line) for each body
@@ -495,12 +497,22 @@ def frame_at(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, twelve digits each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([[int(c[i:i + 4], 16) for i in (0, 4, 8)] for c in re.findall('.{12}', '08BF127535090C8022804A800C8024803F800E80318057800EA32A5154800F8038805A8010803280458010804580618010804C80648010A023A04F8511805280688011950F0526B8128059806B80128060806E8012E23E066068148037675F74148068807080169E443166D816DA2A82537C17807080718019171CE840E319DA2C0C5FAD19F15CE073891B7A42525F121C0436DD5C2C1C297F2674291C752CE859B91D2275BB7E621E0625D05C621EF21A0355F61F80848086801F81395863A320CB4E5465E820DF6BA97773210C4EC87161211A8F72775E2216442B654B226F30EF620323801F804880240759B669E625804880468025FB65636C6526003B9267C62680A0807A80281822F3670628C18F2E8370295648066CF929BA5719796629D0721F703E29EE5D4170F42A433F476EB42ACE299472E62AF452916EEA2B7B24974C892C2D330D6C412C74353558672C82686C72F62D8D4660788D2ECF747474ED2F892F2A7C67304C802C75D63080A080948032C753877F5733026169781A336A3D3171C03384287E4F6D33AB4BF972EE34355D199A8935318DF17996370D77A97AF137262D5F797E378D6CC97A7A383545F980EC38AF586B77FE393A83E47CAA399143CB754739B2329382A23AE545EC69F63BC290A27EC33C073B3E781A3C586AC0A7443C80B08082803CF858C7834F3D149B6A7E473D52654A7C973DC34FC479123EFE343D88CF3F63264735913F682EB64FCE4001AFB09B8040808880A48040FF7B9D805A4183470479C143253C61846A439A879382E4439C76B8B6B843E55D5E7E774465300F812B44819DC1835A45493EAA7A4D45E9727381E74638539B7C9A46504A0687ED473B94E2851948F934F4899C4968692982004A074A807CBC4A4BA65284364A715FA380194AFA83B393724B8034804F804D457B1085604D7E41AF81044E0F571781104EB89A9CB56351223AAC8D7152624E27830C52808280BD80528C8D60880E52A0622E864153AAA4F28A3354CB7FFA881C558B50AD70C7569845FF862457733A9A4F61579659BF81FB581FB18F898E5887718C88C659EC48CA8EE25C1935E6364C5C9F509A879C5D323CA993135D588E1D9A445DA7607387AA5E436ED99D2C603582398C8260808F80C6806097B3D38ED8624B70318C71637F40844F7D63A74A315E80656D540F8C416680218049806744453F9C8567E67B19B033680861B78C436899BE0A902D697095838E8E6980D380A6806E809C80CF806E875837902E6EFE6D728E3B6F8A8149929B7080B780C8807280488F4C7772805BC56AF472DA65CA7F5C772F5FAD944A77E39C92B36878514B229D2978807C8088807884C9B296467A8048803A807C2786A3B4B47C80A880D8807E06770C95837EC485779A2180176BB0951D807B50854A8280805880B4808780C880CF8089B6D6099C918C802A8046808D806680BD808E68586848558F3A755D7E5D8F807880518090B47FD59C9C9380B780A08094806F06571B9A1AA71CC8C59B27E1DDA3569C58606C466C9C80BF34E261A052789E58F8A280A880B880A280D180CF80A44E96C45180A480C580AA80A78054803780AA97EA86ACE2AAE86D6E49FCAC80A880A280B08084807880B18036808580B28076805180B3808B806080B48E92A6D884B8805E803480B9807B80A080BB70F380B780BB807D804D80BCC9A4EDDAEDBE697FE038CEBE8082805A80BE80E180CB80BF80B0805D80C080CC80E280C380BC80B080C580C2805880CA80413A2EAECA808C805080CC80D080D880CC80FC80C280CD8078803880CF25AAFC7B39D080D9806F80D64D9A906CE5DA809A805480DC80BF809180DE80A5807880DF805780A280E18051802980E4E5B0BE8485E680D180A880E80AA0F547D0EC80BB809080F02CB8A041C0F4805E802680F4808480B880F680EF80E280F7806E802880F780CF80AA80FB63859C2CD5FF10D7A15F5EFF809E803080FF80AC803C80FF80CA805280FF80E1807A80FF80EA809780')])
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        pose = [np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)]
+        pose = [hold(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)]
         _CACHE[art] = np.stack([pose[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
