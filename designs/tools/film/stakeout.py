@@ -22,6 +22,7 @@ frames in tones close to what is behind them, and a drop lights a pixel once.
 
 The face has the night sky alone behind the clock, with the diner low under it. The art version shows the
 windscreen up to the roof, with a larger diner and a mirror that holds two pairs of tired eyes."""
+import functools
 import math
 import os
 import sys
@@ -62,6 +63,7 @@ HER = {0: 'bored', 3: 'yawn', 7: 'watch', 23: 'lower', 26: 'duck', 30: 'elbow', 
        41: 'bag', 43: 'hold', 45: 'bite', 47: 'bored'}
 # the large one
 HIM = {0: 'sleep', 31: 'start', 33: 'salute', 36: 'look', 38: 'shrug', 40: 'take', 42: 'eat', 45: 'sleep'}
+LEAN = {0: 0, 23: 1, 26: 2, 27: 3, 29: 4, 30: 5, 32: 4, 39: 3, 41: 2, 43: 1, 47: 0}       # how far she comes over to him
 COOK = {0: 'wipe', 8: 'slide', 11: 'rest'}
 GUEST = {0: 'sit', 14: 'up', 16: 'walk', 18: 'near', 20: 'watch', 24: 'lower', 26: 'wave0', 27: 'wave1', 29: 'wave0',
          32: 'walk', 34: 'sit', 36: 'fork', 39: 'sit', 42: 'fork', 45: 'sit'}
@@ -90,20 +92,34 @@ def segment(ax, ay, bx, by):
     return [(round(ax + (bx - ax) * i / m), round(ay + (by - ay) * i / m)) for i in range(m + 1)]
 
 
-def arm(f, pts, tones, hand, thick=3):
-    """A sleeve along a line of points, its upper side lit, with a hand at the end."""
-    px = {}
-    for a, b in zip(pts, pts[1:]):
-        for x, y in segment(*a, *b):
-            for j in range(thick):
-                for i in (0, 1):
-                    px[(x + i, y + j)] = tones[min(j, len(tones) - 1)]
-    x, y = pts[-1]
-    for i in range(3):
-        for j in range(3):
-            if (i, j) not in ((0, 0), (2, 2)):
-                px[(x + i, y + j)] = hand[0] if j == 0 else hand[1] if j == 1 else hand[2]
-    f.update(outline(px))
+HIS_BONE, HER_BONE = 11, 10.2                         # half an arm, shoulder to elbow and elbow to hand, the same in every pose
+
+
+def elbow(a, b, bone):
+    """The elbow between shoulder a and hand b: it hangs below the way from one to the other, and out in front of a
+    raised hand. The build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = math.hypot(dx, dy)
+    assert far <= 2 * bone, ('out of reach', a, b, round(far, 1))
+    out = math.sqrt(bone ** 2 - far ** 2 / 4) / far * (1 if dx > 0 else -1)
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def arm(f, a, b, bone, tones, hand, over=None):
+    """A sleeve three pixels thick from the shoulder a over its elbow to the hand b, its upper side lit; the hand is
+    four pixels wide. What it holds (`over`) goes between the sleeve and the hand."""
+    m = elbow(a, b, bone)
+    way = [q for u, v in ((a, m), (m, b)) for q in segment(*(math.floor(c + 0.5) for c in (*u, *v)))]
+    sleeve = {(x + i, y + j) for x, y in way for i, j in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))}
+    px = outline({(x, y): tones[0 if (x, y - 1) not in sleeve or (x - 1, y) not in sleeve else
+                                    2 if (x, y + 1) not in sleeve or (x + 1, y) not in sleeve else 1] for x, y in sleeve})
+    # no dark edge at the shoulder, where the sleeve grows out of the coat
+    f.update({q: c for q, c in px.items() if q in sleeve or math.dist(q, a) > 6 or f.get(q) not in tones})
+    if over:
+        over()
+    x, y = (math.floor(c + 0.5) for c in b)
+    f.update(outline({(x + i, y + j): hand[max(0, j)] if j < 2 else hand[2] for i in range(-2, 2) for j in range(-1, 2)
+                      if (i, j) not in ((-2, -1), (1, 1))}))
 
 
 # ---- where everything is
@@ -402,6 +418,8 @@ def inside(own, p, k):
         hand = {(hx, hy): PAL['F'], (hx + 1, hy): PAL['f'], (hx, hy + 1): PAL['f'], (hx + 1, hy + 1): PAL['f']}
         for j in range(2, 5):
             hand[(hx, hy + j)], hand[(hx + 1, hy + j)] = PAL['M'], PAL['n']
+        for i in range(hx + 2, x + 2):                            # his elbow, back to the shoulder
+            hand[(i, hy + 4)] = PAL['n']
         fork = {}
         rows(fork, hx - 2, hy - (6 if art else 4), FORK if art else [FORK[0], FORK[1], FORK[3], FORK[4]])
         px.update(outline({**fork, **hand}))
@@ -607,19 +625,18 @@ def large(f, p, k):
     hat = {'sleep': breath + 1, 'eat': 1, 'start': -6 if p.art else -3, 'salute': -3, 'look': -2, 'shrug': -2, 'take': -1}[pose]
     rows(f, x, y + hat, HAT)
     sleeve, hand = (PAL['C'], PAL['C'], PAL['c']), (PAL['F'], PAL['f'], PAL['s'])
+    a, his = (14, y + 26), (HIS_BONE, sleeve, hand)
     if pose == 'salute':
-        arm(f, [(13, y + 26), (22, y + 19), (19, y + 9)], sleeve, hand)
+        arm(f, a, (24, y + 9), *his)
     elif pose == 'take':
         if k == 40:
-            arm(f, [(14, y + 24), (32, y + 17)], sleeve, hand)
+            arm(f, a, (33, y + 18), *his)
         else:
-            arm(f, [(14, y + 25), (24, y + 20)], sleeve, hand)
-            rows(f, 23, y + 14, NUT)
+            arm(f, a, (33, y + 18), *his, lambda: rows(f, 33, y + 13, NUT))
     elif pose == 'shrug':
-        arm(f, [(14, y + 26), (22, y + 20)], sleeve, hand)
+        arm(f, a, (27, y + 19), *his)
     elif pose == 'eat':
-        rows(f, 15, fy + 5, NUT)
-        arm(f, [(12, y + 26), (18, y + 22)], sleeve, hand)
+        arm(f, a, (20, y + 22), *his, lambda: rows(f, 15, fy + 5, NUT))
 
 
 HEAD = ["..........kkkk....",
@@ -669,8 +686,7 @@ def eyes_of(f, x, y, how):
 def small(f, p, k):
     """The small detective: bored, watching, caught."""
     pose = at(HER, k)
-    x, y = 45, 33 + p.car
-    d = p.dash
+    x, y = 45 - at(LEAN, k), 33 + p.car
     dy = {'duck': 13, 'lower': 0, 'sigh': 1}.get(pose, 0)
     if pose == 'duck' and k in (26, 29):
         dy = 6
@@ -695,25 +711,23 @@ def small(f, p, k):
     else:
         for i in (2, 3, 4):
             f[(fx + i, fy + 15)] = PAL['u']
+    hers = HER_BONE, sleeve, hand
     if pose == 'watch':
-        rows(f, x - 5, y + 7, ["kkkkkkkkk.", "kJXhhXhhkk", "kZXhhXhhhk", "kJXhhXhhkk", "kkkkkkkkk."])
-        arm(f, [(x + 5, y + 20), (x + 1, y + 13)], sleeve, hand)
+        arm(f, (x + 6, y + 21), (x - 2, y + 13), *hers,
+            lambda: rows(f, x - 5, y + 7, ["kkkkkkkkk.", "kJXhhXhhkk", "kZXhhXhhhk", "kJXhhXhhkk", "kkkkkkkkk."]))
     elif pose == 'lower':
-        rows(f, x - 6, y + 14, ["kkkkkkkkk.", "kJXhhXhhkk", "kZXhhXhhhk", "kJXhhXhhkk", "kkkkkkkkk."])
-        arm(f, [(x + 5, y + 21), (x - 1, y + 17)], sleeve, hand)
+        arm(f, (x + 6, y + 21), (x - 2, y + 19), *hers,
+            lambda: rows(f, x - 6, y + 14, ["kkkkkkkkk.", "kJXhhXhhkk", "kZXhhXhhhk", "kJXhhXhhkk", "kkkkkkkkk."]))
     elif pose == 'elbow':
-        far = k in (31, 32)
-        arm(f, [(x + 4, y + 20), (21 if far else 28, y + 18)], sleeve, hand)
+        arm(f, (x + 3, y + 20), (23 + (k > 31), y + 19), *hers)
     elif pose == 'point':
-        arm(f, [(x + 4, y + 20), (x - 5, y + 13)], sleeve, hand)
-        f.update(outline({(x - 7, y + 13): PAL['E'], (x - 6, y + 13): PAL['E']}))
+        arm(f, (x + 3, y + 20), (35, y + 5), *hers)
+        f.update(outline({(32, y + 3): PAL['E'], (33, y + 4): PAL['E']}))
     elif pose == 'bag':
-        rows(f, x - 3, y + 15, BAG)
-        arm(f, [(x + 8, y + 20), (x + 4, y + 18)], sleeve, hand)
+        arm(f, (x + 8, y + 20), (x - 2, y + 20), *hers, lambda: rows(f, x - 3, y + 15, BAG))
     elif pose in ('hold', 'bite'):
         low = 4 if pose == 'hold' else 0
-        arm(f, [(x + 6, y + 22), (x - 2, y + 17 + low)], sleeve, hand)
-        rows(f, x - 6, y + 11 + low, WHOLE if pose == 'hold' else NUT)
+        arm(f, (x + 7, y + 21), (x - 2, y + 17 + low), *hers, lambda: rows(f, x - 6, y + 11 + low, WHOLE if low else NUT))
 
 
 def mirror(own, k):
@@ -850,9 +864,21 @@ def steady(frames):
     return frames
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = [int(v, 16) for v in '0C5C 0B13 2239 0E80 4480 3480 0E82 0CDC 268C 114F 0E47 2ADD 1446 0FF3 2EF9 1480 0B80 1C80 1580 5E80 7080 1BB1 130F 3882 1BD3 122A 311E 1BFE 25D3 43F7 1C80 5C80 7880 1E80 1491 2E85 1E80 7880 5080 1E80 7C80 8880 1F80 8C80 9480 1F9F 1D19 31FD 205D 3144 4F6C 2083 2542 34AB 2180 2D61 37DC 2280 366B 3B81 22A0 4382 5CA5 2380 3F80 3F2A 24F8 12EA 3926 260A 181B 44FD 2783 3409 5670 2876 1AA3 3881 298A 42F9 61B6 2A79 248B 5073 2A86 3073 6C59 2C80 9C80 A480 2D18 16AF 3FA2 2D26 4AB6 6990 2E1C 5755 721E 2E4C 3D77 61DA 2EBB 6BD3 8008 2F30 1BF3 4BB2 2F80 A080 9C80 30B2 2417 3808 30D1 6220 7B39 31D4 7F2A 8EE3 3200 3A8D 4D8A 3226 3343 47D5 329E 735F 881A 3307 88F2 9591 3480 B080 7080 3528 94D8 9F6C 36A7 17E5 45D1 36B7 A023 A7F4 384B AD17 B1E3 3910 B786 B883 3A80 4A80 9C80 3A80 5280 4480 3A80 C380 C180 3A81 2686 487A 3C80 E480 D880 3D00 2A80 60AA 3DF3 38B3 5CF3 3E80 7480 9080 3F8D 1A60 4B83 3F9C 2E93 4332 4056 3527 3F47 4480 4B80 8680 45A1 8F42 96A4 4880 5580 A080 4880 C880 BC80 489D B85A B0CF 48E3 1D90 542B 4A1A 3318 4C4D 4A80 8880 C880 4C80 3480 549A 4EA1 3B21 40FA 5080 3080 2C80 50D4 53F4 6DEE 514C 2A80 6833 5380 C880 C880 53A6 5E78 A3DD 5480 E080 8C80 54A0 1EC0 5AA0 54F1 27CB 59CF 57DE 400D 49EC 5880 9880 9D80 591A 5847 7A0F 5A7F 4C7F 887E 5A8A 207D 3880 5B2A 459C 40AD 5C7C 3C80 6080 5C80 5880 A080 5E43 9EC7 B018 5E80 7A80 5280 5FE0 2AB1 5D15 6025 3899 55B2 6180 AF80 B180 61CE 54C7 5ADC 6347 858D 993A 6384 ECC3 E32C 656C 8EF6 A644 65FA 4D29 422D 6688 9F04 A204 674E B5F0 C10B 6A80 3A80 2880 6B41 5C8B 9309 6C80 8480 DC80 6C80 FF80 F080 6CF3 5083 4A35 6EDD 2F7C 655D 6F80 A380 A580 6F80 B680 AE80 6FEC E480 E4F9 739F 788C 9286 7480 2A80 4080 763A 670B 6B0B 787B 707A 9C80 7917 4468 5CDD 79F8 5B08 4A1B 7A5B 3370 6BEA 7A7D 4A7E 3480 7B58 AE09 C344 7BBF 7BF2 9C16 7C7C 5C8A 807D 7CD1 53F0 549F 7CD5 9012 DD43 7E48 74CA A7CA 816E 6D8F 8013 8280 2E80 3FD5 8280 3B80 2E80 82F2 61E4 4C20 8363 C363 D0D5 83D5 BC2A BA2A 869C 698B 93AD 89C0 6850 4AC3 8A14 4A49 3CB7 8A80 E480 EC80 8AE1 3851 73BE 8C00 86F4 99A2 8C7E 7C84 B081 8C80 2480 3080 8C80 AA80 6880 8E80 5080 2480 8EF3 80A3 8939 9080 A480 A980 91B6 7D78 6680 9207 A27C E2DF 950F 7DD1 7F1B 9513 70F0 4D33 9641 7624 8C19 9668 5881 3A7A 9A80 C580 BB80 9AEA 3D85 7B2C 9B80 B880 B580 A1B3 7A74 4D52 A2A7 B471 EE36 A5EC BD6F B86F A71C AEE6 CA4C A85C 9CA2 D034 A880 4080 4C80 A880 4480 2480 A880 6C80 4480 ABF7 7B28 9624 AC36 96EC A0B6 AF31 CB31 E3CE B080 2880 4080 B080 6880 5080 B080 7080 2C80 B1DA A635 A7F7 B477 E480 FF62 B570 4560 8754 B7F6 82C7 4E95 B852 BAFB D3AD B880 6C80 4880 BA93 7CE2 9D44 BC80 D080 C780 BD22 96D9 7498 BD93 CC5D F636 BF80 4D80 5E80 C07E 3881 4881 C18D 9360 4F7B C247 A29C 89B0 C439 A1FC ABA6 C609 4AF9 8E85 C880 7080 3C80 C880 7880 3880 CD80 EB80 FF80 D052 A3DA 7C4D D080 8080 3880 D28A B160 B52D D4A2 C817 CE2A D4ED A2C9 5136 D708 DB00 F477 D736 AE80 8B3C D880 D480 EC80 D9AC 5121 97B3 DEB3 C14C E7CC E07F 9A80 707F E080 7080 2C80 E080 9880 A880 E122 B04E BA41 E1F9 BE15 9C9B E280 E50E E563 E474 E882 FF80 E480 9A80 6880 E680 B180 5180 E880 4080 4880 E880 4C80 5080 E880 6480 2C80 E880 B680 7A80 EB80 CB80 B180 EC80 A080 D480 EC80 E680 CC80 EE80 E880 F080 F00C 7BD0 783F F076 6A7D 6489 F07B B07B 607E F080 7080 6080 F080 A080 3C80 F12A E3D5 B9D5 F200 A782 4B85 F27E F481 FF80 F2A4 8A36 C636 F366 9575 8F7A F490 EFF9 E85E F67D F101 F406 FF26 DD72 986D FF36 E775 A609 FF49 DB1C 892A FF57 788F 507E FF7C 7C7B B880 FF80 5C80 A880 FF80 6A80 6080 FF80 7800 6D40 FF80 8C80 C480 FF80 A080 5080 FF80 AB80 9E80 FF80 B880 DC80 FF80 C880 9880 FF80 D280 7A80 FF80 D780 7280 FF80 E780 9A80 FF80 F080 D080 FF80 F6D5 F0C4 FF80 FF80 FF80'.split()]
+HELD = [HELD[i:i + 3] for i in range(0, len(HELD), 3)]
+
+
+@functools.lru_cache(None)
+def hold(colour):
+    """A colour in the nearest of the held ones."""
+    near = min(HELD, key=lambda c: sum((v - h // 256 - (h % 256 - 127.5) / 256) ** 2 for v, h in zip(rgb(colour), c)))
+    return '#' + ''.join(f'{h // 256:02X}' for h in near)
+
+
 def paint(v):
     """Print the frames: what never changes goes into the backdrop, the rest into one layer."""
-    frames = steady(compose(v.art))
+    frames = [{q: hold(c) for q, c in f.items()} for f in steady(compose(v.art))]
     moving = [dict() for _ in frames]
     for p in frames[0]:
         cs = [f[p] for f in frames]
