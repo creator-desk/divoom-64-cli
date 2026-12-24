@@ -391,13 +391,27 @@ def limb(T, pts, name, tone, thick=2):
                 T.dot(x, y + k, name, tone)
 
 
+BONE = 3.4                                                                  # half an arm, shoulder to elbow and elbow to the middle of the mitten, the same in every pose; a straight reach may add up to a pixel
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and mitten b, always on the outer side (side -1: the arm on the left as we see it); the build stops when the mitten is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 1, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(0.0, BONE ** 2 - far ** 2 / 4)) / far
+    return (a[0] + b[0]) / 2 + dy * out, (a[1] + b[1]) / 2 - dx * out
+
+
 def walker(T, F, head, nod, left, right):
     """F: the row under the boots; left, right: where the mittens are, from the walker's middle column and the ground."""
     T.sprite(BODY, AT - 4, F, INK)
     for side, hand in ((-1, left), (1, right)):
         sx, sy = AT + side * 4, F - 11
         hx, hy = AT + hand[0], F - hand[1]
-        limb(T, [(sx, sy), (hx - side, hy)] if len(hand) < 4 else [(sx, sy), (AT + hand[2], F - hand[3]), (hx - side, hy)], 'il_inkcoat', 4.0 if side < 0 else 3.4)
+        if hand[1] < 6 and abs(hand[0]) < 8:
+            T.dot(sx + side, F - 7, 'il_inkcoat', 2.4)                       # no lone light pixel between a hanging sleeve and the coat
+        limb(T, [(sx, sy), elbow((sx, sy), (hx + side / 2, hy), side), (hx - side, hy)], 'il_inkcoat', 4.0 if side < 0 else 3.4)
         T.put(box(min(hx, hx + side), hy, max(hx, hx + side), hy + 1), 'il_cloth_plum', 5.6)
         if side > 0 and hand[1] > 9:
             T.dot(hx + 2, hy - (hand[1] > 14), 'il_cloth_plum', 6.6)
@@ -409,6 +423,7 @@ def walker(T, F, head, nod, left, right):
 DOG = {
     'sit': ['.....kkkk....', '....kkkkkk...', '...kkkkkkw...', '...kkkkkkw...', '..kkkkkkww...', '..kkkkkkww...', 't.kkkkkk.k...', 'tkkkkkkk.k...', '.tkkkkk.ww...'],
     'low': ['.....kkkk.......', '....kkkkkk......', '...kkkkkkkk.....', '...kkkkkkwkkkk..', '..kkkkkkw...kww.', '..kkkkkkw....ww.', 't.kkkkkk.....', 'tkkkkkkk.....', '.tkkkkk.ww...'],
+    'shake': ['.....kkkk.......', '....kkkkkk......', '...kkkkkkkk..kww', '...kkkkkkwkkkkww', '..kkkkkkw.......', '..kkkkkkw.......', 't.kkkkkk........', 'tkkkkkkk........', '.tkkkkk.ww......'],
     'paw': ['.....kkkk.....ww.', '....kkkkkk...kww.', '...kkkkkkkkkkk...', '...kkkkkkwkk.....', '..kkkkkkw....', '..kkkkkkw....', 't.kkkkkk.....', 'tkkkkkkk.....', '.tkkkkk.ww...'],
     'stand': ['t.....kkkk...', 'tk...kkkkk...', '.kkkkkkkkkw..', '..kkkkkkkkw..', '..kkkkkkkww..', '..kkk..kkk...', '.kk.k..k.k...', '.k..k..k.k...', '.w..w..w.w...'],
 }
@@ -429,8 +444,8 @@ def dog(T, F, body, head, wag=0):
 
 
 # pose by pose: walker's head, nod, left mitten, right mitten; the dog's body and head
-DOWN_L, DOWN_R = (-6, 6), (5, 5)
-SHAKE_HI, SHAKE_LO = (-10, 9), (-11, 4)
+DOWN_L, DOWN_R = (-6, 5), (5, 5)
+SHAKE_HI, SHAKE_LO = (-10, 9), (-10, 7)
 
 
 def act(p):
@@ -438,19 +453,19 @@ def act(p):
     d = ('paw', 'on')
     if 3 <= p <= 9:
         w = ('glad', 1, SHAKE_LO if p in (5, 6, 9) else SHAKE_HI, DOWN_R)
-        d = ('low' if p in (5, 6, 9) else 'paw', 'on')
+        d = ('shake' if p in (5, 6, 9) else 'paw', 'on')
     elif 10 <= p <= 11:
         w, d = ('glad', 0, DOWN_L, DOWN_R), ('sit' if p == 10 else 'stand', 'on')
     elif 12 <= p <= 14:
         w, d = ('away', 0, DOWN_L, DOWN_R), ('stand', 'on' if p == 12 else 'away')
     elif p == 15:
-        w, d = ('right', 0, DOWN_L, (8, 7)), ('stand', 'away')
+        w, d = ('right', 0, DOWN_L, (8, 6)), ('stand', 'away')
     elif 16 <= p <= 19:
         w, d = ('right', 0, DOWN_L, (11, 12)), ('stand', 'up')
     elif 20 <= p <= 23:
         w, d = ('right', 0, DOWN_L, (9, 16)), ('stand', 'up' if p < 22 else 'away')
     elif 24 <= p <= 25:
-        w, d = ('away', 0, DOWN_L, (8, 7) if p == 24 else DOWN_R), ('sit' if p == 24 else 'low', 'away')
+        w, d = ('away', 0, DOWN_L, (8, 6) if p == 24 else DOWN_R), ('sit' if p == 24 else 'low', 'away')
     elif 26 <= p <= 29:
         w, d = ('away', 0, DOWN_L, DOWN_R), ('paw', 'away' if p < 28 else 'on')
     elif p == 30:
@@ -493,7 +508,7 @@ def scene(p, art):
     F = PLAN[art]['feet']
     w, d = act(p)
     lead(S, (SITS + 4, F - 7), (AT + w[2][0], F - w[2][1]))
-    dog(S, F, *d, wag=d[0] in ('paw', 'low') and p in (0, 1, 4, 5, 8, 9, 28, 29))
+    dog(S, F, *d, wag=d[0] in ('paw', 'low', 'shake') and p in (0, 1, 4, 5, 8, 9, 28, 29))
     walker(S, F, *w)
     im = np.zeros((N, N, 3))
     T.lay(im)
