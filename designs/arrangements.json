@@ -63,7 +63,9 @@
   "soundtrack-illinois": {"title": "Prairie Lakefront", "bridge": "seasons"},
   "soundtrack-new-hampshire": {"title": "Granite Rime", "bridge": "hearthside", "bpm": 110},
   "soundtrack-north-dakota": {"title": "Frozen Prairie", "bridge": "anthem"},
-  "soundtrack-australia": {"title": "Southern Summer", "bridge": "tide"}
+  "soundtrack-australia": {"title": "Southern Summer", "bridge": "tide"},
+  "soundtrack-iowa": {"title": "Snow Moon", "bridge": "nocturne"},
+  "soundtrack-wisconsin": {"title": "Blue Ice", "bridge": "postcard"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

@@ -34,8 +34,8 @@
   Hollow), Japan (14, Paper Lanterns), Alabama (14, Pecan Grove), Germany
   (14, River Castles), Pennsylvania (14, Keystone Snow), Illinois (14,
   Prairie Lakefront), New Hampshire (14, Granite Rime), North Dakota (14,
-  Frozen Prairie) and Australia (14, Southern Summer), each named after its
-  place.
+  Frozen Prairie), Australia (14, Southern Summer), Iowa (14, Snow Moon) and
+  Wisconsin (14, Blue Ice), each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.
