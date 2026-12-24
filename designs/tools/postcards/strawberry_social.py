@@ -502,7 +502,19 @@ def story_far(T, P, p):
         T.sprite(['Ww', 'Rr', 'RR', 's.'], x + 7, y - 5 - up, dict(W=('pe_social_cream', 9.0), w=('pe_social_cream', 7.0), R=('pe_berry', 7.4), r=('pe_berry', 6.4), s=('pe_skin', 7.2)))
 
 
-LEAN = {10: (1, 0), 11: (1, 1), 12: (2, 2), 13: (2, 2), 14: (1, 1), 15: (1, 1), 16: (1, 2), 17: (1, 2), 18: (1, 2), 19: (1, 1)}      # how far down and forward the grandmother leans, pose by pose
+# how the grandmother leans, pose by pose: her shoulders down, her head forward, and her shoulders forward
+LEAN = {10: (1, 0, 0), 11: (1, 1, 0), 12: (2, 2, 0), 13: (2, 2, 0), 14: (1, 1, 0), 15: (1, 1, 0), 16: (1, 2, 1), 17: (1, 2, 2), 18: (1, 2, 2), 19: (1, 1, 1)}
+BONE = 5.6                            # her upper arm, and her forearm to the wrist
+
+
+def elbow_of(a, b, side=1):
+    """The grandmother's elbow: her two bones never change length, and it is on the side of her body, or with side -1 on the other."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = math.hypot(dx, dy)
+    if far > 2 * BONE:
+        raise ValueError(f'the hand at {b} is {far:.1f} from the shoulder at {a}, the arm is {2 * BONE}')
+    bend = math.sqrt(BONE ** 2 - far ** 2 / 4) / far * side
+    return a[0] + dx / 2 - dy * bend, a[1] + dy / 2 + dx * bend
 
 
 def story_near(T, P, p):
@@ -521,17 +533,18 @@ def story_near(T, P, p):
         elif p in (7, 8):
             T.sprite(SMALL_BERRY, reach[0] - 1, reach[1], CAKE_INK)
     x, y = P['gran']
-    low, on = LEAN.get(p, (0, 0))                                                         # she leans: her shoulders come down, her head down and forward
-    T.sprite(GRAN[8:len(GRAN) - low], x, y, GRAN_INK)
+    low, on, over = LEAN.get(p, (0, 0, 0))                                                # she leans: her shoulders come down, her head down and forward
+    for shift in range(over + 1):
+        T.sprite(GRAN[8:len(GRAN) - low], x + shift, y, GRAN_INK)
     T.sprite(GRAN[:8], x + on, y - 12 + low + (low > 1), GRAN_INK)
-    rest = (x + 12, y - 1)
+    rest = (x + 13, y - 1)
     set_ = (cx + 1, cy - 18)
-    at, held = {11: ((11, by - 10), 0), 12: ((8, by - 8), 0), 13: ((8, by - 8), 1), 14: ((10, by - 12), 1), 15: ((cx - 5, cy - 20), 1), 16: ((cx - 3, cy - 19), 1), 17: (set_, 0), 18: (set_, 0), 19: ((cx - 3, cy - 18), 0), 20: ((cx - 5, cy - 17), 0)}.get(p, (rest, 0))
+    dip = min(by - 8, y + 5)                                                              # her hand at the bowl's berries
+    at, held = {11: ((11, dip - 2), 0), 12: ((8, dip), 0), 13: ((8, dip), 1), 14: ((10, by - 12), 1), 15: ((cx - 5, cy - 20), 1), 16: ((cx - 3, cy - 19), 1), 17: (set_, 0), 18: (set_, 0), 19: ((cx - 3, cy - 18), 0), 20: ((cx - 5, cy - 17), 0)}.get(p, (rest, 0))
     if held:
         T.sprite(BERRY, at[0], at[1] + 6, CAKE_INK)
-    a = (x + 8 + on // 2, y - 8 + low)
-    bend = {11: (12, y - 4), 12: (13, y - 3), 13: (13, y - 3), 14: (13, y - 3), 15: (x + 12, y - 2), 16: (x + 13, y - 2), 17: (x + 13, y - 2), 18: (x + 13, y - 2), 19: (x + 12, y - 2), 20: (x + 11, y - 2)}.get(p)
-    arm(T, a, at, ('pe_bay', 5.8), 8.0, elbow=bend)
+    a = (x + 8 + (over or on // 2), y - 8 + low)
+    arm(T, a, at, ('pe_bay', 5.8), 8.0, elbow=elbow_of(a, at, -1 if 11 <= p <= 14 else 1))         # out over the table while she is at the bowl
 
 
 # low over the grass: column, row, the pose each is brightest at
