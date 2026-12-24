@@ -20,7 +20,7 @@ Scale. Eye 1.5 m up; horizon on row 28 (art), 38 (face). Art: the shop about 8 p
 1.3 m up on row 32, the gull 0.6 m long on 15 px with its bill, the sheet of paper drawn at about 0.8 m instead of the parcel's 0.3-0.5 so that the chips read. Face: shop 7 and bench 18 px a metre.
 
 From the series: the uk_* ramps and the light text pair of cotswold_frost.py; beat, vn, ease, whole, colours, Tones, box, shifted as in whitby_harbour.py; the burst from giants_causeway.py. Its own: five
-ramps, `far`, `seawall`, `window`, `cook`, `mist_on_glass`, `shop`, `paving`, `lamps`, `spray`, `bench`, the parcel, the standing gull, `limb`, `person`, `steam`.
+ramps, `far`, `seawall`, `window`, `cook`, `mist_on_glass`, `shop`, `paving`, `lamps`, `spray`, `bench`, the parcel, the standing gull, `limb`, `elbow`, `arms_at`, `draw_arm`, `person`, `steam`, and the fixed colours with `inked`.
 """
 import os
 import sys
@@ -599,13 +599,13 @@ FACE = dict(k=('uk_hair', 1.0), s=('uk_skin', 3.6), S=('uk_skin', 5.2), e=('uk_j
 BODY = ['...cccccCcc...',
         '..ccccccCcccc.',
         '..cccccCcccccd',
-        '..ccccccCccdcd',
-        '..dcccccbccdcd',
-        '..dccccCcccdcd',
-        '..dcccccCccdcd',
-        '..dcccccbccdcc',
-        '..dccccCccccdc',
-        '..dcccccCcccss',
+        '..ccccccCccccd',
+        '..dcccccbccccd',
+        '..dccccCcccccd',
+        '..dcccccCccccd',
+        '..dcccccbccccd',
+        '..dccccCcccccd',
+        '..dcccccCccccd',
         '..dcccccbccccd',
         '.dccccccCccccd',
         '.LLLLLddLLLLLd',
@@ -622,11 +622,11 @@ BODY = ['...cccccCcc...',
         '..hhhh...hhhh.']
 BODY_F = ['..cccCccc..',
           '.ccccCcccd.',
-          '.cccccCcdcd',
-          '.dccccbcdcd',
-          '.dcccCccdcd',
-          '.dccccCccdc',
-          '.dccccbccss',
+          '.cccccCcccd',
+          '.dccccbcccd',
+          '.dcccCccccd',
+          '.dccccCcccd',
+          '.dccccbcccd',
           '.dcccCccccd',
           '.LLLLdLLLLd',
           'LLLLnMLLLLn',
@@ -636,6 +636,14 @@ BODY_F = ['..cccCccc..',
           '..nnM..nnM.',
           '..nnM..nnM.',
           '..nnM..nnM.']
+
+
+def elbow(a, b, bone, side):
+    """The elbow of an arm of two equal bones between shoulder and hand; side 1 or -1: which side of the line it bends to."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = max(np.hypot(dx, dy), .1)
+    out = side * np.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
 
 
 def limb(T, pts, wide, name, step):
@@ -668,6 +676,29 @@ def person_at(p):
     return 'sea', 1, 'lap'
 
 
+def arms_at(P, arm):
+    """Shoulder, elbow and hand of both arms: first the one toward the parcel, then the one that rests in the lap. Upper arm and forearm have one length in every pose."""
+    big = P['fascia'] is not None
+    x0, y0 = P['person']
+    bone = 6.6 if big else 4.9
+    S, R = ((x0 + 4, y0 + 10), (x0 + 12.4, y0 + 10)) if big else ((x0 + 3, y0 + 7), (x0 + 9, y0 + 7))
+    px, py = P['parcel']
+    hand, side = {'reach': ((px + 12, py - 6) if big else (px + 11, py - 6), -1), 'guard': ((px + 9, py - 5) if big else (px + 9, py - 5), 1), 'lift': ((px + 16, py - 6) if big else (px + 14, py - 6), -1),
+                  'mouth': ((x0 + 10, y0 + 7) if big else (x0 + 9, y0 + 5), 1)}.get(arm, ((x0 + 4.6, y0 + 20) if big else (x0 + 3.6, y0 + 14), 1))
+    rest = (x0 + 11.6, y0 + 20) if big else (x0 + 8.4, y0 + 14)
+    return (S, elbow(S, hand, bone, side), hand, True), (R, elbow(R, rest, bone, -1), rest, False)
+
+
+def draw_arm(T, a, e, w, big):
+    """A sleeve over the elbow, with a dark seam where it lies on the coat, and a hand wider than its cuff."""
+    edge = Tones()
+    limb(edge, [a, e, w], (3.4 if big else 2.4) + 1.6, 'uk_cloth_plum', 2.0)
+    T.put((edge.step >= 0) & (T.name == T.index('uk_cloth_plum')) & (T.step >= 0), 'uk_cloth_plum', 1.8)
+    limb(T, [a, e], 3.4 if big else 2.4, 'uk_cloth_plum', 4.0)
+    limb(T, [e, w], 2.8 if big else 2.2, 'uk_cloth_plum', 4.0)
+    T.sprite(['.SS.', 'SSSS', '.sss'] if big else ['SSS', '.ss'], int(round(w[0])) - (2 if big else 1), int(round(w[1])) + (2 if big else 1), dict(S=('uk_skin', 6.0), s=('uk_skin', 5.0)))
+
+
 def person(im, P, p):
     """In a plum buttoned coat, facing us with the head turned to the sea, a teal scarf streaming in the wind."""
     big = P['fascia'] is not None
@@ -689,27 +720,12 @@ def person(im, P, p):
     T.put(box(x0 + (4 if big else 3), y0 + neck, x0 + (10 if big else 8), y0 + neck), 'uk_cloth_teal', 6.4)
     T.put(box(x0 + (4 if big else 3), y0 + neck + 1, x0 + (10 if big else 8), y0 + neck + (1 if big else 0)), 'uk_cloth_teal', 4.4)
     px, py = P['parcel']
-    S = (x0 + 4, y0 + neck + 4) if big else (x0 + 3, y0 + neck + 2)
-    w = 3.4 if big else 2.4
-    if arm in ('lap', 'flinch'):
-        hand = (S[0] + 1.5, S[1] + (8 if big else 6))
-        pts = [S, (S[0] - 1.0, S[1] + 4), hand]
-    elif arm == 'guard':
-        hand = (px + 3, py - (8 if big else 6))
-        pts = [S, (px + 11, py - (10 if big else 7)), (hand[0] + 1, hand[1] - 0.5)]
-    elif arm == 'reach':
-        hand = (px + (10 if big else 8), py - (8 if big else 6))
-        pts = [S, (hand[0] + 4, hand[1] - 0.5), (hand[0] + 1, hand[1])]
-    elif arm == 'lift':
-        hand = (px + 16, py - 6)
-        pts = [S, (S[0] - 3, S[1] + 3), hand]
-    else:
-        hand = (x0 + (10 if big else 9), y0 + (7 if big else 5))
-        pts = [S, (S[0], S[1] + (5 if big else 3)), (hand[0] - 1, hand[1] + 1.5)]
-    limb(T, pts, w, 'uk_cloth_plum', 4.0)
+    for a, e, w, first in arms_at(P, arm):
+        if not first:
+            draw_arm(T, a, e, w, big)
+    a, e, hand, _ = arms_at(P, arm)[0]
+    draw_arm(T, a, e, hand, big)
     hx_, hy = int(round(hand[0])), int(round(hand[1]))
-    T.put(box(hx_ - 1, hy, hx_ + (1 if big else 0), hy + 1), 'uk_skin', 5.0)
-    T.put(box(hx_ - 1, hy, hx_ + (1 if big else 0), hy), 'uk_skin', 6.0)
     if arm == 'lift' or (arm == 'mouth' and p < 17):
         T.put(box(hx_, hy - (2 if big or arm == 'lift' else 1), hx_, hy - 1), 'uk_chippy_chip', 7.4)
     T.lay(im)
@@ -761,12 +777,68 @@ def frame_at(p, art):
     return scene(art, p)
 
 
+# the picture's colours, six hex digits each: fixed, so that a change to one figure moves no colour elsewhere
+PALETTE = ('0A0C140D1019113340143B48153447164450193D4F1A26501A4E581C27471D818D1E24301E45551F141A1F2B4C1F5860204959'
+           '224D5D232635233155246268253343255260285664286C702A37492A385C2A5A682B2B322C3B4E2E5F6C2E9A9B2F4052304476'
+           '313642313A5431405F324167336470343133343A4934787A354756372222373F5637466A376864386A743948703A3E4C3B3738'
+           '3C415A3C4C743C6F783CA6A23D4A5C3E44533F373140507840747C416D6E42484743445C443C36444B5C454E62457A8046286A'
+           '46547B487E7C49776E4A475D4A4A474AB2A94B4E534B53654D577E4E64804E65584E84884F3F3D515461515A6C516897536A87'
+           '537C88544D45545A815586795962725A5D675A5E845A6B695A708F5B55535D6F5B605146606287607694613B28615C5D618B95'
+           '62554C63827D638C78656870665C5667658A69594E696E81697D9A6990876CC6B76D949D6E688D6E91786F5F5571726D717E94'
+           '7189A473665E744492746C90756B78757D5E763C33776D8478513579614F7C80607C97787D441D7D68577D6F907D839F7E857C'
+           '7E96AE7FCFBE81756884684E85978B867291878BA5889C7789A1938BA2B78C98AA8D5D388D60A78E87818F759291461D926A41'
+           '94523994929094A1779588A198789298AEC09A6EB29D7E5B9E92A79EA8B3A05E36A17B92A29586A47A4AA49F93A4B8C6A8AB99'
+           'ABB39EAC94A6AEB2B9B0C1CBB38194B3BDC7B48D69B4A791B6C6CEBCC9D0BDAC8DBE7850BFB095C2A275C2BFB5C2CFD3C36F25'
+           'C53937C6A683C8C0AEC8D4D6C9B48ECA803DCD7B2AD09255D1DAD8D2B784D5C2A1D78B36D7BD8DD8CCB7DA9464DADFDBDCA270'
+           'DCDAD4DFCEADDFD9CEE0B840E2983BE39498E3A32FE3E4DEE4AC45E59E42E6A755E6B45CE7A97CE7B169E7BD72E9C48BEBA749'
+           'EDAB4DEDB77CEDDCC4EEEBDFEFE6D6F0B254F2D9A2F4D899F8F4E8F9DC8FFAE8C3FBCD61FBE5B5FCB848FCD66CFCDD86FDC25A'
+           'FFDE7CFFE5A9')
+# colours halfway between two of them, each with the one it takes
+TIES = ('1F2434232635 202732232635 252B32232635 253B4C2C3B4E 262A32232635 2734472A3749 27394D2C3B4E '
+        '273A4C2C3B4E 27495A224D5D 29384D2C3B4E 29394C2C3B4E 293A4B2C3B4E 2A3A4B2C3B4E 2A3B4A2C3B4E '
+        '2B2E3C253343 2B384C2C3B4E 2B394B2C3B4E 2C34442A3749 2C394B2C3B4E 2C3A4A2C3B4E 2C3F4F2F4052 '
+        '2D2E3C313642 2D36452A3749 2D384B2C3B4E 2D3B492C3B4E 2D3D512F4052 2E3032343133 2E3034343133 '
+        '2E384B2C3B4E 2E394A2C3B4E 2E3A492C3B4E 2E3E4F2F4052 2F35472A3749 2F36472A3749 2F364C2C3B4E '
+        '2F3750313A54 2F384A2C3B4E 2F394A2C3B4E 2F3B492C3B4E 2F3E4E2F4052 30374C2C3B4E 303946343A49 '
+        '303C4B2C3B4E 303C502F4052 304456354756 312D2B343133 313B4F313A54 313C4F2F4052 313D4E2F4052 '
+        '323E4D2F4052 32414B2F4052 33343A313642 334054373F56 343C56373F56 34424D2F4052 353D50373F56 '
+        '3543512F4052 354352373F56 354353373F56 35444E2F4052 35444F2F4052 3634373B3738 364352373F56 '
+        '364353373F56 364354373F56 364355373F56 364C5B3D4A5C 3734363B3738 373B4C343A49 373C4B343A49 '
+        '374359354756 37435A354756 38405A373F56 3941513A3E4C 394241424847 394353373F56 3943573C415A '
+        '3944573C415A 3A322F3F3731 3A41513A3E4C 3A4254373F56 3A42563C415A 3A44563C415A 3A4556354756 '
+        '3B40513A3E4C 3B43563C415A 3B44563C415A 3B455E3D4A5C 3B46573C415A 3C35343F3731 3C36343F3731 '
+        '3C3F543E4453 3C43563C415A 3C45573C415A 3C46573C415A 3D44573C415A 3D45573C415A 3D46593C415A '
+        '3E445E43445C 3E455D43445C 3E46583C415A 3F45583C415A 3F46583C415A 3F465943445C 3F465A43445C '
+        '3F465D43445C 3F465E43445C 3F48573E4453 3F7D7A487E7C 4039363F3731 4043593C415A 40475843445C '
+        '40475943445C 40475A43445C 40475C43445C 40475F43445C 40476043445C 404A59444B5C 404B59444B5C '
+        '404C57444B5C 414857444B5C 41485F43445C 41486043445C 414C60444B5C 41777340747C 42486043445C '
+        '42486143445C 434961454E62 444855444B5C 444861454E62 444F5E444B5C 454861454E62 455464454E62 '
+        '45757540747C 46475C43445C 46494B4A4A47 464F57444B5C 465167454E62 474A5F4A475D 475165454E62 '
+        '484B5E4A475D 485163454E62 494E66454E62 495161454E62 4A515F454E62 4E556A515A6C 4F5565515461 '
+        '4F5569515A6C 515468515461 515866515461 525866515461 535866515461 535E71596272 544A604A475D '
+        '545E70596272 555E6F596272 56504D5B5553 565D6F596272 58504C5B5553 5E6877656870 5E6878656870 '
+        '5F6572656870 5F6573656870 5F6674656870 626B7A656870 635C59615C5D 688F786E9178 6A452F763C33 '
+        '6B5B53665C56 6E7998717E94 6F7D9A717E94 7594787C9778 7E665184684E BAB8A7C8C0AE BABEA8C8C0AE '
+        'C2BEAFC8C0AE C5B393BFB095 CCB487C9B48E CEBDA7D5C2A1 DFD9BDEDDCC4 E59C3DE59E42 E9A344EBA749 '
+        'FFDF9AF4D899 ')
+INKS = np.array([rgb('#' + PALETTE[i:i + 6]) for i in range(0, len(PALETTE), 6)], float)
+
+
+def inked(im):
+    """The picture in its fixed colours, each pixel the nearest of them."""
+    exact = {tuple(rgb('#' + t[:6])): rgb('#' + t[6:]) for t in TIES.split()}
+    cols, back = np.unique(im.reshape(-1, 3), axis=0, return_inverse=True)
+    near = np.argmin(((cols[:, None, :] - INKS[None]) ** 2).sum(-1), axis=1)
+    out = np.array([exact.get(tuple(int(v) for v in c), INKS[n]) for c, n in zip(cols, near)], float)
+    return out[back.reshape(-1)].reshape(im.shape)
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: inked(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
