@@ -681,18 +681,37 @@ def angler(T, art, p, x, rail):
     T.dot(hand[0], hand[1] + 1, 'al_skin', 3.0)
 
 
+# the older man's cup arm, 6.6 px from shoulder to hand in every pose and the elbow always below: first column from the bow, first row over the rail; P p the sleeve, f F the hand
+CUPARM = {'rest': (20, 4, ['....Pp',
+                           '.fP.Pp',
+                           'FfpPPp',
+                           '...ppp']),
+          'sip': (21, 5, ['ff....',
+                          '.Pp.Pp',
+                          '.Pp.Pp',
+                          '.PpPPp',
+                          '..ppp.']),
+          'toast': (20, 9, ['.f....',
+                            'fF....',
+                            '.Pp...',
+                            '.Pp...',
+                            '..Pp..',
+                            '..PPPp',
+                            '...ppp'])}
+
+
 def older(T, art, p, x, rail):
     """An older man with fair skin and grey hair, a knitted cap and a yellow life jacket over a plum sweater, with something hot in a tin cup."""
     toast, sip = 17 <= p <= 23, p in (5, 6, 7)
     T.sprite(VEST, x + 21, rail - 1, dict(V=('al_cloth_yellow', 7.0), v=('al_cloth_yellow', 5.2), D=('al_cloth_yellow', 3.6), b=('al_cloth_yellow', 2.8)))
     T.sprite(OLDER['laugh' if 17 <= p <= 24 else 'look'], x + 21, rail - 5, dict(l=('al_skin', 9.0), s=('al_skin', 7.6), a=('al_skin', 6.6), e=('al_hair', 0.4), o=('al_skin', 5.2), O=('al_skin', 4.8), h=('al_hair', 9.0),
                                                                               H=('al_steel', 5.6), k=('al_denim', 3.0), K=('al_denim', 5.6)))
-    cx, cy = (x + 19, rail - 11) if toast else (x + 21, rail - 7) if sip else (x + 19, rail - 4)
-    limb(T, [(x + 25, rail - 4), (x + 22, rail - 5), (x + 21, rail - 9)] if toast else [(x + 25, rail - 4), (cx + 2, cy + 1)], 'al_cloth_plum', 4.4)
+    cx, cy = (x + 19, rail - 10) if toast else (x + 21, rail - 7) if sip else (x + 19, rail - 4)
+    ax, up, arm = CUPARM['toast' if toast else 'sip' if sip else 'rest']
+    T.sprite(arm, x + ax, rail - up + len(arm) - 1, dict(P=('al_cloth_plum', 5.4), p=('al_cloth_plum', 3.8), f=('al_skin', 8.0), F=('al_skin', 7.0)))
     T.put(box(cx, cy, cx + 1, cy + 1), 'al_denim', 3.0)
     T.dot(cx, cy + 1, 'al_denim', 4.6)
     T.put(box(cx, cy, cx + 1, cy), 'al_steel', 9.0)
-    T.put(box(cx + 1 + toast, cy + 2, cx + 1 + toast, cy + 2), 'al_skin', 8.0)
     return cx, cy
 
 
@@ -851,12 +870,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '0E80 2280 3080 1180 2880 3680 1480 0E80 1E80 1480 2F80 3B80 1680 1C80 3280 1780 3680 4080 1A7C 2E7B 357C 1A80 1280 2080 1B84 1D84 2CAE 1C80 8480 9080 1D82 3282 3888 1E80 4480 4C80 2063 3675 3CA9 235E 3A53 407D 2380 2380 3280 2380 4D80 5280 24BD 2694 3E38 264E 3E66 43D1 28E3 5625 5921 2981 4249 46FB 2B80 3680 5080 2C91 5E6B 5E84 2C9F 469A 4B0A 2E80 1E80 2880 2E94 3A66 42ED 3080 2E80 3C80 3104 4B72 4F0F 3399 35AA 4BAA 34C2 603D 62FA 3569 2745 46B9 35EC 4411 4800 363C 50A5 534F 3680 6980 6680 3780 AB80 A780 3A80 4E80 7480 3A8B 36E9 4239 3BA1 561A 5788 3E29 4E42 4C57 3EC2 2D91 4C38 3F1A 2AAB 3963 4080 7480 6D80 40DE 5B21 5B7D 419B 46DF 4411 4529 5634 536A 45DC 602B 5F87 45FE 3BF3 44C3 4680 5580 6F80 47F4 4C07 60EA 4946 3446 5035 4A80 7F80 7480 4B09 6616 6468 4BC4 4F86 3D57 4D13 4F79 4E4F 4D80 2680 2F80 4DA5 5350 6676 4F01 5ED2 5A67 4F96 6B42 686F 52AD 5604 411C 5311 3B08 53DB 5380 6B80 9080 53C9 5859 4C58 5476 439B 47DD 5480 8A80 7C80 54CB 7053 6C75 554B 699E 69C5 5780 5080 5680 5780 6580 8280 58BA 5BBD 50AF 5A80 2E80 3080 5AD5 74F9 7037 5BD1 6C2B 650D 5D24 41A6 57CB 5F5B 63A3 58AE 6080 6080 6D80 60C7 4DB0 4D7C 60DB 7A22 7437 6380 5C80 3B80 6480 5B80 5D80 652C 6A12 500C 661C 7722 6DF6 6680 7880 8C80 6807 7F15 76EE 6880 3680 3080 6980 8180 A080 6B46 5A46 55B1 6B62 6F9F 65DE 6DDE 842F 7B4D 6F16 6D9B 5C37 7080 6680 3A80 743A 8922 7F31 752C 8335 7600 761A 75AE 6876 76DC 7D5F 8023 77C0 42FF 41C0 7A80 8880 A080 7B06 8DFA 824C 7B46 7B4A 70B6 7C80 4880 9080 7E80 7080 3880 7EB0 8E67 9EF9 8080 83D0 871D 80B5 931D 8688 8240 6600 68E0 8457 85B0 7692 8480 5A80 4480 8613 9025 7FD4 8651 96E5 8A6A 8653 831A 6B97 8668 927C A683 8680 2180 3680 8683 4B81 3681 8A80 9980 A080 8AB8 99AD 8D8F 8AC2 88A3 8ADE 8C80 9680 A980 8D15 8C16 74C2 8D71 8123 82B1 8DE6 9598 84CE 8E80 7A80 3A80 8F68 755C 7184 904A 9DC6 900D 9180 4480 2E80 9186 657C 488A 927B 9B80 AC80 958F 92DF 7AFA 9680 8880 7A80 9708 A227 9511 9758 86EF 8AF1 9880 A080 AF80 9D3A A6A5 9933 9D80 8580 3C80 9DA6 80AB 7E13 9E80 A480 B280 9F29 8EFF 9096 9F4C 99B8 84BF A080 7080 AC80 A199 7EA8 747C A1E3 8B95 8805 A378 A496 938C A38F A04A 8C71 A480 2B80 3680 A480 A980 B580 A4F1 AA8D 9AC8 A580 5C80 3DD5 A780 B280 B580 A869 AD89 A11A A9C5 7CB1 6CB6 AA80 7A80 5080 AA9F AE9F B880 AC69 8F33 879D ACD0 83F5 7453 AD86 B0E3 A466 ADF7 70BB 5508 AE34 77C0 5F28 AF57 9810 9107 AFB4 A6FD 905F B023 B223 B923 B05E 8A96 7C04 B1E3 6E73 4662 B26D AB3E 979C B2AC 9116 74AC B2FF 811D 6788 B320 B47F A71A B371 7ECD 3D4F B3F6 B3EC B980 B5D3 A07B 95D9 B680 BE80 BC80 B6A4 99D2 8970 B747 8600 5987 B75B AFD4 9C7A B780 8180 3380 B99B B7F7 A9D2 BA51 B7E5 BA33 BA70 9379 7A81 BA83 A795 9E5E BB53 98CE 6BE3 BB57 A35E 8EF8 BC7A 8A43 6938 BE57 B104 AA64 BEB8 7B58 4F55 BF06 A347 7D75 BF5E BB31 BA80 BFA4 AD34 A206 BFC7 BC74 ADDC C036 9ADD 81D2 C126 7526 4380 C14E A879 9482 C161 B459 A41E C1EE A97F 8A1A C22D 8ABB 3B96 C2C5 9336 6298 C450 ADD7 908F C4F3 BE66 BB46 C627 A584 73E5 C682 A874 7E0D C6D3 C014 B314 C718 B324 9E5F C7D4 B900 AB3A C83B 8741 57D1 C88F B1E7 93C2 C90C 9051 31C4 CA01 C171 BAEA CA80 4380 3C80 CB2E AE81 7FA0 CB32 B2F8 8BC7 CB50 B8B2 A222 CC2D ACA3 7245 CCBC BD47 AFF3 CD75 B7DF 956D CDA2 BC71 A889 CE80 A091 6B73 CF3A C49F B8DC CFB1 C0BB B23D D057 A486 599A D280 AA52 7D52 D2B0 C529 B4DF D2D7 B490 7E81 D3DD 9EC5 40DD D5C7 C398 AE42 D5EE B7FD 8860 D780 4E80 4080 D7B3 C9C5 BB20 DA80 AC80 7480 DE01 D673 BFD1 DE67 CE2C B9D2 DE80 DC80 CB80 DF80 DE80 D180 E080 A280 7080 E65E DBF3 C4A2 E97B B47D 4085 EC80 7680 5A80 EC80 E880 D880 F080 BA80 8C80 F480 C080 4380 F880 C680 9A80 F9AA E76C CC97 FA80 F280 DE80 FC80 D880 7180 FC80 D886 B689 FF80 F080 D780'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene((p + START) % BEATS, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene((p + START) % BEATS, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
