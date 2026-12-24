@@ -1429,6 +1429,50 @@
     "bari-orecchiette-art",
     "vercelli-rice-fields-art"
    ]
+  },
+  {
+   "id": "nevada",
+   "title": "Nevada",
+   "description": "Nevada in December: red sandstone waves, ancient pines in snow, a great dam and a lonely highway diner, in animated pixel art.",
+   "soundtrack": "soundtrack-nevada",
+   "designs": [
+    "lonely-highway-diner-art",
+    "desert-city-lights-art",
+    "hoover-dam-arch-art",
+    "ward-charcoal-ovens-art",
+    "great-basin-bristlecones-art",
+    "lamoille-canyon-art",
+    "sand-harbor-tahoe-art",
+    "loneliest-road-art",
+    "mount-charleston-snow-art",
+    "red-rock-bighorn-art",
+    "cathedral-gorge-art",
+    "fire-wave-art",
+    "elephant-rock-art",
+    "basque-supper-art"
+   ]
+  },
+  {
+   "id": "spain",
+   "title": "Spain",
+   "description": "Spain at the end of winter: almond blossom on Mallorca, storks on old towers, a snowy volcano above the clouds and churros at breakfast, in animated pixel art.",
+   "soundtrack": "soundtrack-spain",
+   "designs": [
+    "alhambra-evening-art",
+    "caceres-storks-art",
+    "teide-snow-art",
+    "cuenca-hanging-houses-art",
+    "mallorca-almonds-art",
+    "ronda-bridge-art",
+    "calcots-fire-art",
+    "seville-oranges-art",
+    "retiro-rowing-art",
+    "galicia-barnacles-art",
+    "andujar-lynx-art",
+    "churros-chocolate-art",
+    "consuegra-mills-art",
+    "la-geria-vines-art"
+   ]
   }
  ]
 }
