@@ -516,12 +516,16 @@ BODY = [".hhhhh.", ".hhhhh.", ".hssss.", ".seses.", ".rsmsr.", ".ccccC.", "ccccc
         ".ccccC.", "..l.l..", "..b.b.."]
 
 
-def walker(px, x, foot, look, shade, glance=0, hand=1):
-    """Someone under an umbrella: x the left of the figure, foot the row they stand on, hand the side that holds it."""
+def walker(px, x, foot, look, shade, glance=0, hand=1, lift=None):
+    """Someone under an umbrella: x the left of the figure, foot the row they stand on, hand the side that holds it; lift: the row the free hand is raised to, beside the shoulder."""
     stem = x + (6 if hand > 0 else 0)
     box(px, stem, foot - 13, stem, foot - 4, look['p'])
     px.update(cut(UMBRELLA, dict(zip('oOun', shade)), x - 3, foot - 17))
-    px.update(cut(BODY, look, x, foot - 11))
+    body = cut(BODY, look, x, foot - 11)
+    if lift is not None:                            # the arm that hung at the side: its sleeve goes up from the shoulder to the hand
+        del body[(x, foot - 4)], body[(x, foot - 3)]
+        body.update({(x - 1, lift + 1): look['c'], (x - 1, lift): look['s']})
+    px.update(body)
     if glance:                                      # to the florist (-1), or up after the train (1)
         px.update(cut([".esess." if glance < 0 else ".ssese."], look, x, foot - 8))
     px[(stem, foot - 5)] = look['s']
@@ -540,7 +544,7 @@ TULIP = {(0, 0): '#FF5C88', (1, 0): '#FF9CB4', (0, 1): '#FF5C88', (1, 1): '#FF5C
 # the beat each thing happens on: (pose, its column, looks up, what it holds, whether only the doorway shows it)
 STORY = {3: ('stand', 14, 0, None, 1), 4: ('reach', 12, 0, None, 0), 5: ('carry', 13, 0, 'bucket', 0), 6: None,
          7: ('walk', 13, 1, 'flower', 0), 8: ('walk', 15, 0, 'flower', 0), 9: ('give', 16, 0, 'flower', 0),
-         10: ('give', 16, 0, None, 0), 11: ('stand', 15, 0, None, 0), 12: ('stand', 14, 0, None, 1),
+         10: ('give', 15, 0, None, 0), 11: ('stand', 15, 0, None, 0), 12: ('stand', 14, 0, None, 1),
          13: ('carry', 13, 0, 'bucket', 0), 14: ('reach', 12, 0, None, 0), 15: ('stand', 14, 0, None, 1)}
 BUCKET_OUT = [b <= 4 or b >= 14 for b in range(16)]
 
@@ -559,6 +563,7 @@ def florist(px, beat):
     if held == 'flower':
         hand = {'walk': (6, 8), 'give': (8, 6)}[pose]
         px.update({(x + hand[0] + i, 45 + hand[1] + j): c for (i, j), c in TULIP.items()})
+        px[{'walk': (x + 6, 55), 'give': (x + 8, 54)}[pose]] = ROSA['s']      # the fingers round the stem
 
 
 def cat(px, k):
@@ -642,9 +647,10 @@ def frame(k, art):
     lay(im, px)
     px = {}
     walker(px, 37, 62, BEN, ('#F0B848', '#FFE080', '#D09038', '#8C5834'), GLANCE[beat] if beat != 8 else 0)
-    walker(px, 25, 61, ANNA, ('#FF8C7C', '#FFB49C', '#E05C64', '#8C3450'), GLANCE[beat])
-    if beat in (10, 11, 12, 13):
-        px.update({(24 + i, (52 if beat != 11 else 51) + j): c for (i, j), c in TULIP.items()})
+    rose = {10: 52, 11: 51, 12: 52, 13: 52}.get(beat)
+    if rose:
+        px.update({(24 + i, rose + j): c for (i, j), c in TULIP.items()})
+    walker(px, 25, 61, ANNA, ('#FF8C7C', '#FFB49C', '#E05C64', '#8C3450'), GLANCE[beat], lift=rose and rose + 3)
     bicycle(px, 49, 63)
     lay(im, px)
     for (x, y) in px:
