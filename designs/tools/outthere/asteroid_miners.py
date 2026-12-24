@@ -24,6 +24,8 @@ import math
 import os
 import sys
 
+import numpy as np
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import outthere_kit as ok  # noqa: E402
 from outthere_kit import N, ease, glaze, held, mix, noise, ot, shine, swell  # noqa: E402
@@ -40,6 +42,17 @@ ok.register_ramps({name: ok.make_ramp(keys) for name, keys in {
     'ot_miner_gold':  ['#3A1430', '#8C4420', '#E09028', '#FFD058', '#FFF8CC'],
     'ot_miner_hull':  ['#0C2438', '#17506A', '#2E8C94', '#6CC8BC', '#D4F6E0'],
 }.items()})
+
+
+# The 236 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '0881 0999 26A8 0CC2 11E8 361A 129A 0DAA 3195 12DC 2C48 51C3 156E 4556 5D04 1932 110A 3CEF 19AC 5232 69C1 1B94 307E 5950 1CC7 2066 391E 1D08 14D1 43F1 1FEC 18F9 2FA7 21CF 6AB9 7CAF 2366 5229 7405 242E 188F 48A2 2454 1516 4D12 2624 313F 68F8 2A57 1B66 4DC6 2B63 1D1B 3C31 2B70 5E7E 6FBD 2CDF 3E62 5AAF 2D4D 1922 59D4 2E37 743F 834C 2EE1 2D8D 4132 3145 507D 8335 3243 345D 775C 3260 20AF 515D 3262 1E88 5D14 332A 233B 303C 36C8 241D 4810 36CF 1D2B 6778 38C2 96AC 9AB4 38D5 6EDC 8E40 3ACB 8324 8C36 3B17 26F5 39AC 3B1E 23E8 5E82 3B78 2581 5582 3C64 35AC 6107 3C9B 1897 3089 3D40 241A 4F6C 3E5B 3958 48C7 3EF9 20A0 734F 4121 2670 6432 4309 A1EF A169 434C 8E4F A32B 4374 69F6 990B 446F 2D4C 446A 448C 2AB4 5837 45AD 28DA 6E2F 4680 2D80 2E80 4851 22DC 827B 4944 1DE2 9B31 4A4A 3EDE 676D 4ABE 4C0B 5B88 4AE5 312D 3791 4B51 AAB1 A732 4BE4 5087 707C 4DF6 2ED1 6649 4EAD 30AA 5CA0 4EBC 6B0F 8E63 4F48 3520 4BA6 4F68 2C25 7B58 51C7 338E 5538 5367 3792 405F 53C1 2D7E 87BB 5417 2323 AA0C 5488 808A 9C72 550A B548 AD27 5530 3117 734B 5937 64DA 9DAD 5A04 5859 65A9 5C0B 3CE6 36AA 5DE8 3CDE 4D97 5E45 3A73 6020 5E82 3485 844F 5E8A 591F 80B6 5ECF 31C0 9465 5EE1 75E0 983D 603E BCE6 B458 60B5 289A BA12 6163 649C 892A 62AB 3B10 6C82 6580 8B80 A880 66ED 3B34 77C0 676D 36CC A09E 6A3E 44CD 4CD3 6AC8 3B3A 87A5 6B7D 2D82 C67B 6CA0 45E9 341A 6E3E 438D 6420 700A 6C7A 7923 704B CC0A BE8F 707B 615C 652A 70CE 7880 990D 70F7 4304 6FBF 72A6 30DA CDF5 7301 3CA9 B027 73E5 4351 7BA6 7531 49CF 5862 7714 42D1 86CB 7739 3F97 9D5D 788E 3396 D664 7A9F 4EC0 477D 7AD7 3AC6 20A1 7CC6 4649 929E 7E3B 85E6 A76C 7F86 368B DD71 7FD4 4C87 85E8 7FF6 4EE8 67F3 8116 4DAF 73EC 8262 6EBB 9AC5 83C8 4833 A136 8680 3980 E480 86E2 557A 45B2 87A3 54F8 5BAE 8A04 70B4 5FB4 8AC1 4B69 B637 8C87 88B6 A7E3 8C91 5A87 348E 8E7D 885D 8D83 8FB8 5053 9B71 9009 40A2 EDA7 9014 544E 8CA4 9072 7BCD 76BC 90BE C7C5 CCA6 91B8 56A2 81BA 91D6 D9A6 C9B1 9269 58C5 77BD 92D0 5BD6 6C08 9785 4F7E 23A6 9891 4A81 F080 98BB 92B9 96E4 9C18 6225 5023 9CA8 949F BCA5 9D75 59A4 A30A 9DA9 8794 B356 9E8D 5234 F269 A0FB 601A 9187 A378 64A6 8381 A461 5E0F B8D1 A492 EBA9 D3CC A49D 5977 F470 A651 687B 787B A7D8 B072 CBB6 A84C 443C 288A A87B D082 D87E A880 5DD5 23D5 A8A9 A486 C53D A8C8 6CE1 6E15 AA1E 54CF 5A53 AA87 607C F67D AC55 A5EA 7995 AC59 A0F4 A697 AE5C 562A 48D5 B004 4B8E 894A B1BE 69E5 F8B1 B24B 6D68 90C0 B480 6480 C080 B5C7 577A 3067 B5F6 6EA4 A6DB B70D 7278 85A4 B743 4C32 7A09 B833 FD33 DEE6 B880 3480 4080 B880 D880 E080 B8A1 78F9 5C86 B8A6 A364 CBB9 BA8D 78A3 7A8B BAF7 6EF7 250E BC7F 767C FB69 BE8D 7D88 7064 C0FE 697B 9A55 C292 7E6E FC83 C309 8086 913E C51C 7AA7 1EE7 C7A6 8768 FD71 C879 C472 DC80 C880 3880 3880 C880 9880 6880 CADE 86D5 6765 CBB1 8D4E A031 CBBB C220 BB93 CCA3 900F FE7A CCA5 D129 F3A2 CF99 824C 260E CFB1 91EB 7B75 CFD3 B4D7 A356 D217 9685 9765 D2AF 986D FF70 D322 B9ED E75B D480 7780 6380 D776 CE13 C2FB D9BC 9FA8 8E1C DA80 7C80 5180 DA9E 8BA8 671A DBF4 AB4F FF80 DCA0 E680 F088 DCD1 668E 496A DED3 BA27 C671 DEEA 9018 2A1E DF6E 9C24 74DD E055 8A2B 3C8D E080 3880 3880 E08C A889 8668 E3DA 6BB9 6EA1 E547 BBCC FF55 E60B 6AA7 3011 E6B6 979F 492E E712 E588 F129 E880 8680 2C80 EA98 A0D2 3342 EC79 BB9E 9267 EFBA CFE4 FEAA F05A B238 4173 F1ED CFD3 D93A F3A3 D528 C9A5 F570 74E5 34ED F792 EE5E DF2B F880 DC93 C038 F8FC EA16 FD04 F903 C350 4F4D FA75 A16D 6CFB FC99 CE99 5E0D FCF5 E108 A967 FEED FE6A E741 FF04 FEE8 FEB7 FF12 D5EF 6D6B FF21 B23C 719F FF34 E19E 87EE FF63 803D 3ACC FF6D E8B1 C09B FF76 B47D 5C8D FF79 E996 A101 FF80 C061 6087 FF80 C6B5 2CB0 FF80 F37A 9CCB FF80 FF80 B420'.split()]).reshape(-1, 3)
+
+
+@functools.lru_cache(maxsize=None)
+def hold(colour):
+    """The nearest of the held colours."""
+    near = ((np.array(ok.rgb(colour)) - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin()
+    return ok.hexc(HELD[near] // 256)
 
 
 def smooth(x, y, seed):
@@ -369,6 +382,19 @@ SUITS = {
 }
 
 
+BONE = 2.95                                      # half an arm, shoulder to elbow and elbow to glove, the same in every pose
+
+
+def elbow(a, b):
+    """The elbow of somebody who faces right: below an arm held forward, above one swung back. The build
+    stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = math.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(far, 1))
+    out = math.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
 def astronaut(f, suit, x, y, head, legs, lean=0, left=False, arms=(), gleam=0.0):
     """One miner: (x, y) is the left column and the boots' row, lean moves the body over the legs, arms
     are the hands' places from the same corner, and gleam is the crystal's light in the visor."""
@@ -383,14 +409,16 @@ def astronaut(f, suit, x, y, head, legs, lean=0, left=False, arms=(), gleam=0.0)
                 px[(i + (lean if j < len(top) else 0), j - len(top) - len(leg) + 1)] = tones[c]
     for hx, hy in arms:
         sx, sy = 4 + lean, -len(leg) - 1
-        way = ok.line(sx, sy, hx, hy)
+        ex, ey = (math.floor(v + 0.5) for v in elbow((sx, sy), (hx, hy)))
+        way = ok.line(sx, sy, ex, ey) + ok.line(ex, ey, hx, hy)[1:]
         for n, (a, b) in enumerate(way):
             c = tones['glove'] if n >= len(way) - 1 else tones['h'] if n < 2 else tones['w']
             px[(a, b)] = c
             if n < len(way) - 1:
                 px[(a, b + 1)] = tones['s']
-            elif (a, b + 1) not in px:
-                px[(a, b + 1)] = c
+            else:               # the glove's thumb, and its under side where no suit is behind it
+                px[(a, b - 1)] = c
+                px.setdefault((a, b + 1), c)
     ok.lay(f, {(x + (7 - i if left else i), y + j): c for (i, j), c in px.items()})
 
 
@@ -407,8 +435,8 @@ def thread(f, pts, colour):
 
 # the white miner: (from frame, x, boots' row). Poses follow below.
 WHITE = {
-    True:  [(0, 34, 33), (22, 34, 33), (24, 24, 29), (26, 23, 26), (28, 23, 24), (30, 23, 23), (32, 23, 26), (34, 24, 29), (36, 25, 32), (38, 27, 33), (42, 26, 33), (46, 31, 31)],
-    False: [(0, 34, 50), (22, 34, 50), (24, 25, 47), (26, 25, 46), (28, 25, 46), (30, 26, 46), (32, 25, 47), (34, 25, 48), (36, 26, 49), (38, 27, 50), (42, 26, 50), (46, 31, 48)],
+    True:  [(0, 34, 33), (22, 34, 33), (24, 24, 29), (26, 23, 26), (28, 23, 24), (30, 23, 23), (32, 23, 26), (34, 24, 29), (36, 25, 32), (38, 27, 33), (40, 25, 32), (42, 24, 31), (46, 28, 31)],
+    False: [(0, 34, 50), (22, 34, 50), (24, 25, 47), (26, 25, 46), (28, 25, 46), (30, 26, 46), (32, 25, 47), (34, 25, 48), (36, 26, 49), (38, 27, 50), (40, 25, 49), (42, 24, 48), (46, 28, 48)],
 }
 
 
@@ -429,7 +457,7 @@ def white(f, k, art):
         astronaut(f, 'white', x, y, 'up' if k >= 18 else 'level', 'stand', left=True, arms=[(7, -4)], gleam=near)
     elif k < 24:            # down, with the net swung back
         net(f, (x + 7, y - 4), (x + 9, y - 6))
-        astronaut(f, 'white', x, y, 'up', 'bent', left=True, arms=[(7, -4)], gleam=near)
+        astronaut(f, 'white', x, y, 'up', 'bent', left=True, arms=[(0, -4)], gleam=near)
     elif k < 26:
         net(f, (x + 7, y - 6), (x + 7, y - 12))
         astronaut(f, 'white', x, y, 'up', 'kick1', arms=[(7, -6)], gleam=near)
@@ -440,30 +468,30 @@ def white(f, k, art):
             net(f, (x + 7, y - 5), (x + 8, y - 12))
         astronaut(f, 'white', x, y, 'up', 'stand', arms=[(7, -5)], gleam=near)
     elif k < 46:            # the fist bump, over the drill
-        net(f, (x + 7, y - 4), (x + 8, y - 13))
-        astronaut(f, 'white', x, y, 'level', 'stand', left=True, arms=[(11, -8)], gleam=near)
+        net(f, (x + 7, y - 4), (x + 8, y - 12))
+        astronaut(f, 'white', x, y, 'level', 'stand', 1, left=True, arms=[(0, -4), (10, -6)], gleam=near)
     else:
         net(f, (x, y - 4), (x - 1, y - 14), -1)
         astronaut(f, 'white', x, y, 'level', 'bent', left=True, arms=[(7, -4)], gleam=near)
 
 
 def yellow(f, k, art):
-    x, y = 10, 33 + DROP[art]
+    x, y = 10, held(k, [(0, 33), (40, 32), (42, 31), (46, 32)]) + DROP[art]      # both hop to reach over the drill
     near = 0.8 * swell(k, 14, 20, 38, 46)
     if k < 22:
         work = 4 <= k < 20
-        astronaut(f, 'yellow', x, y, 'level', 'brace' if work else 'stand', 1 if work else 0, arms=[(10, -4)], gleam=near)
+        astronaut(f, 'yellow', x, y, 'level', 'brace' if work else 'stand', 1 if work else 0, arms=[(10 if work else 9, -4)], gleam=near)
     elif k < 28:
         astronaut(f, 'yellow', x, y, 'up', 'stand', arms=[(9, -4)] if k < 26 else [(8, -6)], gleam=near)
     elif k < LANDED:        # hand over hand
         pull = k // 2 % 2
-        astronaut(f, 'yellow', x, y, 'up', 'brace', -1, arms=[(9, -6), (5, -4)] if pull else [(6, -4), (10, -6)][::-1], gleam=near)
+        astronaut(f, 'yellow', x, y, 'up', 'brace', -1, arms=[(8, -6), (6, -5)] if pull else [(8, -6), (5, -5)], gleam=near)
     elif k < 42:
         astronaut(f, 'yellow', x, y, 'up', 'stand', arms=[(7, -5)], gleam=near)
     elif k < 46:
-        astronaut(f, 'yellow', x, y, 'level', 'stand', arms=[(11, -8)], gleam=near)
+        astronaut(f, 'yellow', x, y, 'level', 'stand', 1, arms=[(10, -6)], gleam=near)
     else:
-        astronaut(f, 'yellow', x, y, 'level', 'stand', arms=[(10, -4)], gleam=near)
+        astronaut(f, 'yellow', x, y, 'level', 'stand', arms=[(9, -4)], gleam=near)
 
 
 def safety_line(f, k, art):
@@ -473,6 +501,8 @@ def safety_line(f, k, art):
     if 24 <= k < LANDED:
         sag = 1.5 if k < 28 else 0
         a, b = (yx + 8, yy - 6), (wx + 2, wy - 3)
+        if k >= 28:             # its end runs through both hands
+            thread(f, [(yx + 5, yy - 5), a], '#FFE0A8')
         thread(f, [a, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + sag), b], '#FFE0A8')
 
 
@@ -638,9 +668,9 @@ def frame(k, art):
     yellow(f, k, art)
     v = swell(k, 41, 43, 44, 47)
     if v:                       # a little warmth where the fists meet
-        ok.soft_disc(f, 21.5, 25.5 + DROP[art], 1.5, '#FFE8A8', 0.6 * v, 4.0)
+        ok.soft_disc(f, 20.5, 24.5 + DROP[art], 1.5, '#FFE8A8', 0.6 * v, 4.0)
     sparks(f, k, art)
-    return f
+    return {q: hold(c) for q, c in f.items()}
 
 
 KEYS = (0, 12, 18, 24, 29, 35, 41, 44)
