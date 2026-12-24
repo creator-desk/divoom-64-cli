@@ -555,13 +555,15 @@ HEADS = {
     'up':    ['.PP.....', '.HHHh...', 'HHHHHs..', 'HHHHssl.', 'BBBssel.', 'rrrsssln', '.rrsssl.', '.rssssm.', '..Ssss..', '..Sss...'],
 }
 
-# every pose as points from the foot: x to the right, up is negative
+BONE = 4.0                              # half an arm, shoulder to elbow and elbow to mitten, the same in every pose
+
+# every pose as points from the foot: x to the right, up is negative; na, fa: the near and the far mitten; tw: how far the far shoulder is turned back
 POSES = {
-    'wait': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -26), na=((-2, -13), (3, -12)), fa=((3, -14), (4, -12)), nl=((0, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=(7, -3), fp=None, ns=(-1, 0), fs=(1, 0)),
-    'stamp': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -26), na=((-2, -13), (3, -13)), fa=((3, -14), (5, -13)), nl=((2, -8), (1, -4)), fl=((3, -6), (2, -2)), np=None, fp=None, ns=(0, -2), fs=(1, 0)),
-    'slump': dict(hip=(-1, -11), neck=(1, -17), head=(-1, -25), na=((-2, -13), (-1, -9)), fa=((3, -13), (4, -9)), nl=((0, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=None, fp=None, ns=(-1, 0), fs=(1, 0)),
-    'hail': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -26), na=((-3, -13), (-2, -9)), fa=((6, -18), (8, -23)), nl=((0, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=None, fp=None, ns=(-1, 0), fs=(1, 0)),
-    'push': dict(hip=(-1, -10), neck=(3, -16), head=(1, -24), na=((5, -12), (9, -13)), fa=((-1, -13), (-5, -11)), nl=((-3, -6), (-5, -2)), fl=((4, -6), (3, -2)), np=(5, -2), fp=(-13, -5), ns=(-5, 0), fs=(3, 0)),
+    'wait': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -26), na=(3, -12), fa=(4, -12), nl=((0, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=(7, -3), fp=None, ns=(-1, 0), fs=(1, 0)),
+    'stamp': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -26), na=(3, -13), fa=(5, -13), nl=((2, -8), (1, -4)), fl=((3, -6), (2, -2)), np=None, fp=None, ns=(0, -2), fs=(1, 0)),
+    'slump': dict(hip=(-1, -11), neck=(1, -17), head=(-1, -25), na=(-1, -9), fa=(4, -9), nl=((0, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=None, fp=None, ns=(-1, 0), fs=(1, 0)),
+    'hail': dict(hip=(-1, -11), neck=(0, -18), head=(-3, -26), na=(-2, -9), fa=(7, -20), nl=((0, -6), (-1, -2)), fl=((3, -6), (2, -2)), np=None, fp=None, ns=(-1, 0), fs=(1, 0)),
+    'push': dict(hip=(-1, -10), neck=(3, -16), head=(1, -24), na=(9, -13), fa=(-5, -11), tw=2, nl=((-3, -6), (-5, -2)), fl=((4, -6), (3, -2)), np=(5, -2), fp=(-13, -5), ns=(-5, 0), fs=(3, 0)),
 }
 
 
@@ -572,6 +574,15 @@ def limb(on, pts, r):
         q = np.clip(((XX - x0) * dx + (YY - y0) * dy) / max(dx * dx + dy * dy, 1e-6), 0, 1)
         on |= np.hypot(XX - x0 - q * dx, YY - y0 - q * dy) <= r
     return on
+
+
+def elbow(a, b):
+    """The elbow of somebody who faces right: below an arm held forward, above one swung back. The build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(float(far), 1))
+    out = np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
 
 
 def line(T, a, b, name, step):
@@ -609,12 +620,17 @@ def big(who, pose, look, x, foot):
         S.put(limb(none.copy(), [k, a], 1.1), L['legs'][0], s)
         S.put(box(a[0] - 1, a[1], a[0] + 2, a[1] + 1), 'nd_shutter_black', 3.0 if side == 0 else 2.4)
 
-    def arm(joints, tip, side):
-        e, h = (at(q) for q in joints)
+    def arm(hand, tip, side):
+        s = (sh[0] + (1 - Q.get('tw', 0) if side else -1), sh[1])
+        e, s, h = at(elbow(s, hand)), at(s), at(hand)
+        way = np.hypot(h[0] - e[0], h[1] - e[1])
+        wrist = (h[0] - (h[0] - e[0]) / way, h[1] - (h[1] - e[1]) / way)
         if tip:
             line(S, h, at(tip), 'nd_steel', 5.6)
-        S.put(limb(none.copy(), [at((sh[0] + (1 if side else -1), sh[1])), e, h], 1.2), L['sleeve'], L['sup'] + (.7 if not side else -.7))
+        S.put(limb(none.copy(), [s, e, wrist], 1.2), L['sleeve'], L['sup'] + (.7 if not side else -.7))
         S.put(box(h[0], h[1] - 1, h[0] + 1, h[1]), L['mit'][0], L['mit'][1] - (.8 if side else 0))
+        thumb = (h[0] + 2, h[1] - 1) if h[1] > e[1] + 2 else (h[0], h[1] - 2)
+        S.dot(*thumb, L['mit'][0], L['mit'][1] - (.8 if side else 0))
 
     ski(Q['fs'], -2)
     arm(Q['fa'], Q['fp'], 1)
@@ -638,13 +654,13 @@ FAR = {
     'glide17': ['...PP......', '..HHHH.....', '..HHHHH....', '..BBBBB....', '..rssel....', '..rssssn...', '..Ssssm....', '..cCCC.....', '.cVVCCC....', '.cVVVVVM...', '.cCCCC.....', '..CCCC.....', '..TTTT.....', '..TTTTT....', '.TT..tt....', 'TT...tt....', 'KK...KK....'],
     'stand17': ['...PP......', '..HHHH.....', '..HHHHH....', '..BBBBB....', '..rssel....', '..rssssn...', '..Ssssm....', '..cCCC.....', '.cVCCCV....', '.cVCCCV....', '.cVCCCV....', '.cMCCCM....', '..TTTT.....', '..TTtt.....', '..TTtt.....', '..TTtt.....', '..KKKK.....'],
     'hail17': ['...PP......', '..HHHH.....', '..HHHHH...M', '..BBBBB..VV', '..rssel..V.', '..rssssnVV.', '..SsssmVV..', '..cCCCVV...', '.cVCCCV....', '.cVCCC.....', '.cVCCC.....', '.cMCCC.....', '..TTTT.....', '..TTTtt....', '..TT.tt....', '.TT..tt....', '.KK..KK....'],
-    'reach17': ['...PP......', '..HHHH.....', '..HHHHH....', '..BBBBB....', '..rssel....', '..rssssn...', '..Ssssm....', '..cCCC.....', '.cCVCCC....', '.cCVVVVVM..', '.cCCCC.....', '..CCCC.....', '..TTTT.....', '..TTtt.....', '..TTtt.....', '..TTtt.....', '..KKKK.....'],
+    'reach17': ['...PP......', '..HHHH.....', '..HHHHH....', '..BBBBB....', '..rssel....', '..rssssn...', '..Ssssm....', '..cCCC.....', '.cCVCCC....', '.cCVVVVM...', '.cCCCC.....', '..CCCC.....', '..TTTT.....', '..TTtt.....', '..TTtt.....', '..TTtt.....', '..KKKK.....'],
     'glide11': ['..HH...', '..HHH..', '..BBB..', '..rsn..', '..CCC..', '.cVVVM.', '.cCCC..', '..TTT..', '..Ttt..', '.T..t..', '.K..K..'],
-    'walk11': ['..HH...', '..HHH..', '..BBB..', '..rsn..', '..CCC..', '.cVCV..', '.cVCM..', '..TTT..', '..Ttt..', '..T.t..', '.K..K..'],
-    'back11': ['..HH...', '..HHH..', '..BBB..', '..rrr..', '..CCC..', '.VCCCV.', '.MCCCM.', '..TTT..', '..T.t..', '..T.t..', '..K.K..'],
+    'walk11': ['..HH...', '..HHH..', '..BBB..', '..rsn..', '..VCV..', '.cVCV..', '.cVCV..', '..MTM..', '..Ttt..', '..T.t..', '.K..K..'],
+    'back11': ['..HH...', '..HHH..', '..BBB..', '..rrr..', '..CCC..', '.VCCCV.', '.VCCCV.', '.MTTTM.', '..T.t..', '..T.t..', '..K.K..'],
     'glide7': ['.HH..', '.rs..', '.CC..', 'cVVM.', '.TT..', '.T.t.', 'K..K.'],
-    'walk7': ['.HH..', '.rs..', '.CC..', '.CVM.', '.TT..', '.Tt..', '.K.K.'],
-    'back7': ['.HH..', '.rr..', 'VCCV.', '.CC..', '.TT..', '.Tt..', '.KK..'],
+    'walk7': ['.HH..', '.rs..', '.CC..', '.VVM.', '.TT..', '.Tt..', '.K.K.'],
+    'back7': ['.HH..', '.rr..', 'VCCV.', 'MCCM.', '.TT..', '.Tt..', '.KK..'],
     'far4': ['H.', 'CC', 'CC', 'Tt'],
 }
 
@@ -676,8 +692,8 @@ def planted(T, art):
 A_AT = {0: ('wait', 'up'), 1: ('stamp', 'up'), 2: ('wait', 'up'), 3: ('wait', 'mid'), 4: ('wait', 'mid'), 5: ('wait', 'mid'), 6: ('slump', 'up'), 7: ('slump', 'mid'), 8: ('wait', 'mid'), 9: ('stamp', 'level'), 10: ('wait', 'level'),
         11: ('wait', 'level'), 12: ('hail', 'level'), 13: ('hail', 'level'), 14: ('wait', 'level'), 15: ('push', 'level'), 25: ('wait', 'level'), 26: ('wait', 'level'), 27: ('hail', 'level'), 28: ('hail', 'level'), 29: ('wait', 'level'), 30: ('wait', 'mid'), 31: ('wait', 'up')}
 A_FAR = {16: ('glide17', 37, 13, 0, 13), 17: ('glide11', 45, 9, 0, 9), 18: ('glide7', 54, 5.4, 0, 6), 19: ('far4', 61, 3, 0, 4), 22: ('far4', 17, 2, 0, 4), 23: ('glide7', 9, 5.4, 0, 6), 24: ('glide17', 7, 13.4, 0, 13)}
-B_FAR = {11: ('far4', -2, 1, 1, 0), 12: ('walk7', -1, 4, 1, 0), 13: ('walk11', 1, 8, 1, 0), 14: ('reach17', 8, 12, 1, 0), 15: ('glide17', 10, 11.4, 0, 13), 16: ('glide11', 51, 8.4, 0, 9), 17: ('glide7', 56, 4.6, 0, 6), 18: ('far4', 62, 2.6, 0, 4),
-         21: ('far4', 17, 2, 0, 4), 22: ('glide7', 9, 5.4, 0, 6), 23: ('glide11', 20, 9.4, 0, 9), 24: ('glide17', 38, 12.4, 0, 13), 25: ('reach17', 8, 12, 1, 0), 26: ('back11', 9, 7.6, 0, 0), 27: ('back7', 0, 3.4, 0, 0), 28: ('far4', -2, 1, 0, 0)}
+B_FAR = {11: ('far4', -2, 1, 1, 0), 12: ('walk7', -1, 4, 1, 0), 13: ('walk11', 1, 8, 1, 0), 14: ('reach17', 7, 12, 1, 0), 15: ('glide17', 10, 11.4, 0, 13), 16: ('glide11', 51, 8.4, 0, 9), 17: ('glide7', 56, 4.6, 0, 6), 18: ('far4', 62, 2.6, 0, 4),
+         21: ('far4', 17, 2, 0, 4), 22: ('glide7', 9, 5.4, 0, 6), 23: ('glide11', 20, 9.4, 0, 9), 24: ('glide17', 38, 12.4, 0, 13), 25: ('reach17', 7, 12, 1, 0), 26: ('back11', 9, 7.6, 0, 0), 27: ('back7', 0, 3.4, 0, 0), 28: ('far4', -2, 1, 0, 0)}
 
 
 def place_b(art, p):
@@ -728,12 +744,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1480 2480 5080 1680 2780 5580 1880 2A80 5A80 1A80 2E80 5E80 1C80 3180 6380 1C80 8480 9080 1E80 3480 6880 1E80 9280 9880 1F80 1780 2880 2080 2280 3280 2280 3980 6D80 2580 2880 3780 2680 3E80 7280 2980 4280 7880 2A80 9E80 A080 2D80 4780 7D80 3180 4C80 8280 3480 3580 5A80 3480 5080 8880 3880 5580 8D80 3C80 5A80 9280 3F80 4580 6A80 4280 6080 9680 4380 4280 6580 4480 B880 AE80 4880 4E80 7380 4880 6580 9A80 4980 4A80 6880 4C80 5F80 8780 4D80 5FAB 8880 4EAB 6080 8780 4F80 6A80 9F80 5080 5680 7C80 5580 7080 A380 5680 6480 8680 5880 9480 5D80 5980 5A80 7880 5A80 3280 7480 5B80 7680 A780 5D63 6E63 9663 5E80 7080 9780 6096 7255 9955 6270 717A 9685 6280 7380 9A80 6280 7B80 AC80 62DB 5EDB 7580 6480 6180 76FB 6480 9E80 6280 64FD 74FD 9BFD 6580 3980 7D80 6580 6380 7980 6580 6580 7B80 6580 7680 9E80 6780 6B80 8E80 678A 748A 9775 6880 8080 B080 6A80 7B80 A280 6B80 6280 7180 6D80 7980 9A80 6E80 7780 94FF 6E80 8680 B480 6F80 6E80 8980 707F 8080 A681 7080 4080 8680 7105 7802 91FA 7180 5C80 6280 7180 7E80 9F80 7280 7680 9780 7480 6680 6E80 7480 7C80 9780 7580 3E80 3380 7580 8480 A980 767C 8C7E B77E 7680 7080 8580 7680 A980 6C80 7780 8282 A280 7880 5D80 5D80 7880 8780 9380 7980 8080 9B80 7A80 8880 AC80 7C80 4880 9080 7C80 7F80 9480 7C80 8683 A581 7E7E 927F BA7F 7E80 6B80 6B80 7E80 8080 A080 7E80 8B80 AE80 7E85 847D 9E70 8080 7980 8C80 8080 8D80 B080 8181 8A8B A97F 8280 70FF 6E00 8280 8C80 AC80 8281 8881 A27C 8380 8F80 B280 8484 7606 740E 8580 8780 9B80 8680 7A80 7980 8680 8F80 AC80 8680 9280 B480 8680 9980 BD80 8780 B480 7780 8782 8C82 A580 8880 5680 9A80 8880 8680 9580 897C 8A81 9E81 8980 3D80 3280 8980 9480 B580 8A80 8A80 A680 8BB2 9380 AF80 8C80 9086 A881 8C80 9683 B77C 8C9E 8975 974D 8E72 8E82 A184 8E80 9880 B980 8E80 9F80 C080 8F80 7480 7000 8F80 7880 7A80 8F80 8B80 A080 9068 8C8D 9A8F 9180 7480 6480 9180 9490 AB8C 9270 9282 A39D 9380 5480 3980 946D 9080 9D94 9480 6380 A380 9580 8C80 9A80 9650 8F61 969B 965B A55B C35B 9681 9581 AC7F 9734 95A5 A6CB 985E 938A 9FAB 9880 9E80 B080 9980 7B80 6680 9A3F 9282 99C4 9A80 8C91 9365 9AF0 90A5 9535 9B80 9780 A380 9D2A 9C2A A8D5 9DC1 919C 9363 9E36 9583 9BCD 9E80 AC7F C680 9E9E 93B6 97BD 9F83 8D84 8D80 A080 7080 AC80 A1AF 94A1 9570 A203 96BB 9980 A24A 989A 9E65 A280 5E80 3C80 A280 8280 6880 A280 A080 B280 A280 A780 BA80 A486 9398 8F9E A4C2 96B7 9709 A580 9D80 A780 A779 959B 919E A880 4E80 3280 AA2B 98B8 93EC AA60 9583 8BE1 ACA3 9F85 A04D AD33 9826 8E94 AD80 8180 5980 AE80 AE80 C680 AE87 AA8F B880 AF22 9709 89D8 AF80 6C80 4680 B019 9BB3 9219 B080 5880 2E80 B080 B280 C080 B19B 979B 879B B380 9180 6C80 B447 99B2 8979 B480 3080 3680 B480 8BFE 607D B480 AD80 B480 B480 B280 C880 B780 B080 C080 B811 9611 6C11 B880 8C80 BE80 B891 9986 8476 B953 9DA3 8C4B B980 AE80 B780 BB80 9F80 7680 BB80 A780 9B80 BC80 7980 4F80 BC80 B780 BD80 BCC9 9E6D 87B6 BE80 6C80 3680 BF80 AB80 A780 BF87 9B87 8085 C080 B680 B880 C407 738F 3907 C480 B280 AA80 C480 BC80 BE80 C580 9E80 7C80 C5A4 B68B B370 C680 B080 A280 CA80 4380 3C80 CA80 7A80 3A80 CC80 A780 7280 CE80 8080 3E80 D080 BC80 B280 D080 CB80 C780 D280 4980 3C80 D280 BAFF AC80 D580 4C80 3F80 D580 AF80 7480 D680 8980 3F80 D680 9480 6280 D77B BA7D A87C D880 9280 A280 D880 D080 C680 DA07 8E8F 428F DB7F BD7E A77E DE80 94F4 4568 DE80 A480 3380 E080 5680 4280 E080 9980 4980 E080 A980 3980 E180 D480 C480 E1B3 BE19 A2B3 E480 6380 4A80 E480 9A80 4480 E483 BC7E 9D7B E680 9E80 4880 E680 AC80 7E80 E680 BE80 7880 E780 AF80 3A80 EA80 A880 5480 EE80 B880 8C80 F080 AB80 4D80 F080 AD80 5080 F580 BB80 6080 F680 BD80 6380 F880 CD80 A880 FA80 D680 B680 FB79 CB6D 736D FF80 D480 7E80 FF80 DC80 9380'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
