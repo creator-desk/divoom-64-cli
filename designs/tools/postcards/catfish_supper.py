@@ -461,13 +461,20 @@ COOK = ['..cCcc.',
         '.aaAjjd']
 
 
+REACH = {20: 1, 21: 2, 22: 2, 23: 2, 24: 1}               # the elder's hand: 1 at the hushpuppies, 2 at the mouth
+
+
 def diners(T, P, p):
     """The child and the elder at the table; the child looks round at the heron while it leans in, the elder takes a hushpuppy."""
     r = P['deck'] - 8
     turned = 12 <= p <= 17
     T.sprite(SIT, 19, r + 1, CHILD, flip=True)
     T.sprite(HEAD, 19, r - 4, CHILD, flip=not turned)
-    T.sprite(SIT, 33, r, ELDER)
+    T.sprite(SIT, 33, r, dict(ELDER, G=ELDER['J']))
+    if not REACH.get(p):                                     # the elder's hand on the table between the baskets, the elbow behind the nearer one
+        T.dot(32, r - 1, 'ar_cloth_plum', 4.8)
+        T.dot(31, r - 1, 'ar_skin', 5.0)
+        T.dot(31, r, 'ar_skin', 4.2)
     T.sprite(HEAD, 33, r - 5, ELDER)
     for x in (23, 24):                                       # the child's hands over the basket's edge
         T.dot(x, r - 2, 'ar_skin', 7.4 - 1.0 * (x == 23))
@@ -477,11 +484,15 @@ def diners(T, P, p):
 def bite(T, P, p):
     """The elder's hand going up with a hushpuppy and down again."""
     r = P['deck'] - 8
-    k = {20: 1, 21: 2, 22: 2, 23: 2, 24: 1}.get(p, 0)
+    k = REACH.get(p, 0)
     if k == 0:
         return
     y = r - 1 - (0 if k == 1 else 3)
-    T.dot(33, y + 2, 'ar_cloth_plum', 4.8)
+    if k == 1:
+        T.dot(33, y + 2, 'ar_cloth_plum', 4.8)
+    else:                                                    # the elbow stays down while the hand is at the mouth
+        for x, row, st in ((33, r - 1, 4.8), (33, r, 3.6), (32, r - 1, 3.6)):
+            T.dot(x, row, 'ar_cloth_plum', st)
     T.dot(32, y + 1, 'ar_skin', 5.0)
     T.dot(32, y + 2, 'ar_skin', 4.2)
     for i, j, s in ((0, 0, 4.6), (1, 0, 6.6), (0, 1, 2.4), (1, 1, 4.6)):
@@ -613,6 +624,26 @@ WIRE = {'full': ['...dddd.t',
                 'tddd.....']}
 
 
+def elbow(a, b, bone, side):
+    """The elbow between shoulder a and hand b, both bones `bone` long, hanging below the line between them; side 1 for someone facing left, -1 for right."""
+    d = np.hypot(b[0] - a[0], b[1] - a[1])
+    turn = np.arctan2(b[1] - a[1], b[0] - a[0]) - side * np.arccos(min(1.0, d / (2 * bone)))
+    x, y = a[0] + bone * np.cos(turn), a[1] + bone * np.sin(turn)
+    near = [(int(np.floor(x)) + i, int(np.floor(y)) + j) for j in (0, 1) for i in (0, 1)]        # of the pixels round it the one that keeps the arm's length best
+    return min(near, key=lambda c: (round(abs(np.hypot(c[0] - a[0], c[1] - a[1]) + np.hypot(c[0] - b[0], c[1] - b[1]) - 2 * bone), 3), np.hypot(c[0] - x, c[1] - y)))
+
+
+def cooks_arm(T, a, b, side=1):
+    """The cook's near arm, 6 px in every pose: a short sleeve, a bare forearm, and a hand a pixel wider than the wrist."""
+    c = elbow(a, b, 3.0, side)
+    bent(T, [a, c, b], 'ar_skin', (4.0, 2.4))
+    for x, y in pk.line(*a, *c)[:2]:
+        T.dot(x, y, 'ar_cloth_teal', 4.6)
+        T.dot(x, y + 1, 'ar_cloth_teal', 3.4)
+    for j, st in ((-1, 5.0), (0, 5.0), (1, 3.6)):
+        T.dot(b[0], b[1] + j, 'ar_skin', st)
+
+
 def bent(T, pts, name, steps):
     """An arm: two pixels thick along (x, row) points; steps: (lit, shaded)."""
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
@@ -632,7 +663,7 @@ def kitchen(T, P, p):
     for x, h, ramp, st in ((41, 2, 'ar_cloth_green', 4.4), (43, 3, 'ar_wood', 7.0)):
         box(K, x, top + 4 - h, x + 1, top + 3, ramp, st)
     away = 18 <= p <= 21
-    leans = {4: -1, 5: -2, 6: -2, 7: -1, 16: -5, 17: -3, 23: -3, 24: -5}.get(p, 0)
+    leans = {4: -1, 5: -2, 6: -2, 7: -1, 11: -1, 12: -1, 13: -1, 16: -5, 17: -3, 23: -3, 24: -5}.get(p, 0)
     K.sprite(COOK, 55 + leans, sill - 1, COOK_INK, flip=away)
     sx = 57 + leans
     # the vat, its oil, and the basket in it
@@ -642,7 +673,7 @@ def kitchen(T, P, p):
     kind = None if inside else 'tip' if p in (5, 6) else 'bare' if p in (7, 8) else 'full'
     bx = {4: 43, 5: 40, 6: 40, 7: 43}.get(p, 46)
     by = sill - 5 + lift
-    hand = (sx - 2, sill - 5)
+    hand = (sx - 2, sill - 2)                                # at rest on the counter
     if kind:
         K.sprite(WIRE[kind], bx, by, FOOD)
         # its handle, down to a hand held at the chest, clear of the face
@@ -664,14 +695,12 @@ def kitchen(T, P, p):
     full = 6 <= p <= 19
     cx, cy = {16: (40, 3), 17: (42, 3), 18: (55, -2), 19: (59, -2), 20: (99, 1), 21: (57, -1), 22: (55, -1), 23: (43, 3), 24: (40, 3)}.get(p, (39, 0))
     if 16 <= p <= 24:
-        hand = (min(cx + 7, sx), sill - 1 - cy)
+        hand = (cx + 8, sill - 1 - cy)
     if not away:
-        bent(K, [(sx, sill - 4), hand], 'ar_skin', (4.0, 2.4))
-        K.dot(sx, sill - 4, 'ar_cloth_teal', 4.6)
-        K.dot(sx, sill - 3, 'ar_cloth_teal', 3.4)
+        cooks_arm(K, (sx + 1, sill - 5), hand)
     K.sprite(SOME if p == 5 else FULL if full else EMPTY, cx, sill - 1 - cy, FOOD)
     if away:
-        bent(K, [(58, sill - 4), (61, sill - 3)], 'ar_skin', (4.0, 2.4))
+        cooks_arm(K, (57, sill - 5), (60, sill - 3), side=-1)
     on = (K.step >= 0) & (XX >= hx0) & (XX <= hx1) & (YY > top) & (YY < sill)
     for i, name in enumerate(K.names):
         m = on & (K.name == i)
@@ -754,12 +783,22 @@ FACE = dict(
 PLAN = {True: ART, False: FACE}
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 1680 1280 5880 7080 16AF 1C8B 2C50 1880 1280 1980 1A80 7F80 8A80 2480 2880 3B80 2580 2780 4F80 2680 2080 2D80 2880 2A80 5280 2880 9980 9A80 2A4F 22FC 2933 2A5E 2F5E 3B8B 2A80 2C80 5680 2C80 1E80 2280 2C93 2584 326C 2E80 2F80 5A80 308E 3C82 507D 3280 3280 5E80 329E 35F6 46AD 32D7 2B2E 3702 3480 2980 4C80 3580 3680 6180 37AA 38B2 5E3A 3854 3C54 4A42 3880 2C80 3280 3980 3980 6580 3A7F 3267 3B6E 3A80 9F80 9E80 3B80 7980 4880 3C19 3C69 6280 3C80 2E80 5080 3D80 3C80 6980 3FBA 3EF1 664B 3FD4 37C8 4280 402F 4418 5095 4263 4196 6A31 4271 3482 3680 4380 3880 3C80 4434 4D87 5BBC 4480 3280 5580 4645 3E9E 4690 46AB 45F7 6D9E 4880 2A80 6680 491C 478F 7260 4A80 5880 6B12 4B80 2580 2C80 4C33 42AE 698B 4C3C 3E73 3DEC 4C66 3FBF 6433 4C80 3080 2680 4C80 3680 5A80 4D3E 455D 4D80 4EF3 4BF1 764A 4F06 4E45 7069 4F81 4499 477C 507B 5484 5C8F 52E6 446B 6AA0 5354 4B49 5167 5480 454A 40AF 5480 6380 6B80 5490 3A90 5E69 54D4 51E4 774E 573A 4B3A 4A80 5780 6E80 8E80 579C 4310 65B1 5880 2C80 2D80 5980 47AC 6E39 5A88 525E 5932 5B2A 5222 7C4E 5B9A 59B8 79BC 5D4C 5146 502D 5D80 6D80 7E80 5E22 4580 619B 5E80 6E80 7280 5EB3 384C 39E6 5FE4 5F1B 680B 6005 49B9 3FD7 616F 5801 5CD6 61CD 4AD5 6EF5 61EA 4496 59E5 6229 5E1A 7F3C 6272 56A8 5580 6280 5280 7D80 6780 4780 5D81 67D3 4DDE 7138 685B 65BC 8119 6880 5580 7F80 6880 7980 7980 6A80 3F80 8280 6A80 5380 4480 6AF5 5950 5D1E 6CA1 62AB 62FC 6DAC 6701 85F5 6E84 5095 7464 6F80 5880 8280 6FD7 55A3 6BDC 7080 4D80 3D80 7082 6A43 6D35 7280 4F80 6D80 72A9 5D80 4E80 7380 8380 9080 7480 3E80 3280 757B 538E 7667 75C0 5C31 4880 7709 6F94 8BA3 77AC 5D5A 5EA5 789A 6FE3 7142 796B 5A50 6F2B 79C2 6E91 6A81 7A32 5D59 85BB 7A80 9080 A880 7C3A 67C7 5863 7C80 6E80 8E80 7C91 56A7 7840 7DB3 53B3 3E80 7F75 7F67 7A95 8094 6542 4D0F 8144 774D 9183 81DD 56A3 6A0C 837A 4A74 2C83 8380 4880 3580 8452 5F6E 71C0 8466 79DF 758A 8488 5E80 4980 84AA 71A2 6380 857E 5A8B 7685 8680 6280 8480 86A7 7DBD 7CA7 8852 59E1 6494 89F4 7E91 9680 8B97 87C0 8169 8C00 5880 4080 8C70 6E0B 50CA 8D80 5680 3980 8DCF 7BE1 6E53 8E33 5F49 7569 8E80 2280 3280 8E80 6180 A180 8F8D 7E80 9980 9080 6680 8280 91DD 6458 49B6 925B 86C5 9B16 92FE 6C17 5F3A 9380 5280 2E80 948F 8BB5 884A 963E 78FF 5A00 9680 818E 9C80 982D 6268 74CA 9880 A580 AB80 99A1 860C 77B9 9A50 8F10 9F7B 9B80 6980 8180 9B86 868C 9F80 9C97 980C 8A94 9D80 2680 3280 9E00 6FEA 5495 9E50 8234 64CB 9F20 6F5D 65EE 9F4A 8CE4 A1D3 A080 5C80 3C80 A16F 6590 7294 A1DB 90B6 8212 A280 B480 C080 A3AD 6DFC 7934 A3ED 9516 A498 A480 3680 3E80 A5C0 84FF 5F90 A680 8C80 6E80 A780 6780 4880 A780 9A5A 9043 AA80 6980 7080 AB69 9D8B A8AC AC80 4680 4B80 AE80 6A80 4680 AE80 7380 5380 AF80 7180 7D80 B380 5680 5780 B3F1 A580 989C B480 6C80 6F80 B5C1 A9DF AE78 B880 3380 3580 B980 6E80 3080 BA80 7480 7C80 BB80 6680 6480 BB80 7780 4F80 BD80 7080 6E80 BD88 78FB 3C04 BE80 9C80 6E80 C2DA 8280 4911 C380 3C80 3880 C480 7880 7A80 C480 8C80 3080 C627 9E97 A55A C680 7480 6C80 C73C 8C14 543C C880 8480 5880 C95A A7E3 AB22 CA80 AA80 7B80 CAED 94C9 5F12 CC80 7B80 6E80 CC80 7C80 3080 CD88 B2B2 B147 CE80 4580 3B80 CE80 7C80 7880 CE80 D080 CE80 D280 5280 4780 D480 8480 7A80 D580 6080 5280 D689 D683 D07C D880 6D80 5E80 D880 8A80 3680 D980 8B80 7C80 DC83 DC80 D082 DE80 9280 7E80 DE80 9E80 7080 DE80 A080 5080 E092 A6B8 5ADE E180 5E80 4A80 E236 7DED 69ED E380 6A80 5480 E380 9980 3C80 E480 7580 5F80 EE80 A880 4280 EE80 B680 8C80 EF80 BC80 4580 F06B E870 D674 F080 C2B7 7802 F480 EC80 DC78 F880 F17F E17E F8C5 D8AE 9922 FA80 B680 4880 FB7F CC7E 7380 FB80 C080 5A80 FB80 C380 6380 FC79 D798 8A60 FC7F CA7F 6B80 FD5A D54E 8373 FE63 D450 7C6D FF70 DE8F 8ECB FF80 E480 A280'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
