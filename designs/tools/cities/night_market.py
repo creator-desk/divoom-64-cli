@@ -10,8 +10,8 @@ with skewers over glowing coals. Behind, across the square, stand low rose-ochre
 flat roofs and an arched doorway, smaller stalls under their own lamps and a couple of people
 walking between them.
 
-The loop's small story (44 frames at 200 ms, 8.8 s): the cook rests his hands on the counter
-(0-8), reaches for the clay pot (9-12), lifts its lid (13-16) and holds it aside (17-29),
+The loop's small story (44 frames at 200 ms, 8.8 s): the cook stands with his arms down behind
+the counter (0-8), leans over and reaches for the clay pot (9-12), lifts its lid (13-16) and holds it aside (17-29),
 looking into the pot, while one soft plume of steam climbs past the lantern, takes its gold
 light and fades; he sets the lid back (30-35) and rests again (38-43). Behind that two thin
 wisps of smoke drift up from the grill, one after the other, and the coals brighten and dim
@@ -406,10 +406,23 @@ HEAD = {
 }
 
 
+BONE = 5.5                        # the cook's upper arm, and his forearm to the hand
+
+
+def bend(a, b):
+    """The elbow between shoulder a and hand b, both bones BONE long, hanging below the line."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    d = math.hypot(dx, dy)
+    assert d <= 2 * BONE + 0.01, (a, b, d)
+    h = math.sqrt(max(0.0, BONE ** 2 - d * d / 4))
+    s = -1 if dx < 0 else 1
+    return (a[0] + b[0]) / 2 + h * dy / d * -s, (a[1] + b[1]) / 2 + h * dx / d * s
+
+
 def cook(v, k, pose):
     """The cook in one held pose: 'rest', 'reach', 'knob', 'up', 'over' or 'aside'."""
     f = {}
-    lean = {'rest': 0, 'reach': -1, 'knob': -2, 'up': -2, 'over': -1, 'aside': 0}[pose]
+    lean = {'rest': 0, 'reach': -2, 'knob': -3, 'up': -3, 'over': -2, 'aside': 0}[pose]
     cx = COOK + lean
 
     def dab(x, y, p):
@@ -438,23 +451,27 @@ def cook(v, k, pose):
     # the far arm rests on the counter
     for (x, y) in ((cx + 6, 44), (cx + 6, 45), (cx + 6, 46), (cx + 6, 47)):
         dab(x, y, M('nm_shirt', 3.4, 0.5))
-    # the working arm: shoulder to elbow to hand
+    # the working arm: two bones of one length in every pose, the elbow worked out from the hand;
+    # at rest it hangs, the hand behind the counter
     shoulder = (cx - 5, 43)
-    elbow, hand = {'rest': ((cx - 7, 46), (cx - 5, 49)),
-                   'reach': ((cx - 9, 46), (POT[0] + 9, 44)),
-                   'knob': ((cx - 9, 45), (POT[0] + 1, 41)),
-                   'up': ((cx - 9, 43), (POT[0] + 2, 38)),
-                   'over': ((cx - 8, 44), (POT[0] + 7, 38)),
-                   'aside': ((cx - 7, 44), (POT[0] + 11, 40))}[pose]
+    hand = {'rest': (cx - 5, 43 + 2 * BONE), 'reach': (POT[0] + 7, 44), 'knob': (POT[0] + 1, 41),
+            'up': (POT[0] + 2, 38), 'over': (POT[0] + 7, 38), 'aside': (POT[0] + 11, 40)}[pose]
     off = {'up': (1, -3), 'over': (6, -3), 'aside': (10, -1)}.get(pose, (0, 0))
-    lid(f, v, off[0], off[1], k)
+    elbow = bend(shoulder, hand)
     for a, b, ramp in ((shoulder, elbow, 'nm_shirt'), (elbow, hand, 'nm_skin')):
-        m = max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1)
+        m = int(max(abs(b[0] - a[0]), abs(b[1] - a[1]), 1) + 0.5)
         for i in range(m + 1):
             x, y = int(round(a[0] + (b[0] - a[0]) * i / m)), int(round(a[1] + (b[1] - a[1]) * i / m))
-            dab(x, y, M(ramp, 6.0, 0.4))
-            dab(x, y + 1, M(ramp, 4.2, 0.4))
-    dab(hand[0], hand[1], M('nm_skin', 7.0, 0.4))
+            for (yy, st) in ((y, 6.0), (y + 1, 4.2)):
+                if yy < COUNTER:
+                    dab(x, yy, M(ramp, st, 0.4))
+    lid(f, v, off[0], off[1], k)
+    if pose != 'rest':
+        # the hand, a pixel wider than the wrist, on the knob
+        # (dark against the light where it passes before the face version's lantern)
+        lit = 3.6 if pose == 'over' and not v.art else 0
+        for (i, j, st) in ((0, 0, 7.4), (1, 0, 6.6), (0, 1, 6.2), (1, 1, 5.0), (0, -1, 7.0)):
+            dab(hand[0] + i, hand[1] + j, M('nm_skin', st - lit, 0.4))
     return f
 
 
