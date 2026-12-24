@@ -286,29 +286,39 @@ def now(table, p):
     return table[max(k for k in table if k <= p)]
 
 
-# what the cook does, by pose: the hand she works with from the grill's left end and the rail (columns, rows), how far she has stepped to the right, the brush (in her hand, or standing in the tin)
-COOK = {0: (28, -17, 2, 'hand'), 2: (28, -16, 2, 'hand'), 4: (28, -15, 2, 'hand'), 6: (28, -16, 2, 'hand'), 7: (36, -17, 4, 'hand'), 9: (36, -16, 4, 'hand'), 11: (36, -15, 4, 'hand'), 13: (24, -16, 2, 'hand'), 14: (13, -18, 0, 'tin'),
-        15: (21, -12, 0, 'tin'), 18: (17, -14, 0, 'tin'), 24: (21, -12, 0, 'tin'), 27: (13, -18, 0, 'tin'), 28: (24, -17, 1, 'hand'), 29: (28, -17, 2, 'hand')}
+# what the cook does, by pose: the hand she works with from the grill's left end and the rail (columns, rows; at the tin and on her hip it goes from her body), how far she has stepped to the right, the brush (in her hand, or standing in the tin)
+COOK = {0: (28, -17, 2, 'hand'), 2: (28, -16, 2, 'hand'), 4: (28, -15, 2, 'hand'), 6: (28, -16, 2, 'hand'), 7: (36, -17, 5, 'hand'), 9: (36, -16, 5, 'hand'), 11: (36, -15, 5, 'hand'), 13: (27, -16, 2, 'hand'), 14: (5, -19, 0, 'tin'),
+        15: (21, -12, 0, 'turn'), 18: (8, -11, 0, 'hip'), 24: (21, -12, 0, 'turn'), 27: (5, -19, 0, 'tin'), 28: (27, -17, 1, 'hand'), 29: (28, -17, 2, 'hand')}
+STILL = 4                    # her step to the right on the face, the same in every pose but the far reach, when her body alone goes one further
+BONE, SMALL = 6.95, 3.4      # the cook's upper arm, and her elbow to her hand; the child's: the same in every pose
 # fresh butter on the two cobs she brushes, and the side of the middle cob that is up; by pose
 BUTTER = {26: {0: 1.0, 12: 0.8, 15: 0.6, 18: 0.4, 21: 0.2, 29: 0.4, 30: 0.7, 31: 0.9}, 34: {0: 0.0, 8: 0.3, 9: 0.6, 10: 0.8, 12: 1.0, 18: 0.8, 21: 0.6, 23: 0.4, 26: 0.2, 29: 0.0}}
 TURN = {0: 'over', 16: 'half', 17: 'a', 25: 'half', 26: 'over'}
 DRIP = {0: -8, 2: -7, 3: -3, 4: 2, 5: None, 30: -8}          # the drop's row from the rail
 # what the child does: the head, how far it leans, each hand's way from its place at the child's side (columns toward the mouth, rows up), each cob
-CHILD = {0: ('child', 0, (0, 2), (0, 0), 'whole', 'whole'), 8: ('child', 0, (1, 3), (0, 0), 'whole', 'whole'), 9: ('child', 0, (0, 2), (0, 0), 'eating', 'whole'), 11: ('child', 0, (1, 3), (0, 0), 'bitten', 'whole'), 12: ('child', 0, (0, 2), (0, 0), 'bitten', 'whole'), 14: ('child', 0, (0, 2), (1, 2), 'whole', 'whole'),
-         15: ('child', 0, (0, 2), (0, 0), 'whole', 'eating'), 17: ('child', 0, (0, 2), (1, 2), 'whole', 'bitten'), 18: ('child', 0, (0, 2), (0, 0), 'whole', 'bitten'), 21: ('child laugh', 1, (0, 1), (0, 0), 'whole', 'whole'), 22: ('child laugh', 2, (0, 0), (0, 0), 'whole', 'whole'), 25: ('child laugh', 1, (0, 1), (0, 0), 'whole', 'whole'), 27: ('child', 0, (0, 2), (0, 0), 'whole', 'whole')}
+CHILD = {0: ('child', 0, (0, 2), (0, 2), 'whole', 'whole'), 8: ('child', 0, (1, 3), (0, 2), 'whole', 'whole'), 9: ('child', 0, (0, 2), (0, 2), 'eating', 'whole'), 11: ('child', 0, (1, 3), (0, 2), 'bitten', 'whole'), 12: ('child', 0, (0, 2), (0, 2), 'bitten', 'whole'), 14: ('child', 0, (0, 2), (1, 2), 'whole', 'whole'),
+         15: ('child', 0, (0, 2), (0, 2), 'whole', 'eating'), 17: ('child', 0, (0, 2), (1, 2), 'whole', 'bitten'), 18: ('child', 0, (0, 2), (0, 2), 'whole', 'bitten'), 21: ('child laugh', 1, (0, 2), (0, 2), 'whole', 'whole'), 22: ('child laugh', 2, (0, 1), (0, 1), 'whole', 'whole'), 25: ('child laugh', 1, (0, 2), (0, 2), 'whole', 'whole'), 27: ('child', 0, (0, 2), (0, 2), 'whole', 'whole')}
 WASP_AT = {0: (37, -25), 20: (45, -22), 22: (43, -18), 24: (34, -22), 25: (37, -25)}
 
 
+def elbow(a, b, bone, side=1):
+    """The elbow of an arm of two equal bones between shoulder and hand; side 1 bends it below the line of a reach to the right."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = max(np.hypot(dx, dy), .1)
+    out = side * np.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
 def cook(T, x, rail, p, still):
-    """The cook behind the grill, seen to the waist: straw hat, coral shirt, cream apron, the tin of butter in her left hand and the broad brush in her right; still: her hat and shoulders keep their place, because on the face they reach the clock's rows."""
-    lean = 2 if still else now(COOK, p)[2]
-    b, low = x + lean, rail - 19
+    """The cook behind the grill, seen to the waist: straw hat, coral shirt, cream apron; still: her hat keeps its place, because on the face it reaches the clock's rows."""
+    lean = now(COOK, p)[2]
+    h, b, low = x + (STILL if still else lean), x + (max(STILL, lean) if still else lean), rail - 19
     T.put((XX >= b) & (XX <= b + 9) & (YY >= low) & (YY <= rail - 4) & ~((YY == low) & ((XX < b + 2) | (XX > b + 7))), 'mn_red_cloth', np.where(XX < b + 2, 6.6, np.where(XX > b + 7, 3.6, 5.2)))
     T.put((XX >= b + 2) & (XX <= b + 7) & (YY >= low + 3) & (YY <= rail - 4), 'mn_white', np.where(XX > b + 6, 4.4, 7.0))
     for y in (low + 1, low + 2):
         T.dot(b + 3, y, 'mn_white', 6.6)
         T.dot(b + 6, y, 'mn_white', 5.4)
-    T.sprite(HEADS['cook'], b - 1, low - 11, WEAR['cook'])
+    T.sprite(HEADS['cook'], h - 1, low - 11, WEAR['cook'])
 
 
 def brush(T, x, y):
@@ -316,25 +326,42 @@ def brush(T, x, y):
     T.sprite(['.ee..', '.eE..', '.ee..', 'tTTTt', 'bBbBb', 'bBbBb', 'YyYYy'], x - 2, y, dict(e=('mn_blue_cloth', 4.0), E=('mn_blue_cloth', 6.0), t=('mn_steel', 5.0), T=('mn_steel', 8.0), b=('mn_wood', 2.6), B=('mn_wood', 4.0), y=('mn_corn', 7.0), Y=('mn_corn', 9.4)))
 
 
-def arms(T, x, x0, rail, p, still):
-    """Both arms, the tin of melted butter and the brush, over the corn."""
+def arm_points(x, x0, rail, p, still):
+    """Shoulder, elbow and hand of both arms at pose p: the one with the tin (its elbow at her side), then the one she works with."""
     hx, hy, lean, held = now(COOK, p)
-    lean = 2 if still else lean
-    b, low = x + lean, rail - 19
-    tx, ty = b - 4, rail - 17
-    if held == 'tin':
+    b, low = x + (max(STILL, lean) if still else lean), rail - 19
+    tin = (b + 1, low + 2), (b - 3.6, rail - 14)
+    a, w = (b + 8, low + 2), (b + 1 - hx, rail + hy) if held == 'tin' else (b + hx, rail + hy) if held == 'hip' else (x0 + hx, rail + hy)
+    if held == 'hand':
+        w = w[0] - 1.6, w[1] + 1.5
+    return (tin[0], elbow(*tin, BONE, -1), tin[1]), (a, elbow(a, w, BONE, 1 if held == 'hand' or w[0] > a[0] + 3 else -1), w), held
+
+
+def arms(T, x, x0, rail, p, still):
+    """Both her arms, behind the grill and the corn: sleeves to the elbow, then bare."""
+    (a, e, w), (a2, e2, w2), held = arm_points(x, x0, rail, p, still)
+    limb(T, (a, e), 3.0, 'mn_red_cloth', 7.4)
+    limb(T, (e, w), 2.2, 'mn_skin', 4.4)
+    limb(T, (a2, e2), 3.0, 'mn_red_cloth', 4.6)
+    limb(T, (e2, w2), 2.2, 'mn_skin', 4.4)
+    if held == 'hip':
+        T.sprite(['SS.', 'SSz', '.z.'], int(w2[0]), int(w2[1]), WEAR['cook'])
+
+
+def hands(T, x, x0, rail, p, still):
+    """Her hands with the tin of melted butter and the brush, over the corn."""
+    (_, _, w), (_, _, w2), held = arm_points(x, x0, rail, p, still)
+    tx, ty = int(w[0]) - 5, rail - 17
+    if held != 'hand':
         brush(T, tx + 2, ty - 3)
     T.sprite(['yYYYy', 'tTTts', 'tTtts', 'tTtts', 'tTtts'], tx, ty, dict(y=('mn_corn', 6.0), Y=('mn_corn', 8.0), t=('mn_steel', 6.4), T=('mn_steel', 8.4), s=('mn_steel', 4.4)))
-    limb(T, ((b + 1, low + 2), (b - 0.6, low + 5)), 3.0, 'mn_red_cloth', 6.4)
-    limb(T, ((b - 0.6, low + 5), (tx + 3, ty + 4)), 2.2, 'mn_skin', 4.4)
-    hx, hy = x0 + hx, rail + hy
+    T.sprite(['.S.', 'SSS', '.sz'], tx + 4, ty + 1, WEAR['cook'])
     if held == 'hand':
-        brush(T, hx, hy)
-        hx, hy = hx - 1, hy + 1
-    ex, ey = (b + 8 + hx) / 2 - 0.5, max((low + 2 + hy) / 2 + 0.8, low + 2.6)
-    limb(T, ((b + 8, low + 2), (ex, ey)), 3.0, 'mn_red_cloth', 5.6)
-    limb(T, ((ex, ey), (hx, hy)), 2.2, 'mn_skin', 4.4)
-    T.sprite(['SS', 'sz'], int(hx) - (held == 'hand'), int(hy), WEAR['cook'])
+        hx, hy, _, _ = now(COOK, p)
+        brush(T, x0 + hx, rail + hy)
+        T.sprite(['SSS', 'ssz', '.z.'], x0 + hx - 2, rail + hy + 1, WEAR['cook'])
+    elif held != 'hip':
+        T.sprite(['SS.', 'SSs', '.sz'], int(w2[0]) - 1, int(w2[1]) - 1, WEAR['cook'])
 
 
 def child(T, x, foot, p):
@@ -350,16 +377,19 @@ def child(T, x, foot, p):
     T.sprite(HEADS[head], x + lean, crown, WEAR['child'])
     for s, (dx, up), look in ((-1, near, left), (1, far, right)):
         hx, hy = c + s * (6 - dx) - 0.5 * (s > 0), crown + 14 - up
-        limb(T, ((c + s * 3, crown + 10.5), (c + s * 4.0, crown + 13.4)), 2.6, 'mn_teal', 5.4 if s < 0 else 4.0)
+        a, w = (c + s * 3.5, crown + 10.5), (c + s * 5, crown + 9.6) if look == 'eating' else (hx, hy)
+        e = elbow(a, w, SMALL, s)
+        cuff = a[0] + (e[0] - a[0]) * .55, a[1] + (e[1] - a[1]) * .55
+        limb(T, (a, cuff), 2.4, 'mn_teal', 6.6 if s < 0 else 2.6)
         if look == 'eating':
             T.sprite(HELD[look], c - 7 if s < 0 else c, crown + 5, inks('mn_corn'), flip=s > 0)
             for i, j, tone in ((8, 0, 6.6), (8, 1, 4.6), (8, 2, 3.0), (9, 0, 4.6), (9, 2, 1.4)):
                 T.dot(c + s * i + (s > 0), crown + 6 + j, 'mn_husk', tone)
-            limb(T, ((c + s * 4.6, crown + 13.4), (c + s * 5, crown + 9.6)), 2.0, 'mn_skin', 7.8 if s < 0 else 6.6)
+            limb(T, (cuff, e, w), 2.0, 'mn_skin', 7.8 if s < 0 else 6.6)
             continue
         T.sprite(HELD[look], int(hx) - 1, int(hy) - 8, inks('mn_corn'), flip=s > 0 and look == 'bitten')
         T.sprite(['G.gh', 'GghH', '.gh.'], int(hx) - 1, int(hy) - 2, HUSK)
-        limb(T, ((c + s * 4.6, crown + 13.8), (hx, hy)), 2.0, 'mn_skin', 7.8 if s < 0 else 6.6)
+        limb(T, (cuff, e, w), 2.0, 'mn_skin', 7.8 if s < 0 else 6.6)
 
 
 # a wasp: thin pale wings, a dark chest, a 1 px waist and a striped tail hanging back on a slant
@@ -406,11 +436,12 @@ def scene(art, p=0):
     field(T, P['top'], P['yard'], P['rise'])
     ground(T, P['yard'], ((x0 + 8, foot - 5, foot - 2), (P['child'] + 5, foot, foot + 1)))
     cook(T, P['cook'], rail, p, not art)
+    arms(T, P['cook'], x0, rail, p, not art)
     grill(T, x0, x1, rail, foot - 1, p)
     T.put((XX >= x0) & (XX <= x1) & (YY == rail), 'mn_steel', 7.0)
     for dx, look, husk in ROW:
         cob(T, x0 + dx, rail, now(TURN, p) if dx == 18 else look, husk, now(BUTTER[dx], p) if dx in BUTTER else 0.0)
-    arms(T, P['cook'], x0, rail, p, not art)
+    hands(T, P['cook'], x0, rail, p, not art)
     drop = now(DRIP, p)
     if drop is not None:
         T.dot(x0 + 33, rail + drop, 'mn_corn', 9.6)
