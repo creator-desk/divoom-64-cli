@@ -310,16 +310,17 @@ WEAR = dict(C=('mt_sandstone', 7.6), c=('mt_sandstone', 5.4), B=('mt_sandstone',
 
 # The cast. All places are (columns to the right of the angler's back, rows above the waterline) in the art version's pixels; the face takes SMALL of them.
 SMALL = 0.80
-# the rod by pose: elbow, hand, the middle of the rod (it bends under load), its tip
+BONE = 3.5                                # the casting arm's upper arm, and as long the forearm
+# the rod by pose: the hand, the middle of the rod (it bends under load), its tip
 RODS = {
-    'fish': ((6, 8), (10, 8), (18, 10.6), (26, 13)),
-    'lift': ((6, 9), (10, 10), (17, 18), (23, 24)),
-    'load': ((7, 10), (10, 12), (14, 22), (20, 29)),
-    'back': ((7, 10), (9, 13), (8.4, 22), (4.6, 30.6)),
-    'stop': ((7, 10), (9, 13), (8.2, 22.8), (4, 31)),
-    'push': ((7, 10), (9, 13), (10.2, 22), (8, 31)),
-    'cast': ((7, 10), (11, 13), (17, 20), (23, 26)),
-    'down': ((6, 9), (11, 10), (18, 15), (26, 19)),
+    'fish': ((10, 8), (18, 10.6), (26, 13)),
+    'lift': ((10, 10), (17, 18), (23, 24)),
+    'load': ((9.8, 12), (14, 22), (20, 29)),
+    'back': ((9, 13), (8.4, 22), (4.6, 30.6)),
+    'stop': ((9, 13), (8.2, 22.8), (4, 31)),
+    'push': ((9, 13), (10.2, 22), (8, 31)),
+    'cast': ((9.6, 12.2), (17, 20), (23, 26)),
+    'down': ((10.4, 10), (18, 15), (26, 19)),
 }
 OPEN = [(33, 26.4), (40, 27), (42, 29.4), (40, 32), (33, 33.4), (21, 34.2), (9, 35)]
 # the line by pose: the rod, then points from the rod's tip to the fly
@@ -355,6 +356,16 @@ def line_at(p):
     return 'fish', [(a + (c - a) * u, b + (d - b) * u) for (a, b), (c, d) in zip(LAID, GONE)]
 
 
+def elbow(a, b, bone):
+    """The elbow of an arm of two equal bones between shoulder and hand, below the line between them; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = max(math.hypot(dx, dy), 0.1)
+    if far > 2 * bone + 0.05:
+        raise ValueError(f'out of reach: {a} to {b} is {far:.1f}')
+    out = math.sqrt(max(bone ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
 def angler(T, P, p):
     """The angler, the rod and the line at pose p."""
     x, foot, tall = P['angler']
@@ -363,7 +374,7 @@ def angler(T, P, p):
     def at(q):
         return x + k * q[0], foot - k * q[1]
     name, pts = line_at(p)
-    elbow, hand, mid, tip = (at(q) for q in RODS[name])
+    hand, mid, tip = (at(q) for q in RODS[name])
     T.sprite(ANGLER[tall], x, foot, WEAR)
     rod = path([hand, mid, tip])
     for i, (a, b) in enumerate(rod):
@@ -371,11 +382,15 @@ def angler(T, P, p):
     for a, b in path([rod[-1]] + [at(q) for q in pts])[1:]:
         T.dot(a, b, 'mt_trout_line', 8.4)
     shoulder = at((4.0, 8.6))
-    for a, b in pk.line(*shoulder, *elbow) + pk.line(*elbow, *hand)[:-1]:           # the sleeve, two rows thick
-        T.dot(a, b, 'mt_brush', 5.2)
-        T.dot(a, b + 1, 'mt_brush', 3.0)
-    for a, b in (rod[0], (rod[0][0], rod[0][1] + 1)):
-        T.dot(a, b, 'mt_skin', 7.8)
+    joint = elbow(shoulder, hand, BONE * k)
+    for lower, step in ((1, 3.0), (0, 5.2)):                                        # the sleeve, two pixels thick
+        for a, b in ((shoulder, joint), (joint, hand)):
+            steep = abs(b[1] - a[1]) > abs(b[0] - a[0])
+            for u, v in pk.line(*a, *b)[:-1]:
+                T.dot(u + lower * steep, v + lower * (not steep), 'mt_brush', step)
+    x, y = rod[0]
+    for a, b, step in ((0, 0, 7.8), (0, 1, 7.8), (1, 1, 6.4)):                      # the fist, a finger round the rod
+        T.dot(x + a, y + b, 'mt_skin', step)
 
 
 def wading(T, P, p):
