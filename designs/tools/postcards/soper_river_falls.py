@@ -14,6 +14,7 @@ The face. The hills are low and the clock has plain sky; nothing at x 10-54 abov
 """
 import math
 import os
+import re
 import sys
 
 import numpy as np
@@ -351,17 +352,18 @@ RAFT = [
 RAFT_INK = dict(H=('nu_house_red', 8.0), R=('nu_house_red', 6.0), r=('nu_house_red', 4.2), d=('nu_house_red', 1.4), k=('nu_steel', 3.0), K=('nu_steel', 5.4))
 
 # three people, all facing the water on the left. h hair or hat, g hat's shade, s lit skin, z shaded skin, c sleeve, v life jacket, w its shade, t trousers, q their shade, u boots
-STAND = ['.hh.', 'shh.', 'szh.', 'vvw.', 'vvwc', 'vvwc', '.tqs', '.tq.', '.t.q', '.u.u']
-POINT = ['s...hh.', '.c.shh.', '..cszh.', '...cvvw', '....vvwc', '....vvwc', '.....tqs', '.....tq.', '.....t.q', '.....u.u']
-HALF = ['....hh.', '...shh.', '...szh.', '...cvvw', '..c.vvwc', '.s..vvwc', '.....tqs', '.....tq.', '.....t.q', '.....u.u']
+# An arm is three pixels from the shoulder in every pose, two of sleeve and the hand, 3.4 to 3.8 px along its bones; the elbow is on the side away from the water. The first columns are room for an arm held out.
+STAND = ['....hh..', '...shh..', '...szh..', '....vvw.', '...cvvwc', '...cvvwc', '..s..tqs', '.....tq.', '.....t.q', '.....u.u']
+POINT = ['.....hh.', '.s..shh.', '..c.szh.', '...cvvw.', '....vvwc', '....vvwc', '.....tqs', '.....tq.', '.....t.q', '.....u.u']
+HALF = ['.....hh.', '....shh.', '....szh.', '.s..vvw.', '..ccvvwc', '....vvwc', '.....tqs', '.....tq.', '.....t.q', '.....u.u']
 THROW = {
-    'rest': ['..hh..', '.shh..', '.szh..', '.vvwc.', '.vvwc.', '.vvwc.', '..tq.s', '..tq..', '..t.q.', '..u.u.'],
-    'back': ['.hh....', 'shh....', 'szh..cs', 'vvwcc..', 'vvw....', '.vvw...', '..tq...', '.t.q...', '.t..q..', 'u...u..'],
-    'fling': ['...hh..', '..shh..', '..szh..', '..vvw..', 'sccvvw.', '...vvw.', '...tq..', '..t.q..', '.t...q.', '.u...u.'],
-    'bend': ['.......', '.......', '...vvw.', '.hhvvvq', 'shhvctq', 'sz..ctq', '...c.tq', '..s..tq', '....t.q', '....u.u'],
+    'rest': ['.....hh..', '....shh..', '....szh..', '....vvw..', '...cvvwc.', '...cvvwc.', '...s.tqs.', '.....tq..', '.....t.q.', '.....u.u.'],
+    'back': ['....hh....', '...shh....', '...szh..s.', '...vvwcc..', 'sccvvw....', '....vvw...', '.....tq...', '....t.q...', '....t..q..', '...u...u..'],
+    'fling': ['......hh...', '.....shh...', '.....szh...', '.....vvwcc.', '..scccvvw.s', '......vvw..', '......tq...', '.....t.q...', '....t...q..', '....u...u..'],
+    'bend': ['..........', '..........', '..........', '......vvw.', '....hhvvvq', '...shhvctq', '...sz..ctq', '......s.tq', '.......t.q', '.......u.u'],
 }
-SIT = ['.hh..', '.shh.', '.szh.', '.vvw.', 'mcvwc', '.svwc', 'ttttq', 't..q.', 't..q.', 'u.u..']
-SIP = ['.hh..', '.shh.', 'mszh.', '.scw.', '.vvwc', '.vvwc', 'ttttq', 't..q.', 't..q.', 'u.u..']
+SIT = ['..hh..', '..shh.', '..szh.', '..vvw.', 'mcvvwc', 'scvvwc', '.tttts', '.t..q.', '.t..q.', '.u.u..']
+SIP = ['..hh..', '..shh.', '.mszh.', 's.vvw.', 'ccvvwc', '..vvwc', '.tttts', '.t..q.', '.t..q.', '.u.u..']
 
 
 def wear(hat, skin, sleeve, jacket, legs):
@@ -393,15 +395,15 @@ def life(T, P, p):
     shadow(T, P['pointer'][0] + 3, P['pointer'][1] - 1, 12)
     x, y = P['pointer']                                                    # she stands behind the raft, her legs hidden by it
     up = p < 4 or p >= 28
-    T.sprite(POINT if up else HALF if p in (4, 5, 26, 27) else STAND, x - (4 if up or p in (4, 5, 26, 27) else 0), y, LOOKS['point'])
+    T.sprite(POINT if up else HALF if p in (4, 5, 26, 27) else STAND, x - 4, y, LOOKS['point'])
     shadow(T, P['raft'][0] + 22, P['raft'][1] + 1, 9)
     T.sprite(RAFT, *P['raft'], RAFT_INK)
     x, y = P['thrower']
     shadow(T, x + 3, y, 10)
-    T.sprite(THROW['back' if p in (8, 9) else 'fling' if p in (10, 11, 12) else 'bend' if p in (22, 23) else 'rest'], x, y, LOOKS['throw'])
+    T.sprite(THROW['back' if p in (8, 9) else 'fling' if p in (10, 11, 12) else 'bend' if p in (22, 23) else 'rest'], x - 3, y, LOOKS['throw'])
     x, y = P['sitter']
     shadow(T, x + 4, y, 8)
-    T.sprite(SIP if 17 <= p < 21 else SIT, x, y, LOOKS['sit'])
+    T.sprite(SIP if 17 <= p < 21 else SIT, x - 1, y, LOOKS['sit'])
 
 
 def mist(im, P, p):
@@ -602,12 +604,22 @@ def frame_at(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, twelve digits each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([[int(c[i:i + 4], 16) for i in (0, 4, 8)] for c in re.findall('.{12}', '128058807480158064807C80188012802B801A80718085801B80228049801E802A8054801E805180538020807E808E8024801A803480248046808480268033805E8026808A80978028805680558029802E8057802A80648050802C809780A0802E803C806880338036805F8036806E804E803A803C8064803A806780A6803E804E807C803E80A280A880428078804C80448044806B80449348826E7D4D894F64746D4E8082804A804F0953FE77A25080508073805080AE80AF80538051A0768054809180D48056805A807D8056809C80BF805680C480B880588054807880591A5FB981805A808C8048805A809680D7805C80408058805C805C807C805DD5A0A8C2805F808A80688060806580868060809A80DA806280928053806280BA80B68062FA5F718078637F6B808A806380A680C8806480878098806580A580C58066805C807A8066807880A08066809F80DC806680D080C08068806880858868BEA6BCC543698070808F806A804C805A806A8096804A806AA0649383736AD3AAC0CA806C80A480DE806D801A8040806D806ACA87926D80AA80C8816DF1774094746E80908097806F807280908071A9ABA4C8607262AF60CE5E72807B8098807280A880E180738065807C80748074808D807480C680BE807580AF88CB9176806E80888077807B8098807834B2A8D023788075808F807880998096807880AD80E480789583289DA67A807B8091807A809F804C807A84B13BCB807B8C867CA17C7C806F8083807D81B399CE897E63B681D2117E80B280E6807F8BB280C98080806E807E808080B879D47281A880809614828078808D808280A2809480831AB674CE7C8379B979D4728480648060808553B883D1778580B680E7808620BB47D4E786807680868089EDB880CC808A0ABD11D69B8A80A8804E808A80B080DC808A80CF80C6808C1CBBE3D1D38C317E808D808C80BB80E8808D2A8B2A9E808D4DBEBFD6A98E80768080808E80828092808E80A98094808E80AC8059808E80C280DA808F89C059D7D291A08731958092807D8087809280B08064809280C080EA80932ABFC0D328935EC43CDB3C94806380BC809594C323D8649669C653DC53968085808F80974B8F809D8097809580A5809880B18084809980C480EB8099B5C6BDDB949A808C8096809A80B28050809ABDC87EDD2C9B80B08093809C80CB80E0809CA1C4C3D5099D469793A5339E3FC728D8EA9E80808081809E8094809E809E8FC9A2DDC39FB3CCB3E172A080C880EC80A080D880CD80A0D2879B8880A189CA9FDC78A240CDAFE0A7A2809B80A580A2A5A096AC89A3808E809080A43ED8FFCFFDA59FCA46D8D4A5C094C09780A624CF78E17DA6803480AC80A680CD80EE80A7F6CDF9DDA9A8806A804680A880B7809280A880D980D380A97AD173E27BA98090808F80A9809B809E80AA80BA805A80AB97D269E346AC80A280A680AD80D280EF80ADABCE80DA92ADCCD380E351ADDFD264E0B3AE8098809680AE80A980AD80AF34D11CDDA9B06BD4C5E41DB3AAD5FEE341B48076804E80B4809F809D80B480BE809280B480D680F080B5C3D427DE27B680E280D480B69BD79BE577B78077803C80B8A7D7CBE29AB96BD8E0E5CCBC64DA3DE5DDBC8096808380BD34D98DE23BBE809B808A80C034DB8BE54BC080C4809680C280DA80ED80C2DCDD7FE87BC4802E803880C539DE88E7E2C55EDD5EE472C88086803B80C880A0807A80C8CEDFE0E794C9804B803480CB70EB25DCE5CC79E0FDE694CC808E806080CCA1E239E9E8CF9FE388EA6AD080D680A880D16DE315E6B9D415E4D5E84DD7E3E605E79DD88096803A80D8809A806880D880EE80DE8EDA9EE6D0E745DC806880C480DF1EE86FE572E433EA48E41EE480A8803980E580F280E080E7B2EB80E30CEB80EC80E280EC8058804080EC80B4803E80EE7AED80E180F1809C80D680F865F096DE91FA808A803E80FC80D2805980FD80D9806A80FF09FA05E94DFF809A807080FF80E880F280FF80F380E080')])
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
