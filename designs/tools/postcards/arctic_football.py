@@ -192,18 +192,42 @@ HEADS = {
     'bob': ['.hhh.', 'hhses', 'hhsss'],
     'cap': ['.HHH.', '.GGGG', '.hses', '.hsss'],
 }
-# Bodies, 10 px wide, facing right: a and b the near and far sleeve, c and d the jacket's sunny and shaded side.
+# Bodies without arms, 10 px wide, facing right: c and d the jacket's sunny and shaded side. A smaller person lacks the third row.
 BODIES = {
-    'stand': ['...cccd...', '..acccdb..', '..acccdb..', '..s.ccd.s.'],
-    'hips': ['...cccd...', '..accdbb..', '.a.ccd.b..', '..sccds...'],
-    'run': ['...cccd...', '..acccdb..', '.a..ccd.bs', 's...ccd...'],
-    'pass': ['...cccd...', '...acccd..', '...aacds..', '...cccd...'],
-    'wind': ['...cccd..s', '..acccdbb.', '.aa.ccd...', 's...ccd...'],
-    'kick': ['..cccd....', '.acccdbb..', 'a..ccd..bs', 's..cccd...'],
-    'call': ['...cccdbs.', '..acccdb..', '..acccd...', '..s.ccd...'],
-    'ready': ['Sa.cccd...', '..acccdbb.', '...cccd.b.', '...cccd..S'],
-    'hold': ['...cccd...', '..acccdb..', '..aaacbb..', '...ccSS...'],
-    'after': ['...cccd...', '...ccccd..', '...cccaab.', '...cccd.S.'],
+    'stand': ['...cccd...', '...cccd...', '...cccd...', '....ccd...'],
+    'hips': ['...cccd...', '...cccd...', '...cccd...', '...cccd...'],
+    'run': ['...cccd...', '...cccd...', '....ccd...', '....ccd...'],
+    'pass': ['...cccd...', '...ccccd..', '...cccd...', '...cccd...'],
+    'wind': ['...cccd...', '...cccd...', '....ccd...', '....ccd...'],
+    'kick': ['..cccd....', '..cccd....', '...ccd....', '...cccd...'],
+    'call': ['...cccd...', '...cccd...', '...cccd...', '....ccd...'],
+    'ready': ['...cccd...', '...cccd...', '...cccd...', '...cccd...'],
+    'hold': ['...cccd...', '...cccd...', '...cccd...', '...cccd...'],
+    'after': ['...cccd...', '...ccccd..', '...cccd...', '...cccd...'],
+}
+# Arms, laid over the whole figure: the row they begin on, counted from the jacket's first row, and the rows. a and b the near and far sleeve, s a hand, S the goalkeeper's glove.
+# An arm is one length in every pose, along its two bones from the shoulder (the jacket's upper corner) to the hand: 4 to 4.5 px on a tall person, 3.4 to 3.7 on a smaller one, 3.9 to 4.3 to the middle of a glove.
+TALL = {
+    'stand': (1, ['..a....b..', '..a....b..', '..a....b..', '...s....s.']),
+    'hips': (1, ['..a....b..', '.a......b.', '..s....s..']),
+    'run': (1, ['..a....b.s', '.a......b.', 's.........']),
+    'pass': (1, ['...a......', '...aas.bbs']),
+    'wind': (-1, ['.........s', '.........b', '..a....bb.', '.aa.......', 's.........']),
+    'kick': (1, ['.a....bb..', '.a......bs', 'a.........', 's.........']),
+    'call': (-2, ['.........s', '........b.', '.......bb.', '..a.......', '..a.......', '..a.......', '...s......']),
+}
+SMALL = {
+    'stand': (1, ['..a....b..', '..a....b..', '...s....s.']),
+    'hips': (1, ['.aa....bb.', '..s....s..']),
+    'run': (0, ['.........s', '.aa....bb.', 's.........']),
+    'pass': (0, ['.........s', '..a.....b.', '...as.....']),
+    'call': (-1, ['.........s', '.......bb.', '..a.......', '..a.......', '...s......']),
+}
+GLOVED = {
+    'stand': (1, ['..a....b..', '.a......b.', '.SS....SS.']),
+    'ready': (-1, ['S........S', 'S........S', '.aa....bb.']),
+    'hold': (0, ['.......b..', '..a.....b.', '...aS..S..', '....S..S..']),
+    'after': (-1, ['.........S', '.........S', '...a..S.b.', '....aaS...']),
 }
 # Legs for a tall person (4 rows) and a smaller one (3): t the near leg, q the far one, u boots.
 LEGS = {
@@ -216,11 +240,11 @@ LEGS = {
 }
 # The goalkeeper's own whole figures, going right, 14 px wide, the last row on the ground.
 SAVES = {
-    'lunge': ['.....hhh......', '....hhses.....', '.....hsss.....', '....cccda.....', '...bccccdaaS..', '...b.cccd..S..', '...qqttt......', '..qq...tt.....', '.uu.....uu....'],
-    'dive': ['........hhh.SS', '.......hhses.a', '....bcccsssaa.', '...qcccccaa...', '..qqttccd.....', 'uqq.tt........', '...uu.........'],
-    'down': ['.......hhh....', '......hhses...', '..qqcccssSS...', '.utttccccaSS..', 'uu............'],
-    'throw': ['.....hhhh.....', '...S.hses.....', '...aahsss.....', '.....cccd.....', '.....cccdbS...', '.....cccd.....', '.....ttqq.....', '.....tt.qq....', '.....uu.uu....'],
-    'kneel': ['.....hhh......', '....hhses.....', '.....hsss.....', '....cccd......', '...acccdb.....', '...aaaSSb.....', '...qqtt.......', '..uqqtuu......'],
+    'lunge': ['.....hhh......', '....hhses.....', '.....hsss.....', '....cccda..S..', '...bccccdaaS..', '..b..cccd.....', '.S.qqttt......', '.Sqq...tt.....', '.uu.....uu....'],
+    'dive': ['........hhh...', '.......hhsesSS', '....SbbbsssaS.', '...qSccccaa...', '..qqttccd.....', 'uqq.tt........', '...uu.........'],
+    'down': ['.......hhh....', '......hhses...', '..qqcccssc.S..', '.utttccccc.S..', 'uu.......aa...'],
+    'throw': ['.....hhhh.....', '..SS.hses.....', '...a.hsss..S..', '...aacccd..S..', '.....cccdbb...', '.....cccd.....', '.....ttqq.....', '.....tt.qq....', '.....uu.uu....'],
+    'kneel': ['.....hhh......', '....hhses.....', '.....hsss.....', '....cccdb.....', '...acccd.b....', '....aSccS.....', '...qqSttS.....', '..uqqtuu......'],
 }
 
 
@@ -251,13 +275,17 @@ def figure(who, pose):
     body, legs = {'ready': ('ready', 'wide'), 'wind2': ('wind', 'wind')}.get(pose, (pose, pose))
     swap = pose.endswith('*')                                              # the other leg in front
     body, legs = body.rstrip('*'), legs.rstrip('*')
+    at, arms = (GLOVED if who == 'keeper' else TALL if size < 2 else SMALL)[body]
     top = BODIES[body]
     top = top if size < 2 else top[:2] + top[3:]
     low = LEGS.get(legs, LEGS['stand'])[min(size, 1)]
     if swap:
         low = [r.translate(str.maketrans('tq', 'qt')) for r in low]
     lean = {'run': 3, 'wind': 3, 'kick': 1}.get(body, 2)
-    return [('.' * lean + r).ljust(10, '.') for r in HEADS[head]] + top + low
+    rows = [('.' * lean + r).ljust(10, '.') for r in HEADS[head]] + top + low
+    for j, arm in enumerate(arms, len(HEADS[head]) + at):
+        rows[j] = ''.join(q if q != '.' else c for q, c in zip(arm, rows[j]))
+    return rows
 
 
 def track(x, *moves):
