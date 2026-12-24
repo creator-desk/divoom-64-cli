@@ -37,8 +37,8 @@
   Frozen Prairie), Australia (14, Southern Summer), Iowa (14, Snow Moon),
   Wisconsin (14, Blue Ice), Italy (13, Umbrella Pines), Nevada (14, Basin
   and Range), Spain (14, Almond Blossom), France (14, Mimosa Light),
-  Mexico (14, Monarch Season) and Mississippi (14, Delta Night), each named
-  after its place.
+  Mexico (14, Monarch Season), Mississippi (14, Delta Night) and the Netherlands
+  (14, Polder Wind), each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.

@@ -17627,5 +17627,255 @@
     "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
    }
   },
-  "intro": ["bridge.in+4"], "order": ["juke-joint.A","bridge.to+4","longleaf-burn.A","bridge.to2-5","float-shed.A","bridge.to-5","jackson-camellias.A","bridge.to2-5","shrimp-po-boy.A","bridge.to-5","horn-island.A","bridge.to2+4","engine-test.A","bridge.to-5","bottle-tree.A","bridge.to2-5","hot-tamales.A","bridge.to+4","sunken-trace.A","bridge.to2+4","hollow-tree-bear.A","bridge.to-5","ocean-springs-potter.A","bridge.to2+4","square-bookshop.A","bridge.to-5","peeper-pond.A","bridge.to2+4"]}
+  "intro": ["bridge.in+4"], "order": ["juke-joint.A","bridge.to+4","longleaf-burn.A","bridge.to2-5","float-shed.A","bridge.to-5","jackson-camellias.A","bridge.to2-5","shrimp-po-boy.A","bridge.to-5","horn-island.A","bridge.to2+4","engine-test.A","bridge.to-5","bottle-tree.A","bridge.to2-5","hot-tamales.A","bridge.to+4","sunken-trace.A","bridge.to2+4","hollow-tree-bear.A","bridge.to-5","ocean-springs-potter.A","bridge.to2+4","square-bookshop.A","bridge.to-5","peeper-pond.A","bridge.to2+4"]},
+ {"id": "soundtrack-netherlands", "title": "Polder Wind", "bpm": 88, "gain": 1.76, "playlist": "netherlands", "sections": [{"design":"storm-barrier-art","start":0,"bridge":96},{"design":"flower-auction-art","start":128,"bridge":256},{"design":"giethoorn-punt-art","start":288,"bridge":416},{"design":"utrecht-wharf-art","start":448,"bridge":576},{"design":"poffertjes-pan-art","start":608,"bridge":736},{"design":"blanket-market-art","start":768,"bridge":896},{"design":"kings-day-boats-art","start":928,"bridge":1024},{"design":"godwit-meadow-art","start":1056,"bridge":1184},{"design":"tulip-heading-art","start":1216,"bridge":1344},{"design":"veluwe-piglets-art","start":1376,"bridge":1472},{"design":"wadden-walk-art","start":1504,"bridge":1632},{"design":"drawbridge-bikes-art","start":1664,"bridge":1760},{"design":"frisian-sails-art","start":1792,"bridge":1888},{"design":"afsluitdijk-headwind-art","start":1920,"bridge":2016}],
+  "voices": {
+   "storm-barrier.reed": {"wave":"triangle","env":[0.04,0.3,0.6,0.22],"vol":0.398,"echo":0.22,"pan":-0.1},
+   "storm-barrier.swell": {"wave":"triangle","env":[0.02,0.3,0.2,0.16],"vol":0.239,"echo":0.14,"pan":0.28},
+   "storm-barrier.glass": {"wave":"sine","env":[0.002,0.8,0,0.9],"vol":0.133,"echo":0.42,"pan":0.4},
+   "storm-barrier.spray": {"wave":"noise","vol":0.066,"pan":-0.3},
+   "storm-barrier.pad": {"wave":"sine","env":[0.5,0.9,0.7,1],"vol":0.199,"echo":0.2,"pan":0},
+   "storm-barrier.bass": {"wave":"triangle","env":[0.01,0.4,0.45,0.2],"vol":0.597,"pan":0},
+   "flower-auction.reed": {"wave":"triangle","env":[0.05,0.4,0.6,0.3],"vol":0.544,"echo":0.24,"pan":-0.1},
+   "flower-auction.roll": {"wave":"triangle","env":[0.005,0.2,0.08,0.12],"vol":0.293,"echo":0.16,"pan":0.25},
+   "flower-auction.glass": {"wave":"sine","env":[0.002,0.8,0,0.9],"vol":0.119,"echo":0.42,"pan":0.4},
+   "flower-auction.brush": {"wave":"noise","vol":0.063,"pan":-0.3},
+   "flower-auction.pad": {"wave":"sine","env":[0.5,0.8,0.7,1],"vol":0.195,"echo":0.2,"pan":0},
+   "flower-auction.bass": {"wave":"triangle","env":[0.01,0.3,0.4,0.2],"vol":0.698,"pan":0},
+   "giethoorn-punt.flute": {"wave":"triangle","env":[0.03,0.3,0.6,0.22],"vol":0.492,"echo":0.22,"pan":-0.1},
+   "giethoorn-punt.drops": {"wave":"sine","env":[0.003,0.22,0,0.2],"vol":0.328,"echo":0.3,"pan":0.3},
+   "giethoorn-punt.bell": {"wave":"sine","env":[0.002,0.8,0,0.9],"vol":0.139,"echo":0.4,"pan":0.42},
+   "giethoorn-punt.wash": {"wave":"noise","vol":0.066,"pan":-0.3},
+   "giethoorn-punt.pad": {"wave":"sine","env":[0.5,0.8,0.7,1],"vol":0.23,"echo":0.2,"pan":0},
+   "giethoorn-punt.bass": {"wave":"triangle","env":[0.02,0.4,0.4,0.2],"vol":0.697,"pan":0},
+   "utrecht-wharf.reed": {"wave":"triangle","env":[0.04,0.35,0.65,0.2],"vol":0.478,"echo":0.2,"pan":-0.12,"swing":0.12},
+   "utrecht-wharf.pluck": {"wave":"triangle","env":[0.003,0.26,0,0.18],"vol":0.335,"echo":0.16,"pan":0.28,"swing":0.12},
+   "utrecht-wharf.bell": {"wave":"sine","env":[0.002,0.8,0,0.9],"vol":0.127,"echo":0.4,"pan":0.42,"swing":0.12},
+   "utrecht-wharf.brush": {"wave":"noise","vol":0.056,"pan":-0.3,"swing":0.12},
+   "utrecht-wharf.pad": {"wave":"sine","env":[0.5,0.8,0.7,1],"vol":0.207,"echo":0.2,"pan":0,"swing":0.12},
+   "utrecht-wharf.bass": {"wave":"triangle","env":[0.02,0.4,0.4,0.2],"vol":0.677,"pan":0,"swing":0.12},
+   "poffertjes-pan.organ": {"wave":"triangle","env":[0.012,0.2,0.55,0.12],"vol":0.527,"echo":0.16,"pan":-0.12},
+   "poffertjes-pan.chug": {"wave":"triangle","env":[0.004,0.1,0.05,0.08],"vol":0.369,"echo":0.12,"pan":0.3},
+   "poffertjes-pan.bell": {"wave":"sine","env":[0.002,0.6,0,0.8],"vol":0.158,"echo":0.4,"pan":0.4},
+   "poffertjes-pan.tick": {"wave":"noise","vol":0.132,"pan":0.1},
+   "poffertjes-pan.pad": {"wave":"sine","env":[0.4,0.8,0.7,0.9],"vol":0.228,"echo":0.2,"pan":0},
+   "poffertjes-pan.bass": {"wave":"triangle","env":[0.006,0.26,0.3,0.14],"vol":0.746,"pan":0},
+   "blanket-market.fiddle": {"wave":"saw","env":[0.04,0.2,0.6,0.12],"vol":0.34,"echo":0.16,"pan":-0.15},
+   "blanket-market.pluck": {"wave":"triangle","env":[0.004,0.14,0.05,0.1],"vol":0.42,"echo":0.12,"pan":0.3},
+   "blanket-market.reed": {"wave":"triangle","env":[0.05,0.3,0.6,0.2],"vol":0.34,"echo":0.2,"pan":0.2},
+   "blanket-market.shake": {"wave":"noise","vol":0.1,"pan":0.1},
+   "blanket-market.pad": {"wave":"sine","env":[0.3,0.6,0.7,0.7],"vol":0.24,"echo":0.2,"pan":0},
+   "blanket-market.bass": {"wave":"triangle","env":[0.006,0.26,0.3,0.14],"vol":0.85,"pan":0},
+   "kings-day-boats.horn": {"wave":"triangle","env":[0.015,0.24,0.5,0.14],"vol":0.58,"echo":0.16,"pan":-0.12},
+   "kings-day-boats.chug": {"wave":"triangle","env":[0.004,0.12,0.05,0.08],"vol":0.374,"echo":0.12,"pan":0.3},
+   "kings-day-boats.bell": {"wave":"sine","env":[0.002,0.7,0,0.8],"vol":0.168,"echo":0.4,"pan":0.4},
+   "kings-day-boats.shake": {"wave":"noise","vol":0.131,"pan":0.1},
+   "kings-day-boats.pad": {"wave":"sine","env":[0.4,0.8,0.7,0.9],"vol":0.243,"echo":0.2,"pan":0},
+   "kings-day-boats.bass": {"wave":"triangle","env":[0.006,0.26,0.3,0.14],"vol":0.796,"pan":0},
+   "godwit-meadow.reed": {"wave":"triangle","env":[0.02,0.26,0.5,0.18],"vol":0.52,"echo":0.2,"pan":-0.15},
+   "godwit-meadow.walk": {"wave":"triangle","env":[0.004,0.16,0.08,0.1],"vol":0.347,"echo":0.14,"pan":0.28},
+   "godwit-meadow.bell": {"wave":"sine","env":[0.002,0.7,0,0.8],"vol":0.156,"echo":0.4,"pan":0.4},
+   "godwit-meadow.shake": {"wave":"noise","vol":0.069,"pan":0.1},
+   "godwit-meadow.pad": {"wave":"sine","env":[0.5,0.8,0.7,1],"vol":0.243,"echo":0.2,"pan":0},
+   "godwit-meadow.bass": {"wave":"triangle","env":[0.006,0.3,0.35,0.16],"vol":0.736,"pan":0},
+   "tulip-heading.reed": {"wave":"triangle","env":[0.02,0.26,0.55,0.16],"vol":0.551,"echo":0.18,"pan":-0.1},
+   "tulip-heading.roll": {"wave":"triangle","env":[0.004,0.14,0.05,0.08],"vol":0.312,"echo":0.14,"pan":0.28},
+   "tulip-heading.bell": {"wave":"sine","env":[0.002,0.7,0,0.8],"vol":0.165,"echo":0.4,"pan":0.4},
+   "tulip-heading.snip": {"wave":"noise","vol":0.092,"pan":-0.2},
+   "tulip-heading.pad": {"wave":"sine","env":[0.4,0.8,0.7,0.9],"vol":0.239,"echo":0.2,"pan":0},
+   "tulip-heading.bass": {"wave":"triangle","env":[0.006,0.26,0.3,0.14],"vol":0.781,"pan":0},
+   "veluwe-piglets.reed": {"wave":"triangle","env":[0.04,0.3,0.55,0.2],"vol":0.555,"echo":0.22,"pan":-0.1},
+   "veluwe-piglets.trot": {"wave":"triangle","env":[0.004,0.1,0.04,0.06],"vol":0.388,"echo":0.14,"pan":0.28},
+   "veluwe-piglets.small": {"wave":"sine","env":[0.002,0.6,0,0.7],"vol":0.185,"echo":0.4,"pan":-0.4},
+   "veluwe-piglets.sand": {"wave":"noise","vol":0.083,"pan":0.1},
+   "veluwe-piglets.pad": {"wave":"sine","env":[0.5,0.8,0.7,1],"vol":0.259,"echo":0.2,"pan":0},
+   "veluwe-piglets.walk": {"wave":"triangle","env":[0.01,0.3,0.3,0.16],"vol":0.832,"pan":0},
+   "wadden-walk.flute": {"wave":"triangle","env":[0.03,0.3,0.6,0.22],"vol":0.474,"echo":0.26,"pan":-0.1},
+   "wadden-walk.lap": {"wave":"sine","env":[0.006,0.4,0.1,0.3],"vol":0.316,"echo":0.3,"pan":0.3},
+   "wadden-walk.bell": {"wave":"sine","env":[0.002,0.8,0,0.9],"vol":0.127,"echo":0.45,"pan":0.42},
+   "wadden-walk.step": {"wave":"noise","vol":0.071,"pan":-0.2},
+   "wadden-walk.pad": {"wave":"sine","env":[0.6,0.9,0.75,1.2],"vol":0.237,"echo":0.25,"pan":0},
+   "wadden-walk.bass": {"wave":"triangle","env":[0.01,0.4,0.35,0.2],"vol":0.633,"pan":0},
+   "drawbridge-bikes.reed": {"wave":"triangle","env":[0.03,0.3,0.55,0.2],"vol":0.464,"echo":0.18,"pan":-0.1},
+   "drawbridge-bikes.oars": {"wave":"triangle","env":[0.004,0.18,0.06,0.12],"vol":0.325,"echo":0.14,"pan":0.28},
+   "drawbridge-bikes.bell": {"wave":"sine","env":[0.002,0.6,0,0.7],"vol":0.131,"echo":0.35,"pan":0.42},
+   "drawbridge-bikes.spokes": {"wave":"noise","vol":0.077,"pan":-0.3},
+   "drawbridge-bikes.pad": {"wave":"sine","env":[0.4,0.8,0.7,0.9],"vol":0.201,"echo":0.2,"pan":0},
+   "drawbridge-bikes.cello": {"wave":"triangle","env":[0.03,0.34,0.45,0.2],"vol":0.657,"pan":0},
+   "frisian-sails.reed": {"wave":"triangle","env":[0.02,0.2,0.55,0.12],"vol":0.471,"echo":0.18,"pan":-0.12},
+   "frisian-sails.pluck": {"wave":"triangle","env":[0.004,0.12,0.05,0.08],"vol":0.283,"echo":0.12,"pan":0.3},
+   "frisian-sails.small": {"wave":"sine","env":[0.002,0.6,0,0.7],"vol":0.173,"echo":0.4,"pan":0.4},
+   "frisian-sails.wind": {"wave":"noise","vol":0.102,"pan":0.1},
+   "frisian-sails.pad": {"wave":"sine","env":[0.4,0.8,0.7,0.9],"vol":0.22,"echo":0.2,"pan":0},
+   "frisian-sails.bass": {"wave":"triangle","env":[0.006,0.26,0.3,0.14],"vol":0.667,"pan":0},
+   "afsluitdijk-headwind.whistle": {"wave":"triangle","env":[0.03,0.3,0.55,0.2],"vol":0.53,"echo":0.16,"pan":-0.12},
+   "afsluitdijk-headwind.pedal": {"wave":"triangle","env":[0.004,0.12,0.05,0.08],"vol":0.342,"echo":0.12,"pan":0.3},
+   "afsluitdijk-headwind.bell": {"wave":"sine","env":[0.002,0.7,0,0.8],"vol":0.154,"echo":0.4,"pan":0.4},
+   "afsluitdijk-headwind.shake": {"wave":"noise","vol":0.12,"pan":0.1},
+   "afsluitdijk-headwind.pad": {"wave":"sine","env":[0.4,0.8,0.7,0.9],"vol":0.222,"echo":0.2,"pan":0},
+   "afsluitdijk-headwind.bass": {"wave":"triangle","env":[0.006,0.26,0.3,0.14],"vol":0.726,"pan":0},
+   "bridge.lead": {"wave":"triangle","env":"pluck","vol":0.384,"vibrato":0.15,"echo":0.35},
+   "bridge.pad": {"wave":"pulse12","env":"pluck","vol":0.112,"arp":12,"pan":-0.3},
+   "bridge.bass": {"wave":"triangle","env":"bass","vol":0.488},
+   "bridge.perc": {"wave":"noise","vol":0.209,"pan":0.25}
+  },
+  "patterns": {
+   "storm-barrier.A": {
+    "storm-barrier.reed": "- . . E4 . A4 C5 . . B4 A4 . E4 . . . | . . - . C5 D5 . E5 F5 . . C5 . A4 . . | C5 A4 . - B4 . . D5 . . G4 . . B4 . . | C5 . . E5 . A5 E5 . . . C5 . D5 . A4 . | . F5 . . A4 A4 . - C5 . . . A4 . F4 . | C5 . . A4 G#4 . . B4 . . E5 . . . . -",
+    "storm-barrier.swell": "A3 . C4 E4 . C4 A3 . E4 C4 . - C4 . A3 C4 | . E4 . . C4 A3 . - A3 . F4 C4 . A3 C4 . | . F4 . - B3 . B3 G4 . D4 B3 . B4 G3 . - | A3 . E4 C4 . A3 C4 . . E4 . - A3 . A4 F4 | . D4 A3 . F4 D4 . - C4 . A3 F4 . F4 . . | C4 A3 . - B3 . G#4 E4 . B3 E4 . . G#4 . -",
+    "storm-barrier.glass": "- . . . . . . . . . . . - . . . | . . . . . . . . - . . . . . . . | . . . . - . . . . . . . . G5 . B5 | - . . . . . . . . . . . - . . . | . . . . . . . . - . . . . . . . | . . . . - . . . . . . . . G#5 . B5",
+    "storm-barrier.spray": "h . . . . . h . . . h . h . . . | . . . . h . . . h . . . . . h . | . . h . h . . . . . . . h . . . | h . . . . . h . . . h . h . . . | . . . . h . . . h . . . . . h . | . . h . h . . . . . . . h . . .",
+    "storm-barrier.pad": "A2:min . . . . . . . . . . . A2:min . . . | . . . . . . . . F2:maj . . . . . . . | . . . . G2:maj . . . . . . . . . . . | A2:min . . . . . . . . . . . D3:min . . . | . . . . . . . . F2:maj . . . . . . . | . . . . E2:maj . . . . . . . . . . .",
+    "storm-barrier.bass": "A1 . . . . E2 A1 . . . E2 . A1 . . E2 | . . . . E2 . . . F2 . . . . C2 C2 . | . . C2 . G2 . . D2 . . . . G2 . . . | A1 . . . . A1 A1 . . . E2 . D2 . . A1 | . . . . D2 . . . F2 . . . . C2 F2 . | . . C2 . E2 . . B1 . . . . E2 . . ."
+   },
+   "flower-auction.A": {
+    "flower-auction.reed": "E4 . . . . . A4 . . . B4 . C5 . . . | A4 . . . . . . . - . F4 . G4 . A4 . | G4 . . . E4 . . . . . C5 . . . D5 . | B4 . . . . . . . . . - . . . D5 . | E5 . . . . . E5 . . . D5 . C5 . . . | A4 . . . F4 . . . . . D5 . C5 . . . | B4 . . . G#4 . . . . . E4 . . . B4 . | A4 . . . . . . . . . . . - . . .",
+    "flower-auction.roll": "E3 . A3 . C4 . A3 . E3 . E4 . A3 . C4 . | C4 . F3 . A3 . C4 . F3 . F3 . C4 . A3 . | E3 . E4 . G3 . E3 . G3 . C4 . E3 . G3 . | G3 . D3 . G3 . B3 . B3 . D3 . B3 . G3 . | A2 . C4 . A3 . E3 . A3 . E4 . E3 . A3 . | F3 . A3 . D4 . F3 . F3 . D4 . A3 . D4 . | E3 . B3 . G#3 . E3 . E3 . B3 . E3 . G#3 . | E3 . A3 . C4 . A3 . C3 . C4 . A3 . C4 .",
+    "flower-auction.glass": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . C6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . G5 . B5 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . E5 . . . A5 . . . C6 .",
+    "flower-auction.pad": "A2:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | C3:maj . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | A2:min . . . . . . . . . . . . . . . | D3:min . . . . . . . . . . . . . . . | E3:maj . . . . . . . . . . . . . . . | A2:min . . . . . . . . . . . . . . .",
+    "flower-auction.bass": "A2 . . . . . - . A2 . . . E2 . - . | F2 . . . . . - . C2 . . . C2 . - . | E2 . . . . . - . E2 . . . C2 . - . | G2 . . . . . - . D2 . . . D2 . - . | A2 . . . . . - . A2 . . . C2 . - . | D2 . . . . . - . A2 . . . A2 . - . | E2 . . . . . - . E2 . . . B1 . - . | A2 . . . . . - . E2 . . . E2 . - .",
+    "flower-auction.brush": "h . . . h . . h h . . . h . h . | h . . . h . . . h . . h h . . . | h . . . h . . h h . . . h . h . | h . . . h . . . h . . h h . . . | h . . . h . . h h . . . h . h . | h . . . h . . . h . . h h . . . | h . . . h . . h h . . . h . h . | h . . . h . . . h . . h h . . ."
+   },
+   "giethoorn-punt.A": {
+    "giethoorn-punt.flute": "E5 . . . . C5 . . G5 . . . E5 . D5 . | A4 . . . E5 . . B4 . . A4 . . . - . | A4 . . C5 . . C6 . . . E5 . . D5 . . | B4 . . . . . D5 . G4 . . . . . - . | G5 . . . E5 . . . C5 . D5 . . E5 . . | B4 . . E5 . . . . G5 . . E5 . . - . | F5 . . . . A5 . . F5 . C5 . . . D5 . | D5 . . B4 . . . . G5 . . . . . - .",
+    "giethoorn-punt.drops": "- . . . E5 - . C5 - . G4 . - . C5 - | - . . . A4 - E4 - . . C5 . - . E4 - | - . F4 . - . C5 - . . A4 - F4 . - . | - . . . D5 - . B4 - . D5 . - . B4 - | - . . . E5 - . C5 - . G4 . - . C5 - | - . . . B4 - G4 - . . E5 . - . G4 - | - . F4 . - . C5 - . . A4 - F4 . - . | - . . . D5 - . B4 - . G4 . - . B4 -",
+    "giethoorn-punt.bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . E6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . D6 . . D6 . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . C6 . | - . . . . . . . . . . . D6 . . B5",
+    "giethoorn-punt.wash": "h . . . - . . . . . . . h . - . | h . . . - . . . . . h . - . . . | h . . . - . . . . . . . h . - . | h . . . - . . . . . h . - . . . | h . . . - . . . . . . . h . - . | h . . . - . . . . . h . - . . . | h . . . - . . . . . . . h . - . | h . . . - . . . . . h . - . . .",
+    "giethoorn-punt.pad": "C3:maj . . . . . . . . . . . . . . . | A2:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | C3:maj . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . .",
+    "giethoorn-punt.bass": "C2 . . . . . . - - . G2 . . . . - | A2 . . . . . . - - . E2 . . . . - | F2 . . . . . . - - . C2 . . F2 . - | G2 . . . . . . - - . D2 . . . . - | C2 . . . . . . - - . G2 . . . . - | E2 . . . . . . - - . B2 . . E2 . - | F2 . . . . . . - - . C2 . . . . - | G2 . . . . . . - - . D2 . . . . -"
+   },
+   "utrecht-wharf.A": {
+    "utrecht-wharf.reed": "E5 . . . . . D5 . C5 . . . A4 . . . | B4 . . . . . . . - . G4 . B4 . . . | A4 . . . C5 . . . F5 . . . . . E5 . | G5 . . . . . . . C5 . . . - . . . | F5 . . E5 . . D5 . . . . . A4 . . . | C5 . . . . . B4 . A4 . . . . . - . | D5 . . . F5 . . . . . B4 . . . D5 . | E5 . . . . . . . G#4 . . . - . . .",
+    "utrecht-wharf.pluck": "- . C5 . A4 . - . E4 . - . A4 . C5 . | - . G4 . - . B4 . - . E4 . G4 . - . | C5 . - . A4 . F4 . - . A4 . - . F4 . | - . G4 . - . C5 . - . E4 . G4 . - . | D5 . - . A4 . F4 . - . A4 . - . F4 . | - . C5 . A4 . - . E4 . - . A4 . C5 . | D5 . - . B4 . F4 . - . B4 . - . F4 . | - . B4 . G#4 . - . E4 . - . G#4 . B4 .",
+    "utrecht-wharf.bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . C6 . | - . . . . . . . . . . . E6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . D6 . . . | - . . . . . . . . . . . B5 . E6 .",
+    "utrecht-wharf.brush": "- . . . h . . . - . . . h . . . | - . . . h . . . - . h . . . h . | - . . . h . . . - . . . h . . . | - . . . h . . . - . h . . . h . | - . . . h . . . - . . . h . . . | - . . . h . . . - . h . . . h . | - . . . h . . . - . . . h . . . | - . . . h . . . - . h . . . h .",
+    "utrecht-wharf.pad": "A2:min . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | C3:maj . . . . . . . . . . . . . . . | D3:min . . . . . . . . . . . . . . . | A2:min . . . . . . . . . . . . . . . | B2:dim . . . . . . . . . . . . . . . | E3:maj . . . . . . . . . . . . . . .",
+    "utrecht-wharf.bass": "A2 . . . . . A2 . . . E2 . . . - . | E2 . . . - . . . B2 . . . . . E2 - | F2 . . . . . F2 . . . F2 . . . - . | E2 . . . - . . . G2 . . . . . C2 - | D2 . . . . . D2 . . . A2 . . . - . | C3 . . . - . . . E2 . . . . . A2 - | B2 . . . . . B2 . . . F2 . . . - . | E2 . . . - . . . B2 . . . . . E2 -"
+   },
+   "poffertjes-pan.A": {
+    "poffertjes-pan.organ": "C5 . G4 . E5 . . C5 D5 . C5 . G4 . - . | A4 . C5 . E5 . . A4 A4 . C5 . A4 . - . | C5 . A4 . C5 . A5 . C5 . C5 . A4 . C5 . | B4 . . D5 G4 . . . B4 . D5 . - . . . | E5 . C5 . G5 . . E5 D5 . E5 . C5 . - . | B4 . E5 . G5 . . B4 D5 . B4 . G4 . - . | A4 . D5 . F5 . A4 . E5 . D5 . F4 . A4 . | G4 . B4 . D5 . F5 . D5 . . . - . . .",
+    "poffertjes-pan.chug": "- . G4 - . - C5 - . - E4 - . - G4 - | - . E4 - . - C5 - . - A4 - . - C5 - | - . C5 - . - F4 - . - F4 - A4 - C5 - | - . G4 - . - D5 - . - D4 - . - G4 - | - . C5 - . - G4 - . - E4 - E4 - C5 - | - . G4 - . - B4 - . - E4 - . - G4 - | - . D4 - . - A4 - . - F4 - . - D4 - | - . B4 - . - G4 - . - D4 - G4 - B4 -",
+    "poffertjes-pan.bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . E6 . C6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . G5 B5 D6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . B5 . E6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . F6 D6 B5 .",
+    "poffertjes-pan.tick": "h . . . h . h . h . . . h . h h | h . . . h . h . h h h h h h h . | h . . . h . h . h . . . h . h h | h . . . h . h . h h h h h h h . | h . . . h . h . h . . . h . h h | h . . . h . h . h h h h h h h . | h . . . h . h . h . . . h . h h | h . . . h . h . h h h h h h h .",
+    "poffertjes-pan.pad": "C3:maj . . . . . . . . . . . . . . . | A2:min . . . . . . . . . . . . . . . | F2:maj . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | C3:maj . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | D3:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . .",
+    "poffertjes-pan.bass": "C2 . . - C3 . - . C2 . . - G2 . - - | E2 . . - E2 . - . A1 . . - E2 . A1 - | F2 . . - F1 . - . F2 . . - C2 . - - | G2 . . - D2 . - . G2 . . - D2 . B2 - | E2 . . - G2 . - . C2 . . - C3 . - - | E2 . . - B1 . - . E2 . . - B1 . E2 - | F2 . . - A1 . - . D2 . . - A1 . - - | G2 . . - G1 . - . G2 . . - D2 . G2 -"
+   },
+   "blanket-market.A": {
+    "blanket-market.fiddle": "C5 . G5 E5 . D5 C5 - G4 . D5 G5 . . B4 - | E5 G5 G5 . B5 . G5 - A5 . F5 C5 . . - - | C5 . G5 E5 . G5 A5 - C6 . C6 . E5 . C5 - | D5 F5 A5 . F5 . D5 - G5 . . . G4 . - -",
+    "blanket-market.pluck": "- - C5 E5 - - G4 - - - G4 D5 - - B4 - | - - E5 - - G4 C5 - - - C5 F5 - - A4 - | - - E5 - - G4 C5 - - - C5 E5 - - A4 - | - - A4 F5 - - D5 - - - D5 - - G4 B4 -",
+    "blanket-market.reed": "- . . . . . . . - . . . . . . . | - . . . . . . . - . . . A4 . C5 . | - . . . . . . . - . . . . . . . | - . . . . . . . - . . . B4 . D5 .",
+    "blanket-market.shake": "h . h h h . h . h . h . h h h . | h . h h h . h . h . h . h h h . | h . h h h . h . h . h . h h h . | h . h h h . h . h . h . h h h .",
+    "blanket-market.pad": "C4:maj . . . . . . . G3:maj . . . . . . . | C4:maj . . . . . . . F3:maj . . . . . . . | C4:maj . . . . . . . A3:min . . . . . . . | D3:min . . . . . . . G3:maj . . . . . . .",
+    "blanket-market.bass": "C3 . - . E2 . - - G2 . - . D3 . - - | G2 . - . G2 . - - F2 . - . C3 . - F2 | C3 . - . G2 . - - A2 . - . C2 . - - | D3 . - . A2 . - - G2 . - . D3 . - D2"
+   },
+   "blanket-market.B": {
+    "blanket-market.fiddle": "C6 . A5 . A5 . A5 - G5 . E5 C5 . . G5 - | A5 . A5 . D6 . C6 - B5 . G5 . D5 . - - | C6 . A5 F5 . C5 F5 - E5 . G5 . C6 . G5 - | D5 . B4 D5 . F5 G5 - C5 . . . . - C6 -",
+    "blanket-market.pluck": "- - C5 F5 - - A4 - - - G4 E5 - - C5 - | - - F5 - - A4 D5 - - - B4 D5 - - G4 - | - - F5 - - A4 C5 - - - C5 E5 - - G4 - | - - G4 D5 - - B4 - - - E5 - - G4 C5 -",
+    "blanket-market.reed": "F4 . . . C5 . . . E4 . . . G4 . . . | A4 . . . F4 . . . G4 . . . B4 . . . | A4 . . . F4 . . . G4 . . . E4 . . . | F4 . . . B4 . . . E4 . . . - . . .",
+    "blanket-market.shake": "h . h h h . h . h . h . h h h . | h . h h h . h . h . h . h h h . | h . h h h . h . h . h . h h h . | h . h h h . h . h . h . h h h .",
+    "blanket-market.pad": "F3:maj . . . . . . . C4:maj . . . . . . . | D3:min . . . . . . . G3:maj . . . . . . . | F3:maj . . . . . . . C4:maj . . . . . . . | G3:maj . . . . . . . C4:maj . . . . . . .",
+    "blanket-market.bass": "F2 . - . C3 . - - C3 . - . G2 . - - | F3 . - . A2 . - - G2 . - . D3 . - G2 | C3 . - . C3 . - - C3 . - . G2 . - - | G2 . - . D3 . - - G3 . - . G2 . - C3"
+   },
+   "kings-day-boats.A": {
+    "kings-day-boats.horn": "C5 . G4 E4 . G4 C5 . D5 E5 . - G5 . . E5 | . G4 D5 . . C5 . - A4 . F4 F5 . E5 F5 . | A5 G5 . - D5 . . B4 . D5 G4 . . . . - | E5 . C5 C6 . E5 C5 . E5 G5 . - A5 . . E5 | . C5 A4 . B4 C5 . - D5 . F5 A4 . D5 F5 . | D5 . A4 - B4 . . D5 . F5 G5 . . - . .",
+    "kings-day-boats.chug": "- . E4 G4 . - - . G4 C5 . - - . G4 E4 | . - - . C5 G4 . - - . F4 C5 . - - . | F4 A4 . - - . G4 D4 . - - . B4 G4 . - | - . E4 C5 . - - . E4 G4 . - - . E4 A4 | . - - . E5 C5 . - - . F4 D5 . - - . | F4 A4 . - - . D4 G4 . - - . G4 B4 . -",
+    "kings-day-boats.bell": "- . . . . . . . . . . . - . . . | . . . . . G5 . C6 - . . . . . . . | . . . . - . . . . . . . D6 . B5 . | - . . . . . . . . . . . - . . . | . . . . . E6 . C6 - . . . . . . . | . . . . - . . . . . . . B5 . D6 .",
+    "kings-day-boats.shake": "h . . h . h h . . h . . h . . h | . h h . h h . h h . . h . h h . | . h . . h . . h . h h . h h . h | h . . h . h h . . h . . h . . h | . h h . h h . h h . . h . h h . | . h . . h . . h . h h . h h . h",
+    "kings-day-boats.pad": "C3:maj . . . . . . . . . . . C3:maj . . . | . . . . . . . . F3:maj . . . . . . . | . . . . G2:maj . . . . . . . . . . . | C3:maj . . . . . . . . . . . A2:min . . . | . . . . . . . . D3:min . . . . . . . | . . . . G2:maj . . . . . . . . . . .",
+    "kings-day-boats.bass": "C2 . - . . - G2 . - . G2 - C2 . - . | . - G2 . - . C2 - A2 . - . . - C2 . | - . C2 - G2 . - . . - D2 . - . G2 - | C2 . - . . - G2 . - . G2 - A2 . - . | . - E2 . - . A2 - D2 . - . . - A2 . | - . A2 - G2 . - . . - D2 . - . G2 -"
+   },
+   "godwit-meadow.A": {
+    "godwit-meadow.reed": "E5 . C5 E5 . . - . G4 . C5 . D5 . . - | E5 . C5 E5 . . - . A4 . . C5 B4 . A4 - | F5 . . E5 C5 . A4 . . . C5 . F4 . . - | G4 . . B4 D5 . . . B4 . A4 . G4 . . - | E5 . G4 E5 . . - . G5 . E5 . C5 . . - | B4 . . E5 G5 . . F#5 E5 . . . B4 . . - | A4 . D5 . F5 . E5 . D5 . . A4 . . C5 - | B4 . . . D5 . G4 . . . . . - . . .",
+    "godwit-meadow.walk": "C4 . - . E4 . E4 . - . E4 . G4 . - . | E4 . - . C4 . E4 . - . A4 . C4 . - . | C4 . - . A4 . F4 . - . C4 . F4 . - . | G4 . - . D4 . G4 . - . B4 . G4 . - . | C4 . - . G4 . E4 . - . C4 . G4 . - . | G3 . - . E4 . G4 . - . E4 . G4 . - . | D4 . - . A4 . F4 . - . D4 . F4 . - . | D4 . - . G4 . B4 . - . G4 . B4 . - .",
+    "godwit-meadow.bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . G5 . C6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . D5 . G5 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . G5 . B5 . | - . . . . . . . . . . . . . . . | - . . . . . . . B5 . G5 . . . D6 .",
+    "godwit-meadow.shake": "h . . . h . h . . . h . h . . . | h . . . h . h . . . h . h . h . | h . . . h . h . . . h . h . . . | h . . . h . h . . . h . h . h . | h . . . h . h . . . h . h . . . | h . . . h . h . . . h . h . h . | h . . . h . h . . . h . h . . . | h . . . h . h . . . h . h . h .",
+    "godwit-meadow.pad": "C3:maj . . . . . . . . . . . . . . . | A2:min . . . . . . . . . . . . . . . | F2:maj . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | C3:maj . . . . . . . . . . . . . . . | E2:min . . . . . . . . . . . . . . . | D2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . .",
+    "godwit-meadow.bass": "C2 . . . . . - . G1 . . . - . C2 - | A1 . . . - . E2 . E2 . . - E2 . - . | F2 . . . . . - . C2 . . . - . F2 - | G1 . . . - . D2 . B1 . . - G2 . - . | C2 . . . . . - . G1 . . . - . C2 - | E2 . . . - . B1 . E2 . . - G1 . - . | D2 . . . . . - . A1 . . . - . A1 - | G1 . . . - . D2 . G1 . . - D2 . - ."
+   },
+   "tulip-heading.A": {
+    "tulip-heading.reed": "E5 . . G5 . . C6 . . . C6 . E5 . - . | A5 . . . C6 . E6 . E5 . . . . . - . | F5 . A5 . . . C6 . . A5 . . C5 . - . | D5 . . G5 . . B5 . G5 . . . . . - . | G6 . . E6 . . C6 . G5 . . E5 . . G5 . | G5 . . . G5 . E5 . . . B5 . . . - . | A5 . . C6 . . F6 . . . F5 . A5 . - . | G5 . . B5 . . D6 . . . . . - . . .",
+    "tulip-heading.roll": "- . C5 - C5 - G5 - - . E5 - G5 - C5 - | - . E5 - C5 - A5 - - . C5 - E5 - A5 - | - . A5 - F5 - C5 - - . A5 - C5 - F5 - | - . D5 - B4 - G5 - - . B4 - D5 - G5 - | - . G5 - E5 - C5 - - . G5 - C5 - E5 - | - . B4 - E5 - B5 - - . E5 - G5 - B4 - | - . A5 - F5 - C5 - - . A5 - C5 - F5 - | - . B4 - D5 - G5 - - . D5 - B5 - B4 -",
+    "tulip-heading.bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . E6 . A6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . D6 . G6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . G6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . B6 . G6 .",
+    "tulip-heading.snip": "- . h . . . h . - . h . . . h . | - . h . . . h . - . h . h . h . | - . h . . . h . - . h . . . h . | - . h . . . h . - . h . h . h . | - . h . . . h . - . h . . . h . | - . h . . . h . - . h . h . h . | - . h . . . h . - . h . . . h . | - . h . . . h . - . h . h . h .",
+    "tulip-heading.pad": "C4:maj . . . . . . . . . . . . . . . | A3:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . . | C4:maj . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . .",
+    "tulip-heading.bass": "C3 . . - . . C3 - G2 . . - . . C3 - | E3 . . - . . A2 - E3 . . - . . E3 - | F2 . . - . . F2 - C3 . . - . . F2 - | G2 . . - . . G2 - G3 . . - . . D3 - | C3 . . - . . C3 - G2 . . - . . C3 - | E3 . . - . . E3 - B2 . . - . . B2 - | F2 . . - . . F2 - C3 . . - . . F2 - | G2 . . - . . G2 - D3 . . - . . D3 -"
+   },
+   "veluwe-piglets.A": {
+    "veluwe-piglets.reed": "- . . E5 . A5 B5 . C6 E6 . . - . . C6 | . F5 F5 . . A5 . . C5 . . E5 . G5 E6 . | . . . - B5 . B5 G5 . . D5 . . - . . | - . . C5 . C6 B5 . A5 E5 . . F5 . . D5 | . D6 C6 . . A5 . . B5 . . G#5 . E5 G#5 . | . G#5 . . A5 . . . . . - . . . . .",
+    "veluwe-piglets.trot": "A4 - C5 A4 - E5 C5 - C5 E5 - C5 C5 - C5 C5 | - F5 C5 - A4 F5 - A4 G4 - C5 E5 - G5 G4 - | E5 C5 - C5 B4 - D5 B4 - D5 B4 - G4 D5 - G4 | A4 - C5 E5 - C5 C6 - E5 C5 - A4 A4 - D5 A4 | - F5 F4 - D5 F5 - A4 G#4 - G#4 E5 - B4 G#4 - | B5 B4 - G#4 A4 - C5 A4 - E5 E5 - E5 E5 - C5",
+    "veluwe-piglets.small": "- . . . . . . . . . . . - . . . | . . . . . . . C7 - . . . . . . . | . . . . - . . . . . . . . G6 . B6 | - . . . . . . . . . . . - . . . | . . . . . . . F6 - . . . . . . . | . . . . - . . E6 . C7 A6 . . . . .",
+    "veluwe-piglets.sand": "h . . . . . h . . . . h h . . . | . h h . . . . . h . . . . . h . | . . . h h . . . . h h . . . . . | h . . . . . h . . . . h h . . . | . h h . . . . . h . . . . . h . | . . . h h . . . . h h . . . . .",
+    "veluwe-piglets.pad": "A3:min . . . . . . . . . . . F3:maj . . . | . . . . . . . . C3:maj . . . . . . . | . . . . G3:maj . . . . . . . . . . . | A3:min . . . . . . . . . . . D3:min . . . | . . . . . . . . E3:maj . . . . . . . | . . . . A3:min . . . . . . . . . . .",
+    "veluwe-piglets.walk": "C3 . . - . . A2 . . - . . F2 . . - | . . C3 . . - . . E3 . . - . . G2 . | . - . . G2 . . - . . D3 . . - . . | A2 . . - . . A2 . . - . . D3 . . - | . . A2 . . - . . E2 . . - . . B2 . | . - . . C3 . . - . . E2 . . - . ."
+   },
+   "wadden-walk.A": {
+    "wadden-walk.flute": "G4 . . . C5 . . E5 . . C5 . C5 . . - | E5 . . . . . A4 . C5 . . . - . . . | A4 . . C5 . . F5 . . . F5 . D5 . . - | D5 . . . . . . . B4 . . . B4 . . - | G4 . C5 . C5 . G5 . . . . E5 . . C5 - | B4 . . . E5 . . . G5 . . . . . - . | A5 . . F5 . . C5 . . . D5 . F5 . . - | G5 . . . D5 . . . B4 . . . . . - .",
+    "wadden-walk.lap": "- . C4 . C5 . E5 . . . C5 . E4 . - . | - . C5 . E5 . A4 . . . E5 . C5 . - . | - . A4 . F5 . C5 . F5 . . . A4 . - . | - . B4 . D5 . G4 . . . D5 . B4 . - . | - . G4 . C5 . C5 . E5 . . . G4 . - . | - . G4 . B4 . E5 . . . B4 . G4 . - . | - . A4 . F5 . C5 . F5 . . . F5 . - . | - . G4 . B4 . D5 . . . G4 . D5 . - .",
+    "wadden-walk.bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . C6 . E6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . D6 . G6 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . B5 . E6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . G6 . D6 . . .",
+    "wadden-walk.step": "h . . . . . h . . . h . . . . . | h . . . . . h . . . . . h . h . | h . . . . . h . . . h . . . . . | h . . . . . h . . . . . h . h . | h . . . . . h . . . h . . . . . | h . . . . . h . . . . . h . h . | h . . . . . h . . . h . . . . . | h . . . . . h . . . . . h . h .",
+    "wadden-walk.pad": "C3:maj . . . . . . . . . . . . . . . | A2:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . . | C3:maj . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | F3:maj . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . .",
+    "wadden-walk.bass": "C2 . . . . . - . G2 . . . G2 . - . | A2 . . . . . - . E2 . . . A2 . - . | C3 . . . . . - . C3 . . . F2 . - . | G2 . . . . . - . D2 . . . D2 . - . | C2 . . . . . - . G2 . . . C2 . - . | E2 . . . . . - . B2 . . . B2 . - . | F2 . . . . . - . C3 . . . C3 . - . | G2 . . . . . - . D2 . . . G2 . - ."
+   },
+   "drawbridge-bikes.A": {
+    "drawbridge-bikes.reed": "G4 . . . C5 . E5 . . E5 . C5 A4 . . . | . . E4 . G4 A4 . - C5 . . . A4 . F5 . | . E5 . C5 D5 . . . . . B4 . . . . - | E5 . . . G5 . C5 . . E5 . G4 B4 . . . | . . G4 . B4 E5 . - A5 . . . F5 . C5 . | . F4 . F4 G4 . . . D5 . B4 . . . . -",
+    "drawbridge-bikes.oars": "E4 G4 C5 . . - - . - C5 . - E4 A4 A4 . | . - - . - C4 . - A4 C5 F4 . . - - . | - C5 . - D4 G4 B4 . . - - . - D5 . - | E4 G4 C5 . . - - . - G4 . - E4 B4 G4 . | . - - . - E4 . - A4 C5 F4 . . - - . | - C5 . - D4 G4 B4 . . - - . - G4 . -",
+    "drawbridge-bikes.bell": "- . . . . . . . . . . . - . . . | . . . . . E6 E6 . - . . . . . . . | . . . . - . . . . . . . . . G5 D6 | - . . . . . . . . . . . - . . . | . . . . . E6 E6 . - . . . . . . . | . . . . - . . . . . . . B5 . D6 .",
+    "drawbridge-bikes.spokes": "h . . . . h h . . . h . h . . . | . . h . h h . . h . . . . h h . | . . h . h . . . . . h . h h . . | h . . . . h h . . . h . h . . . | . . h . h h . . h . . . . h h . | . . h . h . . . . . h . h h . .",
+    "drawbridge-bikes.pad": "C3:maj . . . . . . . . . . . A2:min . . . | . . . . . . . . F2:maj . . . . . . . | . . . . G2:maj . . . . . . . . . . . | C3:maj . . . . . . . . . . . E2:min . . . | . . . . . . . . F2:maj . . . . . . . | . . . . G2:maj . . . . . . . . . . .",
+    "drawbridge-bikes.cello": "C2 . . . . - G2 . - G2 . - A1 . . . | . - E2 . - A1 . - F2 . . . . - C2 . | - C2 . - D2 . . . . - B1 . - G2 . - | C2 . . . . - G2 . - G2 . - E2 . . . | . - B1 . - E2 . - F2 . . . . - C2 . | - C2 . - G2 . . . . - D2 . - G2 . -"
+   },
+   "frisian-sails.A": {
+    "frisian-sails.reed": "A4 . C5 E5 . A5 G5 . E5 A5 . - C6 . E5 E5 | . C5 A4 . E5 C5 . - B4 . D5 G5 . . D5 . | B4 G5 . B5 A5 . . E5 . C5 A5 . . - . . | C5 . F5 F5 . C6 A5 . . F5 . - E5 . G5 C5 | . E5 G5 . C6 . G5 . F5 . . D5 . A5 F5 . | D5 A4 . - B4 . E5 G#5 . E5 B5 . . G#5 . -",
+    "frisian-sails.pluck": "- A4 C5 - A4 A5 - A4 C5 - E5 A4 - A4 E5 - | A4 A4 - A5 C5 - A4 C5 - D5 G4 - B4 D5 - G4 | G4 - B4 D5 - A4 C5 - A4 E5 - A4 C5 - E5 C5 | - F5 A4 - A4 F5 - C5 A4 - C5 F5 - G4 C5 - | G4 E5 - G4 C5 - E5 C5 - A5 F5 - A5 A4 - F5 | D5 - A4 D5 - E5 G#4 - B4 E5 - G#4 G#4 - B4 E5",
+    "frisian-sails.small": "- . . . . . . . . . . . - . . . | . . . . . E6 . A6 - . . . . . . . | . . . . - . . . . . . E6 . C6 . . | - . . . . . . . . . . . - . . . | . . . . . G6 . E6 - . . . . . . . | . . . . - . . . . . . . . B5 . E6",
+    "frisian-sails.wind": "h . h h . h h . h h h . h . h h | . . h . h h . h h . h h . h h . | h h h . h . h h . . h . h h . h | h . h h . h h . h h h . h . h h | . . h . h h . h h . h h . h h . | h h h . h . h h . . h . h h . h",
+    "frisian-sails.pad": "A3:min . . . . . . . . . . . A3:min . . . | . . . . . . . . G3:maj . . . . . . . | . . . . A3:min . . . . . . . . . . . | F3:maj . . . . . . . . . . . C3:maj . . . | . . . . . . . . D3:min . . . . . . . | . . . . E3:maj . . . . . . . . . . .",
+    "frisian-sails.bass": "A2 . - A2 . - E2 . - C3 . E2 A2 . - E2 | . - A2 . E2 A2 . - G2 . - G2 . - B1 . | - G2 . D2 A2 . - E2 . - A2 . E2 A2 . - | C2 . - F2 . - C3 . - F2 . F3 C3 . - G2 | . - C3 . G2 C3 . - A2 . - D2 . - A2 . | - D2 . D2 E2 . - B2 . - E2 . E3 E2 . -"
+   },
+   "afsluitdijk-headwind.A": {
+    "afsluitdijk-headwind.whistle": "A5 . . . B5 C6 A6 . . . . - D6 . C6 . | E6 . A5 . . E5 . - A5 . . . C6 . F6 . | . E6 D6 . G6 . B5 . G5 . . . . . - . | A5 . . B5 C6 . E6 . . . A6 . D6 . D6 . | . . A5 . D6 . F6 - F6 . . F5 . . A5 . | . . C6 . B5 . . . G5 . E5 . . . . -",
+    "afsluitdijk-headwind.pedal": "C5 - E5 - A5 - E5 - C5 - E5 - C5 - E6 - | E5 - C5 - E5 - A5 - F5 - C5 - F5 - F5 - | F5 - C5 - B4 - G5 - D5 - B4 - B4 - G5 - | E5 - C5 - E5 - A5 - A5 - C5 - A4 - D5 - | F5 - F5 - A4 - D5 - F5 - C5 - F5 - A5 - | F5 - F4 - B4 - E5 - G5 - B4 - B4 - G5 -",
+    "afsluitdijk-headwind.bell": "- . . . . . . . . . . . - . . . | . . . . A6 . C7 . - . . . . . . . | . . . . - . . . . . . . G6 . B6 . | - . . . . . . . . . . . - . . . | . . . . . . . . - . . . . . . . | . F6 . A6 - . . . . . . . G6 . . .",
+    "afsluitdijk-headwind.shake": "h . h . h . h . h . h . h . h h | h . h . h . h h h . h . h . h . | h . h . h . h h h . h . h . h h | h . h . h . h . h . h . h . h h | h . h . h . h h h . h . h . h . | h . h . h . h h h . h . h . h h",
+    "afsluitdijk-headwind.pad": "A3:min . . . . . . . . . . . A3:min . . . | . . . . . . . . F3:maj . . . . . . . | . . . . G3:maj . . . . . . . . . . . | A3:min . . . . . . . . . . . D3:min . . . | . . . . . . . . F3:maj . . . . . . . | . . . . E3:min . . . . . . . . . . .",
+    "afsluitdijk-headwind.bass": "E3 . . - A2 - E3 . . - E3 - E2 . . - | A2 - E3 . . - A2 - C2 . . - F2 - A2 . | . - C3 - G2 . . - G2 - D3 . . - B2 - | E3 . . - C3 - E3 . . - E3 - D3 . . - | D3 - A2 . . - D3 - F2 . . - F2 - C3 . | . - C3 - E3 . . - E3 - B2 . . - E3 -"
+   },
+   "bridge.in-3": {
+    "bridge.lead": "E5 . . . C#5 . E5 . A5 . . . . . . . | G#5 . F#5 . E5 . . . D5 . B4 . G#4 . . -",
+    "bridge.pad": "A3:maj . . . A3:maj . . . A3:maj . . . A3:maj . . . | E3:7 . . . E3:7 . . . E3:7 . . . E3:7 . . -",
+    "bridge.bass": "A1 . . . . . . . E2 . . . . . . . | E1 . . . . . . . G#1 . . . B1 . . .",
+    "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
+   },
+   "bridge.to-3": {
+    "bridge.lead": "D5 . . . F#5 . D5 . B4 . . . . . . . | B4 . C#5 . D5 . . . B4 . G#4 . E4 . . -",
+    "bridge.pad": "B3:min7 . . . B3:min7 . . . B3:min7 . . . B3:min7 . . . | E3:7 . . . E3:7 . . . E3:7 . . . E3:7 . . -",
+    "bridge.bass": "B1 . . . . . . . F#1 . . . . . . . | E1 . . . . . . . G#1 . . . B1 . . .",
+    "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
+   },
+   "bridge.to2+0": {
+    "bridge.lead": "A5 . . . C6 . A5 . F5 . . . . . . . | G5 . F5 . E5 . . . D5 . . . B4 . . -",
+    "bridge.pad": "F3:maj7 . . . F3:maj7 . . . F3:maj7 . . . F3:maj7 . . . | G3:sus4 . . . G3:sus4 . . . G3:7 . . . G3:7 . . -",
+    "bridge.bass": "F1 . . . . . . . C2 . . . . . . . | G1 . . . . . . . D2 . . . B1 . . .",
+    "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
+   },
+   "bridge.to+0": {
+    "bridge.lead": "F5 . . . A5 . F5 . D5 . . . . . . . | D5 . E5 . F5 . . . D5 . B4 . G4 . . -",
+    "bridge.pad": "D4:min7 . . . D4:min7 . . . D4:min7 . . . D4:min7 . . . | G3:7 . . . G3:7 . . . G3:7 . . . G3:7 . . -",
+    "bridge.bass": "D2 . . . . . . . A1 . . . . . . . | G1 . . . . . . . B1 . . . D2 . . .",
+    "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
+   },
+   "bridge.to2-3": {
+    "bridge.lead": "F#5 . . . A5 . F#5 . D5 . . . . . . . | E5 . D5 . C#5 . . . B4 . . . G#4 . . -",
+    "bridge.pad": "D3:maj7 . . . D3:maj7 . . . D3:maj7 . . . D3:maj7 . . . | E3:sus4 . . . E3:sus4 . . . E3:7 . . . E3:7 . . -",
+    "bridge.bass": "D1 . . . . . . . A1 . . . . . . . | E1 . . . . . . . B1 . . . G#1 . . .",
+    "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
+   },
+   "bridge.to+4": {
+    "bridge.lead": "A5 . . . C#6 . A5 . F#5 . . . . . . . | F#5 . G#5 . A5 . . . F#5 . D#5 . B4 . . -",
+    "bridge.pad": "F#4:min7 . . . F#4:min7 . . . F#4:min7 . . . F#4:min7 . . . | B3:7 . . . B3:7 . . . B3:7 . . . B3:7 . . -",
+    "bridge.bass": "F#2 . . . . . . . C#2 . . . . . . . | B1 . . . . . . . D#2 . . . F#2 . . .",
+    "bridge.perc": "?h . . . . . ?h . ?h . . . . . ?h . | ?h . . . . . ?h . o . . . . . . ."
+   }
+  },
+  "intro": ["bridge.in-3"], "order": ["storm-barrier.A","bridge.to-3","flower-auction.A","bridge.to2+0","giethoorn-punt.A","bridge.to-3","utrecht-wharf.A","bridge.to2+0","poffertjes-pan.A","bridge.to+0","blanket-market.A","blanket-market.B","bridge.to2+0","kings-day-boats.A","bridge.to+0","godwit-meadow.A","bridge.to2+0","tulip-heading.A","bridge.to+0","veluwe-piglets.A","bridge.to2+0","wadden-walk.A","bridge.to+0","drawbridge-bikes.A","bridge.to2-3","frisian-sails.A","bridge.to+4","afsluitdijk-headwind.A","bridge.to2-3"]}
 ]}

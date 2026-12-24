@@ -1539,6 +1539,28 @@
     "square-bookshop-art",
     "peeper-pond-art"
    ]
+  },
+  {
+   "id": "netherlands",
+   "title": "Netherlands",
+   "description": "The Netherlands in late April: orange boats on King's Day, rivers of tulip petals, a walk across the sea floor and a very strong headwind, in animated pixel art.",
+   "soundtrack": "soundtrack-netherlands",
+   "designs": [
+    "storm-barrier-art",
+    "flower-auction-art",
+    "giethoorn-punt-art",
+    "utrecht-wharf-art",
+    "poffertjes-pan-art",
+    "blanket-market-art",
+    "kings-day-boats-art",
+    "godwit-meadow-art",
+    "tulip-heading-art",
+    "veluwe-piglets-art",
+    "wadden-walk-art",
+    "drawbridge-bikes-art",
+    "frisian-sails-art",
+    "afsluitdijk-headwind-art"
+   ]
   }
  ]
 }
