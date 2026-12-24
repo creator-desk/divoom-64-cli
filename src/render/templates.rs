@@ -2,6 +2,7 @@
 //! also a worked example: print one, edit it, preview it, show it.
 
 use std::collections::HashMap;
+use std::io::Read as _;
 
 use pk_cli_core::CliError;
 
@@ -53,8 +54,9 @@ pub const TEMPLATES: &[Template] = &[
     },
 ];
 
-// The built-in designs (SCENES), one scene file each in scenes/: the
-// seasonal scenes, the landscapes and their art versions. A face puts the
+// The built-in designs (SCENES), one scene file each in scenes/, which build.rs
+// packs into the program (PACKED): the seasonal scenes, the landscapes and
+// their art versions. A face puts the
 // panel's clock and date where the fireplace does, so one clock-face layout
 // fits them all (docs/divoom-app.md, "Clock faces"); its
 // art version, `<name>-art`, has no panel text and fills that space.
@@ -555,11 +557,17 @@ pub fn build(name: &str, p: &HashMap<String, String>) -> Result<Value, CliError>
             })
         }
         n => {
-            let (_, text) = SCENES
+            let (_, place) = SCENES
                 .iter()
                 .find(|(s, _)| *s == n)
                 .unwrap_or_else(|| unreachable!("listed template without a builder"));
-            serde_json::from_str(text).map_err(|e| {
+            let mut text = String::new();
+            flate2::read::DeflateDecoder::new(&PACKED[place.clone()])
+                .read_to_string(&mut text)
+                .map_err(|e| {
+                    CliError::Other(format!("built-in scene `{n}` cannot be unpacked: {e}"))
+                })?;
+            serde_json::from_str(&text).map_err(|e| {
                 CliError::Other(format!("built-in scene `{n}` is not valid JSON: {e}"))
             })?
         }
@@ -671,6 +679,20 @@ mod tests {
                 "a tree at x {} ends on row {trunk}, off the snow (rows {ground}-63)",
                 t["x"]
             );
+        }
+    }
+
+    #[test]
+    fn a_built_in_design_unpacks_to_its_scene_file() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/render/scenes");
+        for (n, _) in SCENES
+            .iter()
+            .step_by(SCENES.len() / 20)
+            .chain(SCENES.last())
+        {
+            let file = std::fs::read_to_string(dir.join(format!("{n}.json"))).unwrap();
+            let want: Value = serde_json::from_str(&file).unwrap();
+            assert_eq!(build(n, &HashMap::new()).unwrap(), want, "{n}");
         }
     }
 

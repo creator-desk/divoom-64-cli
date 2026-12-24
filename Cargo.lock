@@ -687,6 +687,7 @@ dependencies = [
  "base64 0.22.1",
  "clap",
  "clap_complete",
+ "flate2",
  "gif",
  "image",
  "jiff 0.2.46",
