@@ -244,18 +244,17 @@ R = 12.0                                # half the width of a round
 
 # ---- the story, pose by pose (32 poses). The round that hangs on the stick: its middle, how far down it has come from the window (0) to the griddle (1), and how far off its middle the stick lies
 HANG = {**{p: (39, 0.0, 5) for p in range(5)}, 5: (38, 0.1, 5), 6: (37, 0.24, 5), 7: (33, 0.4, 4), 8: (30, 0.55, 3), 9: (27, 0.7, 2), 10: (23, 0.87, 1), 11: (21, 1.0, 0),
-        21: (21, 1.12, 0), 24: (22, 1.12, 0), 25: (30, 1.0, 0), 27: (48, 1.12, 0), 28: (45, 0.87, 0), 29: (44, 0.84, 0), 30: (44, 0.65, 0), 31: (38, 0.53, 1), 32: (37, 0.17, 3)}
+        21: (21, 1.12, 0), 24: (22, 1.12, 0), 25: (30, 1.0, 0), 27: (45, 1.12, 0), 28: (45, 0.87, 0), 29: (44, 0.84, 0), 30: (44, 0.65, 0), 31: (38, 0.53, 1), 32: (37, 0.17, 3)}
 FLAT = {11: 0.5, **{p: 1.0 for p in range(12, 21)}, 21: 0.5, 22: 1.0, 23: 1.0, 24: 0.5}                                      # the share of it that lies on the griddle
 BROWN = {p: 1.0 for p in range(21, 26)}                                                                                      # how brown its upper side is
 DOUGH = {22: 3.0, 23: 6.0, 24: 9.5, 25: 12.0, 26: 12.0, 27: 12.0}                                                             # the next one on the board: half its width
 CLOTH = {25: 1, 26: 2, 27: 2, 28: 1}                                                                                         # the towel over the stack, lifted by a hot round
 # the face is lower, so there the round and the child take their own steps on the way back up
 FACE_HANG = {27: (48, 1.07, 0), 28: (45, 0.73, 0), 29: (44, 0.68, 0), 30: (44, 0.6, 2), 31: (43, 0.57, 2), 32: (39, 0.35, 2)}
-FACE_KID = {28: 42, 29: 42, 30: 41, 31: 39, 32: 39}
+FACE_KID = {29: 46, 31: 42}
 DUSTY = {0: 0.1, 1: 0.25, 2: 0.4, 3: 0.6, 4: 0.8, **{p: 1.0 for p in range(5, 15)}, 15: 0.5, 16: 0.25, 17: 0.12}              # how much flour lies on the child
-PIN = {23: 0, 24: 2, 25: -4}                                                                                          # the pin on the board, rows from its middle
-HOME = 43                                                                                                                    # the child's place at the board
-KID_X = {**{p: 36 for p in range(17)}, 17: 37, 18: 39, 19: 41, 29: 40, 30: 40, 31: 38, 32: 37}
+PIN = {True: {23: -1, 24: 0, 25: -2}, False: {23: 0, 24: 1, 25: -1}}                                                                                          # the pin on the board, rows from its middle
+KID_X = {**{p: 36 for p in range(17)}, 17: 38, 18: 41, 19: 44, **{q: 46 for q in range(20, 29)}, 29: 45, 30: 44, 31: 41, 32: 39}
 KID_LOOK = ['up'] * 10 + ['side', 'side', 'hand', 'side', 'shut', 'shut', 'shut', 'glad', 'glad'] + ['down'] * 9 + ['up'] * 5
 GRAN_LOOK = ['look', 'glad', 'glad', 'glad', 'look', 'look', 'down', 'down', 'down', 'down', 'look', 'down', 'look', 'look', 'puff', 'puff', 'puff', 'glad', 'glad', 'down', 'down', 'down', 'down', 'glad', 'down', 'down', 'down', 'down', 'down', 'down', 'look', 'look', 'look']
 # the story is told in 33 poses; the loop shows 32 of them, the one after the long look left out
@@ -373,7 +372,12 @@ def way(art, p):
 
 
 def kid_x(art, p):
-    return KID_X.get(p, HOME) if art else FACE_KID.get(p, KID_X.get(p, HOME))
+    return KID_X[p] if art else FACE_KID.get(p, KID_X[p])
+
+
+def kid_row(art, p):
+    """The first row of the child's head: at the board the child bends down to it in the art, and on the face, where it lies just under the shoulders, stands up tall over it."""
+    return PLAN[art]['kid'] + ({24: 1, 25: 1, 26: 1} if art else {17: -1, 18: -2, 19: -3, **{q: -4 for q in range(20, 30)}, 30: -3, 31: -2, 32: -1}).get(p, 0)
 
 
 def hung(T, art, p, shade):
@@ -421,17 +425,33 @@ def gran_head(T, x, y, look):
     T.sprite([''.join(r) for r in rows], x, y + len(rows) - 1, ink(GRANSKIN, ('nd_silverhair', 4.6), ('nd_silverhair', 6.0)))
 
 
-def arm(T, a, b, c, name, v, tone, hand=True):
-    """A sleeve pushed up below the elbow, its pale cuff, a bare forearm and a hand."""
-    a, b, c = (np.array(q, float) for q in (a, b, c))
-    m = b + (c - b) * 0.45
-    solid(T, thick(m, c, 1.3, 1.1), 'nd_skin', tone)
-    sl = thick(a, b, 2.4, 2.1) | thick(b, m, 2.0, 1.8)
-    solid(T, sl, name, v)
-    d = (c - b) / max(1e-6, np.hypot(*(c - b)))
-    T.put(thick(m, m + d * 0.4, 1.7, 1.7), name, v + 2.4)
+GRANBONE, KIDBONE = 10.5, 10.0            # half an arm, shoulder to elbow and elbow to the middle of the hand, the same for both arms and in every pose
+NEAR = 0.75                               # how much of its length a forearm shows that comes toward us over the counter
+
+
+def elbow(a, h, side, bone, fore=1.0):
+    """The elbow between shoulder a and hand h: below and before the line between them for side 1 when the hand is up, behind it when it is down. The build stops when the hand is out of reach."""
+    dx, dy = h[0] - a[0], h[1] - a[1]
+    far, low = np.hypot(dx, dy), bone * fore
+    assert bone - low <= far <= bone + low + 0.05, ('out of reach', a, h, round(float(far), 1))
+    along = (bone ** 2 - low ** 2 + far ** 2) / (2 * far)
+    out = side * np.sqrt(max(bone ** 2 - along ** 2, 0))
+    return a[0] + (dx * along - dy * out) / far, a[1] + (dy * along + dx * out) / far
+
+
+def arm(T, a, h, side, bone, name, v, tone, hand=True, fore=1.0, behind=None):
+    """A sleeve pushed up below the elbow, its pale cuff, a bare forearm and a hand whose middle is h. `behind`: the row of an edge that hides what is below it."""
+    b = np.array(elbow(a, h, side, bone, fore), float)
+    a, h = np.array(a, float), np.array(h, float)
+    d = (h - b) / np.hypot(*(h - b))
+    c, m = h - 0.4 * d, b + (h - b) * 0.45
+    see = YY >= 0 if behind is None else YY < behind
+    solid(T, thick(a, b, 2.4, 2.1) & see, name, v)
+    solid(T, thick(m, c, 1.3, 1.1) & see, 'nd_skin', tone)
+    solid(T, (thick(a, b, 2.4, 2.1) & ~thick(m, c, 2.1, 1.9) | thick(b, m, 2.0, 1.8)) & see, name, v)
+    T.put(thick(m, m + d * 0.4, 1.7, 1.7) & see, name, v + 2.4)
     if hand:
-        solid(T, thick(c, c + d * 0.8, 1.6, 1.5), 'nd_skin', tone + 0.5)
+        solid(T, thick(c, c + d * 0.8, 1.6, 1.5) & see, 'nd_skin', tone + 0.5)
 
 
 # an open hand held up, its thumb to the left
@@ -446,7 +466,7 @@ HAND = ['.s.s.',
 def gran(T, art, p):
     """The grandmother behind the counter at the left, turned to the round."""
     q = PLAN[art]
-    y, x = q['gran'], gran_at(p)
+    x, y = gran_at(art, p)
     k = q['top']
     on = poly([(x + 1, y + 13), (x + 9, y + 13), (x + 13, y + 16), (x + 13, k + 1), (0, k + 1), (0, y + 15)])
     solid(T, on, 'nd_cloth_plum', 4.0)
@@ -456,9 +476,13 @@ def gran(T, art, p):
     gran_head(T, x, y + (1 if p == 15 else 0), GRAN_LOOK[p])
 
 
-def gran_at(p):
-    """The first column of her head: she leans in to blow, and to reach over the board."""
-    return 4 + {14: 1, 15: 3, 16: 1, 26: 1, 27: 2, 28: 2, 29: 2, 30: 1}.get(p, 0)
+LEAN = {True: {14: 1, 15: 3, 16: 1, 21: 1, 22: 2, 23: 3, 24: 4, 25: 4, 26: 4, 27: 4, 28: 3, 29: 3, 30: 2, 31: 2, 32: 1}, False: {14: 1, 15: 3, 16: 1, 26: 1, 27: 2, 28: 2, 29: 2, 30: 1}}
+DIP = {23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1}                                                                              # rows she bends down in the art, where the board lies lower
+
+
+def gran_at(art, p):
+    """The first column of her head and its first row: she leans in to blow, and to reach over the board."""
+    return 4 + LEAN[art].get(p, 0), PLAN[art]['gran'] + (DIP.get(p, 0) if art else 0)
 
 
 def grip(T, x, y, tone):
@@ -467,23 +491,23 @@ def grip(T, x, y, tone):
 
 
 def gran_stick(T, art, p):
-    """The stick, long, thin and flat. Gives where its middle and the hand on it are, and the shoulder that arm comes from."""
+    """The stick, long, thin and flat. Gives its row, the column of the hand on it and whether that is the hand of the far arm."""
     q = PLAN[art]
-    gx, y = gran_at(p), q['gran']
-    near, far = (gx + 3, y + 17), (gx + 11, y + 17)
+    gx, y = gran_at(art, p)
     gy = q['grid'][1]
     rest = gy - (8 if art else 6)                                             # the stick's place between the griddle and her
     if p in HANG or p in (20, 22, 26):
-        x = {20: 21, 22: 21, 26: 47}.get(p, (way(art, p)[0] if p in HANG else 0))
-        s = {20: rest + 2, 22: rest + 1, 26: q['board'][1] - (5 if art else 4)}.get(p) or hang_row(art, p)
+        x = {20: 21, 22: 21, 26: 45 if art else 47}.get(p, (way(art, p)[0] if p in HANG else 0))
+        s = {20: rest + (1 if art else 2), 22: rest + 1, 26: q['board'][1] - (7 if art else 4)}.get(p) or hang_row(art, p)
         hx = max(x - 18, gx + 14 if s < y + 14 else 9)                          # beside her face her hand stays in front of it
-        x0 = hx - 1 if s < y + 14 else x - 19
+        hx -= 2 * (p == 25 and not art)                                         # close to the sleeve that comes up from behind the counter
+        x0 = hx - 1
         T.put(box(x0, s, x + 15, s), 'nd_timber', 7.6)
         T.put(box(x0, s + 1, x + 15, s + 1), 'nd_timber', 5.2)
-        return x, s, hx, far if p in HANG and way(art, p)[1] < 0.6 or p > 25 else near
+        return s, hx, p < 7 or p > 25
     T.put(box(0, rest, 27, rest), 'nd_timber', 7.6)
     T.put(box(0, rest + 1, 27, rest + 1), 'nd_timber', 5.2)
-    return 9, rest, 15, near
+    return rest, 11 if art else 9, False
 
 
 def hang_row(art, p):
@@ -494,12 +518,14 @@ def hang_row(art, p):
 def child(T, art, p, flour):
     """The child: braids, a red jumper with cream stripes, a cobalt apron; flour on hair, shoulders, apron and the tip of the nose."""
     q = PLAN[art]
-    x, y, k = kid_x(art, p), q['kid'], q['top']
+    x, y, k = kid_x(art, p), kid_row(art, p), q['top']
     look = KID_LOOK[p]
     on = poly([(x - 4, y + 13), (x + 5, y + 13), (x + 7.5, y + 15.5), (x + 7.5, k + 1), (x - 6.5, k + 1), (x - 6.5, y + 15.5)])
     solid(T, on, 'nd_cloth_red', 4.4)
     T.put(on & ((YY - y) % 3 == 0), 'nd_wool', 7.0)
-    solid(T, thick((x - 5, y + 16), (x - 6.4, y + 21), 1.7, 1.6) | thick((x - 6.4, y + 21), (x - 5.5, k + 1), 1.6, 1.5), 'nd_cloth_red', 4.6)     # the arm that hangs down
+    for side, out in ((-1, 0), (1, 1)):                                       # the arms that hang down behind the counter
+        if not 19 <= p <= 28 and (side < 0 or 15 <= p <= 18):
+            solid(T, thick((x + 5 * side + out, y + 16), (x + 6.4 * side + out, y + 21), 1.7, 1.6) | thick((x + 6.4 * side + out, y + 21), (x + 5.5 * side + out, k + 1), 1.6, 1.5), 'nd_cloth_red', 4.6)
     T.put(box(x - 4, y + 17, x + 4, k) | box(x - 4, y + 13, x - 4, y + 17) | box(x + 4, y + 13, x + 4, y + 17), 'nd_cobalt', whole(3.8 + 0.6 * (YY == y + 17), 2))
     T.put(box(x - 2, y + 12, x + 2, y + 13), 'nd_skin', KIDSKIN - 0.8)
     side = look in ('side', 'shut') or look == 'glad' and p == 16
@@ -544,23 +570,22 @@ FLOUR = [(-3, 0, 8.4), (-2, 0, 8.8), (-1, 0, 8.8), (0, 0, 8.6), (1, 0, 8.4), (-3
 
 def child_hand(T, art, p):
     """The hand held up behind the round, open and waving; a fist when it comes."""
-    q = PLAN[art]
-    x, y = kid_x(art, p), q['kid']
+    x, y = kid_x(art, p), kid_row(art, p)
     sw = {2: 1, 3: 1, 12: 1}.get(p, 0)
-    arm(T, (x + 6, y + 17), (x + 11, y + 18), (x + 11, y + 12), 'nd_cloth_red', 4.8, KIDSKIN, hand=False)
-    rows = HAND if p < 28 else ['.....', '.....', '.sss.', '.ssss', '.sss.', '.cs..']
-    T.sprite([r[1:] + '.' if sw and j > 3 else r for j, r in enumerate(rows)], x + 9 + sw, y + 11, dict(s=('nd_skin', KIDSKIN + 0.5), c=('nd_skin', KIDSKIN - 0.6)))
+    arm(T, (x + 6, y + 17), (x + 11, y + 11), 1, KIDBONE, 'nd_cloth_red', 4.8, KIDSKIN, hand=False)
+    rows = HAND if p <= 28 else ['.....', '.....', '.sss.', '.ssss', '.sss.', '.cs..']
+    T.sprite([r[1:] + '.' if sw and j > 3 else r for j, r in enumerate(rows)], x + 9 + sw, y + 13, dict(s=('nd_skin', KIDSKIN + 0.5), c=('nd_skin', KIDSKIN - 0.6)))
 
 
 def pin_row(art, p):
     _, y, _, b = PLAN[art]['board']
-    return int(round(y + PIN[p] - 1)) if p in PIN else int(y - b - 1)
+    return int(round(y + PIN[art][p] - 1)) if p in PIN[art] else int(y - b - 1)
 
 
 def pin(T, art, p):
     """The grooved rolling pin: on the board under two hands, or lying behind it."""
     x, r = PLAN[art]['board'][0], pin_row(art, p)
-    T.put(box(x - 7, r + 2, x + 8, r + 2), 'nd_timber' if p not in PIN else 'nd_dough', 3.8)
+    T.put(box(x - 7, r + 2, x + 8, r + 2), 'nd_timber' if p not in PIN[art] else 'nd_dough', 3.8)
     T.put(box(x - 10, r, x + 10, r), 'nd_cloth_red', 5.0)
     T.put(box(x - 7, r - 1, x + 7, r + 1), 'nd_timber', whole(np.select([YY == r - 1, YY == r], [8.8, 8.6], 8.0) - 0.8 * (XX % 2 == 0), 2))
     return r
@@ -569,25 +594,24 @@ def pin(T, art, p):
 def child_arms(T, art, p, r):
     """What the child's hands do at the board: the ball, the pin, the flour."""
     q = PLAN[art]
-    x, y = kid_x(art, p), q['kid']
+    x, y = kid_x(art, p), kid_row(art, p)
     bx, by = q['board'][:2]
-    name, v = 'nd_cloth_red', 4.8
-    left, right = (x - 5, y + 17), (x + 6, y + 17)
-    elbow, rest = (y + 21, q['top']) if art else (y + 18, q['top'] + 4)          # on the face the counter is nearer the shoulders
-    if 22 < p < 27:
-        for s, e in ((left, bx - 9), (right, bx + 9)):
-            arm(T, s, (e + (-1 if e < bx else 1), (s[1] + r) / 2), (e, r - 1), name, v, KIDSKIN)
+    left, right, rest = (x - 5, y + 17), (x + 6, y + 17), q['top'] + (3 if art else 5)
+    if 22 < p < (27 if art else 26):
+        hands = (bx - 9, r - 0.5), (bx + 9, r - 0.5)
     elif p == 22:
-        for s, e in ((left, bx - 3), (right, bx + 3)):
-            arm(T, s, (e + (-4 if e < bx else 4), (s[1] + by) / 2), (e, by - 3), name, v, KIDSKIN)
-    elif p in (20, 21):
-        arm(T, left, (x - 8, elbow), (x - 6, rest + 1), name, v, KIDSKIN)
-        hx, hy = (59, q['top'] + (1 if art else 2)) if p == 20 else (54, q['top'] + (3 if art else 4))
-        arm(T, right, (x + 9, elbow), (hx, hy), name, v, KIDSKIN)
-    elif p in (19, 27):
-        for s, e in ((left, x - 6), (right, x + 6)):
-            arm(T, s, (e + (-1 if e < x else 1), elbow), (e, rest + (1 if art else 0)), name, v, KIDSKIN)
-
+        hands = (bx - 3, by - 2.5), (bx + 3, by - 2.5)
+    elif p == 20:
+        hands = (x - 6, rest), (60, q['top'] + 3) if art else (61.5, q['top'] + 2.5)
+    elif p == 21:
+        hands = (x - 6, rest), (55, q['top'] + 5) if art else (53, q['top'] + 7)
+    elif p in (19, 26, 27, 28):
+        hands = (x - 6, rest), (x + 6, rest)
+    else:
+        return
+    for a, h, side in zip((left, right), hands, (1, 1 if p == 20 else -1)):    # elbows out, but for the hand in the bowl
+        short = np.hypot(h[0] - a[0], h[1] - a[1]) < KIDBONE * 1.6
+        arm(T, a, h, side, KIDBONE, 'nd_cloth_red', 4.8, KIDSKIN, fore=NEAR if short else 1.0)
 
 
 def bowl(T, art):
@@ -648,7 +672,7 @@ def scene(k, art):
     base = T.copy()
     U = Tones()
     child(U, art, p, DUSTY.get(p, 0))
-    if p <= 14 or p >= 28:
+    if p <= 14 or p > 28:
         child_hand(U, art, p)
     kid = U.step >= 0
     for i, name in enumerate(U.names):
@@ -660,7 +684,7 @@ def scene(k, art):
     bowl(T, art)
     griddle(T, art)
     board(T, art, p)
-    if p not in PIN:                                                          # the pin lies behind the stack
+    if p not in PIN[art]:                                                          # the pin lies behind the stack
         pin(T, art, p)
     if p == 25:                                                               # the finished round goes in under the towel
         hung(T, art, p, kid)
@@ -669,27 +693,35 @@ def scene(k, art):
         flat(T, art, p, 'board', DOUGH[p], 0, 0.6 if p == 27 else 1.0)
     if p in FLAT:
         flat(T, art, p, 'grid', R, BROWN.get(p, 0), FLAT[p])
-    r = pin(T, art, p) if p in PIN else pin_row(art, p)
+    r = pin(T, art, p) if p in PIN[art] else pin_row(art, p)
     child_arms(T, art, p, r)
-    x, s, hx, a = gran_stick(T, art, p)
+    s, hx, far = gran_stick(T, art, p)
     if p in HANG and p != 25:
         hung(T, art, p, kid)
-    gx, y = gran_at(p), q['gran']
-    if p not in range(1, 4) and a[0] == gx + 11:
-        arm(T, (gx + 3, y + 17), (gx + 2, y + 23), (gx + 9, y + 25), 'nd_cloth_plum', 4.8, GRANSKIN)
-    lift = s < a[1] and a[0] == gx + 11
-    if a[0] == gx + 11 and not lift:                                          # reaching over to the board, her arm nearly straight
-        e = ((a[0] + hx) / 2 - 1, (a[1] + s) / 2 + 1)
-    else:
-        e = (max(hx - 1, a[0] + 2), a[1] + 4) if lift else (gx + 2, a[1] + 5) if s < a[1] + 8 else (gx + 1, min(a[1] + 9, s - 4))
-    arm(T, a, e, (hx, s + 3) if lift else (hx - 1, s - 1), 'nd_cloth_plum', 4.4 if lift else 4.8, GRANSKIN, hand=False)
+    gx, y = gran_at(art, p)
+    near, top = (gx + 3, y + 17), q['top']
+    plum = (1, GRANBONE, 'nd_cloth_plum')
+    over = 1.0 if art else NEAR
+    if far and p not in range(1, 4):                                          # the near hand rests on the counter
+        arm(T, near, (gx + 10, top) if art else (gx + 4.5, top + 1.5), *plum, 4.8, GRANSKIN, fore=over)
+    arm(T, (gx + 12, y + 17) if far else near, (hx + 0.5, s + 0.5), *plum, 4.4 if far else 4.8, GRANSKIN, hand=False, fore=over if s >= top else 1.0, behind=top if s < top and (art or p in (9, 10, 25)) else None)
     grip(T, hx, s, GRANSKIN)
     if p in range(1, 4):                                                      # she waves back
-        arm(T, (gx + 3, y + 17), (gx + 7, y + 25), (gx + 17, y + 22), 'nd_cloth_plum', 5.2, GRANSKIN, hand=False)
-        T.sprite(HAND, gx + 16 + (p == 2), y + 20, dict(s=('nd_skin', GRANSKIN + 0.8), c=('nd_skin', GRANSKIN - 0.6)))
+        arm(T, near, (gx + 9, y + 22), *plum, 5.2, GRANSKIN, hand=False)
+        T.sprite(HAND, gx + 7 + (p == 2), y + 24, dict(s=('nd_skin', GRANSKIN + 0.8), c=('nd_skin', GRANSKIN - 0.6)))
     im = np.zeros((N, N, 3))
     T.lay(im)
     return steam(powder(im, art, p), art, p)
+
+
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1980 7780 8880 1C80 8480 9080 1E80 9280 9880 1F80 1780 2880 2880 2A80 3680 2E80 3180 3D80 3680 2680 2F80 3A80 6080 B480 3C80 3F80 4B80 4380 3B80 4780 4480 B880 AE80 4580 3280 3480 4680 6C80 BA80 4680 7880 B480 4B80 8880 5080 5380 8480 BB80 5680 4880 4D80 5880 8480 B980 5C80 2680 3180 5F80 6380 7680 6280 9E80 5880 6380 5180 5280 6580 3980 7D80 6680 3480 3080 6680 4880 3C80 6780 5F80 6780 6980 9080 BE80 6B80 7580 8380 6B80 8C80 B480 6F80 9080 B880 7080 4080 8680 7180 A680 6680 7280 5280 4180 7380 A880 6380 7480 9480 BB80 7580 3E80 3380 7680 6980 6B80 7A80 9880 BE80 7C80 4880 9080 7E80 5C80 4680 7F7F 9D7F C080 7F80 6280 5280 7F80 AE80 7480 8080 7180 6F80 8080 8480 9480 8080 B080 7080 8380 6E80 5780 8480 4980 3680 8480 A180 C380 8580 8880 8B80 8880 5683 9A7E 8980 3D80 3280 8980 A57F C67E 8A80 6B80 5680 8A80 9E80 C280 8B80 8480 8680 8C80 7280 6280 8D80 B780 7D80 8E7F AA7F C880 8E80 B780 8380 9080 9680 9C80 9080 A480 C680 9280 7580 6080 9380 5480 3980 9480 6380 A380 967C A982 C97C 9680 7A80 6680 9780 7080 5C80 9780 AE80 C880 9906 8157 72D0 9980 9E80 A280 9A80 8A80 7C80 9C00 B080 C9C0 9C80 BF80 9180 9D80 6380 4A80 9D80 9680 9680 A053 B4E4 CCA1 A060 708F AC60 A080 6680 3480 A180 7480 3F80 A180 8880 7680 A280 5E80 3C80 A280 7C80 5980 A280 7C80 6480 A280 A680 B080 A380 9480 8780 A480 2B80 3680 A680 7380 5C80 A680 8D80 7B80 A680 9577 847D A880 B880 D280 A92A BA9C CD9C A980 7480 4580 AA80 8080 5080 AB80 8880 6780 AC80 7080 3880 AC80 7E80 B680 AC80 9E80 9180 AD80 9780 8680 AD80 BC80 D47E AE80 8780 6C80 AE80 B980 CD80 AF80 6C80 4680 AF80 8880 5B80 AF80 8880 6280 AF80 A880 A580 B080 8280 6D80 B080 9279 727B B231 BF44 D11D B280 8C80 6180 B280 A080 8C80 B380 9380 7580 B480 3080 3680 B480 5A80 3880 B480 7A80 4180 B680 7980 5680 B6ED C36D D0B6 B880 8880 4280 B880 8C80 BE80 B8A4 C4DB D712 B96A A880 95A6 B980 9280 7480 BA80 9280 7E80 BA80 9980 7180 BA80 9D80 7C80 BB80 8A80 6F80 BB80 9980 7880 BB80 9F80 8380 BC4F C81E D336 BC7F 947F 6B7F BC80 7980 4F80 BC80 8580 4A80 BD80 8680 6680 BD80 BE80 BA80 BE80 9380 5380 BE80 A380 8780 BE80 AC80 9480 BF19 B019 9DE6 BF80 3A80 3980 BF80 7380 5480 C106 9D80 7757 C280 9080 5A80 C280 9A80 5D80 C280 C380 BE80 C2E4 CBEF D632 C380 9880 8080 C380 9B80 C680 C381 CE80 DC7D C3EE AA9B 9111 C480 9080 5380 C480 9380 7680 C480 9E80 7C80 C480 B680 C280 C499 A867 8570 C4AD 9D5B 6376 C780 9180 6D80 C880 A080 7480 C880 B680 9E80 C880 C880 C380 C880 D180 DD80 C93D BB3D A953 C980 8680 5880 CA80 4380 3C80 CA80 A780 7480 CB80 A080 8680 CC80 9A80 5C80 CC80 A880 8480 CC80 B096 9096 CCE5 D320 D738 CD80 9D80 7C80 CD80 AB80 7880 CD9C C12A B047 CE80 AA80 CE80 CE80 B380 8E80 CE80 CD80 C780 CFE6 D5C8 D94B D080 A380 6A80 D080 B280 8480 D080 BF80 C480 D0C9 ACED 8812 D17D C17E A882 D280 AE80 8180 D280 B980 9780 D280 B980 9C80 D28D D748 DAE5 D380 D280 CC80 D400 C800 B8FF D480 B280 8D80 D55B D9C1 DB54 D580 4C80 3F80 D67F DB7F E07E D680 9480 6280 D680 BF80 A080 D780 CA80 B580 D872 BE56 988D D880 B480 8580 D880 B980 9280 D9C9 C612 AAA4 DA80 CC7F B280 DC80 BB80 8E80 DC80 BC80 9680 DC80 C880 C680 DD80 CF80 B780 DE80 A080 7080 DE80 C67F A180 DF6A E07E E070 E044 D2CE BB93 E080 5680 4280 E080 CA80 A880 E35B E336 DEED E386 CD80 AA83 E451 D84C C38F E480 C680 9E80 E499 CFE6 B033 E598 D398 B680 E65B DD28 CE12 E680 AC80 7E80 E7B0 D7A4 BCE1 E83A E5FC E0E4 E880 D280 C880 E880 D480 B380 E980 CE80 A880 EA80 D780 B880 EB8D C572 BA80 EC6B DD42 C257 EC80 7680 5A80 EE5B E35B CFED EE6B DC72 BC86 EE80 B880 8C80 EE80 D680 B280 EEBB E0CE C780 EF93 E76C D820 F080 BA80 4180 F0A7 EAA8 E095 F480 D280 C280 F480 E080 CD80 F480 EE80 E285 F67E F07E E47E F680 C480 9A80'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
 
 
 _CACHE = {}
@@ -697,7 +729,7 @@ _CACHE = {}
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
