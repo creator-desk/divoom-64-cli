@@ -467,20 +467,37 @@ BODY = ['...cccc...',
 BEHIND = ['...caac...', '..cccccc..', '.cccccccc.', '.cccccccc.', '.aaaaaaaa.', '.aaacCaaa.', '.aaaaaaaa.', '.aaaaaaaa.', '.aaaaaaaa.']
 
 
-def limb(T, pts, ramp, step, skin=None, wide=(0, 1)):
-    """An arm: shoulder, elbow, hand, two pixels thick (`wide`: where the second pixel lies), the hand in skin at its end."""
+BONE = 3.4                              # half an arm, shoulder to elbow and elbow to the middle of the hand, the same for all three and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b for an arm that goes to `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, a, b, side, ramp, step, skin):
+    """An arm from the shoulder a over its elbow to the hand, whose middle b lies between pixels: two pixels thick, darker beneath, one at the wrist, and a hand of two by two."""
     path = []
+    pts = [a, elbow(a, b, side), b]
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
-        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
-    for x, y in path:
-        T.dot(round(x) + wide[0], round(y) + wide[1], ramp, step - 1.0)
-    for x, y in path:
-        T.dot(round(x), round(y), ramp, step)
-    if skin is not None:
-        x, y = pts[-1]
-        for dx, dy, s in ((0, 0, 0.6), (1, 0, 0.6), (0, 1, 0), (1, 1, 0)):
-            T.dot(x + dx, y + dy, 'au_skin', skin + s)
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(int(round(x0 + (x1 - x0) * i / n)), int(round(y0 + (y1 - y0) * i / n)), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    x, y = int(np.floor(b[0])), int(np.floor(b[1]))
+    path = [q for q in path if not (0 <= q[0] - x <= 1 and 0 <= q[1] - y <= 1)]
+    for u, v, steep in path[:-1]:                                               # the second pixel lies in front of a steep part and under a level one
+        T.dot(u + steep * side, v + (not steep), ramp, step - 1.2)
+    for u, v, _ in path:
+        T.dot(u, v, ramp, step)
+    if len(path) > 1 and path[-2][0] != u and path[-2][1] != v:                 # nor may the wrist hang on the sleeve by a corner
+        T.dot(path[-2][0], v, ramp, step - 0.6)
+    if not (0 <= u - x <= 1 or 0 <= v - y <= 1):                                # a wrist that would touch the hand by a corner only
+        T.dot(min(max(u, x), x + 1), v, ramp, step - 0.6)
+    for dx, dy, s in ((0, 0, 0.5), (1, 0, 0.5), (0, 1, 0), (1, 1, 0)):
+        T.dot(x + dx, y + dy, 'au_skin', skin + s)
 
 
 # the tray: croissant at the left, cup at the right. l lit crust, g crust, G its folds, w cup, W its shade, f the milk
@@ -581,10 +598,16 @@ def arms(T, art, p):
     """The barista's arm over the ledge: under the tray while it is out, along the ledge when it is not."""
     x, y = stage(art)['barista']
     t = tray_at(art, p)
-    if t and p not in range(4, 25) and p not in (28, 30):
-        limb(T, [(x + 6, y + 3), (x + 8, y + 5), (max(x + 8, min(t[0] + 1, x + 13)), t[1] + 1)], 'au_cloth_white', 7.0, 3.4)
-    elif p not in (28, 29, 30):
-        limb(T, [(x + 6, y + 3), (x + 8, y + 4), (x + 11, y + 4)], 'au_cloth_white', 7.0, 3.4)
+    if p in (28, 29, 30):
+        return
+    hand = (x + 11.5, y + 4.5)                            # on the ledge
+    if p in (3, 25):                                      # as far down after the tray as the arm goes
+        hand = (x + 12.5, y + 6.5)
+    elif p in INSIDE:                                     # under it
+        hand = (max(x + 8, t[0] + 1) + 0.5, t[1] + 1.5)
+    elif p in (0, 1, 2, 26):                              # round its near end
+        hand = (t[0] - 0.5, t[1] + 0.5)
+    limb(T, (x + 7, y + 3), hand, 1, 'au_cloth_white', 7.0, 3.4)
 
 
 def sitter(T, art, p):
@@ -595,20 +618,23 @@ def sitter(T, art, p):
     T.sprite(HEADS['sitter'][head], x + 1 - (head == 'down'), f - 13 + (head == 'down'), INK['sitter'], flip=head != 'us')
     t = tray_at(art, p)
     sleeve = ('au_cloth_red', 5.6, 7.4)
-    if t and (2 <= p <= 4 or 24 <= p <= 25):              # holding the tray's near end
-        limb(T, [(x + 7, f - 11), (x + 4, f - 8), (t[0] + WIDE - 1, max(t[1], f - 11))], *sleeve)
-    elif p in (31, 0, 1, 26):                             # reaching up for it, or just let go
-        limb(T, [(x + 7, f - 11), (x + 4, f - 8), (x - 1, f - 11)], *sleeve)
+    s = (x + 6, f - 11)
+    if p in (4, 24):                                      # holding the tray by its near end
+        limb(T, s, (x + 0.5, f - 7.5), -1, *sleeve)
+    elif p in (3, 25):                                    # and from below
+        limb(T, s, (x - 0.5, t[1] + 1.5), -1, *sleeve)
+    elif p in (31, 0, 1, 2, 26):                          # reaching up for it, or just let go
+        limb(T, s, (x - 0.5, f - 11.5), -1, *sleeve)
     elif p in (18, 19):                                   # the rest of the croissant
-        limb(T, [(x + 7, f - 11), (x + 4, f - 8), (x - 1, f - 12)], *sleeve)
-        T.sprite(['.gl', 'lGg', 'gGl'] if p == 18 else ['gl', 'Gg'], x - 2 + (p == 19), f - 13, THINGS)
+        T.sprite(['.gl', 'lGg', 'gGl'] if p == 18 else ['gl', 'Gg'], x - 1 + (p == 19), f - 13 - (p == 19), THINGS)
+        limb(T, s, (x + 0.5, f - 12.5), -1, *sleeve)
     elif 20 <= p <= 22:                                   # the coffee
-        limb(T, [(x + 7, f - 11), (x + 4, f - 8), (x, f - 12)], *sleeve)
-        T.sprite(['wwW', 'wwW', '.wW'], x - 2, f - 13, THINGS)
-    elif p in (15, 16, 17):                                   # well, where did that go?
-        limb(T, [(x + 7, f - 11), (x + 5, f - 8), (x + 1, f - 10)], *sleeve)
+        limb(T, s, (x + 0.5, f - 11.5), -1, *sleeve)
+        T.sprite(['wwW', 'wwW', '.wW'], x - 1, f - 13, THINGS)
+    elif p in (15, 16, 17):                               # well, where did that go?
+        limb(T, s, (x + 1.5, f - 9.5), -1, *sleeve)
     else:
-        limb(T, [(x + 7, f - 11), (x + 6, f - 9), (x + 3, f - 9)], *sleeve)
+        limb(T, s, (x + 2.5, f - 8.5), -1, *sleeve)
 
 
 def other(T, art, p):
@@ -618,15 +644,16 @@ def other(T, art, p):
     head = OTHER.get(p, 'on')
     T.sprite(HEADS['other'][head], x + 1 - (head == 'down'), f - 13 + (head == 'down'), INK['other'], flip=True)
     sleeve = ('au_cloth_yellow', 6.6, 5.0)
+    s = (x + 6, f - 11)
     if p in SIP:
-        limb(T, [(x + 7, f - 11), (x + 4, f - 8), (x + 1, f - 11)], *sleeve)
+        limb(T, s, (x + 0.5, f - 10.5), -1, *sleeve)
         T.sprite(['wwW', 'wwW', '.wW'], x - 1, f - 12, THINGS)
         return
-    limb(T, [(x + 7, f - 10), (x + 6, f - 8), (x + 3, f - 8)], *sleeve)
+    if p in POINT:                                        # with the far arm; the near hand keeps the cup
+        limb(T, (x + 5, f - 11), (x - 1.5, f - 11.5), -1, 'au_cloth_yellow', 5.9, 5.0)
+        T.dot(x - 3, f - 12, 'au_skin', 5.6)
+    limb(T, s, (x + 4.5, f - 7.5), -1, *sleeve)
     T.sprite(['wwW', 'wwW', '.wW'], x + 1, f - 7, THINGS)
-    if p in POINT:
-        limb(T, [(x + 6, f - 10), (x - 1, f - 11)], *sleeve)
-        T.dot(x - 2, f - 11, 'au_skin', 5.6)
 
 
 def birds(T, art, p):
@@ -702,12 +729,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1680 6A80 8080 1880 1280 2480 1C80 8480 9080 1E80 4E80 3E80 1E80 9280 9880 1F80 1780 2880 2180 2A80 4780 2680 2D80 4780 2680 3180 4E80 2680 5F80 4680 2980 6080 4380 2A80 3A80 5E80 2A8F 1E8F 2D96 2C80 3080 4680 2C80 3480 4E80 2C80 3880 5680 3280 3780 4D80 3280 3B80 5580 3280 7480 4E80 3480 4180 5F80 3680 2680 2F80 3780 3680 4580 3780 3A80 4D80 3780 3E80 6B80 3780 AB80 A780 3880 4C80 7280 388F 3E89 557C 3A80 4480 5E80 3C80 4380 7080 3C80 4A80 6880 3D80 3D80 4C80 3E80 1E80 2D80 3E80 2A80 4C80 3E80 4880 5A80 4080 2C80 2E80 4080 4780 5D80 4080 4880 7480 4288 4D80 6788 4380 4480 5380 4480 4C80 7980 4480 5380 7180 4480 B880 AE80 4680 4A80 5C80 4880 5080 6680 4880 5180 7E80 4980 3180 5080 4980 5780 4580 4A80 3280 2D80 4A80 5676 7076 4C80 4D80 5B80 4C80 5C80 7A80 4D80 5680 8280 4F80 5380 6580 5180 5980 6F80 5180 5C80 7780 5280 4080 5F80 5280 5A80 8780 5280 6080 4880 5284 5082 5B7F 5380 5F80 7980 5480 3880 5580 5480 5A80 8280 5580 5680 6480 5580 6080 6D80 5680 5F80 8C80 5680 8280 B280 5780 5C80 6D80 5880 2C80 2F80 5880 5E80 8680 5880 6661 8070 5880 9480 5D80 5985 6280 778B 5B80 5980 6380 5C80 4780 6380 5C80 6280 8A80 5C80 6A80 4C80 5C80 7480 9680 5C80 8880 B680 5D3A 650B 9022 5E98 5F8C 6C7B 5F80 3F80 5A80 5F8F 6970 7F8F 6080 6580 7680 6080 6C80 7680 6180 5C80 6280 6180 6A80 9480 6280 8D80 B980 64D0 7061 875B 6580 6C80 7E80 6680 3480 3080 6680 4D80 6780 6680 6880 7480 6680 6F80 9880 6780 5780 7280 6880 4680 3780 6880 7480 5280 6880 9280 BC80 6980 9D80 6E80 6A80 4680 5E80 6A80 4A80 4080 6A80 6580 6A80 6C80 6F80 7C80 6C80 7080 9380 6C80 7480 9C80 6C80 7680 8D80 6CC9 7867 80B0 6D80 6B80 7380 6E80 9880 C080 6F80 5380 6B80 6F80 7480 9780 708E 7A85 8E85 7180 6780 6880 72A2 79A2 A09B 7380 7E80 5980 7480 6E80 7280 7480 9D80 C380 7580 4E80 6280 7680 5480 4580 7880 6280 7880 7880 8380 8880 7980 5980 6E80 7980 5C80 5480 7A80 7580 7980 7A80 A280 C680 7C80 4880 9080 7C80 8480 9480 7E80 6FD5 8580 7E80 8080 8A80 7E80 8880 6080 7F80 8380 A080 7F80 9580 AC80 8080 5680 6780 8080 6780 7C80 8080 A680 C880 8280 5D80 4A80 8280 8680 A380 8480 4980 3680 8680 5A80 3E80 8680 AA80 C980 8980 3D80 3280 8980 7680 8A80 8A80 9280 6680 8B80 5E80 6C80 8B80 AE80 CA80 8E80 6D80 5D80 8E80 8D80 9180 8E80 9280 B280 9180 B280 CC80 9380 5480 3980 943B 966E B06E 9480 6380 A380 9580 2680 3680 9680 6680 7080 9780 8A80 9080 9780 9D80 7080 9780 B680 CE80 9880 4680 3280 9A80 7D80 7080 9C80 BA80 CF80 9D6E 7274 528B 9F80 9680 8E80 A280 5E8E 3C80 A880 AE80 A680 A880 C280 D280 A980 6880 3E80 AB80 7D80 7C80 AC80 8E80 7880 AF5B C4ED D15B AF80 6C80 4680 B080 6E80 3F80 B280 8880 6580 B480 5A80 3880 B580 B780 AB80 B680 7080 3480 B880 7480 4080 B980 6A80 4D80 BC80 7980 4F80 BC80 7E80 4980 BE80 7A80 4280 BE80 9880 7680 BF80 3A80 3980 BF80 6580 3D80 BF80 CC80 CF80 C480 8080 4580 C580 B280 A180 C87D A780 8581 C97C 8694 5883 CA80 7080 4280 CA80 8780 4880 CD80 9280 5B80 CE80 8980 3E80 CF2A 9BD5 6DD5 D080 8D80 4A80 D080 9480 5280 D080 BF80 C480 D180 BE80 A380 D380 9E80 6780 D547 A950 7C34 D580 4C80 3F80 D677 9486 6275 D680 9380 4C80 D880 9D80 5F80 D880 9E80 3280 D980 A680 7280 D980 B680 9680 DC80 9A80 4F80 DC80 C080 9480 DC80 C488 A488 DEF8 A161 5361 DF80 D480 CB80 E080 A380 4C80 E180 A680 5680 E180 B280 7280 E180 B980 8580 E3FA AB53 5B5E E680 AC80 7E80 E680 D280 AC80 E880 B080 5D80 E880 D280 C880 EA80 B080 5480 EC80 B580 6080 EE80 B880 8C80 EE80 D980 CA80 EFB3 BAD5 64B3 F080 CC80 8C80 F080 DE80 B980 F280 BF80 4780 F480 C780 A380 F480 E080 CD80 F4C6 C6A9 7075 F580 E480 C080 F680 C480 9A80 F880 CB80 7680 F8F6 CE1D 7CA7 FA80 D280 8280 FB80 D180 6080 FC80 D980 8E80 FF80 E080 9A80 FF80 E880 AC80'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
