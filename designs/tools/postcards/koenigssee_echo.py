@@ -409,81 +409,87 @@ def folk(T, q, up):
 
 # ---- the boatman
 
-MAN = {
-    'play': ['.cccc.............b',
-             '.ccccCC..........bB',
-             '.hhssl........TTTBB',
-             '.hasel....v.vTTt.BB',
-             '.hssslMTTTTTTttt..b',
-             '..sssltJHHtHHt.....',
-             '.jjjjjjJJHJJH......',
-             'jjjjjjjJJJJ........',
-             'jjjjjJJJ...........',
-             'jjjjjj.............',
-             'jjjjjj.............',
-             'jjjjjj.............',
-             '.pppp..............',
-             '.pppp..............',
-             '.pppp..............',
-             '.pppp..............'],
-    'half': ['.cccc..............',
-             '.ccccCC............',
-             '.hhssl.............',
-             '.hasel.............',
-             '.hsssl.............',
-             '..sssl..v.v......b.',
-             '.jjssjMTTTTTTTTTBBb',
-             'jjjjjj.tHHtHHtt.BBb',
-             'jjjjjJJJHJJHJ....b.',
-             'jjjjjjJJJJ.........',
-             'jjjjjj.............',
-             'jjjjjj.............',
-             '.pppp..............',
-             '.pppp..............',
-             '.pppp..............',
-             '.pppp..............'],
-    'down': ['.cccc..............',
-             '.ccccCC............',
-             '.hhssl.............',
-             '.hssel.............',
-             '.hsmsl.............',
-             '..ssml.............',
-             '.jjssj.............',
-             'jjjjjjM............',
-             'jjjjjJTTv..........',
-             'jjjjjJHHTv...b.....',
-             'jjjjj.JHtTT.Bb.....',
-             'jjjjj...ttTTB......',
-             '.pppp.....tBb......',
-             '.pppp......b.......',
-             '.pppp.....b........',
-             '.pppp..............'],
-    'point': ['.cccc..............',
-             '.ccccCC............',
-             '.hhsel.............',
-             '.hsssl.....HH......',
-             '.hsmsl...JJJ.......',
-             '..ssml.JJJJ........',
-             '.jjssJJJJ..........',
-             'jjjjjJJM...........',
-             'jjjjjJTTv..........',
-             'jjjjjJHHTv...b.....',
-             'jjjjj.JHtTT.Bb.....',
-             'jjjjj...ttTTB......',
-             '.pppp.....tBb......',
-             '.pppp......b.......',
-             '.pppp.....b........',
-             '.pppp..............'],
-}
+HEAD = {'play': ['.cccc..', '.ccccCC', '.hhssl.', '.hasel.', '.hsssl.', '..sssl.'],
+        'down': ['.cccc..', '.ccccCC', '.hhssl.', '.hssel.', '.hsmsl.', '..ssml.'],
+        'point': ['.cccc..', '.ccccCC', '.hhsel.', '.hsssl.', '.hsmsl.', '..ssml.']}
+HEAD['half'] = HEAD['play'][:4] + ['.hsssl.', '..sssl.']
+COAT = ['.jjssj', 'jjjjjj', 'jjjjjj', 'jjjjjj', 'jjjjjj', 'jjjjjj', '.pppp.', '.pppp.', '.pppp.', '.pppp.']
+HORN = {   # the trumpet, 13 to 14 px long, a quarter less when it hangs down, its bell tipped toward us so that the boat's side does not cut it off: its first row and its rows
+    'play': (0, ['..................b',
+                 '.................bB',
+                 '..............TTTBB',
+                 '..........v.vTTt.BB',
+                 '......MTTTTTTttt..b',
+                 '......ttttttt......']),
+    'half': (5, ['........v.v......b.',
+                 '......MTTTTTTTTTBBb',
+                 '.......tttttttt.BBb',
+                 '.................b.']),
+    'down': (6, ['......M.....',
+                 '......TT....',
+                 '......tT....',
+                 '.......tTv..',
+                 '.......tTv..',
+                 '........tT..',
+                 '........tT..',
+                 '........tTTb',
+                 '.......tTTBb',
+                 '.......BBBB.'])}
+HANDS = {'play': ((12, 5.5), (8.5, 5.5)), 'half': ((12, 7.5), (8.5, 7.5)), 'down': ((9.5, 9.5), (7.5, 8.5)), 'point': ((10.5, 3.5), (7.5, 8.5))}        # the middle of the far hand and of the near one, in the sprites' columns and rows
 MINK = {'c': ('de_cloth_navy', 4.6), 'C': ('de_cloth_navy', 6.0), 'h': ('de_hair', 1.0), 's': ('de_skin', 4.8), 'l': ('de_skin', 5.8), 'a': ('de_skin', 3.8), 'e': ('de_hair', 0.0), 'm': ('de_skin', 3.4),
         'j': ('de_cloth_red', 4.2), 'J': ('de_cloth_red', 5.6), 'p': ('de_denim', 3.0), 'H': ('de_skin', 6.0), 'M': ('de_echo_brass', 8.6),
         'T': ('de_echo_brass', 7.0), 't': ('de_echo_brass', 4.4), 'v': ('de_echo_brass', 8.8), 'b': ('de_echo_brass', 9.2), 'B': ('de_echo_brass', 6.0)}
-MINK['h'] = ('de_hair', 1.0)
+
+
+BONE = 3.2                              # half an arm, shoulder to elbow and elbow to the middle of the hand, the same for both and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b for an arm that goes to `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, a, b, side, ramp, step, skin):
+    """An arm from the shoulder a over its elbow to the hand, whose middle b lies between pixels: two pixels thick, darker beneath, one at the wrist, and a hand of two by two."""
+    path = []
+    pts = [a, elbow(a, b, side), b]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(int(round(x0 + (x1 - x0) * i / n)), int(round(y0 + (y1 - y0) * i / n)), abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    x, y = int(np.floor(b[0])), int(np.floor(b[1]))
+    path = [q for q in path if not (0 <= q[0] - x <= 1 and 0 <= q[1] - y <= 1)]
+    for u, v, steep in path[:-1]:                                               # the second pixel lies in front of a steep part and under a level one
+        T.dot(u + steep * side, v + (not steep), ramp, step - 1.2)
+    for u, v, _ in path:
+        T.dot(u, v, ramp, step)
+    if len(path) > 1 and path[-2][0] != u and path[-2][1] != v:                 # nor may the wrist hang on the sleeve by a corner
+        T.dot(path[-2][0], v, ramp, step - 0.6)
+    if not (0 <= u - x <= 1 or 0 <= v - y <= 1):                                # a wrist that would touch the hand by a corner only
+        T.dot(min(max(u, x), x + 1), v, ramp, step - 0.6)
+    for dx, dy, s in ((0, 0, 0.5), (1, 0, 0.5), (0, 1, 0), (1, 1, 0)):
+        T.dot(x + dx, y + dy, 'de_skin', skin + s)
 
 
 def boatman(T, q, p):
     how = 'play' if p <= 8 or p >= 30 else 'half' if p in (9, 28, 29) else 'point' if 16 <= p <= 21 else 'down'
-    T.sprite(MAN[how], 40, 46 + q, MINK)
+    x, y = 40, 31 + q
+    far, near = ((x + a, y + b) for a, b in HANDS[how])
+    T.sprite(COAT, x, y + 15, MINK)
+    T.sprite(HEAD[how], x, y + 5, MINK)
+    if how != 'point':
+        limb(T, (x + 6, y + 7), far, 1, 'de_cloth_red', 4.9, 5.6)
+    top, rows = HORN['down' if how == 'point' else how]
+    T.sprite(rows, x, y + top + len(rows) - 1, MINK)
+    if how in ('play', 'half'):                                          # the far hand's fingers lie over the tube
+        T.put(box(far[0] - 0.5, far[1] - 0.5, far[0] + 0.5, far[1] + 0.5), 'de_skin', 5.6)
+    elif how == 'point':                                                 # the arm held out goes over the mouthpiece
+        limb(T, (x + 6, y + 7), far, 1, 'de_cloth_red', 4.9, 5.6)
+        T.dot(far[0] + 1.5, far[1] - 1.5, 'de_skin', 5.6)
+    limb(T, (x + 4, y + 7), near, 1, 'de_cloth_red', 5.8, 6.0)
 
 
 # ---- the ducks
@@ -665,6 +671,16 @@ def scene(art, p):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1080 5A80 4880 1230 42C2 47D0 1251 44F1 4966 1280 0E80 1680 13BE 4703 4B3E 1459 4D59 4F05 1480 2E80 3E80 1514 4AAF 4DE2 1580 1A80 2A80 1627 457E 4AC6 1651 4870 4D43 179D 4C6F 502D 17CD 5598 5590 182F 507B 527F 1846 59BF 57A7 1880 1280 1980 1882 4FE7 565B 18DF 546B 5890 18E4 49E5 4F07 1A74 4CEA 51BB 1AB0 5CA0 5A4A 1ADD 57A8 5BBE 1B4A 5213 54BA 1C5E 61C6 5DE5 1C80 3B80 4580 1C80 8C80 9280 1CEB 5632 57E2 1E59 5DF7 5CC2 1ED4 5A3A 5A37 1F32 663D 6140 1F80 1680 1C80 1F80 3880 4880 1FC9 61C5 5F8E 20D5 54F0 560F 2201 68FE 63BB 2380 3C80 4B80 239B 6470 61C5 2438 6BB9 6600 2480 3080 4A80 256E 5E9B 5C5C 2655 6FA8 6832 2680 4480 4F80 283B 67DE 61AD 2950 37BF 3963 29E5 73EF 6B15 2A1A 5692 58EF 2A80 48FF 46FF 2AB1 4379 5280 2B80 6580 4280 2B89 6BCB 6549 2BEC 3C9A 3E00 2C11 57D2 546F 2C21 59E6 5C2C 2C8E 3987 5478 2CC7 3F8F 415B 2D5C 55C6 5019 2D6B 7858 6EA4 2E17 70B0 6854 2F88 4E91 4885 2F9F 4565 4194 2FDF 5D08 5BCC 3080 6E80 4480 312E 7E02 7186 3188 4D5D 5880 31A6 75E2 6B7B 31AA 573C 5380 3280 4980 4280 3345 6058 5FE0 3366 6085 5B6B 33EC 50DD 479D 343D 42E4 3E72 3480 4780 6880 34BC 6289 6472 34EC 7B31 6F34 357D 4D09 4411 3580 4280 5D7F 3580 4C80 5C80 3580 A680 A380 359C 6595 6771 37BC 45D0 401A 38D2 502F 45D9 38FE 58FC 5225 3A22 636D 5B2E 3A60 56CE 4B44 3B63 5663 6247 3B80 7980 4880 3B89 8130 7360 3BB8 4B2C 425F 3C06 6CEB 684A 3C80 A180 7280 3D2E 53B8 4795 3E80 3480 3480 3E85 4B85 6681 3E8E 56D6 4D4A 3F80 5280 7E80 3F9C 4E35 443C 3FCA 5211 4997 4033 5F68 5436 40B4 5680 6680 4131 74A7 6D13 4258 56CE 4AD7 4280 2280 2180 4521 4D78 417C 45AC 67E9 5880 4600 5101 4443 4602 7BA2 725D 4683 547D 7077 4786 5312 4790 487B 576D 4A94 48BC 5DE1 4F34 48FA 5FB3 6E19 4BC0 6F8A 5D2A 4E40 66C0 54C7 4E80 C080 B480 4EA5 5C0E 763E 5087 5E80 7887 5144 656C 73F6 5180 8F80 5080 52E0 77B5 60FF 5580 6A80 9480 5680 6B80 7AD5 573F 6426 7E1D 5797 6B51 55F4 5A80 2E80 2280 5B82 687B 8084 5E80 4C80 3E80 5FA4 6C8C 858C 6080 7680 A080 6280 3F80 2C80 6580 9480 BE80 6677 7279 8882 6680 3480 2E80 671A 7398 8BEE 6880 3780 2480 6A80 3F80 8280 6A80 5680 4480 6B80 9880 C080 6BD6 7840 8DAF 6D80 A580 5F80 6E58 7AA2 911F 707F 7C82 907D 7080 1A80 3280 7080 8580 AA80 7080 9D80 C380 70B3 8519 9233 7218 7D84 93E9 7480 3E80 3280 764C 8235 97C1 7680 A280 C680 7780 4080 2680 7880 D180 C180 79B6 8578 9A80 7B80 8580 9480 7C80 A680 C880 7D98 88DB 9E35 8280 AB80 CB80 82DA 8EA3 A365 8380 4880 3580 8680 8E80 9980 8735 919A A5A6 8780 B080 CE80 8961 94D6 A96E 8C80 A480 CA80 8C80 B480 D080 8E80 6180 A180 8FD2 99FF ACC8 911D A86A CC33 9280 5280 3880 9280 B980 D380 9480 5280 2A80 9680 6880 4180 975D A091 B2CC 9780 BC80 D480 9884 AE78 D069 9B80 8180 6080 9C80 C080 D480 9F10 B2EF D222 9F85 A828 B863 A080 5C80 3C80 A180 5E80 2E80 A180 C380 D580 A471 B75E D424 A616 AD6E BE16 A680 7C80 B680 A680 C680 D680 AA9A BB8F D684 AB71 B2FF C31C AC80 2A80 3280 AD95 CAC0 D7EA AE80 6A80 3180 AE80 6A80 4680 B144 BFF6 D86A B1ED B8DB C8A4 B480 BC80 C280 B8A4 D0C9 D9ED BA80 C080 CF80 BB80 7780 4F80 BC93 C86B DC53 C371 D4FF D780 C380 3C80 3880 C480 8780 2D80 C480 8C80 3080 C680 C980 CC80 C880 8480 5880 CE7E A285 808A CE80 4580 3B80 D145 D11D CB45 D280 8E80 4280 D480 9A80 3080 D680 9280 6280 D680 AF80 8A80 D82E D65C DB88 D880 AD80 8480 D980 AB80 7E80 DA80 4E80 3E80 DE80 9E80 7080 E06A B78A 88C0 E280 A880 3280 E280 B680 8280 E480 A880 5480 E480 B480 7C80 E680 AA80 7E80 E860 AEAE 3C9F E980 BD80 8480 EC44 E16C DC80 ED80 DE80 C080 EE80 B680 8C80 EE80 C680 8C80 F272 E47B DC80 F480 C580 5C80 F680 C280 9A80 F680 E380 BC80 F880 C880 4C80 F880 E880 C480 FA80 D580 B680 FA80 EC80 CD80 FC80 DE80 C480 FD80 D280 5880 FF80 E480 9580 FF80 EC80 AE80'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 LAND = {}
 _CACHE = {}
 
@@ -672,7 +688,7 @@ _CACHE = {}
 def film(art):
     if art not in _CACHE:
         LAND[art] = land(art)
-        poses = {p: np.clip(scene(art, p), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(art, p), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
