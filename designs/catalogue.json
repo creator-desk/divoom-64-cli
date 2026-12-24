@@ -440,6 +440,11 @@
    "id": "north-dakota",
    "title": "North Dakota",
    "about": "North Dakota in January: wild horses in the snow, sun dogs over a farm, a night of curling and mountains of beets."
+  },
+  {
+   "id": "australia",
+   "title": "Australia",
+   "about": "Australia in January: kangaroos on a white beach, a road train at dusk, penguins coming home and country cricket."
   }
  ],
  "designs": [
@@ -24824,6 +24829,328 @@
     "title": "Tower on the Prairie",
     "description": "Blue hour in Bismarck, and lamplight on the long snowy lawn: high in the tall pale Capitol a floor lights up, then the one below it, and a skier waiting with a spare pair of skis knows who is on the way down.",
     "gif": "gallery/capitol-tower-snow-art.gif"
+   }
+  },
+  {
+   "template": "kangaroo-beach",
+   "title": "Kangaroos on the Beach",
+   "description": "Kangaroos and wallabies nose along the tideline at Cape Hillsborough, Queensland, as the sun comes up out of the sea. A young wallaby gets its feet wet and hops up the shining sand past a big grey kangaroo.",
+   "tags": [
+    "australia",
+    "kangaroo",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/kangaroo-beach.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "kangaroo-beach-art",
+    "title": "Kangaroos on the Beach",
+    "description": "Kangaroos and wallabies nose along the tideline at Cape Hillsborough, Queensland, as the sun comes up out of the sea. A young wallaby gets its feet wet and hops up the shining sand past a big grey kangaroo.",
+    "gif": "gallery/kangaroo-beach-art.gif"
+   }
+  },
+  {
+   "template": "road-train",
+   "title": "Road Train",
+   "description": "Sunset on red outback country: a truck with three trailers rolls by with a mile of lit dust behind it, and the galahs lift off the fence, all but one that hangs upside down from the wire and will not let go.",
+   "tags": [
+    "australia",
+    "outback",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/road-train.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "road-train-art",
+    "title": "Road Train",
+    "description": "Sunset on red outback country: a truck with three trailers rolls by with a mile of lit dust behind it, and the galahs lift off the fence, all but one that hangs upside down from the wire and will not let go.",
+    "gif": "gallery/road-train-art.gif"
+   }
+  },
+  {
+   "template": "kakadu-storm",
+   "title": "The Wet",
+   "description": "Lightning walks through a purple storm over the flooded plains of Kakadu. A jabiru wades among the water lilies and finds two buds that blink.",
+   "tags": [
+    "australia",
+    "kakadu",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/kakadu-storm.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "kakadu-storm-art",
+    "title": "The Wet",
+    "description": "Lightning walks through a purple storm over the flooded plains of Kakadu. A jabiru wades among the water lilies and finds two buds that blink.",
+    "gif": "gallery/kakadu-storm-art.gif"
+   }
+  },
+  {
+   "template": "cradle-mountain-wombat",
+   "title": "Dove Lake",
+   "description": "A wombat ambles along the boardwalk past the old boat shed on Dove Lake, below Cradle Mountain in Tasmania, and stops to rub its rump on a post while the walkers stand aside and wait.",
+   "tags": [
+    "australia",
+    "wombat",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/cradle-mountain-wombat.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "cradle-mountain-wombat-art",
+    "title": "Dove Lake",
+    "description": "A wombat ambles along the boardwalk past the old boat shed on Dove Lake, below Cradle Mountain in Tasmania, and stops to rub its rump on a post while the walkers stand aside and wait.",
+    "gif": "gallery/cradle-mountain-wombat-art.gif"
+   }
+  },
+  {
+   "template": "ocean-pool",
+   "title": "The Ocean Pool",
+   "description": "Early swimmers do their laps in a sea pool cut into the sandstone below a Sydney headland. A wave spills over the wall, carries everybody back a few strokes, and they laugh and swim them again.",
+   "tags": [
+    "australia",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/ocean-pool.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ocean-pool-art",
+    "title": "The Ocean Pool",
+    "description": "Early swimmers do their laps in a sea pool cut into the sandstone below a Sydney headland. A wave spills over the wall, carries everybody back a few strokes, and they laugh and swim them again.",
+    "gif": "gallery/ocean-pool-art.gif"
+   }
+  },
+  {
+   "template": "penguin-parade",
+   "title": "Penguins Coming Home",
+   "description": "Little penguins come in from the sea at Phillip Island, Victoria, after sunset. One is brave, then none are, and with the next wave the whole bunch hurries up the sand to its burrows in the grass.",
+   "tags": [
+    "australia",
+    "penguins",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/penguin-parade.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "penguin-parade-art",
+    "title": "Penguins Coming Home",
+    "description": "Little penguins come in from the sea at Phillip Island, Victoria, after sunset. One is brave, then none are, and with the next wave the whole bunch hurries up the sand to its burrows in the grass.",
+    "gif": "gallery/penguin-parade-art.gif"
+   }
+  },
+  {
+   "template": "harbour-bridge-ferry",
+   "title": "Harbour Morning",
+   "description": "A small wooden ferry slips under Sydney's great steel arch at sunrise and out into the gold. Its wake slaps an old pile, and the pelican on top throws its wings open, glares after the boat and sees the next one coming.",
+   "tags": [
+    "australia",
+    "sydney",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "creative",
+   "face_gif": "gallery/harbour-bridge-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "harbour-bridge-ferry-art",
+    "title": "Harbour Morning",
+    "description": "A small wooden ferry slips under Sydney's great steel arch at sunrise and out into the gold. Its wake slaps an old pile, and the pelican on top throws its wings open, glares after the boat and sees the next one coming.",
+    "gif": "gallery/harbour-bridge-ferry-art.gif"
+   }
+  },
+  {
+   "template": "whitehaven-sandbars",
+   "title": "Whitehaven",
+   "description": "Straight down over Whitehaven in the Whitsundays, early: the tide combs white sand through turquoise shallows round an anchored yacht. A ray slips under the keel, circles two waders who hardly dare move, and leaves by the channel as the next one comes in.",
+   "tags": [
+    "australia",
+    "ocean",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/whitehaven-sandbars.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "whitehaven-sandbars-art",
+    "title": "Whitehaven",
+    "description": "Straight down over Whitehaven in the Whitsundays, early: the tide combs white sand through turquoise shallows round an anchored yacht. A ray slips under the keel, circles two waders who hardly dare move, and leaves by the channel as the next one comes in.",
+    "gif": "gallery/whitehaven-sandbars-art.gif"
+   }
+  },
+  {
+   "template": "bathing-boxes",
+   "title": "Bathing Boxes",
+   "description": "A row of bright painted beach huts at Brighton near Melbourne, towels on the steps and the bay flat and gold. A scruffy dog digs up a ball and puts it on a step with its other treasures; a hand at the door throws it back.",
+   "tags": [
+    "australia",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "creative",
+   "face_gif": "gallery/bathing-boxes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "bathing-boxes-art",
+    "title": "Bathing Boxes",
+    "description": "A row of bright painted beach huts at Brighton near Melbourne, towels on the steps and the bay flat and gold. A scruffy dog digs up a ball and puts it on a step with its other treasures; a hand at the door throws it back.",
+    "gif": "gallery/bathing-boxes-art.gif"
+   }
+  },
+  {
+   "template": "country-cricket",
+   "title": "Country Cricket",
+   "description": "Late sun on a dry country oval at tea time, folding chairs and a ute in the shade of a big gum. A six sails over the fence and wakes the sheep, and a magpie inspects the pitch while a fielder hunts for the ball.",
+   "tags": [
+    "australia",
+    "cricket",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "creative",
+   "face_gif": "gallery/country-cricket.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "country-cricket-art",
+    "title": "Country Cricket",
+    "description": "Late sun on a dry country oval at tea time, folding chairs and a ute in the shade of a big gum. A six sails over the fence and wakes the sheep, and a magpie inspects the pitch while a fielder hunts for the ball.",
+    "gif": "gallery/country-cricket-art.gif"
+   }
+  },
+  {
+   "template": "murray-red-gums",
+   "title": "River Red Gums",
+   "description": "An old wooden paddle steamer rounds a bend of the Murray below ochre cliffs in the last sun. The campers under the river red gums wave, its wash lifts the pelicans one by one, wakes the one that was asleep and wets somebody's feet.",
+   "tags": [
+    "australia",
+    "river",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/murray-red-gums.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "murray-red-gums-art",
+    "title": "River Red Gums",
+    "description": "An old wooden paddle steamer rounds a bend of the Murray below ochre cliffs in the last sun. The campers under the river red gums wave, its wash lifts the pelicans one by one, wakes the one that was asleep and wets somebody's feet.",
+    "gif": "gallery/murray-red-gums-art.gif"
+   }
+  },
+  {
+   "template": "laneway-coffee",
+   "title": "Laneway",
+   "description": "Morning in a narrow Melbourne lane: coffee and a croissant come out through a hatch, and while the thank-yous are said a sparrow helps itself to the corner.",
+   "tags": [
+    "australia",
+    "coffee",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "creative",
+   "face_gif": "gallery/laneway-coffee.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "laneway-coffee-art",
+    "title": "Laneway",
+    "description": "Morning in a narrow Melbourne lane: coffee and a croissant come out through a hatch, and while the thank-yous are said a sparrow helps itself to the corner.",
+    "gif": "gallery/laneway-coffee-art.gif"
+   }
+  },
+  {
+   "template": "opal-town",
+   "title": "The Opal Town",
+   "description": "A cool home cut into banded rock at Coober Pedy, South Australia. Under a work lamp a miner slowly turns a rough opal that flashes green, then blue, then a spark of orange. The dog tries to catch the green glint on the wall.",
+   "tags": [
+    "australia",
+    "opal",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "creative",
+   "face_gif": "gallery/opal-town.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "opal-town-art",
+    "title": "The Opal Town",
+    "description": "A cool home cut into banded rock at Coober Pedy, South Australia. Under a work lamp a miner slowly turns a rough opal that flashes green, then blue, then a spark of orange. The dog tries to catch the green glint on the wall.",
+    "gif": "gallery/opal-town-art.gif"
+   }
+  },
+  {
+   "template": "daintree-cassowary",
+   "title": "Cassowary Crossing",
+   "description": "A cassowary leads two striped chicks over a creek in the Daintree rainforest, under dripping fan palms. A blue butterfly rides across on the tall bird's casque, then flies back for the next one.",
+   "tags": [
+    "australia",
+    "cassowary",
+    "pixelart"
+   ],
+   "collection": "australia",
+   "category": "nature",
+   "face_gif": "gallery/daintree-cassowary.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "daintree-cassowary-art",
+    "title": "Cassowary Crossing",
+    "description": "A cassowary leads two striped chicks over a creek in the Daintree rainforest, under dripping fan palms. A blue butterfly rides across on the tall bird's casque, then flies back for the next one.",
+    "gif": "gallery/daintree-cassowary-art.gif"
    }
   }
  ]
