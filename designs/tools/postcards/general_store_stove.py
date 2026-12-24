@@ -16,7 +16,7 @@ Sizes. About 33 px to the metre where the players sit: heads 8 px, seated 43 px,
 
 Where it departs from fact. The board is about 0.8 m long at this scale, nearly twice a real one, so that the pieces can be seen. Table, stove and counter stand closer together than anyone would put them.
 
-New here: the ramps nh_castiron and nh_gingercat; `stove`, `pipe`, `window` (dusk, snow and bars that never cross), `shelf`, `firelight` (warm light in proportion to each pixel's own brightness), `steam`, `limb` (sleeve, cuff and hand), `head` (two people, side and front, five moods), `cat` with six heads, `pieces`, `log`.
+New here: the ramps nh_castiron and nh_gingercat; `stove`, `pipe`, `window` (dusk, snow and bars that never cross), `shelf`, `firelight` (warm light in proportion to each pixel's own brightness), `steam`, `limb` (sleeve, cuff and hand, with its `elbow`), `head` (two people, side and front, five moods), `cat` with six heads, `pieces`, `log`.
 """
 import os
 import sys
@@ -383,6 +383,7 @@ GIRL_AT = ['think'] * 9 + ['see', 'see', 'gape', 'gape', 'calm', 'calm', 'calm',
 CAT_AT = ['down'] * 5 + ['look', 'right', 'right', 'right', 'down', 'down', 'down', 'left'] + ['up'] * 10 + ['down', 'down', 'right', 'shut', 'up', 'up', 'left', 'down', 'down']
 PAW = {8: 'up', 9: 'on', 10: 'mid', 11: 'to', 12: 'up'}
 FEED = MAN_AT.index('feed')
+LEAN = [0] * 17 + [1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1]             # columns his head and shoulders lean over the board, one a pose, up to the far end of the three jumps
 assert len(MAN_AT) == len(GIRL_AT) == len(CAT_AT) == BEATS, (len(MAN_AT), len(GIRL_AT), len(CAT_AT))
 
 
@@ -561,22 +562,34 @@ def skin(v):
 INK = {'girl': dict(skin(3.4), h=('nh_hair', 0.8), H=('nh_hair', 2.0)), 'man': dict(skin(7.6), h=('nh_steel', 5.4), b=('nh_steel', 5.0))}
 
 
-def limb(T, who, a, b, c, hand=True, fist=False):
-    """A sleeve from shoulder a over elbow b to wrist c, a cuff and a hand."""
+BONE = 9.6                                                                      # half an arm, shoulder to elbow and elbow to the middle of the hand, the same for both and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b, below and behind the line between them (side -1 for somebody who faces left, 1 for right); the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, who, a, h, side):
+    """A sleeve from shoulder a over the elbow, a cuff, and a hand with its thumb, whose middle is h."""
     name, v = WHO[who]['cloth']
-    a, b, c = (np.array(q, float) for q in (a, b, c))
+    a, b, h = (np.array(q, float) for q in (a, elbow(a, h, side), h))
+    d = (h - b) / np.hypot(*(h - b))
+    c = h - d * 2.4
     sl = thick(a, b, 2.1, 1.9) | thick(b, c, 1.9, 1.6)
     T.put(sl, name, v)
     T.lift(sl & ~shifted(sl, 0, 1), 0.7)
     T.lift(sl & ~shifted(sl, 0, -1), -0.9)
-    d = (c - b) / max(1e-6, np.hypot(*(c - b)))
     T.put(thick(c - d, c, 1.6, 1.6), *WHO[who]['cuff'])
-    if hand:
-        q = c + d * 2.4
-        s = WHO[who]['skin'] + (0.6 if who == 'girl' else 0)
-        on = thick(q - d * 0.6, q + d * 0.5, 1.4, 1.3)
-        T.put(on, 'nh_skin', s)
-        T.lift(on & ~shifted(on, 0, 1), 0.7)
+    s = WHO[who]['skin'] + (0.6 if who == 'girl' else 0)
+    up = np.array([d[1], -d[0]]) * side                                         # the thumb's side of the hand
+    on = thick(h - d * 0.6, h + d * 0.5, 1.4, 1.3) | thick(h + up * 1.2, h + up * 1.9 + d * 0.4, 0.6, 0.6)
+    T.put(on, 'nh_skin', s)
+    T.lift(on & ~shifted(on, 0, 1), 0.7)
 
 
 def head(T, who, x, y, kind, eye='on', mood='flat', left=False):
@@ -629,25 +642,26 @@ def girl(T, art, p, front):
         T.put(box(14, b + 40, 20, b + 42), 'nh_cloth_white', 6.0)
         return
     name, v = WHO['girl']['cloth']
-    on = body(T, 'girl', [(3, b + 12), (10, b + 12), (13, b + 14.5), (14, b + 20), (13, b + 30), (0, b + 31), (0, b + 14)], name, v)
+    n = 1 if at == 'put2' else 0                                                # she leans over the table for the far piece
+    on = body(T, 'girl', [(3 + n, b + 12), (10 + n, b + 12), (13 + n, b + 14.5), (14, b + 20), (13, b + 30), (0, b + 31), (0, b + 14)], name, v)
     T.put(on & (YY >= b + 14) & (YY <= b + 15) & ((XX + YY) % 3 == 0), 'nh_snow', 6.0)
     eye, mood, k = dict(think=('down', 'flat', 'side'), see=('on', 'flat', 'side'), gape=('on', 'gape', 'side'), calm=('on', 'flat', 'side'), shrug=('on', 'flat', 'front'), point=('on', 'gape', 'side'), put1=('down', 'flat', 'side'), put2=('down', 'flat', 'side'))[at]
-    head(T, 'girl', 2, b, k, eye, mood)
-    s = (7, b + 15)
+    head(T, 'girl', 2 + n, b, k, eye, mood)
+    s = (8 + n, b + 15)
     if at == 'think':
-        limb(T, 'girl', s, (17, b + 19), (13, b + 14))
+        limb(T, 'girl', s, (11.3, b + 12), 1)
     elif at == 'shrug':
-        limb(T, 'girl', (11, b + 15), (15, b + 18), (15.5, b + 12))
-        limb(T, 'girl', (3, b + 15), (0, b + 19), (1, b + 14))
+        limb(T, 'girl', (11, b + 15), (18, b + 12), 1)
+        limb(T, 'girl', (3, b + 15), (1.5, b + 14.8), -1)
     elif at == 'point':
-        limb(T, 'girl', s, (13, b + 16), (14, b + 11))
-        T.put(box(16, b + 8, 18, b + 8), 'nh_skin', 4.4)
+        limb(T, 'girl', s, (15.5, b + 9.5), 1)
+        T.put(box(17, b + 9, 19, b + 9), 'nh_skin', 4.4)
     elif at == 'put1':
-        limb(T, 'girl', s, (15, b + 19), (23, b + 18))
+        limb(T, 'girl', s, (24.5, b + 18), 1)
     elif at == 'put2':
-        limb(T, 'girl', s, (15, b + 18), (26, b + 16))
+        limb(T, 'girl', s, (27.5, b + 16), 1)
     else:
-        limb(T, 'girl', s, (10, b + 21), (16, b + 21))
+        limb(T, 'girl', s, (18.4, b + 21), 1)
 
 
 def logs(T, art):
@@ -681,42 +695,43 @@ def man(T, art, p, front):
     if at == 'bend':
         on = body(T, 'man', [(52, b + 14), (58, b + 15), (62, b + 20), (63, b + 31), (49, b + 31), (48, b + 20)], name, v)
         head(T, 'man', 53, b + 7, 'side', 'down')
-        limb(T, 'man', (55, b + 19), (58, b + 25), (61, b + 30))
+        limb(T, 'man', (55, b + 19), (62, b + 32), 1)
         return
     if at == 'half':
         body(T, 'man', [(52, b + 13), (58, b + 13), (63, b + 17), (63, b + 31), (49, b + 31), (48, b + 20), (49, b + 15)], name, v)
         head(T, 'man', 52, b + 4, 'side', 'down')
         if p > 10:
             log(T, 58, b + 24, 6)
-        limb(T, 'man', (55, b + 17), (57, b + 23), (60, b + 25))
+        limb(T, 'man', (55, b + 17), (62.2, b + 25.8), 1)
         return
-    on = body(T, 'man', [(52, b + 12), (59, b + 12), (63, b + 14), (63, b + 31), (49, b + 30), (48, b + 20), (49, b + 14.5)], name, v)
+    n = LEAN[p]
+    on = body(T, 'man', [(x - n * (b + 31 - y) / 17, y) for x, y in ((52, b + 12), (59, b + 12), (63, b + 14), (63, b + 31), (49, b + 30), (48, b + 20), (49, b + 14.5))], name, v)
     T.put(on & (YY >= b + 16) & (YY <= b + 17), 'nh_wool', np.where(YY == b + 16, 6.6, 5.0))
-    s = (55, b + 15)
+    s = (54 - n, b + 15)
     if at == 'away':
         head(T, 'man', 51, b + 1, 'side')
         if p > 10:
             log(T, 57, b + 22, 7)
-        limb(T, 'man', s, (56, b + 21), (59, b + 21))
+        limb(T, 'man', s, (61.4, b + 21), 1)
         return
     if at == 'turn':
         head(T, 'man', 50, b + 1, 'front')
         if p > 10:
             log(T, 44, b + 19, 9)
-        limb(T, 'man', s, (54, b + 21), (50, b + 20))
+        limb(T, 'man', s, (47.6, b + 19.8), -1)
         return
     eye, mood = dict(look=('on', 'flat'), feed=('on', 'flat'), close=('on', 'flat'), read=('down', 'flat'), frown=('down', 'worry'), ask=('on', 'worry'), glad=('on', 'glad')).get(at, ('down', 'glad'))
-    head(T, 'man', 50, b + 1, 'side', eye, mood, left=True)
+    head(T, 'man', 50 - n, b + 1, 'side', eye, mood, left=True)
     if at in ('feed', 'close'):
-        limb(T, 'man', s, (52, b + 18), (46, b + 10))
+        limb(T, 'man', s, (45, b + 8.5), -1)
         if at == 'feed':
             log(T, 41 if p == FEED else 39, b + 8, 6)
     elif at.startswith('jump') or at.startswith('back'):
         c = {'jump1': (5, 0), 'jump2': (3, 2), 'jump3': (1, 0), 'back1': (7, 2), 'back2': (6, 1)}[at]
         x, y = cell(*c, art)
-        limb(T, 'man', s, (52, b + 20), (x + 5, y - 1))
+        limb(T, 'man', s, (x + 4, y - 0.5), -1)
     else:
-        limb(T, 'man', s, (53, b + 21), (48, b + (20 if p in (1, 3) else 21)))
+        limb(T, 'man', s, (45.6 - n, b + (20 if p in (1, 3) else 21)), -1)
 
 
 def table(T, art, p):
@@ -812,12 +827,22 @@ def scene(p, art):
     return steam(firelight(im, art, p), art, p)
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '10CE 26DC 2E9C 153A 121D 2002 1880 3080 6E80 1A4E 1669 2268 1A80 3380 7380 1C80 3680 7880 1F76 95A1 9976 1F80 3B80 7D80 2068 18C4 284F 2280 4080 8280 2480 4580 8680 248C 1E4A 29DC 27AB 4ABD 8BA1 27E0 20A0 2B6C 2A80 4F80 9080 2ABE 23B7 2DA2 2C80 5480 9480 2C93 6482 44C8 2D3A 20D5 3099 30CE 5A02 97BE 313B 28D2 318B 3378 6E7C 46E0 36EF 2EA7 363D 37C4 7609 491D 3ACE 347B 3CFA 3C07 7C45 4AA6 3D0E 3224 383F 3E6B 7120 B0F5 3E80 6280 6480 3F15 8970 41E6 4006 2CB5 3349 423F 8101 4D1A 4270 8E49 42BE 440F 39EF 3F5C 4480 B880 AE80 4498 8373 4D79 449C 1FF1 2E80 46CD 2FEA 348E 470B 428B 4B0B 4737 8584 4E6E 4835 29C1 2CD3 4893 7A86 B59E 4905 3323 3580 496D 888B 4E98 4B92 8B51 4F80 4B96 329E 3583 4C8A 307D 4A97 4CB3 7E9B B7B9 4E6D 8E6D 4FA4 4F22 34DC 3636 508D 429B 44F0 512C 91D6 5080 5254 3852 3727 5431 8532 BBD8 54D1 34C5 4D84 567E 3C02 3841 5680 95A2 528B 57C4 88A3 BD69 57F9 4736 4712 5946 36B1 4EA0 5B21 3E26 3890 5B80 4080 3A80 5C80 7680 A080 5D0E 9B1B 5475 5EDD 3F75 3953 5F12 38DB 4F92 606E 58BF 76CB 6084 4256 3A3B 60AF 386F 314E 6262 926A C2D9 62EF 7B33 A2C1 6359 445A 3AA1 63F1 602A 661C 6606 A307 5774 662B 4292 3A76 671D 971D C4A2 6760 45EE 3B67 69DA 65AD 6AAD 6B09 476D 3BB5 6B23 394C 3206 6C6E 8405 A972 6C80 4280 3480 6E00 AAC3 58F7 6F75 9EC1 C978 6FAD 4989 3C76 7081 AF56 4E18 7117 445B 34BE 7280 5280 4180 738F 4B1E 3CC4 74E4 5BB9 5606 7558 3E30 3365 756D 4594 358A 76FC 4C9C 3D71 78FE 8F88 B1EC 7906 4714 357E 7A4F 8527 8DCF 7D27 4EFE 3DDB 7E1B 490C 365D 7F0B AAB4 CE84 8017 5D4B 4680 827A 8ACE 8FFC 82D9 520A 3F01 8396 4AF3 9232 83BE 68CE 43D8 83DF 2075 3375 848A AF45 D073 8636 9B74 BAA3 8663 6003 4780 8780 8480 8680 878E 6B53 4480 89B6 619D 5310 89CE 9293 9739 8BDC 626C 4820 8C0B 6D20 4489 8C0E 4F47 3C63 8C0E 7840 729E 8E49 95D6 98A2 8F6D A2AC BF65 8FD1 68CD 4C59 9078 6F78 6061 915D 648A 4880 91CA 6FC8 4591 9420 A73F C22A 9486 6AA2 4C80 964B 66F6 495D 9829 6CC0 4D62 988A 55A9 39A0 9BA7 7CB5 707C 9BCE 66BC 3494 9C5C 6958 49D2 9D05 6FB3 4DDC 9D7D 5782 3A80 9D97 7909 622B 9E3E A831 A9AB 9FBE 3494 1D80 A086 6894 3580 A257 717F 4E6B A2CA 5917 3A96 A322 9476 8F7B A4C6 7711 521E A4DD 6A17 3580 A50E 2A79 3480 A5BE 72D8 AE5B A73C AE07 ABBD A780 362A 1D80 A7CA 7377 4E65 A8EE 70BA 2E80 A9AA 4E8C 368F AA1A 8E80 7B95 AA84 7982 5280 AAA2 6C91 35C4 AC6E 6036 3CED AD8D 75F0 4F70 ADB6 97C1 8DA7 AF80 6C80 4680 B076 7C03 5380 B4EE 7AB9 512E B575 9D75 8694 B780 A374 9580 B89E 2D61 3580 B8EA 95E7 56D7 BA84 6FD3 46BE BAAA 7FAB 53D5 BBDB A0FD 87DE C157 6567 381E C163 9F2A 5D80 C1DD 72E3 4780 C2C3 2EB5 3680 C322 5EAB 38B8 C3D4 A53E 892F C42C D201 DCAB C45D AFC3 9594 C694 844E 5494 C780 4080 3980 C980 63BB 3909 C9F6 7609 47CE CACA 8CBA 2D7E CCE6 9251 337C CE03 A638 5EBB CE6C AACD 8AEF D0C5 30DD 373A D139 9442 3380 D6D1 966D 338A D6FE BEEA A0BD D6FF AA9B 5F80 D902 E0D0 E29F D9D3 B6BE 70D8 DAF3 8504 51C2 DAF9 C6D2 AA25 DBF7 9AA6 2D31 DCCB C257 A1B3 DD52 AD78 6080 E002 CECE B380 E175 906A 5B15 E2E1 E68C E449 E438 CC15 AB80 E4D1 C679 A339 E52A 8963 52C7 E563 59B8 2380 E5E3 81D3 4980 E719 888E 4280 E77A B28B 6153 E880 D280 C880 E8F5 9B91 63F5 E996 D920 BD80 EA3D EBA2 E5F1 EAE6 D019 ACC4 EC3C 8A67 4280 EDEC B69A 4069 EF77 DC89 BE1A EFA4 B912 8C80 F080 CD80 8980 F103 8C35 4280 F209 CD09 A5A7 F37D B9F2 4104 F50A A11E 657D F5BD 8E34 42C3 F5DD 69AE 2680 F607 E052 BF61 F705 57ED 3FE3 F9D1 D798 9654 FA28 BDDF 8D80 FBE0 B6D1 80E7 FE57 59F2 408E FE68 91BD 4380 FF26 C162 8E9E FF4D 78AE 2A80 FF64 D520 AA89 FF76 D509 9454 FF78 DD96 979E FF80 8A24 2E2D FF80 9BDA 3B46 FF80 AEA1 4846 FF80 BB80 5480 FF80 C5DE 8FD0 FF80 CC80 6080 FF80 D980 7880 FF80 DB1A AC19 FF80 F2FF CB27 FF80 F871 CC9E'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
