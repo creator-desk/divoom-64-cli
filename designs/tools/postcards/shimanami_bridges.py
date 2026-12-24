@@ -526,11 +526,34 @@ def pedal(p, late):
 HANDOVER = {**{p: 'offer' for p in (8, 9, 20, 21)}, **{p: 'both' for p in (10, 11, 18, 19)}, **{p: 'drink' for p in range(12, 18)}}
 
 
+WAVE = (31, 0, 1, 2, 3, 4, 5)
+
+
 def bottle(T, x, y, tip=0):
     """A drinking bottle three pixels high; tip leans its top to the left."""
     T.dot(x - tip, y - 1, 'jp_cloth_white', 8.0)
     T.dot(x, y, 'jp_paint_blue', 7.4)
     T.dot(x, y + 1, 'jp_paint_blue', 6.4)
+
+
+BONE = 3.7                                     # half an arm, shoulder to elbow and elbow to hand, the same for every rider and in every pose
+STOOP = {**{p: 1 for p in (7, 8, 21, 22)}, **{p: 2 for p in (9, 10, 11, 18, 19, 20)}}      # how far the older man leans over his bars to pass the bottle
+
+
+def arm(T, a, b, cloth, step, hand, more=(1, 0)):
+    """A sleeve from the shoulder a over its elbow, which hangs below, to the hand b, two pixels, the second one `more` from the first. The build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far * (1 if dx > 0 else -1)
+    bend = (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+    way = [(np.floor(x0 + (x1 - x0) * i / 8 + 0.5), np.floor(y0 + (y1 - y0) * i / 8 + 0.5)) for (x0, y0), (x1, y1) in ((a, bend), (bend, b)) for i in range(9)]
+    for x, y in way[:9]:                       # the upper arm is thicker by its shade
+        T.dot(x + (abs(bend[0] - a[0]) < abs(bend[1] - a[1])), y + (abs(bend[0] - a[0]) >= abs(bend[1] - a[1])), cloth, step - 2.4)
+    for x, y in way:
+        T.dot(x, y, cloth, step)
+    T.dot(*b, *hand)
+    T.dot(b[0] + more[0], b[1] + more[1], *hand)
 
 
 def rider(T, x, p, who):
@@ -548,52 +571,45 @@ def rider(T, x, p, who):
     bicycle(T, x, frame)
     stroke(T, (x + 9, 54), (x + 12, 54), ('jp_timber', 1.0))
     leg(T, hip, x, ph, legs, shoe)
+    grip, dim = (x + 3, 51), (hands[0], hands[1] - 1)       # the bars; the far arm holds them in every pose
     if who == 'woman':
         T.sprite(BODY_WOMAN, x + 4, 53, WOMAN)
         T.sprite(HEAD_WOMAN, x + 3, 48, WOMAN)
-        stroke(T, (x + 6, 50), (x + 5, 52), ('jp_cloth_red', 7.0))
-        stroke(T, (x + 4, 52), (x + 3, 51), hands)
+        arm(T, (x + 7, 50), grip, 'jp_cloth_red', 7.0, hands)
     elif who == 'girl':
+        low = (x + 1, 53)                                # her grip: she is small, so her hand is round the end of the bars, clear of her chin
+        if act or p in WAVE:
+            arm(T, (x + 7.4, 51.6), low, 'jp_cloth_green', 4.4, dim, (0, -1))
         T.sprite(BODY_GIRL, x + 4, 54, GIRL)
         T.sprite(HEAD_GIRL, x + 2, 50, GIRL)
-        sleeve = ('jp_cloth_green', 7.2)
+        sleeve = 'jp_cloth_green', 7.2
         if p in (28, 29, 30):                            # the bell on the bars catches the light as she rings it
             T.dot(x + 1, 51, 'jp_lamp', 7.0 + 1.6 * (p == 29))
-        if p in (31, 0, 1, 2, 3, 4, 5):                  # the lifted hand, clear of her face
-            stroke(T, (x + 6, 51), (x + 2, 52), sleeve)
-            stroke(T, (x + 6, 52), (x + 3, 53), ('jp_cloth_green', 6.0))
-            stroke(T, (x + 1, 51), (x + 1, 50), sleeve)
-            stroke(T, (x + 0, 49), (x + 0, 47), hands)
-            tilt = p in (2, 3)
-            for j, i in ((46, -1), (46, 0), (45, -1 + tilt), (45, tilt)):
-                T.dot(x + i, j, hands[0], hands[1] + 0.6 * (j == 45))
-        elif act == 'both':
-            stroke(T, (x + 8, 52), (x + 14, 52), sleeve)
-            stroke(T, (x + 15, 52), (x + 16, 52), hands)
+        if p in WAVE:                                    # the lifted hand, clear of her face
+            row = 48 + (p % 4 < 2)
+            arm(T, (x + 5, 52), (x - 1, row), *sleeve, hands, (0, -1))
+            T.dot(x - 2, row - (p % 4 < 2), *hands)
+        elif act == 'both':                              # she turns her shoulder back to reach it
+            arm(T, (x + 9, 52), (x + 15, 51), *sleeve, hands, (1, 0))
         elif act == 'drink':
-            stroke(T, (x + 6, 52), (x + 3, 53), sleeve)
-            T.dot(x + 1, 52, *hands)
-            T.dot(x + 2, 52, *hands)
-            if 13 <= p <= 16:
-                bottle(T, x + 0, 50, -1)
-                T.dot(x + 1, 51, *hands)
-            else:
-                bottle(T, x + 1, 50)
+            tip = 13 <= p <= 16
+            bottle(T, x + 1 - tip, 50, -tip)
+            arm(T, (x + 7, 52), (x + 1, 52), *sleeve, hands, (-1, 0) if tip else (1, 0))
         else:
-            stroke(T, (x + 7, 52), (x + 5, 53), sleeve)
-            stroke(T, (x + 4, 53), (x + 3, 52), hands)
+            arm(T, (x + 7.4, 51.6), low, *sleeve, hands, (0, -1))
     else:
-        T.sprite(BODY_ELDER, x + 3, 53, ELDER)
-        T.sprite(HEAD_ELDER, x + 3, 48, ELDER)
+        far = STOOP.get(p, 0)
         if act in ('offer', 'both'):
-            far = act == 'both'
-            stroke(T, (x + 6, 50), (x + 3, 51), ('jp_cloth_yellow', 7.4))
-            stroke(T, (x + 2, 51), (x - far, 52), ('jp_cloth_yellow', 7.4))
-            stroke(T, (x - 2 - far, 52), (x - 1 - far, 52), hands)
-            bottle(T, x - 3 - far, 51)
+            arm(T, (x + 6 - far, 50), grip, 'jp_cloth_yellow', 4.4, dim)
+        for r, row in enumerate(BODY_ELDER):
+            T.sprite([row], x + 3 - max(0, far - r // 2), 49 + r, ELDER)
+        T.sprite(HEAD_ELDER, x + 3 - far, 48, ELDER)
+        if act in ('offer', 'both'):
+            hold = x - 1 - far
+            bottle(T, hold - 1, 51)
+            arm(T, (x + 6 - far, 50), (hold, 51), 'jp_cloth_yellow', 7.4, hands)
         else:
-            stroke(T, (x + 6, 50), (x + 5, 52), ('jp_cloth_yellow', 7.4))
-            stroke(T, (x + 4, 52), (x + 3, 51), hands)
+            arm(T, (x + 7 - far, 50), grip, 'jp_cloth_yellow', 7.4, hands)
 
 
 # ---- the gulls: two hand-drawn poses, flying left
@@ -662,12 +678,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1680 2680 3480 1880 1E80 3C80 1980 2C80 3780 1C80 3280 3A80 1D80 2680 4580 2080 3880 3E80 2257 1872 23C2 2280 2D80 4E80 2280 2F80 4980 2480 5780 4080 2680 3F80 6080 2780 3480 5780 282A 40D5 3FD5 2A80 4380 6480 2A80 9E80 A080 2C80 3980 4980 2C80 3C80 6080 2E80 4780 6880 3080 4180 5B80 3180 4C80 6B80 3380 3E80 4E80 3380 4F80 4200 3480 5080 6E80 3680 2680 2F80 3680 4280 5880 3780 AB80 A780 3880 5480 7280 3A80 4480 5480 3A80 4E80 7480 3D80 5280 6F80 3E80 2B80 2D80 3E80 4B80 6080 3E80 5980 7580 3F80 6680 A480 4080 5680 7280 4080 5A80 4680 4080 7D80 4C80 4280 4480 5880 4380 5980 7580 4480 4680 6B80 458A 5E75 7880 4780 4C80 5C80 4880 6080 8880 4C58 6272 7A8D 4C80 4E80 7480 4D80 6480 7E80 5080 3C80 4080 5280 6980 8180 5287 6778 7D80 5480 5480 6480 5580 7C80 B680 587E 6C7D 80BD 5880 5880 7980 5C80 6E80 8580 5E80 7180 8580 5E80 7280 8880 5E80 7680 9880 5F80 6080 6F80 5F80 7080 8280 6180 5C80 6C80 6280 7880 9080 6280 9E80 5880 62F9 7580 8949 6580 6180 7E80 6680 7580 8580 6680 7880 8D80 6680 CC80 BC80 6880 3680 3080 6880 5080 4880 698A 797A 8A8A 6A80 6A80 7680 6B80 7280 7980 6BD8 7C53 8F53 6C80 7A80 8880 6E80 6480 7480 6F80 7D80 8D80 6F80 9480 C480 70AD 7F90 91AD 7280 6A80 8380 7380 A880 6380 7480 7480 7E80 7480 8180 8F80 74A8 8380 9458 7580 7E80 8880 7680 8580 9780 7780 4080 3380 7A05 86FA 93F0 7A80 8880 9980 7A80 A480 CD80 7C80 6C80 7680 7E80 7480 8880 7E80 8280 8780 7E80 8AD3 987B 7F80 7E80 8480 8080 6480 5080 8280 8980 9180 8326 8E80 9A8D 8480 B380 6E80 878B 914C 9CC7 8880 8580 8680 8880 9A80 A880 8970 9440 A143 8A80 6A80 8D80 8A80 8880 8B80 8A80 8C80 9180 8B80 7480 7880 8DF7 9808 A319 8E80 7E80 8A80 8F80 9480 9B80 9180 8980 8680 91C5 9A80 A5AE 9280 8F80 9080 9480 6380 A380 9580 5680 3980 9680 9780 9A80 9780 7080 8E80 9780 7980 5D80 982C 9F88 A88E 9880 BC80 D780 9A80 7C80 7A80 9A80 8D80 8680 9A80 9380 9080 9DBE A449 ACEA A085 9C75 98A4 A111 A778 AF59 A380 9680 8F80 A480 6080 3C80 A480 7680 9080 A480 9080 8580 A674 AB8F B255 A788 A46E A44B A880 8480 7C80 AA80 7A80 8C80 AB80 9980 8F80 AB80 9F80 9980 AC80 9280 8E80 AD65 B10E B65D AD80 9480 8480 AE80 BB80 BE80 B080 7E80 8880 B180 6E80 4680 B180 AE19 ADE6 B280 A280 9980 B380 9D80 8E80 B480 3080 3680 B480 8C80 7C80 B4B2 B734 BBDB B680 9880 8480 B780 8180 8580 B800 AAFF A380 B880 3080 3280 B980 A580 9880 BB8B BC8F BF49 BBC2 9F74 8F05 BC60 B860 B780 BD80 8580 8180 BD80 9D80 8480 BE80 7B80 4F80 BF80 3A80 3980 C015 B455 AD80 C180 A480 8E80 C249 A992 9880 C380 8980 7D80 C480 A280 8480 C540 C278 C1B0 C609 B16C A280 C780 A880 8E80 CA80 4380 3C80 CA80 8C80 7A80 CB80 8880 5880 CB80 A67B 847B CBE3 B055 9880 CC31 BA58 AD44 CD0F CA57 CA05 CD80 AC80 8E80 D080 9080 7680 D174 B8F4 A280 D280 AB80 8480 D380 B180 8E80 D680 9480 7280 D87E B6D7 96C9 D880 9680 6280 D880 9E80 3280 D964 98D7 7280 D980 B080 8480 D980 B580 8E80 DA95 C80A B680 DAB0 C390 AC80 DC73 D78C D4B1 DC77 C895 C669 DD5B C136 A280 DD80 9D80 7380 DE00 E180 E880 E080 5680 4280 E080 B480 8480 E080 B980 8E80 E15D A30C 7354 E180 D32A C32A E200 BF80 9880 E480 5280 4280 E480 AA80 3580 E680 BD80 8E80 E763 AAD4 7480 E780 B980 8480 E847 CE2A AE2A E880 AE80 7E80 EA72 C514 998D EA80 B080 7880 EC80 7680 5A80 EC80 B580 3C80 EC80 C180 8E80 ECFF E506 DF6B ED80 B580 7B80 EE80 D980 CA80 EEC0 BE80 845F EFB3 EB80 E880 F080 BA80 7E80 F080 BA80 8C80 F080 C480 8B80 F15D D066 A191 F23B C94C 92A2 F2D9 D9AC B2AC F2DD D38F A7C5 F41A CE43 9A94 F492 C3AD 869B F680 D480 A180 F880 C680 9A80 F880 DA80 A880 FA6C E073 B099 FA80 CA80 4E80 FA80 E780 D080 FC80 C680 6880 FC80 CC80 4A80 FD80 D380 5C80 FE2F F480 EAEB FE80 E080 8280 FF80 E380 9D80 FF80 EE80 D280 FF80 EF80 C880'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
