@@ -28,7 +28,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'glacial-grooves'
 FRAMES, SPEED = 48, 200
 META = {"title": "Glacier Tracks", "category": "nature",
-        "description": "Early March on Kelleys Island, Ohio. Ice carved this pale limestone into long smooth grooves that swing round a bend toward Lake Erie. A child in a yellow coat sends a boat of bark down the trickle and walks beside it, one hand on the stone. It catches in a side scratch, a finger frees it, and then it rides home up the groove for another run. "
+        "description": "Early March on Kelleys Island, Ohio. Ice carved this pale limestone into long smooth grooves that swing round a bend toward Lake Erie. A child in a yellow coat sends a boat of bark down the trickle and walks beside it, one hand on the stone. It catches in a side scratch, a finger nudges it loose, and then it rides home up the groove for another run. "
                        "#kelleysisland #ohio #pixelart"}
 # the series' text pair for a pale noon sky
 TEXT = ("#0A1844", "#4A0C28")

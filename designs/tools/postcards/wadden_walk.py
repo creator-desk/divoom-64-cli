@@ -28,7 +28,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'wadden-walk'
 FRAMES, SPEED = 48, 200
 META = {"title": "Walking to the Island", "category": "nature",
-        "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes out in one sock, is pulled free, and waits until nobody is looking. "
+        "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes up in one sock, is pulled out, and waits until nobody is looking. "
                        "#waddensea #lowtide #pixelart"}
 # the series' text pair for this light
 TEXT = ('#0A1844', '#4A0C28')
