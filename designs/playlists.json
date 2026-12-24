@@ -1583,6 +1583,28 @@
     "woodcock-dance-art",
     "salamander-night-art"
    ]
+  },
+  {
+   "id": "nebraska",
+   "title": "Nebraska",
+   "description": "Nebraska in crane season: a river full of cranes waking up, prairie chickens dancing for a school bus, a calf riding in the truck and a soda fountain in Omaha, in animated pixel art.",
+   "soundtrack": "soundtrack-nebraska",
+   "designs": [
+    "sorting-hill-art",
+    "mammoth-parade-art",
+    "old-market-rain-art",
+    "omaha-soda-fountain-art",
+    "calf-in-the-cab-art",
+    "sod-house-spring-art",
+    "planted-forest-art",
+    "kolache-kitchen-art",
+    "sandhills-mailbox-art",
+    "white-crane-stubble-art",
+    "prairie-chicken-bus-art",
+    "platte-crane-roost-art",
+    "small-town-picture-house-art",
+    "chimney-rock-dusk-art"
+   ]
   }
  ]
 }
