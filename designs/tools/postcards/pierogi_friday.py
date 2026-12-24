@@ -562,3 +562,4 @@ def paint_version(v):
 if __name__ == '__main__':
     walls = {'hall wall': [(y, pk.shade('oh_hallwarm', s)) for y, s in ROOM[False] if y < 28]}
     _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT_LIGHT, skies=walls)
+    pk.finish(problems, code)

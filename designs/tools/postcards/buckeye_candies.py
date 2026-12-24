@@ -479,3 +479,4 @@ def paint_version(v):
 if __name__ == '__main__':
     panes = {'rainy pane': [(y, pk.shade('oh_rainpane', s)) for y, s in PANE if y < 28]}
     _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT_LIGHT, skies=panes)
+    pk.finish(problems, code)
