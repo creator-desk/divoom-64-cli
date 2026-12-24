@@ -493,9 +493,14 @@ def leg(H, hip, foot, far, ink):
         H.dot(np.floor(fx + 0.5) + i, fy, *boot)
 
 
-def arm(H, at, elbow, hand, ink, far=False):
-    """An arm from the shoulder `at`; elbow and hand are measured from it. A cuff, then a mitten two by two."""
+def arm(H, at, hand, bone, ink, far=False):
+    """An arm of two bones, `bone` px each, from the shoulder `at`; the hand is measured from it. A cuff, then a mitten two by two.
+    The elbow of somebody who looks right: below an arm held forward, behind one that hangs. The build stops when the hand is out of reach."""
     x, y = at
+    reach = np.hypot(*hand)
+    assert reach <= 2 * bone, ('out of reach', hand, bone)
+    out = np.sqrt(bone ** 2 - reach ** 2 / 4) / reach
+    elbow = hand[0] / 2 - hand[1] * out, hand[1] / 2 + hand[0] * out
     pts = [(x, y), (x + elbow[0], y + elbow[1]), (x + hand[0], y + hand[1])]
     n, s = ink['j' if far else 'J']
     stroke(H, pts, (n, s - (1.6 if far else 0.4)))
@@ -517,17 +522,10 @@ def arm(H, at, elbow, hand, ink, far=False):
     return gx, gy
 
 
-# arms, measured from the shoulder: elbow, hand
-ARMS = {
-    'down': ((-1, 3), (0, 5)), 'fore': ((0, 3), (3, 4)), 'aft': ((-1, 2), (-3, 4)), 'strap': ((-1, 3), (2, 2)), 'pole': ((1, 3), (3, 2)), 'rest': ((1, 3), (1, 2)),
-    'hold': ((0, 3), (3, 2)), 'reach': ((2, -1), (4, -5)), 'give': ((3, 0), (6, 0)), 'waist': ((2, 2), (5, 3)), 'raise': ((3, 0), (5, -1)), 'high': ((3, 0), (5, -2)),
-    'pick': ((2, 3), (4, 5)), 'jolt': ((3, 1), (5, -1)), 'cheer': ((1, -2), (1, -5)),
-}
-
-
-SHORT = {
-    'down': ((0, 1), (1, 1)), 'fore': ((1, 1), (2, 1)), 'aft': ((-1, 1), (-2, 1)), 'hold': ((1, 1), (2, 0)), 'reach': ((3, 0), (5, -1)), 'give': ((3, 0), (5, 0)), 'pick': ((1, 1), (2, 2)), 'cheer': ((3, -1), (5, -5)),
-}
+# arms: half their length without the mitten, the same in every pose, and where the hand is, measured from the shoulder
+BONE = {'tall': 2.95, 'stout': 2.95, 'last': 2.95, 'small': 2.1}
+ARMS = {'down': (-0.5, 5), 'fore': (3, 4), 'aft': (-2, 5), 'strap': (2, 2), 'pole': (3, 2), 'rest': (1, 3), 'waist': (5, 3), 'raise': (5, 0), 'jolt': (5, -1)}
+SHORT = {'down': (0.4, 2), 'fore': (2, 1.4), 'aft': (-2.4, 1.4), 'hold': (2, 0), 'reach': (4, -0.8), 'give': (4.1, 0), 'pick': (2, 3), 'cheer': (3.7, -1.9)}
 
 
 def person(H, who, x, foot, legs=('stand',), near=None, far=None, head='ahead', lean=0, sink=0, up=0, ground=None, squash=False):
@@ -544,7 +542,7 @@ def person(H, who, x, foot, legs=('stand',), near=None, far=None, head='ahead', 
     slant = [int(round(lean * (m - 1 - j) / max(1, m - 1))) for j in range(m)]
     at = (x + slant[1] + 0, top + 1)
     if far:
-        arm(H, (at[0] + 1, at[1]), *arms[far], ink, True)
+        arm(H, (at[0] + 1, at[1]), arms[far], BONE[who], ink, True)
     what = legs[0]
     if what == 'step':
         a = 3 if who != 'small' else 2
@@ -575,7 +573,7 @@ def person(H, who, x, foot, legs=('stand',), near=None, far=None, head='ahead', 
             if ch in ink:
                 H.dot(hx + i, top - len(skull) + j, *ink[ch])
     if near:
-        hand = arm(H, at, *arms[near], ink)
+        hand = arm(H, at, arms[near], BONE[who], ink)
         return hand
     return None
 
@@ -821,7 +819,7 @@ def acts(p):
     else:
         small = {2: dict(head='down', near='down'), 3: dict(head='down', legs=('crouch',), sink=1, lean=1, near='pick'), 4: dict(head='down', legs=('crouch',), sink=1, lean=1, near='pick'), 5: dict(near='hold'),
                  6: dict(near='hold'), 7: dict(near='reach', head='up'), 8: dict(near='reach', head='up'), 9: dict(near='reach', head='up', up=1, legs=('hang',)), 10: dict(near='reach', head='up'),
-                 11: dict(near='reach', up=4, legs=('hang',)), 12: dict(near='give', up=8, legs=('hang',)), 13: dict(near='give', up=8, legs=('hang',)), 14: dict(near='cheer', up=8, legs=('hang',)),
+                 11: dict(near='reach', up=4, legs=('hang',)), 12: dict(near='give', up=8, legs=('hang',), lean=1), 13: dict(near='give', up=8, legs=('hang',), lean=1), 14: dict(near='cheer', up=8, legs=('hang',)),
                  15: dict(near='down', up=4, legs=('hang',)), 16: dict(near='down', head='up'), 17: dict(near='down')}[p]
     if p >= 18 or p < 3:
         tall = walk('tall', p, 18, 1)
@@ -879,11 +877,21 @@ def scene(p, art):
             if 9 <= p <= 15:
                 x = AT['tall'][p] + EYE[p]
                 a = A['tall']
-                arm(H, (x - EYE[p] + a.get('lean', 0), foot + level(x) - LEG['tall'] + a.get('sink', 0) - 5), *ARMS[a['near']], INK['tall'])
+                arm(H, (x - EYE[p] + a.get('lean', 0), foot + level(x) - LEG['tall'] + a.get('sink', 0) - 5), ARMS[a['near']], BONE['tall'], INK['tall'])
     if p >= 20 or p < 3:
         cap(H, CAIRN - 11 + (TURN if p >= 20 else 0) - EYE[p], foot - 1 + level(CAIRN - 10))
     H.lay(im)
     return im
+
+
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1480 5C80 7880 1680 2480 6280 1680 7180 8080 1880 7E80 8C80 1980 7780 8880 1C80 3080 8080 1C80 8480 9080 1F80 1780 2880 2280 9680 A180 2380 4080 9C80 2580 2880 3780 2680 1C80 2C80 2A80 5080 B880 2A80 9E80 A080 2C80 2080 3080 2E80 3B80 7680 3080 3880 2280 3180 3E80 7A80 3180 4380 6880 3280 5A80 C180 3480 AE80 B380 3580 4280 7E80 3880 4C80 7280 3980 3E80 4B80 3980 4680 8280 3B80 4880 5E80 3C80 4480 5880 3C80 4980 8680 3C80 BA80 BC80 3F80 4880 2A80 4080 2C80 2E80 4080 4C80 8A80 4080 6E80 D380 4180 3980 4580 4280 1080 2C80 4480 5080 8E80 4680 5E80 8680 4880 7880 DC80 4A80 4080 4A80 4B80 5480 9180 4C80 1280 3080 5180 6980 8E80 5280 5880 9480 5880 5C80 9880 5980 1680 3680 5980 6080 6E80 5A80 3280 7480 5C80 5280 5780 5F80 6080 9B80 6080 5680 7180 6463 6876 A37B 6480 7080 3A80 6680 3480 3080 6680 6480 9E80 6780 5B80 5E80 6A80 6A80 A480 6C80 6880 A280 7180 6D80 A480 7754 77D0 AD76 7780 6F80 A580 7880 8780 9380 7A80 3480 3280 7A80 7080 A880 7BC0 7AFD AFEF 7C80 4880 9080 7D80 7180 A680 7E2F 7C80 B080 7F80 9580 AC80 807E 7E5F B183 8080 2080 4680 8280 7380 A880 8367 7F80 B366 8380 7080 8280 8480 7480 A680 8480 8E80 4C80 858F 8140 B3BF 88AE 83A0 B56C 8980 6680 4880 8980 7480 8480 8A80 7680 A980 8B08 848C B65E 8C80 7180 4680 8ED0 86EF B742 902B 882F B875 9080 7980 8780 9080 9880 5880 9180 8E80 BF80 9380 5480 3980 9380 7980 AA80 9480 7E80 9580 94B5 8A56 B949 967B 8B7B B975 9680 7E80 8A80 96D5 7FD5 9580 9880 4680 3280 9880 8180 9680 9880 9380 C280 995A 8C79 B9F8 9A80 8280 9680 9A80 8D80 BA77 9B80 7C80 AA80 9B9E 8E50 BA7C 9C80 3A80 2080 9C80 8280 8C80 9C80 8380 9780 9D80 1C80 2C80 9E80 9880 C480 9F19 8F80 BB58 9F80 A980 AD80 A06E 9083 BB7E A080 7A80 A580 A1B6 8782 9A80 A1F4 9579 C03E A280 8780 8E80 A465 9714 C157 A469 9280 BBC4 A480 3680 5A80 A480 8C80 AA80 A580 9D80 C780 A637 9366 BC80 A680 AE80 7080 A763 99F1 C2F1 A780 8C80 9C80 A864 8E80 AA9B A880 7C80 A480 A880 8C80 9080 A91F 94E8 BC98 A980 8D80 9C80 A9ED 9BD9 C379 AA9E 9580 BD7E AAFE 92FE B580 AB21 9044 ABA2 AC6E 9688 BD87 AC80 8280 AB80 AC80 A280 CA80 AD00 9000 9D80 AD35 9880 BFF7 AD80 9480 B680 AE36 9E5B C580 AE80 2080 2C80 AE80 4580 1F80 AE80 9180 9F80 AEFB 97C3 BE24 AF18 9318 ACF7 AF80 6C80 4680 AF80 9180 9380 AF84 9B14 C151 AFD7 9580 B680 B080 3E80 6080 B080 7D80 A280 B080 9380 9F80 B080 9E56 C280 B12C 9887 BE83 B168 9499 AE66 B2F4 9CF4 C20B B353 97CA B7B9 B37D 9B94 C050 B380 9F80 C280 B380 A680 CA80 B440 9750 AEAF B480 7C80 2D80 B480 8580 AC80 B480 8980 4D80 B49A 9A80 BED7 B555 9E80 C2AA B64C 9880 AF80 B661 9BA0 BF98 B6E5 A066 C281 B6FF 99FF B880 B880 7E80 A080 B880 9980 AE80 B880 9B34 B8E8 B93D 9EDB C180 B951 9D0B BF70 BB75 9E5C C07A BC80 7980 4F80 BC80 8880 AC80 BC80 A380 C380 BE80 A180 C280 C028 A18A C07D C080 2480 2C80 C080 8080 9F80 C080 9E80 5D80 C080 A580 C480 C080 AD80 CB80 C180 A880 C380 C280 8D80 AC80 C280 A080 9A80 C280 AA80 C780 C380 A780 C480 C48F A4A2 C15D C580 8A80 2C80 C584 AC84 C880 C5F6 A580 C180 C780 B180 CB80 C880 8180 9E80 C880 9280 AC80 CA31 A858 C180 CC30 A980 C22F CE80 9680 AC80 CE80 A380 5780 CE80 B580 CB80 D050 AC80 C280 D080 8280 9C80 D480 3480 3380 D580 8680 9C80 D580 B080 C280 D680 9480 6280 DA80 6680 2380 DA80 8B80 9B80 DE80 9080 9A80 DE80 A080 7080 DE80 A480 3380 E280 C080 CC80 E380 7180 2880 E380 9480 9A80 E480 BB80 6980 E680 AC80 7E80 E780 AF80 3A80 E880 4480 3A80 E880 9880 9A80 E880 C880 CE80 EC80 7C80 2D80 EC80 9D80 9980 EC80 CC80 CE80 F080 BA80 4180 F180 A280 9880 F480 8880 3280 F580 E480 C080 F680 9480 4080 F680 A680 9880 F680 C480 9A80 F680 D880 D080 F780 AC80 9C80 F880 A080 4D80 F880 B180 A080 F880 C680 4880 F880 CD80 A880 FA80 DC80 9080'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
 
 
 _CACHE = {}
@@ -891,7 +899,7 @@ _CACHE = {}
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
