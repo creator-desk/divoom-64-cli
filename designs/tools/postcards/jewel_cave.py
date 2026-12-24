@@ -321,32 +321,38 @@ TALL = {'level': ['.hhH.', 'hhhs.', 'hhss.', 'hhS..'], 'up': ['.hHs.', 'hhss.', 
 TALL_BODY = ['.dcC.', 'ddccC', 'ddccC', 'ddccC', 'ddccC', '.dcC.', '.q.t.', '.q.t.', '.b.bb']
 
 
-def arm(T, x0, y0, x1, y1, ink):
-    """A sleeve two pixels deep from the shoulder to the hand, its upper row lit, and the hand."""
-    for a, b in pk.line(x0, y0, x1, y1)[:-1]:
-        T.dot(a, b, *ink['C'])
+def arm(T, x, y, elbow, wrist, ink):
+    """A sleeve from the shoulder (x, y) to the elbow, two pixels deep with its upper row lit, and on to the wrist, one pixel wide."""
+    for a, b in pk.line(x, y, *elbow):
         T.dot(a, b + 1, *ink['c'])
-    T.dot(x1, y1, *ink['s'])
+    for a, b in pk.line(x, y, *elbow) + pk.line(*elbow, *wrist)[1:]:
+        T.dot(a, b, *ink['C'])
 
 
 def leader(T, x, foot, up=0):
-    """The first visitor, 12 px, with a lantern held out to the right and lifted `up` rows; returns the middle of its flame."""
-    ink = WHO[0]
-    T.sprite(LEADER, x, foot, ink)
-    hx, hy = x + 8, foot - 12 - up
-    arm(T, x + 4, foot - 7, hx, hy, ink)
+    """The first visitor, 12 px, with a lantern held out to the right and lifted `up` rows; the arm keeps its length: the elbow rises with
+    the hand, and for the second row the visitor leans a pixel nearer. Returns the middle of the flame."""
+    ink, lean = WHO[0], int(up == 2)
+    T.sprite(LEADER[-4:], x, foot, ink)
+    T.sprite(LEADER[:-4], x + lean, foot - 4, ink)
+    hx, hy = x + 8, foot - 10 - up
     T.sprite(LANTERN, hx - 2, hy + 6, LANTERN_INKS)
+    arm(T, x + 4 + lean, foot - 7, (x + 6, foot - 7 - up), (hx - 1, hy + 1), ink)
+    T.dot(hx - 1, hy, *ink['s'])
     T.dot(hx, hy, *ink['s'])
     return hx, hy + 4
 
 
 def child(T, x, foot, point=0):
+    """The child, 9 px. point 1: the arm half way up, folded at the elbow; 2: straight out at the crystals."""
     ink = WHO[1]
     T.sprite(CHILD, x, foot, ink)
     if point == 2:
-        arm(T, x + 4, foot - 5, x + 7, foot - 8, ink)
+        arm(T, x + 4, foot - 5, (x + 6, foot - 7), (x + 6, foot - 7), ink)
+        T.dot(x + 7, foot - 8, *ink['s'])
     elif point == 1:
-        arm(T, x + 4, foot - 5, x + 6, foot - 6, ink)
+        arm(T, x + 4, foot - 5, (x + 6, foot - 4), (x + 7, foot - 5), ink)
+        T.dot(x + 7, foot - 6, *ink['s'])
 
 
 def tall(T, x, foot, head='level'):
@@ -410,9 +416,10 @@ STIR = range(23, 27)                   # and those in which the bat shifts a win
 _CRUST = {}
 
 
-def lamp_at(art, up=0):
+def lamp_at(art, up=2):
+    """The middle of the flame; the crystals are cut, and the wave of glints runs, as seen from its highest place."""
     x, foot = PLAN[art]['leader']
-    return x + 8, foot - 12 - up + 4
+    return x + 8, foot - 10 - up + 4
 
 
 def crust(art):
@@ -512,7 +519,7 @@ def scene(art, p=0):
         ring |= np.roll(np.roll(body, dy, 0), dx, 1)
     T.step[ring & ~body] = np.minimum(T.step[ring & ~body], np.where(flame, 6.0, 2.2)[ring & ~body])
     (x, foot), (cx, cfoot) = P['leader'], P['child']
-    hair = (np.hypot(XX - x - 2, YY - foot + 11) < 4.5) | (np.hypot(XX - cx - 2, YY - cfoot + 8) < 4)      # nothing bright against the hair, where it would read as a hat
+    hair = (np.hypot(XX - x - 2 - (up == 2), YY - foot + 11) < 4.5) | (np.hypot(XX - cx - 2, YY - cfoot + 8) < 4)      # nothing bright against the hair, where it would read as a hat
     hair &= ~flame & ~body
     T.step[hair] = np.minimum(T.step[hair], 4.0)
     rail(T, P, light)
