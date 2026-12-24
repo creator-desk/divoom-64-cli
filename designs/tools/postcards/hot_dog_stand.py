@@ -540,21 +540,38 @@ HAND = {3: ['..llll...',
         1: ['.lll.', 'lssss', 'sSsSs']}
 
 
-def arm(T, art, who, side, x, y, size):
-    """A sleeve from the shoulder to a hand whose middle is (x, y); the nearer to us, the larger."""
+BONE = {True: dict(server=12.0, guest=9.0), False: dict(server=9.0, guest=6.5)}               # half an arm, shoulder to elbow and elbow to the middle of the hand, the same in every pose
+
+
+def elbow(a, b, bone, side):
+    """The elbow between shoulder a and hand b, always on the outer side (side -1 for the arm on the left as we see it, 1 for the one on the right); the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(bone ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 + dy * out, (a[1] + b[1]) / 2 - dx * out
+
+
+def arm(T, art, who, side, x, y, size, lean=0, el=None):
+    """A sleeve from the shoulder over the elbow to a hand whose middle is (x, y); the nearer to us, the larger. el: the elbow, from the shoulder, where it is not the one elbow() finds."""
     P = PLAN[art]
-    cx, n = P[who][0], P[who][1] + len((FRONT if who == 'server' else SIDE)[art])
+    cx, n = P[who][0] - lean, P[who][1] + lean + len((FRONT if who == 'server' else SIDE)[art])
     name, v = CLOTH[who]
     sh = (cx + side * (7 if art else 5.5), n + (4 if art else 3))
     rows = HAND[size]
     r = (0, 1.5, 2.1, 2.9)[size]
-    to = (x, y - len(rows) / 2.0 + 0.5)
-    el = ((sh[0] + to[0]) / 2 + side * 1.5, (sh[1] + to[1]) / 2 + 1)
-    sl = thick(sh, el, 2.4 if art else 1.8, (r + 2.2) / 2 + 0.2) | thick(el, to, (r + 2.2) / 2 + 0.2, r)
-    T.put(sl, name, v)
+    given = el
+    el = (sh[0] + el[0], sh[1] + el[1]) if el else elbow(sh, (x, y), BONE[art][who], side)
+    k = (len(rows) / 2.0 - 0.5) / np.hypot(el[0] - x, el[1] - y)
+    to = (x + (el[0] - x) * k, y + (el[1] - y) * k)
+    mid = ((r + 2.2) / 2 + 0.2) * (0.88 if given else 1)
     out = np.hypot(XX - sh[0], YY - sh[1]) > 3
-    T.lift(sl & out & ~shifted(sl, 0, 1), 0.8)
-    T.lift(sl & out & ~shifted(sl, -side, 0), -0.7)
+    for sl in (thick(sh, el, 2.4 if art else 1.8, mid), thick(el, to, mid, r)):
+        T.put(sl, name, v)
+        T.lift(sl & out & ~shifted(sl, 0, 1), 0.8)
+        T.lift(sl & out & ~shifted(sl, 0, -1) & shifted(sl, 0, 1), -0.7)
+    if given:
+        T.lift(sl & ~shifted(sl, -1, 0) & (YY < el[1]), -1.4)                     # the fold between the forearm and the upper arm behind it
     T.sprite(rows, int(round(x - (len(rows[0]) - 1) / 2)), int(round(y + (len(rows) - 1) / 2)), INK[who], flip=side < 0)
 
 
@@ -605,19 +622,21 @@ MITT = {3: ['......gggggg......',
         1: ['.ggg.', 'ghhhg', 'hhhhG', '.hhG.']}
 
 
-def mitten(T, art, x, y, size, name, v, sleeve, start):
-    """A mitten with its middle at (x, y), a cream cuff and the sleeve behind it."""
+def mitten(T, art, x, y, size, name, v, sleeve, start, bone=0):
+    """A mitten with its middle at (x, y), a cream cuff and the sleeve behind it, bent at the elbow when the length of its bones is given."""
     rows = MITT[size]
     w, h = len(rows[0]), len(rows)
     r = (0, 1.8, 2.8, 4.0, 3.2, 3.4, 2.6)[size]
     wrist = (x - w / 2 + (2.5 if size > 1 else 0.5), y - (h / 2 - 1.0 if size > 1 else 1.5) )
     if size > 4:                                                                  # the friend's arm lies level, along the counter
         wrist = (x - w / 2 - 0.5, y + 1.5)
-    sl = thick(start, wrist, 2.6 if art else 2.0, r)
-    T.put(sl, *sleeve)
     out = np.hypot(XX - start[0], YY - start[1]) > 4                              # no edge where the sleeve leaves the coat
-    T.lift(sl & out & ~shifted(sl, 0, 1), 0.8)
-    T.lift(sl & out & ~shifted(sl, 0, -1), -0.9)
+    el = elbow(start, (x, y), bone, -1) if bone else start
+    for sl in (thick(start, el, 2.6 if art else 2.0, 2.4 if art else 1.9), thick(el, wrist, (2.4 if art else 1.9) if bone else 2.6 if art else 2.0, r))[0 if bone else 1:]:
+        T.put(sl, *sleeve)
+        T.lift(sl & out & ~shifted(sl, 0, 1), 0.8)
+        T.lift(sl & (YY > start[1] + 1) & shifted(sl, 0, 1) & ~(shifted(sl, 0, -1) & shifted(sl, 1, 0) & shifted(sl, -1, 0)), -0.9)
+    start = el
     dx, dy = wrist[0] - start[0], wrist[1] - start[1]
     g = max(1.0, np.hypot(dx, dy))
     cuff = thick((wrist[0] - 1.2 * dx / g, wrist[1] - 1.2 * dy / g), (wrist[0] + 1.2 * dx / g, wrist[1] + 1.2 * dy / g), r - 0.2, r - 0.2) & (sl | shifted(sl, 1, 0))
@@ -637,19 +656,35 @@ def bottle(T, art, x, y, up=False, behind=99):
     T.sprite(rows, x - len(rows[0]) // 2, min(y, behind - 1), dict(r=('il_paint_red', 5.0), l=('il_paint_red', 6.8), d=('il_paint_red', 3.6), w=('il_wool', 7.0)))
 
 
+def pour(T, art, p, c):
+    """The red bottle, that comes up from behind the counter and hangs over the bun, and the arm that holds it, with its elbow behind the food."""
+    d, up = BOTTLES[p]
+    x, y = at(art, *POUR)
+    if up:
+        bottle(T, art, int(round(x)), c - 1 + d, True, c)
+    else:
+        bottle(T, art, int(round(x)), int(round(y)) + d)
+    arm(T, art, 'server', -1, x + (4 if art else 3), GRIP_Y[art].get(p, 29 if art else 42), 2 if art else 1, LEAN[p], GRIP[art])      # round its far side, so that its red front shows
+
+
 # ---- the tale
 ON = table((0, (1, 1, 1, 1, 1)), (19, ()), (22, (1,)), (24, (1, 0.5)), (25, (1, 1)), (26, (1, 1, 0.67)), (27, (1, 1, 1)), (28, (1, 1, 1, 1)), (30, (1, 1, 1, 1, 0.5)), (31, (1, 1, 1, 1, 1)))      # how much of each of TOPPINGS lies on the bun
 WRAP = table((0, 0), (13, 1), (14, 2), (15, 3), (19, 0))
 GONE = {16: -1, 17: -13, 18: -30, 19: -50}                                         # columns the wrapped one has been drawn off
 NEW = {True: {19: 48, 20: 20}, False: {19: 46, 20: 15}}                                                             # columns the next bun still has to come
-# the server's two hands, at the art's places: (column, row, size); None: at rest on the counter. LEFT is on the left as we see it
-LEFT = table((0, None), (2, (39, 32, 2)), (3, (38, 36, 2)), (10, (38, 32, 2)), (11, (39, 34, 2)), (12, (27, 45, 2)), (13, (19, 55, 3)), (14, (19, 51, 3)), (15, (21, 46, 3)), (16, (31, 41, 2)), (17, None),
-             (22, (20, 46, 3)), (23, (31, 40, 2)), (24, (22, 44, 3)), (25, (42, 43, 3)), (26, None), (28, (20, 48, 3)), (29, (29, 41, 2)), (30, None))
-RIGHT = table((0, None), (12, (53, 45, 2)), (13, (46, 55, 3)), (14, (46, 51, 3)), (15, (46, 46, 3)), (16, (55, 41, 2)), (17, None), (19, (61, 41, 2)), (20, (59, 43, 3)), (21, (57, 41, 2)), (22, (46, 46, 3)), (23, None),
-              (26, (38, 42, 3)), (27, (52, 42, 3)), (28, None), (30, (32, 43, 3)), (31, (47, 43, 3)))
+# the server's two hands, at the art's places: (column, row, size); None: at rest together on the counter. LEFT is on the left as we see it, and with the bottle pour() draws it
+LEFT = table((0, None), (12, (30, 49, 2)), (13, (29, 49, 3)), (14, (28, 49, 3)), (15, (26, 46, 3)), (16, (32, 47, 2)), (17, (42, 43, 2)), (18, None),
+             (22, (27, 45, 3)), (23, (42, 44, 2)), (24, (26, 44, 3)), (25, (42, 44, 3)), (26, None), (28, (29, 47, 3)), (29, (42, 44, 2)), (30, None))
+RIGHT = table((0, None), (12, (50, 45, 2)), (13, (47, 51, 3)), (14, (46, 51, 3)), (15, (46, 46, 3)), (16, (47, 46, 2)), (17, (50, 42, 2)), (18, None),
+              (19, (53, 45, 2)), (20, (52, 45, 3)), (21, (52, 43, 2)), (22, (46, 46, 3)), (23, None), (26, (38, 42, 3)), (27, (50, 43, 3)), (28, None), (30, (37, 41, 3)), (31, (47, 43, 3)))
+LEFT_FACE = {12: (26.5, 53.5), 13: (26.5, 54.5), 14: (26.5, 53), 15: (27, 52), 16: (28, 51), 22: (27, 51)}     # where the face's smaller figure reaches farther, so that the upper arm slopes
+GRIP = {True: (-4.6, 11.08), False: (-4, 8.05)}                                # the elbow of the arm with the bottle, from the shoulder: out and down, over the counter's edge
+GRIP_Y = {True: {2: 29, 3: 28, 10: 28, 11: 30}, False: {2: 41, 3: 40.5, 10: 41, 11: 42.5}}   # and the height of its hand
+LEAN = table((0, 0), (10, 1), (12, 2), (15, 1), (16, 0))                     # how far the server bends over the counter to fold the paper: columns to the left and rows down
+STEP = table((0, 0), (4, 1), (5, 2), (6, 3), (11, 2), (12, 1), (13, 0))                             # and the guest leans in to cover the bun
 POUR = (35, 42)                                                                    # where the red bottle's tip hangs
 BOTTLES = {2: (0, True), 3: (-2, False), 10: (-3, True), 11: (3, True)} | {q: (0, False) for q in range(4, 10)}      # rows from its place, and whether it still stands upright
-MITTS = table((0, None), (5, (20, 43, 2)), (6, (32, 47, 3)), (11, (20, 43, 2)), (12, None), (15, (22, 43, 2)), (16, (17, 43, 2)), (17, None))
+MITTS = table((0, None), (5, (20, 43, 2)), (6, (29, 44, 3)), (11, (20, 43, 2)), (12, None), (15, (22, 43, 2)), (16, (17, 43, 2)), (17, None))
 FRIEND = {14: 6, 15: 14, 16: 13, 17: 0}                                           # the column of the friend's mitten, coming from beside the stand
 STEAM = table((0, 1.0), (13, 0.5), (14, 0.0), (22, 0.5), (23, 1.0))
 NOD = (23, 25, 27, 29, 31)
@@ -682,8 +717,8 @@ def scene(p, art):
         T.dot(x, y, 'il_nightsnow', 9.0 if close else 7.0)
     stand(T, art)
     c = P['counter']
-    sx, sy = P['server']
-    gx, gy = P['guest']
+    sx, sy = P['server'][0] - LEAN[p], P['server'][1] + LEAN[p]
+    gx, gy = P['guest'][0] + STEP[p], P['guest'][1]
     H, G = len(FRONT[art]), len(SIDE[art])
     torso(T, art, 'server', sx, sy + H, c)
     torso(T, art, 'guest', gx, gy + G, c)
@@ -692,36 +727,31 @@ def scene(p, art):
     cx, cy = P['dog']
     if p in NEW[art] or not 16 <= p <= 18:
         sheet(T, art, NEW[art].get(p, 0))
+        if p in BOTTLES:
+            pour(T, art, p, c)
         dog(T, art, dict(zip(TOPPINGS, ON[p])), NEW[art].get(p, 0), 0, WRAP[p] if p < 16 else 0)
     if p in GONE:
         dog(T, art, dict.fromkeys(TOPPINGS, 1), GONE[p], 0, 3)
     if p in FRIEND:
         x, y = at(art, FRIEND[p], 52)
         mitten(T, art, x, y, 5 if art else 6, 'il_cloth_teal', 5.0, ('il_cloth_yellow', 4.0), (-26, y + 2))
-    if p in BOTTLES:                                                              # the red bottle comes up from behind the counter and hangs over the bun
-        d, up = BOTTLES[p]
-        x, y = at(art, *POUR)
-        if up:
-            bottle(T, art, int(round(x)), c - 1 + d, True, c)
-        else:
-            bottle(T, art, int(round(x)), int(round(y)) + d)
     for side, plan in ((-1, LEFT), (1, RIGHT)):
+        if side < 0 and p in BOTTLES:
+            continue
         if plan[p]:
             x, y = at(art, *plan[p][:2])
-            if p in BOTTLES and side < 0:                                         # round the bottle's far side, so that its red front shows
-                d, up = BOTTLES[p]
-                x = at(art, *POUR)[0] + (4 if art else 3)
-                y = (c - 5 if up else at(art, *POUR)[1] - (8 if art else 5)) + d
-            arm(T, art, 'server', side, x, y, plan[p][2] - (0 if art else 1))
+            if side < 0 and not art:
+                x, y = LEFT_FACE.get(p, (x, y))
+            arm(T, art, 'server', side, x, y, plan[p][2] - (0 if art else 1), LEAN[p])
         else:
-            arm(T, art, 'server', side, sx + side * (12 if art else 10), c + 1, 1)
+            arm(T, art, 'server', side, sx + ((-5, 0) if art else (-3, 2))[side > 0], c + (6 if art else 3), 1, LEAN[p])
     M = MITTS[p]
     coat = CLOTH['guest']
-    st = (gx + (5 if art else 4), gy + G + (7 if art else 5))
+    st = (gx + (4 if art else 3), gy + G + (4 if art else 2))
     if M:
-        mitten(T, art, *at(art, *M[:2]), M[2] if art or M[2] < 3 else 4, 'il_cloth_plum', 4.6, coat, st)
+        mitten(T, art, *at(art, *M[:2]), M[2] if art or M[2] < 3 else 4, 'il_cloth_plum', 4.6, coat, st, BONE[art]['guest'])
     else:
-        mitten(T, art, gx + (9 if art else 7), c + 1, 1, 'il_cloth_plum', 4.6, coat, st)
+        mitten(T, art, gx + (10 if art else 11), c + 2, 1, 'il_cloth_plum', 4.6, coat, st, BONE[art]['guest'])
     im = np.zeros((N, N, 3))
     T.lay(im)
     k = P['k']
