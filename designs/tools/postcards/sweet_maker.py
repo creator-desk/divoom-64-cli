@@ -584,13 +584,32 @@ def thick(a, b, ra, rb):
     return np.hypot(XX - x0 - t * dx, YY - y0 - t * dy) <= ra + (rb - ra) * t
 
 
-def arm(T, art, side, wrist):
-    """One arm: the sleeve rolled above the elbow, and the bare forearm to the wrist."""
+# half an arm, shoulder to elbow and elbow to wrist, in the art and on the face; and how long the forearm is drawn for a wrist so far from the shoulder:
+# one that comes over the counter toward us up to a quarter shorter, one that reaches far across it, or folds up in front of the chest, at full length
+BONES = {True: (10.5, 10.0, ((16, 7.6), (19, 10.0))),
+         False: (6.4, 6.4, ((2.6, 6.4), (3.4, 5.0), (8.6, 5.0), (10.0, 6.0)))}
+
+
+def elbow(art, sh, wrist, turn, level=False):
+    """The elbow, from bones of one length. turn: which side of the line from shoulder to wrist it is on. The build stops when the wrist is out of reach."""
+    upper, fore, drawn = BONES[art]
+    d = np.array(wrist, float) - sh
+    far = float(np.hypot(*d))
+    fore = fore if level else min(fore, float(np.interp(far, *zip(*drawn))))
+    assert upper - fore < far <= upper + fore, ('out of reach', wrist, round(far, 1))
+    along = (far * far + upper * upper - fore * fore) / (2 * far)
+    out = (upper * upper - along * along) ** 0.5
+    return sh + d / far * along + turn * np.array((d[1], -d[0])) / far * out
+
+
+def arm(T, art, side, wrist, dip=0.0, tucked=False, level=False):
+    """One arm: the sleeve rolled above the elbow, and the bare forearm to the wrist. dip: how far the shoulder goes down after a long reach;
+    tucked: the elbow at the waist, for a hand held out sideways; level: the forearm at full length across the chest, in front of the sleeve."""
     P = PLAN[art]
     m = MID + (0.5 if side > 0 else -0.5)
     sh = np.array((m + side * (10 if art else 9.5), P['head'] + (20 if art else 14.5)))
-    reach = side * (wrist[0] - MID)
-    el = np.array((m + side * float(np.clip(reach - 2, 12.5, 15)), P['back'] - (4.5 if art else 4.0)))
+    sh = sh + (side * dip / 2, dip)
+    el = elbow(art, sh, wrist, -side if tucked else side, level)
     roll = sh + (el - sh) * 0.62
     fore = thick(tuple(el), wrist, 2.2, 1.7) | thick(tuple(roll), tuple(el), 2.0, 2.2)
     T.put(fore, 'jp_skin', 6.4)
@@ -600,6 +619,11 @@ def arm(T, art, side, wrist):
     T.put(sl, 'jp_cloth_white', 4.4 if side > 0 else 3.2)
     T.lift(sl & ~shifted(sl, -side, 0), -0.9)
     T.lift(sl & ~shifted(sl, 0, -2), 0.9)
+    if level:
+        fore = thick(tuple(el), wrist, 1.9, 1.7)
+        T.put(fore, 'jp_skin', 6.4)
+        T.lift(fore & ~shifted(fore, 0, 1), 1.2)
+        T.lift(fore & ~shifted(fore, 0, -1), -1.0)
 
 
 # the hands in every pose, drawn by hand. s, l, S skin, lit and shaded; d the crease between fingers; p, P, q rice; g, G, v, D leaf; b, B, h bean paste
@@ -718,9 +742,9 @@ GRIP = ['.sss.....',
         '.ssldldll',
         '..sld.dll',
         '..ll....l']
-OFFER = ['sslllllllll',
-         'ssssddddll.',
-         '.SSsssS....']
+OFFER = ['sslllll.',
+         'ssssdddl',
+         '.SSssS..']
 
 
 def alone(T, rows, x, foot, flip=False, extra=None):
@@ -743,10 +767,11 @@ def hands(T, art, p):
         return
     # the hand at the left: at rest, or fetching rice from the tub
     if p in (15, 16):
-        x, y = (6, P['near'] - (7 if art else 6)) if p == 15 else (12, h + 2)
-        arm(T, art, -1, (x + 5, y - 5))
+        # on the way back the fingers point to the other hand
+        x, y = (6, P['near'] - (7 if art else 6)) if p == 15 else (15, h + 2) if art else (16, h + 4)
+        arm(T, art, -1, (x + 5 * (p == 15), y - 5), level=p == 16 and not art)
         T.sprite(['.pqp.', 'ppppq', 'Pppp.'], x + 1, y + 1, STUFF)
-        alone(T, GRIP, x - 1, y, True)
+        alone(T, GRIP, x - 1, y, p == 15)
     elif p == 3:                                          # still open as the sweet leaves it
         arm(T, art, -1, (MID - 9, h + 2))
         T.sprite(['....ll', '....lll', '...ssll', '...ssllSSS'] + [row[:n] for row, n in zip(CUP, (12, 13, 14, 13, 14, 12, 11))], MID - 12, h + 6, SKIN)
@@ -758,17 +783,18 @@ def hands(T, art, p):
     if p in (3, 4, 5, 10, 11):
         up = {3: 7, 4: 1, 5: 5, 10: 5, 11: 1}[p]
         x = {3: 34}.get(p, fx)
+        if not art and up == 5:                           # nearer the maker, whose arms are shorter there
+            up, x = 3, 35
         held = p in (3, 4, 11)
-        arm(T, art, 1, (x - 1, fy - up - 8))
+        arm(T, art, 1, (x - 1, fy - up - 8), (2 if up == 1 else 1) * (1 if art else 0.5))
         if held:
             T.sprite(SWEETS[1], x, fy - up + 1, STUFF)
         alone(T, GRIP, x - 1, fy - up - 3)
-    elif p in (12, 13, 14):
-        x, y = {12: (33, h + 3), 13: (34, P['child'] - 3), 14: (33, P['child'] - 2)}[p]
-        arm(T, art, 1, (x, y - 1))
+    elif p in (12, 13):                                   # the elbow at the waist
+        x, y = {12: (38, h + 3), 13: (39, P['child'] - 3)}[p]
+        arm(T, art, 1, (x + 1, y - 0.5), 1, True)
         alone(T, OFFER, x, y + 1)
-        if p != 14:
-            T.sprite(SWEETS[1], x + 3, y - 2, STUFF)
+        T.sprite(SWEETS[1], x + 1, y - 2, STUFF)
     else:
         arm(T, art, 1, (MID + 10, a - 1))
         alone(T, REST, MID + 5, a + 4, True)
