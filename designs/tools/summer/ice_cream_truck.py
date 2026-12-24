@@ -48,7 +48,7 @@ class Plan:
             self.road, self.kerb = 43, 52
             self.hero, self.sole = 28, 61
             self.seller = 29
-            self.hand = (38, 43)                       # where seller and child meet
+            self.hand = (37, 46)                       # where seller and child meet: low enough for the child's arm
             self.runs = [4, 12, 20]
             self.friends = [('girl', 48, 60), ('boy', 59, 62)]
         else:
@@ -350,6 +350,19 @@ def head(who, mood, way, x0, y0):
     return px, worth
 
 
+BONE = 3.25                     # the buyer's upper arm, and the forearm to the middle of the hand
+
+
+def elbow_of(sx, sy, hx, hy):
+    """Where the elbow of an arm that the buyer holds out is: on its lower side."""
+    dx, dy = hx - sx, hy - sy
+    far = math.hypot(dx, dy)
+    if far > 2 * BONE:
+        raise ValueError(f'the hand at {(hx, hy)} is {far:.1f} from the shoulder, the arm is {2 * BONE}')
+    bend = math.sqrt(BONE ** 2 - far ** 2 / 4) / far * (1 if dx > 0 else -1)
+    return sx + dx / 2 - dy * bend, sy + dy / 2 + dx * bend
+
+
 def kid(who, pose='stand', mood='smile', way=0, hands=None, held=None):
     """A child round (0, 0), the place between the soles, 20 high: (pixels, worth).
     pose: stand, or stride or pass for running `way`; hands: {side: (x, y)}; held: pixels behind the hands."""
@@ -384,6 +397,11 @@ def kid(who, pose='stand', mood='smile', way=0, hands=None, held=None):
         sx, sy = side * 3, -10 + lift
         arm = sk.thick([(sx, sy), (hx, hy)], skin if side < 0 else skin_d, 2)
         arm.update(sk.thick([(sx, sy), (sx + (hx - sx) * .35, sy + (hy - sy) * .35)], top_l if side < 0 else top_d, 2.2))
+        if who == 'hero' and hy < -8:                    # held out, not hanging or swung back
+            ex, ey = elbow_of(sx, sy, hx, hy)
+            arm = sk.thick([(sx, sy), (ex, ey), (hx, hy)], skin if side < 0 else skin_d, 1.5)
+            arm.update(sk.thick([(sx, sy), (sx + (ex - sx) * .6, sy + (ey - sy) * .6)], top_l if side < 0 else top_d, 2.2))
+            arm.update({(hx + i, hy + j): skin if side < 0 else skin_d for i in (0, side) for j in (-1, 0)})
         arms[side] = arm
     hd, worth = head(who, mood, way, -5, -21 + lift)
     body = sk.outlined({(round(x), round(y)): c for (x, y), c in fig.items()})
@@ -522,7 +540,7 @@ def hero(plan, k):
         return (x, *kid('hero', 'stand', 'up', 1, {1: (to[0] - 1, to[1] + 1)}))
     if BEAM <= k < GO:
         up = -1 if (k // 2) % 2 else 0
-        return (x, *kid('hero', 'stand', 'beam', 0, {-1: (-9, -11 + up), 1: (7, -14 + up)}, sk.moved(BIG, -10, -12 + up)))
+        return (x, *kid('hero', 'stand', 'beam', 0, {-1: (-9, -11 + up), 1: (8, -13 + up)}, sk.moved(BIG, -10, -12 + up)))
     if GO <= k < GONE:
         i = (k - GO) // 2
         return (plan.runs[2 - i], *kid('hero', ('stride', 'pass')[i % 2], 'beam', -1, {-1: (-9, -11), 1: (6, -8)},
