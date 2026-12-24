@@ -208,6 +208,8 @@ COLLECTIONS = [
      "France in winter: flamingos in the Camargue, a storm at the lighthouse, pancakes and yellow mimosa above the bay."),
     ("mexico", "Mexico",
      "Mexico in early spring: grey whales, purple jacarandas, butterflies in the firs and flower boats on old canals."),
+    ("mississippi", "Mississippi",
+     "Mississippi in late winter: a juke joint at night, hot tamales, camellias in bloom and an island of white sand."),
 ]
 
 MEMBERS = {
@@ -506,6 +508,9 @@ MEMBERS = {
     "mexico": ["grey-whale-lagoon", "balloon-seller", "cortez-cactus-island", "blue-corn-tortillas",
                  "xochimilco-boats", "monarch-firs", "guanajuato-dusk", "bacalar-lagoon", "talavera-painter",
                  "blue-agave-rows", "copper-canyon-rail", "axolotl-canal", "mole-market", "quebrada-divers"],
+    "mississippi": ["juke-joint", "float-shed", "ocean-springs-potter", "sunken-trace", "hot-tamales",
+                 "bottle-tree", "engine-test", "horn-island", "shrimp-po-boy", "hollow-tree-bear",
+                 "jackson-camellias", "square-bookshop", "longleaf-burn", "peeper-pond"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

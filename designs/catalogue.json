@@ -480,6 +480,11 @@
    "id": "mexico",
    "title": "Mexico",
    "about": "Mexico in early spring: grey whales, purple jacarandas, butterflies in the firs and flower boats on old canals."
+  },
+  {
+   "id": "mississippi",
+   "title": "Mississippi",
+   "about": "Mississippi in late winter: a juke joint at night, hot tamales, camellias in bloom and an island of white sand."
   }
  ],
  "designs": [
@@ -27446,6 +27451,330 @@
     "title": "The Cliff Divers",
     "description": "Dusk at La Quebrada in Acapulco. A diver leaps from a high dark cliff with arms spread and folds together above the narrow cleft just as the swell fills it. The crowd's lights go up on the terraces, and the second diver, still dry, takes the bows. Then the first one climbs back up.",
     "gif": "gallery/quebrada-divers-art.gif"
+   }
+  },
+  {
+   "template": "juke-joint",
+   "title": "Juke Joint",
+   "description": "One small lit house in the wide dark of the Mississippi Delta: coloured bulbs under a rusty tin roof, dancers' shadows in the open door, a dog on the porch keeping the beat with its tail. An old pickup brings a guest, somebody in the door waves her in, and the truck rolls on for the next one.",
+   "tags": [
+    "mississippi",
+    "delta",
+    "dancing",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "creative",
+   "face_gif": "gallery/juke-joint.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "juke-joint-art",
+    "title": "Juke Joint",
+    "description": "One small lit house in the wide dark of the Mississippi Delta: coloured bulbs under a rusty tin roof, dancers' shadows in the open door, a dog on the porch keeping the beat with its tail. An old pickup brings a guest, somebody in the door waves her in, and the truck rolls on for the next one.",
+    "gif": "gallery/juke-joint-art.gif"
+   }
+  },
+  {
+   "template": "float-shed",
+   "title": "The Float Shed",
+   "description": "Late at night in a big shed on the Mississippi coast, painters on ladders finish a giant papier-mache fish for carnival. Somebody tests the rope, the jaw swings open, and there on the tongue lies the shed cat, fast asleep. It looks up, thinks about it and curls up again, so the jaw is let up very, very slowly.",
+   "tags": [
+    "mardigras",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "creative",
+   "face_gif": "gallery/float-shed.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "float-shed-art",
+    "title": "The Float Shed",
+    "description": "Late at night in a big shed on the Mississippi coast, painters on ladders finish a giant papier-mache fish for carnival. Somebody tests the rope, the jaw swings open, and there on the tongue lies the shed cat, fast asleep. It looks up, thinks about it and curls up again, so the jaw is let up very, very slowly.",
+    "gif": "gallery/float-shed-art.gif"
+   }
+  },
+  {
+   "template": "ocean-springs-potter",
+   "title": "The Potter's Wheel",
+   "description": "Rain drips off the eaves of an open workshop in Ocean Springs, Mississippi, where a potter pulls a tall grey jar up from the wheel. A cold drop wakes the cat on the clay sacks; the potter looks up for one moment, and the jar sinks into a heap. So it is pulled up again, and when the next drop falls, only the cat looks.",
+   "tags": [
+    "pottery",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "creative",
+   "face_gif": "gallery/ocean-springs-potter.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "ocean-springs-potter-art",
+    "title": "The Potter's Wheel",
+    "description": "Rain drips off the eaves of an open workshop in Ocean Springs, Mississippi, where a potter pulls a tall grey jar up from the wheel. A cold drop wakes the cat on the clay sacks; the potter looks up for one moment, and the jar sinks into a heap. So it is pulled up again, and when the next drop falls, only the cat looks.",
+    "gif": "gallery/ocean-springs-potter-art.gif"
+   }
+  },
+  {
+   "template": "sunken-trace",
+   "title": "The Sunken Trace",
+   "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging free, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it.",
+   "tags": [
+    "natcheztrace",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "nature",
+   "face_gif": "gallery/sunken-trace.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "sunken-trace-art",
+    "title": "The Sunken Trace",
+    "description": "Late February near Port Gibson, Mississippi: an old footpath worn deep between high earth banks, roots hanging free, one shaft of sun wandering over the leaves. A walker and a dog are nearly past when something rustles behind them. The dog has to go and see, and a leaf comes down on its nose. Up on the root, a squirrel knows nothing about it.",
+    "gif": "gallery/sunken-trace-art.gif"
+   }
+  },
+  {
+   "template": "hot-tamales",
+   "title": "Delta Hot Tamales",
+   "description": "A grey afternoon in the Mississippi Delta and one warm window. The cook lifts tied bundles of corn-husk tamales out of the steaming pot, a customer unties one on wax paper, and a tamale rolls for the edge right above a very hopeful dog. It is caught just in time, but there is a biscuit in that jacket pocket.",
+   "tags": [
+    "tamales",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "creative",
+   "face_gif": "gallery/hot-tamales.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "hot-tamales-art",
+    "title": "Delta Hot Tamales",
+    "description": "A grey afternoon in the Mississippi Delta and one warm window. The cook lifts tied bundles of corn-husk tamales out of the steaming pot, a customer unties one on wax paper, and a tamale rolls for the edge right above a very hopeful dog. It is caught just in time, but there is a biscuit in that jacket pocket.",
+    "gif": "gallery/hot-tamales-art.gif"
+   }
+  },
+  {
+   "template": "bottle-tree",
+   "title": "Bottle Tree",
+   "description": "A bare little tree in a Mississippi front yard wears blue, green and amber bottles, and the low sun throws their colours on the grass. A wren pecks at a blue spot and finds nothing there. It hops up from bottle to bottle to see, the top one rocks, and down on the grass the spot moves.",
+   "tags": [
+    "mississippi",
+    "wren",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "nature",
+   "face_gif": "gallery/bottle-tree.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "bottle-tree-art",
+    "title": "Bottle Tree",
+    "description": "A bare little tree in a Mississippi front yard wears blue, green and amber bottles, and the low sun throws their colours on the grass. A wren pecks at a blue spot and finds nothing there. It hops up from bottle to bottle to see, the top one rocks, and down on the grass the spot moves.",
+    "gif": "gallery/bottle-tree-art.gif"
+   }
+  },
+  {
+   "template": "engine-test",
+   "title": "Engine Test",
+   "description": "Beyond the pines near the Mississippi coast a rocket engine is held down on its test stand and lit. It roars for a few seconds, a long white cloud of steam rolls out over the trees, and when the sound reaches the canal the egrets are up and away. All but one, who has heard it before and now has the fishing to itself.",
+   "tags": [
+    "rocketengine",
+    "mississippi",
+    "egret",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "creative",
+   "face_gif": "gallery/engine-test.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "engine-test-art",
+    "title": "Engine Test",
+    "description": "Beyond the pines near the Mississippi coast a rocket engine is held down on its test stand and lit. It roars for a few seconds, a long white cloud of steam rolls out over the trees, and when the sound reaches the canal the egrets are up and away. All but one, who has heard it before and now has the fishing to itself.",
+    "gif": "gallery/engine-test-art.gif"
+   }
+  },
+  {
+   "template": "horn-island",
+   "title": "Horn Island",
+   "description": "Sunrise on an empty white barrier island off Mississippi: a small tent, a kayak drawn up on the sand, a dead pine leaning over the dunes. Sanderlings chase every wave out and race the next one home. One stays too long over a good find and gets its feet wet, and so it is the first one down again.",
+   "tags": [
+    "mississippi",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "nature",
+   "face_gif": "gallery/horn-island.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "horn-island-art",
+    "title": "Horn Island",
+    "description": "Sunrise on an empty white barrier island off Mississippi: a small tent, a kayak drawn up on the sand, a dead pine leaning over the dunes. Sanderlings chase every wave out and race the next one home. One stays too long over a good find and gets its feet wet, and so it is the first one down again.",
+    "gif": "gallery/horn-island-art.gif"
+   }
+  },
+  {
+   "template": "shrimp-po-boy",
+   "title": "Shrimp Po'boy",
+   "description": "At a counter in Biloxi with the harbour in the window, fried shrimp tumble onto a split loaf, lettuce and tomato go on, and the po'boy is pressed shut and cut in two. One shrimp bounces off the bread, and the gull outside the glass sees nothing else until the cook takes it away.",
+   "tags": [
+    "poboy",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "creative",
+   "face_gif": "gallery/shrimp-po-boy.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "shrimp-po-boy-art",
+    "title": "Shrimp Po'boy",
+    "description": "At a counter in Biloxi with the harbour in the window, fried shrimp tumble onto a split loaf, lettuce and tomato go on, and the po'boy is pressed shut and cut in two. One shrimp bounces off the bread, and the gull outside the glass sees nothing else until the cook takes it away.",
+    "gif": "gallery/shrimp-po-boy-art.gif"
+   }
+  },
+  {
+   "template": "hollow-tree-bear",
+   "title": "Bear in the Hollow Tree",
+   "description": "High in an enormous hollow cypress in the flooded Delta woods, a black bear watches the rain and a passing wood duck. Her tiny cub wants to see the duck too, so a chin comes down and tucks it back in. A moment later, up comes the nose on her other side.",
+   "tags": [
+    "mississippi",
+    "blackbear",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "nature",
+   "face_gif": "gallery/hollow-tree-bear.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "hollow-tree-bear-art",
+    "title": "Bear in the Hollow Tree",
+    "description": "High in an enormous hollow cypress in the flooded Delta woods, a black bear watches the rain and a passing wood duck. Her tiny cub wants to see the duck too, so a chin comes down and tucks it back in. A moment later, up comes the nose on her other side.",
+    "gif": "gallery/hollow-tree-bear-art.gif"
+   }
+  },
+  {
+   "template": "jackson-camellias",
+   "title": "Camellia Path",
+   "description": "The rain has just moved off in a garden in Jackson, Mississippi. Camellias let go one by one and land whole on the wet brick path, one plumps into the wheelbarrow and tips another out, and a cardinal in the hedge finds out what happens to whoever sits under a full bush.",
+   "tags": [
+    "camellias",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "nature",
+   "face_gif": "gallery/jackson-camellias.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "jackson-camellias-art",
+    "title": "Camellia Path",
+    "description": "The rain has just moved off in a garden in Jackson, Mississippi. Camellias let go one by one and land whole on the wet brick path, one plumps into the wheelbarrow and tips another out, and a cardinal in the hedge finds out what happens to whoever sits under a full bush.",
+    "gif": "gallery/jackson-camellias-art.gif"
+   }
+  },
+  {
+   "template": "square-bookshop",
+   "title": "Books on the Square",
+   "description": "A wet evening on a town square in Mississippi: an old brick bookshop glows through the rain, and somebody reads on the balcony under the roof. A customer comes out with a bag of new books, opens an umbrella and holds it over the books. The hair can dry later.",
+   "tags": [
+    "mississippi",
+    "books",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "creative",
+   "face_gif": "gallery/square-bookshop.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "square-bookshop-art",
+    "title": "Books on the Square",
+    "description": "A wet evening on a town square in Mississippi: an old brick bookshop glows through the rain, and somebody reads on the balcony under the roof. A customer comes out with a bag of new books, opens an umbrella and holds it over the books. The hair can dry later.",
+    "gif": "gallery/square-bookshop-art.gif"
+   }
+  },
+  {
+   "template": "longleaf-burn",
+   "title": "Good Fire",
+   "description": "Dusk in the Mississippi pine woods, and a crew walks a thin line of flame through the grass to keep the old longleaf pines healthy. One small tongue creeps toward a woodpecker's tree: pat, pat, and it is out. From up on the trunk comes the answer: tap, tap.",
+   "tags": [
+    "longleafpine",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "nature",
+   "face_gif": "gallery/longleaf-burn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "longleaf-burn-art",
+    "title": "Good Fire",
+    "description": "Dusk in the Mississippi pine woods, and a crew walks a thin line of flame through the grass to keep the old longleaf pines healthy. One small tongue creeps toward a woodpecker's tree: pat, pat, and it is out. From up on the trunk comes the answer: tap, tap.",
+    "gif": "gallery/longleaf-burn-art.gif"
+   }
+  },
+  {
+   "template": "peeper-pond",
+   "title": "Peeper Pond",
+   "description": "A mild February night by a roadside pond in Mississippi. Tiny tan frogs call in turn, each throat swelling into a pale bubble. A child's torch comes over the water to find one, and the whole pond falls silent. Only when the light goes back down does the smallest frog start again, right beside the boots.",
+   "tags": [
+    "frogs",
+    "mississippi",
+    "pixelart"
+   ],
+   "collection": "mississippi",
+   "category": "nature",
+   "face_gif": "gallery/peeper-pond.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "peeper-pond-art",
+    "title": "Peeper Pond",
+    "description": "A mild February night by a roadside pond in Mississippi. Tiny tan frogs call in turn, each throat swelling into a pale bubble. A child's torch comes over the water to find one, and the whole pond falls silent. Only when the light goes back down does the smallest frog start again, right beside the boots.",
+    "gif": "gallery/peeper-pond-art.gif"
    }
   }
  ]
