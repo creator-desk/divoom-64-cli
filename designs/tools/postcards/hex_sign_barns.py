@@ -480,6 +480,15 @@ def limb(a, b, r):
     return np.hypot(XX - x0 - t * dx, YY - y0 - t * dy) <= r
 
 
+def elbow(a, b, bone):
+    """The elbow of an arm of two equal bones between shoulder a and hand b, always on its right; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * bone, ('out of reach', a, b)
+    out = np.sqrt(bone ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 + abs(dy) * out, (a[1] + b[1]) / 2 + dx * out * (1 if dy < 0 else -1)
+
+
 def painter(T, art, look, stroke, dy=0):
     """The painter on the ladder. look: (side or front, mouth, eyes); stroke: where the brush is, or None when it rests at the side."""
     P = PLAN[art]
@@ -492,8 +501,8 @@ def painter(T, art, look, stroke, dy=0):
     T.dot(x + 1, s + 6, 'pa_paint_yellow', 4.6)
     if kind == 'front':
         T.put(box(x, s, x, s + 4), 'pa_cloth_teal', 2.2)      # turned to us: the zip shows
-    T.put(limb((x - 4, s + 1.5), (x - 4.5, s + 4), 0.9), 'pa_cloth_teal', 3.4)
-    T.put(box(x - 5, s + 4, x - 4, s + 5), 'pa_skin', 7.2)    # a hand on the rail
+    T.put(limb((x - 4, s + 1.5), (x - 6.3, s + 4), 0.9) | limb((x - 6.3, s + 4), (x - 4.5, s + 6), 0.8), 'pa_cloth_teal', 3.4)
+    T.put(box(x - 5, s + 6, x - 4, s + 7), 'pa_skin', 7.2)    # a hand on the rail
     rows = [list(r) for r in (SIDE if kind == 'side' else FACE)]
     if kind == 'side':
         rows[6][6] = 'm'
@@ -504,20 +513,21 @@ def painter(T, art, look, stroke, dy=0):
             rows[5][2] = rows[5][6] = 'c'
         rows[3][3] = rows[3][5] = 'd' if eyes == 'shut' else 'e'
     T.sprite([''.join(r) for r in rows], x - 4, h + 7, INK)
+    # the brush arm, 7.2 px from shoulder to hand in every pose, and a brush of five pixels
     if stroke is not None:
         u, v = stroke
-        hand = (P['c'] - P['r'] - 1 + u, P['cy'] + P['r'] + 1 + v)
-        elbow = (hand[0] - 0.4, s + 0.2)                      # out from the shoulder, then up, clear of the face
-        T.put(limb((x + 4, s + 2.6), elbow, 1.1) | limb(elbow, (hand[0] - 0.2, hand[1] + 2.0), 1.0), 'pa_cloth_teal', 4.6)
-        T.put(box(hand[0] - 1, hand[1], hand[0], hand[1] + 1), 'pa_skin', 7.4)
-        T.dot(hand[0] + 1, hand[1] - 1, 'pa_timber', 8.0)
-        T.dot(hand[0] + 2, hand[1] - 2, 'pa_timber', 8.0)
-        T.dot(hand[0] + 3, hand[1] - 3, 'pa_paint_red', 3.4)
+        hx, hy = x + 8, s - 3 + v
+        tip = (P['c'] - P['r'] + 2 + u, P['cy'] + P['r'] - 2 + v + (not art))
     else:
-        T.put(limb((x + 4, s + 1.5), (x + 6, s + 4), 1.1), 'pa_cloth_teal', 4.4)
-        T.put(box(x + 6, s + 5, x + 7, s + 6), 'pa_skin', 7.4)
-        T.dot(x + 8, s + 4, 'pa_timber', 7.0)
-        T.dot(x + 9, s + 3, 'pa_paint_red', 5.0)
+        hx, hy = x + 8, s + 6
+        tip = (hx + 5, hy - 5)
+    a, b = (x + 4, s + 1.5), (hx - 0.5, hy + 0.5)
+    c = elbow(a, b, 3.6)
+    T.put(limb(a, c, 1.1) | limb(c, b, 1.0), 'pa_cloth_teal', 4.6 if stroke else 4.4)
+    T.put(box(hx - 1, hy, hx, hy + 1), 'pa_skin', 7.4)
+    T.dot(hx + 1, hy, 'pa_skin', 6.6)                         # the thumb on the brush
+    for i in range(5):
+        T.dot(hx + 1 + (tip[0] - hx - 1) * i / 4, hy - 1 + (tip[1] - hy + 1) * i / 4, *(('pa_timber', 8.0) if i < 4 else ('pa_paint_red', 3.4 if stroke else 5.0)))
 
 
 # ---- the bird, facing left; its foot stands in column 4
