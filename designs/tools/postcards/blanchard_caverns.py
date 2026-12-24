@@ -377,6 +377,7 @@ def rail(T, P):
 
 # ---- the people
 
+# the guide's lamp arm is 5.7 px from shoulder over elbow to hand in every pose, the child's 3.4
 # all face left, three-quarter view. h H hair, L S s skin lit to shaded, e eye, m closed smile, J j d jacket lit to shaded, t its trim, P p trousers, b shoes, g a hand
 GUIDE = {
     'low': ['....hhhh.',
@@ -388,10 +389,10 @@ GUIDE = {
             '....tts..',
             '...JJjjd.',
             '..JJjjjjd',
-            '..JJjjjjd',
+            '.JJJjjjjd',
             '.JJdjjjjd',
-            '...djjjdd',
-            '...pPppp.',
+            '..Jdjjjdd',
+            '...pPpppg',
             '...pP.pp.',
             '...pP.pp.',
             '..bbb.bbb'],
@@ -402,28 +403,28 @@ GUIDE = {
             '...LSSSs.',
             '...LmSs..',
             '....tts..',
-            '...JJjjd.',
+            'J..JJjjd.',
             '.JJJjjjjd',
             '.JJdjjjjd',
             '...djjjjd',
             '...jjjjdd',
-            '...pPppp.',
+            '...pPpppg',
             '...pP.pp.',
             '...pP.pp.',
             '..bbb.bbb'],
     'high': ['....hhhh.',
-             'J..LHhhhh',
-             'JJ.LLSShh',
+             '...LHhhhh',
+             '...LLSShh',
              '.J.LeSSsh',
-             '.J.LSSSs.',
-             '.JJ.mSs..',
+             '..JLSSSs.',
+             '..J.mSs..',
              '..J.tts..',
              '..JJJjjd.',
              '...JjjjJd',
              '...djjjjd',
              '...jjjjjd',
              '...jjjjdd',
-             '...pPppp.',
+             '...pPpppg',
              '...pP.pp.',
              '...pP.pp.',
              '..bbb.bbb'],
@@ -438,9 +439,9 @@ GUIDE = {
              '...djjJJ.',
              '..JjjjjJJ',
              '.JJjjjjJJ',
-             '.JdjjjjJ.',
-             '...jjjjJ.',
-             '...ppPpp.',
+             '.JdjjjjJJ',
+             '..JjjjjJJ',
+             '...ppPppg',
              '...pp.Pp.',
              '...pp.Pp.',
              '..bbb.bbb']}
@@ -498,21 +499,21 @@ KID = {'level': ['.hhhh.',
                  'LSmSs.',
                  '.JJjd.',
                  'JJjjjd',
-                 'gJjjjd',
-                 '.pPpp.',
+                 'JJjjjd',
+                 'gpPppg',
                  '.pP.p.',
                  'bbb.bb'],
-       'point': ['g........',
-                 'gJ.......',
-                 '.J...hhh.',
-                 '.J.LLHhhh',
-                 '.J.LLSShh',
-                 '.J.LeSSsh',
+       'point': ['.........',
+                 '.........',
+                 '.....hhh.',
+                 '...LLHhhh',
+                 '.g.LLSShh',
+                 '.g.LeSSsh',
                  '..JLSmSs.',
                  '...JJJjd.',
                  '...Jjjjjd',
                  '....jjjjd',
-                 '....pPpp.',
+                 '....pPppg',
                  '....pP.p.',
                  '...bbb.bb']}
 
@@ -569,12 +570,13 @@ def step_out(q):
     return int(np.interp(q, [8, 10, 18, 20], [0, 2, 2, 0]).round())
 
 
-HAND = {'low': (0, 6), 'talk': (0, 6), 'mid': (-1, 8), 'high': (-1, 14)}        # where the lamp hand is: columns in, rows above the feet
+HAND = {'low': (0, 6), 'talk': (0, 6), 'mid': (-1, 8), 'high': (0, 12)}        # where the lamp hand is: columns in, rows above the feet
+LIGHT = dict(HAND, high=(-1, 14))                                              # and where its light on the path and the water is reckoned from
 
 
-def lamp_at(P, q):
+def lamp_at(P, q, at=HAND):
     arm = story(q)
-    dx, up = HAND[arm]
+    dx, up = at[arm]
     x, foot = P['guide']
     x += step_out(q)
     return x + dx, foot - up, arm
@@ -606,7 +608,8 @@ def scene(art, p=0):
     P = PLAN[art]
     n = len(P['seams']) - 1
     glow = glows(p, n)
-    lx, ly, arm = lamp_at(P, p)
+    lx, ly, arm = lamp_at(P, p, LIGHT)
+    hx, hy, _ = lamp_at(P, p)
     T, G = above(P, glow)
     ly += 2                                                # the flame, under the hand
     out = light_up(T, G)
@@ -628,7 +631,7 @@ def scene(art, p=0):
         else:
             person(W, dict(s, ink=CAST[s['who']]), p <= 7 + s['lag'] or p >= 23 + s['lag'])
     W.sprite(GUIDE[arm], P['guide'][0] + step_out(p), P['guide'][1], GUIDE_INK)
-    W.sprite(LAMP, lx - 1, ly + 2, LAMP_INK)
+    W.sprite(LAMP, hx - 1, hy + 4, LAMP_INK)
     W.lay(out)
     for x, y in fall:
         if 0 <= y < N:
@@ -714,12 +717,22 @@ def frame_at(p, art):
     return scene(art, p)
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '0EEB 1058 28B7 0F20 1C60 37EC 1025 2208 40FE 108C 0D9E 20DC 124C 287D 488C 1280 0E80 1680 13FA 1289 2DE3 147C 323B 51FA 17C2 11C9 272A 18C1 15C4 31C2 18D2 3CB2 593C 198D 10F7 1C52 1A87 4698 6047 1BDB 17D7 36C7 1CBF 50A7 6864 1D19 4519 4819 1F22 14E8 285C 1F80 1680 1C80 233C 1BAB 3EF0 2427 1B5E 3507 249B 5F48 70F4 255D 277D 34DE 2680 1A80 1F80 2680 5C80 3F80 2750 1701 26FF 2880 9980 9A80 2A0E 1FB8 47F1 2B74 6E68 7A68 2BAB 2F42 4AD7 2BBD 202F 3F9D 2C80 1E80 2280 303C 1A2D 2514 307A 1EC8 2FCA 3230 1EA5 37E8 3286 7D80 8379 334D 242D 4442 3534 3A1A 57B4 3699 4471 64B9 3809 26BD 4B9F 387A 207E 2576 3A80 8C80 8C80 3B80 7980 4880 3C82 20A2 398E 3EBA 4427 4E89 3ED2 27C1 40C0 3ED5 2A65 48FD 3F72 2C65 5413 4261 26D7 261E 42F8 5064 6D2E 4480 6C80 9880 44ED 26C5 382A 4571 3C8F 588A 4634 2E65 4F02 475A 2DD9 4719 4899 4BF3 598C 49AD 35AA 3CA1 49C0 23CD 4050 49F7 3145 59A9 4AE6 2779 2BD7 4C80 9B80 9580 4D37 31DB 4D11 4E25 5B61 7431 4FDE 2A3B 3ADA 508E 566E 5C8A 50A1 4480 5E77 5113 41DD 4381 5365 34E8 49AC 539F 6970 813C 541A 3560 5225 54CC 36D8 5F0C 56A0 2F34 4258 58A9 3011 3885 5A5A 4CDD 647F 5AE3 38B3 4EB3 5AEC 38EB 4577 5C49 2CD1 3E32 5C80 9A80 5480 5E80 AA80 9E80 5F1D 4A50 4097 60C5 332B 3963 6197 6D8E 8025 6224 3C5E 564C 6267 3D1F 4C64 632A 3DC2 61AE 63DC 3596 42B4 6574 6872 6D61 663F 34C4 2EA3 675A 568C 683F 67C5 374B 38B9 6880 8D80 AD80 6966 41B4 489C 6A0F 40B8 5143 6A4E 399C 42E9 6C79 41E9 63A7 6EF8 57E5 5276 6F6A 35AA 3D41 700D 5B06 4565 7059 78CC 8200 7080 B980 A780 7169 3CE6 3753 7199 46D2 4CC7 7278 4683 547B 736C 3B2F 3E96 7446 48C1 3B7D 746E 3EFD 4490 7483 6190 6C5F 74EA 458F 65D7 7680 4680 8C80 7972 4B6A 50BA 7A53 4C5A 4A1B 7A92 40BD 399A 7B63 4198 433B 7F7B 7F8D 7A9B 7FBD 6479 4E46 8176 6C8F 7074 8183 508A 51E8 827D 3E96 3C6A 8280 C880 B080 82E7 488E 370E 83CE 44B1 4029 8426 4BA6 4636 84F9 5541 3E4C 8840 4EF0 6C24 893A 55AB 4D80 89AF 6561 55E1 8AAB 4B9A 3965 8C40 4DCC 444D 8E71 76A3 745D 8E80 2280 3280 8F2A 8E80 8380 909B 5AA1 500A 9180 AF80 C180 9201 5327 3859 9357 5313 415A 9376 57BA 46BC 9429 60C0 3D39 9474 4892 3A7C 96AC 6D0A 53CF 96FE 554F 6F29 970B 761F 6000 9950 6003 4C02 9A80 6E80 AC80 9B29 5849 3A61 9C77 5C47 4428 9E6F 8390 7973 A09C 7153 42A8 A0AB 64A7 4DFD A248 5F12 3C46 A257 66EE 39CB A26F 63A5 72F1 A3F8 6427 44E5 A4F1 7B8C 56E4 A580 5880 3A80 A704 6CDA 4C00 A7E1 86C6 64B8 A880 BB80 BE80 AA80 6480 7680 AB70 666E 3AAD AD78 9088 7E85 ADAB 69C1 4508 AE7A 7482 567A AFC4 A6A2 A76E B0A5 6F55 39C5 B321 711C 469A B37E 79DB 49EB B506 7B2B 5458 B540 6ED7 408A B676 781B 3C9D B67D 6783 3A7F B763 9391 6CBB B880 3380 3580 BB80 7380 7C80 BBBE 8142 5179 BC73 8485 5D7B BC80 9D80 8380 BD7D 75DF 4109 BDB8 7DF6 45B1 BE80 9980 C780 C207 8B23 5B0C C270 8843 4E63 C400 B280 A980 C52C 7C58 3F9A C77B 7683 3A7E C7B5 845D 459B C880 8480 5880 C940 90C3 5A6D CA3F 94A4 6478 CA53 8DB0 4E5F CC48 AC6D 7356 CC80 8280 8280 CC80 AA80 8880 CE4C 97FD 58F6 CE92 9D5D 645A CF80 8080 3D80 D042 89DD 4568 D1DA 93D5 4E68 D480 9A80 3080 D4DA DBB2 D29E D680 9C80 5780 D7B4 A1F2 6142 D880 8680 3A80 D880 8F80 4380 D880 B880 9480 D8AB A608 6C7C DA80 4E80 3E80 DA80 9980 4C80 DC80 A280 5580 DE19 9419 8B19 DE80 9E80 7080 DEED C912 AEED E080 9680 4280 E180 9F80 4B80 E180 AC80 5E80 E1D0 B6EA 829A E1E6 B1E6 6DC7 E380 A880 5480 E480 C780 9F80 E7D1 B2E2 5D5F E880 A580 4980 EA80 AE80 5280 EB2C C727 98D8 EBC7 C491 8597 ED5D BF85 6FCF EE80 B680 8C80 EF80 BC80 4580 F080 B480 5080 F1C9 D742 ACF4 F280 BE80 5A80 F610 D29A 8995 F636 D9BC A006 F880 C480 5880 F880 CC80 A880 F9B9 E388 B5CA FA3A D011 728A FB96 E8D7 C439 FC80 CA80 6B80 FC80 DB80 8B80 FE63 E63B A460 FF17 F1A8 BECE FF80 F880 E080'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(frame_at(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(frame_at(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
