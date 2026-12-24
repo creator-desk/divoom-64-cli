@@ -328,17 +328,17 @@ LOON_INK = dict(k=('me_gull', 0.8), d=('me_gull', 5.4), b=('me_gull', 7.6), w=('
 
 # ---- the children and the grown-up. h hair, H hair in the sun, s skin, S skin in the sun, z skin in shade, c top, C top in the sun, w shorts, W shorts in the sun, m mouth
 KIDS = {
-    'top': ['s.........S', 'ss..hhh..SS', '.s.hhhhH.S.', '.s.hsssH.S.', '.s.sssss.S.', '..s.smS.S..', '..sscccCS..', '...cccCC...', '....ccC....', '....wwW....', '..sswwWS...', '.ssss.SSS..', '.s.....SS..', '.ss....S...'],
-    'rise': ['s...hhh..', '.s.hhhhH.', '.s.sssH.S', '..ssmsSS.', '...cccS..', '...ccC...', '...ccC...', '...wwW...', '..ssWW...', '..s..SS..', '.ss...SS.', '.s.....S.'],
+    'top': ['....hhh....', 's..hhhhH..S', '.s.hsssH.S.', '.s.sssss.S.', '..s.smS.S..', '..sscccCS..', '...cccCC...', '....ccC....', '....wwW....', '..sswwWS...', '.ssss.SSS..', '.s.....SS..', '.ss....S...'],
+    'rise': ['s...hhh..', '.s.hhhhHS', '.s.sssH.S', '..ssmsSS.', '...cccS..', '...ccC...', '...ccC...', '...wwW...', '..ssWW...', '..s..SS..', '.ss...SS.', '.s.....S.'],
     'tuck': ['...h.hh..', '..hhhhhH.', '..hhhhhH.', '..sssHH..', '..sssScC.', '.ssmscCC.', 'sssscccCC', 'szzzzzcCC', 's.sswwWWC', '.sssswWW.', '.ss.sSS..'],
-    'crouch': ['..hhh...', '.hhhhH..', '.sssH...', '.smsS.SS', '..cccSS.', '.cccC...', '.wwWW...', '.sssS...', '.ss.SS..', '..s.S...', '.ss.SS..'],
-    'run1': ['..hhh....', '.hhhhH...', '.sssH....', '.smsS....', 's.cccSS..', '.ssccC.S.', '..cccC...', '..wwW....', '.sssSS...', 'ss..SSS..', 's.....SS.', 's.......S'],
-    'run2': ['..hhh...', '.hhhhH..', '.sssH...', '.smsS...', '..cccS..', '..sccSS.', '.ssccC..', '..wwW...', '..ssS...', '..sSSS..', '..s..S..', '.ss.....'],
-    'wait': ['..hhh..', '.hhhhH.', '.sssH..', '.smsS..', '..cccS.', '.scccS.', '.sccCS.', '..ccC..', '..wwW..', '..s.S..', '..s.S..', '..s.S..', '.ss.SS.'],
-    'hop': ['...hhh...', '..hhhhH..', 's.sssH..S', '.ssmsS.S.', '..ccccS..', '...ccC...', '...ccC...', '...ccC...', '...wwW...', '...s.S...', '...s.S...', '..s..S...'],
-    'walk': ['..hhh..', '.hhhhH.', '.sssH..', '.smsS..', '..cccS.', '..cccS.', '..sccS.', '..ccC..', '..wwW..', '..s.S..', '..s.SS.', '.s...S.', 'ss...S.'],
-    'climb1': ['S..hhh...', 'S.hhhhH..', '.ShhhhH.S', '..shhH.SS', '..scccS..', '...ccC...', '...ccC...', '...wwW...', '..s..S...', '..s..SS..', '.ss...S..'],
-    'climb2': ['...hhh..S', 's.hhhhH.S', 'sshhhhHS.', '.s.hhHS..', '..scccS..', '...ccC...', '...ccC...', '...wwW...', '..ss.S...', '...s.S...', '...s.SS..'],
+    'crouch': ['..hhh...', '.hhhhH..', '.sssH..S', '.smsS..S', '..cccS.S', '.cccC.S.', '.wwWW...', '.sssS...', '.ss.SS..', '..s.S...', '.ss.SS..'],
+    'run1': ['...hhh.....', '..hhhhH....', '..sssH.....', '..smsS.....', 's..cccS....', 's.ssccCS...', '.s.cccC.S..', '...wwW.S...', '..sssSS....', '.ss..SSS...', '.s.....SS..', '.s.......S.'],
+    'run2': ['..hhh...', '.hhhhH..', '.sssH...', '.smsS...', '..cccS..', '..sccCS.', 's.sccC.S', '.swwW.S.', '..ssS...', '..sSSS..', '..s..S..', '.ss.....'],
+    'wait': ['..hhh..', '.hhhhH.', '.sssH..', '.smsS..', '.scccS.', '.scccS.', '.sccC.S', 's.ccC.S', 's.wwWS.', '..s.S..', '..s.S..', '..s.S..', '.ss.SS.'],
+    'hop': ['...hhh...', '..hhhhH..', 's.sssH..S', 's.smsS..S', 's.ccccS.S', '.s.ccC.S.', '...ccC...', '...ccC...', '...wwW...', '...s.S...', '...s.S...', '..s..S...'],
+    'walk': ['..hhh..', '.hhhhH.', '.sssH..', '.smsS..', '.scccS.', '.scccS.', '.sccC.S', 's.ccC.S', 's.wwW.S', '..s.S..', '..s.SS.', '.s...S.', 'ss...S.'],
+    'climb1': ['S..hhh...', 'S.hhhhH..', '.ShhhhH.S', '..shhH..S', '..scccS.S', '...ccC.S.', '...ccC...', '...wwW...', '..s..S...', '..s..SS..', '.ss...S..'],
+    'climb2': ['...hhh..S', 's.hhhhH.S', 's.hhhhHS.', 's..hhHS..', '.sscccS..', '...ccC...', '...ccC...', '...wwW...', '..ss.S...', '...s.S...', '...s.SS..'],
     'swim1': ['....hhh.', 'ss.hhhhH', '.s.sssH.', '..ssmsSS'],
     'swim2': ['..hhh..SS', '.hhhhHSS.', '.sssH.S..', 's.msSSS..'],
     'pop': ['..hhh..', '.hhhhH.', '.sssSH.', '.smmS..', 's.ccC.S', 'ssccCSS'],
@@ -359,7 +359,7 @@ def kid(T, x, foot, pose, look, flip=False, below=None):
 
 # the grown-up on the dock's edge: hair, shirt b, shorts w
 ADULT = ['..hhh..', '.hhhhH.', '.hsssH.', '..sss..', '..ssS..', '.bbbbB.', 'bbbbbBB', 'bsbbbBS', 'bsbbbBS', '.swwwWS', '.wwwwWW', '.ss.SS.', '.ss.SS.', '.ss.SS.', '.ss.SS.', '.s..S..', '.s..S..', '.s..S..']
-WAVING = ['...hhh..', 's.hhhhH.', 's.hsssH.', '.s.sss..', '.s.ssS..', '.bbbbbB.', '..bbbbBB', '..bbbbBS', '..bbbbBS'] + ['.' + row for row in ADULT[9:]]      # she waves to them
+WAVING = ['...hhh..', '..hhhhH.', 's.hsssH.', 's..sss..', 's..ssS..', '.bbbbbB.', '..bbbbBB', '..bbbbBS', '..bbbbBS', '..wwwwWS'] + ['.' + row for row in ADULT[10:]]      # she waves to them
 ADULT_INK = dict(h=('me_moose', 3.4), H=('me_moose', 6.0), s=('me_skin', 6.4), S=('me_skin', 8.4), b=('me_berry', 5.4), B=('me_berry', 7.6), w=('me_berry', 1.6), W=('me_berry', 3.4))
 
 BEATS = beat(FRAMES - 1) + 1
