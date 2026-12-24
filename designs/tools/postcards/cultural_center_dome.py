@@ -375,45 +375,31 @@ def child(T, x, foot, head, legs, arm, left=False):
     T.sprite(rows, x - (4 if len(rows[0]) == 9 else 3 + (left and 1)), top + 6, INK['child'], flip=left)
     r = top + 8                                            # the row of the sleeve
     hand = SK['child'] + 0.8
+    white = lambda *pts: [on(q, r + d, 'il_cloth_white', v) for q, d, v in pts]  # noqa: E731
+    palm = lambda *pts: [on(q, r + d, 'il_skin', hand - v) for q, d, v in pts]  # noqa: E731
+    # every arm is 5.5 px long from the shoulder over the elbow to the middle of the hand, within half a pixel
     if arm in ('out', 'catch', 'turn'):
-        for q in range(2, 8):
-            on(q, r, 'il_cloth_white', 8.2)
-            on(q, r + 1, 'il_cloth_white', 5.8)
-        for q in (8, 9):
-            on(q, r, 'il_skin', hand)
-            on(q, r + 1, 'il_skin', hand - 1.0)
-        if arm == 'catch':                                 # the other hand claps down on it
-            for q in (4, 5, 6):
-                on(q, r - 1, 'il_skin', hand)
-                on(q, r, 'il_skin', hand - 0.6)
+        white((2, 0, 8.2), (3, 0, 8.2), (3, 1, 5.8), (4, 1, 8.2), (4, 2, 5.8), (5, 0, 8.2), (5, 1, 5.8), (6, 0, 8.2), (6, 1, 5.8))
+        palm((7, -1, 0), (7, 0, 0), (8, 0, 0), (7, 1, 1.0), (8, 1, 1.0))
+        if arm == 'catch':                                 # the other arm comes across and its hand claps down on the gold
+            white((-1, 0, 5.6), (-1, 1, 5.6), (0, 2, 5.6), (1, 2, 5.6), (2, 1, 5.6))
+            palm((3, 0, 0), (4, 0, 0), (5, 0, 0), (3, 1, 0.6), (4, 1, 0.6))
     elif arm == 'point':
-        for k, q in enumerate(range(2, 8)):
-            on(q, r + 1 - (k + 1) // 2, 'il_cloth_white', 8.2)
-            on(q, r + 2 - (k + 1) // 2, 'il_cloth_white', 5.8)
-        on(8, r - 2, 'il_skin', hand)
-        on(9, r - 2, 'il_skin', hand)
-        on(8, r - 1, 'il_skin', hand - 1.0)
+        white((2, 0, 8.2), (3, 0, 8.2), (3, 1, 5.8), (4, 0, 8.2), (4, 1, 5.8), (5, -1, 8.2), (5, 0, 5.8))
+        palm((6, -2, 0), (7, -2, 0), (8, -2, 0), (6, -1, 1.0), (7, -1, 1.0))
     elif arm == 'wide':
-        for q in (4, 5, 6):
-            for z in (-1, 1):
-                T.dot(x + z * q, r + 1 - (q > 4), 'il_cloth_white', 7.4)
-                T.dot(x + z * q, r + 2 - (q > 4), 'il_cloth_white', 5.4)
-        for z in (-1, 1):
-            T.dot(x + z * 7, r - 1, 'il_skin', hand)
-            T.dot(x + z * 7, r, 'il_skin', hand - 0.8)
-    elif arm == 'belly':
-        for q in (-3, 3):
-            T.dot(x + q, r + 1, 'il_cloth_white', 5.0)
-        for q in (-1, 1):
-            T.dot(x + q, r + 2, 'il_skin', hand)
-            T.dot(x + 2 * q, r + 2, 'il_skin', hand - 0.6)
-    else:                                                  # down: the near arm bent, a hand on the belly
-        on(0, r, 'il_cloth_white', 5.6)
-        on(0, r + 1, 'il_cloth_white', 5.6)
-        on(1, r + 1, 'il_cloth_white', 5.6)
-        on(2, r + 2, 'il_skin', hand)
-        on(3, r + 2, 'il_skin', hand - 0.6)
-    return x + s * 5, r
+        for s in (-1, 1):
+            white((4, 0, 7.4), (4, 1, 5.4), (5, 0, 7.4), (5, 1, 5.4), (6, 0, 5.4))
+            palm((6, -2, 0), (7, -2, 0), (6, -1, 0.8), (7, -1, 0.8))
+    elif arm != 'belly':                                   # down: the near arm bent, a hand on the belly
+        white((0, 0, 5.6), (-1, 1, 5.6), (-1, 2, 5.6), (0, 2, 5.6), (1, 2, 5.6))
+        palm((2, 1, 0), (3, 1, 0), (2, 2, 0.6), (3, 2, 0.6))
+    if arm == 'belly' or arm == 'point' and head == 'laugh':     # from the front: both hands on the belly, or the one that does not point
+        for s in (-1, 1) if arm == 'belly' else (-1,):
+            white((3, 0, 7.4), (4, 1, 7.4), (4, 2, 5.4), (3, 1, 5.0), (3, 2, 5.4))
+            palm((1, 1, 0), (2, 1, 0), (1, 2, 0.6), (2, 2, 0.6))
+    s = -1 if left else 1
+    return x + s * 5, r + 0.5
 
 
 def tall(T, x, foot, head, legs):
@@ -424,9 +410,9 @@ def tall(T, x, foot, head, legs):
     up = head == 'up'
     for q, r, v in ((3, 0, 5.0), (4, 0, 7.8), (3, 1, 4.6), (4, 1, 7.0), (3, 2, 4.2), (4, 2, 5.6)):     # her hair in a round knot at the back
         T.dot(x + q, top - 6 + r + up, 'il_silver', v)
-    for k in range(7):                                     # the sleeve goes back to the hands
+    for k in range(7):                                     # the sleeve goes back over the elbow to the hands
         for q in (0, 1):
-            T.dot(x + min(k // 2, 2) + q, top + 2 + k, 'il_cloth_blush', 4.8 - 0.8 * q)
+            T.dot(x + min(k, 3) + q, top + 2 + k, 'il_cloth_blush', 4.8 - 0.8 * q)
     for q in (3, 4):
         for k in (8, 9):
             T.dot(x + q, top + k, 'il_skin', SK['tall'] + 0.6 - 0.7 * (k - 8))
@@ -567,7 +553,7 @@ def scene(p, art):
     C.lay(im)
     me = C.name >= 0
     if c['arm'] in ('out', 'catch', 'turn'):
-        spot = np.hypot((XX - gx) / 2.0, (YY - gy + 0.4 * (c['arm'] == 'catch')) / 1.7) <= 1
+        spot = np.hypot((XX - gx) / 2.0, (YY - gy + 0.6 * (c['arm'] == 'catch')) / 1.7) <= 1
         tinted(im, me & spot, 9.8, 0.9 * lit)
     elif c['arm'] in ('down', 'belly', 'wide', 'point') and 23 <= c['x'] <= 31:
         spot = np.hypot((XX - c['x'] - 1) / 2.6, (YY - (foot - c['up'] - 6)) / 1.7) <= 1
@@ -575,12 +561,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1288 0EA2 20AA 14CA 2AC8 6692 168C 18B3 28B7 16C5 30A1 6E5C 18EA 36B0 763D 1980 2589 390E 1AD1 3BA9 7D48 1CC4 843F 909F 1CD2 419A 8537 1D15 3280 4A2B 1EBB 478E 8D40 1F80 1780 2880 1FD8 366D 6AA7 20C9 4C9F 943C 22E4 52A8 9C21 23C6 3F8F 7668 2486 5870 A454 2626 4695 800A 2693 1C8A 2C79 27F5 4C8B 8862 2AB1 6085 A931 2AB6 9E2F A097 2B7B 5243 8D96 2C60 206E 3060 2CBD 3CE1 5EE1 2DE3 56A8 90DC 2EE2 740B 9754 2F8C 5FF7 9F6E 2FD3 688B AE1B 314B 5A97 9239 316B 436C 6840 3480 7280 4880 34AF 707A B42D 359C 6073 967C 3810 84AE A912 394F 4E8B 79DA 3ABE 7890 B935 3AC4 5E4C 83B7 3B55 6873 9B91 3D22 3C3A 4B62 3E0E 5671 6E8E 3F1A 6F70 A05B 3F36 6826 A372 3FEE 8085 BDFB 40CC 789E AF37 4362 4285 5331 43E7 7117 A81E 4480 9786 BB9A 4480 B84C AE99 44D5 8877 C404 455E 5961 8B70 459A 7283 A099 4A3B 76C6 A2B2 4A9B 8F83 C93B 4ACB 668A 7D30 4B80 8880 5080 4BE2 4AE1 5D28 4F12 4E11 6AA8 4F48 80FD B37E 4FAE 9764 CE34 5096 7A9A A30C 513D 6F71 8756 5152 6ACE 9820 52F6 3AE2 34CE 53B6 8646 B744 55DD 7E78 A351 567E 5623 714C 568E 5677 765B 56D3 773D 95CF 5880 2C80 2F80 59BD 8E88 BCE3 5A18 32C1 7487 5A6C 9E61 D05C 5AD0 82DE A6AD 5B6B 4075 3A57 5B94 4CD9 8926 5BEC 5B2E 7765 6057 93AD BEFE 606E 5F74 7E5B 6150 6FB8 8DD4 617B 8593 A5DF 61AB 608B 7899 6485 A670 D26F 651D 7DE0 9A16 657E 8718 B046 6611 96FB BFEC 6641 9F9B CC25 6751 6583 7CD9 6766 89B4 A750 684E 4B29 3B48 6A1D 9034 B4BE 6C52 6A71 7FD8 6C6F 6A9F 865A 6D8C 9BC7 C0B8 6EF2 8DB7 A772 7004 ACF3 D440 7024 8180 9C11 703D 40AF 868F 7159 93DB BDE0 7222 6F75 82AF 725D 5268 416C 7278 70B1 895E 7280 5C80 5B80 72F6 93FC AF25 7580 3E80 3380 76F0 A278 C340 7771 7539 86AE 778D 7014 780C 77E6 9993 C55F 7867 7675 8D6C 7949 9BE9 B696 7A7A B45E D65F 7A9C 8876 AFF1 7AA8 920C A3AB 7BB1 793C 8B11 7CF1 A541 C274 7E94 7C82 9150 8208 AAA7 C594 83D1 793A 78CD 8480 4980 3680 8480 826B 9471 85B2 BC3D D82C 86AD 9B80 C080 8A6A 7967 6E98 8BA3 984C 9E22 8C3F 87C2 973F 8E68 A355 B792 90AF C360 DA3E 9183 8D82 9C78 9201 8223 748E 9338 8E41 94FF 933A B9B4 C9B8 936E 5480 3991 93BE 7132 51C9 93D0 8CB5 AB9A 957F 9A68 9830 9596 85B7 5FC1 9881 8AE4 671F 98EF 9411 99B1 99CA 97F4 88D6 9A28 8128 6A8E 9B81 CA66 DC4F 9CD7 8D33 6F77 9DBB 8980 A444 9E5F 98B1 A2B9 9E73 99FC 9AFF 9E9B AD48 B742 A185 9EA9 B936 A280 5E80 3C80 A291 7C5D 59B8 A3EF 9F22 A55A A4C0 9F6D 9E11 A672 D25D DE59 A7B5 4F00 3289 A880 C679 CC9F A915 C515 DC2A A98C 86B3 9CE6 AA2E A4C2 A83C AA49 B6DC BE1A AB2B 9279 6950 ADE4 A6E7 8D7C AF59 6C8D 468D AFAA A7E4 A2B9 AFB8 7A80 5A2A B081 D546 DB50 B0B9 A0D5 B44E B0D9 AB16 AA35 B380 7E00 9000 B40C 5A39 3852 B51D BED7 C4AB B58E 90D5 A263 B692 AFC6 AD43 B78A 6619 3CBD B7A3 9986 64BD B972 D856 D861 BBF6 B577 AEC4 BC67 797A 4F89 BD97 A7F0 6FBE BDC4 C6B7 CCAF BE4D 9B67 5AED BFD9 A2AC B048 C15B 93ED 7280 C201 B7CB 94A5 C26F BA84 B474 C27E DB39 D48C C44E A304 62AA C471 7C80 8885 C719 8F80 4A4C C94D 8675 5825 C9AE A04A 56A7 C9FD C503 B88C CA16 7047 4267 CC78 DE3F D126 CD3B 8784 8F98 CD3F A43E 589E CDF5 A4B0 AC4F CFB9 C976 BED0 D188 A30C 4A67 D18C A911 5BB4 D254 AB5A 5ECF D3EC A3B1 3ACE D424 B21F 67F9 D600 DB2C DE14 D645 9280 9699 D665 9480 6291 D67B E16D CE60 D797 C825 9874 D959 A678 A88F DAAE D6F8 C47C DC80 C880 C680 DDDC D391 B51E DE13 AE40 4E59 DE6A E272 E27B DE73 A080 7080 E070 E468 CA5D E311 B911 59F2 E47B C20A 7478 E66E E880 E680 E7BB C103 645A E85D A87A A48A E88B D280 C84F E923 B438 406A E979 E864 C762 EACC D724 A0D8 EDE6 CC19 90B3 EF4C CAE3 787C F25F BC6E 4A84 F374 EB6F C477 F462 E9F9 BE80 F542 C458 5694 F720 E7E2 B654 F865 CC68 63D0 FA18 E589 A889 FA80 E77E D077 FC65 E459 A06C FC80 DA80 9080 FCAA D42C 7013 FE5A D6DA 8203 FEA9 D03E 6514 FF80 EE7B D26A'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
