@@ -468,20 +468,31 @@ COOK_INK = dict(t=('jp_cloth_teal', 6.4), T=('jp_cloth_teal', 4.6), h=('jp_hair'
                 c=('jp_cloth_plum', 4.4), a=('jp_paint_cream', 5.8))
 
 
-def limb(T, pts, ramp, step, skin=None, wide=(0, 1)):
-    """An arm: shoulder, elbow, hand, two pixels thick (`wide`: where the second pixel lies), the hand in skin at its end."""
+BONE = 3.5                                                # half an arm: 7 px from the shoulder over the elbow to the hand, for everybody and in every pose
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b: below the line between them for an arm that goes to `side` (1 right, -1 left); the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def limb(T, a, b, side, ramp, step, skin):
+    """An arm from shoulder a over its elbow to hand b, two pixels thick, the hand in skin at its end."""
+    pts = [a, elbow(a, b, side), b]
     path = []
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        n = int(max(abs(x1 - x0), abs(y1 - y0), 1))
-        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n) for i in range(n + 1)]
-    for x, y in path:
-        T.dot(round(x) + wide[0], round(y) + wide[1], ramp, step - 1.0)
-    for x, y in path:
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, abs(y1 - y0) > abs(x1 - x0)) for i in range(n + 1)]
+    for x, y, steep in path:                              # the second pixel lies beside a hanging part and under a level one
+        T.dot(round(x) + steep, round(y) + (not steep), ramp, step - 1.0)
+    for x, y, _ in path:
         T.dot(round(x), round(y), ramp, step)
-    if skin is not None:
-        x, y = pts[-1]
-        for dx, dy, s in ((0, 0, 0.6), (1, 0, 0.6), (0, 1, 0), (1, 1, 0)):
-            T.dot(x + dx, y + dy, 'jp_skin', skin + s)
+    for dx, dy, s in ((0, 0, 0.6), (1, 0, 0.6), (0, 1, 0), (1, 1, 0)):
+        T.dot(b[0] + dx, b[1] + dy, 'jp_skin', skin + s)
 
 
 # ---- the story, pose by pose (32 to a loop; pose 0 is the still people see first)
@@ -539,7 +550,7 @@ def cook(T, art, p):
     sleeve = ('jp_cloth_plum', 5.6, 6.6)
     if p in LADLE:
         y = f - LADLE[p]
-        limb(T, [(18, f - 8), (17, min(f - 8, y + 2))], sleeve[0], sleeve[1], sleeve[2], wide=(1, 0))
+        limb(T, (19, f - 8), (17, min(f - 9, y + 3)), -1, *sleeve)
         T.sprite(BASKET if y + 6 < f - 9 else BASKET[:f - 9 - y], 11, min(y + 6, f - 10), THINGS)
         if p in (1, 3):                                   # shaken, it drips
             T.dot(13, y + 7, 'jp_steel', 7.6)
@@ -547,9 +558,9 @@ def cook(T, art, p):
             T.dot(15, y + 8, 'jp_steel', 7.6)
     elif p in (6, 7):
         T.sprite(EMPTY, 13, f - 13 if p == 6 else f - 12, THINGS)
-        limb(T, [(19, f - 9), (17, f - 9), (17, f - 13)], *sleeve, wide=(1, 0))
+        limb(T, (19, f - 8), (17, f - 13), -1, *sleeve)
     elif p in (8, 9):
-        limb(T, [(19, f - 9), (17, f - 8)], *sleeve)
+        limb(T, (19, f - 8), (17, f - 9), -1, *sleeve)
 
 
 def customer(T, art, p):
@@ -568,30 +579,32 @@ def customer(T, art, p):
             T.dot(12, y, 'jp_noodle', 7.6)
     sleeve = ('jp_paint_red', 7.4, 3.4)
     if p in (9, 10, 11):
-        limb(T, [(6, f - 7), (9, f - 5), (13, f - 6)], *sleeve)
+        limb(T, (7, f - 7), (14, f - 7) if p == 10 else (13, f - 6), 1, *sleeve)
     elif eat:
-        limb(T, [(6, f - 6), (8, f - 5), (11, f - 7)], *sleeve)
+        limb(T, (6, f - 6), (11, f - 7), 1, *sleeve)
     elif 23 <= p <= 27:
-        limb(T, [(6, f - 7), (8, f - 6), (b[0] - 1, f - b[1])], *sleeve)
+        limb(T, (6 + (p > 25), f - 7), (b[0] - 1, f - b[1]), 1, *sleeve)
     else:
-        limb(T, [(6, f - 7), (7, f - 5), (10, f - 6)], *sleeve)
+        limb(T, (6, f - 7), (10, f - 6), 1, *sleeve)
 
 
 def neighbour(T, art, p):
     """The one beside, from behind: watches the noodles too, hands the chopsticks along, turns back to their own bowl and laughs at the slurping."""
     f = PLAN[art]['foot']
     head = 'back' if 12 <= p <= 16 or 24 <= p <= 28 else 'glad' if 17 <= p <= 23 else 'on'
-    T.sprite(HEADS['c'][head], 28, f - 9, INK['c'], flip=True)
+    lean = 1 if p in (9, 10) else 0                       # toward the customer
+    T.sprite(HEADS['c'][head], 28 - lean, f - 9, INK['c'], flip=True)
     sleeve = ('jp_cloth_yellow', 6.8, 5.0)
     if 8 <= p <= 11:
-        reach = {8: 25, 9: 22, 10: 21, 11: 24}[p]
-        limb(T, [(30, f - 7), (reach, f - 8)], *sleeve)
+        reach = {8: 25, 9: 23, 10: 22, 11: 24}[p]
+        limb(T, (29 - lean, f - 7), (reach, f - 8), -1, *sleeve)
         if p <= 10:
             for k in range(6):
                 T.dot(reach - 1 - k, f - 8 + (k > 2), 'jp_rope', 7.0)
     else:
-        limb(T, [(30, f - 7), (26, f - 8)], *sleeve)
-    T.sprite(BACK, 28, f, INK['c'])
+        limb(T, (29, f - 7), (26, f - 8), -1, *sleeve)
+    T.sprite(BACK[4:], 28, f, INK['c'])
+    T.sprite(BACK[:4], 28 - lean, f - 5, INK['c'])
     if head == 'back':                                    # the plait down the back
         T.sprite(['hi', 'ih', 'hi', '.h'], 33, f - 5, INK['c'])
 
@@ -604,7 +617,7 @@ def elder(T, art, p):
     y = f - 9 if drink else f - 6
     x = 35 if drink else 36
     T.sprite(['wwwww', 'WwwwW', '.WWW.'], x, y + 1, dict(w=('jp_paint_cream', 6.0), W=('jp_paint_cream', 4.2)))
-    limb(T, [(42, f - 7), (41, f - 5), (x + 3, y + 1)], 'jp_cloth_blue', 6.4, 7.6)
+    limb(T, (42, f - 7), (x + 3, y + 1), -1, 'jp_cloth_blue', 6.4, 7.6)
 
 
 CAT = ['.k...k....',
@@ -714,12 +727,22 @@ def river(im, art, p):
     im[on] = out[on]
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '102A 1CD5 3E7F 1280 0E80 2080 1280 2080 4280 1380 2280 4580 1480 1E80 4B80 1480 2480 4880 17BD 240A 5156 17D1 272E 4B80 1880 1280 2480 1B1F 29E0 4E80 1BE4 29AE 58AE 1C80 8480 9080 1DBE 2C6A 50A9 1E21 3BC2 4621 1F70 2F70 5EE8 1FB4 1791 2827 20C3 2F56 53A9 215B 2AA4 525B 2280 2780 5C80 2380 4380 4B80 23CB 3251 5691 255E 2CA1 555E 2580 2B80 4A80 2583 35DF 66B1 2607 43AD 4043 2686 3480 5883 2780 2C80 6580 2880 1C80 2680 2880 4A80 5080 2966 2EC6 5891 29A5 376D 5B92 2A80 3080 5080 2A80 9E80 A080 2C80 3280 6E80 2C90 3A77 5E88 2E3A 30C5 5C5D 2E80 2080 2880 2E80 4D80 4080 3080 5180 9080 3180 4A80 5780 3253 33BD 5F77 3380 4580 6A80 3480 5A80 9C80 34A4 3C73 5E8C 3667 358E 6272 3672 2680 2F8F 3680 2680 2A80 3680 3980 7680 3780 5680 4080 3780 AB80 A780 3880 5380 5C80 3CA2 3F6E 5E88 3E80 5C80 6280 3F57 36BE 6363 4080 2C80 2E80 4080 5F80 4080 4280 5680 6F80 4280 6380 5E80 4580 3780 3980 4590 4270 5D8A 4680 3080 3080 4880 38AC 6457 4880 6080 8880 4880 6880 3F80 4A80 6680 6680 4D9B 447D 5D9D 4E80 3680 3280 527E 39D6 654E 5280 8080 BA80 5580 7C80 B680 5599 4673 5D8C 5626 7180 6BFC 5680 7380 4280 5880 2580 2E80 5880 5280 6280 5880 6C80 8580 5A80 2E80 3080 5A80 3280 7480 5B55 3A9C 6663 5CE6 494C 474C 5EA0 4967 5C98 5F64 3F9B 63C3 6080 4080 3080 6124 7C4A 70EF 6480 3C80 6780 6480 5A80 6480 6480 7E80 4680 6680 4380 6280 6680 CC80 BC80 668A 4C75 5C87 6857 7CFB 7551 6880 3680 3080 6C80 8680 7480 6E07 3DDA 6825 6E80 4E80 5C80 6E80 8480 9880 6F80 9480 C480 7080 6280 6680 70CB 43C7 6538 7226 8668 78AD 7480 5A80 4C80 7780 3E80 6980 79C9 4620 64DF 7A80 3880 3980 7A80 A480 CD80 7A84 557B 5A84 7B80 8F80 A080 7BA4 88C9 7F28 7BB2 8FE4 7B3A 7C80 4880 9080 7C80 6A80 6880 7E80 5480 4480 8080 4080 6A80 8166 9015 805E 8506 4AF9 6606 8680 2180 3680 8680 4B80 3680 8680 5C7F 5880 8880 5680 9A80 89AD 92C2 85EA 8A80 4580 6C80 8B70 98DD 8454 8B80 7580 6C80 8C80 5F80 4980 8D80 5380 6380 9080 4A80 4380 9157 99D3 8879 9268 9FF4 A880 9380 3780 4680 9380 6480 5680 9453 4ABB 6E27 9480 6380 A380 9480 A680 B080 9580 2680 3680 9580 5680 3980 99F2 A084 8C9A 9A60 5660 6740 9E80 4E80 6F80 9F80 6B80 5480 9FB5 A3E3 8F6D A080 3C80 4680 A080 4E80 5580 A080 7080 AC80 A1F3 A7E6 A780 A480 2B80 3680 A480 6080 3C80 A680 5980 6A80 A780 9280 8480 A880 5380 7180 AB21 AC2B 9549 AB80 5280 5580 AB80 7280 5280 AE07 6370 668F AE80 4080 4680 AF0B BB80 BDF4 B180 6E80 4680 B21C B059 98A3 B280 5880 7380 B380 8280 5A80 B480 3080 3680 B662 BB80 B69D B780 5580 5580 B780 6780 6580 B880 7A80 5080 BB09 B771 9CB9 BB80 C680 C580 BBF0 BB80 B310 BC80 4580 4680 BC80 5C80 7480 BE80 7B80 4F80 BEB5 7C8D 7480 BF80 3A80 3980 C080 AE80 9E80 C0A5 B587 AD80 C180 6B80 6580 C329 BBBF A0A2 C380 5980 5580 C480 8180 4E80 C580 4D80 4880 C680 6180 7680 C780 9180 8480 C780 C880 7480 C980 9880 6880 CA80 8080 7480 CAC5 435D 3C5D CB80 6180 5780 CB80 6E80 6580 CB80 8880 5880 CB80 C29B A433 CF80 5580 4B80 D080 6680 7880 D080 8880 4C82 D280 7480 6780 D280 8380 7480 D380 9580 8480 D480 A880 9480 D580 4C80 3F80 D680 7180 7F80 D680 9280 5480 D680 9A80 4880 D880 8880 7680 D880 9E80 3280 D980 7A80 6980 D9D5 6D2A 5BD5 DA80 C280 9180 DB80 AE80 7A80 DC80 7C80 8680 DC84 9C80 5D82 DD80 B480 6880 DE80 D680 CF80 DEA2 9BA2 8588 DF80 8780 8680 E080 8080 6B80 E080 A280 7080 E080 A980 3980 E115 9015 7904 E280 9F80 AC80 E38D AE86 94EF E780 A380 8880 E880 9480 8D80 E880 AE80 7E80 EA80 6280 4E80 EA80 D680 B080 EE80 AF80 6080 F080 BA80 8C80 F280 A280 9480 F280 BF80 4780 F480 E280 BD80 F680 8280 6480 F880 C680 9A80 FA80 CA80 4E80 FA89 E183 A07A FB80 C980 7280 FC80 C680 6880 FC80 D380 8080 FC80 D880 7180 FE67 D161 7892 FF28 EA28 B2D7 FF80 D080 B480 FF80 F180 C780'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
