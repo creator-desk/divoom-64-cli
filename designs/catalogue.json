@@ -495,6 +495,11 @@
    "id": "ohio",
    "title": "Ohio",
    "about": "Ohio at the first thaw: a cave waterfall, salamanders crossing a road, sap by sled and herons high in bare trees."
+  },
+  {
+   "id": "nebraska",
+   "title": "Nebraska",
+   "about": "Nebraska in March: cranes waking on the Platte, a calf warming up in a pickup, and tulips and a saxophone in the rain."
   }
  ],
  "designs": [
@@ -28429,6 +28434,330 @@
     "title": "The Restorers",
     "description": "Two volunteers lower a sheet of new cloth over the bare wooden ribs of an old yellow biplane in a lamplit hangar in Dayton, Ohio, and a third moves the propeller a quarter turn by hand. A sparrow building in the roof lets a straw fall, and is the first to land on the new wing.",
     "gif": "gallery/dayton-hangar-art.gif"
+   }
+  },
+  {
+   "template": "sorting-hill",
+   "title": "The Sorting Hill",
+   "description": "Blue hour in the huge rail yard at North Platte, Nebraska. Single freight cars roll down a low hill by themselves, and each glides off onto its own shining track. A worker with a lantern points the way like a conductor. Then one small car stops short, and everybody waits for the next, heavier one to nudge it home.",
+   "tags": [
+    "railyard",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "creative",
+   "face_gif": "gallery/sorting-hill.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "sorting-hill-art",
+    "title": "The Sorting Hill",
+    "description": "Blue hour in the huge rail yard at North Platte, Nebraska. Single freight cars roll down a low hill by themselves, and each glides off onto its own shining track. A worker with a lantern points the way like a conductor. Then one small car stops short, and everybody waits for the next, heavier one to nudge it home.",
+    "gif": "gallery/sorting-hill-art.gif"
+   }
+  },
+  {
+   "template": "calf-in-the-cab",
+   "title": "The Passenger",
+   "description": "A snow squall over the Nebraska Sandhills in calving season. A newborn calf, wrapped in the rancher's own coat, warms up by the heater on the floor of the pickup, and the sheepdog has to share. It moves its paw out of reach. The calf lays its chin on it all the same. The dog looks at the rancher, sighs and leaves it there, until the next bump in the road.",
+   "tags": [
+    "calf",
+    "ranchlife",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "creative",
+   "face_gif": "gallery/calf-in-the-cab.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "calf-in-the-cab-art",
+    "title": "The Passenger",
+    "description": "A snow squall over the Nebraska Sandhills in calving season. A newborn calf, wrapped in the rancher's own coat, warms up by the heater on the floor of the pickup, and the sheepdog has to share. It moves its paw out of reach. The calf lays its chin on it all the same. The dog looks at the rancher, sighs and leaves it there, until the next bump in the road.",
+    "gif": "gallery/calf-in-the-cab-art.gif"
+   }
+  },
+  {
+   "template": "platte-crane-roost",
+   "title": "The River Wakes",
+   "description": "First light on the Platte River, Nebraska, seen from inside a dark wooden hide. A row of people in woolly hats sit still at the openings while thousands of sandhill cranes stand grey on the sandbars. One crane calls, and row after row lifts into the rose sky. Two sleep through it all: a child with its chin on the sill and one crane on one leg. Then both look up, and at each other.",
+   "tags": [
+    "sandhillcranes",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "nature",
+   "face_gif": "gallery/platte-crane-roost.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "platte-crane-roost-art",
+    "title": "The River Wakes",
+    "description": "First light on the Platte River, Nebraska, seen from inside a dark wooden hide. A row of people in woolly hats sit still at the openings while thousands of sandhill cranes stand grey on the sandbars. One crane calls, and row after row lifts into the rose sky. Two sleep through it all: a child with its chin on the sill and one crane on one leg. Then both look up, and at each other.",
+    "gif": "gallery/platte-crane-roost-art.gif"
+   }
+  },
+  {
+   "template": "chimney-rock-dusk",
+   "title": "Chimney Rock",
+   "description": "Dusk over the North Platte valley in Nebraska. The thin spire of Chimney Rock stands on its broad cone of clay, small clouds in a line behind it, and the last light slides up the rock to the tip. A cottontail hops after the sun from tuft to tuft until there is none left, looks round at the rock and creeps in under a yucca. Then the sun finds a gap below the clouds.",
+   "tags": [
+    "chimneyrock",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "nature",
+   "face_gif": "gallery/chimney-rock-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "chimney-rock-dusk-art",
+    "title": "Chimney Rock",
+    "description": "Dusk over the North Platte valley in Nebraska. The thin spire of Chimney Rock stands on its broad cone of clay, small clouds in a line behind it, and the last light slides up the rock to the tip. A cottontail hops after the sun from tuft to tuft until there is none left, looks round at the rock and creeps in under a yucca. Then the sun finds a gap below the clouds.",
+    "gif": "gallery/chimney-rock-dusk-art.gif"
+   }
+  },
+  {
+   "template": "omaha-soda-fountain",
+   "title": "The Soda Fountain",
+   "description": "A tall pink milkshake slides along the marble counter of an old railway station in Omaha, past two children who turn on their stools, and stops right in front of the smallest. The straw is far too high. One push off the marble, and the stool screws itself up. Then the empty glass comes sliding back.",
+   "tags": [
+    "milkshake",
+    "omaha",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "creative",
+   "face_gif": "gallery/omaha-soda-fountain.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "omaha-soda-fountain-art",
+    "title": "The Soda Fountain",
+    "description": "A tall pink milkshake slides along the marble counter of an old railway station in Omaha, past two children who turn on their stools, and stops right in front of the smallest. The straw is far too high. One push off the marble, and the stool screws itself up. Then the empty glass comes sliding back.",
+    "gif": "gallery/omaha-soda-fountain-art.gif"
+   }
+  },
+  {
+   "template": "kolache-kitchen",
+   "title": "Kolache Morning",
+   "description": "Early morning in a farm kitchen near Wilber, Nebraska. A grandfather presses a thumb into each round of dough and a child follows with a spoon: cherry, apricot, poppy seed. Then he turns to look into the oven, and the last one gets far too much. He says nothing and puts crumbs on it, as if that were how it is done. The oven tells the rest.",
+   "tags": [
+    "kolache",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "creative",
+   "face_gif": "gallery/kolache-kitchen.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "kolache-kitchen-art",
+    "title": "Kolache Morning",
+    "description": "Early morning in a farm kitchen near Wilber, Nebraska. A grandfather presses a thumb into each round of dough and a child follows with a spoon: cherry, apricot, poppy seed. Then he turns to look into the oven, and the last one gets far too much. He says nothing and puts crumbs on it, as if that were how it is done. The oven tells the rest.",
+    "gif": "gallery/kolache-kitchen-art.gif"
+   }
+  },
+  {
+   "template": "prairie-chicken-bus",
+   "title": "Front-Row Seats",
+   "description": "Sunrise in the Sandhills of Nebraska. An old yellow bus stands in the straw-gold grass with a face at every window, and in front of it two prairie chickens stamp, puff out their orange cheeks and leap at each other. One lands the wrong way round and dances on for nobody. Then a hen strolls right through the show without a look, and everybody, cocks and people, stares after her.",
+   "tags": [
+    "prairiechicken",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "nature",
+   "face_gif": "gallery/prairie-chicken-bus.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "prairie-chicken-bus-art",
+    "title": "Front-Row Seats",
+    "description": "Sunrise in the Sandhills of Nebraska. An old yellow bus stands in the straw-gold grass with a face at every window, and in front of it two prairie chickens stamp, puff out their orange cheeks and leap at each other. One lands the wrong way round and dances on for nobody. Then a hen strolls right through the show without a look, and everybody, cocks and people, stares after her.",
+    "gif": "gallery/prairie-chicken-bus-art.gif"
+   }
+  },
+  {
+   "template": "planted-forest",
+   "title": "The Planted Forest",
+   "description": "A cool grey morning at the tree nursery near Halsey, Nebraska. Two workers lift tiny pines from sandy beds and tie them in a bundle, small enough to hold in two hands. The dark forest on the dunes behind them was planted the same way, by hand. A blue jay has its eye on the label at the end of the bed. Its tree is full of labels already, so when a new one goes in, an old one falls out.",
+   "tags": [
+    "pinetree",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "nature",
+   "face_gif": "gallery/planted-forest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "planted-forest-art",
+    "title": "The Planted Forest",
+    "description": "A cool grey morning at the tree nursery near Halsey, Nebraska. Two workers lift tiny pines from sandy beds and tie them in a bundle, small enough to hold in two hands. The dark forest on the dunes behind them was planted the same way, by hand. A blue jay has its eye on the label at the end of the bed. Its tree is full of labels already, so when a new one goes in, an old one falls out.",
+    "gif": "gallery/planted-forest-art.gif"
+   }
+  },
+  {
+   "template": "mammoth-parade",
+   "title": "Mammoth Parade",
+   "description": "After closing time in a museum in Lincoln, Nebraska, a mammoth, a small mammoth and an elephant calf stride down a long dim hall, all bones. A cleaner steers a floor polisher between the great feet, and as its lamp passes, the shadows of the legs take a step. One raised hand: stay! And back they go. The hen in the farm painting has seen everything.",
+   "tags": [
+    "mammoth",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "creative",
+   "face_gif": "gallery/mammoth-parade.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mammoth-parade-art",
+    "title": "Mammoth Parade",
+    "description": "After closing time in a museum in Lincoln, Nebraska, a mammoth, a small mammoth and an elephant calf stride down a long dim hall, all bones. A cleaner steers a floor polisher between the great feet, and as its lamp passes, the shadows of the legs take a step. One raised hand: stay! And back they go. The hen in the farm painting has seen everything.",
+    "gif": "gallery/mammoth-parade-art.gif"
+   }
+  },
+  {
+   "template": "old-market-rain",
+   "title": "The Old Market",
+   "description": "A rainy evening in Omaha's Old Market: long iron awnings run along brick warehouses, and lamps stand on their heads in the wet brick street. In a doorway somebody plays the saxophone. The flower seller tucks the tulips under a cloth, but one of them wants to hear the music.",
+   "tags": [
+    "saxophone",
+    "tulips",
+    "omaha",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "creative",
+   "face_gif": "gallery/old-market-rain.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "old-market-rain-art",
+    "title": "The Old Market",
+    "description": "A rainy evening in Omaha's Old Market: long iron awnings run along brick warehouses, and lamps stand on their heads in the wet brick street. In a doorway somebody plays the saxophone. The flower seller tucks the tulips under a cloth, but one of them wants to hear the music.",
+    "gif": "gallery/old-market-rain-art.gif"
+   }
+  },
+  {
+   "template": "sod-house-spring",
+   "title": "House of Grass",
+   "description": "The rain moves off over the prairie near Comstock, Nebraska, and low sun comes in under the cloud. An old house of cut turf stands empty, its roof a small meadow. On the crooked stovepipe a western meadowlark sings, and as the light creeps along the roof one flower after another opens. The last bud, right beside the pipe, stays shut. The bird looks down, tilts its head and sings straight at it.",
+   "tags": [
+    "meadowlark",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "nature",
+   "face_gif": "gallery/sod-house-spring.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "sod-house-spring-art",
+    "title": "House of Grass",
+    "description": "The rain moves off over the prairie near Comstock, Nebraska, and low sun comes in under the cloud. An old house of cut turf stands empty, its roof a small meadow. On the crooked stovepipe a western meadowlark sings, and as the light creeps along the roof one flower after another opens. The last bud, right beside the pipe, stays shut. The bird looks down, tilts its head and sings straight at it.",
+    "gif": "gallery/sod-house-spring-art.gif"
+   }
+  },
+  {
+   "template": "small-town-picture-house",
+   "title": "Volunteers' Night",
+   "description": "A snowy evening in a small town in the Nebraska Panhandle. Neighbours run the only cinema: one sells tickets, one shows the way to the seats with a hand lamp, and one pours popcorn into a bag that has been full for a while. It runs over into a child's bag, and from there to a small dog. Then the one with the scoop looks down, and gives another scoop, on purpose.",
+   "tags": [
+    "cinema",
+    "popcorn",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "creative",
+   "face_gif": "gallery/small-town-picture-house.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "small-town-picture-house-art",
+    "title": "Volunteers' Night",
+    "description": "A snowy evening in a small town in the Nebraska Panhandle. Neighbours run the only cinema: one sells tickets, one shows the way to the seats with a hand lamp, and one pours popcorn into a bag that has been full for a while. It runs over into a child's bag, and from there to a small dog. Then the one with the scoop looks down, and gives another scoop, on purpose.",
+    "gif": "gallery/small-town-picture-house-art.gif"
+   }
+  },
+  {
+   "template": "sandhills-mailbox",
+   "title": "The Last Mailbox",
+   "description": "Noon in the Nebraska Sandhills. Cloud shadows slide over dunes that wear grass instead of bare sand, and at the end of a long sand track stand one mailbox on a leaning post and a child on a pony. Far off, a small plume of dust. The mail car comes, leaves one letter, puts the flag down and goes. The pony only wants a bite of the letter, but its nose lifts the flag, and far away the dust turns round.",
+   "tags": [
+    "sandhills",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "nature",
+   "face_gif": "gallery/sandhills-mailbox.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "sandhills-mailbox-art",
+    "title": "The Last Mailbox",
+    "description": "Noon in the Nebraska Sandhills. Cloud shadows slide over dunes that wear grass instead of bare sand, and at the end of a long sand track stand one mailbox on a leaning post and a child on a pony. Far off, a small plume of dust. The mail car comes, leaves one letter, puts the flag down and goes. The pony only wants a bite of the letter, but its nose lifts the flag, and far away the dust turns round.",
+    "gif": "gallery/sandhills-mailbox-art.gif"
+   }
+  },
+  {
+   "template": "white-crane-stubble",
+   "title": "The White One",
+   "description": "A pale clear March morning in central Nebraska: one tall white whooping crane walks among hundreds of grey sandhill cranes in the corn stubble. The grey ones hop, bow and throw bits of cob in the air. A young one misses its catch and the cob lands at her feet. She looks at it, looks at him, and sends it back with one slow, perfect flick. Far off, a car has stopped with its window down.",
+   "tags": [
+    "whoopingcrane",
+    "nebraska",
+    "pixelart"
+   ],
+   "collection": "nebraska",
+   "category": "nature",
+   "face_gif": "gallery/white-crane-stubble.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "white-crane-stubble-art",
+    "title": "The White One",
+    "description": "A pale clear March morning in central Nebraska: one tall white whooping crane walks among hundreds of grey sandhill cranes in the corn stubble. The grey ones hop, bow and throw bits of cob in the air. A young one misses its catch and the cob lands at her feet. She looks at it, looks at him, and sends it back with one slow, perfect flick. Far off, a car has stopped with its window down.",
+    "gif": "gallery/white-crane-stubble-art.gif"
    }
   }
  ]
