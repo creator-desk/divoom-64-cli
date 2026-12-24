@@ -156,6 +156,21 @@ KICK = {
                ((4, 5), (4, 0))),
 }
 
+# In the art version his raised right arm has the length it has when it hangs: the pose gives the hand, and two bones
+# of BONE the elbow. (The face keeps the elbows and hands above.)
+BONE = 4.7
+RAISED = {'cheer': (9.6, 22.4), 'pump': (9.4, 18.5)}
+
+
+def elbow_of(shoulder, hand):
+    """Where the elbow of a raised arm is, on its lower side."""
+    dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
+    far = math.hypot(dx, dy)
+    if far > 2 * BONE:
+        raise ValueError(f'the hand at {hand} is {far:.1f} from the shoulder, the arm is {2 * BONE}')
+    bend = math.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return shoulder[0] + dx / 2 + dy * bend, shoulder[1] + dy / 2 - dx * bend
+
 
 def thick(points, p, w=2.0):
     """A limb: every pixel within w / 2 of the line through the points."""
@@ -200,6 +215,10 @@ def body(poses, pose, size, look, heads, pal, smile=False):
         dx, dy = neck[0] - hip[0], neck[1] - hip[1]
         far = math.hypot(dx, dy)
         sh = (neck[0] + side * 3.3 * dy / far - dx / far * 1.6, neck[1] - side * 3.3 * dx / far - dy / far * 1.6)
+        up = back and size == 1 and side > 0 and pose in RAISED
+        if up:
+            hand = RAISED[pose]
+            elbow = elbow_of(sh, hand)
         tone = shirt_d if side > 0 else shirt
         if sleeve_long:
             out = thick([at(sh), at(elbow), at(hand)], tone, w(2.9))
@@ -208,6 +227,11 @@ def body(poses, pose, size, look, heads, pal, smile=False):
             out = thick([at(sh), at(elbow), at(hand)], KICKER['F' if dim else 'f'], w(2.5))
             out.update(thick([at(sh), at([a + (b - a) * .75 for a, b in zip(sh, elbow)])], tone, w(3.4)))
             out.update(thick([at(hand), at(hand)], KICKER['f'], w(3)))
+            if up:                                   # a wrist of two pixels, and a fist of three
+                hx, hy = (math.floor(v + .5) for v in at(hand))
+                out = thick([at(sh), at(elbow)], tone, w(3.4))
+                out.update(thick([at(elbow), at(hand)], KICKER['f'], 2.1))
+                out.update({(hx + i, hy + j): KICKER['f'] for i in (-1, 0, 1) for j in (-1, 0, 1)})
         if sleeve_long:
             hx, hy = at(hand)
             x0, y0 = round(hx - 1.5), round(hy - 1.5)
