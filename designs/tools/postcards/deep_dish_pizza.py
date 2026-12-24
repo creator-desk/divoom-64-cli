@@ -542,11 +542,30 @@ def thick(a, b, ra, rb):
     return np.hypot(XX - x0 - t * dx, YY - y0 - t * dy) <= ra + (rb - ra) * t
 
 
-def arm(T, art, who, a, b, c, hand, flat=False):
-    """A sleeve from shoulder a over elbow b to wrist c, and the hand's sprite on it, its middle at c."""
+BONE = {True: 8.5, False: 6.5}                                              # the upper arm, and the forearm to the wrist: no arm changes length
+
+
+def elbow(a, c, bone, turn):
+    """The elbow between shoulder a and wrist c for two bones of one length, on the side `turn` (1 or -1)."""
+    dx, dy = c[0] - a[0], c[1] - a[1]
+    far = np.hypot(dx, dy)
+    if far > 2 * bone:
+        raise ValueError(f'the wrist at {c} is {far:.1f} from the shoulder at {a}, the arm is {2 * bone}')
+    k = np.sqrt(bone ** 2 - far ** 2 / 4) / max(far, 1e-6) * turn
+    return a[0] + dx / 2 - dy * k, a[1] + dy / 2 + dx * k
+
+
+def arm(T, art, who, a, c, hand, flat=False):
+    """A sleeve from shoulder a to wrist c, its elbow low and away from the table's middle, and the hand's sprite on it, its middle at c."""
+    turn = 1 if who == 'lifter' else -1
+    b, other = (elbow(a, c, BONE[art], t) for t in (turn, -turn))
+    if b[1] < min(a[1] - 1, other[1]):                                        # never up over the shoulder when it can hang under it
+        b = other
     name, v = CLOTH[who]
     r = 2.1 if art else 1.6
     sl = thick(a, b, r, r) | thick(b, c, r, r - 0.4)
+    near = shifted(sl, 0, 1) | shifted(sl, 0, -1) | shifted(sl, 1, 0) | shifted(sl, -1, 0)
+    T.lift(near & ~sl & T.isa(name) & (YY > a[1]), -1.2)                      # a darker edge, where the sleeve lies over the same wool
     T.put(sl, name, v)
     T.lift(sl & ~shifted(sl, 0, 1), 0.5)
     T.lift(sl & ~shifted(sl, 0, -1), -0.6)
@@ -632,13 +651,14 @@ def scene(p, art):
 
     def at(r, z):                                                              # a point on the server's own line
         return P['cx'] + side + r * np.cos(mid), P['cy'] - (z + high) * C - r * np.sin(mid) * S
-    a, b = at(R - 1, 7.5 if high < 6 else 1.0), at(R + 5, 8.5)
+    reach = float(np.clip(1.15 - high / 9.0, 0, 1))                           # down at the pan: the handle stands up to the hand and the shoulder dips
+    a, b = at(R - 1, 7.5 if high < 6 else 1.0), at(R + 5, 8.5 + (4.0 if art else 2.4) * reach)
     for d, v in ((1, 4.4), (0, 7.4)):
         trace(T, bend((a[0], a[1] + d), ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + d), (b[0], b[1] + d)), 'il_steel', v)
     n = ly + (13 if art else 9)
-    sh = (lx + (5 if art else 4), n + 4)
+    sh = (lx + (4.5 if art else 4) + reach, n + 4 + (2.0 if art else 1.2) * reach)
     hand = (b[0] - 1, b[1])
-    arm(T, art, 'lifter', sh, ((sh[0] + hand[0]) / 2 + 2, max(sh[1], hand[1]) + 1), (hand[0] - 1, hand[1] + 1), hand)
+    arm(T, art, 'lifter', sh, (hand[0] - 1, hand[1] + 1), hand)
     # the string
     tip = (P['cx'] + side - 1, P['cy'] - (high + 2.5) * C)
     root = (P['cx'] - 1, P['cy'] - 5.5 * C)
@@ -662,8 +682,7 @@ def scene(p, art):
         T.put(on, 'il_cheese', whole(6.4 - 0.5 * (XX - f[0] + YY - f[1]) - 1.2 * ((np.round(XX - f[0] - YY + f[1]) + p) % 3 == 0), 2))
     rest = q == FORK[art][0][0]
     fsh = (fx - (1 if art else 0), fy + (18 if art else 13))
-    elbow = (63, q[1] - (4 if art else 3)) if rest else (q[0] + (7 if art else 5), q[1] + (0 if q[1] > fsh[1] + 3 else 4 if art else 3))
-    arm(T, art, 'friend', fsh, elbow, (q[0] + (3.5 if rest and art else 2), q[1] - 0.5 * rest), q, rest)
+    arm(T, art, 'friend', fsh, (q[0] + (3.5 if rest and art else 2), q[1] - 0.5 * rest), q, rest)
     im = np.zeros((N, N, 3))
     T.lay(im)
     x, y = P['lamp']
