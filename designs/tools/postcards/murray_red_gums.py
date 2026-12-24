@@ -778,20 +778,43 @@ def fire(T, art, p):
 WAVE = {28: 0, 29: 1, 30: 1, 31: 0, 0: 0, 1: 1, 2: 1, 3: 0, 4: 0, 5: 1}      # poses in which the campers wave: arm in, arm out
 
 
-def arm(T, x, y, pts, who, sleeve=1):
-    for i, (dx, dy) in enumerate(pts):
-        T.dot(x + dx, y + dy, *(INK[who]['c'] if i < sleeve else INK[who]['n' if i >= len(pts) - 2 else 's']))
+BONE = 3.5                                                                # half an arm, shoulder to elbow and elbow to the middle of the hand, the same for both campers and in every pose
+WAVING = (11.5, -10.5), (12.5, -9.5)                                      # the hand held up, arm in and arm out, clear of the face and of the bird beyond
+
+
+def elbow(a, b, side):
+    """The elbow between shoulder a and hand b for an arm that goes to `side` (1 right, -1 left): below a hand held out, behind one held low; the build stops when the hand is out of reach."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    far = np.hypot(dx, dy)
+    assert far <= 2 * BONE + 0.05, ('out of reach', a, b, round(float(far), 1))
+    out = side * np.sqrt(max(BONE ** 2 - far ** 2 / 4, 0)) / far
+    return (a[0] + b[0]) / 2 - dy * out, (a[1] + b[1]) / 2 + dx * out
+
+
+def arm(T, x, y, hand, who, long=False):
+    """The near arm: a sleeve to the elbow, or down to the wrist when `long`, a forearm two pixels thick and one at the wrist, and a hand of two by two whose middle lies between pixels."""
+    (shirt, c), (skin, s), (_, light) = (INK[who][q] for q in 'csn')
+    a, b = (x + 7, y - 6), (x + hand[0], y + hand[1])
+    pts, path = [a, elbow(a, b, 1), b], []
+    for k, ((x0, y0), (x1, y1)) in enumerate(zip(pts, pts[1:])):
+        n = int(np.ceil(max(abs(x1 - x0), abs(y1 - y0), 1)))
+        path += [(int(round(x0 + (x1 - x0) * i / n)), int(round(y0 + (y1 - y0) * i / n)), abs(y1 - y0) > abs(x1 - x0), (skin, s) if k and i and not long else (shirt, c - 0.8)) for i in range(n + 1)]
+    hx, hy = int(np.floor(b[0])), int(np.floor(b[1]))
+    path = [q for q in path if not (0 <= q[0] - hx <= 1 and 0 <= q[1] - hy <= 1)]
+    for u, v, steep, (ramp, step) in path[:-1]:                           # the second pixel lies in front of a steep part and under a level one
+        T.dot(u + steep, v + (not steep), ramp, step - 0.9)
+    for u, v, _, ink in path:
+        T.dot(u, v, *ink)
+    if not (0 <= u - hx <= 1 or 0 <= v - hy <= 1):                        # a wrist that would touch the hand by a corner only
+        T.dot(min(max(u, hx), hx + 1), v, *((shirt, c - 0.8) if long else (skin, s - 0.4)))
+    for i in range(4):
+        T.dot(hx + i % 2, hy + i // 2, skin, light)
 
 
 def person(T, who, x, foot, head, body, dx=2, dy=0):
     ink = INK[who]
     T.sprite(body, x, foot, ink)
     T.sprite(HEADS[who][head], x + dx, foot - len(body) + dy, ink)
-
-
-UP = [[(7, -7), (8, -7), (9, -7), (10, -8), (11, -9), (11, -10), (11, -11), (12, -12)], [(7, -7), (8, -7), (9, -7), (10, -8), (11, -9), (12, -10), (13, -11), (14, -11)]]
-
-STEEP = [[(7, -7), (8, -7), (9, -7), (10, -8), (11, -9), (11, -10), (12, -11)], [(7, -7), (8, -7), (9, -7), (10, -8), (11, -9), (12, -10), (13, -11)]]      # an arm held up steeply, clear of the bird beyond
 
 
 def camp(T, art, p):
@@ -802,9 +825,9 @@ def camp(T, art, p):
     x, y = S['aunt']
     person(T, 'aunt', x, y, 'glad' if p in WAVE or 3 <= k <= 11 else 'on', CHAIR, 1)
     if p in WAVE:
-        arm(T, x, y, UP[WAVE[p]], 'aunt', 5)
+        arm(T, x, y, WAVING[WAVE[p]], 'aunt')
     else:
-        arm(T, x, y, [(7, -5), (8, -4), (9, -4)], 'aunt', 1)
+        arm(T, x, y, (10.5, -4.5), 'aunt', long=True)
     fire(T, art, p)
     x, y = S['uncle']
     up = 1 <= k <= 9
@@ -813,11 +836,11 @@ def camp(T, art, p):
         for dx, dy in ((14, 3 - k % 2), (16, 2 + k % 2)):
             T.dot(x + dx, y - dy, 'au_foam', 7.0)
     if p in WAVE:
-        arm(T, x, y, STEEP[1 - WAVE[p]], 'uncle', 3)
+        arm(T, x, y, WAVING[1 - WAVE[p]], 'uncle')
     elif not up:
-        arm(T, x, y, [(7, -5), (8, -4), (9, -4)], 'uncle', 1)
+        arm(T, x, y, (12.5, -4.5), 'uncle', long=True)
     else:
-        arm(T, x, y, [(7, -6), (8, -6), (9, -6)], 'uncle', 1)
+        arm(T, x, y, (10.5, -2.5), 'uncle', long=True)
 
 
 def lap(T, art, p):
@@ -869,12 +892,22 @@ def scene(p, art):
     return im
 
 
+# The 240 colours the picture was first fitted to, three numbers each: red, green and blue, two digits each and two more for the part below one, which settles near ties. Held here, so that a change in one place cannot shift a shade anywhere else.
+HELD = np.array([int(v, 16) for v in '1280 0E80 2080 1280 1480 2C80 1480 3780 3780 1980 2E80 6380 1980 7780 8880 1C80 1E80 3780 1F80 1780 2880 2280 3880 5A80 2480 3280 6680 2680 1C80 2C80 2680 2A80 4480 2680 2FD5 3480 2680 5F80 4680 2780 3680 6A80 2980 3580 3A80 2A80 3980 6E80 2C80 2080 3080 2D80 3C80 7280 2D80 5680 9580 3080 3C80 3C80 3080 4080 7680 3180 4380 6880 3380 4380 7A80 3480 3B80 3780 3680 2680 3280 3680 4680 7E80 3681 4480 3E82 3780 AB80 A780 3897 3E7B 3878 3A58 3C9D 5844 3D80 4A80 8280 3E80 2480 4080 3E91 4880 5A91 3F80 5580 7C80 4080 2280 3780 4080 2C80 2E80 4080 4680 3C80 4080 4E80 4281 4580 4A80 3E80 4680 5E80 8680 4680 7880 B480 4980 3480 3880 4980 4680 3680 4980 577D 4583 49C7 5184 87C3 4A80 4F80 4080 4C80 2C80 4280 4C98 4F9B 605B 5080 5480 4180 5280 5A80 6C80 5282 6080 4885 5380 8480 BB80 5480 3880 2C80 5480 5280 3780 5580 5880 4380 5812 59AF 8FAF 58D6 6054 53DB 5980 5C80 7880 5A80 4A80 6080 5A80 5C80 4580 5AB3 3485 4388 5C80 2E80 3D80 5C87 6A80 4C8A 6080 6080 4680 622A 6A80 76D5 6506 6715 5FDD 6580 6580 4880 65FA 54CD 6805 6763 6270 9673 6780 7F80 9E80 6878 7466 52A1 687C 3C84 44D1 6A80 4A80 4080 6A80 6980 4A80 6A81 3484 4086 6E04 7232 608B 6EC4 66E2 99A3 7064 4702 5302 7080 6D80 4C80 7129 639B 6DD2 7380 7880 8180 7389 7E77 599A 7482 7018 6EA0 7580 3E80 3380 768B 447D 4683 7780 7280 4E80 7850 79D3 6810 7869 6B34 99DB 7A80 6080 4480 7ABD 5370 5C47 7C80 4880 9080 7C80 A880 CD80 7E80 1F80 3480 7E80 7680 4F80 7EA4 86F1 625B 826E 7F2E 72A7 827D 6FE0 9A38 8280 5D80 4A80 83F0 6C1D 7496 8480 4980 3680 8480 7A80 5180 8480 8E80 9080 8680 4F80 4480 8765 7442 9385 8880 4780 4280 8980 6C80 4780 8A80 7E80 5380 8B63 7506 9AEC 8C0C 63E9 624D 8D5A 85AA 7CB5 8D88 2482 3482 9080 8480 AC80 9180 8280 5480 92C6 789A 7C30 9380 5480 3980 9480 9780 7980 9572 795F 9AAF 957E 5A80 4184 9680 9880 AB80 9772 7176 6EC0 9780 5088 4388 9810 62A0 5060 9880 7880 4A80 9880 8680 5680 9D80 8E80 B080 9E34 70B5 625B 9E80 8A80 5880 9ED6 7D0A 9AE8 A0BD 84B0 81DA A0DB 7AB0 6F46 A280 5E80 3C80 A32C 6AA5 53B6 A42A 854A 99B5 A47F 6581 3E84 A580 8F80 5C80 A675 5A85 4493 A680 8580 4C80 A78B 7548 5C27 A8B9 81D3 730C A9BA 7CE0 676D AA80 9780 B480 AC29 9106 8AA3 AC2D 7004 4796 AC80 9480 5F80 ADE9 8E52 79A4 B080 5E80 3580 B135 7B4A 5C4D B275 678A 4C95 B280 9080 5280 B28D 870A 9C80 B2C2 8875 6EA6 B2E2 78AD 4D5F B420 A7C0 96A0 B47F 7083 3C88 B480 9A80 6280 B5B4 94AC 7F97 B780 A080 B880 B784 9B7C 9118 B7FD 8697 5F6E B880 3680 3780 BB80 9F80 6680 BB8D 92EA 7267 BDB6 8CCC 67FC BE4F 74B0 5370 BE79 7B7F 4089 BF2D 8371 4E13 BFBC 9FEA 85E7 C080 BE80 C280 C0AB 9AF1 7A87 C280 6C80 3480 C280 A480 6A80 C283 A680 987A C2D5 B7D5 A02A C3AA 8F0D 5CA0 C480 AA80 BC80 C84A 9CA5 710A C87E 8680 4484 C880 A780 5E80 C976 9766 6419 CA17 A9D1 8A45 CA57 817C 5AA7 CA80 4380 3C80 CB5D A525 7D07 CE80 7A80 3980 CE80 B280 BD80 CED8 94FE 5517 D074 B343 9EE1 D07E A1D2 6D03 D27C 917F 4884 D280 C380 B680 D480 7F80 9180 D49D B194 8EC3 D4DF AAD3 75B8 D656 938F 6299 D769 BCE4 A726 D780 BA80 BE80 D791 A162 6098 DA0A B1C2 811B DA80 8980 3E80 DABA A887 68BA DC79 9C81 4C8D DCA8 BAEC 978C DD80 9B80 6E80 DEDA C537 AD46 DFCD AE6C 6DC0 E019 BA5D 8B10 E080 C280 BF80 E279 A87A 588A E2D1 B5C8 7799 E3FE C3A4 9D5B E680 9880 4380 E680 DE80 D080 E743 CEE1 B4C4 E8E6 BF72 81EA E979 B37D 6587 EA80 CB80 C080 EAD9 C691 9064 EB76 CD91 A5BB EBC0 D84A B260 EC80 A280 A780 EE4B D284 C3A2 EE80 B880 8C80 F06C BE79 728A F081 DE76 B984 F280 A680 4880 F280 EC80 DD80 F328 D8ED C66A F580 B280 5780 F662 CA6B 7E93 F665 C4A3 9A7E F853 D358 8E9B F880 BE80 6680 F9C5 DBBA 9F6A FA80 CE80 5980 FA80 EA80 C680 FB80 CE80 C480 FB80 EE80 CE80 FC80 CA80 7580 FF80 D680 8480 FF80 DE80 9880'.split()]).reshape(-1, 3)
+
+
+def hold(im):
+    """Every pixel in the nearest of the held colours."""
+    near = ((im[..., None, :] - HELD // 256 - (HELD % 256 - 127.5) / 256) ** 2).sum(-1).argmin(-1)
+    return HELD[near] // 256
+
+
 _CACHE = {}
 
 
 def film(art):
     if art not in _CACHE:
-        poses = {p: np.clip(scene(p, art), 0, 255).round() for p in range(BEATS)}
+        poses = {p: hold(np.clip(scene(p, art), 0, 255).round()) for p in range(BEATS)}
         _CACHE[art] = np.stack([poses[beat(k)] for k in range(FRAMES)])
     return _CACHE[art]
 
