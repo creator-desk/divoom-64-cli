@@ -485,6 +485,11 @@
    "id": "mississippi",
    "title": "Mississippi",
    "about": "Mississippi in late winter: a juke joint at night, hot tamales, camellias in bloom and an island of white sand."
+  },
+  {
+   "id": "netherlands",
+   "title": "Netherlands",
+   "about": "The Netherlands in spring: orange boats on a canal, striped tulip fields, waiting cyclists and a walk over the sea floor."
   }
  ],
  "designs": [
@@ -27775,6 +27780,328 @@
     "title": "Peeper Pond",
     "description": "A mild February night by a roadside pond in Mississippi. Tiny tan frogs call in turn, each throat swelling into a pale bubble. A child's torch comes over the water to find one, and the whole pond falls silent. Only when the light goes back down does the smallest frog start again, right beside the boots.",
     "gif": "gallery/peeper-pond-art.gif"
+   }
+  },
+  {
+   "template": "storm-barrier",
+   "title": "The Storm Gates",
+   "description": "The gates of the Eastern Scheldt barrier come down one after another as a grey swell bursts against them. A gull tired of the wind settles on the calm water behind. Then the gates go up, the tide sets off with the gull on it, and it decides the wind was more fun.",
+   "tags": [
+    "stormsurge",
+    "gulls",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "nature",
+   "face_gif": "gallery/storm-barrier.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "storm-barrier-art",
+    "title": "The Storm Gates",
+    "description": "The gates of the Eastern Scheldt barrier come down one after another as a grey swell bursts against them. A gull tired of the wind settles on the calm water behind. Then the gates go up, the tide sets off with the gull on it, and it decides the wind was more fun.",
+    "gif": "gallery/storm-barrier-art.gif"
+   }
+  },
+  {
+   "template": "giethoorn-punt",
+   "title": "Village without a Road",
+   "description": "No road leads to this house in Giethoorn, so the boat is the post. Late one morning a flat wooden punt slides past the thatched farmhouse, and a postal worker hurries after it along the path, over one small bridge after another. It is the ducks that help: five of them scatter before the bow, the punter lifts the pole and lets the boat glide, and a letter catches up.",
+   "tags": [
+    "giethoorn",
+    "netherlands",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "creative",
+   "face_gif": "gallery/giethoorn-punt.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "giethoorn-punt-art",
+    "title": "Village without a Road",
+    "description": "No road leads to this house in Giethoorn, so the boat is the post. Late one morning a flat wooden punt slides past the thatched farmhouse, and a postal worker hurries after it along the path, over one small bridge after another. It is the ducks that help: five of them scatter before the bow, the punter lifts the pole and lets the boat glide, and a letter catches up.",
+    "gif": "gallery/giethoorn-punt-art.gif"
+   }
+  },
+  {
+   "template": "utrecht-wharf",
+   "title": "Down by the Water",
+   "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand free.",
+   "tags": [
+    "utrecht",
+    "netherlands",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "creative",
+   "face_gif": "gallery/utrecht-wharf.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "utrecht-wharf-art",
+    "title": "Down by the Water",
+    "description": "In Utrecht the canal has two streets, one at the water and one a storey above it. On the first warm evening of the year the cellar doors glow and the tables are out on the old wharf. A child up at the railing throws a paper plane down to the table. It sails past, out over the water, and somebody in a passing canoe has a hand free.",
+    "gif": "gallery/utrecht-wharf-art.gif"
+   }
+  },
+  {
+   "template": "kings-day-boats",
+   "title": "King's Day",
+   "description": "Noon on 27 April in Amsterdam: small open boats jam a canal from wall to wall, everybody in orange, and a dog in a big paper ruff keeps the bow. A streamer let go from the bridge settles on the ruff. Above it a trumpeter takes a very deep breath, and the streamer is gone. The next note comes out as a streamer.",
+   "tags": [
+    "kingsday",
+    "amsterdam",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "holiday",
+   "face_gif": "gallery/kings-day-boats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "kings-day-boats-art",
+    "title": "King's Day",
+    "description": "Noon on 27 April in Amsterdam: small open boats jam a canal from wall to wall, everybody in orange, and a dog in a big paper ruff keeps the bow. A streamer let go from the bridge settles on the ruff. Above it a trumpeter takes a very deep breath, and the streamer is gone. The next note comes out as a streamer.",
+    "gif": "gallery/kings-day-boats-art.gif"
+   }
+  },
+  {
+   "template": "tulip-heading",
+   "title": "Heading the Tulips",
+   "description": "Late April in the bulb fields: a tall narrow machine rolls down the stripes and clips off the flowers, and red and yellow petals tumble into the furrow behind it. A hare sits up to watch. The driver looks round, lifts the bar for a moment, and one tulip is left standing. The hare has been counting on that.",
+   "tags": [
+    "tulips",
+    "hare",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "nature",
+   "face_gif": "gallery/tulip-heading.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "tulip-heading-art",
+    "title": "Heading the Tulips",
+    "description": "Late April in the bulb fields: a tall narrow machine rolls down the stripes and clips off the flowers, and red and yellow petals tumble into the furrow behind it. A hare sits up to watch. The driver looks round, lifts the bar for a moment, and one tulip is left standing. The hare has been counting on that.",
+    "gif": "gallery/tulip-heading-art.gif"
+   }
+  },
+  {
+   "template": "godwit-meadow",
+   "title": "Meadow Birds",
+   "description": "Early on a wet Dutch meadow in late April, dew on the grass and mist over the ditches. A black-tailed godwit on a leaning gate calls and puts up one wing, and a farmer swings the tractor wide round a marked nest where its mate sits tight. The farmer lifts a hand, the godwit folds its wing: traffic directed. Lapwings tumble behind.",
+   "tags": [
+    "godwit",
+    "lapwing",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "nature",
+   "face_gif": "gallery/godwit-meadow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "godwit-meadow-art",
+    "title": "Meadow Birds",
+    "description": "Early on a wet Dutch meadow in late April, dew on the grass and mist over the ditches. A black-tailed godwit on a leaning gate calls and puts up one wing, and a farmer swings the tractor wide round a marked nest where its mate sits tight. The farmer lifts a hand, the godwit folds its wing: traffic directed. Lapwings tumble behind.",
+    "gif": "gallery/godwit-meadow-art.gif"
+   }
+  },
+  {
+   "template": "wadden-walk",
+   "title": "Walking to the Island",
+   "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes out in one sock, is pulled free, and waits until nobody is looking.",
+   "tags": [
+    "waddensea",
+    "lowtide",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "nature",
+   "face_gif": "gallery/wadden-walk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "wadden-walk-art",
+    "title": "Walking to the Island",
+    "description": "Low tide on the Wadden Sea: a few walkers in bright jackets cross the bare sea floor to a low green island, with the whole sky under their feet. The guide sounds a knee-deep channel. A child jumps in the softest mud there is, comes out in one sock, is pulled free, and waits until nobody is looking.",
+    "gif": "gallery/wadden-walk-art.gif"
+   }
+  },
+  {
+   "template": "drawbridge-bikes",
+   "title": "Bridge Open",
+   "description": "Late afternoon in the Netherlands, and a white wooden drawbridge stands wide open. Dozens of cyclists wait with one foot on the ground, one with a cello, one with a crate of puppies, and every head follows the reason: one very small rowing boat, in no hurry at all. At last it is past and the deck starts down. Then the next one comes.",
+   "tags": [
+    "netherlands",
+    "cycling",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "creative",
+   "face_gif": "gallery/drawbridge-bikes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "drawbridge-bikes-art",
+    "title": "Bridge Open",
+    "description": "Late afternoon in the Netherlands, and a white wooden drawbridge stands wide open. Dozens of cyclists wait with one foot on the ground, one with a cello, one with a crate of puppies, and every head follows the reason: one very small rowing boat, in no hurry at all. At last it is past and the deck starts down. Then the next one comes.",
+    "gif": "gallery/drawbridge-bikes-art.gif"
+   }
+  },
+  {
+   "template": "frisian-sails",
+   "title": "Brown Sails",
+   "description": "Broad old cargo boats with rust-brown sails race over a lake in Friesland. At the buoy the big one leans over hard, everybody climbs to the high side, and still she leans. Then the smallest of the crew scrambles up, sits down, and the boat comes upright. The duck on the buoy has seen it all before.",
+   "tags": [
+    "friesland",
+    "sailing",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "nature",
+   "face_gif": "gallery/frisian-sails.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "frisian-sails-art",
+    "title": "Brown Sails",
+    "description": "Broad old cargo boats with rust-brown sails race over a lake in Friesland. At the buoy the big one leans over hard, everybody climbs to the high side, and still she leans. Then the smallest of the crew scrambles up, sits down, and the boat comes upright. The duck on the buoy has seen it all before.",
+    "gif": "gallery/frisian-sails-art.gif"
+   }
+  },
+  {
+   "template": "afsluitdijk-headwind",
+   "title": "Headwind",
+   "description": "Dead straight to the horizon, sea on one side, lake on the other, and the wind right in front. A cyclist and a gull both work with all their might and get nowhere. A gust sets the gull down in the front basket, and for a while somebody gets a lift.",
+   "tags": [
+    "afsluitdijk",
+    "cycling",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "nature",
+   "face_gif": "gallery/afsluitdijk-headwind.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "afsluitdijk-headwind-art",
+    "title": "Headwind",
+    "description": "Dead straight to the horizon, sea on one side, lake on the other, and the wind right in front. A cyclist and a gull both work with all their might and get nowhere. A gust sets the gull down in the front basket, and for a while somebody gets a lift.",
+    "gif": "gallery/afsluitdijk-headwind-art.gif"
+   }
+  },
+  {
+   "template": "veluwe-piglets",
+   "title": "Piglets on the Sand",
+   "description": "Sunrise on a drifting sand of the Veluwe: a wild boar leads five striped piglets in single file, long blue shadows beside them. The last one stops for a pine cone. The others are gone. It gallops, trips, stands up with sand on its snout, and somebody has waited.",
+   "tags": [
+    "wildboar",
+    "veluwe",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "nature",
+   "face_gif": "gallery/veluwe-piglets.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "veluwe-piglets-art",
+    "title": "Piglets on the Sand",
+    "description": "Sunrise on a drifting sand of the Veluwe: a wild boar leads five striped piglets in single file, long blue shadows beside them. The last one stops for a pine cone. The others are gone. It gallops, trips, stands up with sand on its snout, and somebody has waited.",
+    "gif": "gallery/veluwe-piglets-art.gif"
+   }
+  },
+  {
+   "template": "blanket-market",
+   "title": "Blanket Market",
+   "description": "Mid-morning on King's Day in Amsterdam: two children keep shop on a yellow blanket full of old toys, orange bunting overhead, and one of them plays a very small violin. A grandfather stops at a fine green hat. He feels his own head, and understands. He pays, he puts it on, he takes it off to the music, and sets it down to clap. Oh dear.",
+   "tags": [
+    "kingsday",
+    "amsterdam",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "holiday",
+   "face_gif": "gallery/blanket-market.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "blanket-market-art",
+    "title": "Blanket Market",
+    "description": "Mid-morning on King's Day in Amsterdam: two children keep shop on a yellow blanket full of old toys, orange bunting overhead, and one of them plays a very small violin. A grandfather stops at a fine green hat. He feels his own head, and understands. He pays, he puts it on, he takes it off to the music, and sets it down to clap. Oh dear.",
+    "gif": "gallery/blanket-market-art.gif"
+   }
+  },
+  {
+   "template": "flower-auction",
+   "title": "Flowers before Dawn",
+   "description": "Before sunrise in a flower hall in the Netherlands: long trains of carts loaded with roses, tulips and sunflowers glide past each other under cold lamps. On one of them, between two buckets of tulips, a cat is asleep. The driver coming the other way starts to wave. A finger goes to the lips, everybody slows down, and all those flowers go by on tiptoe.",
+   "tags": [
+    "flowers",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "creative",
+   "face_gif": "gallery/flower-auction.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "flower-auction-art",
+    "title": "Flowers before Dawn",
+    "description": "Before sunrise in a flower hall in the Netherlands: long trains of carts loaded with roses, tulips and sunflowers glide past each other under cold lamps. On one of them, between two buckets of tulips, a cat is asleep. The driver coming the other way starts to wave. A finger goes to the lips, everybody slows down, and all those flowers go by on tiptoe.",
+    "gif": "gallery/flower-auction-art.gif"
+   }
+  },
+  {
+   "template": "poffertjes-pan",
+   "title": "Little Pancakes",
+   "description": "A Dutch pancake stall in spring: a round black iron pan full of tiny pancakes, a warm lamp, one fork. The cook runs along the row like a drummer and six of them turn over. Then six of them jump. The last one has always wanted to fly. Butter, a flurry of powdered sugar, and this plate is for you.",
+   "tags": [
+    "poffertjes",
+    "pancakes",
+    "pixelart"
+   ],
+   "collection": "netherlands",
+   "category": "creative",
+   "face_gif": "gallery/poffertjes-pan.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "poffertjes-pan-art",
+    "title": "Little Pancakes",
+    "description": "A Dutch pancake stall in spring: a round black iron pan full of tiny pancakes, a warm lamp, one fork. The cook runs along the row like a drummer and six of them turn over. Then six of them jump. The last one has always wanted to fly. Butter, a flurry of powdered sugar, and this plate is for you.",
+    "gif": "gallery/poffertjes-pan-art.gif"
    }
   }
  ]
