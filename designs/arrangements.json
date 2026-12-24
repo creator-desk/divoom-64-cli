@@ -72,7 +72,8 @@
   "soundtrack-france": {"title": "Mimosa Light", "bridge": "hearthside"},
   "soundtrack-mexico": {"title": "Monarch Season", "bridge": "tide"},
   "soundtrack-mississippi": {"title": "Delta Night", "bridge": "nocturne"},
-  "soundtrack-netherlands": {"title": "Polder Wind", "bridge": "postcard"}
+  "soundtrack-netherlands": {"title": "Polder Wind", "bridge": "postcard"},
+  "soundtrack-ohio": {"title": "Vernal Pool", "bridge": "golden"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
