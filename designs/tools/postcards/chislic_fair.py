@@ -284,7 +284,7 @@ def stroke(T, a, b, ra, rb, ramp, lit, dark):
 
 def cook(T, P, p):
     x, foot = P['cook']
-    T.sprite(COOK, x, foot, COOK_INKS)
+    T.sprite(COOK, x + P['walk'][p], foot, COOK_INKS)
 
 
 # ---- the grill
@@ -394,12 +394,30 @@ def hold(P, p):
             return (round(x + (x1 - x) * u), round(y + (y1 - y) * u - 2 + (u > 0.9))), 4, None
 
 
+BONE = 7.0                            # the cook's upper arm and forearm
+STEP = {True: [3] * 8 + [2, 1] + [0] * 6 + [1, 2, 3, 4] + [5] * 8 + [4, 4, 3, 3],            # the cook walks along the grill with the tongs, a column a pose at most
+        False: [0] * 16 + [1, 2, 3, 4] + [5] * 8 + [4, 3, 2, 1]}
+
+
+def grip(P, p):
+    """The hand on the tongs. They keep their length and stand steeper the nearer the skewer, so the hand is always in front of the shoulder."""
+    (tx, ty), _, _ = hold(P, p)
+    far, mid, near = (P['skewers'][i] + lean(7) for i in (1, 2, 3))
+    dx = round(float(np.interp(tx, (far, mid, near), P['slant'])))
+    return tx + dx, ty - round(math.sqrt(P['tongs'] ** 2 - dx ** 2))
+
+
 def arm(T, P, p):
-    """The cook's working arm and the tongs."""
+    """The cook's working arm, two equal bones, and the tongs. The elbow is always behind the hand and below the line from the shoulder."""
     (tx, ty), wide, _ = hold(P, p)
     x, foot = P['cook']
-    s, h = (x + 2, foot - 9), (tx + 5, ty - 8)
-    e = ((s[0] + h[0]) / 2 - 1.5, (s[1] + h[1]) / 2 + 2.0)
+    s, h = (x + 2 + P['walk'][p], foot - 9), grip(P, p)
+    ax, ay = h[0] - s[0], h[1] - s[1]
+    d = math.hypot(ax, ay)
+    if d > 2 * BONE or ax >= 0:
+        raise ValueError(f'pose {p}: the hand is {ax}, {ay} from the shoulder; the arm is {2 * BONE} long and reaches to the left')
+    out = math.sqrt(BONE ** 2 - d * d / 4) / d
+    e = ((s[0] + h[0]) / 2 + ay * out, (s[1] + h[1]) / 2 - ax * out)
     stroke(T, s, e, 2.1, 1.7, 'sd_cool', 6.4, 4.4)
     stroke(T, e, h, 1.5, 1.2, 'sd_skin', 7.2, 5.4)
     for side, step in ((1, 6.4), (-1, 8.4)):
@@ -479,10 +497,10 @@ def awning(T, P):
 
 
 PLAN = {
-    True: dict(sky=[(0, 2.5), (8, 3.75), (18, 6.0), (26, 8.0), (31, 9.5)], horizon=30, wheel=(12.5, 20.5, 9.5, 0.94), cabin=3, spoke=7.0, rim=8.8, child=(29, 34), balloon=(35, 17), draught=42, dip=1, tug=3, small=0, cook=(46, 35), bed=38, cubes=4, handle=6,
+    True: dict(sky=[(0, 2.5), (8, 3.75), (18, 6.0), (26, 8.0), (31, 9.5)], horizon=30, wheel=(12.5, 20.5, 9.5, 0.94), cabin=3, spoke=7.0, rim=8.8, child=(29, 34), balloon=(35, 17), draught=42, dip=1, tug=3, small=0, cook=(45, 35), walk=STEP[True], tongs=10.4, slant=(7, 4, 1), bed=38, cubes=4, handle=6,
                skewers=[23, 33, 42, 52, 61], end=11, seams=(44, 53), plate=(5, 57), crackers=[(0, 53), (6, 55)], served=(1, 59), awning=4, climb=2.2, smoke_top=6,
                strings=[(-6, 2, 37, 5, 5, 6), (37, 5, 70, 2, 5, 5)]),
-    False: dict(sky=[(0, 1.5), (12, 3.0), (24, 4.75), (30, 7.0), (37, 9.5)], horizon=38, wheel=(8.5, 35.5, 7.0, 0.95), cabin=2, spoke=5.4, rim=7.6, child=(27, 42), balloon=(31, 34), draught=42, dip=0, tug=1, small=1, cook=(47, 43), bed=46, cubes=3, handle=3,
+    False: dict(sky=[(0, 1.5), (12, 3.0), (24, 4.75), (30, 7.0), (37, 9.5)], horizon=38, wheel=(8.5, 35.5, 7.0, 0.95), cabin=2, spoke=5.4, rim=7.6, child=(27, 42), balloon=(31, 34), draught=42, dip=0, tug=1, small=1, cook=(44, 47), walk=STEP[False], tongs=7.8, slant=(5, 5, 1), bed=46, cubes=3, handle=3,
                 skewers=[22, 32, 41, 51, 60], end=12, seams=(52,), plate=(5, 58), crackers=[(0, 54), (6, 56)], served=(1, 60), awning=3, climb=1.5, smoke_top=28,
                 strings=[(-1, 21, 64, 21, 4.6, 8)])}
 
