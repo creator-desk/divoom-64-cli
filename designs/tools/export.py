@@ -198,6 +198,8 @@ COLLECTIONS = [
      "Iowa in February: a sandwich wider than its bun, piglets in the straw, a full snow moon and glass skywalks."),
     ("wisconsin", "Wisconsin",
      "Wisconsin in January: iceboats on the lake, pond hockey, a Friday fish fry and blue ice caves."),
+    ("italy", "Italy",
+     "Italy in May: stone cone roofs, pasta made in the street, a volcano throwing sparks and a wood-fired pizza oven."),
 ]
 
 MEMBERS = {
@@ -479,6 +481,9 @@ MEMBERS = {
                  "supper-club-fish-fry", "ski-jump-night", "morning-milking", "flying-squirrels",
                  "custard-stand-snow", "snow-carvers", "kites-on-ice", "fresh-curds", "willow-river-swans",
                  "cana-island-ice"],
+    "italy": ["alberobello-trulli", "bari-orecchiette", "vernazza-harbour", "matera-dusk", "cremona-violin",
+                 "dolomites-meadow", "stromboli-sparks", "como-ferry", "appian-way-pines", "bologna-porticoes",
+                 "naples-pizza-oven", "abruzzo-bear", "sardinia-cove", "vercelli-rice-fields"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

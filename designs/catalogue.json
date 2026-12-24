@@ -455,6 +455,11 @@
    "id": "wisconsin",
    "title": "Wisconsin",
    "about": "Wisconsin in January: iceboats on the lake, pond hockey, a Friday fish fry and blue ice caves."
+  },
+  {
+   "id": "italy",
+   "title": "Italy",
+   "about": "Italy in May: stone cone roofs, pasta made in the street, a volcano throwing sparks and a wood-fired pizza oven."
   }
  ],
  "designs": [
@@ -25805,6 +25810,328 @@
     "title": "Cana Island",
     "description": "A white lighthouse and its keeper's house stand among cedars on the Door County shore, every branch and stone glazed with ice. Spray freezes on a walker's waving mitten, and the coat of ice slips off whole and waves back.",
     "gif": "gallery/cana-island-ice-art.gif"
+   }
+  },
+  {
+   "template": "alberobello-trulli",
+   "title": "Stone Cones",
+   "description": "Morning in a lane of white round houses with grey stone cones in Alberobello, geraniums on the steps. A man on a ladder pushes a roof stone home, and another one slides out on the far side of the same ring, right beside a cat that likes to rub its cheek on things.",
+   "tags": [
+    "alberobello",
+    "trulli",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/alberobello-trulli.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "alberobello-trulli-art",
+    "title": "Stone Cones",
+    "description": "Morning in a lane of white round houses with grey stone cones in Alberobello, geraniums on the steps. A man on a ladder pushes a roof stone home, and another one slides out on the far side of the same ring, right beside a cat that likes to rub its cheek on things.",
+    "gif": "gallery/alberobello-trulli-art.gif"
+   }
+  },
+  {
+   "template": "bari-orecchiette",
+   "title": "Pasta in the Street",
+   "description": "In a white stone lane in old Bari two women press little ears of pasta with their thumbs, and trays of it dry in the sun. A grandchild holds up a huge lopsided one, and a cat kneads along under the table.",
+   "tags": [
+    "bari",
+    "pasta",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/bari-orecchiette.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "bari-orecchiette-art",
+    "title": "Pasta in the Street",
+    "description": "In a white stone lane in old Bari two women press little ears of pasta with their thumbs, and trays of it dry in the sun. A grandchild holds up a huge lopsided one, and a cat kneads along under the table.",
+    "gif": "gallery/bari-orecchiette-art.gif"
+   }
+  },
+  {
+   "template": "vernazza-harbour",
+   "title": "The Little Harbour",
+   "description": "Evening in the tiny harbour of Vernazza: small boats lie on the stones, tall pink and yellow houses stand close behind, and children jump off the breakwater one after another. The smallest takes the lowest step and makes the greatest splash.",
+   "tags": [
+    "vernazza",
+    "harbour",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/vernazza-harbour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "vernazza-harbour-art",
+    "title": "The Little Harbour",
+    "description": "Evening in the tiny harbour of Vernazza: small boats lie on the stones, tall pink and yellow houses stand close behind, and children jump off the breakwater one after another. The smallest takes the lowest step and makes the greatest splash.",
+    "gif": "gallery/vernazza-harbour-art.gif"
+   }
+  },
+  {
+   "template": "matera-dusk",
+   "title": "Falcons over Matera",
+   "description": "Pale cave houses stand on each other like steps in the rose dusk of Matera. A small falcon comes home and finds a head looking out of its hole. It wheels round and tries again, the other makes room, and windows light one by one.",
+   "tags": [
+    "matera",
+    "falcon",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/matera-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "matera-dusk-art",
+    "title": "Falcons over Matera",
+    "description": "Pale cave houses stand on each other like steps in the rose dusk of Matera. A small falcon comes home and finds a head looking out of its hole. It wheels round and tries again, the other makes room, and windows light one by one.",
+    "gif": "gallery/matera-dusk-art.gif"
+   }
+  },
+  {
+   "template": "cremona-violin",
+   "title": "The Violin Maker",
+   "description": "Afternoon sun falls into a violin maker's workshop in Cremona, where varnished violins turn on a line in the window. An apprentice draws the bow, the maker draws a curl of pale wood just as long, and a cat asleep in the shavings gets it.",
+   "tags": [
+    "violin",
+    "cremona",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/cremona-violin.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "cremona-violin-art",
+    "title": "The Violin Maker",
+    "description": "Afternoon sun falls into a violin maker's workshop in Cremona, where varnished violins turn on a line in the window. An apprentice draws the bow, the maker draws a curl of pale wood just as long, and a cat asleep in the shavings gets it.",
+    "gif": "gallery/cremona-violin-art.gif"
+   }
+  },
+  {
+   "template": "dolomites-meadow",
+   "title": "Meadows under the Dolomites",
+   "description": "Sassolungo turns rose in the last sun over a high meadow of dandelions, crocuses and an old hay hut. A marmot stands guard on a stone. A cloud hides the sun, the flowers shut, and a young marmot thinks it broke one.",
+   "tags": [
+    "dolomites",
+    "marmot",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "nature",
+   "face_gif": "gallery/dolomites-meadow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "dolomites-meadow-art",
+    "title": "Meadows under the Dolomites",
+    "description": "Sassolungo turns rose in the last sun over a high meadow of dandelions, crocuses and an old hay hut. A marmot stands guard on a stone. A cloud hides the sun, the flowers shut, and a young marmot thinks it broke one.",
+    "gif": "gallery/dolomites-meadow-art.gif"
+   }
+  },
+  {
+   "template": "stromboli-sparks",
+   "title": "Stromboli at Night",
+   "description": "Stromboli throws up a fountain of red sparks over a calm night sea, and embers roll down its bare slope to the water. Four watchers in a small boat with one lamp see it all, except the one who had just turned away to pour.",
+   "tags": [
+    "stromboli",
+    "volcano",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "nature",
+   "face_gif": "gallery/stromboli-sparks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "stromboli-sparks-art",
+    "title": "Stromboli at Night",
+    "description": "Stromboli throws up a fountain of red sparks over a calm night sea, and embers roll down its bare slope to the water. Four watchers in a small boat with one lamp see it all, except the one who had just turned away to pour.",
+    "gif": "gallery/stromboli-sparks-art.gif"
+   }
+  },
+  {
+   "template": "como-ferry",
+   "title": "Ferry on Lake Como",
+   "description": "A small white ferry crosses deep blue Lake Como toward a village of ochre houses under steep green mountains, and a rower pulls hard in its wake. Then the wake itself picks up the little boat and carries it past, feet up.",
+   "tags": [
+    "lakecomo",
+    "rowing",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/como-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "como-ferry-art",
+    "title": "Ferry on Lake Como",
+    "description": "A small white ferry crosses deep blue Lake Como toward a village of ochre houses under steep green mountains, and a rower pulls hard in its wake. Then the wake itself picks up the little boat and carries it past, feet up.",
+    "gif": "gallery/como-ferry-art.gif"
+   }
+  },
+  {
+   "template": "appian-way-pines",
+   "title": "The Old Road",
+   "description": "Umbrella pines line the worn black stones of the Appian Way outside Rome at sunrise while a flock of sheep crosses and a cyclist waits with one foot down. The last sheep stops to stare, and the whole flock comes back to fetch it.",
+   "tags": [
+    "rome",
+    "sheep",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "nature",
+   "face_gif": "gallery/appian-way-pines.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "appian-way-pines-art",
+    "title": "The Old Road",
+    "description": "Umbrella pines line the worn black stones of the Appian Way outside Rome at sunrise while a flock of sheep crosses and a cyclist waits with one foot down. The last sheep stops to stare, and the whole flock comes back to fetch it.",
+    "gif": "gallery/appian-way-pines-art.gif"
+   }
+  },
+  {
+   "template": "bologna-porticoes",
+   "title": "Rain under the Arches",
+   "description": "Rain bounces in the street while people stroll dry under the long orange arcades of Bologna, past a glowing delicatessen window. One of them carries an open umbrella where not a drop falls, and folds it, politely, for a cyclist with a loaf at the one spot where it was needed.",
+   "tags": [
+    "bologna",
+    "rain",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/bologna-porticoes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "bologna-porticoes-art",
+    "title": "Rain under the Arches",
+    "description": "Rain bounces in the street while people stroll dry under the long orange arcades of Bologna, past a glowing delicatessen window. One of them carries an open umbrella where not a drop falls, and folds it, politely, for a cyclist with a loaf at the one spot where it was needed.",
+    "gif": "gallery/bologna-porticoes-art.gif"
+   }
+  },
+  {
+   "template": "naples-pizza-oven",
+   "title": "The Pizza Oven",
+   "description": "In Naples a pizza maker spins dough in the air beside a domed oven with a roaring wood fire, and slides a pizza in. The crust puffs up in seconds. The last throw goes so high that the pizza is served before the dough comes down, as wide as a tablecloth.",
+   "tags": [
+    "naples",
+    "pizza",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "creative",
+   "face_gif": "gallery/naples-pizza-oven.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "naples-pizza-oven-art",
+    "title": "The Pizza Oven",
+    "description": "In Naples a pizza maker spins dough in the air beside a domed oven with a roaring wood fire, and slides a pizza in. The crust puffs up in seconds. The last throw goes so high that the pizza is served before the dough comes down, as wide as a tablecloth.",
+    "gif": "gallery/naples-pizza-oven-art.gif"
+   }
+  },
+  {
+   "template": "abruzzo-bear",
+   "title": "Bears of Abruzzo",
+   "description": "A brown bear and her two cubs cross a flowering mountain meadow in Abruzzo at first light, under fresh green beech woods and a last patch of snow. One cub stops to box a dandelion clock, a seed settles on its nose, and one good sneeze empties the clocks beside it.",
+   "tags": [
+    "abruzzo",
+    "bears",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "nature",
+   "face_gif": "gallery/abruzzo-bear.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "abruzzo-bear-art",
+    "title": "Bears of Abruzzo",
+    "description": "A brown bear and her two cubs cross a flowering mountain meadow in Abruzzo at first light, under fresh green beech woods and a last patch of snow. One cub stops to box a dandelion clock, a seed settles on its nose, and one good sneeze empties the clocks beside it.",
+    "gif": "gallery/abruzzo-bear-art.gif"
+   }
+  },
+  {
+   "template": "sardinia-cove",
+   "title": "The Turquoise Cove",
+   "description": "A wooden boat seems to float in the air over perfectly clear water, its shadow lying on the sand far below, under white limestone cliffs in Sardinia. The shadow of a waving hand scares a little fish out of the boat's shade, so it moves in under a swimmer.",
+   "tags": [
+    "sardinia",
+    "cove",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "nature",
+   "face_gif": "gallery/sardinia-cove.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "sardinia-cove-art",
+    "title": "The Turquoise Cove",
+    "description": "A wooden boat seems to float in the air over perfectly clear water, its shadow lying on the sand far below, under white limestone cliffs in Sardinia. The shadow of a waving hand scares a little fish out of the boat's shade, so it moves in under a swimmer.",
+    "gif": "gallery/sardinia-cove-art.gif"
+   }
+  },
+  {
+   "template": "vercelli-rice-fields",
+   "title": "The Chequered Sea",
+   "description": "Flooded rice fields near Vercelli lie like square mirrors at the foot of snowy Monte Rosa at sunrise. On a narrow bank a farmer and an egret keep stopping for each other.",
+   "tags": [
+    "vercelli",
+    "egret",
+    "pixelart"
+   ],
+   "collection": "italy",
+   "category": "nature",
+   "face_gif": "gallery/vercelli-rice-fields.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "vercelli-rice-fields-art",
+    "title": "The Chequered Sea",
+    "description": "Flooded rice fields near Vercelli lie like square mirrors at the foot of snowy Monte Rosa at sunrise. On a narrow bank a farmer and an egret keep stopping for each other.",
+    "gif": "gallery/vercelli-rice-fields-art.gif"
    }
   }
  ]
