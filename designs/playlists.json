@@ -1495,6 +1495,28 @@
     "chandeleur-crepes-art",
     "paris-arcade-art"
    ]
+  },
+  {
+   "id": "mexico",
+   "title": "Mexico",
+   "description": "Mexico in March: a forest full of monarch butterflies, whale calves in a desert lagoon, painted flower boats and tortillas off the griddle, in animated pixel art.",
+   "soundtrack": "soundtrack-mexico",
+   "designs": [
+    "grey-whale-lagoon-art",
+    "blue-corn-tortillas-art",
+    "axolotl-canal-art",
+    "xochimilco-boats-art",
+    "monarch-firs-art",
+    "quebrada-divers-art",
+    "mole-market-art",
+    "blue-agave-rows-art",
+    "guanajuato-dusk-art",
+    "talavera-painter-art",
+    "copper-canyon-rail-art",
+    "balloon-seller-art",
+    "bacalar-lagoon-art",
+    "cortez-cactus-island-art"
+   ]
   }
  ]
 }
