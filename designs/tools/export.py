@@ -184,6 +184,8 @@ COLLECTIONS = [
      "Alabama in November: sunset over Mobile Bay, a pecan harvest, an old furnace at dusk and dolphins in a pass."),
     ("germany", "Germany",
      "Germany in late winter: a castle in the Rhine, a steam train in snow, torches in an icy gorge and a Carnival float."),
+    ("pennsylvania", "Pennsylvania",
+     "Pennsylvania in December: a white gorge, an old brick alley, boathouses in lights, warm pretzels and eagles on the ice."),
 ]
 
 MEMBERS = {
@@ -439,6 +441,10 @@ MEMBERS = {
     "germany": ["rose-monday", "rhine-castle", "bastei-fog", "brocken-steam", "partnach-torches",
                  "speicherstadt-dusk", "cuckoo-clock-bench", "hallig-storm-tide", "oberbaum-bridge",
                  "rothenburg-snow", "ruegen-chalk", "moselle-loop", "spreewald-punt", "koenigssee-echo"],
+    "pennsylvania": ["pine-creek-gorge-snow", "elfreths-alley-snow", "cheesesteak-griddle", "boathouse-row-lights",
+                 "duquesne-incline-snow", "lehigh-gorge-train", "kinzua-skywalk", "hex-sign-barns",
+                 "ohiopyle-falls", "three-sisters-bridges", "water-gap-eagles", "rockville-bridge-snow",
+                 "pretzel-bakery", "italian-market-fires"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
