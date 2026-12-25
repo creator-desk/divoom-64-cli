@@ -321,8 +321,19 @@ FAMILY = [".........",      # a child up on a parent's shoulders: the child's he
           ".XXXXXXX.",      # the coat flaring at the hem
           "...X.X...",
           "..XX.XX.."]      # boots
-WAVE = [[(7, 4), (8, 3), (8, 2), (8, 1)],                    # the arm straight up
-        [(7, 4), (8, 3), (9, 2), (9, 1)]]                    # and out: waving
+CHILD = ["....H....",       # the child in colours of its own, or parent and child read as one
+         "...HHH...",       # figure with three arms: bobble hat, hair, face, coat with the legs in
+         "...KFF...",       # front of the parent's shoulders, boots
+         "...KFF...",
+         "....F....",
+         "..CCCCC..",
+         "...CCC...",
+         "CCCCCCCCC",
+         "C.......C",
+         "K.......K"]
+CHILD_COLOURS = {'H': '#2F6E86', 'K': '#2A1826', 'F': '#C08058', 'C': '#8E2C44'}
+WAVE = [[(7, 5), (8, 5), (8, 4), (8, 3), (8, 2)],            # upper arm out, forearm up, the mitten last
+        [(7, 5), (8, 5), (8, 4), (9, 4), (9, 3)]]            # and out: waving
 PARTNER = ["...X...",       # bobble hat
            "..XXX..",
            "..XXX..",
@@ -356,7 +367,12 @@ def feet(x0, rows):
 def watchers(v):
     cells = set()
     fx = WATCHERS['family']
-    cells |= sil(v, fx, feet(fx, FAMILY), FAMILY)
+    fy = feet(fx, FAMILY)
+    cells |= sil(v, fx, fy, FAMILY)
+    for j, r in enumerate(CHILD):
+        for i, ch in enumerate(r):
+            if ch in CHILD_COLOURS and not (j in (1, 2, 3, 5, 6) and i == r.rfind(ch)):      # the lit edge stays
+                put(v, fx + i, fy + j, C(CHILD_COLOURS[ch]))
     px = WATCHERS['partner']
     py = feet(px, PARTNER)
     cells |= sil(v, px, py, PARTNER)
@@ -386,7 +402,9 @@ def child_frames():
     out = []
     for k in range(N):
         arm = WAVE[(k // 2) % 2] if k < 12 else WAVE[0]
-        out.append({(fx + ax, fy + ay): SIL for (ax, ay) in arm})
+        d = {(fx + ax, fy + ay): CHILD_COLOURS['C'] for (ax, ay) in arm}
+        d[(fx + arm[-1][0], fy + arm[-1][1])] = CHILD_COLOURS['F']
+        out.append(d)
     return out
 
 

@@ -385,46 +385,50 @@ def dog_frames(n):
 # ---- the bonfire and the people at it
 
 PEOPLE = {
-    'adult': (["...x...",
-               "..xxx..",
-               ".xxxxx.",
-               "..xxx..",
-               "..xxx..",
-               ".xxxxxx",
-               ".xxxxxx",
-               ".xxxxx.",
-               ".xxxxx.",
-               "..xx.x.",
-               "..x..x.",
-               "..x..x.",
-               ".xx.xx."], 43, 62),
-    'child': (["..x..",
-               ".xxx.",
-               "xxxxx",
-               ".xxx.",
-               ".xxx.",
-               "xxxxx",
-               "xxxx.",
-               ".xxx.",
-               ".x.x.",
-               ".x.x.",
-               "xx.xx"], 59, 62),
+    'adult': (["...w...",
+               "..hhh..",
+               ".wwwww.",
+               "..kff..",
+               "..kff..",
+               ".cccccc",
+               ".cccccf",
+               ".ccccc.",
+               ".ccccc.",
+               "..tt.t.",
+               "..t..t.",
+               "..t..t.",
+               "..tt.tt"], 43, 62,              # boots toward the fire
+              {'h': '#2C5A78', 'w': '#B8B0CC', 'k': '#2A1822', 'f': '#C07C58', 'c': '#6E2440', 't': '#1C1424'}),
+    'child': (["..w..",
+               ".hhh.",
+               "wwwww",
+               ".ffk.",
+               ".ffk.",
+               "ccccc",
+               "fccc.",
+               ".ccc.",
+               ".t.t.",
+               ".t.t.",
+               "tt.tt"], 59, 62,
+              {'h': '#9A3A5E', 'w': '#B8B0CC', 'k': '#4A2A1C', 'f': '#C88860', 'c': '#1F6A60', 't': '#1C1424'}),
 }
-SILHOUETTE = '#1C1424'
 
 
 def people(v):
-    """The grown-up and the child at the fire as dark shapes against the snow. Returns
-    their rim: the pixels facing the fire, for the firelight."""
+    """The grown-up and the child at the fire, in the muted colours of the evening. Returns
+    their rim: the pixels facing the fire, for the firelight. The one-pixel legs stay
+    dark, or they would be all rim and no leg, but for the top of the child's, where the
+    coat ends a row higher. A lit bobble and brim read as an antler, so the hat is dark too."""
     fx = FIRE[0]
     rim = []
-    for rows, x0, y1 in PEOPLE.values():
+    for rows, x0, y1, colours in PEOPLE.values():
         h = len(rows)
-        pts = {(x0 + i, y1 - (h - 1 - j)) for j, r in enumerate(rows) for i, ch in enumerate(r) if ch == 'x'}
+        pts = {(x0 + i, y1 - (h - 1 - j)) for j, r in enumerate(rows) for i, ch in enumerate(r) if ch != '.'}
         for (x, y) in pts:
-            v.base.put(x, y, C(SILHOUETTE))
+            v.base.put(x, y, C(colours[rows[y - y1 + h - 1][x - x0]]))
             step = 1 if fx > x else -1
-            if (x + step, y) not in pts:
+            lit = y - y1 + h - 1 in (3, 4, 7, 8, h - 1)       # face, coat, boots and the top of the child's legs
+            if (x + step, y) not in pts and lit:
                 rim.append((x, y, abs(fx - x)))
     # the child's sled, stood in the snow beside her
     for y in range(52, 63):
