@@ -505,6 +505,11 @@
    "id": "thailand",
    "title": "Thailand",
    "about": "Thailand in the hot season: a water festival, a market that folds up for the train, and raft houses on a misty lake."
+  },
+  {
+   "id": "north-carolina",
+   "title": "North Carolina",
+   "about": "North Carolina in early spring: a first flight on the dunes, a kiln fired by night and a river seen from behind."
   }
  ],
  "designs": [
@@ -29098,6 +29103,350 @@
     "title": "Paper Umbrellas",
     "description": "High noon in a yard at Bo Sang, near Chiang Mai in Thailand. Dozens of round paper umbrellas dry open in the sun like a field of flowers. A painter puts a bird on one of them with three strokes of her brush. A small black cat goes from shade to shade and tries the hot ground with a paw. At the last gap it is stuck, until the painter lets the finished umbrella down to dry and its shadow reaches over. The cat naps under the bird, until the umbrella is folded.",
     "gif": "gallery/paper-umbrellas-art.gif"
+   }
+  },
+  {
+   "template": "barn-door-hoops",
+   "title": "One More Shot",
+   "description": "Last light in the North Carolina Piedmont, and one bulb over a hoop nailed to an old tobacco barn. Grandfather has already turned to go in. One more, says the girl, and misses. The ball rolls in among the hens, and one of them has had enough and shoves it back with her breast. So now it is his turn, from right over there. Of course nobody goes in.",
+   "tags": [
+    "northcarolina",
+    "basketball",
+    "barn",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "creative",
+   "face_gif": "gallery/barn-door-hoops.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "barn-door-hoops-art",
+    "title": "One More Shot",
+    "description": "Last light in the North Carolina Piedmont, and one bulb over a hoop nailed to an old tobacco barn. Grandfather has already turned to go in. One more, says the girl, and misses. The ball rolls in among the hens, and one of them has had enough and shoves it back with her breast. So now it is his turn, from right over there. Of course nobody goes in.",
+    "gif": "gallery/barn-door-hoops-art.gif"
+   }
+  },
+  {
+   "template": "flared-bow",
+   "title": "The Flared Bow",
+   "description": "An open shed on Harkers Island, North Carolina, with the bright sound beyond the door. A new wooden bow rises out of the dark, its side curving outward like a petal. The builder sights along a plank, is not quite content, and takes two strokes with the plane. A gust carries the curls out of the door, the gull ducks, and there is its beak in the paint.",
+   "tags": [
+    "northcarolina",
+    "boatbuilding",
+    "woodwork",
+    "gull",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "creative",
+   "face_gif": "gallery/flared-bow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "flared-bow-art",
+    "title": "The Flared Bow",
+    "description": "An open shed on Harkers Island, North Carolina, with the bright sound beyond the door. A new wooden bow rises out of the dark, its side curving outward like a petal. The builder sights along a plank, is not quite content, and takes two strokes with the plane. A gust carries the curls out of the door, the gull ducks, and there is its beak in the paint.",
+    "gif": "gallery/flared-bow-art.gif"
+   }
+  },
+  {
+   "template": "linn-cove-viaduct",
+   "title": "Round the Mountain",
+   "description": "A cool April morning on the Linn Cove Viaduct, where the Blue Ridge Parkway swings out round the boulders of Grandfather Mountain. The woods above are still bare, new green is climbing from below. Two cyclists come out of a scrap of cloud, a raven rises beside them on the wind, and for a moment nobody has to pedal.",
+   "tags": [
+    "northcarolina",
+    "cycling",
+    "mountains",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "nature",
+   "face_gif": "gallery/linn-cove-viaduct.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "linn-cove-viaduct-art",
+    "title": "Round the Mountain",
+    "description": "A cool April morning on the Linn Cove Viaduct, where the Blue Ridge Parkway swings out round the boulders of Grandfather Mountain. The woods above are still bare, new green is climbing from below. Two cyclists come out of a scrap of cloud, a raven rises beside them on the wind, and for a moment nobody has to pedal.",
+    "gif": "gallery/linn-cove-viaduct-art.gif"
+   }
+  },
+  {
+   "template": "first-flight-lesson",
+   "title": "Three Seconds of Flight",
+   "description": "A clear April morning on the huge dune at Jockey's Ridge in North Carolina. A beginner runs down the sand under a bright hang glider, an instructor jogging at each wing tip, and then her shadow lets go of her shoes. For three seconds she runs on nothing at all. She comes down on her belly in the soft sand, and her feet still have not noticed.",
+   "tags": [
+    "northcarolina",
+    "hanggliding",
+    "dunes",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "creative",
+   "face_gif": "gallery/first-flight-lesson.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "first-flight-lesson-art",
+    "title": "Three Seconds of Flight",
+    "description": "A clear April morning on the huge dune at Jockey's Ridge in North Carolina. A beginner runs down the sand under a bright hang glider, an instructor jogging at each wing tip, and then her shadow lets go of her shoes. For three seconds she runs on nothing at all. She comes down on her belly in the soft sand, and her feet still have not noticed.",
+    "gif": "gallery/first-flight-lesson-art.gif"
+   }
+  },
+  {
+   "template": "pollen-day",
+   "title": "Pollen Day",
+   "description": "Early April in Raleigh, North Carolina, and everything lies under a thin yellow film of pine pollen. The porch is almost swept. Then the cat comes up over the bonnet, the windscreen and the roof, leaves one neat line of paw prints all along the car, and sits down on the only clean boards in the street. The young man looks at her. The pines look at them both, and let go again.",
+   "tags": [
+    "northcarolina",
+    "raleigh",
+    "cat",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "creative",
+   "face_gif": "gallery/pollen-day.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "pollen-day-art",
+    "title": "Pollen Day",
+    "description": "Early April in Raleigh, North Carolina, and everything lies under a thin yellow film of pine pollen. The porch is almost swept. Then the cat comes up over the bonnet, the windscreen and the roof, leaves one neat line of paw prints all along the car, and sits down on the only clean boards in the street. The young man looks at her. The pines look at them both, and let go again.",
+    "gif": "gallery/pollen-day-art.gif"
+   }
+  },
+  {
+   "template": "flytrap-two-touches",
+   "title": "Two Touches",
+   "description": "Low in the wet pine savanna near Wilmington, North Carolina, a small round spider walks across an open Venus flytrap and brushes one hair. Nothing happens. It stops, thinks, and tiptoes out. Next door a pine needle drifts down, touches one hair, rolls, touches a second, and the trap shuts. The spider goes home the long way round.",
+   "tags": [
+    "northcarolina",
+    "venusflytrap",
+    "spider",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "nature",
+   "face_gif": "gallery/flytrap-two-touches.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "flytrap-two-touches-art",
+    "title": "Two Touches",
+    "description": "Low in the wet pine savanna near Wilmington, North Carolina, a small round spider walks across an open Venus flytrap and brushes one hair. Nothing happens. It stops, thinks, and tiptoes out. Next door a pine needle drifts down, touches one hair, rolls, touches a second, and the trap shuts. The spider goes home the long way round.",
+    "gif": "gallery/flytrap-two-touches-art.gif"
+   }
+  },
+  {
+   "template": "groundhog-kiln",
+   "title": "Firing Night",
+   "description": "Night near Seagrove, North Carolina. A long low brick kiln burns with a flame standing out of its chimney. The potter tips a scoop of salt in at the top, and a glow runs crack by crack along the bricks until the flame leaps up. The two helpers on their buckets lean back from the light, the younger one a beat late.",
+   "tags": [
+    "northcarolina",
+    "pottery",
+    "kiln",
+    "night",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "creative",
+   "face_gif": "gallery/groundhog-kiln.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "groundhog-kiln-art",
+    "title": "Firing Night",
+    "description": "Night near Seagrove, North Carolina. A long low brick kiln burns with a flame standing out of its chimney. The potter tips a scoop of salt in at the top, and a glow runs crack by crack along the bricks until the flame leaps up. The two helpers on their buckets lean back from the light, the younger one a beat late.",
+    "gif": "gallery/groundhog-kiln-art.gif"
+   }
+  },
+  {
+   "template": "ramp-skillet",
+   "title": "Ramps",
+   "description": "Early April in a mountain cove above the Pigeon River in North Carolina. The trees are still bare, but the whole slope is green with ramps, and a family fries a panful with potatoes in an iron skillet. Every handful sends up a great soft puff, straight to the hound's nose. The hound gets up with a sigh and moves away. Then a piece of potato hops out of the pan.",
+   "tags": [
+    "northcarolina",
+    "ramps",
+    "hound",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "creative",
+   "face_gif": "gallery/ramp-skillet.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ramp-skillet-art",
+    "title": "Ramps",
+    "description": "Early April in a mountain cove above the Pigeon River in North Carolina. The trees are still bare, but the whole slope is green with ramps, and a family fries a panful with potatoes in an iron skillet. Every handful sends up a great soft puff, straight to the hound's nose. The hound gets up with a sigh and moves away. Then a piece of potato hops out of the pan.",
+    "gif": "gallery/ramp-skillet-art.gif"
+   }
+  },
+  {
+   "template": "corolla-shade",
+   "title": "The Shade Downstairs",
+   "description": "Midday near Corolla on the northern Outer Banks of North Carolina. Wild horses doze in the cool shade under a beach house on tall posts, a new foal lying in the sand among them, the sea beyond the dunes. A breeze sets the wind chime ringing on the deck, and the foal looks up. Somebody upstairs closes a hand round the chime, and holds it until the wind has gone.",
+   "tags": [
+    "northcarolina",
+    "wildhorses",
+    "foal",
+    "beachhouse",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "nature",
+   "face_gif": "gallery/corolla-shade.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "corolla-shade-art",
+    "title": "The Shade Downstairs",
+    "description": "Midday near Corolla on the northern Outer Banks of North Carolina. Wild horses doze in the cool shade under a beach house on tall posts, a new foal lying in the sand among them, the sea beyond the dunes. A breeze sets the wind chime ringing on the deck, and the foal looks up. Somebody upstairs closes a hand round the chime, and holds it until the wind has gone.",
+    "gif": "gallery/corolla-shade-art.gif"
+   }
+  },
+  {
+   "template": "turtle-hospital",
+   "title": "Weighing Day",
+   "description": "Weighing day in a sea turtle hospital on Topsail Island. Two volunteers lift a young loggerhead off the scales, and at once it swims: slow, grand strokes through plain air, getting nowhere. In the blue tanks behind, a head comes up with each stroke. They set it down, the needle finds its weight, and then comes one stroke more. Nobody can weigh a turtle that is swimming. Once again, please.",
+   "tags": [
+    "northcarolina",
+    "seaturtle",
+    "loggerhead",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "nature",
+   "face_gif": "gallery/turtle-hospital.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "turtle-hospital-art",
+    "title": "Weighing Day",
+    "description": "Weighing day in a sea turtle hospital on Topsail Island. Two volunteers lift a young loggerhead off the scales, and at once it swims: slow, grand strokes through plain air, getting nowhere. In the blue tanks behind, a head comes up with each stroke. They set it down, the needle finds its weight, and then comes one stroke more. Nobody can weigh a turtle that is swimming. Once again, please.",
+    "gif": "gallery/turtle-hospital-art.gif"
+   }
+  },
+  {
+   "template": "mitchell-last-snow",
+   "title": "Two Seasons",
+   "description": "Early April on Mount Mitchell in North Carolina, the highest mountain east of the Mississippi. Up here snow and ice still hold on among the dark firs, while far below ridge after ridge is turning green. A junco lands on an icy twig, the snow slides off with a small thump, and the hiker on the round platform looks round: a green bud. Spring has climbed all the way up.",
+   "tags": [
+    "northcarolina",
+    "mountains",
+    "junco",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "nature",
+   "face_gif": "gallery/mitchell-last-snow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mitchell-last-snow-art",
+    "title": "Two Seasons",
+    "description": "Early April on Mount Mitchell in North Carolina, the highest mountain east of the Mississippi. Up here snow and ice still hold on among the dark firs, while far below ridge after ridge is turning green. A junco lands on an icy twig, the snow slides off with a small thump, and the hiker on the round platform looks round: a green bud. Spring has climbed all the way up.",
+    "gif": "gallery/mitchell-last-snow-art.gif"
+   }
+  },
+  {
+   "template": "dry-falls-behind",
+   "title": "Behind the Falls",
+   "description": "Early April near Highlands, North Carolina. The path goes in under the rock, and there the whole Cullasaja River comes down in front of you as a bright curtain, with the green gorge wavering behind it. Two walkers in raincoats have stopped inside. One holds a hand in the water to see what happens, and the other finds out. Then it is the other one's turn.",
+   "tags": [
+    "northcarolina",
+    "waterfall",
+    "dryfalls",
+    "hiking",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "nature",
+   "face_gif": "gallery/dry-falls-behind.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "dry-falls-behind-art",
+    "title": "Behind the Falls",
+    "description": "Early April near Highlands, North Carolina. The path goes in under the rock, and there the whole Cullasaja River comes down in front of you as a bright curtain, with the green gorge wavering behind it. Two walkers in raincoats have stopped inside. One holds a hand in the water to see what happens, and the other finds out. Then it is the other one's turn.",
+    "gif": "gallery/dry-falls-behind-art.gif"
+   }
+  },
+  {
+   "template": "sugar-cake-morning",
+   "title": "Sugar Cake",
+   "description": "Before sunrise in a Winston-Salem bakery, one warm lamp. A baker presses dimples into a wide pan of soft potato dough; her other hand follows with butter and brown sugar. In the oven the puddles rise and turn gold. The smell gets out before the cake does: a nose comes to the window, pink and flat against the glass, and leaves its spot in the breath on the pane. Five more minutes.",
+   "tags": [
+    "northcarolina",
+    "sugarcake",
+    "bakery",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "creative",
+   "face_gif": "gallery/sugar-cake-morning.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "sugar-cake-morning-art",
+    "title": "Sugar Cake",
+    "description": "Before sunrise in a Winston-Salem bakery, one warm lamp. A baker presses dimples into a wide pan of soft potato dough; her other hand follows with butter and brown sugar. In the oven the puddles rise and turn gold. The smell gets out before the cake does: a nose comes to the window, pink and flat against the glass, and leaves its spot in the breath on the pane. Five more minutes.",
+    "gif": "gallery/sugar-cake-morning-art.gif"
+   }
+  },
+  {
+   "template": "red-wolf-road",
+   "title": "The Red Wolves",
+   "description": "Blue hour over a wide farm field by the Alligator River refuge in North Carolina. A pair of red wolves in bright orange collars comes along the dirt track, and the first stops with one paw in the air, because a frog is calling from the ditch. The second is looking elsewhere and bumps softly into it. Down comes the paw, and every frog falls silent. The two wait, ears turning, until the singing starts again, and then trot off along the edge of the dark wood.",
+   "tags": [
+    "northcarolina",
+    "redwolf",
+    "wildlife",
+    "bluehour",
+    "pixelart"
+   ],
+   "collection": "north-carolina",
+   "category": "nature",
+   "face_gif": "gallery/red-wolf-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "red-wolf-road-art",
+    "title": "The Red Wolves",
+    "description": "Blue hour over a wide farm field by the Alligator River refuge in North Carolina. A pair of red wolves in bright orange collars comes along the dirt track, and the first stops with one paw in the air, because a frog is calling from the ditch. The second is looking elsewhere and bumps softly into it. Down comes the paw, and every frog falls silent. The two wait, ears turning, until the singing starts again, and then trot off along the edge of the dark wood.",
+    "gif": "gallery/red-wolf-road-art.gif"
    }
   }
  ]
