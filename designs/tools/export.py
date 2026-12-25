@@ -224,6 +224,8 @@ COLLECTIONS = [
      "Maryland in early May: a house on iron legs in the bay, scrubbed white steps and the first ride of the year."),
     ("missouri", "Missouri",
      "Missouri in April: dogwood by a clear river, fountains switched on and a bird that calls four hundred times."),
+    ("morocco", "Morocco",
+     "Morocco in May: roses picked before the sun, blue boats, a shared oven and birds halfway to Europe."),
 ]
 
 MEMBERS = {
@@ -548,6 +550,9 @@ MEMBERS = {
     "missouri": ["morel-secret", "dogwood-skipping-stones", "arch-sunrise", "fountains-on", "granite-elephants",
                  "whip-poor-will-count", "toasted-ravioli", "burnt-ends", "fanning-rocker", "fence-turns",
                  "katy-tunnel", "shut-ins-leap", "martin-house", "ha-ha-tonka-walls"],
+    "morocco": ["hidden-sea-slab", "rose-harvest-dawn", "essaouira-blue-boats", "high-pour", "friday-couscous",
+                 "ksar-dusk", "oasis-water-turn", "everyones-bread", "lantern-maker", "tangier-buzzards",
+                 "zellige-star", "atlas-barley", "fez-tannery", "legzira-arch"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
