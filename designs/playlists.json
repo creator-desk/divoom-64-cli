@@ -1627,6 +1627,28 @@
     "papaya-salad-art",
     "mango-sticky-rice-art"
    ]
+  },
+  {
+   "id": "north-carolina",
+   "title": "North Carolina",
+   "description": "North Carolina in April: a first flight off a great dune, a kiln burning all night, yellow pollen on everything and wild horses in the shade of a beach house, in animated pixel art.",
+   "soundtrack": "soundtrack-north-carolina",
+   "designs": [
+    "barn-door-hoops-art",
+    "sugar-cake-morning-art",
+    "flared-bow-art",
+    "corolla-shade-art",
+    "mitchell-last-snow-art",
+    "turtle-hospital-art",
+    "first-flight-lesson-art",
+    "linn-cove-viaduct-art",
+    "dry-falls-behind-art",
+    "ramp-skillet-art",
+    "flytrap-two-touches-art",
+    "pollen-day-art",
+    "red-wolf-road-art",
+    "groundhog-kiln-art"
+   ]
   }
  ]
 }
