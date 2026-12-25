@@ -525,6 +525,11 @@
    "id": "morocco",
    "title": "Morocco",
    "about": "Morocco in May: roses picked before the sun, blue boats, a shared oven and birds halfway to Europe."
+  },
+  {
+   "id": "indiana",
+   "title": "Indiana",
+   "about": "Indiana in May: a tree on a tower, a round barn, a wheel that leaves and a ball made of coats of paint."
   }
  ],
  "designs": [
@@ -30498,6 +30503,357 @@
     "title": "The Last Arch",
     "description": "Two walkers and their dog cross the bar of evening light under the last great arch of Legzira, near Sidi Ifni in Morocco. The dog steps into the sun and a giant stands at its feet. It steps back: gone. It steps in, lifts a paw and bows to play, and the giant does it all too, until the Atlantic slides in and wipes it off the sand.",
     "gif": "gallery/legzira-arch-art.gif"
+   }
+  },
+  {
+   "template": "round-barn",
+   "title": "No Corners",
+   "description": "Inside a big round barn in Fulton County, Indiana, the sun falls in stripes onto the floor. A farmer in dungarees sweeps along the wall and looks for a corner to sweep into. She goes all the way round, stops at the back, looks left, looks right and scratches her head. Then she arrives with broom and dust at the white hen where the sweeping began, and the hen knows exactly what a heap of dust is for.",
+   "tags": [
+    "indiana",
+    "barn",
+    "farm",
+    "chicken",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "creative",
+   "face_gif": "gallery/round-barn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "round-barn-art",
+    "title": "No Corners",
+    "description": "Inside a big round barn in Fulton County, Indiana, the sun falls in stripes onto the floor. A farmer in dungarees sweeps along the wall and looks for a corner to sweep into. She goes all the way round, stops at the back, looks left, looks right and scratches her head. Then she arrives with broom and dust at the white hen where the sweeping began, and the hen knows exactly what a heap of dust is for.",
+    "gif": "gallery/round-barn-art.gif"
+   }
+  },
+  {
+   "template": "runaway-wheel",
+   "title": "Four Wheels",
+   "description": "A May evening in Indianapolis, and a crew in petrol blue practises a pit stop on a plain open-wheeled car. One wheel on, two, three, all in a blink. The fourth slips away and rolls off down the lane. Everybody freezes, and only the heads turn after it. At the end of a low fence a child stops it with one foot, without looking up from an ice lolly, and then sends it all the way back.",
+   "tags": [
+    "indiana",
+    "indianapolis",
+    "pitstop",
+    "racecar",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "creative",
+   "face_gif": "gallery/runaway-wheel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "runaway-wheel-art",
+    "title": "Four Wheels",
+    "description": "A May evening in Indianapolis, and a crew in petrol blue practises a pit stop on a plain open-wheeled car. One wheel on, two, three, all in a blink. The fourth slips away and rolls off down the lane. Everybody freezes, and only the heads turn after it. At the end of a low fence a child stops it with one foot, without looking up from an ice lolly, and then sends it all the way back.",
+    "gif": "gallery/runaway-wheel-art.gif"
+   }
+  },
+  {
+   "template": "skyline-pinch",
+   "title": "In One Hand",
+   "description": "Sunset from a high dune at the Indiana Dunes, marram grass blowing. Fifty kilometres off across Lake Michigan stand the towers of Chicago, no bigger than teeth, and the sun goes down right behind them. A boy shuts one eye, brings one open hand up under the skyline and holds the whole city on the flat of it, clear of the lake. It tips, he holds his breath, and it stands still. His father bends down until his eye is where the boy's eye is, and is impressed. Then the city goes back, a hair crooked, and the flat of the hand sets it straight.",
+   "tags": [
+    "indiana",
+    "dunes",
+    "chicago",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "nature",
+   "face_gif": "gallery/skyline-pinch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "skyline-pinch-art",
+    "title": "In One Hand",
+    "description": "Sunset from a high dune at the Indiana Dunes, marram grass blowing. Fifty kilometres off across Lake Michigan stand the towers of Chicago, no bigger than teeth, and the sun goes down right behind them. A boy shuts one eye, brings one open hand up under the skyline and holds the whole city on the flat of it, clear of the lake. It tips, he holds his breath, and it stands still. His father bends down until his eye is where the boy's eye is, and is impressed. Then the city goes back, a hair crooked, and the flat of the hand sets it straight.",
+    "gif": "gallery/skyline-pinch-art.gif"
+   }
+  },
+  {
+   "template": "owl-in-stone",
+   "title": "The Owl in the Stone",
+   "description": "An open yard near Bedford, Indiana, under a heavy grey noon sky with a bright edge. With mallet and chisel a carver works at the side of a big pale block of limestone, and a round owl's face looks out of it, dim with dust until she leans in and blows it clean. A sparrow lands on its head, hops to the edge and hangs over to look into the big stone eye. A long moment. Then it is gone, and one small feather floats down. That will do, thinks the carver: it is good enough to frighten a sparrow.",
+   "tags": [
+    "indiana",
+    "limestone",
+    "owl",
+    "sparrow",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "nature",
+   "face_gif": "gallery/owl-in-stone.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "owl-in-stone-art",
+    "title": "The Owl in the Stone",
+    "description": "An open yard near Bedford, Indiana, under a heavy grey noon sky with a bright edge. With mallet and chisel a carver works at the side of a big pale block of limestone, and a round owl's face looks out of it, dim with dust until she leans in and blows it clean. A sparrow lands on its head, hops to the edge and hangs over to look into the big stone eye. A long moment. Then it is gone, and one small feather floats down. That will do, thinks the carver: it is good enough to frighten a sparrow.",
+    "gif": "gallery/owl-in-stone-art.gif"
+   }
+  },
+  {
+   "template": "heavy-peonies",
+   "title": "Heavy Heads",
+   "description": "A farmhouse garden in Indiana, early in the morning after a night of rain. The peonies have drunk too much: a whole row of pink and white heads lies bowed to the wet grass. An old man in a straw hat lifts one after another and gives each a small shake, and up it stands. The last one is the biggest and does not wait for him. It shakes itself like a wet dog, all over the gardener. He tips his hat to it, and the water in the brim runs straight back into the flower.",
+   "tags": [
+    "indiana",
+    "peonies",
+    "garden",
+    "rain",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "nature",
+   "face_gif": "gallery/heavy-peonies.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "heavy-peonies-art",
+    "title": "Heavy Heads",
+    "description": "A farmhouse garden in Indiana, early in the morning after a night of rain. The peonies have drunk too much: a whole row of pink and white heads lies bowed to the wet grass. An old man in a straw hat lifts one after another and gives each a small shake, and up it stands. The last one is the biggest and does not wait for him. It shakes itself like a wet dog, all over the gardener. He tips his hat to it, and the water in the brim runs straight back into the flower.",
+    "gif": "gallery/heavy-peonies-art.gif"
+   }
+  },
+  {
+   "template": "summer-santa",
+   "title": "Not Until December",
+   "description": "A warm May morning in the town of Santa Claus, Indiana. Somebody with a long white beard, a straw hat and red shorts is watering the tomatoes. A deer looks over the garden fence, ears forward, one hoof already in the air: is it time? The answer is a slow shake of the head. It is May. But there are carrots in the basket, and she may ask again.",
+   "tags": [
+    "indiana",
+    "santaclaus",
+    "deer",
+    "garden",
+    "tomatoes",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "creative",
+   "face_gif": "gallery/summer-santa.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "summer-santa-art",
+    "title": "Not Until December",
+    "description": "A warm May morning in the town of Santa Claus, Indiana. Somebody with a long white beard, a straw hat and red shorts is watering the tomatoes. A deer looks over the garden fence, ears forward, one hoof already in the air: is it time? The answer is a slow shake of the head. It is May. But there are carrots in the basket, and she may ask again.",
+    "gif": "gallery/summer-santa-art.gif"
+   }
+  },
+  {
+   "template": "tower-tree",
+   "title": "The Tree on the Tower",
+   "description": "Greensburg, Indiana, on a clear morning after rain. High on the stone roof of the courthouse clock tower grows a small green tree, as if nothing could be more normal. Far below on the square a girl in a yellow dress holds up her blue watering can: it is thirty metres. She thinks. Then one small cloud comes along, stops over the tree and rains on it until nothing is left of the cloud, and she waters the seedling between the paving stones instead.",
+   "tags": [
+    "indiana",
+    "courthouse",
+    "clocktower",
+    "rain",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "nature",
+   "face_gif": "gallery/tower-tree.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "tower-tree-art",
+    "title": "The Tree on the Tower",
+    "description": "Greensburg, Indiana, on a clear morning after rain. High on the stone roof of the courthouse clock tower grows a small green tree, as if nothing could be more normal. Far below on the square a girl in a yellow dress holds up her blue watering can: it is thirty metres. She thinks. Then one small cloud comes along, stops over the tree and rains on it until nothing is left of the cloud, and she waters the seedling between the paving stones instead.",
+    "gif": "gallery/tower-tree-art.gif"
+   }
+  },
+  {
+   "template": "rocky-hollow",
+   "title": "Dry Feet",
+   "description": "Turkey Run, Indiana. Between two dripping sandstone walls hung with ferns, two hikers balance with their arms out, one from stone to stone and one along a ledge, because nobody wants wet shoes. A small child in yellow boots splashes straight up the middle of the stream, gets there first and waits. At last they arrive, perfectly dry, and the child is so glad that it has to jump.",
+   "tags": [
+    "indiana",
+    "canyon",
+    "hiking",
+    "ferns",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "nature",
+   "face_gif": "gallery/rocky-hollow.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "rocky-hollow-art",
+    "title": "Dry Feet",
+    "description": "Turkey Run, Indiana. Between two dripping sandstone walls hung with ferns, two hikers balance with their arms out, one from stone to stone and one along a ledge, because nobody wants wet shoes. A small child in yellow boots splashes straight up the middle of the stream, gets there first and waits. At last they arrive, perfectly dry, and the child is so glad that it has to jump.",
+    "gif": "gallery/rocky-hollow-art.gif"
+   }
+  },
+  {
+   "template": "trombone-maker",
+   "title": "The First Note",
+   "description": "Elkhart, Indiana, in the evening, one lamp over the workbench. A maker fits the slide to a new brass trombone, rubs the bell until it shines, puts the horn to his lips and tries one long, long note. The lamp swings, the brass curls hop along the bench, the tools shiver on the wall and the ears of a sleeping dog stand straight back like flags. Then it is quiet. The dog opens one eye, sighs, and sleeps on. The maker thinks something is still not quite right.",
+   "tags": [
+    "indiana",
+    "trombone",
+    "workshop",
+    "dog",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "creative",
+   "face_gif": "gallery/trombone-maker.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "trombone-maker-art",
+    "title": "The First Note",
+    "description": "Elkhart, Indiana, in the evening, one lamp over the workbench. A maker fits the slide to a new brass trombone, rubs the bell until it shines, puts the horn to his lips and tries one long, long note. The lamp swings, the brass curls hop along the bench, the tools shiver on the wall and the ears of a sleeping dog stand straight back like flags. Then it is quiet. The dog opens one eye, sighs, and sleeps on. The maker thinks something is still not quite right.",
+    "gif": "gallery/trombone-maker-art.gif"
+   }
+  },
+  {
+   "template": "duck-aqueduct",
+   "title": "Water over Water",
+   "description": "At Metamora, Indiana, an old canal crosses a creek inside a covered wooden bridge. A line of brown ducks swims in at one end, and in the creek below a line of grey ones swims the other way. Both lines stop. Heads down, heads up, heads to one side: water over there, too? Then everybody goes on, except the last one of each line, who takes one more look at the other.",
+   "tags": [
+    "indiana",
+    "metamora",
+    "canal",
+    "ducks",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "nature",
+   "face_gif": "gallery/duck-aqueduct.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "duck-aqueduct-art",
+    "title": "Water over Water",
+    "description": "At Metamora, Indiana, an old canal crosses a creek inside a covered wooden bridge. A line of brown ducks swims in at one end, and in the creek below a line of grey ones swims the other way. Both lines stop. Heads down, heads up, heads to one side: water over there, too? Then everybody goes on, except the last one of each line, who takes one more look at the other.",
+    "gif": "gallery/duck-aqueduct-art.gif"
+   }
+  },
+  {
+   "template": "ball-of-paint",
+   "title": "One More Coat",
+   "description": "In a shed near Alexandria, Indiana, hangs a ball bigger than anybody who comes to see it, and it is made of nothing but paint, thousands of coats of it. A visitor in white overalls rolls on today's coat, orange over blue, and steps back with a hand on her hip. Behind the ball the next visitor is already waiting with green. She looks at her roller, and goes to fetch the rose.",
+   "tags": [
+    "indiana",
+    "paint",
+    "roadside",
+    "colour",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "creative",
+   "face_gif": "gallery/ball-of-paint.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ball-of-paint-art",
+    "title": "One More Coat",
+    "description": "In a shed near Alexandria, Indiana, hangs a ball bigger than anybody who comes to see it, and it is made of nothing but paint, thousands of coats of it. A visitor in white overalls rolls on today's coat, orange over blue, and steps back with a hand on her hip. Behind the ball the next visitor is already waiting with green. She looks at her roller, and goes to fetch the rose.",
+    "gif": "gallery/ball-of-paint-art.gif"
+   }
+  },
+  {
+   "template": "mirror-cardinal",
+   "title": "The Rival",
+   "description": "Evening sun over young corn in Indiana, an old farm truck and one very small general in red. A cardinal has found another cardinal in the wing mirror and will not have it: he puffs up, the other puffs up, he flies at him, the other flies at him. The farmer pulls a sock over the mirror. Victory! The bird stands on the roof with his chest out, until he looks to the other side.",
+   "tags": [
+    "indiana",
+    "cardinal",
+    "birds",
+    "farm",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "nature",
+   "face_gif": "gallery/mirror-cardinal.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mirror-cardinal-art",
+    "title": "The Rival",
+    "description": "Evening sun over young corn in Indiana, an old farm truck and one very small general in red. A cardinal has found another cardinal in the wing mirror and will not have it: he puffs up, the other puffs up, he flies at him, the other flies at him. The farmer pulls a sock over the mirror. Victory! The bird stands on the roof with his chest out, until he looks to the other side.",
+    "gif": "gallery/mirror-cardinal-art.gif"
+   }
+  },
+  {
+   "template": "sugar-cream-pie",
+   "title": "The Wobble",
+   "description": "An Indiana kitchen in the evening. The cupboard is almost empty: sugar, flour and a jug of cream, and out of just that comes a big pale pie dusted with nutmeg. The smallest one gives the pan one nudge with a finger. The filling trembles, and then everybody at the table trembles along with it, one after another, right up to the cream jug on its shelf, until grandmother lays a finger on the rim. Quiet. Nobody would ever do that again.",
+   "tags": [
+    "indiana",
+    "pie",
+    "family",
+    "kitchen",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "creative",
+   "face_gif": "gallery/sugar-cream-pie.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "sugar-cream-pie-art",
+    "title": "The Wobble",
+    "description": "An Indiana kitchen in the evening. The cupboard is almost empty: sugar, flour and a jug of cream, and out of just that comes a big pale pie dusted with nutmeg. The smallest one gives the pan one nudge with a finger. The filling trembles, and then everybody at the table trembles along with it, one after another, right up to the cream jug on its shelf, until grandmother lays a finger on the rim. Quiet. Nobody would ever do that again.",
+    "gif": "gallery/sugar-cream-pie-art.gif"
+   }
+  },
+  {
+   "template": "paper-plane-dome",
+   "title": "The Long Way Down",
+   "description": "West Baden Springs, Indiana: a round hall under a huge glass dome, and up on the balcony a boy with red hair lets a paper plane go. It sails once round the whole hall, and one head after another turns with it. Only the lady in the plum cardigan sees nothing, because she is having her tea. Plip. She looks into the cup, she looks up, and everybody is suddenly very interested in something else.",
+   "tags": [
+    "indiana",
+    "dome",
+    "paperplane",
+    "tea",
+    "pixelart"
+   ],
+   "collection": "indiana",
+   "category": "creative",
+   "face_gif": "gallery/paper-plane-dome.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "paper-plane-dome-art",
+    "title": "The Long Way Down",
+    "description": "West Baden Springs, Indiana: a round hall under a huge glass dome, and up on the balcony a boy with red hair lets a paper plane go. It sails once round the whole hall, and one head after another turns with it. Only the lady in the plum cardigan sees nothing, because she is having her tea. Plip. She looks into the cup, she looks up, and everybody is suddenly very interested in something else.",
+    "gif": "gallery/paper-plane-dome-art.gif"
    }
   }
  ]
