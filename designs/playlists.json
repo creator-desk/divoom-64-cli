@@ -1671,6 +1671,28 @@
     "channel-marker-nest-art",
     "house-on-legs-art"
    ]
+  },
+  {
+   "id": "missouri",
+   "title": "Missouri",
+   "description": "Missouri in dogwood time: stones skipping over a clear Ozark river, the great arch at sunrise, a city switching its fountains on and a secret patch of morels, in animated pixel art.",
+   "soundtrack": "soundtrack-missouri",
+   "designs": [
+    "morel-secret-art",
+    "fanning-rocker-art",
+    "toasted-ravioli-art",
+    "whip-poor-will-count-art",
+    "burnt-ends-art",
+    "granite-elephants-art",
+    "arch-sunrise-art",
+    "ha-ha-tonka-walls-art",
+    "fountains-on-art",
+    "shut-ins-leap-art",
+    "martin-house-art",
+    "katy-tunnel-art",
+    "fence-turns-art",
+    "dogwood-skipping-stones-art"
+   ]
   }
  ]
 }

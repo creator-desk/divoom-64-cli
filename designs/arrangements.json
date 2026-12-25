@@ -77,7 +77,8 @@
   "soundtrack-nebraska": {"title": "Crane River", "bridge": "anthem"},
   "soundtrack-thailand": {"title": "Hot Season", "bridge": "seasons"},
   "soundtrack-north-carolina": {"title": "Longleaf Pine", "bridge": "hearthside"},
-  "soundtrack-maryland": {"title": "Bay Light", "bridge": "tide"}
+  "soundtrack-maryland": {"title": "Bay Light", "bridge": "tide"},
+  "soundtrack-missouri": {"title": "Ozark Spring", "bridge": "nocturne"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
