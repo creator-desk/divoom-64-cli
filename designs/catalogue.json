@@ -500,6 +500,11 @@
    "id": "nebraska",
    "title": "Nebraska",
    "about": "Nebraska in March: cranes waking on the Platte, a calf warming up in a pickup, and tulips and a saxophone in the rain."
+  },
+  {
+   "id": "thailand",
+   "title": "Thailand",
+   "about": "Thailand in the hot season: a water festival, a market that folds up for the train, and raft houses on a misty lake."
   }
  ],
  "designs": [
@@ -28758,6 +28763,341 @@
     "title": "The White One",
     "description": "A pale clear March morning in central Nebraska: one tall white whooping crane walks among hundreds of grey sandhill cranes in the corn stubble. The grey ones hop, bow and throw bits of cob in the air. A young one misses its catch and the cob lands at her feet. She looks at it, looks at him, and sends it back with one slow, perfect flick. Far off, a car has stopped with its window down.",
     "gif": "gallery/white-crane-stubble-art.gif"
+   }
+  },
+  {
+   "template": "three-wheels",
+   "title": "Three Wheels",
+   "description": "A hot night after rain in Bangkok's Chinatown. A little green tuk-tuk with far too many parcels hums down a street full of coloured light, its tower leaning one way and then the other. Then a puddle: everything hops, and the smallest parcel keeps going. The passenger, still laughing at something else, puts out one hand behind her, and there it is. The next bump sends it home.",
+   "tags": [
+    "bangkok",
+    "tuktuk",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "creative",
+   "face_gif": "gallery/three-wheels.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "three-wheels-art",
+    "title": "Three Wheels",
+    "description": "A hot night after rain in Bangkok's Chinatown. A little green tuk-tuk with far too many parcels hums down a street full of coloured light, its tower leaning one way and then the other. Then a puddle: everything hops, and the smallest parcel keeps going. The passenger, still laughing at something else, puts out one hand behind her, and there it is. The next bump sends it home.",
+    "gif": "gallery/three-wheels-art.gif"
+   }
+  },
+  {
+   "template": "mango-sticky-rice",
+   "title": "Mango and Sticky Rice",
+   "description": "A warm night in Thailand, one bulb over a small cart. The peel comes off a ripe mango in one long curl, longer and longer, and the whole queue bends down after it and holds its breath. Then golden slices, warm rice, a slow thread of coconut cream. The plate slides past two hopeful noses to the smallest one, spoon ready. The cook reaches for the next mango.",
+   "tags": [
+    "mango",
+    "thailand",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "everyday",
+   "face_gif": "gallery/mango-sticky-rice.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "mango-sticky-rice-art",
+    "title": "Mango and Sticky Rice",
+    "description": "A warm night in Thailand, one bulb over a small cart. The peel comes off a ripe mango in one long curl, longer and longer, and the whole queue bends down after it and holds its breath. Then golden slices, warm rice, a slow thread of coconut cream. The plate slides past two hopeful noses to the smallest one, spoon ready. The cook reaches for the next mango.",
+    "gif": "gallery/mango-sticky-rice-art.gif"
+   }
+  },
+  {
+   "template": "salt-harvest",
+   "title": "Salt Harvest",
+   "description": "Sunrise on the salt fields near Phetchaburi in Thailand, doubled in a sheet of thin water. One worker rakes the new salt into white heaps, one fills the baskets, and a third carries them off on a springing shoulder pole. A small wave from the rake shakes every double out of shape; the carrier waits until the water is glass again, tips a hat to the one below, is greeted in the same way, and walks on.",
+   "tags": [
+    "thailand",
+    "salt",
+    "sunrise",
+    "reflection",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "nature",
+   "face_gif": "gallery/salt-harvest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "salt-harvest-art",
+    "title": "Salt Harvest",
+    "description": "Sunrise on the salt fields near Phetchaburi in Thailand, doubled in a sheet of thin water. One worker rakes the new salt into white heaps, one fills the baskets, and a third carries them off on a springing shoulder pole. A small wave from the rake shakes every double out of shape; the carrier waits until the water is glass again, tips a hat to the one below, is greeted in the same way, and walks on.",
+    "gif": "gallery/salt-harvest-art.gif"
+   }
+  },
+  {
+   "template": "songkran-street",
+   "title": "Water Festival",
+   "description": "Songkran, the Thai new year, under the old trees by Chiang Mai's moat. Friends on a pickup and a family on the kerb throw their buckets at the very same moment, and the water meets in the middle and drops neatly into a basin. Nobody is wet. Then the smallest child gives one thin squirt, a brimming tub starts to rock, and nobody is dry.",
+   "tags": [
+    "songkran",
+    "thailand",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "holiday",
+   "face_gif": "gallery/songkran-street.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "songkran-street-art",
+    "title": "Water Festival",
+    "description": "Songkran, the Thai new year, under the old trees by Chiang Mai's moat. Friends on a pickup and a family on the kerb throw their buckets at the very same moment, and the water meets in the middle and drops neatly into a basin. Nobody is wet. Then the smallest child gives one thin squirt, a brimming tub starts to rock, and nobody is dry.",
+    "gif": "gallery/songkran-street-art.gif"
+   }
+  },
+  {
+   "template": "railay-climbers",
+   "title": "Over the Bay",
+   "description": "Late afternoon on the limestone walls of Railay in southern Thailand. Two climbers rest high on warm orange rock, wooden long-tail boats nose onto the sand far below, and a loose shoe slips off somebody's toes. It is a long way down.",
+   "tags": [
+    "thailand",
+    "climbing",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "nature",
+   "face_gif": "gallery/railay-climbers.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "railay-climbers-art",
+    "title": "Over the Bay",
+    "description": "Late afternoon on the limestone walls of Railay in southern Thailand. Two climbers rest high on warm orange rock, wooden long-tail boats nose onto the sand far below, and a loose shoe slips off somebody's toes. It is a long way down.",
+    "gif": "gallery/railay-climbers-art.gif"
+   }
+  },
+  {
+   "template": "folding-market",
+   "title": "The Market That Folds",
+   "description": "A market lane in Samut Songkhram, Thailand, on a white bright morning, seen from above. The awnings fold up one after another like wings, the trays of limes, chillies and greens slide back off the rails, and a small train creeps through with a hand's width to spare. One lime has rolled off the heap. The train goes over it, the lime is still there, and the whole market opens again as if nothing had happened.",
+   "tags": [
+    "thailand",
+    "market",
+    "train",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "creative",
+   "face_gif": "gallery/folding-market.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "folding-market-art",
+    "title": "The Market That Folds",
+    "description": "A market lane in Samut Songkhram, Thailand, on a white bright morning, seen from above. The awnings fold up one after another like wings, the trays of limes, chillies and greens slide back off the rails, and a small train creeps through with a hand's width to spare. One lime has rolled off the heap. The train goes over it, the lime is still there, and the whole market opens again as if nothing had happened.",
+    "gif": "gallery/folding-market-art.gif"
+   }
+  },
+  {
+   "template": "raft-house-morning",
+   "title": "Raft Houses",
+   "description": "First mist on Cheow Lan Lake in Thailand. A short row of wooden raft houses floats on still jade water below tall limestone towers. Someone tries the water with one toe and draws it back, a great hornbill crosses on slow wings, and then comes the dive. The rings run out, the whole row rocks, one house after another, and the neighbour lifts a cup so that nothing spills.",
+   "tags": [
+    "thailand",
+    "lake",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "nature",
+   "face_gif": "gallery/raft-house-morning.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "raft-house-morning-art",
+    "title": "Raft Houses",
+    "description": "First mist on Cheow Lan Lake in Thailand. A short row of wooden raft houses floats on still jade water below tall limestone towers. Someone tries the water with one toe and draws it back, a great hornbill crosses on slow wings, and then comes the dive. The rings run out, the whole row rocks, one house after another, and the neighbour lifts a cup so that nothing spills.",
+    "gif": "gallery/raft-house-morning-art.gif"
+   }
+  },
+  {
+   "template": "kui-buri-elephants",
+   "title": "Elephants at Dusk",
+   "description": "Dusk over a grassy clearing at Kui Buri in Thailand. A family of wild elephants has come out of the forest in a slow line and gathers in the last gold. One throws a trunkful of dust over its back, then another. The calf comes out from between the big legs, tries it too, and a very small puff lands on its own head. Far off on a hill a few watchers keep still, and one sits down.",
+   "tags": [
+    "thailand",
+    "elephants",
+    "wildlife",
+    "dusk",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "nature",
+   "face_gif": "gallery/kui-buri-elephants.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "kui-buri-elephants-art",
+    "title": "Elephants at Dusk",
+    "description": "Dusk over a grassy clearing at Kui Buri in Thailand. A family of wild elephants has come out of the forest in a slow line and gathers in the last gold. One throws a trunkful of dust over its back, then another. The calf comes out from between the big legs, tries it too, and a very small puff lands on its own head. Far off on a hill a few watchers keep still, and one sits down.",
+    "gif": "gallery/kui-buri-elephants-art.gif"
+   }
+  },
+  {
+   "template": "golden-shower-road",
+   "title": "Golden Rain",
+   "description": "A soft golden morning in Khon Kaen. The ratchaphruek trees hang full of yellow blossom, and under them a street sweeper has just finished a perfectly clean piece of road. One petal lands. Then a cyclist rolls by with a basket full of flowers, and the whole tree lets go. The sweeper looks at the road, looks at the tree, puts the broom away and sits down to enjoy it.",
+   "tags": [
+    "thailand",
+    "khonkaen",
+    "flowers",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "nature",
+   "face_gif": "gallery/golden-shower-road.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "golden-shower-road-art",
+    "title": "Golden Rain",
+    "description": "A soft golden morning in Khon Kaen. The ratchaphruek trees hang full of yellow blossom, and under them a street sweeper has just finished a perfectly clean piece of road. One petal lands. Then a cyclist rolls by with a basket full of flowers, and the whole tree lets go. The sweeper looks at the road, looks at the tree, puts the broom away and sits down to enjoy it.",
+    "gif": "gallery/golden-shower-road-art.gif"
+   }
+  },
+  {
+   "template": "papaya-salad",
+   "title": "One More Chilli",
+   "description": "Hot white noon in Udon Thani, deep shade under a palm roof. Thump, thump: green papaya, lime and tomato hop in a tall clay mortar. The cook holds up a chilli and looks at her customer. One finger: one more. And again, one more. He tastes a forkful, nods, very proud, and then the red climbs slowly to his ears. Without a word she holds up something else.",
+   "tags": [
+    "papayasalad",
+    "thailand",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "creative",
+   "face_gif": "gallery/papaya-salad.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "papaya-salad-art",
+    "title": "One More Chilli",
+    "description": "Hot white noon in Udon Thani, deep shade under a palm roof. Thump, thump: green papaya, lime and tomato hop in a tall clay mortar. The cook holds up a chilli and looks at her customer. One finger: one more. And again, one more. He tastes a forkful, nods, very proud, and then the red climbs slowly to his ears. Without a word she holds up something else.",
+    "gif": "gallery/papaya-salad-art.gif"
+   }
+  },
+  {
+   "template": "boat-noodles",
+   "title": "Boat Noodles",
+   "description": "Green shade on a canal in Thailand. A cook in a long wooden boat ladles noodle soup into tiny bowls and hands them up to the landing, and the empty ones go on a tower. It leans, one finger holds it. Then somebody adds one more, very slowly, and everybody stops breathing. It stands. One more helping? He nods, and gives the top two bowls back.",
+   "tags": [
+    "thailand",
+    "noodles",
+    "canal",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "creative",
+   "face_gif": "gallery/boat-noodles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "boat-noodles-art",
+    "title": "Boat Noodles",
+    "description": "Green shade on a canal in Thailand. A cook in a long wooden boat ladles noodle soup into tiny bowls and hands them up to the landing, and the empty ones go on a tower. It leans, one finger holds it. Then somebody adds one more, very slowly, and everybody stops breathing. It stands. One more helping? He nods, and gives the top two bowls back.",
+    "gif": "gallery/boat-noodles-art.gif"
+   }
+  },
+  {
+   "template": "boxing-gym-dawn",
+   "title": "First Round",
+   "description": "Sunrise at an open-air boxing gym in Thailand. Under the tin roof two fighters kick pads in a steady beat, the trainer counts, the fan turns. At the edge of the ring a small child copies every kick one beat late, spins right round and sits down. So the trainer kneels and holds a pad down low. The child takes its time, kicks: the tiniest thump of the morning, and the big man reels back as if hit by a truck.",
+   "tags": [
+    "thailand",
+    "muaythai",
+    "sunrise",
+    "morning",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "creative",
+   "face_gif": "gallery/boxing-gym-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "boxing-gym-dawn-art",
+    "title": "First Round",
+    "description": "Sunrise at an open-air boxing gym in Thailand. Under the tin roof two fighters kick pads in a steady beat, the trainer counts, the fan turns. At the edge of the ring a small child copies every kick one beat late, spins right round and sits down. So the trainer kneels and holds a pad down low. The child takes its time, kicks: the tiniest thump of the morning, and the big man reels back as if hit by a truck.",
+    "gif": "gallery/boxing-gym-dawn-art.gif"
+   }
+  },
+  {
+   "template": "star-kite-duel",
+   "title": "The Star and the Diamond",
+   "description": "Late afternoon in the kite season in Thailand. Four people haul on the line of a huge paper star, and it chases a small pink diamond with a long tail that one child flies with two fingers. The crowd leans left and right with them. The diamond hops over the star, dips under it and is round its line: one small tug, and the big one sails down like a tired leaf. The team sits down laughing, then walks the star up again.",
+   "tags": [
+    "thailand",
+    "kites",
+    "windy",
+    "summer",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "creative",
+   "face_gif": "gallery/star-kite-duel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "star-kite-duel-art",
+    "title": "The Star and the Diamond",
+    "description": "Late afternoon in the kite season in Thailand. Four people haul on the line of a huge paper star, and it chases a small pink diamond with a long tail that one child flies with two fingers. The crowd leans left and right with them. The diamond hops over the star, dips under it and is round its line: one small tug, and the big one sails down like a tired leaf. The team sits down laughing, then walks the star up again.",
+    "gif": "gallery/star-kite-duel-art.gif"
+   }
+  },
+  {
+   "template": "paper-umbrellas",
+   "title": "Paper Umbrellas",
+   "description": "High noon in a yard at Bo Sang, near Chiang Mai in Thailand. Dozens of round paper umbrellas dry open in the sun like a field of flowers. A painter puts a bird on one of them with three strokes of her brush. A small black cat goes from shade to shade and tries the hot ground with a paw. At the last gap it is stuck, until the painter lets the finished umbrella down to dry and its shadow reaches over. The cat naps under the bird, until the umbrella is folded.",
+   "tags": [
+    "thailand",
+    "umbrellas",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "thailand",
+   "category": "creative",
+   "face_gif": "gallery/paper-umbrellas.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "paper-umbrellas-art",
+    "title": "Paper Umbrellas",
+    "description": "High noon in a yard at Bo Sang, near Chiang Mai in Thailand. Dozens of round paper umbrellas dry open in the sun like a field of flowers. A painter puts a bird on one of them with three strokes of her brush. A small black cat goes from shade to shade and tries the hot ground with a paw. At the last gap it is stuck, until the painter lets the finished umbrella down to dry and its shadow reaches over. The cat naps under the bird, until the umbrella is folded.",
+    "gif": "gallery/paper-umbrellas-art.gif"
    }
   }
  ]
