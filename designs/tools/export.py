@@ -222,6 +222,8 @@ COLLECTIONS = [
      "North Carolina in early spring: a first flight on the dunes, a kiln fired by night and a river seen from behind."),
     ("maryland", "Maryland",
      "Maryland in early May: a house on iron legs in the bay, scrubbed white steps and the first ride of the year."),
+    ("missouri", "Missouri",
+     "Missouri in April: dogwood by a clear river, fountains switched on and a bird that calls four hundred times."),
 ]
 
 MEMBERS = {
@@ -543,6 +545,9 @@ MEMBERS = {
                  "channel-marker-nest", "pedal-sculpture-race", "soft-shell-night", "snowball-stand",
                  "towpath-turtles", "skipjack-breeze", "first-crabs", "muddy-creek-falls", "glen-echo-carousel",
                  "lacrosse-barn"],
+    "missouri": ["morel-secret", "dogwood-skipping-stones", "arch-sunrise", "fountains-on", "granite-elephants",
+                 "whip-poor-will-count", "toasted-ravioli", "burnt-ends", "fanning-rocker", "fence-turns",
+                 "katy-tunnel", "shut-ins-leap", "martin-house", "ha-ha-tonka-walls"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

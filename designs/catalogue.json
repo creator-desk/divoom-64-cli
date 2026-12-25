@@ -515,6 +515,11 @@
    "id": "maryland",
    "title": "Maryland",
    "about": "Maryland in early May: a house on iron legs in the bay, scrubbed white steps and the first ride of the year."
+  },
+  {
+   "id": "missouri",
+   "title": "Missouri",
+   "about": "Missouri in April: dogwood by a clear river, fountains switched on and a bird that calls four hundred times."
   }
  ],
  "designs": [
@@ -29802,6 +29807,356 @@
     "title": "Off the Barn Wall",
     "description": "Dusk on a Maryland farm, the lamp just lit. A girl throws a ball at the side of a big red barn with her lacrosse stick, and the wall throws it back every time, until one throw goes straight in at the loft door. Nothing. Then a goat looks out, chewing, looks left and right, and nudges the ball over the sill with its nose. It stays for the next throw, too, and follows the ball with its whole head, there and back.",
     "gif": "gallery/lacrosse-barn-art.gif"
+   }
+  },
+  {
+   "template": "morel-secret",
+   "title": "The Secret Patch",
+   "description": "Under old elms in Missouri, after rain. A father lifts a mayapple leaf, a mother parts the litter, a boy squats with his nose close to the leaves, and there is not one morel. Behind them grandmother stands in the middle of a whole patch, hat in hand, looking at the sky. The boy turns round. She lowers the hat over the biggest one and looks a little higher.",
+   "tags": [
+    "missouri",
+    "morels",
+    "woods",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/morel-secret.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "morel-secret-art",
+    "title": "The Secret Patch",
+    "description": "Under old elms in Missouri, after rain. A father lifts a mayapple leaf, a mother parts the litter, a boy squats with his nose close to the leaves, and there is not one morel. Behind them grandmother stands in the middle of a whole patch, hat in hand, looking at the sky. The boy turns round. She lowers the hat over the biggest one and looks a little higher.",
+    "gif": "gallery/morel-secret-art.gif"
+   }
+  },
+  {
+   "template": "dogwood-skipping-stones",
+   "title": "Seven Skips",
+   "description": "A clear spring morning on a gravel bar of the Current River in the Missouri Ozarks, under a dogwood full of white blossom. A girl's stone skips seven times over the green water, right past a turtle on its log. Her grandfather takes a great swing, and his goes straight in with a plop. So she looks for the flattest stone on the whole bar and lays it in his palm.",
+   "tags": [
+    "missouri",
+    "ozarks",
+    "river",
+    "dogwood",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/dogwood-skipping-stones.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "dogwood-skipping-stones-art",
+    "title": "Seven Skips",
+    "description": "A clear spring morning on a gravel bar of the Current River in the Missouri Ozarks, under a dogwood full of white blossom. A girl's stone skips seven times over the green water, right past a turtle on its log. Her grandfather takes a great swing, and his goes straight in with a plop. So she looks for the flattest stone on the whole bar and lays it in his palm.",
+    "gif": "gallery/dogwood-skipping-stones-art.gif"
+   }
+  },
+  {
+   "template": "arch-sunrise",
+   "title": "The Arch",
+   "description": "First light at the great steel arch of St. Louis, on the west bank of the Mississippi. The crown turns rose, then gold, and the light slides down both legs to the grass. An early runner has to wait for a line of geese, and the last goose stops right in the first patch of sun.",
+   "tags": [
+    "missouri",
+    "stlouis",
+    "sunrise",
+    "running",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "creative",
+   "face_gif": "gallery/arch-sunrise.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "arch-sunrise-art",
+    "title": "The Arch",
+    "description": "First light at the great steel arch of St. Louis, on the west bank of the Mississippi. The crown turns rose, then gold, and the light slides down both legs to the grass. An early runner has to wait for a line of geese, and the last goose stops right in the first patch of sun.",
+    "gif": "gallery/arch-sunrise-art.gif"
+   }
+  },
+  {
+   "template": "fountains-on",
+   "title": "Fountain Day",
+   "description": "Kansas City turns its fountains on for the year in the middle of April. In a park at noon a big old stone fountain that has been dry since autumn coughs, spits and stands up in tall white jets. People of all ages cheer round the rim, and the pigeons that had moved into the top bowl leave at once. One of them soon finds the driest seat left: the hat of a child up on somebody's shoulders.",
+   "tags": [
+    "missouri",
+    "kansascity",
+    "fountain",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "creative",
+   "face_gif": "gallery/fountains-on.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "fountains-on-art",
+    "title": "Fountain Day",
+    "description": "Kansas City turns its fountains on for the year in the middle of April. In a park at noon a big old stone fountain that has been dry since autumn coughs, spits and stands up in tall white jets. People of all ages cheer round the rim, and the pigeons that had moved into the top bowl leave at once. One of them soon finds the driest seat left: the hat of a child up on somebody's shoulders.",
+    "gif": "gallery/fountains-on-art.gif"
+   }
+  },
+  {
+   "template": "granite-elephants",
+   "title": "The Granite Elephants",
+   "description": "Low evening sun on Elephant Rocks in Missouri, where huge pink granite boulders stand in a line along the hilltop like a circus parade. Two children squeeze through the gap between a pair of them, and a lizard suns itself on the biggest one's head. Then the sun sinks a little, every shadow on the rock slides forward, and for one moment the whole parade walks.",
+   "tags": [
+    "missouri",
+    "elephantrocks",
+    "granite",
+    "sunset",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/granite-elephants.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "granite-elephants-art",
+    "title": "The Granite Elephants",
+    "description": "Low evening sun on Elephant Rocks in Missouri, where huge pink granite boulders stand in a line along the hilltop like a circus parade. Two children squeeze through the gap between a pair of them, and a lizard suns itself on the biggest one's head. Then the sun sinks a little, every shadow on the rock slides forward, and for one moment the whole parade walks.",
+    "gif": "gallery/granite-elephants-art.gif"
+   }
+  },
+  {
+   "template": "whip-poor-will-count",
+   "title": "Four Hundred and One",
+   "description": "Deep in Missouri's Mark Twain forest, a small brown bird calls from a fence post in the moonlight, again and again and again. In the one lit tent a camper sits up with a pillow over both ears. Then the whip-poor-will stops. The pillow slips down, the camper is asleep at last, and wakes at once, because it is much too quiet.",
+   "tags": [
+    "missouri",
+    "whippoorwill",
+    "camping",
+    "moonlight",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/whip-poor-will-count.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "whip-poor-will-count-art",
+    "title": "Four Hundred and One",
+    "description": "Deep in Missouri's Mark Twain forest, a small brown bird calls from a fence post in the moonlight, again and again and again. In the one lit tent a camper sits up with a pillow over both ears. Then the whip-poor-will stops. The pillow slips down, the camper is asleep at last, and wakes at once, because it is much too quiet.",
+    "gif": "gallery/whip-poor-will-count-art.gif"
+   }
+  },
+  {
+   "template": "toasted-ravioli",
+   "title": "Dropped in the Fryer",
+   "description": "A small kitchen on The Hill in St. Louis. The cook turns round, his elbow meets a tray, and the ravioli slide into the hot oil. Everybody stares. They bob up golden, somebody tries one, and then the plate is empty and nobody knows a thing about it. The next tray already stands exactly where the first one did.",
+   "tags": [
+    "ravioli",
+    "stlouis",
+    "missouri",
+    "kitchen",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "creative",
+   "face_gif": "gallery/toasted-ravioli.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "toasted-ravioli-art",
+    "title": "Dropped in the Fryer",
+    "description": "A small kitchen on The Hill in St. Louis. The cook turns round, his elbow meets a tray, and the ravioli slide into the hot oil. Everybody stares. They bob up golden, somebody tries one, and then the plate is empty and nobody knows a thing about it. The next tray already stands exactly where the first one did.",
+    "gif": "gallery/toasted-ravioli-art.gif"
+   }
+  },
+  {
+   "template": "burnt-ends",
+   "title": "Burnt Ends",
+   "description": "Dusk in Kansas City, and the lamps are on over the counter. The cook chops the dark, crusty ends of a brisket into cubes, and every chop makes the whole queue nod. Every tray makes it move up one step, all together. The smallest one cannot see over the edge, so the cook leans across and hands a cube down. And everybody who has had some goes round the back and stands in line again.",
+   "tags": [
+    "kansascity",
+    "burntends",
+    "barbecue",
+    "missouri",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "creative",
+   "face_gif": "gallery/burnt-ends.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "burnt-ends-art",
+    "title": "Burnt Ends",
+    "description": "Dusk in Kansas City, and the lamps are on over the counter. The cook chops the dark, crusty ends of a brisket into cubes, and every chop makes the whole queue nod. Every tray makes it move up one step, all together. The smallest one cannot see over the edge, so the cook leans across and hands a cube down. And everybody who has had some goes round the back and stands in line again.",
+    "gif": "gallery/burnt-ends-art.gif"
+   }
+  },
+  {
+   "template": "fanning-rocker",
+   "title": "The Very Big Chair",
+   "description": "A rocking chair as tall as a four-storey house stands in a field beside the old Route 66 at Fanning, Missouri, with a storm cloud going by behind it. A family lines up at its feet for a photograph. Each time all four stand still, a kitten climbs down from the chair and sits right in front of the camera.",
+   "tags": [
+    "missouri",
+    "route66",
+    "kitten",
+    "springstorm",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "creative",
+   "face_gif": "gallery/fanning-rocker.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "fanning-rocker-art",
+    "title": "The Very Big Chair",
+    "description": "A rocking chair as tall as a four-storey house stands in a field beside the old Route 66 at Fanning, Missouri, with a storm cloud going by behind it. A family lines up at its feet for a photograph. Each time all four stand still, a kitten climbs down from the chair and sits right in front of the camera.",
+    "gif": "gallery/fanning-rocker-art.gif"
+   }
+  },
+  {
+   "template": "fence-turns",
+   "title": "Everybody Wants a Turn",
+   "description": "A sunny April afternoon on a hill street in Hannibal, Missouri. A long board fence is turning white, and painting it looks like such fun that a line has formed. One friend pays for each go with an apple. The girl who started it all sits in the shade of a tree and eats them, and when an apple is gone she gets up and shows once more how much fun it is.",
+   "tags": [
+    "missouri",
+    "hannibal",
+    "fence",
+    "apple",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "creative",
+   "face_gif": "gallery/fence-turns.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "fence-turns-art",
+    "title": "Everybody Wants a Turn",
+    "description": "A sunny April afternoon on a hill street in Hannibal, Missouri. A long board fence is turning white, and painting it looks like such fun that a line has formed. One friend pays for each go with an apple. The girl who started it all sits in the shade of a tree and eats them, and when an apple is gone she gets up and shows once more how much fun it is.",
+    "gif": "gallery/fence-turns-art.gif"
+   }
+  },
+  {
+   "template": "katy-tunnel",
+   "title": "Out of the Tunnel",
+   "description": "April on the Katy Trail at Rocheport, Missouri. Three cyclists roll out of the old stone railway tunnel into green light, pale bluffs on one side and the wide brown Missouri River on the other. In the dark the dog in the basket sits low with its ears down. Then the wind catches it: ears back, nose in the wind, eyes shut.",
+   "tags": [
+    "missouri",
+    "katytrail",
+    "cycling",
+    "dog",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/katy-tunnel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "katy-tunnel-art",
+    "title": "Out of the Tunnel",
+    "description": "April on the Katy Trail at Rocheport, Missouri. Three cyclists roll out of the old stone railway tunnel into green light, pale bluffs on one side and the wide brown Missouri River on the other. In the dark the dog in the basket sits low with its ears down. Then the wind catches it: ears back, nose in the wind, eyes shut.",
+    "gif": "gallery/katy-tunnel-art.gif"
+   }
+  },
+  {
+   "template": "shut-ins-leap",
+   "title": "After You",
+   "description": "A warm day at Johnson's Shut-Ins in the Missouri Ozarks, where clear water slides over smooth blue-grey and pink rock from pool to pool. Four friends on a ledge join hands and swing their arms: once, twice, three times. Nobody jumps. One of them holds out a polite hand toward the pool, and a small green frog takes the offer.",
+   "tags": [
+    "missouri",
+    "ozarks",
+    "river",
+    "frog",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/shut-ins-leap.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "shut-ins-leap-art",
+    "title": "After You",
+    "description": "A warm day at Johnson's Shut-Ins in the Missouri Ozarks, where clear water slides over smooth blue-grey and pink rock from pool to pool. Four friends on a ledge join hands and swing their arms: once, twice, three times. Nobody jumps. One of them holds out a polite hand toward the pool, and a small green frog takes the offer.",
+    "gif": "gallery/shut-ins-leap-art.gif"
+   }
+  },
+  {
+   "template": "martin-house",
+   "title": "The Martins Are Back",
+   "description": "On a farm near Jefferson City, Missouri, an old farmer cranks a white bird house of many rooms up its pole in the first light. Glossy purple martins, just back from Brazil, are arguing over the balconies before it reaches the top. One finds a neighbour looking out of every door, flies down to a post to complain, and the house comes down again for it.",
+   "tags": [
+    "missouri",
+    "purplemartin",
+    "birds",
+    "farm",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/martin-house.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "martin-house-art",
+    "title": "The Martins Are Back",
+    "description": "On a farm near Jefferson City, Missouri, an old farmer cranks a white bird house of many rooms up its pole in the first light. Glossy purple martins, just back from Brazil, are arguing over the balconies before it reaches the top. One finds a neighbour looking out of every door, flies down to a post to complain, and the house comes down again for it.",
+    "gif": "gallery/martin-house-art.gif"
+   }
+  },
+  {
+   "template": "ha-ha-tonka-walls",
+   "title": "The Castle on the Bluff",
+   "description": "At Ha Ha Tonka in the Missouri Ozarks the empty stone walls of an old mansion stand right at the edge of a high grey bluff. Redbud and dogwood flower among them, and a deep blue-green spring lies far below. Two vultures turn in the rising air: one glides through the gap in the front, the other lands on a window sill, looks both ways, folds its wings and walks in.",
+   "tags": [
+    "missouri",
+    "ozarks",
+    "ruins",
+    "vulture",
+    "pixelart"
+   ],
+   "collection": "missouri",
+   "category": "nature",
+   "face_gif": "gallery/ha-ha-tonka-walls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ha-ha-tonka-walls-art",
+    "title": "The Castle on the Bluff",
+    "description": "At Ha Ha Tonka in the Missouri Ozarks the empty stone walls of an old mansion stand right at the edge of a high grey bluff. Redbud and dogwood flower among them, and a deep blue-green spring lies far below. Two vultures turn in the rising air: one glides through the gap in the front, the other lands on a window sill, looks both ways, folds its wings and walks in.",
+    "gif": "gallery/ha-ha-tonka-walls-art.gif"
    }
   }
  ]
