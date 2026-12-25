@@ -530,6 +530,11 @@
    "id": "indiana",
    "title": "Indiana",
    "about": "Indiana in May: a tree on a tower, a round barn, a wheel that leaves and a ball made of coats of paint."
+  },
+  {
+   "id": "delaware",
+   "title": "Delaware",
+   "about": "Delaware as the summer begins: horseshoe crabs, tea from a steam car and an umbrella that leaves."
   }
  ],
  "designs": [
@@ -30854,6 +30859,355 @@
     "title": "The Long Way Down",
     "description": "West Baden Springs, Indiana: a round hall under a huge glass dome, and up on the balcony a boy with red hair lets a paper plane go. It sails once round the whole hall, and one head after another turns with it. Only the lady in the plum cardigan sees nothing, because she is having her tea. Plip. She looks into the cup, she looks up, and everybody is suddenly very interested in something else.",
     "gif": "gallery/paper-plane-dome-art.gif"
+   }
+  },
+  {
+   "template": "passing-ship",
+   "title": "Passing Ship",
+   "description": "A small garden beside the canal at St. Georges, Delaware, on the first of June. Washing on the line, a row of young tomatoes, and a gardener on his knees beside the smallest one, which hangs its head in the sun. Then the wall of an enormous ship slides by behind the hedge and everything goes cool and dim. He holds out a hand for rain. He looks up, and up. Somebody very small waves from the rail, he waves back, and when the sun returns the little plant is standing up straight.",
+   "tags": [
+    "delaware",
+    "canal",
+    "ship",
+    "garden",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/passing-ship.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "passing-ship-art",
+    "title": "Passing Ship",
+    "description": "A small garden beside the canal at St. Georges, Delaware, on the first of June. Washing on the line, a row of young tomatoes, and a gardener on his knees beside the smallest one, which hangs its head in the sun. Then the wall of an enormous ship slides by behind the hedge and everything goes cool and dim. He holds out a hand for rain. He looks up, and up. Somebody very small waves from the rail, he waves back, and when the sun returns the little plant is standing up straight.",
+    "gif": "gallery/passing-ship-art.gif"
+   }
+  },
+  {
+   "template": "one-awning",
+   "title": "Room for One More",
+   "description": "A sudden shower on the boardwalk at Rehoboth Beach, Delaware. Everybody squeezes under the one lemon and white awning of a chip stall. One more comes in at the left with a bag over the head, the row moves up, place by place, and at the far end somebody in an apron is standing out in the rain. It is her stall. She looks up into the rain, she looks along the row, and the whole row happens to be looking the other way. So she leans in, and the row moves up the other way.",
+   "tags": [
+    "delaware",
+    "rehobothbeach",
+    "rain",
+    "boardwalk",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/one-awning.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "one-awning-art",
+    "title": "Room for One More",
+    "description": "A sudden shower on the boardwalk at Rehoboth Beach, Delaware. Everybody squeezes under the one lemon and white awning of a chip stall. One more comes in at the left with a bag over the head, the row moves up, place by place, and at the far end somebody in an apron is standing out in the rain. It is her stall. She looks up into the rain, she looks along the row, and the whole row happens to be looking the other way. So she leans in, and the row moves up the other way.",
+    "gif": "gallery/one-awning-art.gif"
+   }
+  },
+  {
+   "template": "red-knots-tide",
+   "title": "Room at the Table",
+   "description": "Sunrise on a bay beach near Slaughter Beach, Delaware, at the end of May. Red knots and a turnstone stand shoulder to shoulder at the water's edge and pick up tiny green horseshoe crab eggs. A low wave comes, the whole row lifts, and everybody settles again exactly where they were, but for one: the turnstone has come down one place too far. They look at it. It looks at them. Then the row shuffles up half a step.",
+   "tags": [
+    "delaware",
+    "redknot",
+    "shorebirds",
+    "sunrise",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "nature",
+   "face_gif": "gallery/red-knots-tide.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "red-knots-tide-art",
+    "title": "Room at the Table",
+    "description": "Sunrise on a bay beach near Slaughter Beach, Delaware, at the end of May. Red knots and a turnstone stand shoulder to shoulder at the water's edge and pick up tiny green horseshoe crab eggs. A low wave comes, the whole row lifts, and everybody settles again exactly where they were, but for one: the turnstone has come down one place too far. They look at it. It looks at them. Then the row shuffles up half a step.",
+    "gif": "gallery/red-knots-tide-art.gif"
+   }
+  },
+  {
+   "template": "runaway-umbrella",
+   "title": "The Umbrella Leaves",
+   "description": "The first windy weekend at Bethany Beach, Delaware. A red and white umbrella has pulled itself out of the sand and cartwheels along the water's edge, over its rim, over its knob, over its pole. After it run a boy, a tall woman, a stout man and a grandmother, one behind another. It slows down, tips up, plants itself neatly and shades a young man who has been asleep in the sun all along. Everybody gets their breath back, but for the grandmother, who never lost hers. The boy puts out a hand. The next gust is quicker.",
+   "tags": [
+    "delaware",
+    "beach",
+    "umbrella",
+    "wind",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/runaway-umbrella.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "runaway-umbrella-art",
+    "title": "The Umbrella Leaves",
+    "description": "The first windy weekend at Bethany Beach, Delaware. A red and white umbrella has pulled itself out of the sand and cartwheels along the water's edge, over its rim, over its knob, over its pole. After it run a boy, a tall woman, a stout man and a grandmother, one behind another. It slows down, tips up, plants itself neatly and shades a young man who has been asleep in the sun all along. Everybody gets their breath back, but for the grandmother, who never lost hers. The boy puts out a hand. The next gust is quicker.",
+    "gif": "gallery/runaway-umbrella-art.gif"
+   }
+  },
+  {
+   "template": "flip-the-crab",
+   "title": "Right Side Up",
+   "description": "A soft grey morning on a wide wet beach by Delaware Bay. A girl in a sky-blue rain jacket finds a horseshoe crab lying on its back, takes it gently by the sides of its shell and turns it over. It sits for a moment. Then it walks off to the sea without a word, its track behind it, and she waves anyway. She looks along the beach. There lies the next one.",
+   "tags": [
+    "delaware",
+    "horseshoecrab",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "nature",
+   "face_gif": "gallery/flip-the-crab.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "flip-the-crab-art",
+    "title": "Right Side Up",
+    "description": "A soft grey morning on a wide wet beach by Delaware Bay. A girl in a sky-blue rain jacket finds a horseshoe crab lying on its back, takes it gently by the sides of its shell and turns it over. It sits for a moment. Then it walks off to the sea without a word, its track behind it, and she waves anyway. She looks along the beach. There lies the next one.",
+    "gif": "gallery/flip-the-crab-art.gif"
+   }
+  },
+  {
+   "template": "cows-and-cones",
+   "title": "The Other Queue",
+   "description": "Late sun at a dairy farm near Hockessin, Delaware. People stand in line for ice cream at a small wooden window, and behind the fence beside them the brown cows stand in line too. A small boy walks past with his cone and every head turns after it. He stops in front of the last cow, looks up, and eats it all. The cows lick their noses. Then he goes back for another scoop, and both lines politely take a step back.",
+   "tags": [
+    "delaware",
+    "cows",
+    "icecream",
+    "farm",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/cows-and-cones.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "cows-and-cones-art",
+    "title": "The Other Queue",
+    "description": "Late sun at a dairy farm near Hockessin, Delaware. People stand in line for ice cream at a small wooden window, and behind the fence beside them the brown cows stand in line too. A small boy walks past with his cone and every head turns after it. He stops in front of the last cow, looks up, and eats it all. The cows lick their noses. Then he goes back for another scoop, and both lines politely take a step back.",
+    "gif": "gallery/cows-and-cones-art.gif"
+   }
+  },
+  {
+   "template": "steam-car-tea",
+   "title": "Tea from the Engine",
+   "description": "A green lane at Yorklyn, Delaware, on a June forenoon. A tall old open steam car has stopped by the hedge, hissing softly. The driver holds a teapot under a small brass tap, a white cloud goes up, and then the cups travel: from hand to hand to the back seat. Everybody drinks, and the car gives a puff as if it had some too. Only the one who made the tea gets a single drop.",
+   "tags": [
+    "delaware",
+    "steamcar",
+    "tea",
+    "countrylane",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/steam-car-tea.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "steam-car-tea-art",
+    "title": "Tea from the Engine",
+    "description": "A green lane at Yorklyn, Delaware, on a June forenoon. A tall old open steam car has stopped by the hedge, hissing softly. The driver holds a teapot under a small brass tap, a white cloud goes up, and then the cups travel: from hand to hand to the back seat. Everybody drinks, and the car gives a puff as if it had some too. Only the one who made the tea gets a single drop.",
+    "gif": "gallery/steam-car-tea-art.gif"
+   }
+  },
+  {
+   "template": "horseshoe-moon",
+   "title": "High Tide, Full Moon",
+   "description": "The moon stands over Delaware Bay at high tide, and the whole edge of the water is moving. A small wave runs out and leaves horseshoe crabs behind, dark round shells with a rim of moonlight. They walk up the sand and part round four rubber boots. Two people with a dim red lamp stand quite still. One crab stops with its forehead against a boot and stays there. Then the next wave comes and fetches them all.",
+   "tags": [
+    "delaware",
+    "horseshoecrab",
+    "fullmoon",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "nature",
+   "face_gif": "gallery/horseshoe-moon.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "horseshoe-moon-art",
+    "title": "High Tide, Full Moon",
+    "description": "The moon stands over Delaware Bay at high tide, and the whole edge of the water is moving. A small wave runs out and leaves horseshoe crabs behind, dark round shells with a rim of moonlight. They walk up the sand and part round four rubber boots. Two people with a dim red lamp stand quite still. One crab stops with its forehead against a boot and stays there. Then the next wave comes and fetches them all.",
+    "gif": "gallery/horseshoe-moon-art.gif"
+   }
+  },
+  {
+   "template": "inlet-bridge-night",
+   "title": "Blue Bridge",
+   "description": "Night at the Indian River Inlet in Delaware. The cables of the great bridge glow soft blue and once more, broken, in the running water. A man fishes from the jetty rocks. The rod bends like a hoop, he braces a foot, he reels, and up comes the catch of the night: another fisher's hat. It fits him well, until the next gust.",
+   "tags": [
+    "delaware",
+    "bridge",
+    "fishing",
+    "night",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/inlet-bridge-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "inlet-bridge-night-art",
+    "title": "Blue Bridge",
+    "description": "Night at the Indian River Inlet in Delaware. The cables of the great bridge glow soft blue and once more, broken, in the running water. A man fishes from the jetty rocks. The rod bends like a hoop, he braces a foot, he reels, and up comes the catch of the night: another fisher's hat. It fits him well, until the next gust.",
+    "gif": "gallery/inlet-bridge-night-art.gif"
+   }
+  },
+  {
+   "template": "brandywine-tubes",
+   "title": "Slow River",
+   "description": "Five friends in fat inner tubes drift down the shady Brandywine in Delaware, each with a hand on the next one's foot. One of them is asleep and turning slowly, and whoever is in front holds on to a foot or a hand, whichever comes round. On a stone stands a great blue heron. It looks after every one of them, and for the sleeper it bends right down.",
+   "tags": [
+    "delaware",
+    "brandywine",
+    "tubing",
+    "heron",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/brandywine-tubes.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "brandywine-tubes-art",
+    "title": "Slow River",
+    "description": "Five friends in fat inner tubes drift down the shady Brandywine in Delaware, each with a hand on the next one's foot. One of them is asleep and turning slowly, and whoever is in front holds on to a foot or a hand, whichever comes round. On a stone stands a great blue heron. It looks after every one of them, and for the sleeper it bends right down.",
+    "gif": "gallery/brandywine-tubes-art.gif"
+   }
+  },
+  {
+   "template": "wavy-pavement",
+   "title": "The Wavy Pavement",
+   "description": "Morning shade on a street of old brick houses in New Castle, Delaware. The roots of a great tree have lifted the brick pavement into a small wave. Everybody who comes by goes up and down over it without looking: a jogger, a pram, an old lady with her dog, a suitcase on wheels. Only the girl in the green dress has noticed. She stops, looks back, and goes to do it again.",
+   "tags": [
+    "delaware",
+    "newcastle",
+    "street",
+    "dogwalk",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/wavy-pavement.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "wavy-pavement-art",
+    "title": "The Wavy Pavement",
+    "description": "Morning shade on a street of old brick houses in New Castle, Delaware. The roots of a great tree have lifted the brick pavement into a small wave. Everybody who comes by goes up and down over it without looking: a jogger, a pram, an old lady with her dog, a suitcase on wheels. Only the girl in the green dress has noticed. She stops, looks back, and goes to do it again.",
+    "gif": "gallery/wavy-pavement-art.gif"
+   }
+  },
+  {
+   "template": "woodland-ferry",
+   "title": "Just for the Ride",
+   "description": "Soft noon on the still green Nanticoke at Woodland, Delaware. A tiny ferry on a cable carries one small car and one brown dog, who sits right at the front with its ears in the wind. At the far bank the car drives off. The dog looks after it, walks to the other end of the deck and sits down at the front again, and when the next car comes it has moved over already.",
+   "tags": [
+    "delaware",
+    "ferry",
+    "dog",
+    "river",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/woodland-ferry.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "woodland-ferry-art",
+    "title": "Just for the Ride",
+    "description": "Soft noon on the still green Nanticoke at Woodland, Delaware. A tiny ferry on a cable carries one small car and one brown dog, who sits right at the front with its ears in the wind. At the far bank the car drives off. The dog looks after it, walks to the other end of the deck and sits down at the front again, and when the next car comes it has moved over already.",
+    "gif": "gallery/woodland-ferry-art.gif"
+   }
+  },
+  {
+   "template": "plover-chicks",
+   "title": "Cotton Balls",
+   "description": "A wide morning beach at the Point of Cape Henlopen, Delaware, closed to walkers while the plovers raise their young. Three piping plover chicks, cotton balls on long legs, run off in three directions. The parent peeps once. All three come running and slip in underneath, until one small bird stands there with eight legs. Far off behind the rope a birdwatcher looks up from the telescope and laughs.",
+   "tags": [
+    "delaware",
+    "pipingplover",
+    "birds",
+    "beach",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "nature",
+   "face_gif": "gallery/plover-chicks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "plover-chicks-art",
+    "title": "Cotton Balls",
+    "description": "A wide morning beach at the Point of Cape Henlopen, Delaware, closed to walkers while the plovers raise their young. Three piping plover chicks, cotton balls on long legs, run off in three directions. The parent peeps once. All three come running and slip in underneath, until one small bird stands there with eight legs. Far off behind the rope a birdwatcher looks up from the telescope and laughs.",
+    "gif": "gallery/plover-chicks-art.gif"
+   }
+  },
+  {
+   "template": "everybody-looks",
+   "title": "The Other Way",
+   "description": "Sunrise at Rehoboth Beach, Delaware. A row of people on the sand hold up their phones to the pink clouds over the dunes. Behind their backs, in the gold water, three dolphins leap one after another. Only a baby on a shoulder sees it, and points.",
+   "tags": [
+    "delaware",
+    "dolphins",
+    "beach",
+    "sunrise",
+    "pixelart"
+   ],
+   "collection": "delaware",
+   "category": "creative",
+   "face_gif": "gallery/everybody-looks.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "everybody-looks-art",
+    "title": "The Other Way",
+    "description": "Sunrise at Rehoboth Beach, Delaware. A row of people on the sand hold up their phones to the pink clouds over the dunes. Behind their backs, in the gold water, three dolphins leap one after another. Only a baby on a shoulder sees it, and points.",
+    "gif": "gallery/everybody-looks-art.gif"
    }
   }
  ]
