@@ -40,8 +40,8 @@
   Mexico (14, Monarch Season), Mississippi (14, Delta Night), the Netherlands
   (14, Polder Wind), Ohio (14, Vernal Pool), Nebraska (14, Crane River),
   Thailand (14, Hot Season), North Carolina (14, Longleaf Pine), Maryland
-  (14, Bay Light), Missouri (14, Ozark Spring) and Morocco (14, Rose Valley),
-  each named after its place.
+  (14, Bay Light), Missouri (14, Ozark Spring), Morocco (14, Rose Valley) and
+  Indiana (14, Peony Rain), each named after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.

@@ -1715,6 +1715,28 @@
     "high-pour-art",
     "rose-harvest-dawn-art"
    ]
+  },
+  {
+   "id": "indiana",
+   "title": "Indiana",
+   "description": "Indiana in May: a tree growing on a courthouse tower, sunset behind a tiny skyline across the lake, peonies heavy with rain and a barn with no corners, in animated pixel art.",
+   "soundtrack": "soundtrack-indiana",
+   "designs": [
+    "round-barn-art",
+    "trombone-maker-art",
+    "skyline-pinch-art",
+    "paper-plane-dome-art",
+    "owl-in-stone-art",
+    "tower-tree-art",
+    "summer-santa-art",
+    "runaway-wheel-art",
+    "sugar-cream-pie-art",
+    "ball-of-paint-art",
+    "heavy-peonies-art",
+    "mirror-cardinal-art",
+    "duck-aqueduct-art",
+    "rocky-hollow-art"
+   ]
   }
  ]
 }
