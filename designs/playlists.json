@@ -1649,6 +1649,28 @@
     "red-wolf-road-art",
     "groundhog-kiln-art"
    ]
+  },
+  {
+   "id": "maryland",
+   "title": "Maryland",
+   "description": "Maryland in May: a lighthouse like a cottage on legs, white sails on a Wednesday evening, a pedal-powered fish in Baltimore harbour and a cake with ten layers, in animated pixel art.",
+   "soundtrack": "soundtrack-maryland",
+   "designs": [
+    "ten-layer-cake-art",
+    "pedal-sculpture-race-art",
+    "marble-steps-art",
+    "snowball-stand-art",
+    "towpath-turtles-art",
+    "muddy-creek-falls-art",
+    "soft-shell-night-art",
+    "glen-echo-carousel-art",
+    "lacrosse-barn-art",
+    "first-crabs-art",
+    "wednesday-night-race-art",
+    "skipjack-breeze-art",
+    "channel-marker-nest-art",
+    "house-on-legs-art"
+   ]
   }
  ]
 }
