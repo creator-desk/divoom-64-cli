@@ -1,4 +1,4 @@
-"""granite-elephants: four boulders of Elephant Rocks in a line along their hilltop at sundown, two children who squeeze between a pair of them, and a collared lizard on the biggest one's head; the fifth design of the Missouri series, for 21 April 2028, on a 64x64 LED panel.
+"""granite-elephants: four boulders of Elephant Rocks in a line along their hilltop at sundown, two children who squeeze between a pair of them, and a collared lizard on the biggest one's head; one of the Missouri series, for 21 April 2028, on a 64x64 LED panel.
 
 The picture. Four rounded boulders of pink granite stand in one line on bare rock, each wider than high, falling gently in size from right to left, with a narrow slot of dark oak or sky between one and the next; the last is cut by the edge of the picture. They are stones and nothing else: no eye, ear, tusk, trunk or tail is drawn. What makes a second look see elephants is one outline in four sizes: a long level back, a haunch that drops steeply at the left, a dip, a broad round brow at the right, two rows lower than the back, and one low arch of shade under the belly. Each stone has broad planes of light and shade with clear steps, a thin rim of light along the back, a sparse grain, one curved joint and a flat patch of grey green lichen. The sun is outside the picture, low on the left, so every shadow starts at the foot of what throws it and runs to the right and toward us, the way the parade is heading.
 
@@ -6,7 +6,7 @@ The story (48 frames at 200 ms, on a three-frame beat, 32 poses). Both children 
 
 How the loop closes. A long thin cloud has come in from the left and passes over the low sun. The shadows fade out where they are. In the flat light nothing walks any more, so the children go to see for themselves: off to the right, both of them, to come round behind the leader for another try. For a moment there is nobody in the picture, only the cloud, and the lizard that turns and runs home over the dip. When the cloud has gone by, the shadows come back at their first length, and first the girl and then the boy come through the slot again. The one liberty is that the sun stands as high as before once the cloud has passed.
 
-Another light that creeps, three days before this one, comes down the edge of a steel arch as a glow. Here the glow stays where it is and the shadows on the ground move.
+Another light that creeps, two days before this one, comes down the edge of a steel arch as a glow. Here the glow stays where it is and the shadows on the ground move.
 
 The face. The light text pair stands on plain evening sky down to row 24; the boulders, the children, the lizard and the cloud are all below row 27. In the art version the ground lies four rows higher, so that the shadows have more rock to lie on, and the biggest boulder is a row taller; everything else has the same size in both.
 

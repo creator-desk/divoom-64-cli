@@ -1,4 +1,4 @@
-"""snowball-stand: The First Snowball. A small wooden stand beside a road in Baltimore County, Maryland, opens for the year, and egg custard with marshmallow turns out to be the one flavour that leaves no colour; held for 1 May 2029, on a 64x64 LED panel.
+"""snowball-stand: The First Snowball. A small wooden stand beside a road in Baltimore County, Maryland, opens for the year, and egg custard with marshmallow turns out to be the one flavour that leaves no colour; held for 30 April 2029, on a 64x64 LED panel.
 
 The picture. A warm hazy afternoon at the beginning of May. At the right, under a tree, a blue-green wooden stand with a red shingle roof and an open hatch, dark inside; a young woman with her braids tied up stands at a hand-cranked ice shaver. At the left the line: a boy with a green snowball, a girl with a blue one, and on a wooden step at the hatch a boy who has nothing yet. A girl in a wheelchair has parked before the stand with a berry one. Three mouths have the colour of what is in the hand below them. The seller's says nothing.
 

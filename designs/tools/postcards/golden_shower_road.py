@@ -354,9 +354,7 @@ def petals(T, p, art):
     up = UP[art]
     lie, fly = [], []
     for i, (start, x, y, slant, fall, land, blow) in enumerate(rain(art)):
-        q = (p - start) % BEATS if p - start > -3 or p >= start else -1
-        if p < start and p - start + BEATS > BEATS - 4:
-            q = -1
+        q = p - start
         need = int(np.ceil((land - y) / fall))
         gone = max(blow - start, need + 1)
         if q < 0:

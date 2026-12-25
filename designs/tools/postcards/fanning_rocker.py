@@ -1,4 +1,4 @@
-"""fanning-rocker: the giant rocking chair beside the old Route 66 at Fanning, Missouri, a family at its feet for a photograph and a kitten on one runner; the last but one of the Missouri series, for 17 April 2029, on a 64x64 LED panel.
+"""fanning-rocker: the giant rocking chair beside the old Route 66 at Fanning, Missouri, a family at its feet for a photograph and a kitten on one runner; one of the Missouri series, for 17 April 2029, on a 64x64 LED panel.
 
 The picture. One orange rocking chair fills the panel, seen from low down and from its front corner: two curved runners on the grass, four legs that stand on them, a flat seat with its light top, two arm rests, each on one front post, and a tall back that leans a little and rises from the seat in one line: two posts, a top rail and upright slats that pass behind the near arm and end at a low rail just above the seat. Behind it hangs a slate storm cloud in heavy rolls with a paler lip and a strip of clear light below; the field in front lies in the sun. A family of four stands in a row at its foot like beads. A small camera on a tripod waits in the grass at the left.
 

@@ -1,4 +1,4 @@
-"""house-on-legs: a small white house with a red roof stands on thin iron legs in the middle of the bay at sunrise, and on its rail the cormorants hang out their wings; the opener of the Maryland series, for 1 May 2028, on a 64x64 LED panel.
+"""house-on-legs: a small white house with a red roof stands on thin iron legs in the middle of the bay at sunrise, and on its rail the cormorants hang out their wings; one of the Maryland series, for 4 May 2028, on a 64x64 LED panel.
 
 The picture. Wide, pale, still water just after sunrise. The sun stands low at the left; small clouds drift past it. In the middle of nothing stands the lighthouse of Thomas Point Shoal: a six-sided white cottage with three of its sides in view, a red metal roof with dormers, a black lantern on top, all of it on iron columns with thin crossed rods and water between them. Three cormorants sit on the rail with room between them. A woman in a yellow oilskin goes round the house in a small teal boat.
 

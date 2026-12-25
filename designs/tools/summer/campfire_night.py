@@ -357,6 +357,19 @@ def marshmallow(x, y, stage, turn=0):
     return px
 
 
+BONE = 4.05                     # the girl's upper arm, and the forearm to the hand
+
+
+def elbow_of(shoulder, hand):
+    """Where the girl's elbow is: her two bones never change length, and it is on the lower side."""
+    dx, dy = hand[0] - shoulder[0], hand[1] - shoulder[1]
+    far = math.hypot(dx, dy)
+    if far > 2 * BONE:
+        raise ValueError(f'the hand at {hand} is {far:.1f} from the shoulder, the arm is {2 * BONE}')
+    bend = math.sqrt(BONE ** 2 - far ** 2 / 4) / far
+    return shoulder[0] + dx / 2 - dy * bend, shoulder[1] + dy / 2 + dx * bend
+
+
 def person(who, mood, hand, tip, lit, food=None, free=None):
     """A seated figure round (0, 0), under the feet. hand: the hand on the stick; tip: the stick's end;
     food: pixels on the stick; free: where the other hand is; lit: 0 or 1, the firelight on the near edge.
@@ -414,13 +427,19 @@ def person(who, mood, hand, tip, lit, food=None, free=None):
     sx, sy = w - 2, top + 3
     layers = []
     if free:                                                # the other arm, when it does something
-        far = sk.thick([(sx - 1, sy), free], t[1], 2.6)
+        if big:
+            far = sk.thick([(sx - 1, sy), free], t[1], 2.6)
+        else:                                               # the cuff ends a pixel short of her hand
+            ex, ey = elbow_of((sx - 1, sy), free)
+            cuff = (free[0] - (free[0] - ex) / BONE, free[1] - (free[1] - ey) / BONE)
+            far = {**sk.thick([cuff, free], skin, 1.6), **sk.thick([(sx - 1, sy), (ex, ey), cuff], t[1], 2.3)}
         far = {(round(x), round(y)): c for (x, y), c in far.items()}
         far.update({q: skin for q in sk.disc(round(free[0]), round(free[1]), 2)})
         if mood == 'up':                                    # a pointing finger
             far.update({(free[0] + 1, free[1] - 1): skin, (free[0] + 2, free[1] - 2): skin})
         layers.append(far)
-    near = sk.thick([(sx - 2, sy + 1), (sx + 1, max(sy + 3, hand[1])), hand], t[2], 2.6)
+    elbow = (sx + 1, max(sy + 3, hand[1])) if big else elbow_of((sx - 2, sy + 1), hand)
+    near = sk.thick([(sx - 2, sy + 1), elbow, hand], t[2], 2.6)
     near = {(round(x), round(y)): c for (x, y), c in near.items()}
     stick = {q: STICK for q in sk.line(hand[0] - 1, hand[1] + 1, *tip)}
     grip = {q: skin for q in sk.disc(hand[0], hand[1] - 1, 2)}
@@ -451,7 +470,7 @@ def girl(k):
     stage = min(3, toast_stage(k))
     hand, tip, mood, free, food, extra = (7, -8), (14, -13), 'smile', None, True, {}
     if POINT <= k < SEEN + 2:                               # she points, and the stick sinks into the heat
-        mood, free = 'up', (11, -17)
+        mood, free = 'up', (7, -13)
         hand, tip = (7, -7), (14, -10) if k < CATCH - 2 else (15, -8)
     elif GASP <= k < LIFT:
         mood, hand, tip = 'gasp', (7, -7), (15, -8)
@@ -460,13 +479,13 @@ def girl(k):
     elif LAUGH <= k < EAT:
         mood, hand, tip = 'laugh', (7, -8), (13, -13)
     elif EAT <= k < CHEW:
-        mood, hand, tip = 'laugh', (8, -9), (8, -14)
+        mood, hand, tip = 'laugh', (7, -9), (8, -14)
     elif CHEW <= k < LOAD:
         mood, food, tip = 'chew', False, (14, -13)
     elif LOAD <= k < REST:                                  # a fresh one goes on, with the other hand
         tip = (14, -12)
         if k < LOAD + 2:
-            hand, free = (7, -7), (10, -12)
+            hand, tip, free = (6, -7), (12, -12), (8, -12)      # she draws the stick in to reach its end
     px = {}
     if food:
         px = marshmallow(*tip, stage)

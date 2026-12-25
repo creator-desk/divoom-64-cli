@@ -1,4 +1,4 @@
-"""glen-echo-carousel: the first ride of the year in the old round carousel house at Glen Echo, Maryland: a boy cannot choose between the ostrich, the rabbit and the horse, and his grandmother has chosen long ago; for the week of 30 April 2029, on a 64x64 LED panel.
+"""glen-echo-carousel: the first ride of the year in the old round carousel house at Glen Echo, Maryland: a boy cannot choose between the ostrich, the rabbit and the horse, and his grandmother has chosen long ago; for the week of 5 May 2029, on a 64x64 LED panel.
 
 The picture. We stand beside the platform and look in under the rim. Rows of small warm lamps run along the rim over our heads and along the platform's far side. Three carved wooden animals on brass poles: an ostrich with cream plumes, a cream rabbit with long ears, a grey horse with a pale mane. Behind them the dark wine-red wall of the house goes by, with a tall window and one doorway, both its wooden leaves folded back against the wall, sun on the step and green May light outside. The grandmother, silver bob and plum cardigan, rides the rabbit; the boy, brown curls and a light blue jumper, comes up to her shoulder where she sits.
 

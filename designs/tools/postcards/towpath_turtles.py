@@ -1,4 +1,4 @@
-"""towpath-turtles: painted turtles bask nose to tail on one slanting log in the old canal beside the Potomac; one climbs on at the low end, everybody is moved up, and the one at the top falls in; for the held week of the Maryland series, 3 May 2029, on a 64x64 LED panel.
+"""towpath-turtles: painted turtles bask nose to tail on one slanting log in the old canal beside the Potomac; one climbs on at the low end, everybody is moved up, and the one at the top falls in; for the held week of the Maryland series, 1 May 2029, on a 64x64 LED panel.
 
 The picture. Noon in early May. A still green canal lies under trees; along its far bank runs the flat pale towpath with patches of sun on it. In front one long pale log slants out of the water, broken off at its upper end, and five painted turtles sit on it nose to tail, all looking up the log. There is no room left.
 

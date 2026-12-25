@@ -542,7 +542,7 @@ def elbow(a, c, bone, side):
 
 
 def arm(T, who, a, c, bone, side, dark=0.0, hand=None):
-    """A sleeve from shoulder a to glove c, both bones of one length, the elbow found; `who` names the arm for the length check."""
+    """A sleeve from shoulder a to glove c, both bones of one length, the elbow found; `who` chooses the colours of sleeve and glove."""
     b = elbow(a, c, bone, side)
     ramp, step, edge = (RED, 4.4, 2.4) if who[:3] == 'wom' else (YEL, 6.0, 3.0)
     on = along(a, b, 1.05) | along(b, c, 1.0)
