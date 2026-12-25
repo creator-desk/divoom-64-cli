@@ -80,7 +80,8 @@
   "soundtrack-maryland": {"title": "Bay Light", "bridge": "tide"},
   "soundtrack-missouri": {"title": "Ozark Spring", "bridge": "nocturne"},
   "soundtrack-morocco": {"title": "Rose Valley", "bridge": "postcard"},
-  "soundtrack-indiana": {"title": "Peony Rain", "bridge": "golden", "bpm": 110}
+  "soundtrack-indiana": {"title": "Peony Rain", "bridge": "golden", "bpm": 110},
+  "soundtrack-delaware": {"title": "Horseshoe Tide", "bridge": "anthem"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

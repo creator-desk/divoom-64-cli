@@ -1737,6 +1737,28 @@
     "duck-aqueduct-art",
     "rocky-hollow-art"
    ]
+  },
+  {
+   "id": "delaware",
+   "title": "Delaware",
+   "description": "Delaware as summer starts: shorebirds and horseshoe crabs on the bay, a beach umbrella on the run, a ship passing behind the garden and tea from a steam car, in animated pixel art.",
+   "soundtrack": "soundtrack-delaware",
+   "designs": [
+    "passing-ship-art",
+    "woodland-ferry-art",
+    "cows-and-cones-art",
+    "steam-car-tea-art",
+    "runaway-umbrella-art",
+    "plover-chicks-art",
+    "red-knots-tide-art",
+    "flip-the-crab-art",
+    "everybody-looks-art",
+    "one-awning-art",
+    "wavy-pavement-art",
+    "horseshoe-moon-art",
+    "inlet-bridge-night-art",
+    "brandywine-tubes-art"
+   ]
   }
  ]
 }
