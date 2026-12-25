@@ -1,4 +1,4 @@
-"""marble-steps: a row of Baltimore brick houses, each with its white marble steps, and the neighbours out scrubbing them on a sunny Saturday morning; one of the Maryland series, for 4 May 2028, on a 64x64 LED panel.
+"""marble-steps: a row of Baltimore brick houses, each with its white marble steps, and the neighbours out scrubbing them on a sunny Saturday morning; one of the Maryland series, for 2 May 2028, on a 64x64 LED panel.
 
 The picture. A warm brick front seen straight on, with three doors in three colours under plain tin hoods, a sash window between each two, a low foot of grey stone, and before every door three marble steps. Four neighbours are at work: a tall bald man on one knee, one hand on the handle of the pail; a woman of seventy with white curls in a lilac housecoat; a girl of eight with a red-brown plait, both hands on the brush; a young man with a short black beard, bent, one hand on the step. A shaggy brown dog sits by the pail in the middle, its front paws in the puddle.
 

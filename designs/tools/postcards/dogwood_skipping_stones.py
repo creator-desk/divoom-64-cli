@@ -415,7 +415,6 @@ def ring(T, n, up, bright=1.0):
 OPENS = (27, 28, 29, 30, 31, 31, 32)                                          # the pose in which each ring opens
 GONE = (3, 4, 4, 5, 5, 6, 6)                                                  # and the one in which it is gone again, after the seam
 FLIGHT = {27: (39, 47), 28: (44, 43), 29: (49, 39), 30: (53, 36), 31: (58, 33)}
-HANG = ((-.4, 3.6), 1, 'd')
 GIRL = {'follow': dict(near=((3.7, -.4), 1, 'r'), far=((-2.4, 2.6), 1, 'l'), legs='wide', lean=1),
         'stand': dict(near=((-2.0, 3.2), 1, 'b'), far=None),
         'see': dict(near=((-2.0, 3.2), 1, 'b'), far=None, turn=True),
@@ -429,7 +428,6 @@ GIRL = {'follow': dict(near=((3.7, -.4), 1, 'r'), far=((-2.4, 2.6), 1, 'l'), leg
         'coil': dict(near=((-3.8, -.6), 1, 'n'), far=((2.6, 2.4), 1, 'r'), legs='wide', lean=-1, held=(-2, -1)),
         'whip': dict(near=((3.4, 1.8), 1, 'r'), far=((-2.4, 2.6), 1, 'l'), legs='wide', lean=2)}
 GIRL_AT = {0: ('follow', 28), 3: ('stand', 28), 6: ('see', 30), 7: ('see', 32), 8: ('see', 33), 13: ('pick', 32), 15: ('have', 30), 16: ('walk', 28), 17: ('give', 25), 18: ('gave', 25), 19: ('see', 25), 20: ('back', 27), 21: ('stand', 28), 22: ('pick', 27), 24: ('wind', 28), 25: ('coil', 28), 26: ('whip', 28), 27: ('follow', 28)}
-LOW = ((-.8, 5.2), 1, 'd')
 OLD = {'hold': dict(near=((3.2, 3.2), 1, 'u'), far=None, held=(0, -1)),
        'weigh': dict(near=((3.8, 2.4), 1, 'u'), far=None, held=(0, -3)),
        'back': dict(near=((-4.0, 3.0), 1, 'n'), far=((4.0, 2.4), 1, 'r'), held=(-2, -1), legs='wide'),

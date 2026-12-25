@@ -60,8 +60,6 @@ pk.register_ramps({
     'mo_wintersea': pk.make_ramp(['#15272F', '#2A444A', '#456868', '#76978C', '#B0C8B6', '#EEF0E0']),
     'mo_honeywood': pk.make_ramp(['#3A1C22', '#7C3E22', '#C47A30', '#EBAE50', '#FBD68A', '#FFF0C2']),
 })
-# drawn in quarter steps
-FINE = ('mo_wintersea',)
 
 
 def beat(k):

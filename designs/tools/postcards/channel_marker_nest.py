@@ -1,4 +1,4 @@
-"""channel-marker-nest: on a channel marker in the Chesapeake Bay an osprey brings home a stick, a rope end and a child's rubber boot, and its mate looks at the boot for a long time and moves over; for 2 May 2028, on a 64x64 LED panel.
+"""channel-marker-nest: on a channel marker in the Chesapeake Bay an osprey brings home a stick, a rope end and a child's rubber boot, and its mate looks at the boot for a long time and moves over; for 5 May 2028, on a 64x64 LED panel.
 
 The picture. A silver blue forenoon over wide water near Tilghman Island. One tarred pile stands in it with a plain green square board, and on top lies a great untidy heap of sticks, wider than its platform, ends standing out on both sides. Far away a low shore, a white workboat at anchor and, in the art version, a sail. Two ospreys: brown above, white below, a dark line from the eye down the side of the neck. The one that stays is a row taller and has a speckled breast.
 

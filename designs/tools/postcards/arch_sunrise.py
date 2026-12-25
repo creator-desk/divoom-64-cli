@@ -1,4 +1,4 @@
-"""arch-sunrise: the great steel arch of St. Louis turning from slate to rose to gold at sunrise, an early runner and four Canada geese; the second design of the Missouri series, for 19 April 2028, on a 64x64 LED panel.
+"""arch-sunrise: the great steel arch of St. Louis turning from slate to rose to gold at sunrise, an early runner and four Canada geese; one of the Missouri series, for 19 April 2028, on a 64x64 LED panel.
 
 The picture. One tall slim arch of stainless steel stands with both feet on the grass. Behind it lie a wide calm river, a low far bank and a bank of violet cloud; the sky goes from slate through violet to dusty rose. A pale path crosses the lawn in front. We stand on the city side and look east over the Mississippi, a little to the right of the sunrise, so the sun itself stays outside the left edge.
 

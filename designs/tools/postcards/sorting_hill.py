@@ -486,19 +486,19 @@ WORK = {0: 'high', 8: 'mid', 15: 'low', 18: 'mid', 28: 'high'}
 LEAN = {0: 0, 19: 1, 26: 0, 29: 1}
 
 
-def elbow(a, c, bone, side):
-    """The elbow between shoulder a and hand c for two bones of one length; side: 1 to the right of the way from a to c, -1 to the left."""
+def elbow(who, a, c, bone, side):
+    """The elbow between shoulder a and hand c for two bones of one length; side: 1 to the right of the way from a to c, -1 to the left. `who` names the arm in the error."""
     dx, dy = c[0] - a[0], c[1] - a[1]
     d = float(np.hypot(dx, dy))
     if d > 2 * bone:
-        raise ValueError(f'the hand at {c} is out of reach: {d:.1f} px for two bones of {bone}')
+        raise ValueError(f'{who}: the hand at {c} is out of reach: {d:.1f} px for two bones of {bone}')
     h = float(np.sqrt(bone ** 2 - d * d / 4)) * side
     return (a[0] + c[0]) / 2 - dy / d * h, (a[1] + c[1]) / 2 + dx / d * h
 
 
 def arm(T, who, a, c, bone, side, dark=0.0, r=.95):
-    """A sleeve from shoulder a to hand c, both bones of one length, the elbow found; `who` names the arm for the length check."""
-    b = elbow(a, c, bone, side)
+    """A sleeve from shoulder a to hand c, both bones of one length, the elbow found; `who` names the arm when a hand is out of reach."""
+    b = elbow(who, a, c, bone, side)
     on = along(a, b, r) | along(b, c, r)
     T.put(shifted(on, 0, 1) & ~on, 'ne_sailcloth', .4)
     T.put(on, 'ne_sailcloth', 3.4 - dark)

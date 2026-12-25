@@ -414,7 +414,8 @@ def face_of(who, hair, locks='nl_hair', **more):
 
 def head(T, rows, x, foot, who, flip=True):
     """A head whose chin stands on row `foot`; x: the middle column of the body under it."""
-    T.sprite(rows, x - len(rows[0]) // 2 + (0 if flip or len(rows[0]) > 7 else 1) - (1 if flip and len(rows[0]) == 7 else 0) + (1 if flip and len(rows[0]) == 7 else 0), foot, who, flip)
+    wide = len(rows[0])
+    T.sprite(rows, x - wide // 2 + (0 if flip or wide > 7 else 1), foot, who, flip)
 
 
 # ---- the trumpet, bell to the left: Y bell, y tube, o the loop and valves, M mouthpiece; the lips stand right of M

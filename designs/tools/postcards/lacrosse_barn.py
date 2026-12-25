@@ -1,4 +1,4 @@
-"""lacrosse-barn: Off the Barn Wall. A girl practises with a lacrosse stick against a red barn at dusk, and in the end it is a goat that sends the ball back; Maryland, held for 4 May 2029, on a 64x64 LED panel.
+"""lacrosse-barn: Off the Barn Wall. A girl practises with a lacrosse stick against a red barn at dusk, and in the end it is a goat that sends the ball back; Maryland, held for 6 May 2029, on a 64x64 LED panel.
 
 The picture. The big plain gable of a red barn with one lamp just lit, a dark loft door high up in it with some hay in the corner, the last light of the day low behind the roof. On the grass a girl of eleven with a black ponytail, a grey hoodie and green shorts, a stick with a net pocket at its end, and a white ball between her and the wall.
 

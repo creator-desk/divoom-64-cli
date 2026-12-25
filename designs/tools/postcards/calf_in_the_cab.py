@@ -496,19 +496,19 @@ RHEAD['blink'] = [row.replace('e', 'l') for row in RHEAD['road']]
 EYES = {0: 'road', 4: 'blink', 5: 'road', 13: 'down', 15: 'road', 25: 'blink', 26: 'road'}
 
 
-def elbow(a, c, bone, side):
-    """The elbow between shoulder a and hand c for two bones of one length; side: 1 to the right of the way from a to c, -1 to the left."""
+def elbow(who, a, c, bone, side):
+    """The elbow between shoulder a and hand c for two bones of one length; side: 1 to the right of the way from a to c, -1 to the left. `who` names the arm in the error."""
     dx, dy = c[0] - a[0], c[1] - a[1]
     d = float(np.hypot(dx, dy))
     if d > 2 * bone:
-        raise ValueError(f'the hand at {c} is out of reach: {d:.1f} px for two bones of {bone}')
+        raise ValueError(f'{who}: the hand at {c} is out of reach: {d:.1f} px for two bones of {bone}')
     h = float(np.sqrt(bone ** 2 - d * d / 4)) * side
     return (a[0] + c[0]) / 2 - dy / d * h, (a[1] + c[1]) / 2 + dx / d * h
 
 
 def arm(T, who, a, c, bone, side, r=1.45):
     """An arm of two equal bones from shoulder a to hand c, lighter than the body, with a dark edge; raises ValueError when the hand is out of reach."""
-    b = elbow(a, c, bone, side)
+    b = elbow(who, a, c, bone, side)
     on = along(a, b, r) | along(b, c, r)
     T.put(shifted(on, 0, 1) | shifted(on, -1, 0) | shifted(on, 1, 0), MAN['c'][0], 1.0)
     T.put(on, *MAN['a'])
