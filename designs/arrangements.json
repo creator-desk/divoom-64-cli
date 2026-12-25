@@ -76,7 +76,8 @@
   "soundtrack-ohio": {"title": "Vernal Pool", "bridge": "golden"},
   "soundtrack-nebraska": {"title": "Crane River", "bridge": "anthem"},
   "soundtrack-thailand": {"title": "Hot Season", "bridge": "seasons"},
-  "soundtrack-north-carolina": {"title": "Longleaf Pine", "bridge": "hearthside"}
+  "soundtrack-north-carolina": {"title": "Longleaf Pine", "bridge": "hearthside"},
+  "soundtrack-maryland": {"title": "Bay Light", "bridge": "tide"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
