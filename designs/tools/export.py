@@ -220,6 +220,8 @@ COLLECTIONS = [
      "Thailand in the hot season: a water festival, a market that folds up for the train, and raft houses on a misty lake."),
     ("north-carolina", "North Carolina",
      "North Carolina in early spring: a first flight on the dunes, a kiln fired by night and a river seen from behind."),
+    ("maryland", "Maryland",
+     "Maryland in early May: a house on iron legs in the bay, scrubbed white steps and the first ride of the year."),
 ]
 
 MEMBERS = {
@@ -537,6 +539,10 @@ MEMBERS = {
     "north-carolina": ["barn-door-hoops", "flared-bow", "linn-cove-viaduct", "first-flight-lesson", "pollen-day",
                  "flytrap-two-touches", "groundhog-kiln", "ramp-skillet", "corolla-shade", "turtle-hospital",
                  "mitchell-last-snow", "dry-falls-behind", "sugar-cake-morning", "red-wolf-road"],
+    "maryland": ["ten-layer-cake", "marble-steps", "wednesday-night-race", "house-on-legs",
+                 "channel-marker-nest", "pedal-sculpture-race", "soft-shell-night", "snowball-stand",
+                 "towpath-turtles", "skipjack-breeze", "first-crabs", "muddy-creek-falls", "glen-echo-carousel",
+                 "lacrosse-barn"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.

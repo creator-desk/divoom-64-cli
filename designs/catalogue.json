@@ -510,6 +510,11 @@
    "id": "north-carolina",
    "title": "North Carolina",
    "about": "North Carolina in early spring: a first flight on the dunes, a kiln fired by night and a river seen from behind."
+  },
+  {
+   "id": "maryland",
+   "title": "Maryland",
+   "about": "Maryland in early May: a house on iron legs in the bay, scrubbed white steps and the first ride of the year."
   }
  ],
  "designs": [
@@ -29447,6 +29452,356 @@
     "title": "The Red Wolves",
     "description": "Blue hour over a wide farm field by the Alligator River refuge in North Carolina. A pair of red wolves in bright orange collars comes along the dirt track, and the first stops with one paw in the air, because a frog is calling from the ditch. The second is looking elsewhere and bumps softly into it. Down comes the paw, and every frog falls silent. The two wait, ears turning, until the singing starts again, and then trot off along the edge of the dark wood.",
     "gif": "gallery/red-wolf-road-art.gif"
+   }
+  },
+  {
+   "template": "ten-layer-cake",
+   "title": "Ten Layers",
+   "description": "A pale kitchen on Smith Island in Maryland, with the marsh and a white workboat in the window. A grandfather lays one thin yellow layer after another on the plate, with chocolate icing between them, and a boy counts them on his fingers. The tower begins to lean, so the boy leans his head the same way, and for him it stands straight. Then his grandfather tries it too.",
+   "tags": [
+    "maryland",
+    "smithisland",
+    "cake",
+    "kitchen",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "creative",
+   "face_gif": "gallery/ten-layer-cake.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#0A1844",
+   "date": "#4A0C28",
+   "art": {
+    "template": "ten-layer-cake-art",
+    "title": "Ten Layers",
+    "description": "A pale kitchen on Smith Island in Maryland, with the marsh and a white workboat in the window. A grandfather lays one thin yellow layer after another on the plate, with chocolate icing between them, and a boy counts them on his fingers. The tower begins to lean, so the boy leans his head the same way, and for him it stands straight. Then his grandfather tries it too.",
+    "gif": "gallery/ten-layer-cake-art.gif"
+   }
+  },
+  {
+   "template": "marble-steps",
+   "title": "The White Steps",
+   "description": "Saturday morning on a row of brick houses in Baltimore, Maryland: every door has its white marble steps, and the neighbours are out with brushes and buckets to scrub them. One of them finishes, gets up, puts a hand to the small of the back and admires the shine. Then a shaggy brown dog who has been sitting in the puddle walks up the clean steps, print after print, and lies down at the top in the sun, very content.",
+   "tags": [
+    "maryland",
+    "baltimore",
+    "rowhouse",
+    "dog",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "creative",
+   "face_gif": "gallery/marble-steps.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "marble-steps-art",
+    "title": "The White Steps",
+    "description": "Saturday morning on a row of brick houses in Baltimore, Maryland: every door has its white marble steps, and the neighbours are out with brushes and buckets to scrub them. One of them finishes, gets up, puts a hand to the small of the back and admires the shine. Then a shaggy brown dog who has been sitting in the puddle walks up the clean steps, print after print, and lies down at the top in the sun, very content.",
+    "gif": "gallery/marble-steps-art.gif"
+   }
+  },
+  {
+   "template": "wednesday-night-race",
+   "title": "Wednesday Night",
+   "description": "A gold Wednesday evening in May at Annapolis, and dozens of white sails lean home from the Chesapeake Bay. A dark breath of wind runs over the water, and where it passes one round coloured sail after another bursts open. The first boat is almost at the line between the two orange buoys when a duck sets out from behind the sea wall with her four ducklings. The boat stands up, its sails shaking, and so does everybody behind it. The ducks are only going home, but they cross first, and on the wall three hands go up for the winner.",
+   "tags": [
+    "maryland",
+    "annapolis",
+    "sailing",
+    "ducklings",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/wednesday-night-race.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "wednesday-night-race-art",
+    "title": "Wednesday Night",
+    "description": "A gold Wednesday evening in May at Annapolis, and dozens of white sails lean home from the Chesapeake Bay. A dark breath of wind runs over the water, and where it passes one round coloured sail after another bursts open. The first boat is almost at the line between the two orange buoys when a duck sets out from behind the sea wall with her four ducklings. The boat stands up, its sails shaking, and so does everybody behind it. The ducks are only going home, but they cross first, and on the wall three hands go up for the winner.",
+    "gif": "gallery/wednesday-night-race-art.gif"
+   }
+  },
+  {
+   "template": "house-on-legs",
+   "title": "The House on Legs",
+   "description": "Sunrise on the Chesapeake Bay, and a small white house with a red roof stands on thin iron legs in the middle of the water: the old lighthouse on Thomas Point Shoal in Maryland. The light comes down from the roof to the rail, and one cormorant after another hangs out its wet wings like washing on a line. A woman in a small boat stops below and hangs out her own dripping yellow sleeves. Then a cloud takes the sun, and the washing comes in.",
+   "tags": [
+    "maryland",
+    "chesapeake",
+    "lighthouse",
+    "cormorant",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/house-on-legs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "house-on-legs-art",
+    "title": "The House on Legs",
+    "description": "Sunrise on the Chesapeake Bay, and a small white house with a red roof stands on thin iron legs in the middle of the water: the old lighthouse on Thomas Point Shoal in Maryland. The light comes down from the roof to the rail, and one cormorant after another hangs out its wet wings like washing on a line. A woman in a small boat stops below and hangs out her own dripping yellow sleeves. Then a cloud takes the sun, and the washing comes in.",
+    "gif": "gallery/house-on-legs-art.gif"
+   }
+  },
+  {
+   "template": "channel-marker-nest",
+   "title": "Home Improvements",
+   "description": "A silver forenoon in May on the Chesapeake Bay, and an osprey is improving the nest on a channel marker near Tilghman Island. A stick, very good. A bit of rope, why not. Then a yellow rubber boot, and everything stops: the bird on the nest looks at the boot, at its mate, and at the boot again. At last it moves over to make room. It is not the first time this boot has moved in.",
+   "tags": [
+    "maryland",
+    "chesapeake",
+    "osprey",
+    "birds",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/channel-marker-nest.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "channel-marker-nest-art",
+    "title": "Home Improvements",
+    "description": "A silver forenoon in May on the Chesapeake Bay, and an osprey is improving the nest on a channel marker near Tilghman Island. A stick, very good. A bit of rope, why not. Then a yellow rubber boot, and everything stops: the bird on the nest looks at the boot, at its mate, and at the boot again. At last it moves over to make room. It is not the first time this boot has moved in.",
+    "gif": "gallery/channel-marker-nest-art.gif"
+   }
+  },
+  {
+   "template": "pedal-sculpture-race",
+   "title": "The Fish Goes In",
+   "description": "A Saturday in May at the harbour in Baltimore, Maryland, and the race of home-made pedal sculptures has reached the water. A big patchwork fish on bicycle wheels rolls down the ramp with four people pedalling in its back. It dips its nose, drops in, wobbles, floats. All four pedal like mad and nothing happens. Then the tail gives a swish, and another, and on the quay the hats go up. The harbour turns out to be shorter than the fish is happy: it bumps its nose on the soft fender, blinks, and rolls backwards up the ramp to do it all again.",
+   "tags": [
+    "maryland",
+    "baltimore",
+    "fish",
+    "bicycle",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "creative",
+   "face_gif": "gallery/pedal-sculpture-race.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "pedal-sculpture-race-art",
+    "title": "The Fish Goes In",
+    "description": "A Saturday in May at the harbour in Baltimore, Maryland, and the race of home-made pedal sculptures has reached the water. A big patchwork fish on bicycle wheels rolls down the ramp with four people pedalling in its back. It dips its nose, drops in, wobbles, floats. All four pedal like mad and nothing happens. Then the tail gives a swish, and another, and on the quay the hats go up. The harbour turns out to be shorter than the fish is happy: it bumps its nose on the soft fender, blinks, and rolls backwards up the ramp to do it all again.",
+    "gif": "gallery/pedal-sculpture-race-art.gif"
+   }
+  },
+  {
+   "template": "soft-shell-night",
+   "title": "A New Coat",
+   "description": "One lamp in a wooden shed over the Chesapeake, a full moon in the doorway, and somebody on the night watch with a mug in her hand. In the shallow tank a blue crab backs out of its own shell, a little with every push, and she leans closer each time and forgets to drink. Then it is out and sits beside its old coat, one size larger, and both of them take a long drink. The next crab sidles up to the empty shell as if it were company, until the shell is lifted away and it is that crab's turn.",
+   "tags": [
+    "maryland",
+    "chesapeake",
+    "bluecrab",
+    "night",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/soft-shell-night.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "soft-shell-night-art",
+    "title": "A New Coat",
+    "description": "One lamp in a wooden shed over the Chesapeake, a full moon in the doorway, and somebody on the night watch with a mug in her hand. In the shallow tank a blue crab backs out of its own shell, a little with every push, and she leans closer each time and forgets to drink. Then it is out and sits beside its old coat, one size larger, and both of them take a long drink. The next crab sidles up to the empty shell as if it were company, until the shell is lifted away and it is that crab's turn.",
+    "gif": "gallery/soft-shell-night-art.gif"
+   }
+  },
+  {
+   "template": "snowball-stand",
+   "title": "The First Snowball",
+   "description": "Early May beside a road in Baltimore County, Maryland, and the little wooden snowball stand has opened for the year. Shaved ice is heaped into a paper cup, egg custard syrup runs in from the top, and a great spoon of marshmallow slumps over one side. The friends in the line show what theirs has done: one mouth is blue, one is green, one is berry red. Egg custard, it turns out, leaves nothing at all. There is only one thing to do: eat up and hand the cup back for another.",
+   "tags": [
+    "maryland",
+    "baltimore",
+    "snowball",
+    "summer",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "creative",
+   "face_gif": "gallery/snowball-stand.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "snowball-stand-art",
+    "title": "The First Snowball",
+    "description": "Early May beside a road in Baltimore County, Maryland, and the little wooden snowball stand has opened for the year. Shaved ice is heaped into a paper cup, egg custard syrup runs in from the top, and a great spoon of marshmallow slumps over one side. The friends in the line show what theirs has done: one mouth is blue, one is green, one is berry red. Egg custard, it turns out, leaves nothing at all. There is only one thing to do: eat up and hand the cup back for another.",
+    "gif": "gallery/snowball-stand-art.gif"
+   }
+  },
+  {
+   "template": "towpath-turtles",
+   "title": "Full Log",
+   "description": "Noon on the old canal beside the Potomac in Maryland, and painted turtles bask nose to tail on one slanting log with no room left. One more hauls itself up at the low end and pushes. The push goes along the row, the one in the middle is moved without waking up, and the one at the top falls in with a plop. It swims back under the green water, looks along the full row, and climbs.",
+   "tags": [
+    "maryland",
+    "canal",
+    "turtle",
+    "spring",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/towpath-turtles.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "towpath-turtles-art",
+    "title": "Full Log",
+    "description": "Noon on the old canal beside the Potomac in Maryland, and painted turtles bask nose to tail on one slanting log with no room left. One more hauls itself up at the low end and pushes. The push goes along the row, the one in the middle is moved without waking up, and the one at the top falls in with a plop. It swims back under the green water, looks along the full row, and climbs.",
+    "gif": "gallery/towpath-turtles-art.gif"
+   }
+  },
+  {
+   "template": "skipjack-breeze",
+   "title": "Under Sail",
+   "description": "A wide low wooden skipjack, the state boat of Maryland, slides out of the Choptank River past a green point under one huge white sail, its boom longer than the boat. Somebody lies along the bowsprit with the fingers of one hand drawing a small white line in the water. Then the breeze freshens, the bow dips, and the river reaches up and wets the whole face. A look back, a laugh from the man at the wheel, and the hand goes down to the water again.",
+   "tags": [
+    "maryland",
+    "chesapeake",
+    "skipjack",
+    "sailing",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/skipjack-breeze.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "skipjack-breeze-art",
+    "title": "Under Sail",
+    "description": "A wide low wooden skipjack, the state boat of Maryland, slides out of the Choptank River past a green point under one huge white sail, its boom longer than the boat. Somebody lies along the bowsprit with the fingers of one hand drawing a small white line in the water. Then the breeze freshens, the bow dips, and the river reaches up and wets the whole face. A look back, a laugh from the man at the wheel, and the hand goes down to the water again.",
+    "gif": "gallery/skipjack-breeze-art.gif"
+   }
+  },
+  {
+   "template": "first-crabs",
+   "title": "The Crab Lesson",
+   "description": "Evening on a dock in Maryland, warm bulbs on a string and a long table covered with paper. An old hand opens a steamed blue crab in five quick moves and heaps the white meat in its shell. The visitor beside her taps, taps again, pulls, and squirts his neighbour on the cheek. At last he holds up one tiny white crumb in triumph, and lays it on top of her heap for the one he splashed.",
+   "tags": [
+    "maryland",
+    "bluecrab",
+    "dock",
+    "evening",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "creative",
+   "face_gif": "gallery/first-crabs.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "first-crabs-art",
+    "title": "The Crab Lesson",
+    "description": "Evening on a dock in Maryland, warm bulbs on a string and a long table covered with paper. An old hand opens a steamed blue crab in five quick moves and heaps the white meat in its shell. The visitor beside her taps, taps again, pulls, and squirts his neighbour on the cheek. At last he holds up one tiny white crumb in triumph, and lays it on top of her heap for the one he splashed.",
+    "gif": "gallery/first-crabs-art.gif"
+   }
+  },
+  {
+   "template": "muddy-creek-falls",
+   "title": "Muddy Creek Falls",
+   "description": "Deep in the old hemlocks of western Maryland, Muddy Creek drops over a rock step in one broad sheet, brown as tea at the top and white at the foot. Two friends stand on the flat rock below. The fall breathes out, the new ferns lean, and her big pale hat takes off, right over the hands her friend holds ready, and lands on his head.",
+   "tags": [
+    "maryland",
+    "waterfall",
+    "hemlock",
+    "hiking",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/muddy-creek-falls.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "muddy-creek-falls-art",
+    "title": "Muddy Creek Falls",
+    "description": "Deep in the old hemlocks of western Maryland, Muddy Creek drops over a rock step in one broad sheet, brown as tea at the top and white at the foot. Two friends stand on the flat rock below. The fall breathes out, the new ferns lean, and her big pale hat takes off, right over the hands her friend holds ready, and lands on his head.",
+    "gif": "gallery/muddy-creek-falls-art.gif"
+   }
+  },
+  {
+   "template": "glen-echo-carousel",
+   "title": "First Ride of the Year",
+   "description": "May, and the doors of the old round carousel house at Glen Echo in Maryland are open again. A small boy cannot decide between the rabbit, the ostrich and the horse. His grandmother decided long ago: she is up on the rabbit. The little lamps come on row by row, he scrambles onto the ostrich beside her, and up and down they go, waving in turn. When it stops he holds out a hand to help her down. She shakes her head. One more.",
+   "tags": [
+    "maryland",
+    "glenecho",
+    "carousel",
+    "grandmother",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "creative",
+   "face_gif": "gallery/glen-echo-carousel.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "glen-echo-carousel-art",
+    "title": "First Ride of the Year",
+    "description": "May, and the doors of the old round carousel house at Glen Echo in Maryland are open again. A small boy cannot decide between the rabbit, the ostrich and the horse. His grandmother decided long ago: she is up on the rabbit. The little lamps come on row by row, he scrambles onto the ostrich beside her, and up and down they go, waving in turn. When it stops he holds out a hand to help her down. She shakes her head. One more.",
+    "gif": "gallery/glen-echo-carousel-art.gif"
+   }
+  },
+  {
+   "template": "lacrosse-barn",
+   "title": "Off the Barn Wall",
+   "description": "Dusk on a Maryland farm, the lamp just lit. A girl throws a ball at the side of a big red barn with her lacrosse stick, and the wall throws it back every time, until one throw goes straight in at the loft door. Nothing. Then a goat looks out, chewing, looks left and right, and nudges the ball over the sill with its nose. It stays for the next throw, too, and follows the ball with its whole head, there and back.",
+   "tags": [
+    "maryland",
+    "lacrosse",
+    "barn",
+    "goat",
+    "pixelart"
+   ],
+   "collection": "maryland",
+   "category": "nature",
+   "face_gif": "gallery/lacrosse-barn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "lacrosse-barn-art",
+    "title": "Off the Barn Wall",
+    "description": "Dusk on a Maryland farm, the lamp just lit. A girl throws a ball at the side of a big red barn with her lacrosse stick, and the wall throws it back every time, until one throw goes straight in at the loft door. Nothing. Then a goat looks out, chewing, looks left and right, and nudges the ball over the sill with its nose. It stays for the next throw, too, and follows the ball with its whole head, there and back.",
+    "gif": "gallery/lacrosse-barn-art.gif"
    }
   }
  ]
