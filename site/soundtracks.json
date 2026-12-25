@@ -19113,5 +19113,237 @@
     "bridge.wash": "?O . . . . . . . . . . . . . . . | ?O . . . . . . . ?C . . . . . . ."
    }
   },
-  "intro": ["bridge.in+0"], "order": ["ten-layer-cake.A","bridge.to+0","pedal-sculpture-race.A","bridge.to2+0","marble-steps.A","bridge.to+0","snowball-stand.A","bridge.to2+0","towpath-turtles.A","bridge.to-3","muddy-creek-falls.A","bridge.to2-3","soft-shell-night.A","bridge.to+0","glen-echo-carousel.A","glen-echo-carousel.B","bridge.to2-3","lacrosse-barn.A","bridge.to-3","first-crabs.A","bridge.to2+4","wednesday-night-race.A","bridge.to+4","skipjack-breeze.A","bridge.to2+0","channel-marker-nest.A","bridge.to+0","house-on-legs.A","bridge.to2+0"]}
+  "intro": ["bridge.in+0"], "order": ["ten-layer-cake.A","bridge.to+0","pedal-sculpture-race.A","bridge.to2+0","marble-steps.A","bridge.to+0","snowball-stand.A","bridge.to2+0","towpath-turtles.A","bridge.to-3","muddy-creek-falls.A","bridge.to2-3","soft-shell-night.A","bridge.to+0","glen-echo-carousel.A","glen-echo-carousel.B","bridge.to2-3","lacrosse-barn.A","bridge.to-3","first-crabs.A","bridge.to2+4","wednesday-night-race.A","bridge.to+4","skipjack-breeze.A","bridge.to2+0","channel-marker-nest.A","bridge.to+0","house-on-legs.A","bridge.to2+0"]},
+ {"id": "soundtrack-missouri", "title": "Ozark Spring", "bpm": 88, "gain": 1.8, "playlist": "missouri", "sections": [{"design":"morel-secret-art","start":0,"bridge":128},{"design":"fanning-rocker-art","start":160,"bridge":288},{"design":"toasted-ravioli-art","start":320,"bridge":448},{"design":"whip-poor-will-count-art","start":480,"bridge":608},{"design":"burnt-ends-art","start":640,"bridge":768},{"design":"granite-elephants-art","start":800,"bridge":928},{"design":"arch-sunrise-art","start":960,"bridge":1088},{"design":"ha-ha-tonka-walls-art","start":1120,"bridge":1248},{"design":"fountains-on-art","start":1280,"bridge":1408},{"design":"shut-ins-leap-art","start":1440,"bridge":1568},{"design":"martin-house-art","start":1600,"bridge":1728},{"design":"katy-tunnel-art","start":1760,"bridge":1888},{"design":"fence-turns-art","start":1920,"bridge":2048},{"design":"dogwood-skipping-stones-art","start":2080,"bridge":2208}],
+  "voices": {
+   "morel-secret.gran": {"wave":"sine","env":[0.05,0.25,0.7,0.35],"vol":0.418,"vibrato":0.14,"echo":0.32,"pan":0.3,"swing":0.12},
+   "morel-secret.hunt": {"wave":"triangle","env":[0.003,0.14,0,0.1],"vol":0.502,"echo":0.12,"pan":-0.3,"swing":0.12},
+   "morel-secret.drip": {"wave":"sine","env":[0.002,0.2,0,0.2],"vol":0.334,"echo":0.4,"pan":0.1,"swing":0.12},
+   "morel-secret.walk": {"wave":"triangle","env":[0.004,0.25,0.1,0.2],"vol":0.284,"echo":0.15,"pan":-0.1,"swing":0.12},
+   "morel-secret.air": {"wave":"sine","env":[0.5,0.7,0.7,0.9],"vol":0.251,"echo":0.2,"pan":0,"swing":0.12},
+   "morel-secret.low": {"wave":"triangle","env":[0.01,0.35,0.4,0.25],"vol":0.711,"pan":0,"swing":0.12},
+   "fanning-rocker.line": {"wave":"triangle","env":[0.03,0.25,0.6,0.35],"vol":0.429,"vibrato":0.1,"echo":0.3,"pan":-0.12},
+   "fanning-rocker.paw": {"wave":"triangle","env":[0.002,0.12,0,0.1],"vol":0.33,"echo":0.25,"pan":0.32},
+   "fanning-rocker.chair": {"wave":"triangle","env":[0.02,0.3,0.2,0.3],"vol":0.412,"echo":0.1,"pan":-0.3},
+   "fanning-rocker.grass": {"wave":"triangle","env":[0.004,0.3,0.1,0.3],"vol":0.28,"echo":0.2,"pan":0.1},
+   "fanning-rocker.air": {"wave":"sine","env":[0.5,0.7,0.7,0.9],"vol":0.247,"echo":0.2,"pan":0},
+   "fanning-rocker.low": {"wave":"triangle","env":[0.01,0.35,0.4,0.25],"vol":0.701,"pan":0},
+   "toasted-ravioli.line": {"wave":"triangle","env":[0.01,0.16,0.55,0.12],"vol":0.6,"vibrato":0.06,"echo":0.2,"pan":-0.12,"swing":0.16},
+   "toasted-ravioli.spill": {"wave":"triangle","env":[0.002,0.14,0,0.1],"vol":0.42,"echo":0.25,"pan":0.3,"swing":0.16},
+   "toasted-ravioli.bob": {"wave":"sine","env":[0.002,0.14,0,0.12],"vol":0.5,"echo":0.25,"pan":-0.3,"swing":0.16},
+   "toasted-ravioli.tick": {"wave":"triangle","env":[0.002,0.1,0,0.08],"vol":0.42,"echo":0.1,"pan":0.18,"swing":0.16},
+   "toasted-ravioli.air": {"wave":"sine","env":[0.3,0.6,0.6,0.6],"vol":0.22,"echo":0.15,"pan":0,"swing":0.16},
+   "toasted-ravioli.low": {"wave":"triangle","env":[0.005,0.25,0.3,0.12],"vol":0.95,"pan":0,"swing":0.16},
+   "whip-poor-will-count.line": {"wave":"triangle","env":[0.05,0.3,0.6,0.45],"vol":0.423,"vibrato":0.1,"echo":0.3,"pan":0.22},
+   "whip-poor-will-count.bird": {"wave":"sine","env":[0.012,0.22,0.25,0.16],"vol":0.461,"echo":0.35,"pan":-0.35},
+   "whip-poor-will-count.leaves": {"wave":"triangle","env":[0.006,0.4,0.1,0.4],"vol":0.231,"echo":0.25,"pan":0.05},
+   "whip-poor-will-count.dew": {"wave":"sine","env":[0.003,0.5,0,0.5],"vol":0.123,"echo":0.5,"pan":0.4},
+   "whip-poor-will-count.air": {"wave":"sine","env":[0.6,0.8,0.7,1],"vol":0.246,"echo":0.2,"pan":0},
+   "whip-poor-will-count.low": {"wave":"triangle","env":[0.015,0.4,0.45,0.3],"vol":0.653,"pan":0},
+   "burnt-ends.line": {"wave":"triangle","env":[0.03,0.22,0.6,0.3],"vol":0.437,"vibrato":0.12,"echo":0.26,"pan":-0.12,"swing":0.18},
+   "burnt-ends.slide": {"wave":"triangle","env":[0.01,0.16,0.2,0.14],"vol":0.312,"echo":0.14,"pan":0.3,"swing":0.18},
+   "burnt-ends.knock": {"wave":"triangle","env":[0.001,0.06,0,0.05],"vol":0.624,"pan":-0.28,"swing":0.18},
+   "burnt-ends.bell": {"wave":"sine","env":[0.002,0.5,0,0.6],"vol":0.156,"echo":0.42,"pan":0.36,"swing":0.18},
+   "burnt-ends.dusk": {"wave":"sine","env":[0.4,0.7,0.7,0.9],"vol":0.234,"echo":0.2,"pan":0,"swing":0.18},
+   "burnt-ends.feet": {"wave":"triangle","env":[0.008,0.24,0.35,0.12],"vol":0.663,"pan":0,"swing":0.18},
+   "granite-elephants.slide": {"wave":"triangle","env":[0.06,0.3,0.65,0.4],"vol":0.445,"vibrato":0.1,"echo":0.3,"pan":-0.1},
+   "granite-elephants.kids": {"wave":"triangle","env":[0.002,0.18,0,0.14],"vol":0.297,"echo":0.3,"pan":0.3},
+   "granite-elephants.rock": {"wave":"triangle","env":[0.004,0.25,0.1,0.2],"vol":0.264,"echo":0.15,"pan":-0.3},
+   "granite-elephants.air": {"wave":"sine","env":[0.5,0.7,0.7,0.9],"vol":0.264,"echo":0.2,"pan":0},
+   "granite-elephants.tread": {"wave":"triangle","env":[0.01,0.35,0.35,0.25],"vol":0.784,"pan":0},
+   "arch-sunrise.line": {"wave":"triangle","env":[0.03,0.25,0.6,0.35],"vol":0.376,"vibrato":0.08,"echo":0.25,"pan":-0.15},
+   "arch-sunrise.steel": {"wave":"sine","env":[0.004,1.2,0.15,1],"vol":0.301,"echo":0.4,"pan":0.25},
+   "arch-sunrise.run": {"wave":"triangle","env":[0.003,0.14,0,0.1],"vol":0.255,"echo":0.15,"pan":-0.3},
+   "arch-sunrise.goose": {"wave":"triangle","env":[0.01,0.16,0.2,0.12],"vol":0.376,"echo":0.1,"pan":0.35},
+   "arch-sunrise.air": {"wave":"sine","env":[0.6,0.7,0.7,0.9],"vol":0.225,"echo":0.2,"pan":0},
+   "arch-sunrise.low": {"wave":"triangle","env":[0.01,0.35,0.45,0.25],"vol":0.639,"pan":0},
+   "ha-ha-tonka-walls.line": {"wave":"triangle","env":[0.06,0.3,0.65,0.5],"vol":0.383,"vibrato":0.12,"echo":0.35,"pan":-0.2},
+   "ha-ha-tonka-walls.after": {"wave":"sine","env":[0.06,0.3,0.6,0.5],"vol":0.351,"vibrato":0.08,"echo":0.35,"pan":0.3},
+   "ha-ha-tonka-walls.turn": {"wave":"triangle","env":[0.004,0.35,0.08,0.35],"vol":0.204,"echo":0.3,"pan":0.1},
+   "ha-ha-tonka-walls.petal": {"wave":"sine","env":[0.004,0.4,0.05,0.5],"vol":0.217,"echo":0.4,"pan":-0.1},
+   "ha-ha-tonka-walls.air": {"wave":"sine","env":[0.7,0.8,0.7,1.1],"vol":0.217,"echo":0.2,"pan":0},
+   "ha-ha-tonka-walls.low": {"wave":"triangle","env":[0.02,0.4,0.5,0.4],"vol":0.543,"pan":0},
+   "fountains-on.line": {"wave":"triangle","env":[0.02,0.22,0.55,0.25],"vol":0.451,"vibrato":0.08,"echo":0.25,"pan":-0.12},
+   "fountains-on.pipe": {"wave":"triangle","env":[0.004,0.22,0.2,0.3],"vol":0.344,"echo":0.3,"pan":0.28},
+   "fountains-on.wings": {"wave":"sine","env":[0.003,0.12,0,0.1],"vol":0.344,"echo":0.2,"pan":-0.32},
+   "fountains-on.air": {"wave":"sine","env":[0.4,0.6,0.7,0.8],"vol":0.246,"echo":0.15,"pan":0},
+   "fountains-on.low": {"wave":"triangle","env":[0.01,0.3,0.4,0.2],"vol":0.696,"pan":0},
+   "shut-ins-leap.arms": {"wave":"triangle","env":[0.02,0.25,0.55,0.35],"vol":0.463,"vibrato":0.08,"echo":0.28,"pan":-0.15},
+   "shut-ins-leap.hop": {"wave":"triangle","env":[0.002,0.14,0,0.1],"vol":0.421,"echo":0.25,"pan":0.32},
+   "shut-ins-leap.line": {"wave":"sine","env":[0.05,0.3,0.65,0.4],"vol":0.505,"vibrato":0.1,"echo":0.3,"pan":-0.05},
+   "shut-ins-leap.chute": {"wave":"triangle","env":[0.004,0.22,0.08,0.25],"vol":0.253,"echo":0.2,"pan":0.12},
+   "shut-ins-leap.air": {"wave":"sine","env":[0.5,0.7,0.7,0.9],"vol":0.253,"echo":0.2,"pan":0},
+   "shut-ins-leap.low": {"wave":"triangle","env":[0.01,0.35,0.4,0.25],"vol":0.716,"pan":0},
+   "martin-house.line": {"wave":"triangle","env":[0.04,0.25,0.6,0.35],"vol":0.415,"vibrato":0.1,"echo":0.3,"pan":-0.1,"swing":0.12},
+   "martin-house.crank": {"wave":"triangle","env":[0.002,0.12,0,0.1],"vol":0.349,"echo":0.12,"pan":-0.3,"swing":0.12},
+   "martin-house.he": {"wave":"sine","env":[0.004,0.07,0.2,0.06],"vol":0.183,"echo":0.25,"pan":0.35,"swing":0.12},
+   "martin-house.she": {"wave":"triangle","env":[0.004,0.07,0.15,0.06],"vol":0.141,"echo":0.25,"pan":0.1,"swing":0.12},
+   "martin-house.air": {"wave":"sine","env":[0.5,0.7,0.7,0.9],"vol":0.249,"echo":0.2,"pan":0,"swing":0.12},
+   "martin-house.low": {"wave":"triangle","env":[0.01,0.35,0.4,0.25],"vol":0.706,"pan":0,"swing":0.12},
+   "katy-tunnel.line": {"wave":"triangle","env":[0.04,0.25,0.6,0.35],"vol":0.405,"vibrato":0.1,"echo":0.3,"pan":-0.12},
+   "katy-tunnel.crank": {"wave":"triangle","env":[0.004,0.2,0.05,0.2],"vol":0.265,"echo":0.15,"pan":0.1},
+   "katy-tunnel.ears": {"wave":"triangle","env":[0.002,0.2,0.1,0.2],"vol":0.296,"echo":0.3,"pan":0.32},
+   "katy-tunnel.drip": {"wave":"sine","env":[0.002,0.25,0,0.2],"vol":0.312,"echo":0.5,"pan":-0.32},
+   "katy-tunnel.air": {"wave":"sine","env":[0.5,0.7,0.7,0.9],"vol":0.234,"echo":0.2,"pan":0},
+   "katy-tunnel.low": {"wave":"triangle","env":[0.01,0.35,0.4,0.25],"vol":0.663,"pan":0},
+   "fence-turns.one": {"wave":"triangle","env":[0.01,0.22,0.45,0.25],"vol":0.553,"vibrato":0.06,"echo":0.25,"pan":-0.3,"swing":0.12},
+   "fence-turns.two": {"wave":"triangle","env":[0.004,0.2,0.3,0.2],"vol":0.553,"echo":0.25,"pan":0.05,"swing":0.12},
+   "fence-turns.small": {"wave":"sine","env":[0.003,0.18,0.25,0.18],"vol":0.506,"echo":0.3,"pan":0.35,"swing":0.12},
+   "fence-turns.line": {"wave":"sine","env":[0.06,0.3,0.7,0.45],"vol":0.599,"vibrato":0.12,"echo":0.3,"pan":-0.1,"swing":0.12},
+   "fence-turns.chug": {"wave":"triangle","env":[0.003,0.12,0.05,0.1],"vol":0.295,"echo":0.15,"pan":0.15,"swing":0.12},
+   "fence-turns.low": {"wave":"triangle","env":[0.01,0.3,0.4,0.2],"vol":0.783,"pan":0,"swing":0.12},
+   "dogwood-skipping-stones.line": {"wave":"triangle","env":[0.04,0.25,0.6,0.35],"vol":0.438,"vibrato":0.1,"echo":0.3,"pan":-0.12},
+   "dogwood-skipping-stones.skip": {"wave":"triangle","env":[0.002,0.16,0,0.12],"vol":0.354,"echo":0.3,"pan":0.3},
+   "dogwood-skipping-stones.plop": {"wave":"sine","env":[0.004,0.3,0.05,0.3],"vol":0.673,"echo":0.12,"pan":-0.3},
+   "dogwood-skipping-stones.river": {"wave":"triangle","env":[0.004,0.3,0.1,0.3],"vol":0.286,"echo":0.2,"pan":0},
+   "dogwood-skipping-stones.air": {"wave":"sine","env":[0.5,0.7,0.7,0.9],"vol":0.253,"echo":0.2,"pan":0},
+   "dogwood-skipping-stones.low": {"wave":"triangle","env":[0.01,0.35,0.4,0.25],"vol":0.716,"pan":0},
+   "bridge.lead": {"wave":"sine","env":[0.04,0.5,0.55,0.6],"vol":0.339,"vibrato":0.3,"echo":0.4},
+   "bridge.pad": {"wave":"pulse12","env":"pad","vol":0.075,"arp":6,"pan":-0.3},
+   "bridge.bass": {"wave":"triangle","env":"bass","vol":0.475},
+   "bridge.perc": {"wave":"noise","vol":0.149,"pan":0.3}
+  },
+  "patterns": {
+   "morel-secret.A": {
+    "morel-secret.gran": "- . . . . . . . . . . . A4 . . . | D5 . . . . . . . . . B4 . . . . . | - . . . B4 . . . D5 . . . . . . . | C#5 . . . . . E5 . . . . . . . - . | - . . . . . . . F#5 . . . . . . . | C#5 . . . . . . . . . A4 . . . . . | B4 . . . . . . . G4 . . . B4 . . . | A4 . . . . . . . . . . . - . . .",
+    "morel-secret.hunt": "F#3 . A3 . F#3 . - . D4 . A3 . - . . . | - . . . D4 . B3 F#3 - . . . B3 . - . | B3 . G3 . - . . . B3 . D4 . G4 . - . | C#4 . - . C#4 . E3 . A3 . - . . . . . | F#3 . A3 . F#3 . - . D4 . A3 . - . . . | - . . . C#4 . A3 F#3 - . . . A3 . - . | B3 . G3 . - . . . B3 . E4 . G4 . - . | C#4 . - . C#4 . E3 . A3 . - . . . . .",
+    "morel-secret.drip": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . D5 . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . E5 . . . | - . . . . . . . . . . . . . . .",
+    "morel-secret.walk": "- . . . A3 . . . - . . . D4 . . . | - . . . D4 . . . - . . . B3 . . . | - . . . B3 . . . G4 . . . D4 . . . | - . . . C#4 . . . - . . . A3 . . . | - . . . A3 . . . F#4 . . . D4 . . . | - . . . A3 . . . - . . . C#4 . . . | - . . . B3 . . . G4 . . . E4 . . . | - . . . A3 . . . - . . . C#4 . . .",
+    "morel-secret.low": "F#2 . . - . . . . A1 . . - . . . . | B1 . . - . . . . F#2 . . - . . . . | G1 . . - . . . . G1 . . - . . . . | A1 . . - . . . . E2 . . - . . . . | D2 . . - . . . . D1 . . - . . . . | A1 . . - . . . . C#2 . . - . . . . | E1 . . - . . . . B1 . . - . . . . | A1 . . - . . . . E2 . . - . . . .",
+    "morel-secret.air": "D2:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | D2:maj . . . . . . . . . . . . . . . | F#2:min . . . . . . . . . . . . . . . | E2:min . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . ."
+   },
+   "fanning-rocker.A": {
+    "fanning-rocker.line": "D5 . . . D5 . . . C#5 . B4 . F#4 . . . | D5 . . . . . . . . . . . - . . . | E5 . . . B4 . . . G4 . B4 . E4 . . . | C#5 . . . . . . . . . . . - . . . | F#5 . . . D5 . . . F#5 . B4 . D5 . . . | B4 . . . . . . . . . . . - . . . | G4 . . . B4 . . . B4 . D5 . B4 . . . | A#4 . . . . . . . . . . . - . . .",
+    "fanning-rocker.paw": "- . . . . . . . . . . . . . . . | - . D5 - . . F#5 - . . D5 - B5 - . . | - . . . . . . . . . . . . . . . | - . F#5 - C#5 - . . A#5 - . . F#5 - . . | - . . . . . . . . . . . . . . . | - . . . B5 - G5 - . . D5 - . . G5 - | - . . . . . . . . . . . . . . . | - . C#5 - . . F#5 - . . C#5 - A#5 - . .",
+    "fanning-rocker.chair": "D3 . . . . - . . F#3 . . - . . . . | D3 . . . . - . . F#3 . . - . . . . | E3 . . . . - . . B3 . . - . . . . | C#3 . . . . - . . F#3 . . - . . . . | D3 . . . . - . . F#3 . . - . . . . | D3 . . . . - . . G3 . . - . . . . | E3 . . . . - . . B3 . . - . . . . | C#3 . . . . - . . F#3 . . - . . . .",
+    "fanning-rocker.grass": "- . . . F#4 . . . - . B3 . . . . . | - . . . D4 . . . - . . . F#4 . . . | - . . . G4 . . . - . B3 . . . . . | - . . . C#4 . . . - . . . F#4 . . . | - . . . F#4 . . . - . B3 . . . . . | - . . . D4 . . . - . . . G4 . . . | - . . . G4 . . . - . B3 . . . . . | - . . . C#4 . . . - . . . F#4 . . .",
+    "fanning-rocker.low": "B1 . . . . . - . F#1 . . . . . - . | B1 . . . . . - . D1 . . . . . - . | E2 . . . . . - . B1 . . . . . - . | C#2 . . . . . - . C#2 . . . . . - . | D2 . . . . . - . F#1 . . . . . - . | G1 . . . . . - . D2 . . . . . - . | E2 . . . . . - . B1 . . . . . - . | C#1 . . . . . - . C#2 . . . . . - .",
+    "fanning-rocker.air": "B2:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | E2:min . . . . . . . . . . . . . . . | F#2:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | E2:min . . . . . . . . . . . . . . . | F#2:maj . . . . . . . . . . . . . . ."
+   },
+   "toasted-ravioli.A": {
+    "toasted-ravioli.line": "B4 . - . D5 . C#5 - F#4 . . - F#4 . - . | G4 . . B4 - . . . E5 . . . D5 - . . | C#5 . . - . . . . - . . . A#4 . C#5 - | D5 . - . B4 . . . . . - . . . . . | B4 . - . G4 . B4 - D5 . . - G5 . . . | F#5 . E5 - . . B4 . . - . . G4 . . - | A#4 . . . C#5 - . . C#6 . - . E5 . C#5 - | B4 . . - . . . . F#4 - . . B4 - . .",
+    "toasted-ravioli.spill": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | E6 . C#6 . - . A#5 . C#6 - . . F#5 . A#5 - | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | E6 . C#6 . - . A#5 . C#6 - . . F#5 . A#5 - | - . . . . . . . . . . . . . . .",
+    "toasted-ravioli.bob": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . F#5 - . D6 - . B5 - F#6 - D6 - | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . B5 - . F#5 - . F#6 - . D6 - . F#5 -",
+    "toasted-ravioli.tick": "- . F#4 - . . B4 - - . D4 - . . F#4 - | - . B4 - . . G4 - - . B4 - E4 - . . | - . E4 - . . A#4 - - . F#4 - . . E4 - | - . B4 - . . F#4 - - . D5 - D4 - . . | - . D4 - . . G4 - - . G4 - . . D4 - | - . G4 - . . B4 - - . E4 - . . G4 - | - . E4 - . . A#4 - - . F#4 - . . E4 - | - . F#4 - . . B4 - - . D4 - . . F#4 -",
+    "toasted-ravioli.low": "B1 . . - . . . . F#2 . . - . . B1 - | G2 . . - . . E2 - B2 . . - . . . . | F#2 . . - . . . . C#2 . . - . . F#2 - | B1 . . - . . B1 - F#2 . . - . . . . | G1 . . - . . . . D2 . . - . . G1 - | E2 . . - . . E2 - B2 . . - . . . . | F#2 . . - . . . . C#2 . . - . . F#2 - | B1 . . - . . B1 - F#2 . . - . . . .",
+    "toasted-ravioli.air": "B2:min . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | F#3:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | F#3:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . ."
+   },
+   "whip-poor-will-count.A": {
+    "whip-poor-will-count.line": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . B4 . . . | A4 . . . . . F#4 . . . F#4 . E4 . . . | F#4 . . . . . . . - . . . . . . . | - . . . . . . . . . . . G4 . . . | B4 . . . . . . . - . . . . . . . | - . . . . . . . C#5 . . . A#4 . . .",
+    "whip-poor-will-count.bird": "D5 . C#5 F#4 . . - . D5 . C#5 F#4 . . - . | D5 . C#5 F#4 . . - . D5 . C#5 A4 . . - . | D5 . C#5 F#4 . . - . D5 . C#5 F#4 . . - . | - . . . . . . . . . . . . . . . | D5 . C#5 F#4 . . - . D5 . C#5 A4 . . - . | D5 . C#5 F#4 . . - . D5 . C#5 F#4 . . - . | D5 . C#5 F#4 . . - . D5 . C#5 A4 . . - . | D5 . C#5 F#4 . . - . - . . . . . . .",
+    "whip-poor-will-count.leaves": "B3 . . . F#4 . . . D4 . . . - . . . | D4 . . . B3 . . . F#4 . . . B4 . . . | G4 . . . D4 . . . B4 . . . - . . . | F#4 . . . C#4 . . . A4 . . . C#5 . . . | F#4 . . . D4 . . . B4 . . . - . . . | B3 . . . G4 . . . E4 . . . - . . . | G4 . . . D4 . . . B4 . . . - . . . | C#4 . . . A#4 . . . F#4 . . . - . . .",
+    "whip-poor-will-count.low": "B1 . . . . . . . F#2 . . . . . - . | B1 . . . . . . . F#2 . . . . . - . | G1 . . . . . . . D2 . . . . . - . | F#2 . . . . . . . F#1 . . . . . - . | B1 . . . . . . . F#2 . . . . . - . | E2 . . . . . . . B1 . . . . . - . | B1 . . . . . . . D2 . . . . . - . | F#1 . . . . . . . C#2 . . . . . - .",
+    "whip-poor-will-count.dew": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . C#6 . . . - . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . C#6 . . . - .",
+    "whip-poor-will-count.air": "B2:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | F#2:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | E2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | F#2:maj . . . . . . . . . . . . . . ."
+   },
+   "burnt-ends.A": {
+    "burnt-ends.line": "- . . . F#4 . B4 . . . D5 . C#5 . F#4 . | - . . . . . F#4 . A4 . . . F#5 . . . | - . . . D5 . . . B4 . G4 . . . A4 . | F#4 . . . . . . . C#5 . . . A4 . - . | - . . . B4 . D5 . . . F#5 . F#5 . D5 . | E5 . . . . . B4 . . . G4 . B4 . . . | - . . . D5 . G5 . . . F#5 . D5 . . . | C#5 . . . A#4 . . . F#4 . . . - . . .",
+    "burnt-ends.slide": "- . . . F#3 . F#4 . . . - . D4 . - . | - . . . B3 . D4 . . . - . F#3 . - . | - . . . D4 . B3 . . . - . B3 . - . | - . . . F#3 . A3 . . . - . C#4 . - . | - . . . D4 . B3 . . . - . B3 . - . | - . . . G3 . B3 . . . - . E4 . - . | - . . . B3 . D4 . . . - . G3 . - . | - . . . C#4 . A#3 . . . - . A#3 . - .",
+    "burnt-ends.knock": "F#2 . - . . . . . B2 . - . . . - . | B2 . - . . . . . B2 . - . . . - . | G2 . - . . . . . G2 . - . . . - . | F#2 . - . . . . . F#2 . - . . . - . | B2 . - . . . . . B2 . - . . . - . | B1 . - . . . . . E2 . - . . . - . | G2 . - . . . . . G2 . - . . . - . | F#2 . - . . . . . A#2 . - . . . - .",
+    "burnt-ends.bell": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . F#5 . D6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . A5 . C#6 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . B5 . D6 . | - . . . . . . . . . . . . . . .",
+    "burnt-ends.dusk": "B2:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | F#2:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | F#2:maj . . . . . . . . . . . . . . .",
+    "burnt-ends.feet": "B1 . . . . . - . B1 . F#2 . A2 . F#2 . | F#1 . . . . . - . F#2 . A2 . F#2 . B1 . | G1 . . . . . - . G1 . D2 . F#2 . D2 . | F#1 . . . . . - . C#2 . E2 . C#2 . F#1 . | B1 . . . . . - . B1 . F#2 . A2 . F#2 . | E2 . . . . . - . B1 . D2 . B1 . E2 . | G1 . . . . . - . G1 . D2 . F#2 . D2 . | F#1 . . . . . - . C#2 . E2 . C#2 . F#1 ."
+   },
+   "granite-elephants.A": {
+    "granite-elephants.slide": "A4 . . . . . F#4 . D5 . . . . . C#5 . | F#4 . . . . . . . . . F#4 . . . - . | G4 . . . . . B4 . G4 . . . G4 . . . | A4 . . . . . . . . . - . . . . . | - . . . F#4 . . . A4 . . . F#5 . . . | C#5 . . . . . A4 . . . . . A4 . . . | G4 . . . B4 . . . E5 . . . . . D5 . | A4 . . . . . . . A4 . . . - . . .",
+    "granite-elephants.kids": "- . D5 . F#5 . - . . . . . . . . . | - . . . . . D5 . . F#5 . B4 . . - . | - . G5 . D5 . B4 . - . . . . . . . | - . . . . . . . C#5 . . E5 . . - . | - . D5 . F#5 . - . . . . . . . . . | - . . . . . C#5 . . F#5 . A4 . . - . | - . G5 . E5 . B4 . - . . . . . . . | - . . . . . . . C#5 . . E5 . . - .",
+    "granite-elephants.rock": "- . . . F#4 . - . . . . . A4 . - . | - . . . B4 . - . . . D4 . F#4 . - . | - . . . D4 . B4 . - . . . G4 . - . | - . . . E4 . - . . . . . A4 . - . | - . . . D4 . A4 . - . . . F#4 . - . | - . . . F#4 . - . . . . . A4 . - . | - . . . B4 . - . . . E4 . G4 . - . | - . . . C#4 . A4 . - . . . E4 . - .",
+    "granite-elephants.tread": "D2 . . . - . . . A1 . . . - . . . | B1 . . . - . . . F#2 . . . - . D2 . | G1 . . . - . G1 . B1 . . . - . . . | A1 . . . - . . . E2 . . . - . C#2 . | D2 . . . - . D2 . F#2 . . . - . . . | F#1 . . . - . . . C#2 . . . - . . . | E2 . . . - . E2 . G2 . . . - . . . | A1 . . . - . . . E2 . . . - . . .",
+    "granite-elephants.air": "D3:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | D3:maj . . . . . . . . . . . . . . . | F#2:min . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . ."
+   },
+   "arch-sunrise.A": {
+    "arch-sunrise.line": "- . . . . . . . . . . . . . . . | - . . . D5 . . . D5 . . . B4 . . . | B4 . . . . . D5 . G5 . . . . . . . | E5 . . . . . . . C#5 . . . E4 . . . | - . . . D4 . . . D5 . . . F#5 . . . | A5 . . . . . F#5 . C#5 . . . . . . . | B4 . . . B4 . . . G5 . . . B5 . . . | A5 . . . . . . . . . . . - . . .",
+    "arch-sunrise.steel": "A6 . . . . . . . F#6 . . . . . . . | D6 . . . . . . . . . . . B5 . . . | D6 . . . . . . . G5 . . . . . . . | A5 . . . . . . . . . . . E5 . . . | F#6 . . . . . . . D6 . . . . . . . | C#6 . . . . . . . . . . . A5 . . . | B5 . . . . . . . G5 . . . . . . . | E5 . . . . . . . . . . . - . . .",
+    "arch-sunrise.run": "F#4 . A4 . D5 . A4 . F#5 . D4 . D5 . A4 . | B4 . F#4 . D5 . F#5 . B4 . D5 . F#4 . D5 . | D5 . G4 . B4 . D5 . G4 . G5 . D5 . B4 . | A4 . A4 . C#5 . A4 . E5 . A4 . A4 . A4 . | A4 . F#4 . D5 . F#5 . A4 . D5 . F#4 . D5 . | C#5 . F#4 . A4 . C#5 . F#4 . F#5 . C#5 . A4 . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . .",
+    "arch-sunrise.goose": "- . F#3 . . A3 - . . . F#3 . . D4 - . | - . B3 . . F#3 - . . . D4 . . B3 - . | - . D4 . . B3 - . . . B3 . . G3 - . | - . . . . . . . . . . . . . . . | - . A3 . . F#3 - . . . D4 . . A3 - . | - . C#4 . . A3 - . . . A3 . . F#3 - . | - . E3 . . G3 - . . . E3 . . G3 - . | - . . . . . . . . . . . . . . .",
+    "arch-sunrise.low": "D2 . . . . . . . A2 . . . . . - . | B2 . . . . . . . B2 . . . . . - . | G2 . . . . . . . D2 . . . . . - . | A2 . . . . . . . E2 . . . . . - . | A2 . . . . . . . A2 . . . . . - . | F#2 . . . . . . . C#3 . . . . . - . | E2 . . . . . . . G2 . . . . . - . | A2 . . . . . . . E2 . . . . . - .",
+    "arch-sunrise.air": "D3:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | D3:maj . . . . . . . . . . . . . . . | F#3:min . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . ."
+   },
+   "ha-ha-tonka-walls.A": {
+    "ha-ha-tonka-walls.line": "F#4 . . . . . . . B4 . . . . . D5 . | C#5 . . . . . . . . . . . A4 . . . | B4 . . . . . . . . . . . - . . . | A4 . . . . . F#4 . . . . . . . - . | G4 . . . . . . . E5 . . . . . D5 . | B4 . . . . . . . F#4 . . . . . . . | D4 . . . . . G4 . . . . . . . . . | E4 . . . . . . . . . . . - . . .",
+    "ha-ha-tonka-walls.after": "- . . . . . . . . . . . . . . . | - . . . . . . . E4 . . . . . . . | D4 . . . . . . . . . . . - . . . | - . . . . . . . . . D4 . . . . . | E4 . . . . . . . . . . . - . . . | - . . . . . . . D4 . . . . . . . | - . . . . . . . . . . . B3 . . . | C#4 . . . . . . . - . . . . . . .",
+    "ha-ha-tonka-walls.turn": "B3 . . D4 . . F#4 . . B4 . . D4 . . . | - . C#4 . . E4 . . A4 . . E4 . . A3 . | G4 . . B4 . . D4 . . B3 . . G4 . . . | - . A4 . . D4 . . A3 . . D4 . . F#4 . | B3 . . E4 . . G4 . . B4 . . E4 . . . | - . D4 . . F#4 . . B4 . . F#4 . . B3 . | G4 . . B4 . . D4 . . B3 . . G4 . . . | - . A4 . . C#4 . . A3 . . C#4 . . E4 .",
+    "ha-ha-tonka-walls.petal": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | B5 . . F#5 . . . D5 . . . . B4 . . . | - . G4 . . . . . . . B2 . . . - . | - . . . . . . . . . . . . . . .",
+    "ha-ha-tonka-walls.low": "B1 . . . . . . . . . F#1 . . . . . | A1 . . . . . . . . . . . . . - . | G1 . . . . . . . . . D1 . . . . . | D1 . . . . . . . . . . . . . - . | E1 . . . . . . . . . B1 . . . . . | B1 . . . . . . . . . . . . . - . | G1 . . . . . . . . . D1 . . . . . | A1 . . . . . . . . . . . . . - .",
+    "ha-ha-tonka-walls.air": "B2:min . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | D2:maj . . . . . . . . . . . . . . . | E2:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . ."
+   },
+   "fountains-on.A": {
+    "fountains-on.line": "- . . . . . . . F#4 . A4 . B4 . . . | D5 . . . . . B4 . . . . . - . . . | - . . . . . . . A4 . D5 . A5 . . . | E5 . . . . . C#5 . . . A4 . . . . . | D5 . . . B5 . . . D6 . . . A5 . F#5 . | G5 . . . . . D5 . . . . . G4 . . . | E5 . . . G5 . . . F#5 . E5 . B4 . . . | C#5 . . . . . . . . . . . - . . .",
+    "fountains-on.pipe": "D3 . - . D3 - . . . . . . . . . . | - . . . . . . . . . . . . . . . | D3 . - . D3 - . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . D5 . B4 F#5 D6 . . - | D6 . . B5 . . D5 . G5 . . . - . . . | - . . . B4 G5 E5 B5 E6 . . . . . - . | - . . . . . . . C#5 . A4 E5 C#6 . . -",
+    "fountains-on.wings": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | F#4 - B4 - - . D5 - B4 - . . B4 - . . | B4 - . D5 - . G4 - . . D5 - B4 - . . | G4 - B4 - . . E5 - B4 - . . E5 - . . | - . C#5 - E4 - . . A4 - C#5 - . . E4 -",
+    "fountains-on.low": "D2 . . . . . - . . . . . . . . . | G2 . . . . . - . . . . . . . . . | D2 . . . . . - . . . . . . . . . | A1 . . . . . - . . . . . . . . . | B1 . . - F#2 . . - B1 . . - F#2 . - . | G2 . . - D3 . . - B2 . . - D3 . - . | E2 . . - B1 . . - E2 . . - B1 . - . | A1 . . - E2 . . - A1 . . - A2 . - .",
+    "fountains-on.air": "D3:maj . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | D3:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . ."
+   },
+   "shut-ins-leap.A": {
+    "shut-ins-leap.arms": "F#4 . A4 . D5 . . . - . . . . . . . | F#4 . B4 . F#5 . . . - . . . . . . . | G4 . D5 . B5 . . . . . . . . . - . | A5 . . . . . . . . . . . . . - . | A4 . F#4 . D5 . . . - . . . . . . . | A4 . C#5 . A5 . . . - . . . . . . . | B4 . G5 . E6 . . . . . . . . . - . | C#6 . . . . . . . . . . . . . - .",
+    "shut-ins-leap.hop": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . E5 A5 . . E5 A5 . . C#6 . E6 . | A3 . . . . . - . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . A5 C#5 . . A5 E5 . . A5 . C#6 .",
+    "shut-ins-leap.line": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . .",
+    "shut-ins-leap.chute": "D4 . A4 . F#4 . D5 . F#4 . F#4 . D4 . A4 . | F#4 . B4 . D4 . B4 . D5 . B4 . F#4 . D4 . | B4 . G4 . D5 . G4 . D4 . G4 . B4 . G4 . | E4 . A4 . C#4 . E5 . C#5 . A4 . E4 . C#4 . | A4 . F#4 . D5 . F#4 . D4 . F#4 . A4 . F#4 . | C#4 . A4 . F#4 . C#5 . C#5 . F#4 . C#4 . A4 . | B4 . G4 . E5 . G4 . E4 . G4 . B4 . E4 . | E4 . A4 . E4 . C#5 . A4 . E4 . C#4 . A4 .",
+    "shut-ins-leap.low": "D2 . . . - . . . A2 . . . - . . . | B1 . . . - . . . F#2 . . . - . . . | G2 . . . - . . . D2 . . . - . . . | A1 . . . . . . . . . . . . . - . | D2 . . . - . . . A2 . . . - . . . | F#2 . . . - . . . C#2 . . . - . . . | E2 . . . - . . . B2 . . . - . . . | A1 . . . . . . . . . . . . . - .",
+    "shut-ins-leap.air": "D3:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | D3:maj . . . . . . . . . . . . . . . | F#3:min . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . ."
+   },
+   "martin-house.A": {
+    "martin-house.line": "F#4 . . . . . B4 . . . C#5 . D5 . . . | C#5 . . . B4 . . . . . . . . . - . | B4 . . . . . D5 . . . . . D5 . . . | A4 . . . . . C#5 . . . . . . . - . | D5 . . . . . F#5 . . . E5 . D5 . . . | E5 . . . . . . . G4 . . . B4 . . . | A4 . . . . . C#5 . . . . . F#4 . . . | B4 . . . . . . . . . . . - . . .",
+    "martin-house.crank": "F#3 . D4 . F#4 . - . D4 . B3 . - . . . | F#4 . D4 . B4 . - . D4 . F#4 . - . . . | G4 . B4 . D5 . - . B4 . G4 . - . . . | E5 . C#5 . A5 . - . C#5 . E5 . - . . . | B3 . D4 . F#4 . - . D4 . B3 . - . . . | G4 . E4 . B4 . - . E4 . G4 . - . . . | A4 . C#5 . F#5 . - . C#5 . A4 . - . . . | D5 . B4 . F#5 . - . B4 . D5 . - . . .",
+    "martin-house.he": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . B5 G6 D6 . - . . . . . . . | - . C#6 E6 C#6 . - . . . . . A5 C#6 - . | - . . . . . . . . . . . . . . . | - . . . B5 G6 E6 . - . . . . . . . | - . C#6 F#6 C#6 . - . . . . . A5 C#6 - . | F#6 D6 - . . . . . D6 B5 F#6 . - . . .",
+    "martin-house.she": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . B5 E6 G6 . - . . | - . . . . . A5 C#6 A5 . - . . . . . | - . . . D6 B5 F#6 . - . . . . . D6 -",
+    "martin-house.low": "B2 . . . . . - . B2 . . . . . - . | B2 . . . . . - . F#2 . . . . . - . | G2 . . . . . - . D2 . . . . . - . | A2 . . . . . - . E2 . . . . . - . | B2 . . . . . - . F#2 . . . . . - . | G2 . . . . . - . B2 . . . . . - . | F#2 . . . . . - . C#3 . . . . . - . | B2 . . . . . - . F#2 . . . . . - .",
+    "martin-house.air": "B2:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | F#3:min . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . ."
+   },
+   "katy-tunnel.A": {
+    "katy-tunnel.line": "- . . . . . . . . . . . . . . . | - . . . B4 . . . D5 . . . . . . . | A4 . . . . . F#4 . . . . . . . . . | - . . . E4 . . . A4 . . . C#5 . . . | D5 . . . . . . . B4 . . . . . . . | G4 . . . . . B4 . . . . . D5 . . . | E5 . . . . . . . G5 . . . . . . . | A5 . . . . . . . . . . . C#6 . . .",
+    "katy-tunnel.crank": "D4 . . . A4 . . . D4 . . . A4 . . . | D4 . . . G4 . . . G4 . . . B4 . . . | F#4 . . . A4 . . . F#4 . . . A4 . . . | C#4 . . . C#5 . . . E4 . . . A4 . . . | D4 . F#4 . D5 . B4 . F#4 . B4 . D4 . D5 . | D4 . B4 . G4 . D5 . B4 . G4 . D5 . B4 . | B3 . E4 . B4 . G4 . E4 . G4 . B3 . B4 . | C#4 . A4 . E4 . A4 . A4 . E4 . C#5 . A4 .",
+    "katy-tunnel.ears": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . E6 . C#6 E6 . . . A5 . . - .",
+    "katy-tunnel.drip": "- . . D6 . . . . . . F#5 . . . - . | - . . . . . . . . . . . . . . . | - . . D6 . . . . . . F#5 . . . - . | - . . . . . . . . . . . . . . . | - . . D6 . . . . . . F#5 . . . - . | - . . . . . . . . . . . . . . . | - . . E6 . . . . . . G5 . . . - . | - . . . . . . . . . . . . . . .",
+    "katy-tunnel.low": "D2 . . . . . . . . . . . . . - . | G2 . . . . . . . . . . . . . - . | D2 . . . . . . . . . . . . . - . | A2 . . . . . . . . . . . . . - . | B1 . . . . . B1 . F#2 . . . . . - . | G2 . . . . . G2 . D3 . . . . . - . | B2 . . . . . E2 . B2 . . . . . - . | A2 . . . . . A2 . A1 . . . . . - .",
+    "katy-tunnel.air": "D3:maj . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . . | D3:maj . . . . . . . . . . . . . . . | A3:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G3:maj . . . . . . . . . . . . . . . | E3:min . . . . . . . . . . . . . . . | A3:maj . . . . . . . . . . . . . . ."
+   },
+   "fence-turns.A": {
+    "fence-turns.one": "D4 . A4 . F#5 . . . E5 . D5 . A4 . . . | B4 . . D5 G4 . . . . . . . - . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | G4 . B4 . E5 . . . G5 . E5 . D5 . . . | C#5 . . A4 E5 . . . . . . . - . . .",
+    "fence-turns.two": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | F#4 . D5 . D5 . . . F#5 . E5 . A4 . . . | E5 . . C#5 A4 . . . . . . . - . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . .",
+    "fence-turns.small": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | F#5 . D5 . B5 . . . A5 . F#5 . F#5 . . . | G5 . . B5 D5 . . . . . . . - . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . .",
+    "fence-turns.line": "- . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . . | - . . . . . . . . . . . . . . .",
+    "fence-turns.chug": "- . F#4 . - . A4 . - . F#4 . D4 . F#4 . | - . B4 . - . G4 . - . G4 . G4 . B4 . | - . F#4 . - . A4 . - . F#4 . F#4 . F#4 . | - . A4 . - . E4 . - . C#4 . A4 . C#4 . | - . F#4 . - . D4 . - . F#4 . D4 . F#4 . | - . B4 . - . G4 . - . D4 . G4 . B4 . | - . G4 . - . B4 . - . B4 . E4 . G4 . | - . A4 . - . C#4 . - . C#4 . E4 . A4 .",
+    "fence-turns.low": "D2 . . . - . . . A1 . . . - . D2 . | G1 . . . - . . . B1 . . . - . G1 . | D2 . . . - . . . A1 . . . - . F#2 . | A1 . . . - . . . A1 . . . - . C#2 . | B1 . . . - . . . F#1 . . . - . B1 . | B1 . . . - . . . B1 . . . - . G1 . | E2 . . . - . . . B1 . . . - . E2 . | A1 . . . - . . . C#2 . . . - . C#2 ."
+   },
+   "dogwood-skipping-stones.A": {
+    "dogwood-skipping-stones.line": "- . . . . . . . . . . . . . . . | F#4 . . . B4 . . . . . F#5 . B4 . . . | B4 . . . . . . . G4 . . . . . . . | E4 . . . . . A4 . . . C#5 . . . . . | - . . . . . . . . . . . . . F#4 . | C#5 . . . . . F#4 . F#4 . . . . . . . | G4 . . . E5 . . . E5 . . . D5 . . . | C#5 . . . . . . . . . . . - . . .",
+    "dogwood-skipping-stones.skip": "D4 . . . F#4 . . A4 . . D5 . F#5 . A5 D6 | - . . . . . . . . . . . . . . . | G4 . . . D4 . . B4 . . G4 . D5 . B4 G5 | - . . . . . . . . . . . . . . . | A4 . . . D5 . . F#4 . . A4 . F#5 . D5 A5 | - . . . . . . . . . . . . . . . | E4 . . . B4 . . G4 . . E5 . G5 . B5 G5 | - . . . . . . . . . . . . . . .",
+    "dogwood-skipping-stones.plop": "- . . . . . . . . . . . . . . . | - . . . . . B2 . . . . . . . - . | - . . . . . . . . . . . . . . . | - . . . . . C#3 . . . . . . . - . | - . . . . . . . . . . . . . . . | - . . . . . A2 . . . . . . . - . | - . . . . . . . . . . . . . . . | - . . . . . C#3 . . . . . . . - .",
+    "dogwood-skipping-stones.river": "A3 . . D4 . . F#4 . . . D4 . . . - . | D4 . . F#4 . . B3 . . . F#4 . . . - . | G4 . . B3 . . D4 . . . B4 . . . - . | E4 . . A4 . . C#4 . . . A4 . . . - . | F#4 . . A3 . . D4 . . . A4 . . . - . | A3 . . C#4 . . F#4 . . . C#4 . . . - . | G4 . . B3 . . E4 . . . B4 . . . - . | C#4 . . E4 . . A4 . . . C#4 . . . - .",
+    "dogwood-skipping-stones.low": "D2 . . . . . - . A1 . . . - . . . | B1 . . . . . - . D2 . . . - . . . | G1 . . . . . - . D2 . . . - . . . | C#2 . . . . . - . A2 . . . - . . . | D2 . . . . . - . A1 . . . - . . . | F#1 . . . . . - . C#2 . . . - . . . | G2 . . . . . - . B1 . . . - . . . | A1 . . . . . - . E2 . . . - . . .",
+    "dogwood-skipping-stones.air": "D3:maj . . . . . . . . . . . . . . . | B2:min . . . . . . . . . . . . . . . | G2:maj . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . . | D3:maj . . . . . . . . . . . . . . . | F#2:min . . . . . . . . . . . . . . . | E2:min . . . . . . . . . . . . . . . | A2:maj . . . . . . . . . . . . . . ."
+   },
+   "bridge.in+2": {
+    "bridge.lead": "A5 . . . . . . . F#5 . . . D5 . . . | E5 . . . . . . . C#5 . . . . . . -",
+    "bridge.pad": "D4:maj7 . . . . . . . . . . . . . . . | A3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "D2 . . . . . . . . . . . . . . . | A1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to-1": {
+    "bridge.lead": "E5 . . . . . . . C#5 . . . G#4 . . . | A#4 . . . . . . . C#5 . . . . . . -",
+    "bridge.pad": "C#4:min7 . . . . . . . . . . . . . . . | F#3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "C#2 . . . . . . . . . . . . . . . | F#1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to2-1": {
+    "bridge.lead": "G#5 . . . . . . . E5 . . . B4 . . . | C#5 . . . . . . . F#4 . . . . . . -",
+    "bridge.pad": "E3:maj7 . . . . . . . . . . . . . . . | F#3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "E1 . . . . . . . . . . . . . . . | F#1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to+2": {
+    "bridge.lead": "G5 . . . . . . . E5 . . . B4 . . . | C#5 . . . . . . . E5 . . . . . . -",
+    "bridge.pad": "E4:min7 . . . . . . . . . . . . . . . | A3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "E2 . . . . . . . . . . . . . . . | A1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   },
+   "bridge.to2+2": {
+    "bridge.lead": "B5 . . . . . . . G5 . . . D5 . . . | E5 . . . . . . . A4 . . . . . . -",
+    "bridge.pad": "G3:maj7 . . . . . . . . . . . . . . . | A3:7 . . . . . . . . . . . . . . -",
+    "bridge.bass": "G1 . . . . . . . . . . . . . . . | A1 . . . . . . . . . . . . . . .",
+    "bridge.perc": ". . . . . . . . . . . . . . . . | ?O . . . . . . . . . . . . . . ."
+   }
+  },
+  "intro": ["bridge.in+2"], "order": ["morel-secret.A","bridge.to-1","fanning-rocker.A","bridge.to2-1","toasted-ravioli.A","bridge.to-1","whip-poor-will-count.A","bridge.to2-1","burnt-ends.A","bridge.to+2","granite-elephants.A","bridge.to2+2","arch-sunrise.A","bridge.to-1","ha-ha-tonka-walls.A","bridge.to2+2","fountains-on.A","bridge.to+2","shut-ins-leap.A","bridge.to2-1","martin-house.A","bridge.to+2","katy-tunnel.A","bridge.to2+2","fence-turns.A","bridge.to+2","dogwood-skipping-stones.A","bridge.to2+2"]}
 ]}
