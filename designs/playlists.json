@@ -1605,6 +1605,28 @@
     "small-town-picture-house-art",
     "chimney-rock-dusk-art"
    ]
+  },
+  {
+   "id": "thailand",
+   "title": "Thailand",
+   "description": "Thailand in the hot season: a water festival in Chiang Mai, a market that folds up for the train, raft houses on a misty lake and mango with sticky rice, in animated pixel art.",
+   "soundtrack": "soundtrack-thailand",
+   "designs": [
+    "three-wheels-art",
+    "kui-buri-elephants-art",
+    "golden-shower-road-art",
+    "boat-noodles-art",
+    "songkran-street-art",
+    "raft-house-morning-art",
+    "railay-climbers-art",
+    "star-kite-duel-art",
+    "paper-umbrellas-art",
+    "boxing-gym-dawn-art",
+    "salt-harvest-art",
+    "folding-market-art",
+    "papaya-salad-art",
+    "mango-sticky-rice-art"
+   ]
   }
  ]
 }

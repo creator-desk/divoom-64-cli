@@ -74,7 +74,8 @@
   "soundtrack-mississippi": {"title": "Delta Night", "bridge": "nocturne"},
   "soundtrack-netherlands": {"title": "Polder Wind", "bridge": "postcard"},
   "soundtrack-ohio": {"title": "Vernal Pool", "bridge": "golden"},
-  "soundtrack-nebraska": {"title": "Crane River", "bridge": "anthem"}
+  "soundtrack-nebraska": {"title": "Crane River", "bridge": "anthem"},
+  "soundtrack-thailand": {"title": "Hot Season", "bridge": "seasons"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,
