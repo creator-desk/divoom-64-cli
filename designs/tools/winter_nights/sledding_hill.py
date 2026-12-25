@@ -417,7 +417,8 @@ PEOPLE = {
 def people(v):
     """The grown-up and the child at the fire, in the muted colours of the evening. Returns
     their rim: the pixels facing the fire, for the firelight. The one-pixel legs stay
-    dark, or they would be all rim and no leg, and a lit bobble and brim read as an antler."""
+    dark, or they would be all rim and no leg, but for the top of the child's, where the
+    coat ends a row higher. A lit bobble and brim read as an antler, so the hat is dark too."""
     fx = FIRE[0]
     rim = []
     for rows, x0, y1, colours in PEOPLE.values():
@@ -426,7 +427,7 @@ def people(v):
         for (x, y) in pts:
             v.base.put(x, y, C(colours[rows[y - y1 + h - 1][x - x0]]))
             step = 1 if fx > x else -1
-            lit = y - y1 + h - 1 in (3, 4, 7, 8, h - 1)       # face, coat and boots; not the hat, sleeve and legs
+            lit = y - y1 + h - 1 in (3, 4, 7, 8, h - 1)       # face, coat, boots and the top of the child's legs
             if (x + step, y) not in pts and lit:
                 rim.append((x, y, abs(fx - x)))
     # the child's sled, stood in the snow beside her
