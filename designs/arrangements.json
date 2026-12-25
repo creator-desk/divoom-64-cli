@@ -78,7 +78,8 @@
   "soundtrack-thailand": {"title": "Hot Season", "bridge": "seasons"},
   "soundtrack-north-carolina": {"title": "Longleaf Pine", "bridge": "hearthside"},
   "soundtrack-maryland": {"title": "Bay Light", "bridge": "tide"},
-  "soundtrack-missouri": {"title": "Ozark Spring", "bridge": "nocturne"}
+  "soundtrack-missouri": {"title": "Ozark Spring", "bridge": "nocturne"},
+  "soundtrack-morocco": {"title": "Rose Valley", "bridge": "postcard"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

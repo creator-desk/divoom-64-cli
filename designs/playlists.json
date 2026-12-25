@@ -1693,6 +1693,28 @@
     "fence-turns-art",
     "dogwood-skipping-stones-art"
    ]
+  },
+  {
+   "id": "morocco",
+   "title": "Morocco",
+   "description": "Morocco in rose season: pink hedges picked at dawn, mint tea poured from a great height, blue boats in the wind and a kasbah at dusk, in animated pixel art.",
+   "soundtrack": "soundtrack-morocco",
+   "designs": [
+    "hidden-sea-slab-art",
+    "oasis-water-turn-art",
+    "lantern-maker-art",
+    "everyones-bread-art",
+    "ksar-dusk-art",
+    "tangier-buzzards-art",
+    "essaouira-blue-boats-art",
+    "zellige-star-art",
+    "atlas-barley-art",
+    "friday-couscous-art",
+    "fez-tannery-art",
+    "legzira-arch-art",
+    "high-pour-art",
+    "rose-harvest-dawn-art"
+   ]
   }
  ]
 }
