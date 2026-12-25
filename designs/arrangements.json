@@ -75,7 +75,8 @@
   "soundtrack-netherlands": {"title": "Polder Wind", "bridge": "postcard"},
   "soundtrack-ohio": {"title": "Vernal Pool", "bridge": "golden"},
   "soundtrack-nebraska": {"title": "Crane River", "bridge": "anthem"},
-  "soundtrack-thailand": {"title": "Hot Season", "bridge": "seasons"}
+  "soundtrack-thailand": {"title": "Hot Season", "bridge": "seasons"},
+  "soundtrack-north-carolina": {"title": "Longleaf Pine", "bridge": "hearthside"}
  },
  "bridges": {
   "hearthside": {"gain": 1.2,

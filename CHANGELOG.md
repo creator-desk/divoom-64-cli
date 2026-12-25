@@ -38,8 +38,9 @@
   Wisconsin (14, Blue Ice), Italy (13, Umbrella Pines), Nevada (14, Basin
   and Range), Spain (14, Almond Blossom), France (14, Mimosa Light),
   Mexico (14, Monarch Season), Mississippi (14, Delta Night), the Netherlands
-  (14, Polder Wind), Ohio (14, Vernal Pool), Nebraska (14, Crane River) and
-  Thailand (14, Hot Season), each named after its place.
+  (14, Polder Wind), Ohio (14, Vernal Pool), Nebraska (14, Crane River),
+  Thailand (14, Hot Season) and North Carolina (14, Longleaf Pine), each named
+  after its place.
   Prince Edward Island leaves out Glowing Bay, its one night scene: every
   way into or out of it jumps further in colour than the playlist checks
   allow.
