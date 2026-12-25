@@ -520,6 +520,11 @@
    "id": "missouri",
    "title": "Missouri",
    "about": "Missouri in April: dogwood by a clear river, fountains switched on and a bird that calls four hundred times."
+  },
+  {
+   "id": "morocco",
+   "title": "Morocco",
+   "about": "Morocco in May: roses picked before the sun, blue boats, a shared oven and birds halfway to Europe."
   }
  ],
  "designs": [
@@ -30157,6 +30162,342 @@
     "title": "The Castle on the Bluff",
     "description": "At Ha Ha Tonka in the Missouri Ozarks the empty stone walls of an old mansion stand right at the edge of a high grey bluff. Redbud and dogwood flower among them, and a deep blue-green spring lies far below. Two vultures turn in the rising air: one glides through the gap in the front, the other lands on a window sill, looks both ways, folds its wings and walks in.",
     "gif": "gallery/ha-ha-tonka-walls-art.gif"
+   }
+  },
+  {
+   "template": "hidden-sea-slab",
+   "title": "The Sea in the Stone",
+   "description": "A stone workshop in Erfoud, Morocco, with the desert glaring in the doorway. The slab on the trestles is dull and grey with dust. She dips her pad, and wherever the water goes the stone turns black and a sea comes up out of it: a long shell in chambers, a small coil, a big ribbed one. For a moment the light runs over all of them. Then the wind brings the dust back in, and she dips her pad again.",
+   "tags": [
+    "morocco",
+    "fossils",
+    "ammonite",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/hidden-sea-slab.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "hidden-sea-slab-art",
+    "title": "The Sea in the Stone",
+    "description": "A stone workshop in Erfoud, Morocco, with the desert glaring in the doorway. The slab on the trestles is dull and grey with dust. She dips her pad, and wherever the water goes the stone turns black and a sea comes up out of it: a long shell in chambers, a small coil, a big ribbed one. For a moment the light runs over all of them. Then the wind brings the dust back in, and she dips her pad again.",
+    "gif": "gallery/hidden-sea-slab-art.gif"
+   }
+  },
+  {
+   "template": "rose-harvest-dawn",
+   "title": "Rose Harvest",
+   "description": "Sunrise in the Dadès valley in Morocco. The first sun is on the red cliffs, the fields still lie in blue shade, and the pink roses have to be in before it gets warm. One donkey has two full sacks of its own on its back. The roses in front taste better. It eats the heap down bite by bite, and when the picker turns round, it is fast asleep.",
+   "tags": [
+    "morocco",
+    "roses",
+    "donkey",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "nature",
+   "face_gif": "gallery/rose-harvest-dawn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "rose-harvest-dawn-art",
+    "title": "Rose Harvest",
+    "description": "Sunrise in the Dadès valley in Morocco. The first sun is on the red cliffs, the fields still lie in blue shade, and the pink roses have to be in before it gets warm. One donkey has two full sacks of its own on its back. The roses in front taste better. It eats the heap down bite by bite, and when the picker turns round, it is fast asleep.",
+    "gif": "gallery/rose-harvest-dawn-art.gif"
+   }
+  },
+  {
+   "template": "essaouira-blue-boats",
+   "title": "Blue Boats",
+   "description": "Noon and a hard wind in the harbour of Essaouira, Morocco. Small blue boats lie side by side under the old sea wall and knock together, one after another. A gull has picked its landing place, the high bow on the left. It is flying toward it as hard as it can, and going backwards. Somebody mending a net looks up and has seen this before.",
+   "tags": [
+    "morocco",
+    "harbour",
+    "gull",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/essaouira-blue-boats.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "essaouira-blue-boats-art",
+    "title": "Blue Boats",
+    "description": "Noon and a hard wind in the harbour of Essaouira, Morocco. Small blue boats lie side by side under the old sea wall and knock together, one after another. A gull has picked its landing place, the high bow on the left. It is flying toward it as hard as it can, and going backwards. Somebody mending a net looks up and has seen this before.",
+    "gif": "gallery/essaouira-blue-boats-art.gif"
+   }
+  },
+  {
+   "template": "high-pour",
+   "title": "The High Pour",
+   "description": "Late afternoon on a flat roof in Marrakech, with a last line of snow on the Atlas. The host pours mint tea from higher and higher, the guests lean back, and the little glass gets its crown of foam. One of them reaches for it. Too soon: the first glass goes back into the pot, to mix the tea.",
+   "tags": [
+    "morocco",
+    "minttea",
+    "marrakech",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/high-pour.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "high-pour-art",
+    "title": "The High Pour",
+    "description": "Late afternoon on a flat roof in Marrakech, with a last line of snow on the Atlas. The host pours mint tea from higher and higher, the guests lean back, and the little glass gets its crown of foam. One of them reaches for it. Too soon: the first glass goes back into the pot, to mix the tea.",
+    "gif": "gallery/high-pour-art.gif"
+   }
+  },
+  {
+   "template": "friday-couscous",
+   "title": "Friday Couscous",
+   "description": "Friday midday in Morocco: the whole family round one enormous dish of couscous. The rule is that everybody eats from the part in front of them, and the smallest one keeps to it. It is just that this part is getting longer and longer, straight through the heap, until the big piece of pumpkin that grandfather was saving for last has nothing left to stand on.",
+   "tags": [
+    "morocco",
+    "couscous",
+    "family",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/friday-couscous.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "friday-couscous-art",
+    "title": "Friday Couscous",
+    "description": "Friday midday in Morocco: the whole family round one enormous dish of couscous. The rule is that everybody eats from the part in front of them, and the smallest one keeps to it. It is just that this part is getting longer and longer, straight through the heap, until the big piece of pumpkin that grandfather was saving for last has nothing left to stand on.",
+    "gif": "gallery/friday-couscous-art.gif"
+   }
+  },
+  {
+   "template": "ksar-dusk",
+   "title": "Aït Benhaddou",
+   "description": "The last red light is on the earthen towers of Aït Benhaddou in Morocco, and people are coming home across the shallow river, stone by stone. A dog sits on the middle stone and moves for nobody, so everyone hops over it. Only the last one, shoes in hand, wades and does not want its stone. That is the one it walks along with.",
+   "tags": [
+    "morocco",
+    "village",
+    "dog",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/ksar-dusk.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "ksar-dusk-art",
+    "title": "Aït Benhaddou",
+    "description": "The last red light is on the earthen towers of Aït Benhaddou in Morocco, and people are coming home across the shallow river, stone by stone. A dog sits on the middle stone and moves for nobody, so everyone hops over it. Only the last one, shoes in hand, wades and does not want its stone. That is the one it walks along with.",
+    "gif": "gallery/ksar-dusk-art.gif"
+   }
+  },
+  {
+   "template": "oasis-water-turn",
+   "title": "Our Turn for the Water",
+   "description": "A palm grove near Skoura in Morocco, in the morning. It is our turn for the water: a farmer lifts a clod of earth out of the channel and it runs from bed to bed, lucerne, barley, mint. A girl races it along the bank and is first at the last bed. She turns round to see how far behind the others are. Behind her back a frog floats past on a palm leaflet.",
+   "tags": [
+    "morocco",
+    "oasis",
+    "frog",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "nature",
+   "face_gif": "gallery/oasis-water-turn.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "oasis-water-turn-art",
+    "title": "Our Turn for the Water",
+    "description": "A palm grove near Skoura in Morocco, in the morning. It is our turn for the water: a farmer lifts a clod of earth out of the channel and it runs from bed to bed, lucerne, barley, mint. A girl races it along the bank and is first at the last bed. She turns round to see how far behind the others are. Behind her back a frog floats past on a palm leaflet.",
+    "gif": "gallery/oasis-water-turn-art.gif"
+   }
+  },
+  {
+   "template": "everyones-bread",
+   "title": "Everyone's Bread",
+   "description": "A neighbourhood oven in an old Moroccan town. Children bring round dough on boards on their heads, the baker slides it in on the long paddle, and every child gets its own loaves back without a word. The smallest one is still waiting, though. There was a third loaf, a very small one, and the very long paddle goes in once more for it.",
+   "tags": [
+    "morocco",
+    "bread",
+    "bakery",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/everyones-bread.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "everyones-bread-art",
+    "title": "Everyone's Bread",
+    "description": "A neighbourhood oven in an old Moroccan town. Children bring round dough on boards on their heads, the baker slides it in on the long paddle, and every child gets its own loaves back without a word. The smallest one is still waiting, though. There was a third loaf, a very small one, and the very long paddle goes in once more for it.",
+    "gif": "gallery/everyones-bread-art.gif"
+   }
+  },
+  {
+   "template": "lantern-maker",
+   "title": "The Lantern Maker",
+   "description": "A dark workshop in Marrakech. An old metalworker taps one more hole into a brass lamp, lays the mallet down and lets his only bulb into it on its cord. A push with a finger, and small golden lights wander slowly over the walls, the ceiling and the sleeping cat. One of them ends up on the cat's nose, and a paw deals with it. Then he finds the place where a hole is still missing.",
+   "tags": [
+    "morocco",
+    "lantern",
+    "cat",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/lantern-maker.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "lantern-maker-art",
+    "title": "The Lantern Maker",
+    "description": "A dark workshop in Marrakech. An old metalworker taps one more hole into a brass lamp, lays the mallet down and lets his only bulb into it on its cord. A push with a finger, and small golden lights wander slowly over the walls, the ceiling and the sleeping cat. One of them ends up on the cat's nose, and a paw deals with it. Then he finds the place where a hole is still missing.",
+    "gif": "gallery/lantern-maker-art.gif"
+   }
+  },
+  {
+   "template": "tangier-buzzards",
+   "title": "Halfway to Europe",
+   "description": "A green hill near Tangier in May. Honey buzzards ride the warm air round and round, then slide off one behind another over the blue strait toward Spain. Three people count on their fingers: one, two, a whole hand, then the neighbour's hand, then the next one's. All hands are full when one bird turns round and comes back. Start again from one.",
+   "tags": [
+    "morocco",
+    "birds",
+    "migration",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "nature",
+   "face_gif": "gallery/tangier-buzzards.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "tangier-buzzards-art",
+    "title": "Halfway to Europe",
+    "description": "A green hill near Tangier in May. Honey buzzards ride the warm air round and round, then slide off one behind another over the blue strait toward Spain. Three people count on their fingers: one, two, a whole hand, then the neighbour's hand, then the next one's. All hands are full when one bird turns round and comes back. Start again from one.",
+    "gif": "gallery/tangier-buzzards-art.gif"
+   }
+  },
+  {
+   "template": "zellige-star",
+   "title": "Face Down",
+   "description": "A tile workshop in Fez, Morocco. She lays the whole mosaic face down on the floor and sees nothing but plain clay backs. Then the two of them take the panel by its edges and tip it up, and a great blue and green star looks back at them. One of its points is still brown. She turns that piece round, and for a moment the star is perfect.",
+   "tags": [
+    "morocco",
+    "tiles",
+    "mosaic",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/zellige-star.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "zellige-star-art",
+    "title": "Face Down",
+    "description": "A tile workshop in Fez, Morocco. She lays the whole mosaic face down on the floor and sees nothing but plain clay backs. Then the two of them take the panel by its edges and tip it up, and a great blue and green star looks back at them. One of its points is still brown. She turns that piece round, and for a moment the star is perfect.",
+    "gif": "gallery/zellige-star-art.gif"
+   }
+  },
+  {
+   "template": "atlas-barley",
+   "title": "Barley Steps",
+   "description": "A clear May forenoon in the High Atlas. A mule carries a mattress and a washing-up bowl up to the village. It bows for a mouthful of barley, the bowl flashes in the sun, and high on a roof somebody flashes back. The woman walking ahead looks round, works it out, picks an ear and lets the mule bow once more.",
+   "tags": [
+    "morocco",
+    "mountains",
+    "mule",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "nature",
+   "face_gif": "gallery/atlas-barley.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "atlas-barley-art",
+    "title": "Barley Steps",
+    "description": "A clear May forenoon in the High Atlas. A mule carries a mattress and a washing-up bowl up to the village. It bows for a mouthful of barley, the bowl flashes in the sun, and high on a roof somebody flashes back. The woman walking ahead looks round, works it out, picks an ear and lets the mule bow once more.",
+    "gif": "gallery/atlas-barley-art.gif"
+   }
+  },
+  {
+   "template": "fez-tannery",
+   "title": "The Colour Pits",
+   "description": "A terrace above the old tanneries of Fez, in the forenoon. Far below, somebody lifts a hide out of the red vat, and up here one nose after another goes into a sprig of mint. The smallest visitor has none and pinches. The worker looks up, takes the sprig from behind an ear, and throws.",
+   "tags": [
+    "morocco",
+    "fez",
+    "mint",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "creative",
+   "face_gif": "gallery/fez-tannery.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "fez-tannery-art",
+    "title": "The Colour Pits",
+    "description": "A terrace above the old tanneries of Fez, in the forenoon. Far below, somebody lifts a hide out of the red vat, and up here one nose after another goes into a sprig of mint. The smallest visitor has none and pinches. The worker looks up, takes the sprig from behind an ear, and throws.",
+    "gif": "gallery/fez-tannery-art.gif"
+   }
+  },
+  {
+   "template": "legzira-arch",
+   "title": "The Last Arch",
+   "description": "Two walkers and their dog cross the bar of evening light under the last great arch of Legzira, near Sidi Ifni in Morocco. The dog steps into the sun and a giant stands at its feet. It steps back: gone. It steps in, lifts a paw and bows to play, and the giant does it all too, until the Atlantic slides in and wipes it off the sand.",
+   "tags": [
+    "morocco",
+    "beach",
+    "dog",
+    "pixelart"
+   ],
+   "collection": "morocco",
+   "category": "nature",
+   "face_gif": "gallery/legzira-arch.gif",
+   "frames": 48,
+   "speed_ms": 200,
+   "clock": "#FFF8EA",
+   "date": "#FFDD98",
+   "art": {
+    "template": "legzira-arch-art",
+    "title": "The Last Arch",
+    "description": "Two walkers and their dog cross the bar of evening light under the last great arch of Legzira, near Sidi Ifni in Morocco. The dog steps into the sun and a giant stands at its feet. It steps back: gone. It steps in, lifts a paw and bows to play, and the giant does it all too, until the Atlantic slides in and wipes it off the sand.",
+    "gif": "gallery/legzira-arch-art.gif"
    }
   }
  ]
