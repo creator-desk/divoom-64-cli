@@ -26,13 +26,15 @@ The loop, 48 frames at 200 ms (9.6 s), calm and seamless. Each rank of the herd 
 that repeats every P_FRONT (32) or P_FAR (24) px and slides right that far a loop, 2/3 and
 1/2 px a frame, so the far rank goes slower as it is further off. It is drawn at the two
 whole-pixel places either side of where it is and mixed by the fraction (sliding()), so it
-glides sub-pixel and wraps with no seam. The near beasts walk in held poses of three frames,
-each out of step with the next; the far rank's legs are lost in the dust. The near rank's
-shadows slide with it, faster nearer us as perspective spreads them. The leg ends swap from
-stride to stride inside a still skirt of dust at the hooves (hoof_skirt()), which keeps
-those pixels from blinking. Dust puffs rise from the hooves and fade once per pixel
+glides sub-pixel and wraps with no seam. The near beasts walk: a stride of 8 px takes 12
+frames, a hoof on the ground keeps its pixel while the body passes over it, the legs step
+one after another, the far ones paler (herd_legs()), and each beast is out of step with the
+next. The far rank's legs are lost in the dust. The near rank's shadows slide with it,
+faster nearer us as perspective spreads them. A still skirt of dust lies on the plain at the
+hooves (hoof_skirt()); a leg fades a little into it, and a hoof swinging forward is all but
+lost in it, which keeps those pixels from blinking. Dust puffs rise from the hooves and fade once per pixel
 (checked by fk.veil_problems). The riders bob a row in holds of six frames and their
-horses' legs step in holds of six; the mules walk in holds of three; the wagon's six
+horses' legs step in holds of six, of each pair one dark and one in the sun; the mules walk in holds of three; the wagon's six
 spokes turn 20 degrees every four frames. The riders and the wagon keep their places in
 the frame while the herd streams past them.
 
@@ -204,9 +206,8 @@ def parse(rows):
 
 # Longhorns in side view facing right, without legs: B hide, S a paler patch, T the tail,
 # H horn, h a horn tip. A deep body, the head carried a little low on a short neck, and the
-# horns rising from the poll in a span wider than the head, turned up at the tips. Each
-# design has its own legs: (top column, hoof column) for the four legs, in two poses (a
-# stride and the legs passing) held LEG_HOLD frames.
+# horns rising from the poll in a span wider than the head, turned up at the tips. Their
+# legs are drawn by herd_legs().
 COW_A = parse([          # a big steer, head a little low
     ".......h.....h",
     ".BBBBB..HHBHH.",
@@ -216,7 +217,6 @@ COW_A = parse([          # a big steer, head a little low
     "T.BBBBBB......",
     "T.............",
 ])
-COW_A_LEGS = [[(2, 1), (3, 4), (6, 5), (7, 8)], [(2, 2), (3, 3), (6, 6), (7, 7)]]
 COW_B = parse([          # a smaller cow, head well down
     ".BB.........",
     "TBBBBB.h...h",
@@ -225,8 +225,6 @@ COW_B = parse([          # a smaller cow, head well down
     "T.BBBBBBBBBB",
     "..BBBSB..BBB",
 ])
-COW_B_LEGS = [[(2, 1), (3, 4), (6, 5), (7, 8)], [(2, 2), (3, 3), (6, 6), (7, 7)]]
-LEG_HOLD = 3
 
 # The far rank: small humped shapes with tiny horns, pale in the dust, their legs lost in it.
 FAR_COW = parse([
@@ -246,22 +244,52 @@ FAR_COW_LOW = parse([
 
 P_FRONT = 32            # the near rank repeats every P_FRONT px and slides that far a loop
 P_FAR = 24              # the far rank: slower, as it is further off
-# sprite, its legs, leg rows, x in the band, leg phase in frames: a dust gap of 3-4 px between
-FRONT = [(COW_A, COW_A_LEGS, 4, 0, 0), (COW_B, COW_B_LEGS, 3, 16, 4)]
-FAR = [(FAR_COW, [[]], 1, 1, 0), (FAR_COW_LOW, [[]], 1, 13, 0)]
+# sprite, leg rows, x in the band, frames its walk is ahead: a dust gap of 3-4 px between
+FRONT = [(COW_A, 4, 0, 0), (COW_B, 3, 16, 5)]
+FAR = [(FAR_COW, 1, 1, 0), (FAR_COW_LOW, 1, 13, 0)]
 FRONT_FOOT = 51
 FAR_FOOT = 40
 
 
-def beast_pixels(spr, x0, foot, pose, legs, leg_rows):
-    """A beast's pixels {(x, y): kind}, its hooves on row foot."""
-    body_bottom = max(j for (i, j), ch in spr.items() if ch == 'B')
-    top = foot - leg_rows - body_bottom
-    out = {(x0 + i, top + j): ch for (i, j), ch in spr.items()}
-    for (a, b) in legs[pose]:
-        for (x, y) in fk.line(a, body_bottom + 1, b, body_bottom + leg_rows):
-            out[(x0 + x, top + y)] = 'L'
-    return out
+# The near rank's walk. In STRIDE frames a beast goes 8 px and each leg takes one step: its hoof
+# stands STAND frames on one pixel while the body passes over it, then swings forward with
+# the hoof a row off the ground. The legs follow a quarter of a stride apart, as a walking
+# cow's do, so two or three hooves always stand. (hip column, frames behind, far side)
+STRIDE, STAND = 12, 6
+LEGS = [(2, 6, True), (6, 9, True), (3, 0, False), (7, 3, False)]
+LEG_FAR = '#6E4036'                  # the far legs, a step into the glowing dust
+LEG_DUST = (0.55, 0.25, 0.1)         # how much of a leg the dust takes, from the hoof up
+SWUNG_DUST = 0.95                    # a hoof swung forward is all but lost in it
+
+
+def beast_pixels(spr, x0, foot, leg_rows):
+    """A beast's pixels {(x, y): kind} over its legs, its hooves on row foot."""
+    top = foot - leg_rows - max(j for (i, j), ch in spr.items() if ch == 'B')
+    return {(x0 + i, top + j): ch for (i, j), ch in spr.items()}
+
+
+def herd_legs(f, k):
+    """The near rank's legs at frame k, in the dust they raise: whole pixels, so that a
+    standing hoof keeps its place on the plain while the body glides on."""
+    pace = P_FRONT / FRAMES
+    for far in (True, False):
+        for (spr, rows, bx, ahead) in FRONT:
+            for (hip, behind, side) in LEGS:
+                if side != far:
+                    continue
+                t = (k + ahead - behind) % STRIDE
+                put_down = int(round(bx + hip + pace * (k - t + STAND // 2)))
+                swing = max(0, t - STAND + 2) // 2          # 0 standing, then three places held two frames
+                hoof = put_down + int(round(pace * STRIDE * swing / 4))
+                up = 1 if swing in (1, 2) else 0
+                top = int(math.floor(bx + hip + pace * k + 0.5))
+                for rep in range(-2, N // P_FRONT + 2):
+                    dx = rep * P_FRONT
+                    for (x, y) in fk.line(top + dx, FRONT_FOOT - rows + 1, hoof + dx, FRONT_FOOT - up):
+                        if 0 <= x < N:
+                            low = FRONT_FOOT - y
+                            a = SWUNG_DUST if up and low <= 1 else LEG_DUST[low] if low < len(LEG_DUST) else 0.0
+                            f[(x, y)] = mix(LEG_FAR if far else HIDE, f[(x, y)], a)
 
 
 def rim_colour(x):
@@ -280,12 +308,10 @@ def draw_beast(f, px, haze=0.0, wade=None):
             c = HORN
         elif ch == 'S':
             c = SPOT
-        elif ch in 'BT':
+        else:
             c = HIDE
             if (x, y - 1) not in px and ch == 'B':
                 c = mix(HIDE, rim_colour(x), 0.8)
-        else:
-            c = HIDE
         if haze:
             h = haze if wade is None else min(0.85, haze + 0.17 * max(0, y - (wade - 4)))
             c = mix(c, FAR_HAZE, h)
@@ -295,18 +321,17 @@ def draw_beast(f, px, haze=0.0, wade=None):
 FAR_HAZE = '#C8785A'
 
 
-def rank(f, which, shift, k):
+def rank(f, which, shift):
     """One rank of the herd at integer shift, tiled across the panel."""
     if which == 'far':
         members, period, foot, haze = FAR, P_FAR, FAR_FOOT, 0.4
     else:
         members, period, foot, haze = FRONT, P_FRONT, FRONT_FOOT, 0.0
-    for (spr, legs, rows, bx, ph) in members:
-        pose = ((k + ph) // LEG_HOLD) % len(legs)
+    for (spr, rows, bx, _) in members:
         for rep in range(-2, N // period + 2):
             x0 = bx + shift + rep * period
             if -20 < x0 < N:
-                draw_beast(f, beast_pixels(spr, x0, foot, pose, legs, rows), haze, foot if which == 'far' else None)
+                draw_beast(f, beast_pixels(spr, x0, foot, rows), haze, foot if which == 'far' else None)
 
 
 def sliding(f, which, period, k):
@@ -316,11 +341,11 @@ def sliding(f, which, period, k):
     base = int(math.floor(xoff + 1e-9))
     frac = xoff - base
     a = dict(f)
-    rank(a, which, base, k)
+    rank(a, which, base)
     if frac < 1e-6:
         return a
     b = dict(f)
-    rank(b, which, base + 1, k)
+    rank(b, which, base + 1)
     return {q: (a[q] if a[q] == b.get(q) else mix(a[q], b[q], frac)) for q in a}
 
 
@@ -335,7 +360,7 @@ def herd_shadow(f, k):
     z_tip = zf - hm / math.tan(math.radians(ELEV))
     y_tip = H + VIEW.f * VIEW.eye / z_tip if z_tip > 0.2 else N + 5
     spans = []
-    for (spr, legs, rows, bx, ph) in FRONT:
+    for (spr, rows, bx, _) in FRONT:
         w = max(i for (i, j), ch in spr.items() if ch == 'B') + 1
         for rep in range(-8, N // P_FRONT + 8):
             a = bx + xoff + rep * P_FRONT + 0.5
@@ -362,7 +387,7 @@ SHADOW = '#2A1838'
 
 # Riders on horses in side view, facing right: K the wide-brimmed hat, R the rider sitting
 # upright, M the horse, N its neck and head carried forward, E its ears, T its tail. Legs are
-# drawn separately: (top column, hoof column) for the four, in two poses. The rider bobs a
+# drawn separately: (top column, hoof column) for the four, in two poses, kinds l and r. The rider bobs a
 # row with the horse's stride.
 NEAR_RIDER = parse([     # 14 px tall with its legs
     "....KKK.......",
@@ -376,7 +401,7 @@ NEAR_RIDER = parse([     # 14 px tall with its legs
     "TMMMMMMMMM....",
     "T.MMMMMMM.....",
 ])
-NEAR_LEGS = [[(2, 1), (3, 4), (7, 6), (8, 9)], [(2, 2), (3, 3), (7, 8), (8, 7)]]
+NEAR_LEGS = [[(2, 1), (3, 4), (7, 6), (8, 9)], [(2, 2), (3, 3), (7, 7), (8, 8)]]
 FAR_RIDER = parse([      # 11 px tall, on the skyline by the sun
     "...KK.......",
     ".KKKKKK.....",
@@ -387,7 +412,7 @@ FAR_RIDER = parse([      # 11 px tall, on the skyline by the sun
     "TMMMMMMN....",
     "T.MMMMM.....",
 ])
-FAR_LEGS_HORSE = [[(2, 1), (3, 4), (5, 4), (6, 7)], [(2, 2), (3, 3), (5, 5), (6, 6)]]
+FAR_LEGS_HORSE = [[(2, 1), (3, 3), (5, 5), (6, 7)], [(2, 2), (3, 3), (5, 5), (6, 6)]]
 
 
 def horse_pixels(spr, legs, leg_rows, at, bob, pose):
@@ -396,9 +421,9 @@ def horse_pixels(spr, legs, leg_rows, at, bob, pose):
     x0, y0 = at
     px = {(x0 + i, y0 + j + (bob if ch in 'KR' else 0)): ch for (i, j), ch in spr.items()}
     body_bottom = max(j for (i, j), ch in spr.items() if ch == 'M')
-    for (a, b) in legs[pose]:
+    for q, (a, b) in enumerate(legs[pose]):
         for (x, y) in fk.line(a, body_bottom + 1, b, body_bottom + leg_rows):
-            px[(x0 + x, y0 + y)] = 'M'
+            px[(x0 + x, y0 + y)] = 'lr'[q % 2]          # the left and the right leg of a pair
     return px
 
 
@@ -417,12 +442,16 @@ def toward_sun(x, y):
 
 def draw_silhouette(f, px, base, rim, rim_to=0.7, rim_on='KRMNE', side=0.0):
     """A backlit silhouette: `base`, its top edges `rim_to` toward the rim light and, given
-    `side`, its edges facing the sun that much toward it too."""
+    `side`, its edges facing the sun that much toward it too. Of each pair of legs the one on
+    the sun's side takes that tone down to the hoof, and the other stays dark."""
     for (x, y), ch in px.items():
         if not (0 <= x < N and 0 <= y < N):
             continue
         c = base
-        if ch in rim_on:
+        if ch in 'lr':
+            if side and ch == ('l' if x > SUN_X else 'r'):
+                c = mix(base, rim, side)
+        elif ch in rim_on:
             if (x, y - 1) not in px:
                 c = mix(base, rim, rim_to)
             elif side and toward_sun(x, y) not in px:
@@ -499,7 +528,7 @@ MULE = parse([
     "TMMMMMMM....",
     "T.MMMMM.....",
 ])
-MULE_LEGS = [[(2, 1), (3, 4), (6, 5), (7, 8)], [(2, 2), (3, 3), (6, 7), (7, 6)]]
+MULE_LEGS = [[(2, 1), (3, 4), (6, 5), (7, 8)], [(2, 2), (3, 3), (6, 6), (7, 7)]]
 
 
 def mule_pixels(x0, foot, pose):
@@ -586,9 +615,8 @@ def compose_still(art):
 SKIRT = ((FRONT_FOOT - 2, 0.6), (FRONT_FOOT - 1, 0.95), (FRONT_FOOT, 0.95))
 
 
-def hoof_skirt(f, k):
-    """The dust the near rank wades in: still, low and thick over its hooves, so the leg ends
-    are lost in it as they swap from stride to stride. It takes the plain's colour there, lit
+def hoof_skirt(f):
+    """The dust the near rank wades in: still, low and thick on the plain at its hooves. It takes the plain's colour there, lit
     gold near the sun, over the herd's shadows as they leave the hooves."""
     for (y, a) in SKIRT:
         for x in range(N):
@@ -610,6 +638,54 @@ def hoof_dust(n, count=8, life=18):
     return out
 
 
+# The colours the picture had when it was approved, each as whole.fraction (RRGGBB.rrggbb, the
+# fraction in 256ths). The kit fits a palette at every build, so a beast in new colours
+# would shift the sky and the plain by a level; with these the scenery keeps its colours to
+# the last pixel, and a figure drawn again takes the nearest of them.
+PALETTE = [[bytes.fromhex(h) for h in c.split('.')] for c in """
+24183E.000000 FFD88A.000000 C04A38.F52B43 742C4C.000000 F3994A.000000 FFFCEF.00C23E C0A37C.02F113 6E7660.000000
+48224D.FB0003 FABB65.000000 E06E3A.E42B38 983842.0C190C D8BC98.000000 1E1418.000000 A78656.808080 9E5F4A.E76706
+4A5046.000000 623423.000000 F6DEB0.000000 72593E.F67380 382C2E.000000 D05B39.D3E748 ED843F.F7007E 5C264C.E90BF5
+371D4B.060083 F8AE54.000000 FCCA79.FBFB02 B0403B.274027 C09B62.000000 FFF1C3.009161 AC9078.000000 8D4A5D.C00000
+2A1822.000000 5E3B3F.9F715A B06A51.2E1046 7E422A.000000 836A46.000000 835041.E845B3 803049.171700 DB7E53.BAB1D3
+8C3445.0B210B 493B39.000000 9A9269.000000 A43C3F.0E0E0E E9A06A.5F9F36 6E5A5A.000000 68294C.000000 A55A60.B79225
+CE694B.62C99A E5C082.000000 2B1A43.D7026A F6A44F.000000 F08E45.DBE419 793858.C651C6 AF5049.920025 EC7A3A.001717
+F9B45C.000000 FBC16D.000000 FED282.000000 C07C5A.000000 462A3A.5D80F5 753840.000000 3E1F4E.000000 BF5D4B.496E49
+5C4A43.10FEEB 50244C.ED00FC C26136.4049B6 B25236.EB2DF8 B76A62.808000 E28F5F.B76370 56353B.94603E 954139.A21BE5
+905C45.B8F169 4C2F2B.50FC64 D1713D.7F7B6D 873C3D.00975A EEAF6D.17AC06 674037.E21241 9A7A4F.B5BEAE C75038.134A25
+D4A767.2C1463 C7A264.060103 BC4438.0E381C A54636.98A100 D66239.D03457 9F4347.B7DBB7 C46B42.45BBB3 CB5639.D9225E
+CD8E57.DD9A3C E6743A.DF3662 DC6839.092017 663457.0039C7 EF9859.30537D BFA687.000000 321C48.150C65 3A2427.E6B8D2
+73483B.4A0D83 DB7649.DD28AB BB6D4D.10EFD2 F3BF7A.368CFB EA884C.FE2F77 8C3F5C.000000 B16141.162C97 CB7F4D.906446
+C85E46.EF779A 2E3030.000000 B64B41.162D16 261940.F7007B 140E10.000000 26171C.000000 F19347.E3BE21 9D4337.D180A3
+E6C8A8.F1F89E 914B30.3D7E94 D67751.CD1763 FAD692.F7E928 FAB860.000000 FCC571.000000 FCCD7E.F6F704 AB4845.000055
+C35440.EC0027 F49E4C.000000 F7A951.000000 B57B53.25258B A15840.B5ACD8 DE9B5F.583EEA EFC988.000000 605A52.000000
+D7925B.6C6498 EF8942.D1D9A5 C27651.D03127 F9B158.000000 FBBE69.000000 FCC875.000000 FED586.000000 813F5B.55D555
+EC7E3D.B8E365 BB5547.000000 FFE4B0.000000 944F5B.AB9EAB F0914F.1444BF E8A966.AA55FA BF865A.953C33 803A3F.00A060
+3A1E4E.000000 54254C.F000F7 F0B672.8ECF7B 4C234C.EC10F5 96543C.69F167 9F5461.000000 7A6B55.8E0B44 D66A43.310B23
+42204E.000000 E37944.56746D 61274D.071000 1A1216.000000 8E3E3B.6997E2 BB5B37.DC2A13 58254C.FB05FB 6B2A4C.E90B0B
+6F2B4C.D20D1B C77C52.7B8FC9 2E1A20.000000 8F3847.55AB1C A88E7E.000000 D69C70.8F8FD7 EE9D61.08DC97 E79963.AB55AB
+986449.1C8EC7 C6683B.C36F43 562F53.000000 5B383D.0A6B61 A3674A.CF0F95 D09861.359F15 CFA684.000000 794C40.6EE796
+DF8659.8BF6BC D56F4A.92AC1D B75636.C547F9 895742.F27E35 4B2F3E.6DD22B 9C3E45.000000 AB6E4C.C585A4 A94A36.9E4500
+22151A.000000 603B31.0AE2AA CD8455.1C19A2 65284D.091300 E3AC75.437AAC A64041.808080 D06341.EEA3BB BDA396.492500
+793840.008977 CB634A.66EF11 45214D.F619CD EAC090.78D1CB B4695E.000000 E07D4B.D8B05E 402049.982626 D28A58.52973A
+80513D.6617D2 381E46.C0A4D5 6A4442.2C73AF EFA66A.339A33 E78B54.0E96C2 E3A263.EEE2EC C87648.4B555F BB8156.691AA8
+F3CB94.6D17F0 BD643E.E85F7A CD5D3F.B7256E 7A2E4E.000000 93485F.660000 E88046.BD8005 613E41.8EC56A 2F1B45.0601FC
+6E3657.AB00AB D06F50.B7DB6E 563530.F66251 C65943.760027 C88B5D.0AF24A BC764F.36A2CB D77D57.8A11BD E38450.9F3498
+352025.000000 DD7041.DD9F72 A65C42.03D7D4 D3763F.D99D40 A35A59.000000 685E52.31BFB9 C58454.90577A E9925A.657911
+AE4E36.952437 A95E5E.008000 C36E48.5AFA69 F7C77D.9C3EB9 B1744F.3A0D93 5D3229.336B38 5D3256.000000 C24F3C.1400D9
+""".split()]
+_NEAREST = {}
+
+
+def approved(c):
+    """The approved colour nearest to c."""
+    if c not in _NEAREST:
+        want = bytes.fromhex(c[1:])
+        best = min(PALETTE, key=lambda p: sum((w * 256 - a * 256 - b) ** 2 for w, a, b in zip(want, *p)))
+        _NEAREST[c] = '#%02X%02X%02X' % tuple(round(a + b / 256) for a, b in zip(*best))
+    return _NEAREST[c]
+
+
 def cycle(n, poses, hold, offset=0):
     """Poses in turn, each held `hold` frames, round a loop of n (fk.held, repeated)."""
     reps = n // (len(poses) * hold)
@@ -620,6 +696,7 @@ def paint(v):
     n = v.n
     still = compose_still(v.art)
     fk.sky(v, STOPS, glow_at=(SUN_X, SUN_Y, GLOW_R, GLOW_C))
+    v.back.px = {p: fk.C(approved(c[1])) for p, c in v.back.px.items()}
     bob = cycle(n, [0, 1], 6, 4)
     bob_far = cycle(n, [0, 1], 6, 3)
     horse = cycle(n, [0, 1], 6, 1)
@@ -638,8 +715,9 @@ def paint(v):
         f = sliding(f, 'far', P_FAR, k)
         draw_silhouette(f, far_rider_pixels(FAR_RIDER_AT, bob_far[k], horse_far[k]), '#2E1A20', RIM_HI, 0.7)
         herd_shadow(f, k)
+        hoof_skirt(f)
+        herd_legs(f, k)
         f = sliding(f, 'front', P_FRONT, k)
-        hoof_skirt(f, k)
         f = fk.lay_veil(f, dust_v[k])
         for (x, ft, w, seed) in SAGEBRUSH:
             sage(f, sage_pixels(x, ft, w, seed))
@@ -650,7 +728,7 @@ def paint(v):
         draw_mule(f, mule_pixels(MULES[0][0], MULES[0][1], 1 - mule_pose[k]), '#26171C', RIM_HI, 0.6)
         draw_mule(f, mule_pixels(MULES[1][0], MULES[1][1], mule_pose[k]), '#22151A', RIM_HI, 0.6)
         draw_silhouette(f, rider_pixels(NEAR_RIDER_AT, bob[k], horse[k]), RIDER, RIM_HI, 0.75, side=0.45)
-        frames.append({p: c for p, c in f.items() if 0 <= p[0] < N and 0 <= p[1] < N})
+        frames.append({p: approved(c) for p, c in f.items() if 0 <= p[0] < N and 0 <= p[1] < N})
     fk.press(v, frames, 'drive', role='anim')
 
 
