@@ -3,22 +3,23 @@ beach: a wall of big hand-painted wooden speaker boxes stands on the wet sand, t
 cream, the low sun beyond it and its path on a turquoise sea. The people are nearly silhouettes, edged by the
 sun: an older woman with her silver hair in a bun, and a man in shorts. The art version shows the whole stack,
 one leaning palm with a string of plain bulbs to it, the selector in headphones behind a table with one
-turntable, and the older woman dancing with a child, holding both his hands.
+turntable, in shorts on the sand, and the older woman dancing with a child, holding both his hands.
 
 The story, once a loop: the big cones push out and back on a slow beat and the dancers sway from foot to foot.
-The selector lifts one arm and sets the needle down; the dancers dip low together, and as the bass drops they
-rise with their arms up, the cones push hard, a little sand jumps at the boxes' feet and the bulbs warm. Then
-everyone settles back into the sway.
+The selector, stepping from foot to foot, lifts one bent arm and with the other hand sets the needle down; the
+dancers dip low together, and as the bass drops they rise, on the face with their hands joined between them, the cones
+push hard, a little sand jumps at the boxes' feet and the bulbs warm. Then everyone settles back into the sway.
 
-The dancers' feet never move: the sway and the dip are all in their hips and knees. The face keeps the deep
-evening sky behind the clock, with the smallest box in the left-hand column, and leaves the selector out."""
+The dancers' feet never move: the sway and the dip are all in their hips and knees. An arm is as long in every
+pose: 8 pixels from shoulder to hand for the grown-ups, 6 for the child. The face keeps the deep evening sky
+behind the clock, with the smallest box in the left-hand column, and leaves the selector out."""
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import stage_kit as sk  # noqa: E402
-from stage_kit import C, M, N, INK, lay, line, mirror, mix, moved, outlined, put, rect, sprite, stops_colour  # noqa: E402
+from stage_kit import C, M, N, INK, lay, line, mirror, mix, moved, outlined, put, rect, rgb, sprite, stops_colour  # noqa: E402
 
 SLUG = 'beach-sound-system'
 FRAMES = 48
@@ -52,8 +53,11 @@ TIMELINE = [(0, (-2, 1, 'left')), (4, (0, 0, 'low')), (6, (2, 1, 'right')), (10,
             (16, (0, 0, 'low')), (DIP - 1, (0, 2, 'low')), (DIP + 1, (0, 5, 'dip')), (DROP, (0, 2, 'half')),
             (DROP + 1, (0, 0, 'up')), (SETTLE, (0, 1, 'half')), (SETTLE + 2, (-2, 1, 'left')), (40, (0, 0, 'low')),
             (42, (2, 1, 'right')), (46, (0, 0, 'low')), (FRAMES, None)]
-SELECTOR = [(0, 'ear'), (LIFT, 'half'), (LIFT + 2, 'high'), (NEEDLE, 'half'), (NEEDLE + 2, 'deck'), (SETTLE, 'ear'),
+SELECTOR = [(0, 'rest'), (LIFT, 'half'), (LIFT + 2, 'high'), (NEEDLE, 'half'), (NEEDLE + 2, 'deck'), (SETTLE, 'rest'),
             (FRAMES, None)]
+# which of the selector's feet is off the sand, -1 the left, 1 the right, 0 neither: a step on each push of the cones
+STEPS = [(0, -1), (3, 0), (6, 1), (9, 0), (12, -1), (14, 0), (DROP + 1, 1), (DROP + 4, 0), (36, -1), (39, 0), (42, 1),
+         (45, 0), (FRAMES, None)]
 
 EYE = C('#1C0E1C')
 
@@ -195,7 +199,8 @@ def legend(**parts):
 WOMAN = legend(fF=('st_skin_d', 5.2), hH=('st_hair_grey', 5.6), bB=('st_cloth_white', 4.4), sS=('st_cloth_violet', 4.0))
 MAN = legend(fF=('st_skin_c', 4.8), hH=('st_hair_black', 3.4), bB=('st_cloth_gold', 4.2), sS=('st_denim', 3.6))
 CHILD = legend(fF=('st_skin_c', 5.2), hH=('st_hair_black', 3.4), bB=('st_cloth_gold', 5.0), sS=('st_denim', 4.2))
-DJ = legend(fF=('st_skin_e', 6.6), hH=('st_hair_brown', 3.4), bB=('st_cloth_blue', 4.8), pP=('bs_turquoise', 6.0))
+DJ = legend(mM=('st_skin_d', 3.4), fF=('st_skin_e', 6.6), hH=('st_hair_brown', 3.4), bB=('st_cloth_blue', 4.8), pP=('bs_turquoise', 6.0),
+            sS=('bs_turquoise', 4.2))
 
 WOMAN_HEAD = ['...hhhh..',
               '..hhhhhh.',
@@ -235,13 +240,26 @@ def column(points, width, p, dark=None):
     return out
 
 
-def limb(points, p, width=2):
+def limb(points, p, width=2, deep=1):
+    """A limb as cells along its points, `width` across and `deep` down."""
     out = {}
     for (xa, ya), (xb, yb) in zip(points, points[1:]):
         for x, y in line(round(xa), round(ya), round(xb), round(yb)):
             for i in range(width):
-                out[(x + i, y)] = p
+                for j in range(deep):
+                    out[(x + i, y + j)] = p
     return out
+
+
+def elbow_at(shoulder, hand, bone, side):
+    """The elbow between two bones of one length, on the side of the line that `side` names (1: to the left of
+    somebody going from shoulder to hand). A hand out of reach stops the build."""
+    (ax, ay), (bx, by) = shoulder, hand
+    d = math.hypot(bx - ax, by - ay)
+    if d > 2 * bone + .6:
+        raise ValueError(f'the hand at {hand} is out of reach from {shoulder}: {d:.1f} of {2 * bone}')
+    h = math.sqrt(max(0, bone * bone - d * d / 4)) * side / max(d, .1)
+    return round((ax + bx) / 2 + (by - ay) * h), round((ay + by) / 2 - (bx - ax) * h)
 
 
 def sunlit(px, sun):
@@ -250,10 +268,11 @@ def sunlit(px, sun):
 
 
 # each arm as (elbow, hand) from its shoulder, the right arm's way; a left arm is turned round
-ARMS = {'down': ((2, 4), (3, 7)), 'bent': ((3, 3), (6, 1)), 'wide': ((4, 2), (6, 5)), 'half': ((4, 1), (6, -3)),
-        'up': ((3, -3), (2, -8)), 'high': ((3, -2), (5, -7))}
+ARMS = {'down': ((2, 4), (3, 7)), 'bent': ((3, 3), (6, 1)), 'wide': ((4, 2), (6, 5)), 'half': ((4, 1), (6, -2)),
+        'skirt': ((3, 3), (1, 7)), 'side': ((3, 3), (4, -1)),
+        'hers': ((2, 4), (5, 3)), 'his': ((1, 4), (3, 1))}               # the two hands that meet, at the chest
 WAYS = {'left': ('bent', 'down'), 'right': ('down', 'bent'), 'low': ('down', 'down'), 'dip': ('wide', 'wide'),
-        'half': ('half', 'half'), 'up': ('up', 'high')}
+        'half': ('bent', 'hers'), 'up': ('half', 'hers')}
 
 
 def arm(shoulder, way, side, skin, sleeve):
@@ -261,14 +280,20 @@ def arm(shoulder, way, side, skin, sleeve):
     (ex, ey), (hx, hy) = ARMS[way] if isinstance(way, str) else way
     x, y = shoulder
     a, b, c = (x, y), (x + side * ex, y + ey), (x + side * hx, y + hy)
+    if way in ('hers', 'his'):                                        # its sleeve goes to the wrist, so both arms are seen
+        out = limb([a, b, c], sleeve, deep=2)
+        out.update({(c[0] + i, c[1] + j): skin for i in range(2) for j in range(2)})
+        return out
     out = limb([b, c], skin)
     out.update(limb([a, b], sleeve))
+    if way in ('side', 'half'):                                        # the thumb of an open hand
+        out[(c[0] + (-1 if side > 0 else 2), c[1] + 1)] = skin
     return out
 
 
 def woman(cx, pose, sun, hands=None):
     """The older woman, in a light blouse and a long full skirt; cx is the middle of her feet. hands: the
-    child's. Both are in hers, or, when they go up, the near one, and her other arm is in the air."""
+    child's. Both are in hers, or, when the bass drops, the near one, and her other hand holds out her skirt."""
     dx, dip, way = pose
     g, hip, x = WOMAN, SOLES - 13 + dip, cx + dx
     fig = {}
@@ -287,11 +312,10 @@ def woman(cx, pose, sun, hands=None):
         for i in range(-half, half + 1):
             fig[(x + i, hip - 6 + j)] = g['B' if i == -half or j == 5 else 'b']
     if hands and way in ('up', 'half'):
-        hx, hy = hands[0]
-        elbow = (x + 7, hip - 4)
-        fig.update(limb([elbow, (hx, hy)], g['f']))
-        fig.update(limb([(x + 4, hip - 5), elbow], g['b']))
-        fig.update(arm((x - 5, hip - 5), way, -1, g['F'], g['B']))
+        elbow = elbow_at((x + 3, hip - 5), hands[0], 4, -1)
+        fig.update(limb([elbow, hands[0]], g['f']))
+        fig.update(limb([(x + 3, hip - 5), elbow], g['b']))
+        fig.update(arm((x - 5, hip - 5), 'skirt', -1, g['F'], g['B']))
     elif hands:
         for (hx, hy), sx, skin, sleeve in zip(hands, (x + 1, x + 3), (g['F'], g['f']), (g['B'], g['b'])):
             elbow = ((sx + hx) / 2, (hip - 5 + hy) / 2 + (0 if way == 'up' else 2))
@@ -321,7 +345,7 @@ def man(cx, pose, sun):
     for j, half in enumerate((4, 5, 5, 4, 4, 4, 4)):
         for i in range(-half, half + 1):
             fig[(x + i, hip - 7 + j)] = g['B' if i == half or j == 6 else 'b']
-    left, right = WAYS[way]
+    left, right = ('his', 'side') if way in ('up', 'half') else WAYS[way]
     fig.update(arm((x - 6, hip - 5), left, -1, g['f'], g['b']))
     fig.update(arm((x + 5, hip - 5), right, 1, g['f'], g['b']))
     fig.update(moved(mirror(sprite(MAN_HEAD, g), 9), x - 4, hip - 16))
@@ -329,7 +353,7 @@ def man(cx, pose, sun):
 
 
 def child(cx, pose, hands, sun):
-    """The child, facing the older woman, both hands in hers."""
+    """The child, facing the older woman, both hands in hers; when the bass drops the far one hangs at the side."""
     dx, dip, way = pose
     dx, dip = round(dx / 2), round(dip * .6)
     g, hip, x = CHILD, SOLES - 6 + dip, cx + dx
@@ -342,8 +366,9 @@ def child(cx, pose, hands, sun):
                 part = 'bB' if j < 5 else 'sS'
                 fig[(x + i, hip - 5 + j)] = g[part[i == 3]]
     reach = way in ('up', 'half')
-    for (hx, hy), sx, tone in zip(hands, (x - 3, x + 2) if reach else (x - 2, x - 3), 'Ff'):
-        fig.update(limb([(sx, hip - 4), (hx, hy)] if reach else [(sx, hip - 4), (hx + 1, hy)], g[tone]))
+    for (hx, hy), sx, tone, side in zip(hands, (x - 3, x + 2) if reach else (x - 2, x - 3), 'Ff', (1, -1 if reach else 1)):
+        hand, shoulder = (hx, hy) if reach else (hx + 1, hy), (sx, hip - 4)
+        fig.update(limb([shoulder, elbow_at(shoulder, hand, 3, side), hand], g[tone]))
     fig.update(moved(mirror(sprite(CHILD_HEAD, g), 8), x - 4, hip - 12))
     return outlined(sunlit(fig, sun))
 
@@ -357,36 +382,46 @@ DJ_HEAD = ['..pppppp..',
            'ppffffffpp',
            'PPfeffefPP',
            '.Hffffffh.',
-           '.HffFfffh.',
-           '..hffffh..',
-           '....ff....']
+           '.Hfmffmfh.',
+           '..hfmmfh..',
+           '...ffff...']
 TX, TY = 25, 51             # the table's left end and its top
 
 
+# the selector's arms as (elbow, hand) from the shoulder: the left one and the right one, 8 pixels long in all of them
+DECK_ARMS = {'rest': (((-2, 3), (1, 6)), ((3, 3), (1, 6))), 'half': (((-4, 1), (-6, -2)), ((3, 3), (1, 6))),
+             'high': (((-4, 0), (-6, -4)), ((3, 3), (1, 6))), 'deck': (((-2, 3), (1, 6)), ((2, 4), (-1, 6)))}
+
+
 def selector(k):
-    """Behind the table: one hand rests on the deck, the other is at the headphones, on the deck or lifted."""
+    """Behind the table, as (the figure, the hands that lie on the deck): a hand on each side of the record, the
+    left one lifted, then the right one at the needle. The feet step with the beat, one always on its place."""
     g = DJ
-    pose = sk.pose_at(SELECTOR, k)[0]
-    nod = 1 if push(k) and pose == 'ear' else 0
+    pose, step = sk.pose_at(SELECTOR, k)[0], sk.pose_at(STEPS, k)[0]
+    nod = 1 if push(k) and pose == 'rest' else 0
     x, top = 31, 29
-    fig = {}
+    fig, hands = {}, {}
+    for side, foot in ((-1, 28), (1, 32)):                            # shorts and bare legs, seen under the table
+        up = 1 if step == side else 0
+        out = side * up                                               # the knee of a lifted foot goes out
+        fig.update({(foot + i + out, TY + j): g['S' if i == 2 else 's'] for i in range(3) for j in range(4, 7 - up)})
+        a = foot + (0 if side < 0 else 1)
+        fig.update({(a + i + (out if j < 8 else 0), TY + j): g['f' if i == 0 else 'F'] for i in range(2) for j in range(7 - up, 10 - up)})
+        fig[(a + (-1 if side < 0 else 2), TY + 9 - up)] = g['f']
     for j in range(13):
         half = 4 if j == 0 else 5 if j < 4 else 4
         for i in range(-half, half):
             fig[(x + i, top + 10 + j)] = g['B' if i == -half else 'b']
-    near = {'ear': [(x + 4, top + 12), (x + 7, top + 10), (x + 4, top + 7 + nod)],
-            'half': [(x + 4, top + 12), (x + 7, top + 14), (x + 7, top + 10)],
-            'high': [(x + 4, top + 12), (x + 8, top + 8), (x + 5, top - 4)],
-            'deck': [(x + 4, top + 12), (x + 6, top + 16), (x + 3, TY - 3)]}[pose]
     fig.update(sprite(DJ_HEAD, g, x - 5, top + nod))
-    fig.update(limb(near[1:], g['f']))
-    fig.update(limb(near[:2], g['b']))
-    if pose == 'high':                                                # the hand
-        fig.update({(x + i, top - j): g['f'] for i in (4, 5, 6) for j in (4, 5)})
-    far = [(x - 6, top + 12), (x - 7, top + 15), (x - 5, TY - 4)]
-    fig.update(limb(far[1:], g['F']))
-    fig.update(limb(far[:2], g['B']))
-    return outlined(sunlit(fig, 1))
+    for (ex, ey), (hx, hy), sx, skin, sleeve in ((*DECK_ARMS[pose][0], x - 6, 'F', 'B'), (*DECK_ARMS[pose][1], x + 4, 'f', 'b')):
+        sy = top + 12
+        fig.update(limb([(sx + ex, sy + ey), (sx + hx, sy + hy)], g[skin]))
+        fig.update(limb([(sx, sy), (sx + ex, sy + ey)], g[sleeve], deep=2))
+        if hy < 0:                                                    # an open hand, the thumb towards the head
+            fig.update({(sx + hx + i, sy + hy + j): g['f'] for i, j in ((0, -1), (1, -1), (0, 0), (1, 0), (2, 0), (0, 1), (1, 1))})
+        else:
+            hands.update({(sx + hx + i, sy + hy + j): g['f'] for i in range(2) for j in range(2)})
+    return outlined(sunlit(fig, 1)), hands
 
 
 def table(f, k):
@@ -549,8 +584,12 @@ def frames(art):
                 if abs(x - cx) < 7:
                     put(f, x, SOLES, C('#5A3850'))
         if art:
-            lay(f, selector(k))
+            for x in range(27, 36):                                   # the selector's shadow
+                put(f, x, TY + 10, C('#5A3850'))
+            figure, on_deck = selector(k)
+            lay(f, figure)
             table(f, k)
+            lay(f, on_deck)
         for q in wire:
             put(f, *q, C('#4A2442'))
         lay(f, bulb_cells(spots, level, k))
@@ -559,10 +598,12 @@ def frames(art):
         if art:
             dx, dip, way = pose
             y = 54 if way == 'dip' else 50 + (1 if dip else 0)
-            hands = {'up': [(55, 38), (59, 40)], 'half': [(54, 43), (59, 43)]}.get(
+            hands = {'up': [(51, 48), (61, 57)], 'half': [(51, 49), (61, 58)]}.get(
                 way, [(53 + round(dx / 2), y - 1), (53 + round(dx / 2), y + 1)])
             people.update(child(centres[1], pose, hands, -1))
             people.update(woman(centres[0], pose, 1, hands))
+            for j in range(-1, 2 if way in ('up', 'half') else 4):        # a dark line between her hands and the child's
+                people[(hands[0][0] + 2, hands[0][1] + j)] = C(INK)
         else:
             turned = {'left': 'right', 'right': 'left'}.get(pose[2], pose[2])
             people.update(woman(centres[0], pose, 1))
@@ -575,12 +616,51 @@ def frames(art):
 KEEP = {INK}
 
 
+# The palette the pictures were approved in. It was fitted to them once; it is written down so that a change to one
+# figure cannot shift a colour anywhere else. TIES holds the colours that lay between two of its entries.
+PALETTE = """
+    142E2A 167384 18342D 1A1622 1B0E1C 1C98A4 1D7D8C 1E3A30 201524 202E59 208397 219EA8 228F9D 263E8C 271B2A
+    273868 285336 2A1511 2A2560 2AA8AE 2C4072 2E1D2C 2E2661 2F5938 2FAEB2 309FA4 32212F 3254AC 344B81 352763
+    3A1C44 3A2864 3A2C6C 3C201D 3C2240 3C2834 3CA9A8 3F2A65 402216 402E6D 426CC3 42C5C1 442D37 454E69 462F6E
+    463E4A 472A67 473643 48B4AC 4A2442 4A536F 4B316F 4B323A 4C2A20 4E3048 505A76 513270 522D67 5472A8 563023
+    56607C 573470 5A3850 5B3D40 5D6783 5D7DB1 5F2F66 5F3483 5F3671 6295E2 636E8A 644545 683324 683873 6889BA
+    693164 697490 6A3C28 6A4947 6E3A74 703264 704D49 707B97 714123 744A58 75409A 763C74 766D7E 783362 79544D
+    7A412B 7A4E59 7AE0D4 7D482D 7E3E73 7F4A58 80B0EE 81535A 815A50 83462C 854073 863862 874E30 87575B 875F53
+    8A5113 8C4B57 8C6070 8CD4C4 8D4272 903B61 906657 915E5D 928691 948F99 954472 955FB6 965259 965432 9A3F61
+    9A645F 9D4671 9F695F A05D37 A0939A A16415 A43049 A44361 A44871 A45773 A97266 A9F0DE ABA7AB AC344A AC4A70
+    AC673E AC76C7 AF5564 B14760 B17016 B35A71 B37B6B B44C70 B5394C B57245 B7741E B85863 BA516D BBAEAD BC7C43
+    BC7C68 BC9580 BD5D71 BF7C1E C1566B C35B65 C3616F C48458 C88418 C88620 C9666D CA6162 CC6B68 CD8955 CE746F
+    CE9A32 CF8B1E D07264 D26661 D4627A D4905A D77663 D84A52 D87C6A D96C5E D9B494 DB9D26 DDBA98 E04E54 E0A068
+    E0A884 E0D0BF E17A61 E18367 E35457 E3725C E5835E E65A5A E67C78 E68965 E6A427 E6E0D8 E7A54D E8A070 E9615C
+    EAAF30 EACBA4 EB7A58 EC675F EC9367 EE835C EFB332 F08C62 F0D5AC F0E2CE F2B836 F38B5A F3DAB1 F4975F F4C042
+    F69F64 F6BB5C F9806A F9AB67 FAAA5F FBCA4A FDB467 FEBC66 FF946C FF9F70 FFC36A FFD862 FFD877 FFDC81 FFDCA4
+    FFE18C FFE2BC FFE596 FFE89D FFEAA4 FFEDAC FFF0B3 FFF2BA FFF5C1 FFF6CB
+""".split()
+TIES = {'#EF9562': '#F4975F'}
+
+
+def fitted(versions):
+    """What sk.settle does, with the approved palette: each colour to the nearest in it, then the calming."""
+    near = dict(TIES)
+    entries = [rgb(c) for c in PALETTE]
+    for frame in (f for frames_ in versions.values() for f in frames_):
+        for p, c in frame.items():
+            if c not in near:
+                here = rgb(c)
+                best = min(range(len(entries)), key=lambda i: sum((a - b) ** 2 for a, b in zip(here, entries[i])))
+                near[c] = c if c in KEEP else '#' + PALETTE[best]
+            frame[p] = near[c]
+    for art, frames_ in versions.items():
+        print('art' if art else 'face', 'pixels held back:', sk.calm(frames_))
+    return versions
+
+
 def paint(v):
     sk.press(v, FITTED[v.art])
 
 
 if __name__ == '__main__':
-    FITTED = sk.settle({art: frames(art) for art in (False, True)}, KEEP)
+    FITTED = fitted({art: frames(art) for art in (False, True)})
     _, problems, code = sk.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED, keep=KEEP, skies={'the evening sky': SKY})
     for version in ('face', 'art'):
         sk.key_frames(SLUG, (0, 5, 8, LIFT + 3, DIP + 2, DROP, DROP + 3, SETTLE + 1), version)
