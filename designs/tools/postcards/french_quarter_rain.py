@@ -11,16 +11,16 @@ doors and the lantern as soft vertical streaks. Above the roofs, grey-lilac rain
 morning sky. No signs, names, lettering, emblems or flags.
 
 Something alive. The trumpeter, a small modern figure in a plum shirt and jeans, raises his horn and plays a phrase,
-bell level and bell up by turns, then lowers it. A passer-by in a gold raincoat under a purple umbrella walks across
-the near side of the street. A grey tabby cat sits on a doorstep, watching, and flicks its tail as the walker passes.
-Drops gather and fall from the balconies' edges, the fern baskets, the gutters and the awning; rings spread on the
-street; a few soft streaks of rain.
+bell level and bell up by turns, then rests it upright against his shoulder. A passer-by in a gold raincoat, blue
+trousers and pale rubber boots walks across the near side of the street, holding a purple umbrella. A grey tabby cat
+sits on a doorstep, watching, and flicks its tail as the walker passes. Drops gather and fall from the balconies'
+edges, the fern baskets, the gutters and the awning; rings spread on the street; a few soft streaks of rain.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): every mover changes on two
-frames of three and holds on the third. Frame 0: the shower easing, the trumpeter lifting his horn. He plays; the
-rain thins to drips only; the walker comes in on the left; the sun breaks through the clouds and warms the wet street
-and the fronts to gold, then softens; the cat flicks its tail as the walker passes; the trumpeter lowers his horn
-and rests while the walker leaves on the right; a soft shower comes back, and frame 0 finds it easing again.
+frames of three and holds on the third. Frame 0: the shower easing, the trumpeter lifting his horn. He plays; the rain
+thins to drips only; the walker comes in on the left; the sun breaks through the clouds and warms the wet street and
+the fronts to gold, then softens; the cat flicks its tail as the walker passes; the trumpeter takes his horn from his
+lips and rests while the walker leaves on the right; a soft shower comes back, and frame 0 finds it easing again.
 
 How it is drawn. The fronts are flat, painted in ramp steps (stucco, shutters, iron, glass) with a warmth field from
 the lantern and the lit doors added to each surface's step, as in `old_montreal_snow.py`; the iron lace is laid over
@@ -561,48 +561,53 @@ def static(art):
 
 # ---- figures
 
-# the trumpeter, facing right: 2 px wide in every row of his body; the horn held before him
+# the trumpeter, facing right: a body 2 px wide, the arms (s, a lighter maroon than the shirt) before it. The near arm is
+# five pixels from shoulder to hand in every pose, with its elbow low; the far one lies behind it on the horn, or hangs
+# to mid-thigh at rest. The horn is at his mouth or, between phrases, held upright against the shoulder: never level
+# or pointing out below the chest.
 TRUMP_POSES = {
-    'rest': ['HH....',
-             'HF....',
-             'SS....',
-             'sS....',
-             'sFGgW.',
+    'rest': ['...WW.',
+             'HH.G..',
+             'HF.G..',
+             'SS.g..',
+             'sS.F..',
+             'sSss..',
+             'sJ....',
+             'FJ....',
+             'JJ....',
+             'KK....'],
+    'lift': ['....WW',
+             'HH..GW',
+             'HF.G..',
+             'SSg...',
+             'SS.F..',
+             'SSss..',
              'JJ....',
              'JJ....',
              'JJ....',
              'KK....'],
-    'lift': ['HH....',
-             'HF....',
-             'SFGgW.',
-             'sS..W.',
-             'sS....',
-             'JJ....',
-             'JJ....',
-             'JJ....',
-             'KK....'],
-    'level': ['HH....',
-              'HFGg..',
-              'SS.FGW',
-              'sS...W',
-              'sS....',
+    'level': ['HH...W',
+              'HFGgGW',
+              'SSsF.W',
+              'SS.s..',
+              'SSs...',
               'JJ....',
               'JJ....',
               'JJ....',
               'KK....'],
     'up': ['....WW',
-           '...GW.',
-           'HHg...',
-           'HFF...',
+           '....GW',
+           'HH.G..',
+           'HFgF..',
+           'SS.s..',
+           'SSs...',
            'SS....',
-           'sS....',
-           'sS....',
            'JJ....',
            'JJ....',
            'JJ....',
            'KK....'],
 }
-TRUMP_COL = {'H': '#1A1216', 'F': '#9A6446', 'S': '#7A3458', 's': '#542240', 'J': '#2C3660', 'K': '#121018',
+TRUMP_COL = {'H': '#1A1216', 'F': '#9A6446', 'S': '#7A3458', 's': '#A2536B', 'J': '#2C3660', 'K': '#121018',
              'G': '#F6C64C', 'g': '#B8822C', 'W': '#FFF2B4'}
 # his phrase: a pose a beat step
 TRUMP_STORY = (['lift', 'level', 'level', 'up', 'up', 'level', 'up', 'up', 'up', 'level', 'level', 'up', 'level',
@@ -649,33 +654,37 @@ def lay_cat(im, s, art):
     lay_sprite(im, CAT_POSES[CAT_STORY.get(s, 0)], CAT_COL, dx, FOOT)
 
 
-# the walker in a gold raincoat under a purple umbrella, facing right; two walking poses
-WALK_POSES = {
-    0: ['..uuu..',
-        '.uUUUu.',
-        'uUUUUUu',
-        'u..k..u',
-        '..Hk...',
-        '..FF...',
-        '..CC...',
-        '..cC...',
-        '..LL...',
-        '.L..L..'],
-    1: ['..uuu..',
-        '.uUUUu.',
-        'uUUUUUu',
-        'u..k..u',
-        '..Hk...',
-        '..FF...',
-        '..CC...',
-        '..cC...',
-        '..LL...',
-        '..LL...'],
-}
-WALK_COL = {'u': '#B880D8', 'U': '#7A38A8', 'k': '#2A1A30', 'H': '#3A2420', 'F': '#C89070', 'C': '#E8B430',
-            'c': '#BC7E1E', 'L': '#2A2A44'}
+# the walker in a gold raincoat, one hand (F, column 4) on the stick (t) of a purple umbrella, facing right, in blue
+# trousers and pale rubber boots, both lighter than the wet street, over a dark shadow on the panel's last row. L and
+# B are the near leg and its boot, l and w the far one's. Four poses, 3 px apart: a long step, then the passing pose,
+# for each leg in turn. The boot that lands at columns 4-5 stands at columns 1-2 in the next pose, so it stays where
+# it is on the street; each leg is three pixels from hip to sole in every pose.
+WALK_BODY = ['..uuu..',
+             '.uUUUu.',
+             'uUUUUUu',
+             'u...t.u',
+             '..HHt..',
+             '..HFt..',
+             '..CCF..',
+             '..cCc..']
+WALK_LEGS = [
+    ['..lL...',
+     'wl..L..',
+     '....BB.'],
+    ['..Lll..',
+     '..L.w..',
+     '.BB....'],
+    ['..Ll...',
+     'BL..l..',
+     '....ww.'],
+    ['..lLL..',
+     '..l.B..',
+     '.ww....'],
+]
+WALK_COL = {'u': '#B880D8', 'U': '#7A38A8', 't': '#B4A4B8', 'H': '#3A2420', 'F': '#C89070', 'C': '#E8B430',
+            'c': '#BC7E1E', 'L': '#6C7FA1', 'l': '#4B608C', 'B': '#D8E2EE', 'w': '#C0CBD9'}
 WALK_START, WALK_PACE = 3, 3
-WALK_FOOT = 62
+WALK_FOOT = N - 1
 
 
 def walker_x(s):
@@ -688,15 +697,10 @@ def lay_walker(im, s):
     x = walker_x(s)
     if x > N:
         return
-    rows = WALK_POSES[s % 2]
-    lay_sprite(im, rows, WALK_COL, x, WALK_FOOT)
-    for j, row in enumerate(rows[::-1][:N - 1 - WALK_FOOT]):     # its reflection, dim and blued
-        for i, ch in enumerate(row):
-            if ch in WALK_COL:
-                xx, yy = x + i, WALK_FOOT + 1 + j
-                if 0 <= xx < N and 0 <= yy < N:
-                    c = col(WALK_COL[ch]) * 0.5 + col('#1A1838') * 0.5
-                    im[yy, xx] = im[yy, xx] * 0.45 + c * 0.55
+    for i in range(7):                          # the shadow the walker stands in, softer at its ends
+        if 0 <= x + i < N:
+            im[WALK_FOOT, x + i] += (col('#121832') - im[WALK_FOOT, x + i]) * (0.6 if 1 <= i <= 5 else 0.3)
+    lay_sprite(im, WALK_BODY + WALK_LEGS[s % 4], WALK_COL, x, WALK_FOOT)
 
 
 # ---- light
@@ -927,8 +931,56 @@ def calm_blinks(film):
     return held
 
 
+# ---- the approved picture's colours
+
+# The colours the picture had when it was approved, each as whole.fraction (RRGGBB.rrggbb, the fraction in 256ths). The
+# kit fits a palette at every build, so a figure in new colours would shift sky and light by a level; with these the
+# scenery keeps the approved colours to the last pixel, and a figure drawn again takes the nearest of them.
+PALETTE = """
+131720.076389 DB8A92.003151 5F9881.851FD5 243F73.DBBB3B 7A38A8.000000 FEF1B4.E5F059 A0CDAF.97B60E E8B430.000000
+A9566B.602A77 B880D8.000000 205637.E72587 8C78A6.A0ADF3 59526A.AF2A33 EBBF6E.7E381D BF8A42.E93D3C DBC1BB.EFF997
+27284E.D9087D F3B897.45A1A2 78434E.7035BF BCACC0.7D3AE0 9B867D.B6383D C77382.A28047 222830.19B6C2 777096.77CF72
+AC2960.870CC9 DAA651.489844 996343.83F755 82B89B.D2D352 806A60.8AD5F1 468329.A06F33 463845.5C300B A18CB8.38CD28
+4A4058.125385 17412D.779C63 DD7A76.F46AA3 F6C64C.000000 F19A89.5F0241 B6A4A1.24644F CA6569.973D5D 1E3564.DF75BA
+151B36.032E3B D7E1ED.EDFD9E C59472.39BE1F A0C994.16627A 905457.279EF7 BC7E1E.000000 E59C9E.AE7B96 F8D796.457125
+C3B0D1.FF9BA1 8DC1A2.401801 538977.074CA2 D9957C.6F0FBA A6869D.F42F42 5B454C.E7EE1A 6E9F76.CC5047 327029.2BB6F0
+353359.B3D4D1 B4D69F.76619F 685860.E9B9E9 BC7669.BA9511 3A2420.000000 CDB088.AF7E04 86B484.C64DD4 ECAB8B.1037BF
+425951.66C7B1 CAAEB3.9CBB26 314568.1DB3E4 75AC91.A7728D AC97C1.15D081 F0D4B0.287A86 D9943C.FFF2EB ED9D72.6F6E2A
+C6B3C0.45DB13 F6B480.301670 B55E73.6FFE8C 1E6A30.A58FE4 F8C563.7D48AA FCD77D.5A6FC5 D03762.B65C3D 0F132A.BFBCBA
+FEAD4E.C5B75A 967860.D0CFB9 1B2E5A.34984B 60607F.AD458B 2C5C32.E8961D E3B35C.FF5E89 9A2356.152451 91788B.142C47
+937FAC.BE7940 5B402B.A7A441 F8BE88.E7C2F3 D27D60.22FB4C 215725.C7E722 2B2D2C.E48193 142A24.EA0C70 B57E3D.4BA86C
+B694A7.D18997 DF9197.B7ECE8 353A51.E2CC23 7B3857.E2BA51 37324A.0D8145 BFCBD8.9E71ED BD5D63.391771 14572C.FC1193
+BB316B.1753C1 74592F.F42ABF E6CAB9.34C13E F0C779.6D3EF0 224827.CF683B 29477C.B48519 1B4B32.912329 6F6272.5A13FC
+2B3B5D.B45E73 B3A4B8.8C0D6E BCA9CE.A528B3 2A1A30.000000 474D62.C4D030 E6857F.8EDE25 EBAA47.7F77F3 A78E83.F40BD4
+513628.460BA6 403853.EFF458 BD687A.8B504F AA9690.7CE2DD D17F8A.F68D80 22293F.34C0FB C19FB0.E1E7C4 1A1C1F.9B78BB
+68A088.C9EE74 659570.E5D484 937A71.63C820 5B5278.A199DE BAA28D.4622AC BF2E57.9E5ED1 844749.9F5A9A 964B63.E72F47
+D0BBBD.583AA6 75618E.5232F8 C7806E.59609E E7E2E4.4D7D6E E3CBA4.7A6FF4 29633D.46ADC8 203020.302ED4 FAC4A1.69D2BA
+655030.B6A7F1 735F57.59DE71 B8822C.000000 AA99A8.34C30A C69045.9EB73B 5F4F5E.CCBEB3 283450.4BFE1A A15A50.D9F5F5
+94C08D.E9D082 968893.3345CD EFB190.2F0DCB 8D5B3A.BF126B 806B98.3C77FB 3A792A.D08D6A 847C96.058DDB 6C7EA0.6FEFB2
+2F6222.DC765D 95C6A7.74A324 17203B.39A23D E38D68.09CBF5 5D3B3C.07967E F5D087.EA3577 645351.5DC0A6 2C2D45.EAD217
+EF9283.1716C3 194420.E1C439 D7CCD6.D33FDF 534B53.4A7D20 FAE0A5.298451 255D3B.5BA84D D4BDB0.F295B4 2E2D53.5EDCE1
+417152.444D4D 9F816F.FD492D E3A084.C28E1F 27512D.4F862E 364D71.FD6C22 124D28.32E4CF 635A6F.458F8E FCE798.90FC16
+D29E4D.618B4A 4B414B.EFDDF4 E1C5B0.6902A9 79A87C.1E4007 D5B2BB.FCABB2 171C24.600967 17602F.CEBCFE 3B3E5B.A19762
+BDADB5.259104 CE8874.4F6D52 A9CF98.481C6C 53435A.D2E398 B4A0C8.CD7F5C 505F49.BFCBC5 43425F.7DF96F AF2951.E8998C
+A2255A.24DA82 897369.DC1CE9 ABCEBE.54D29B 564F5D.4D28F3 F1B750.30EA44 4B5F8B.7A9EB7 6D4742.35BD5D 648678.2D85C2
+F7CE6F.73566D AB9DB6.4F757F 525570.2EFA2E 344B42.3D329C A2526A.0F88BB 637499.61BF06 736164.BA83A6 568E7B.8EB926
+E0AE55.910EA6 7F707A.AAF94A 203869.AD889B A196B4.539400 775642.2848CA 6D6987.3CAA45 F3C05B.A8A488 CC8B3B.B78B81
+121731.5A9887 FFB759.00AB40 F2A391.E08D2E FBDF8A.6FC14B B37066.E00D2D A5703C.E79545 E6928D.F20BDB 326536.73BB32
+256027.FE9536 58786D.009E53 B18E72.149BB1 9E7E98.D1D9AE E7B965.DD7EC1 D26E6F.A8A8A8 452D23.568062 504967.13EF94
+"""
+
+
+def fitted(film):
+    """The film in the approved colours, each pixel in the nearest one."""
+    parts = [[bytes.fromhex(h) for h in c.split('.')] for c in PALETTE.split()]
+    pal = np.array([[a + b / 256 for a, b in zip(*p)] for p in parts])
+    cols, at = np.unique(film.round().astype(int).reshape(-1, 3), axis=0, return_inverse=True)
+    near = pal[np.argmin(((cols[:, None] - pal[None]) ** 2).sum(-1), axis=1)].round()
+    return near[at.reshape(-1)].reshape(film.shape)
+
+
 def paint(v):
-    frames = film(v.art).round()
+    frames = fitted(film(v.art))
     pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in frames], 'quarter')
 
 
