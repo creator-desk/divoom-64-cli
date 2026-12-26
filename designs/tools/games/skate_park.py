@@ -7,8 +7,12 @@ joints in the frame of her board, which turns with the slope; her head stays upr
 
 The story, once a loop: she waits on the left platform, drops in, rolls through and up the other side, jumps off
 the edge, hangs for a moment with one hand on the board, turns, lands and rolls back up to where she began. Two
-friends on the right platform throw up their arms. In the art version the jump is high, its name and
-points come up beside it and the third star of the meter fills; on the face all of it stays below row 28.
+friends sit on the right platform, their hands on its edge, and smile; they look up while she is in the air and
+rolls home. In the art version the jump is high, its name and points come up beside it and the third star of the meter
+fills; on the face all of it stays below row 28.
+
+The pipe's right wall and lip stand five pixels further left than they first did and the friends' platform is longer by
+as much, so that she and her board pass the friends with two pixels between them at least, in every frame.
 
 She moves every frame and changes pose only on even ones. calm() holds back the pixels that would turn
 light, dark and light again as she passes."""
@@ -38,12 +42,17 @@ DROP, LAUNCH, HANG, TURN, LAND, HOME = 5, 21, 24, 28, 31, 47   # she hangs still
 WORDS = (24, 34)                                     # the trick's name: the first frame of it, the first of its fade
 
 
+# The pipe is this much narrower than she was timed for. She rides both walls as before and makes up for it over the
+# flat and the last SLOWER pixels of the walls beside it.
+SAVED, SLOWER = 5, 4
+
+
 class Plan:
     """Where things stand. The half-pipe's near edge runs from lip to lip; its far edge is `deep` rows higher."""
 
     def __init__(self, art):
         self.art = art
-        self.left, self.right = (14, 49) if art else (13, 50)
+        self.left, self.right = (14, 44) if art else (13, 45)
         self.rim, self.floor = (43, 60) if art else (51, 62)
         self.bend = 14 if art else 12                # how far from a lip to the flat
         self.deep = 5 if art else 4
@@ -81,7 +90,10 @@ class Plan:
 
     def along(self, u):
         """The place at share u of the path, and the slope there in degrees (right wall positive)."""
-        want = u * self.path[-1][2]
+        want = u * (self.path[-1][2] + SAVED)
+        start = self.left - self.start + .5 * math.pi * (self.bend + self.floor - self.rim) / 2 - SLOWER
+        flat = self.right - self.left - 2 * self.bend + SAVED + 2 * SLOWER
+        want -= SAVED * max(0, min(1, (want - start) / flat))
         i = min(range(len(self.path)), key=lambda n: abs(self.path[n][2] - want))
         a = next((q for q in self.path[i::-1] if self.path[i][2] - q[2] >= 4), self.path[0])
         b = next((q for q in self.path[i:] if q[2] - self.path[i][2] >= 4), self.path[-1])
@@ -108,7 +120,7 @@ HEAD = {True: ['...aaaa...',
                'hfffffffff',
                'hfffefffef',
                'Ffffefffef',
-               '.Fffmwwmf.',
+               '.Ffffwwwf.',
                '..Ffffff..'],
         False: ['..aaaa..',
                 'aAAaaaab',
@@ -116,7 +128,9 @@ HEAD = {True: ['...aaaa...',
                 'hfffffff',
                 'hfefffef',
                 'Ffffffff',
-                '.FmwwmF.']}
+                '.Ffwwwf.']}
+# the mouth the clock version was first approved with; only calm() still sees it, see all_frames()
+FIRST_MOUTH = '.FmwwmF.'
 
 # Each pose, in the board's own frame, (right, up) from the middle of the deck, for the art version: hips, neck, knees
 # (back, front), the back and the front arm as (elbow, hand), and how the pigtails hang (right, down).
@@ -154,7 +168,7 @@ def thick(points, p, w=2.0):
 def skater(art, pose, tilt, flip):
     """The skater round (0, 0), the place between her wheels. tilt: the slope in degrees, the right wall
     positive; flip: she faces left. Returns her pixels, and how dear those of her head are
-    to calm(): her eyes and mouth most."""
+    to calm(): her face most."""
     hip, neck, knees, back, front, tails = POSES[pose if art else SMALL.get(pose, pose)]
     size = 1 if art else .72
     turn = math.radians(tilt)
@@ -231,7 +245,7 @@ def skater(art, pose, tilt, flip):
     for (i, j), c in sprite(rows, HEAD_PAL).items():
         q = (x0 + (wide - 1 - i if flip else i), y0 + j)
         fig[q] = c
-        face[q] = EYES if rows[j][i] in 'emw' else 5
+        face[q] = EYES if rows[j][i] in 'efFmw' else 5
     fig = {(round(x), round(y)): c for (x, y), c in fig.items()}
     # the low sun catches the edges that face it
     soft = {SHIRT, SHIRT_D, LEGS, LEGS_D, SKIN, SKIN_D, HAIR, HAIR_D}
@@ -248,8 +262,23 @@ POSE = [(0, 'stand'), (2, 'sway'), (4, 'ready'), (6, 'drop'), (12, 'low'), (16, 
         (TURN, 'pop'), (30, 'stomp'), (34, 'low'), (38, 'roll'), (42, 'ready'), (46, 'stand')]
 
 
+# how far to the left of her path she is, frame by frame. At the right wall (13 to 22, 28 to 37) it keeps two pixels at
+# least between her, with her board, and the friends; the single pixels elsewhere keep her eyes and mouth from meeting
+# the edge of her helmet at the same place in turn, which calm() would have to blur
+ASIDE = {True: {4: -1, 11: -1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 3, 19: 4, 20: 3, 21: 1, 22: 1,
+                30: 3, 31: 3, 32: 4, 33: 3, 34: 2, 35: 2, 36: 1, 37: 1, 38: 1, 44: 1, 45: 2, 46: 1},
+         False: {7: 1, 8: 1, 11: -1, 12: -1, 16: 1, 17: 3, 18: 3, 19: 4, 20: 3, 21: 1, 22: 1, 28: 1, 29: 1, 30: 1,
+                 31: 3, 32: 4, 33: 3, 34: 3, 35: 3, 36: 2, 40: -1, 41: -1, 44: 1, 45: 1, 46: 1}}
+
+
 def skater_at(plan, k):
     """(x, y, slope, pose, facing left) in frame k."""
+    x, *rest = on_path(plan, k)
+    return (x - ASIDE[plan.art].get(k, 0), *rest)
+
+
+def on_path(plan, k):
+    """The same before she keeps aside."""
     pose = at_frame(POSE, k)
     if k < DROP or k >= HOME:
         x, y, _ = plan.along(0)
@@ -282,7 +311,7 @@ FACES = {
              'hfffffh',
              'feffeff',
              'Fffffff',
-             '.Fmmff.'],
+             '.FmmmF.'],
             {'h': '#3A1C34', 'f': '#B8744C', 'F': '#8C4C3C', 'e': '#1C0C1C', 'm': '#FFF4F0'},
             ('#FF7A48', '#D04C48'), ('#3C6CC0', '#2C4C94')),
     'girl': (['.hhhhh.',
@@ -291,105 +320,41 @@ FACES = {
               'hhffffh',
               'hefffeh',
               'hffffff',
-              'hFfmmfh'],
-             {'h': '#F0B444', 'H': '#FFE28C', 'f': '#FFD4B0', 'F': '#E09C84', 'e': '#2A1022', 'm': '#B04050'},
+              'hFmmmFh'],
+             {'h': '#F0B444', 'H': '#FFE28C', 'f': '#FFD4B0', 'F': '#E09C84', 'e': '#2A1022', 'm': '#FFF4F0'},
              ('#54D88C', '#2C9C78'), ('#7C4CA0', '#5A3480')),
 }
+# cheering, the face turned up after her: the last four rows of each head, the smile the same as at rest and as far
+# below the eyes. An open mouth, dark below the white, looks like a grimace at this size
+CHEER = {'boy': ['feffeff', 'fffffff', 'fFmmmFf', '.fffff.'],
+         'girl': ['heffefh', 'hfffffh', 'hFmmmFh', 'hfffffh']}
+CHEERS = range(21, 44)                               # from her jump until she is nearly home
 
 
-BONE = 3.7                           # a friend's upper arm, and the forearm to the middle of the hand
-
-
-def stroke(a, b):
-    """The pixels from a to b, one wide, with no step only corner to corner."""
-    (x, y), end = (math.floor(v + .5) for v in a), tuple(math.floor(v + .5) for v in b)
-    out, (x0, y0) = [(x, y)], (x, y)
-    dx, dy = end[0] - x0, end[1] - y0
-    while (x, y) != end:
-        across = abs((x + (dx > 0) - (dx < 0) - x0) * dy - (y - y0) * dx) if x != end[0] else math.inf
-        down = abs((x - x0) * dy - (y + (dy > 0) - (dy < 0) - y0) * dx) if y != end[1] else math.inf
-        if across < down:
-            x += 1 if dx > 0 else -1
-        else:
-            y += 1 if dy > 0 else -1
-        out.append((x, y))
-    return out
-
-
-def arm(shoulder, corner, sleeve, skin):
-    """An arm of two bones that never change length. corner: the top left of the hand, two pixels by two on a wrist
-    of one. The elbow is where the bones put it, on the lower side."""
-    (x0, y0), (hx, hy) = shoulder, corner
-    dx, dy = hx + .5 - x0, hy + .5 - y0
-    far = math.hypot(dx, dy)
-    if far > 2 * BONE:
-        raise ValueError(f'the hand at {corner} is {far:.1f} from the shoulder, the arm is {2 * BONE}')
-    bend = math.sqrt(BONE ** 2 - far ** 2 / 4) / far * (1 if dx > 0 else -1)
-    elbow = (x0 + dx / 2 - dy * bend, y0 + dy / 2 + dx * bend)
-    wrist = hx + (dx > 0 and dy < -2)                    # under the outer side of a hand held high
-    out = {p: skin for p in stroke(elbow, (wrist, hy))}
-    upper = stroke(shoulder, elbow)
-    for i, (x, y) in enumerate(upper):                    # a short sleeve, then the skin
-        out[(x, y)] = sleeve if i < len(upper) - 2 else skin
-        if i < len(upper) - 2 and hy < y0 - 1:
-            out[(x, y + 1)] = sleeve
-    out.update({(hx + i, hy + j): skin for i in (0, 1) for j in (0, 1)})
-    return out
-
-
-# the hand of the arm that goes up, from the left of the head and the seat: in the lap, half way up, high
-# (None: on the platform's edge)
-HANDS = {'boy': [(3, -2), (-4, -8), (-3, -10)], 'girl': [None, (6, -5), (6, -11)]}
-
-
-def friend(who, x, seat, up):
-    """A friend sitting on the platform, x the left of the head: the girl on its near edge with her legs over it, the
-    boy behind with his crossed. up: 0 hands down, 1 an arm half way up, 2 high."""
-    rows, pal, (top, shade), (jeans, jeans_d) = FACES[who]
-    fig = {}
-    if who == 'boy':
-        fig.update({(x + i, seat - 1 + j): jeans if j == 0 else jeans_d for i in range(-1, 7) for j in (0, 1)})
-    else:
-        for side in (0, 1):
-            lx = x + 2 + side * 3
-            fig.update({(lx + i, seat + j): (jeans, jeans_d)[i] for i in (0, 1) for j in range(-1, 4)})
-            fig.update({(lx + i, seat + 4): '#FFF4E0' for i in (0, 1)})
-    fig.update({(x + i, seat - 5 + j): shade if i == 5 or j == 3 else top for i in range(1, 6) for j in range(4)})
-    out = -1 if who == 'boy' else 1                  # the arm that goes up is the one on the open side
-    raised = {}
-    for side in (-1, 1):
-        sx = x + 3 + side * 2
-        if side == out and HANDS[who][up]:
-            hx, hy = HANDS[who][up]
-            raised = arm((sx, seat - 4), (x + hx, seat + hy), top, pal['f'])
-            fig.update(raised)
-        else:
-            fig.update(thick([(sx, seat - 4), (sx + side * 1.4, seat - 1)], pal['f'], 1.5))
-        fig[(sx, seat - 4)] = top if side < 0 else shade
-    head = {(x + i, seat - 12 + j): c for (i, j), c in sprite(rows, pal).items()}
-    fig.update(head)
-    if who == 'girl' and up:                             # her arm is in front of the edge of her hair
-        fig.update(raised)
-        for a, b in raised:                              # a dark line beside the hand, and hair beside the forearm
-            if (a - 1, b) in head and (a - 1, b) not in raised:
-                if head[(a - 1, b)] == pal['h'] and a < x + 7:
-                    fig[(a - 1, b)] = INK
-                elif a == x + 7:
-                    fig[(a - 1, b)] = pal['h']
-    fig = outlined({(round(a), round(b)): c for (a, b), c in fig.items()}, INK)
-    if up:                                               # no speck of sky in the bend of an arm
-        fig.update({(a, b): INK for a in range(x - 4, x + 9) for b in range(seat - 12, seat - 1) if (a, b) not in fig
-                    and all(p in fig for p in ((a - 1, b), (a + 1, b), (a, b - 1), (a, b + 1)))})
-    return fig
+def friend(who, x, seat, cheer=False, aside=0):
+    """A friend sitting on the platform, x the left of the head: legs over its near edge, hers in long trousers, his in
+    shorts, the shoes on one level. Both arms are the same on both friends: a long sleeve, a step darker than the
+    top, straight down the side of the body from the shoulder, and a hand of two pixels on the deck beside the hip.
+    aside: how far to the right the head goes."""
+    rows, pal, (top, sleeve), (jeans, jeans_d) = FACES[who]
+    if cheer:
+        rows = rows[:3] + CHEER[who]
+    fig = {(x + i, seat - 5 + j): top for i in range(1, 6) for j in range(4)}
+    fig.update({(x + i, seat - 1): jeans for i in range(1, 6)})
+    cuff, sole = (2, 5) if who == 'boy' else (4, 4)      # where the trouser legs end and the shoes begin
+    for side in (0, 1):
+        for j in range(sole + 1):
+            cloth = (jeans, jeans_d) if j < cuff else ('#FFF4E0', '#FFF4E0') if j == sole else (pal['f'], pal['F'])
+            fig.update({(x + 1 + side * 3 + i, seat + j): cloth[i] for i in (0, 1)})
+        fig.update({(x + side * 6, seat - 5 + j): sleeve if j < 3 else pal['f'] for j in range(5)})
+    fig.update({(x + aside + i, seat - 12 + j): c for (i, j), c in sprite(rows, pal).items()})
+    return outlined(fig, INK)
 
 
 def friends(plan, k):
-    hands = {'boy': [(0, 0), (24, 1), (34, 2), (40, 1), (42, 0)],
-             'girl': [(0, 0), (22, 1), (24, 2), (36, 1), (38, 0)]}
-    out = {}
-    seat = plan.rim
-    out.update(friend('boy', 48, seat - 1, at_frame(hands['boy'], k)))
-    out.update(friend('girl', 55, seat, at_frame(hands['girl'], k)))
+    # his head gives way by a pixel where her wheels come down past it
+    out = friend('boy', 48, plan.rim - 1, k in CHEERS, 28 <= k <= 30)
+    out.update(friend('girl', 56, plan.rim, k in CHEERS))
     return out
 
 
@@ -454,7 +419,7 @@ def mural(plan):
 def ramp(plan):
     """The half-pipe: its riding surface, the platforms' tops, the steel edges, and the open timber frame below."""
     d = {}
-    far = .12                                        # how much narrower the far edge looks
+    far = .12 * (1 + SAVED / 2 / plan.half)          # how much narrower the far edge looks
     steps = 1400
     for i in range(steps + 1):
         x, y = plan.edge(i / steps)
@@ -591,14 +556,15 @@ def luma(c):
     return 0.299 * r + 0.587 * g + 0.114 * b
 
 
-EYES, BEHIND, SPECK = 12, 2, 350
+EYES, BEHIND, SPECK = 40, 2, 350
 
 
-def calm(frames, worth, step=11.9):
+def calm(frames, worth, step=11.9, never=(), whole=math.inf):
     """Where a pixel would turn lighter, darker and lighter again (or the other way) in three frames running, by
     `step` luma or more each time, one of them takes the colour it has a frame before or after, or a
     neighbour's: the choice that is nearest to its own colour and leaves no speck on its own. worth: for each frame
     {pixel: how dear it is to change} (BEHIND where it is not named), so her eyes and mouth give way last.
+    never: colours no pixel may take; whole: from this worth on a pixel is not changed at all.
     Returns how many were changed."""
     n, held = len(frames), 0
 
@@ -616,10 +582,12 @@ def calm(frames, worth, step=11.9):
             best = None
             for k in now:
                 for a in {(k + to) % n for to in range(4)}:
+                    if worth[a].get(p, BEHIND) >= whole:
+                        continue
                     beside = [frames[a].get((p[0] + i, p[1] + j)) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]
                     here = rgb(seq[a])
                     apart = not any((p[0] + i, p[1] + j) in worth[a] for i in (-1, 0, 1) for j in (-1, 0, 1))
-                    for c in {seq[(a - 1) % n], seq[(a + 1) % n], *(q for q in beside if q)} - {seq[a]}:
+                    for c in {seq[(a - 1) % n], seq[(a + 1) % n], *(q for q in beside if q)} - {seq[a], *never}:
                         left = len(bad(seq[:a] + [c] + seq[a + 1:]))
                         far = sum(abs(i - j) for i, j in zip(here, rgb(c)))
                         kin = sum(sum(abs(i - j) for i, j in zip(rgb(c), rgb(q))) < 60 for q in beside if q)
@@ -636,17 +604,65 @@ def calm(frames, worth, step=11.9):
     return held
 
 
+# The colours the picture was approved in, beside KEEP. A palette fitted at each build would shift sky and ramp by a
+# level whenever a friend is drawn again; with these they stay as they are, and whatever is new takes the nearest.
+PALETTE = """
+1C0C1C 2C1460 2C4C94 2C9C78 2F1562 331563 341868 361664 38196A 391766 3A1C34 3C6CC0 3D1768 3D1A6C 401869 421A48
+421A6E 43196A 461B70 47196C 4A1A6E 4A1C72 4C1E58 4D1B6F 4F1D74 511B70 541C72 541E76 54284C 54D88C 581F78 5878AC
+58A0AC 591D73 5A1D5C 5A3480 5C207A 5C2862 5C3862 5D1E74 60426F 61207C 622074 62294A 66217E 67215C 672175 6A2280
+6B2276 6E73B0 702377 712480 742A59 752478 756486 772680 792579 7C384D 7C4494 7C4CA0 7E267A 7E2780 805676 8058A8
+8292DD 83287A 83729F 842980 87297B 8B2B80 8C2A7C 8C3C70 8C4440 8C4C3C 8D7699 914E56 922D80 952E7B 982F80 9A4E4C
+9B686C 9C5C5E 9C6CBC 9E337A 9F3080 A0503C A4B0D8 A53280 A73779 A86C9C AA4479 AA6760 AB417E AC3480 AD5984 AD716A
+AE6353 B04050 B0437E B13B77 B15A84 B2387E B24778 B44C80 B6457E B74F7F B8744C B93C7B B9527E BA3F76 BA4B76 BA7D6B
+BB487C BB92C0 BC547D BE577C BE8C7D BE926F BF594A BF9587 BFA1AD C04178 C14C7A C15A7B C24E75 C4704C C495C0 C54576
+C55D7A CA5375 CA856B CB5F78 CC4974 CC7B65 CE7382 D04C48 D06375 D0846A D24F70 D25674 D47980 D48B70 D59275 D75D70
+D7926C D8617C D86773 D9576C D9697E DA526E DB6579 DB9979 DCA783 DE626D DE6B7E DE6C70 DE9D81 DF5E68 E0566C E08C58
+E0986C E17D73 E36A69 E36E7D E3A884 E45E69 E56664 E5716E E5807F E68270 E87165 E8776A E8A8A8 E8B088 EAB48D EB6D60
+EB856E EC7D67 ED7579 ED7762 EE8A6C EFBD93 F08365 F0B444 F2755C F28F69 F2A46C F37D5C F3AA73 F48761 F4B079 F4C254
+F4C499 F6B67F F6CB9C F87C58 F8BC84 F8C08A F9855A FA8F5E FA9A63 FAC590 FBCD98 FBD29F FDA867 FDD7A3 FF7A48 FFD4B0
+FFD890 FFDCA8 FFE04A FFE08C FFE36A FFE8B8 FFF0B0 FFF4E0 FFF4F0
+"""
+# the few that were fitted to another than the nearest
+APART = {'#FBD4A2': '#FDD7A3', '#CC6174': '#D06375', '#FED9A6': '#FFDCA8',
+         '#F4C89A': '#F6CB9C', '#FEDAA5': '#FFDCA8', '#FCD09B': '#FBD29F'}
+
+
+def fitted(frames):
+    """The frames in the approved colours."""
+    to = {c: c for c in KEEP}
+    to.update(APART)
+    known = [(rgb('#' + h), '#' + h) for h in PALETTE.split()]
+    for c in sorted({c for f in frames for c in f.values()}):
+        if c.upper() not in to:
+            to[c.upper()] = min(known, key=lambda q: sum((a - b) ** 2 for a, b in zip(q[0], rgb(c))))[1]
+    return [{p: to[c.upper()] for p, c in f.items()} for f in frames]
+
+
 def all_frames():
-    """Both versions' frames, {art: frames}, fitted to one set of colours, then calmed."""
+    """Both versions' frames, {art: frames}, in the approved colours, then calmed. The clock version is calmed with her
+    first mouth, so that every other pixel stays as approved; then her plain white smile goes over it, and over the
+    corner colour and the white that calm() took to her shirt; the few pixels that blink because of that are calmed
+    too."""
     out, worth = {}, {}
     for art in (False, True):
         plan = Plan(art)
         back = still(plan)
         drawn = [compose(plan, k, back) for k in range(FRAMES)]
-        out[art], worth[art] = [d for d, _ in drawn], [w for _, w in drawn]
-    gk.fit_palette(out[False] + out[True], 236, keep=KEEP)
+        out[art], worth[art] = fitted([d for d, _ in drawn]), [w for _, w in drawn]
+    smile, HEAD[False][-1] = HEAD[False][-1], FIRST_MOUTH
+    plan = Plan(False)
+    back = still(plan)
+    plain, first = out[False], fitted([compose(plan, k, back)[0] for k in range(FRAMES)])
+    HEAD[False][-1] = smile
+    out[False] = [dict(f) for f in first]
     for art in out:
         print('art' if art else 'face', 'pixels held back:', calm(out[art], worth[art]))
+    for f, a, b in zip(out[False], first, plain):
+        f.update({p: c for p, c in b.items() if a[p] != c or f[p] == HEAD_PAL['m']
+                  or f[p] == HEAD_PAL['w'] and c in (SHIRT, SHIRT_D)})
+    # her face stays whole here, and no pixel turns white (a tooth below the smile) or the colour of her eyes
+    print('face, held back beside the smile:', calm(out[False], worth[False], never=(HEAD_PAL['w'], HEAD_PAL['e']),
+                                                    whole=EYES))
     return out
 
 
