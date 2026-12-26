@@ -2,7 +2,7 @@
 
 The picture. A small courtyard seen from a little above, just after rain. Three little carts of unlike shape and colour curve round it with their lit hatches
 facing in: a raspberry wooden caravan with a rounded roof and a stovepipe, a tiny butter-yellow hut on wheels under a pitched roof, and a small blue box with a
-striped awning. In the middle stands one long picnic table with three people in rain jackets, and under it lies a dog. Strings of small warm bulbs hang in loose
+striped awning. In the middle stands one long picnic table with three people in rain jackets, two on the bench behind it and one at its end, and under it lies a dog. Strings of small warm bulbs hang in loose
 curves from cart to cart. Behind are dark firs, two plain rooflines and a violet-blue dusk; the wet paving holds broken reflections of the hatches. There is no
 name, number or lettering anywhere.
 
@@ -331,7 +331,7 @@ PLAN = {
         strings=[((-3, 0), (32, 8), 3.0, 5), ((32, 8), (67, -1), 3.6, 5), ((12, 18), (32, 8), 2.6, 3), ((32, 8), (52, 17), 2.4, 3)],
         inside=[(COOK, 27, 24), (['MM.', 'mm.'], 33, 24), (['a', 'a', 'a'], 36, 24), (['.mM.', 'MMMM', 'mmmm', 'mmmm'], 5, 32), (['M.M.M', 'M.M.M', 'd.M.d', '..d..'], 10, 30), (['ava'], 12, 31), (['a.vv', 'a.vv'], 54, 33)], film=21, clear=(17, 50, 38, 56), puddles=[{58: (24, 35), 59: (18, 43), 60: (14, 46), 61: (17, 42), 62: (27, 48)}, {47: (54, 60), 48: (52, 63), 49: (51, 63), 50: (53, 63), 51: (57, 62)}],
         glints=[(21, 59), (30, 60), (40, 60)], steam=[(6, 12, -3.0, 14, 1.0), (61, 13, -2.0, 14, 0.9)], drip=(57, 33, 49), crumb=(41, 48, 55),
-        table=(19, 42, 42, 45, 54), warm=[(37, 37, 7, 5.5, 6.0)], cap=20, turned=34, food=[(21, 44, BOWL), (35, 44, BOWL)], dog=(23, 55), seat=(43, 56), bench=(43, 50, 53), pale=(31, 52, 11, 4.2, 6.8)),
+        table=(19, 42, 42, 45, 54), warm=[(37, 37, 7, 5.5, 6.0)], cap=20, turned=34, food=[(21, 44, BOWL), (35, 44, BOWL)], dog=(23, 55), seat=(43, 56), bench=(43, 50, 53), legs=[24, 27, 34, 37], behind=(22, 39), pale=(31, 52, 11, 4.2, 6.8)),
     False: dict(
         view=dict(x=0.0, back=24.0, up=9.0, tilt=math.radians(20.6), scale=6.6, col=31.5, row=55.0),
         carts=[('hut', 0.1, 5.9, 0), ('caravan', -3.45, 2.2, 30), ('box', 3.6, 2.1, -32)], yard=7.4,
@@ -341,7 +341,7 @@ PLAN = {
         strings=[((-2, 25), (32, 27), 4.0, 5), ((32, 27), (66, 24), 4.5, 5)],
         inside=[(COOK[1:], 28, 36), (['MM', 'mm'], 33, 36), (['.M.', 'MMM', 'mmm'], 6, 42), (['M.M', 'd.M', '..d'], 10, 39), (['av'], 12, 41)], film=21, clear=(20, 48, 46, 62), puddles=[{56: (54, 60), 57: (52, 62), 58: (53, 63), 59: (56, 61)}, {60: (9, 18), 61: (6, 20), 62: (11, 24)}],
         glints=[(13, 60)], steam=[(6, 27, -2.0, 16, 0.75), (59, 28, 1.6, 16, 0.75)], drip=(56, 43, 57), crumb=(40, 56, 60),
-        table=(22, 41, 52, 54, 60), warm=[(32, 50, 18, 6.5, 7.4)], cap=22, turned=35, food=[(24, 53, ['.a.', 'www']), (36, 53, ['.v.', 'www'])], dog=(27, 60), seat=(42, 61), bench=(42, 47, 59), pale=(32, 58.2, 9, 3.2, 7.8)),
+        table=(22, 41, 52, 54, 60), warm=[(32, 50, 18, 6.5, 7.4)], cap=22, turned=35, food=[(24, 53, ['.a.', 'www']), (36, 53, ['.v.', 'www'])], dog=(27, 60), seat=(42, 61), bench=(42, 47, 59), legs=[22, 26, 36, 39], behind=(23, 40), pale=(32, 58.2, 9, 3.2, 7.8)),
 }
 
 
@@ -385,7 +385,7 @@ TURNED = {True: ['..hhhh.', '.uhhhhh', '.eueuhh', 'uuuuuhh', '..uUU..', '.rRrrr.
           False: ['.hhhh.', 'hhhhhh', 'uuuhhh', 'eueuhh', '.uuUh.', 'rRrrrR', 'rRrrrR']}
 # the one at the table's end, from the side, facing left: her arm in three poses
 SEATED = {True: ['..HHHH.', '.HHHHHH', '.sssHHH', '.sesHHH', '.ssssHH', '..sSyY.', '..yyyyY', '..yyyyY', '..yyyyY', '..yyyYY', '.jjjjYY', 'jjjjjj.', 'jJ.....', 'jJ.....', 'kk.....'],
-          False: ['.HHH.', '.sHHH', '.ssHH', '..yyY', '.yyyY', '..yyY', 'jjjjY', 'jj...', 'kk...']}
+          False: ['.HHH.', '.sHHH', '.ssHH', '..yyY', '.yyyY', '..yyY', 'jjjjY', 'jJ...', 'kk...']}
 ARM = {True: {'rest': [(0, 8, 'Y'), (1, 8, 'Y'), (2, 8, 'Y'), (-1, 8, 's'), (3, 7, 'Y')],
               'mid': [(2, 8, 'Y'), (1, 7, 'Y'), (0, 7, 'Y'), (-1, 6, 's'), (3, 7, 'Y'), (-2, 5, 'o'), (-1, 5, 'w')],
               'bite': [(2, 8, 'Y'), (1, 8, 'Y'), (0, 7, 'Y'), (0, 6, 's'), (3, 7, 'Y'), (-1, 5, 'o'), (0, 5, 'w')]},
@@ -403,14 +403,25 @@ TAIL = {True: {'down': [(-1, 0, 'k'), (-2, 0, 'k'), (-3, 0, 'W')], 'level': [(-1
         False: {'down': [(-1, 0, 'k'), (-2, 0, 'W')], 'level': [(-1, -1, 'k'), (-2, -1, 'W')], 'high': [(-1, -1, 'k'), (-1, -2, 'W')]}}
 
 
+# the legs of the two behind the table, from the left: the ramp and step of the trousers, then of the shoe. Each leg has its own tone
+TROUSERS = [(('or_pod_blue', 3.0), ('or_steel', 6.0)), (('or_pod_blue', 2.0), ('or_steel', 5.0)),
+            (('or_steel', 3.0), ('or_pod_dark', 1.0)), (('or_steel', 4.5), ('or_pod_dark', 2.5))]
+
+
 def table(T, P, art):
-    """The long table: pale wet boards seen from above, a dark edge, and splayed legs that never cross."""
+    """The long table: pale wet boards seen from above, a dark edge, and splayed legs that never cross. Behind them the far bench and, over
+    its edge, the legs of the two who sit on it: a knee in the light, a shin, a shoe on the ground."""
     x0, x1, top, edge, foot = P['table']
     for y in range(top, edge):
         far = edge - 1 - y
         T.put((YY == y) & (XX >= x0 + far) & (XX <= x1 - far), 'or_wood', 7.0 - 0.8 * (far % 2))
     T.put((YY == edge) & (XX >= x0) & (XX <= x1), 'or_wood', 4.0)
-    T.put((YY == edge + 2) & (XX > x0 + 2) & (XX < x1 - 2), 'or_wood', 3.6)                # the far bench, in the table's shade
+    T.put((YY == edge + 2) & (XX >= P['behind'][0]) & (XX <= P['behind'][1]), 'or_wood', 3.6)      # the far bench, in the table's shade
+    knee, sole = edge + (2 if art else 1), edge + (5 if art else 4)
+    for x, ((cloth, step), shoe) in zip(P['legs'], TROUSERS):
+        for y in range(edge + 1, sole + 1):
+            for i in (0, 1):
+                T.dot(x + i, y, *(shoe if y == sole else (cloth, step + (y <= knee))))
     for x, dx in ((x0 + 3, -2), (x1 - 3, 2)):
         for y in range(edge + 1, foot + 1):
             t = (y - edge - 1) / (foot - edge - 1)
