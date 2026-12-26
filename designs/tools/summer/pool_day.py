@@ -4,14 +4,15 @@ sleepy, smug face, and a grandfather with a white beard sits in its ring and rea
 with her hair in two buns, in a yellow T-shirt and violet swimming shorts, stands on the diving board.
 
 The story, once a loop: she bounces twice, leaps, tucks into a ball and drops. A huge crown of water rises, hangs
-there and comes down on the reader. For a moment nothing moves but drips: his hair is flat and his book hangs like a
-wet cloth. Then she pops up, he laughs and both wave. She climbs back up to the board, and the two shake themselves
-dry together, she her hair and he his book, so the picture is as it was when the loop joins.
+there and comes down on the reader. For a moment nothing moves but drips: his hair is flat and his book drips on
+the float. Then she pops up, she waves and he laughs. She climbs the ladder back up to the board, and the two shake
+themselves dry together, she her hair and he his book, so the picture is as it was when the loop joins.
 
 The art version has the board high on a tower and the splash reaches the top of the panel. On the face the board is
-low and the jump and the splash stay under the date. Everything but the splash changes on even frames only, so that
-each pose lasts two frames or more. The splash is one shape with a few tongues: it grows, hangs still for four
-frames and sinks, and no pixel of it lights twice."""
+low, the jump and the splash stay under the date, and she stands on the near tiles beside the short ladder before she
+is back on the board. Everything but the splash and his laugh changes on even frames only, so that
+each pose lasts two frames or more. The splash is one round shape with short crests that
+fall outwards all round it: it grows, hangs still for four frames and sinks, and no pixel of it lights twice."""
 import math
 import os
 import sys
@@ -43,20 +44,23 @@ class Plan:
         self.hedge, self.deck, self.water, self.near = (27, 33, 37, 60) if art else (34, 39, 42, 62)
         self.board = 30 if art else 57                             # the row of the board's top
         self.girl = 9
+        self.rails, self.rungs = ((2, 10), (35, 39, 43, 47)) if art else ((1, 6), (56, 60))          # the ladder
         self.ring = (42, 50) if art else (42, 54)                  # the middle of the flamingo's ring
         self.neck = 28 if art else 21                              # how high its head stands over that
         self.splash = (18, 51) if art else (20, 57)                # where she goes in
-        self.tuck = [(19, 17), (19, 44)] if art else [(19, 39), (20, 52)]
-        # the crown: how high its body stands in the middle and at its rim, how wide it is, and its tongues:
-        # (root x, tip x, tip y, radius at the root, at the tip)
-        self.body = (25, 31, 13) if art else (14, 18, 13)
-        self.tongues = [(-11, 3, 25, 2.8, 1.0), (-10, 6, 13, 3.2, 1.2), (-4, 13, 2, 4.0, 1.5), (0, 20, 9, 3.0, 1.0),
-                        (4, 27, 5, 3.6, 1.3), (10, 33, 16, 3.0, 1.0), (10, 41, 22, 3.4, 1.8)] if art else \
-                       [(-11, 2, 46, 2.4, .9), (-10, 5, 37, 2.6, 1.0), (-6, 11, 33, 2.4, .9), (-2, 17, 29, 2.8, 1.2),
-                        (3, 24, 35, 2.4, .9), (7, 30, 30, 2.6, 1.1), (10, 35, 39, 2.4, .9)]
-        self.drops = [(1, 18, 3), (4, 6, 3), (20, 2, 2), (30, 1, 3), (38, 8, 4), (45, 15, 2)] if art else \
-                     [(1, 36, 2), (4, 31, 3), (21, 29, 2)]
+        self.tuck = [(19, 17), (19, 44)] if art else [(18, 38), (18, 46)]
+        # the crown: its dome, half as wide and as high as this, and the crests round its rim: where each springs from
+        # (degrees, 0 at the left, 90 at the top), how long it is and how thick; its tip falls outwards
+        self.dome = (14, 40) if art else (12, 22)
+        self.crests = [(12, 5, 1.6), (30, 6, 1.9), (48, 8, 1.9), (65, 8, 2.0), (81, 7, 1.8), (97, 9, 2.0), (113, 8, 1.8),
+                       (131, 11, 2.2), (150, 7, 1.9), (168, 5, 1.6)] if art else \
+                      [(18, 5, 1.5), (40, 6, 1.7), (62, 5, 1.5), (82, 6, 1.7), (103, 5, 1.5), (123, 7, 1.7), (143, 6, 1.6),
+                       (162, 5, 1.5)]
+        self.drops = [(18, 1, 3), (5, 5, 3), (29, 3, 2), (1, 14, 2), (38, 9, 3), (41, 20, 2), (10, 3, 2)] if art else \
+                     [(14, 31, 2), (6, 35, 3), (33, 32, 2), (37, 39, 2)]
 
+
+RAIL = '#B8C4E4'
 
 PLANS = {art: Plan(art) for art in (False, True)}
 
@@ -172,13 +176,21 @@ def tower(plan, bend):
     return {**sk.outlined(d), **sk.outlined(plank)}
 
 
+def ladder(plan):
+    """The ladder before the tower, which she climbs: two rails that end in handles over the board, and its rungs."""
+    left, right = plan.rails
+    d = {(x, y): RAIL for x in plan.rails for y in range(*((25, 50) if plan.art else (51, 62)))}
+    d.update({(x, y): RAIL for y in plan.rungs for x in range(left, right + 1)})
+    return {q: c for q, c in sk.outlined(d).items() if q[1] < plan.near}
+
+
 # ---- the girl
 
 SKIN, SKIN_D = tone('su_skin_c', 7.2), tone('su_skin_c', 5.2)
 SHIRT, SHIRT_L, SHIRT_D = tone('su_yellow', 6.2), tone('su_yellow', 8), tone('su_yellow', 4.8)
 SHORTS, SHORTS_D = tone('su_violet', 5.4), tone('su_violet', 3.8)
 HAIR = {'h': tone('su_hair_black', 4.4), 'H': tone('su_hair_black', 7), 'd': tone('su_hair_black', 3)}
-HEADS = {                                                          # 10 wide, with two buns; and 10 wide, wet
+HEADS = {                                                          # 10 wide, with two buns; and the same, wet
     'buns': ['.HHh..hHh.',
              'hhhh..hhhd',
              'hhhhhhhhhd',
@@ -192,17 +204,17 @@ HEADS = {                                                          # 10 wide, wi
              '.ffffffff.',
              '..ffffff..'],
     'wet': ['..........',
-            '..........',
-            '..hHHhhh..',
-            '.hHhhhhhh.',
-            'hHhhhhhhhd',
-            'hHhhhhhhhd',
-            'hhfhhfhfhd',
-            'hhffffffhd',
-            'hffffffffd',
-            'hffffffffd',
-            'hffffffffd',
-            'h.ffffff.d'],
+            '.dd....dd.',
+            'dHdd..dHdd',
+            'dddd..dddd',
+            '.dddddddd.',
+            'dddddddddd',
+            'ddddffdddd',
+            'ddffffffdd',
+            'dffffffffd',
+            '.ffffffff.',
+            '.ffffffff.',
+            '..ffffff..'],
 }
 
 
@@ -239,13 +251,13 @@ def limb(points, c, w=2):
 
 def girl(pose='stand', mood='smile', way=0, style='buns', hands=None, tilt=0):
     """The girl round (0, 0), the place between her soles, 22 high with her buns: (pixels, worth).
-    pose: stand, crouch, air, hop (air with the knees drawn up) or climb. hands: {side: (x, y)}."""
-    low = 3 if pose == 'crouch' else 0
+    pose: stand, dip (knees together and a little bent), air (knees together, legs straight down) or climb (one foot on a
+    rung four rows up with the knee bent before her, the other leg straight on the rung below). hands: {side: (x, y)}."""
+    low = {'dip': 1, 'climb': -2}.get(pose, 0)
     feet = {'stand': [((-2, -4), (-2, 0)), ((2, -4), (2, 0))],
-            'crouch': [((-2, -3), (-4, -2), (-2, 0)), ((2, -3), (4, -2), (2, 0))],
-            'air': [((-2, -4), (-3, -2), (-4, 0)), ((2, -4), (3, -3), (2, -1))],
-            'hop': [((-2, -4), (-4, -3), (-5, -3)), ((2, -4), (4, -3), (3, -2))],
-            'climb': [((-1, -4), (-3, -3), (-3, 0)), ((2, -4), (1, -1), (1, 2))]}[pose]
+            'dip': [((-1, -3), (0, -2), (-1, 0)), ((2, -3), (3, -2), (2, 0))],
+            'air': [((-1, -4), (-1, 0)), ((1, -4), (1, 0))],
+            'climb': [((-2, -7), (-5, -7), (-5, -4)), ((1, -6), (1, 0))]}[pose]
     fig = {}
     for n, pts in enumerate(feet):
         fig.update(limb(pts, SKIN if n == 0 else SKIN_D))
@@ -253,13 +265,11 @@ def girl(pose='stand', mood='smile', way=0, style='buns', hands=None, tilt=0):
         fig.update({(x + i - (n == 0), y): (SKIN, SKIN_D)[n] for i in (0, 1)})
     for y in range(-11, -3):
         half = (3, 3, 3, 3, 3, 3, 3, 4)[y + 11]
-        if low and y < -8:
-            continue
         for x in range(-half, half + 1):
             c = SHIRT_L if x < -1 else SHIRT_D if x > half - 2 else SHIRT
             if y >= -6:
                 c = SHORTS if x < 1 else SHORTS_D
-            fig[(x, y + (low and 1))] = c
+            fig[(x, y + low)] = c
     limbs = {}
     for side in (-1, 1):
         hx, hy = (hands or {}).get(side, (side * 5, -5))
@@ -273,19 +283,20 @@ def girl(pose='stand', mood='smile', way=0, style='buns', hands=None, tilt=0):
     return body, {q: worth.get(q, sk.BODY) for q in body}
 
 
-def ball(way=1):
-    """The girl tucked into a ball round (0, 0): knees up to her chin, arms round her shins."""
-    d = sk.sprite(['...yy......yy...',
-                   '..yyy......yyo..',
-                   '..yyssssssSSoo..',
-                   '.yssssssssSSSso.',
-                   '.yssssssssSSSSo.',
-                   '.vvssaaaaaaaSSw.',
-                   '..vvsaaaaaaaww..',
-                   '...vsss..SSSw...'],
-                  {'y': SHIRT_L, 'o': SHIRT_D, 's': SKIN, 'S': SKIN_D, 'a': mix(SKIN, '#FFE8C0', .35),
-                   'v': SHORTS, 'w': SHORTS_D}, -8, 1)
-    hd, worth = head('buns', 'beam', way, -5, -9)
+def ball():
+    """The girl tucked into a small ball round (0, 0), from the side: her back on the left, her knees under her chin, her
+    sleeves round both shins with the hands clasped before them, and her feet with the toes down and forward."""
+    d = sk.sprite(['.yyyyyy.ssSS.',
+                   'yyyyyyo.ssSS.',
+                   'yyyyyyyyyyyhh',
+                   'yyooyyyyyyyhh',
+                   'yyyyooIssISS.',
+                   'yyyooIIssISS.',
+                   'vvvvw..ssISS.',
+                   '.vvww..sssISS',
+                   '........ss.SS'],
+                  {'y': SHIRT_L, 'o': SHIRT_D, 's': SKIN, 'S': SKIN_D, 'h': SKIN, 'I': INK, 'v': SHORTS, 'w': SHORTS_D}, -6, 2)
+    hd, worth = head('buns', 'beam', 1, -6, -9)
     body = {**sk.outlined(d), **sk.outlined(hd)}
     return body, {q: worth.get(q, sk.BODY) for q in body}
 
@@ -427,13 +438,14 @@ MAN = {'dry': ['..LLffff..',
 SHADES, SHADES_L = '#2C2450', '#7468B4'
 COVER, COVER_D, PAGE, SUN = '#7C4CC8', '#54309C', '#FFFAEC', '#FFD43C'
 OPEN = ['ppppp.ppppp', 'cccccdcccoc', 'cccccdcyycc', 'cccccdcyycc', 'cccccdccccc']
-LIMP = ['..ccdcc..', '.cccdccc.', 'cccpdcyyc', 'ccppdcyyc', 'cc.p.cppc', 'cc...cp.c', '.c....p..', '.c....c..']
+SOAKED = ['ppppppppppp', 'cccccdccccc', 'cccccdcyycc', 'cccccdcyycc', 'cccccdccccc', 'c..........']      # one corner is bent down
 # shaken out between both hands: the open book, tipped
 SHAKEN = {(i, j + round((5 - i) * .45)): ch for j, row in enumerate(OPEN) for i, ch in enumerate(row)}
 
 
-def reader(k):
-    """The grandfather from the waist up, (0, 0) the middle of the ring: (pixels, worth)."""
+def reader(k, back=0):
+    """The grandfather from the waist up, (0, 0) the middle of the ring: (pixels, worth). back: how far his
+    head is tipped back as he laughs."""
     mood = sk.at_frame([(0, 'read'), (RISE, 'gasp'), (HUSH, 'blank'), (POP, 'laugh'), (DRY, 'read')], k)
     wet = CRASH <= k < DRY
     d = {}
@@ -442,10 +454,11 @@ def reader(k):
         for x in range(-half, half + 1):
             d[(x, y)] = tone('su_mint', 7.4 if x < -1 else 6.2 if x < 3 else 4.8)
     for x, y in ((-4, -7), (2, -8), (-2, -3), (3, -4), (-4, 0), (1, 0)):              # white blossoms on his shirt
+        if y == 0 and HUSH <= k < SHAKE:                           # none under the soaked book
+            continue
         d.update({(x + a, y + b): '#FFFFFA' for a in (0, 1) for b in (0, 1)})
     body = sk.outlined(d)
     legend = {'p': PAGE, 'c': COVER, 'd': COVER_D, 'y': SUN, 'o': COVER}
-    wave = mood == 'laugh' and WAVE <= k < SHAKE
     sleeve, sleeve_d = tone('su_mint', 7.4), tone('su_mint', 4.8)
 
     def arm(side, *pts):
@@ -459,13 +472,9 @@ def reader(k):
     elif mood == 'gasp':                                           # he looks up, and the book sinks
         book = sk.sprite(OPEN, legend, -5, -3)
         arms = {**arm(-1, (-8, -4), (-6, 0)), **arm(1, (8, -4), (6, 0))}
-    elif k < SHAKE:                                                # it hangs over his hand like a wet cloth
-        book = sk.sprite(LIMP, dict(legend, p='#D8DCE4', y='#E0B040'), -4, -5)
-        arms = arm(-1, (-7, -4), (-2, -5))
-        arms.update(arm(1, (9, -6), (10 - (k // 2) % 2, -9)) if wave else arm(1, (7, -4), (2, -5)))
-        if wave:
-            x = 10 - (k // 2) % 2
-            arms.update({(x + a, b): OLD_L for a in (-1, 0, 1) for b in (-12, -11, -10)})
+    elif k < SHAKE:                                                # soaked, but still held up where he read it
+        book = sk.sprite(SOAKED, legend, -5, -5)
+        arms = {**arm(1, (7, -4), (6, -2)), **arm(-1, (-7, -4), (-6, -2))}
     else:                                                          # he shakes it out between both hands
         book = {(x - 5, y - 7): legend[ch] for (x, y), ch in SHAKEN.items() if ch in legend}
         arms = {**arm(-1, (-8, -5), (-6, -2)), **arm(1, (8, -8), (6, -6))}
@@ -474,13 +483,15 @@ def reader(k):
     if mood in ('read', 'gasp'):                                   # thumbs on the covers
         at = -2 if mood == 'read' else 0
         body.update({(side * 5, y): c for side, c in ((-1, OLD), (1, OLD_D)) for y in (at, at + 1)})
+    elif k < SHAKE:                                                # a hand at each side
+        for side in (-1, 1):
+            hand = sk.outlined({(side * a, b): OLD if side < 0 else OLD_D for a in (5, 6) for b in (-3, -2)})
+            body.update({q: c for q, c in hand.items() if c != INK or q in book})
     else:
-        body.update({q: c for q, c in arms.items() if abs(q[0]) <= 3 and k < SHAKE})
-        if k >= SHAKE:
-            body.update({(-5, -3): OLD, (-5, -2): OLD, (5, -7): OLD_D, (5, -6): OLD_D})
+        body.update({(-5, -3): OLD, (-5, -2): OLD, (5, -7): OLD_D, (5, -6): OLD_D})
     pal = {'w': tone('su_white', 7.6), 'W': '#FFFFFA', 'v': tone('su_white', 5), 'k': SHADES, 'K': SHADES_L,
            'f': OLD, 'L': OLD_L, 'F': OLD_D}
-    y0 = -20
+    y0 = -20 - back
     hd = sk.sprite(MAN['wet' if wet else 'dry'], pal, -5, y0)
     worth = {q: sk.HEAD for q in hd}
     mouth = '#7C1C34'
@@ -510,15 +521,16 @@ def reader(k):
 
 # (how tall, how wide, how many tones paler): it grows over three frames, hangs for four and sinks over five
 STAGES = {DROP + 1: (.1, .5, 1), RISE: (.24, .62, 0), RISE + 1: (.7, .92, 0), **{k: (1, 1, 0) for k in range(CROWN, CRASH)},
-          CRASH: (.76, 1.03, 0), CRASH + 1: (.54, 1.03, 0), HUSH: (.38, 1, 0), HUSH + 1: (.22, .92, 1), HUSH + 2: (.08, .8, 2)}
+          CRASH: (.76, 1.03, 0), CRASH + 1: (.54, 1.03, 0), HUSH: (.41, 1, 0), HUSH + 1: (.22, .92, 1), HUSH + 2: (.08, .8, 2)}
 
 
 def crown(plan, stage):
-    """The splash in one stage, (how tall, how wide, how many tones paler). One shape: a broad body with a hollow top, and tongues of
-    unlike heights that lean out of it; white inside, turning to the pool's own colour at its edge."""
+    """The splash in one stage, (how tall, how wide, how many tones paler). One shape: a round dome with
+    short crests all round its rim that fall outwards, and drops round it; white inside, turning to the pool's own colour at
+    its edge."""
     x0, y0 = plan.splash
     tall, wide, pale = stage
-    mid, rim, half = plan.body
+    half, high = plan.dome
     deep = {}
 
     def dab(x, y, r):
@@ -527,34 +539,37 @@ def crown(plan, stage):
                 v = r - math.hypot(a - x, b - y)
                 if v >= 0 and b <= y0 + 3:
                     deep[(a, b)] = max(deep.get((a, b), -9), v + .3 * ((x - a) + (y - b)) / r)      # lit from the left
-    reach = half * (.75 + .25 * wide)
-    for a in range(math.ceil(-reach), math.floor(reach) + 1):
-        u = abs(a) / reach
-        top = tall * (mid + (rim - mid) * math.sin(math.pi * min(1, u / .62) / 2) if u < .62 else
-                      rim * math.sqrt(max(0, 1 - ((u - .62) / .38) ** 2)))
-        for b in range(round(top) + 1):
-            edge = min(top - b, (reach - abs(a)) * 1.2) * .55
-            deep[(x0 + a, y0 - b)] = edge
-    for bx, tx, ty, r0, r1 in plan.tongues:
-        ax, ay = x0 + bx * .9 * wide, y0 - mid * tall * .5
-        ex, ey = x0 + (tx - x0) * wide, y0 + (ty - y0) * tall
-        mx, my = ax + (ex - ax) * .25, ay + (ey - ay) * .7         # it goes up first, then leans out
-        for i in range(41):
-            u = i / 40
-            dab((1 - u) ** 2 * ax + 2 * u * (1 - u) * mx + u * u * ex,
-                (1 - u) ** 2 * ay + 2 * u * (1 - u) * my + u * u * ey,
-                r0 + (r1 - r0) * u - .5 * math.sin(math.pi * u))
+    for b in range(round(high * tall) + 1):                        # the dome, broad at its foot
+        far = half * wide * 1.16 * max(0, 1 - (b / (high * tall + .01)) ** 1.8) ** .75
+        for a in range(-round(far), round(far) + 1):
+            deep[(x0 + a, y0 - b)] = min(far - abs(a), (high * tall - b) * .8) * .6
+    for turn, long, r in plan.crests:                              # short, bending outwards and down, a bead at the tip
+        ux, uy = -math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        ax, ay = x0 + half * wide * .9 * ux, y0 - high * tall * .9 * uy
+        for i in range(21):
+            u = i / 20
+            dab(ax + ux * long * (1.1 * u + .5 * u * u) * wide, ay - tall * long * (1.35 * uy * u - .95 * u * u),
+                r * (1.5 - 1.05 * u + .3 * (u > .92)))
+    tops = {}
+    for a, b in deep:
+        tops[a] = min(b, tops.get(a, b))
+    for a, top in tops.items():                                    # under a crest the water falls: paler foam, no gap
+        for b in range(top, y0 + 1):
+            deep.setdefault((a, b), .3)
     d = {q: (WHITE, FOAM, FOAM_D, SPRAY, SPRAY)[(0 if v > 1.2 else 1 if v > .5 else 2) + pale] for q, v in deep.items()}
     d = sk.outlined(d, '#38B4C8' if tall == 1 else SPRAY)                # a dark edge only while it hangs still
     if not plan.art:                                               # no dark edge on the pale tiles, and the low ones stay dry
         d = {q: SPRAY if c == '#38B4C8' and q[0] < 9 else c for q, c in d.items() if q[0] > 5 or q[1] < 48}
-    if tall == 1 and plan.art:
-        for bx, tx, ty, _, _ in plan.tongues:                      # darker streaks run up between the tongues
-            for i in range(4, 13):
-                u = i / 12
-                q = (round(x0 + bx * .8 + (tx - x0 - bx) * .16 * u + 2), round(y0 - 2 - (y0 - ty) * .42 * u))
+    if tall == 1:                                                  # streaks that fan out from its foot and bend over
+        for turn, _, _ in plan.crests:
+            if 75 < turn < 105:
+                continue
+            ux, uy = -math.cos(math.radians(turn)), math.sin(math.radians(turn))
+            for i in range(18, 29):
+                u = i / 32
+                q = (round(x0 + half * 1.25 * ux * u ** 2), round(y0 - high * (uy * u + .12 * math.sin(math.pi * u))))
                 if d.get(q) == WHITE:
-                    d[q] = d[(q[0], q[1] + 1)] = FOAM_D
+                    d[q] = FOAM_D
     if tall == 1:
         for x, y, r in plan.drops:
             px = {q: WHITE for q in sk.disc(x, y, r)}
@@ -599,7 +614,8 @@ RIDE = [(0, (0, 0)), (4, (0, 0)), (12, (1, 0)), (CROWN, (0, 4)), (CRASH, (1, 1))
 def act(plan, k):
     """The girl: (x, y, pixels, worth, is she in front of the flamingo), or None under the water."""
     x, y = plan.girl, plan.board - 1
-    low = {-1: (-6, -6), 1: (6, -6)}
+    wide = {-1: (-8, -7), 1: (8, -7)}
+    out = {-1: (-7, -5), 1: (7, -5)}
     back = {-1: (-7, -4), 1: (7, -4)}
     high = {-1: (-8, -15), 1: (8, -15)}
     if k < DIP or k >= DRY:
@@ -607,10 +623,10 @@ def act(plan, k):
     if k < RISE:
         if k in (DIP, LAND1, LAND2):
             down = {DIP: 0, LAND1: 1, LAND2: 1}[k]
-            return x, y + down, *girl('crouch', 'smile' if k == DIP else 'beam', 1, hands=back if k != DIP else low)
+            return x, y + down, *girl('dip', 'smile' if k == DIP else 'beam', 1, hands=out if k == DIP else wide)
         if k in (UP1, UP2, LEAP):
             up = {UP1: 3, UP2: 5, LEAP: 5}[k] if plan.art else {UP1: 2, UP2: 3, LEAP: 3}[k]
-            return x + (3 if k == LEAP else 0), y - up, *girl('air' if plan.art else 'hop', 'beam', 1, hands=high)
+            return x + (3 if k == LEAP else 0), y - up, *girl('air', 'beam', 1, hands=high)
         return *plan.tuck[0 if k == TUCK else 1], *ball()
     if k < POP:
         return None
@@ -620,34 +636,33 @@ def act(plan, k):
     if k < CLIMB:
         return sx - 6, sy + 1, *swimmer('smile', -1)
     if k < SHAKE:
-        if k >= HIGHER and not plan.art:
-            return x, y, *girl('crouch', 'smile', 1, 'wet')
-        line = 99 if k >= HIGHER else 1 if plan.art else -2        # her own row that the water reaches
-        y = (40 if k >= HIGHER else 50) if plan.art else 62
-        px, dear = girl('climb', 'smile', -1, 'wet', {-1: (-6, -13), 1: (-4, -9)} if plan.art else {-1: (-7, -7), 1: (-5, -5)})
-        px = {q: c for q, c in px.items() if q[1] < line}
-        if line < 9:
-            px.update({(a, line + b): (FOAM, FOAM_D)[b] for a in range(-6, 7) for b in (0, 1) if abs(a) < 6 - b})
-        return (11 if plan.art else 14), y, px, {q: w for q, w in dear.items() if q in px}
+        if plan.art:                                               # up the ladder from the side, both hands on its rail
+            return 8, 38 if k >= HIGHER else 46, *girl('climb', 'smile', -1, 'wet', {-1: (-6, -13), 1: (-6, -10)})
+        if k >= HIGHER:
+            return x, y, *girl('stand', 'smile', -1, 'wet', out)
+        return 11, 62, *girl('stand', 'smile', -1, 'wet', {-1: (-5, -8), 1: (5, -5)})      # out, on the near tiles
     return x, y, *girl('stand', 'beam', -1, 'wet', back, -1)
 
 
-def drips(plan, k, cx, cy):
+def drips(plan, k, cx, cy, she):
     """Drops, two px high, that fall from the wet pair, and those they shake off."""
     spots = {HUSH: [(-9, -3), (8, -9)], HUSH + 2: [(-7, 1), (9, -3)], HUSH + 4: [(-9, -2), (7, -8)],
              SHAKE: [(-12, -9), (-10, 0), (11, -14), (9, -2)]}.get(k, [])
     out = [(cx + a, cy + b) for a, b in spots]
+    book = {HUSH + 2: [(-3, 1), (2, 2)], POP: [(0, 2), (4, 1)], SWIM: [(-2, 2), (3, 1)], HIGHER: [(1, 2), (4, 1)]}.get(k, [])
     if k == SHAKE:
         y = plan.board - 1
         out += [(1, y - 21), (17, y - 18), (18, y - 11), (1, y - 10)]
-    d = {}
+    if she and POP <= k < SHAKE:                                   # and one that falls from her wet hair, again and again
+        out.append((she[0] + 7, she[1] + {POP: 0, WAVE: 4, SWIM: 0, CLIMB: 4, HIGHER: 0}[k] - (12 if k < CLIMB else 22)))
+    d = {(cx + a, cy + b + i): ('#D0F4F8', '#58C0E0')[i] for a, b in book for i in (0, 1)}     # from the book's lower edge
     for x, y in out:
         d.update({(x, y): WHITE, (x, y + 1): '#58C0E0', (x + 1, y): '#D0F4F8', (x + 1, y + 1): '#58C0E0'})
     return d
 
 
 def frame(k, art):
-    t, k = k, k // 2 * 2                                           # only the splash knows the odd frames
+    t, k = k, k // 2 * 2                                           # only the splash and his laugh know the odd frames
     plan = PLANS[art]
     if art not in BACK:
         BACK[art] = place(plan)
@@ -673,16 +688,17 @@ def frame(k, art):
     stage = STAGES.get(t)
     if stage:                                                      # behind the flamingo, so that no tongue hides a face
         sk.lay(f, crown(plan, stage))
+    sk.lay(f, ladder(plan))                                        # nearer than the splash
     back, front = ring(lean)
     sk.lay(f, sk.moved(back, cx, cy))
     put(neck(plan.neck, lean), cx, cy)
-    put(reader(k), cx - 3, cy - 1)
+    put(reader(k, SWIM <= t < SWIM + 3), cx - 3, cy - 1)       # he throws his head back for three frames
     sk.lay(f, sk.moved(front, cx, cy))
     she = act(plan, k)
     if she:
         put(she[2:], *she[:2])
     sk.lay(f, sk.moved(douse(k), cx - 3, cy - 1))
-    sk.lay(f, drips(plan, k, cx - 3, cy - 1))
+    sk.lay(f, drips(plan, k, cx - 3, cy - 1, she))
     if not art:                                                    # nothing stirs beside the clock
         f.update({q: BACK[art][q] for q in f if sk.near_calm(*q)})
     return f, worth
