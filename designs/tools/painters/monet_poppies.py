@@ -18,8 +18,8 @@ faded into the still band over 5 px.
 
 The loop, 48 frames at 200 ms, on the shared three-frame beat. Frame 0 is the painting at rest. A
 breeze comes over the slope from the left: a wave of bent grass and nodding poppies runs across
-it, a few petals lift off and drift away over the meadow, and the child runs a few steps after
-them and comes back to the adult. The grass settles as it was. The clouds drift slowly all the while.
+it, a few petals lift off and drift away over the meadow, and the two in the meadow stand still
+and watch them go. The grass settles as it was. The clouds drift slowly all the while.
 """
 import math
 import os
@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import painters_kit as pk  # noqa: E402
-from painters_kit import N, noise, pt, mix, near_calm, ease, swell  # noqa: E402
+from painters_kit import N, noise, pt, mix, near_calm, ease  # noqa: E402
 
 SLUG = 'monet-poppies'
 FRAMES, SPEED = 48, 200
@@ -364,21 +364,19 @@ ADULT = ['.tt..',
 CHILD = ['.tt',
          'ttt',
          '.s.',
-         'ccc',
+         'eee',
+         'eee',
          'ccc',
          'ccc',
          'ccc']
-LEGEND = {'t': '#C89048', 's': '#A87058', 'w': '#FCFAF0', 'v': '#C8D0E0', 'b': '#3E5890', 'c': '#5C88BC'}
+LEGEND = {'t': '#C89048', 's': '#A87058', 'w': '#FCFAF0', 'v': '#C8D0E0', 'b': '#3E5890', 'c': '#5C88BC', 'e': '#DCE2E8'}
 
 
-def figures(pl, t, ground):
-    """The adult strolls a pixel with the breeze; the child runs a few steps after the petals and
-    comes back. The grass stands in front of their feet."""
+def figures(pl, ground):
+    """Both stand still and watch the petals. The grass stands in front of their feet."""
     x, y = pl.figures
-    a = round(1.0 * swell(t, 16, 21, 33, 39))
-    c = round(4.0 * swell(t, 17, 25, 30, 42))
     f = {}
-    for rows, x0, y0, leg in ((ADULT, x + a, y, 1), (CHILD, x + 7 + c, y + 5, 0)):
+    for rows, x0, y0, leg in ((ADULT, x, y, 1), (CHILD, x + 7, y + 4, 0)):
         f.update(pk.sprite(rows, LEGEND, x0, y0))
         foot = y0 + len(rows) - 1
         for i in range(x0, x0 + len(rows[0])):
@@ -401,7 +399,7 @@ def picture(k, art):
     f = sky(pl, t)
     pk.lay(f, FARS[art])
     ground = grass(pl, t)
-    pk.lay(f, ground, figures(pl, t, ground), poppies(pl, t), petals(pl, t))
+    pk.lay(f, ground, figures(pl, ground), poppies(pl, t), petals(pl, t))
     return f
 
 
