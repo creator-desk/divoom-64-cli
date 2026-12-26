@@ -11,10 +11,10 @@ foreground, over the front dune and into the pines on the right. Beyond the dune
 its snow, a dark fringe of forest on its far shore, and snowy mountains whose tops catch the pink light, under a sky
 that pales from the polar twilight's deep blue to rose and gold at the horizon.
 
-Something alive. A snowshoe hare (white, black ear tips, a blue shadow behind it on the snow) hops out from the pines,
-sits up with its ears raised, and hops back, its new tracks drifting over and fading. A gust lifts a fine veil of sand
-and snow off the middle dune's crest, carries it along and lets it settle; the pines sway a little with it. The pink
-light on the crests and peaks warms and fades.
+Something alive. A snowshoe hare (white, a dark eye and black ear tips, a blue shadow behind it on the snow) hops out
+from the pines head first, sits up with its ears raised, turns, and hops back, its new tracks drifting over and
+fading. A gust lifts a fine veil of sand and snow off the middle dune's crest, carries it along and lets it settle;
+the pines sway a little with it. The pink light on the crests and peaks warms and fades.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the dunes still, the old tracks leading into the pines.
@@ -610,27 +610,36 @@ def old_tracks(im):
 
 # ---- the hare
 
-# The snowshoe hare, side view facing left. W lit white, w its lilac shade, v the deeper shade underneath, e the dark ear
-# tips (never an eye: the head has no dark dot, and laid-back ears end over the back, well behind the head). Poses:
-# 'crouch' on the ground between hops, ears laid back; 'leap'
-# stretched out in the air; 'sit' sitting up with its ears raised, a 1 px gap between them and their tips at
-# different heights, so they never read as a pair of eyes.
+# The snowshoe hare, side view facing left. W lit white, w its lilac shade, v the deeper shade between its feet, e the
+# dark ear tips and the eye. The head leads in every pose: a white muzzle pixel in front of the eye, both ears rising
+# from the top of the head, and a short white tail behind a lilac line at the rear. Poses:
+# 'crouch' where it lands, the ears up, the long hind feet set down ahead of the front paws, the back no higher than the
+# crown of the head; 'leap' stretched out in the air, the ears slanting back clear of the back, the front paws reaching
+# forward and the long hind legs trailing from the push; 'sit' sitting up. The ears are three rows long at most, far
+# shorter than the body, with a gap between them and their tips at different heights.
 HARE = {
-    'crouch': ['..wWWe.',
-               'WWWWWW.',
-               'WWWWWWw',
-               '.vvwvv.'],
-    'leap':   ['...wWWe.',
-               'WWWWWWW.',
-               '.WWWWWWw',
-               'v.....vv'],
-    'sit':    ['...e...',
-               '.e.W...',
-               '.WWW...',
-               'WWWWw..',
-               '.WWWWw.',
-               '.wWWWWw',
-               '.vvvvv.'],
+    'crouch': ['..e......',
+               '..W.e....',
+               '..W.W....',
+               '.WWWWWWW.',
+               'WeWWWWWWw',
+               '.wWWWWWwW',
+               '.WWWvWWw.'],
+    'leap':   ['....WWe...',
+               '.WWW......',
+               'WeWWWWWwW.',
+               '.WWWWWWWw.',
+               'WWw...wWWw',
+               'w.......WW'],
+    'sit':    ['..e.....',
+               '..W.e...',
+               '..W.W...',
+               '.WWWw...',
+               'WeWWW...',
+               '.WWWWW..',
+               '.wWWWWw.',
+               '.wWWWWwW',
+               '.ww.WWW.'],
 }
 HARE_COLOURS = {'W': '#FFFCF6', 'w': '#CEC8E4', 'v': '#8A86B8', 'e': '#3C3456'}
 
@@ -683,7 +692,7 @@ def hare(im, p):
     for j, row in enumerate(rows):                          # a blue rim behind its back, so white reads on white
         for i_, ch in enumerate(row):
             behind = i_ + 1 if left else i_ - 1
-            if ch in 'Ww' and (behind < 0 or behind >= w or row[behind] not in 'Wwve'):
+            if ch in 'Ww' and not (row[i_ + 1:] if left else row[:i_]).strip('.'):
                 put(im, x0 + behind, y0 + j, ramp('yk_snow', 3.0), 0.6)
     for j, row in enumerate(rows):
         for i_, ch in enumerate(row):
@@ -786,13 +795,62 @@ def film(art):
     return _CACHE[art]
 
 
+# ---- the approved picture's colours
+
+# The colours the picture had when it was approved, each as whole.fraction (RRGGBB.rrggbb, the fraction in 256ths). The
+# kit fits a palette at every build, so a figure in new colours would shift sky and light by a level; with these the
+# scenery keeps the approved colours to the last pixel, and a figure drawn again takes the nearest of them.
+KEEP = {sky_colour(False, y) for y in range(0, 30, 2)}
+PALETTE = """
+F5D18E.F5D4DB 0D2120.2A8143 6C7CC1.BE9FDC 7F4C59.4EB51E FFFCF6.000000 B98EBB.B407CE C98C62.AF091E 523539.000000
+3C4B93.EDB6ED C1628E.5D16F2 EDC07B.DDF21A CEC8E4.000000 162660.5767DE 1F3B2F.000000 AD9DCD.C76B7F 4F63AF.F7DE83
+A86D5E.D60DC2 856A8A.991CB1 917CB6.892DAF BDA58E.B05540 9197D1.EFF953 DCA569.F255B8 6C433D.000000 DAB59B.617435
+3C3456.000000 A97D87.0394A4 D97999.59599A 975D5C.274B47 8486C4.458E67 C4B1B0.77C665 624476.5C57AB B97C60.A76B95
+72789B.0041DA 9F96A2.B8B89A 9D598C.DF0023 101E52.6C6C45 6577B0.962191 F2C985.23E05F 273578.D3D30F 4257A6.3FC504
+715981.289685 6B5C99.9D2460 BF8E79.983E93 E5B371.CA3106 CD6D94.3B7D0E 946A79.D13378 9F9BD0.0C9DC2 C19CA1.C700BE
+B395C4.A7897D 855E78.62B744 9D90BB.B22F6D 937CA0.D1CC6D 3F3971.380E00 263961.B091B4 AF5789.BFE46E 544E93.8C5514
+7E528D.77D378 6B3F54.4EC8AD D0A67F.E95CF0 18342C.000000 D49965.385698 1A2E48.FE5429 AD9586.D3552D 7F75B1.52E80F
+73506F.476E66 D4AC91.508B1D A495C8.D079EF A785AE.368D9A CCA4AD.831432 EAC693.90FB8F E9B975.FBC3CF 9972AA.C43DB0
+6476BD.CD4BCD 5D6FB7.3A47EA 8E81BB.1F3229 B08E9C.DC296E AB796B.12CF82 B0A7BB.64AEBA E2BA85.CE28DC 38487D.CDD4CC
+495DAA.40F9C6 B2A1AB.2E9ECB 9B768B.3C5A97 8385A3.4F6A12 C28461.5EB130 7985C7.0CAD44 BE938A.00A5E4 B0745F.FB28D1
+D2B9A5.6FE100 92629C.E8B78D A0679D.245271 745A8E.D2EABA B58573.254535 865867.9915D2 BEA9A1.B4092F A2899C.C01048
+8991CD.417D8F 122158.BF533D 1D2D6C.7B6648 48539A.FA5E96 837EBD.31FC76 EFC47F.B08F43 918EC7.85FEA8 0B1C2B.84DB04
+A4857A.8E3699 AA91B5.C2E9C0 2D3F6B.D52D9B CA9B77.BB724D A0655D.334A91 6F70AA.5BB1FD 8D565B.D0BF04 764A62.0CCD4A
+B95D8C.E76DAE 6F4E8B.0EA3EC 85505A.09A12A 8575A0.F82B32 C298B6.15EB15 9882A8.2C0011 6470AA.F64B12 C3926F.7133EC
+AF8FC0.83A418 C76791.549D68 8B667B.816B93 9F86B8.FE81CF B18B92.FAE041 A89FC3.0ED1B8 505FA7.17EA05 7375B1.B219F6
+A69ACD.CDB463 B198BB.6A842C DFC29C.13A79D 4A5AA3.6AD647 B491A9.FDBA29 D0ABA1.85E702 6D467A.E5F383 7180C4.F4B06A
+78577B.EC69F6 F4CE8B.479A4D E1AB6C.37C5F4 BD9E82.D92DFA 9477B1.00BA90 CFB499.6188E7 976D86.70C055 DCB079.CF0D7E
+223555.D9396E D4A16E.F7B9A8 645294.63C113 2B2F69.F9EEF0 8B5E6F.8800FB 775B9A.BC110C AC9F9C.E4F22B 0B1D1E.9B899B
+AF99C9.90F931 C8A092.C3A4FC 3A4083.7DB755 794858.93CAEA 796186.171398 8F7697.244787 3E519C.2947E6 B16191.10D97F
+0F2523.B18521 DBB78F.5DD1AF 4E3B72.B6EF28 BF93AB.81D68E 856AA8.E47F2E 9F97CC.009EEA A78D81.5C3FC9 8A5185.61A9A8
+D37396.0451DF 5766AD.D9F15C 5B5CA0.F85FB7 636FB5.50B850 C6AEA6.86A0DF 9286B5.99B626 B48987.9B65D3 BC90B4.0B787D
+7C4F60.C8CFB3 38356F.8B9EA7 7D88C8.AE8278 8982BF.98CD69 B895A0.F86988 A16F82.0CE7A9 685FA3.165038 CF9363.7516E4
+C7A98A.EFE986 BDABAD.A89E74 EAC388.B717B8 787CB9.DC7BBB B48CBC.37E201 897BB7.7A5BE5 93578D.F6CA4D 6F79B8.2F83F0
+A37266.107C93 B39D8D.EF9A55 9E7DA1.391CBE 7A536C.830500 8D708C.8C99E3 AA93C4.A529A3 CAA49C.08587A 848299.7277D2
+A89893.85E13D D89F67.802571 A29CA9.1C6439 A88495.172E9C C3A9B2.37F991 B594B0.E48FB0 B2A7B3.EC35CB B790BF.3EDE4B
+7E82C2.155E4C B9A1C0.3DD7A4 A65E91.A9E498 A291B2.09E6DA D9AF88.20ED96 5568B3.B6EE7F 9899D1.85B51F AD8FAA.27E1DF
+A179AE.5EDDE8 CBB090.ECBCD4 9F7D76.4724E4 E3BD97.15F217 875791.D8DD01 7A4D81.14007A 8F81AE.E8BEDD 4F4A82.4461B6
+E8BD7E.9905E8
+"""
+
+
+def fitted(film):
+    """The film in the approved colours, each pixel in the nearest one (KEEP stays exact)."""
+    parts = [[bytes.fromhex(h) for h in c.split('.')] for c in PALETTE.split()]
+    pal = np.array([[a + b / 256 for a, b in zip(*p)] for p in parts])
+    cols, at = np.unique(film.round().astype(int).reshape(-1, 3), axis=0, return_inverse=True)
+    near = pal[np.argmin(((cols[:, None] - pal[None]) ** 2).sum(-1), axis=1)].round()
+    kept = [i for i, c in enumerate(cols) if hexc(c) in KEEP]
+    near[kept] = cols[kept]
+    return near[at.reshape(-1)].reshape(film.shape)
+
+
 def paint_version(v):
-    fr = film(v.art)
+    fr = fitted(film(v.art))
     pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'dunes')
 
 
 if __name__ == '__main__':
-    keep = {sky_colour(False, y) for y in range(0, 30, 2)}
     _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT,
-                                 skies={'twilight': sky_stops(False)}, keep=keep)
+                                 skies={'twilight': sky_stops(False)}, keep=KEEP)
     pk.finish(problems, code)
