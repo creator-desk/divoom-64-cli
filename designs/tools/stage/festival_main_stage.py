@@ -2,8 +2,9 @@
 far back in the crowd: one big stage of our own, a dark frame under a roof of light trusses with two tall side
 screens glowing in soft colour, and three small players and a drummer in the middle under coloured light. Before
 it the field is a sea of people in layered silhouette, hundreds of heads, with hands and a few shoulders raised.
-Plain coloured flags on tall poles lean in the breeze over them. Near us on the left a couple in clear
-silhouette: one sits on the other's shoulders with both arms up. On the right someone holds up a small
+Plain coloured flags on tall poles lean in the breeze over them. Near us on the left a woman in clear silhouette
+stands in the crowd, seen from behind, with both arms up; two people nearer to us stand in front of her, their dark
+heads and shoulders at the picture's lower edge. On the right someone holds up a small
 cardboard sign with a drawn heart. The sky runs from deep violet at the top through rose to a last orange band
 behind the stage, and broad soft beams rise from the stage in a few colours that change slowly.
 
@@ -11,7 +12,7 @@ The story, once a loop: the song builds; the beams sweep slowly, the crowd sways
 the flags lean. On the last chorus the confetti cannons on top of both side screens fire: a soft swell of
 light, then two broad fountains of coloured paper that drift down over the crowd for many frames, tumbling and
 catching the light, while the hands go highest. Then the lights ease to a soft wash, the confetti settles into
-the crowd (one piece lands right on the heart of the sign, and later slides off), and the beams rise again to
+the crowd (one piece falls out of sight behind the sign with the heart), and the beams rise again to
 where the loop began.
 
 How it keeps calm: everything moves on the shared beat of three frames (two that may change and one that holds),
@@ -53,8 +54,7 @@ ART_SKY = [(0, '#1A1240'), (10, '#2C1A5E'), (19, '#4A2470'), (26, '#7A3478'), (3
 FIRE = 7                            # the cannons fire
 CHORUS = (6, 8, 16, 19)             # the last chorus: up, full, down, gone
 WASH = (17, 21, 25, 31)             # the soft wash after it, the beams lowered
-LAND = 21                           # a piece lands on the sign
-SLIDE = 28                          # and slides off
+LAND = 21                           # a piece falls behind the sign
 
 
 def tau(k):
@@ -427,7 +427,7 @@ def people():
 
 
 def keep_clear(li, x):
-    """Leave room for the couple and the sign's holder in the near layers."""
+    """Leave room for the woman with her arms up and the sign's holder in the near layers."""
     return (li == 5 and (x < 19 or 41 < x < 56)) or (li == 4 and (x < 14 or 43 < x < 54))
 
 
@@ -460,7 +460,7 @@ def crowd_layer(im, li, t, chorus, wash, rimc):
         shoulders = disc(cx, hy + 2.1 * r + .4, 1.75 * r + .3, 1.15) | ((CY > hy + 2.1 * r + .4) & (np.abs(CX - cx) <= 1.75 * r + .3))
         arms = np.zeros((N, N), bool)
         up = hands > 0 and (keen > .3 or chorus > .5) or (chorus > .5 and keen > .2)
-        if li >= 2 and up:
+        if 2 <= li <= 4 and up:                                    # the nearest row keeps its arms down: one stands alone
             lift = arm * (.7 + .3 * keen + .3 * chorus - .45 * wash + .15 * math.sin(ph + 2))
             sides = {1: (-1,), 2: (1,), 3: (-1, 1)}.get(hands, (1,) if keen > .5 else (-1,))
             for s in sides:
@@ -482,24 +482,16 @@ def crowd_layer(im, li, t, chorus, wash, rimc):
     return im
 
 
-# ---- the couple, near on the left: one on the other's shoulders, arms up
+# ---- the woman near on the left, both arms up, and the two who stand in front of her
 
-def couple(im, t, chorus, wash, rimc):
-    """Their arms: up and open, highest on the chorus, a little lower in the wash; the rider sways on the beat."""
+def dancer(im, t, chorus, wash, rimc):
+    """Her arms: up and open, highest on the chorus, a little lower in the wash; she sways on the beat."""
     lift = 1.2 if chorus > .5 else (-1.0 if wash > .5 else 0)
     sw = (1 if (t // 4) % 2 else 0)
-    # below: broad shoulders, a head between the rider's knees, hands on the rider's shins
-    a_body = poly([(-2, 64), (-2, 58.5), (1, 56.4), (5.5, 55.4), (11, 55.4), (15.5, 56.4), (18.5, 58.5), (18.5, 64)])
-    a_head = disc(8.2, 52.4, 3.2, 1.05)
-    a_ears = disc(4.9, 53.0, .9) | disc(11.5, 53.0, .9)
-    a_arms = seg(-.2, 59, -.4, 55.0, 2.6) | seg(-.4, 55.0, 2.6, 53.4, 2.2) | seg(16.6, 59, 16.8, 55.0, 2.6) | seg(16.8, 55.0, 13.8, 53.4, 2.2)
-    # the rider: thighs over the shoulders, shins hanging down in front, a torso, a head, two arms up
-    legs = (seg(5.4, 47.6, 3.8, 49.6, 2.8) | seg(11.0, 47.6, 12.6, 49.6, 2.8) |
-            seg(3.6, 49.6, 3.4, 57.4, 2.5) | seg(12.8, 49.6, 13.0, 57.4, 2.5))
-    hands_a = disc(3.0, 53.4, 1.4) | disc(13.4, 53.4, 1.4)
+    # a torso, a head, two arms; her top goes on down behind the people in front of her
     bx = 8.2 + sw
     torso = poly([(4.6 + sw * .5, 48.5), (5.0 + sw, 40.6), (6.2 + sw, 39.0), (10.2 + sw, 39.0), (11.4 + sw, 40.6),
-                  (11.8 + sw * .5, 48.5)])
+                  (11.8 + sw * .5, 48.5)]) | ((CY > 48) & (CX > 5) & (CX < 12))
     head = disc(bx, 35.6, 2.8, 1.0)
     tail = seg(bx - 1.6, 35.5, bx - 3.4, 39.5, 1.6)                       # a ponytail
     l_hand, r_hand = (2.4 + sw, 27.6 - lift), (14.0 + sw, 29.6 - lift * .6)
@@ -508,19 +500,42 @@ def couple(im, t, chorus, wash, rimc):
     hands = disc(l_hand[0], l_hand[1] - .5, 1.3) | disc(r_hand[0], r_hand[1] - .5, 1.3)
     hands &= ~((CX > 10) & (CY < 28))
     arms &= ~((CX > 10) & (CY < 28))
-    parts = [(a_body, '#341A30'), (a_ears, '#3A2028'), (a_head, '#2A1A1E'), (legs, '#24387A'), (a_arms, '#341A30'),
-             (hands_a, '#4A2A30'), (torso, '#185060'), (tail, '#2A1418'), (head, '#2A161C'), (arms, '#40242C'),
-             (hands, '#4A2A30')]
+    parts = [(torso, '#185060'), (tail, '#2A1418'), (head, '#2A161C'), (arms, '#40242C'), (hands, '#4A2A30')]
     whole = np.zeros((N, N), bool)
     for m, c in parts:
         im = over(im, m, col(c))
         whole |= m
-    # the stage's light: on every top edge, and down the right-hand side of the rider
-    rider = torso | head | arms | hands | tail
-    lefts = rider & ~np.roll(rider, 1, axis=1)
-    lit = (tops(whole) | (tops(a_head) & ~legs) | (rights(rider) & (CY < 47)) | (rights(a_head) & (CY < 52)) |
-           (lefts & (arms | hands)))
+    # the stage's light: on every top edge, and down her right-hand side
+    lefts = whole & ~np.roll(whole, 1, axis=1)
+    lit = tops(whole) | (rights(whole) & (CY < 47)) | (lefts & (arms | hands))
     im = im * (1 - (lit * .6)[..., None]) + rimc * (lit * .6)[..., None]
+    return im
+
+
+# those in front of her, far first: the head's middle, its top row, the colour
+NEARER = [(14, 49, '#22102C'), (3, 51, '#170A20')]
+# half the width of one of them on each row from the crown down: a round head, a neck, sloping shoulders
+FROM_BEHIND = (1, 2, 3, 3, 3, 2, 1, 4, 6, 7, 8)
+
+
+def from_behind(x, top, widest=8):
+    """One of them, and where the stage's light lies: the upper right edge of head and shoulder."""
+    me = np.zeros((N, N), bool)
+    for y in range(top, N):
+        half = min(widest, FROM_BEHIND[min(y - top, len(FROM_BEHIND) - 1)])
+        me[y, max(0, x - half):x + half + 1] = True
+    return me, (tops(me) | (rights(me) & (YY < top + 5))) & (XX >= x)
+
+
+def in_front(im, t, rimc):
+    """The heads and shoulders nearest to us at the left. They bob a pixel as the wave passes, like the
+    crowd, and between the big changes of light."""
+    for x, top, body in NEARER:
+        ph = 2 * math.pi * (x / 44 - t / 16)
+        top = top - (1 if math.sin(ph + 2.4) > .55 else 0)
+        me, lit = from_behind(x, top)
+        im = over(im, me, col(body))
+        im = im * (1 - (lit * .42)[..., None]) + rimc * (lit * .42)[..., None]
     return im
 
 
@@ -544,20 +559,20 @@ def sign(im, t, chorus, wash, rimc):
     for j, row in enumerate(SIGN):
         for i, ch in enumerate(row):
             im[sy + j, sx + i] = col(SIGN_KEY[ch])
-    # the holder: head and shoulders below, both hands on the sign's lower corners
+    # the holder, from behind: head and shoulders below, an arm up either side of the head, the elbows out, and
+    # both hands on the sign's lower corners
     w = len(SIGN[0])
-    hx_, hy_ = sx + w / 2, 55.0
-    head = disc(hx_, hy_, 2.7)
-    body = disc(hx_, hy_ + 6, 4.6, 1.1) | ((CY > hy_ + 6) & (np.abs(CX - hx_) <= 4.6))
-    ears = disc(hx_ - 2.8, hy_ + .3, .75) | disc(hx_ + 2.8, hy_ + .3, .75)
-    arms = (seg(hx_ - 3.6, hy_ + 3.5, sx - .2, sy + 7.5, 1.9) | seg(hx_ + 3.6, hy_ + 3.5, sx + w + .2, sy + 7.5, 1.9))
+    mid = sx + w // 2
+    me, lit = from_behind(mid, 50, 6)
+    for y in range(sy + 8, 58):                                  # each arm two wide, reach px from the middle
+        reach = 5 if y < 51 else 7 if y in (53, 54) else 6
+        me[y, mid - reach:mid - reach + 2] = me[y, mid + reach - 1:mid + reach + 1] = True
+    me[sy + 7, [sx - 1, sx + w]] = True                          # the wrists, beside the sign's edge
     hands = disc(sx + .3, sy + 6.6, 1.1) | disc(sx + w - .3, sy + 6.6, 1.1)
-    me = head | body | ears | arms
     im = over(im, me, col('#22122C'))
     im = over(im, hands, col('#4A2A36'))
-    lit = (tops(head) & (np.abs(CX - hx_) <= 2.2)) | tops(hands)
-    im = im * (1 - (lit * .5)[..., None]) + rimc * (lit * .5)[..., None]
-    return im
+    lit = lit * .42 + tops(hands) * .5
+    return im * (1 - lit[..., None]) + rimc * lit[..., None]
 
 
 # ---- the flags: plain colours on tall poles, leaning in the breeze (it blows to the right)
@@ -657,13 +672,13 @@ def path(p):
     return [(x, y) for x, y, _ in filter(None, (where(p, t) for t in np.arange(0, STEPS, .25)))]
 
 
-# the piece that lands on the sign's heart, and slides off later
+# the piece that falls behind the sign
 HERO_COLOUR = '#7CF0FF'
 
 
 def hero(t):
-    """Where the piece that lands on the sign is at step t: (x, y, show, whether it is on the sign). It rises
-    with the right-hand fountain, drifts down in the side columns, then leftwards onto the heart."""
+    """Where the piece that falls behind the sign is at step t: (x, y, show). It rises with the right-hand
+    fountain, drifts down in the side columns, then leftwards until the sign hides it."""
     tx, ty = SIGN_X + 5, SIGN_Y + 2
     x0, y0, _ = CANNONS[1]
     t0, rise, top = FIRE + .5, 3.2, 12.0
@@ -671,16 +686,13 @@ def hero(t):
         return None
     if t < t0 + rise:
         u = (t - t0) / rise
-        return x0 - 2 * (1 - (1 - u) ** 2), y0 + (top - y0) * (1 - (1 - u) ** 2), .2 + .8 * u * u, False
+        return x0 - 2 * (1 - (1 - u) ** 2), y0 + (top - y0) * (1 - (1 - u) ** 2), .2 + .8 * u * u
     if t <= LAND:
         u = (t - t0 - rise) / (LAND - t0 - rise)
         y = top + (ty - top) * u
         x = 58.5 - (58.5 - tx) * sk.ease((y - 27) / (ty - 27)) + (.6 * math.sin(u * 9) if y > 30 else 0)
-        return x, y, 1.0, False
-    if t < SLIDE:
-        return tx, ty, 1.0, True
-    u = (t - SLIDE) / 3
-    return tx + u * .7, ty + 5 * u, 1 - sk.ease((t - SLIDE - 1.5) / 1.5), True
+        return x, y, 1.0
+    return None
 
 
 def draw_piece(im, x, y, c, show, t, flip, lit):
@@ -741,15 +753,16 @@ def frame(k, art):
             draw_piece(im, x, y, p[-1], show, t, i % 3, beam_colour(i % 6, t))
     for li in (3, 4, 5):
         im = crowd_layer(im, li, t, chorus, wash, rimc)
-    im = sign(im, t, chorus, wash, rimc)
     h = hero(t)
     if h:
-        x, y, show, on = h
-        draw_piece(im, x, y, HERO_COLOUR, show, t if not on else 3, 0, beam_colour(0, t))
+        x, y, show = h
+        draw_piece(im, x, y, HERO_COLOUR, show, t, 0, beam_colour(0, t))
+    im = sign(im, t, chorus, wash, rimc)
     for i, (x, top, bottom, w, hh, c, layer) in enumerate(FLAGS):
         if layer == 5:
             flag(im, x, top, bottom, w, hh, c, t, art, flag_sway(t, i))
-    im = couple(im, t, chorus, wash, rimc)
+    im = dancer(im, t, chorus, wash, rimc)
+    im = in_front(im, t, rimc)
     out = {(x, y): hx(im[y, x]) for y in range(N) for x in range(N)}
     if not art:                                                # nothing beside the clock may change
         still = sky(False)
@@ -766,9 +779,60 @@ def frames(art):
 KEEP = {INK} | {stops_colour(SKY, y).upper() for y in range(28)}
 
 
+# The colours the picture had when it was approved, each as whole.fraction (RRGGBB.rrggbb, the fraction in 256ths).
+# The kit fits a palette at every build, so a figure drawn again would shift sky and light by a level; with these the
+# scenery keeps the approved colours to the last pixel. ODD: three colours halfway between two of them.
+PALETTE = """
+331A30.C93995 C6BAD4.FB0FF2 E8344C.000000 2EC4B0.000000 6E6472.A3B96F FFB43C.000000 24387A.000000
+A092B5.0FE2D7 99693C.DEF124 D7A868.F41213 FEEFD8.889B1C 120A1C.D1D001 602F74.50507D 2D8583.000000
+184F60.06FE00 B7A7C0.CCA680 91407B.F575E8 5C4A79.C69944 3A2D4C.89144B B78F40.C7FA4B 22112C.3EFC20
+3F2369.9E5388 A26B84.24C71C D86668.8F2AE7 4A2A31.2CBAAE 84BD6A.C59176 91FEFF.AB0000 709CD4.D608F5
+473F56.1EE313 24184E.BF8720 8D7EA6.728702 E8DCC9.1AC4F4 2A181D.264E8F C4EBF8.0810C2 FBE579.921E14
+753478.9499D1 C88BA8.0C57D2 B1507C.B294EE 2E1E3E.98F632 9271D7.1B5AF8 71455F.68DA53 F4C5E9.151C83
+597DA8.ECEC87 AEF489.C9B123 B27550.DA0EBE E0A153.F27981 B47B38.000000 734EA2.CE1CC1 69B7AE.6E2DB6
+87616A.74D92D 2F1E5D.F227FC 1A1025.925AD7 584F68.E84DDE 4D2A73.EDE6CE AD6E6D.CE127B DEC8FA.378445
+F86BBA.443A30 4D2D48.F10159 3F232B.40A6F7 B47D90.1D5A60 B497F6.62CFDD F08762.E3BD19 99BFD5.FAE8F1
+EBC29E.32AD74 A459A0.92ADA3 B9BA8E.3FAD20 BCB0CC.7958CA 7D7EC3.F1AAD3 DFACBF.20C955 6BDAFC.DF464F
+93607D.B2375F 1E1445.8DEB55 426280.C754CB 81516B.53C494 472843.483F33 51B8D1.AB6344 B184C8.C2D879
+D9E6E4.DAB92C AF8371.0EBE36 C8B660.3F248A 6B679C.616F2E 67347B.DDAF53 C65796.646B9A 573F40.EDACCC
+D9A8AA.44D768 AB99BB.3D774A 72856B.1BDA71 80A4B4.2199F9 5F3956.AED24D E97661.0F18EB 956F91.4B4FAC
+BBD99E.E46891 CB5975.C1E735 8D707C.10E0F2 81448F.FAFAD3 556091.25AFAC 816CA2.E27D8A F7E695.F73CF7
+BD8F86.625F35 90D4AB.360DAF F9C6D8.C99F98 9192A0.641045 823A7C.01F77F A56EC4.57C6C9 89A7D2.537B3C
+FBE4C0.00E5E9 D9BC83.6AEC96 CBC0B8.9554AE 573983.2D8243 C2F2E8.1DA192 E6CDE7.7D3A85 9B7983.D7A533
+9A6BB2.650C84 6E95AF.F9E1BA 7BC5F4.060C65 E5987D.6986A3 C798BD.020082 736B7F.22C424 A67F9B.C8D031
+5D9CC9.7E3C61 755687.004244 964D95.92AC40 A27474.46D261 A15978.EED5C3 C87749.CEBF94 927DCC.494AC1
+BD8892.C2417B 7F5B57.0A31B6 180B21.267195 AD748C.014178 774B67.B41D44 8D655C.E95902 8F7B91.39E127
+3C213D.8593CC 517A93.87231D 7F85A7.7EBB7C AA9EA5.E31B6A 9CCB80.EFA8E4 78E8FA.4058A0 6BBFDC.F9FC07
+241420.2890A2 2A1B56.3EE019 47256E.2EF8E6 494F82.0CE176 DB6CA7.470018 99A5BE.047339 8659B0.87D878
+9B6877.A48C9E 605D74.9057B2 886AC5.60665E 5F5158.9573B1 372064.9E3C22 95AF8B.17C2BF A0755C.22B1ED
+634867.4653DC 291630.71B981 EF7BBE.197DCE 8389D6.55E1A9 A7673E.8D6BF8 BA90A7.AFCD9F 6A517A.AEF10F
+3E4073.D0171E E0C671.B89153 C58F9B.595F19 BC79B3.3B3477 CCACC7.0881A9 9BD0F1.1FF666 6C7BAF.72F276
+D9B1D2.46778F 945369.B5170A AA7EB5.492247 FDF5ED.C8452C E1F3C2.2FA38C CAA4F9.08F8CE CC846F.111861
+693F5C.85D67A 3B4A3B.AFBD5E CC9893.64BB67 4F3265.D08B76 5BACD8.0B4D7A 572C75.1AA72C 717D97.105CBE
+83728A.2FAA44 966C6A.C7493A 634493.7B17AE E4A85F.6A4380 714B46.4102CD A686DB.084BB4 B2BDB0.D8D83E
+15091D.B857B1 9B8F7F.ECD07B 55324E.16F49F F9D0C2.1C5BA2 80A172.6D7C3C 703E85.7B4517 B3A36A.97B7BE
+6AA8CA.33E082 AFBFD8.A2A269 8891BA.9D9E7E BC7F9B.CF43C7 875675.93D544 F89767.C33D45 C292DA.7A2411
+533147.A69E78 353162.07E7E4 875C97.C14A9A 6F8DC5.F73DD7
+"""
+ODD = {'#512F4D': '#4E2D48', '#734990': '#703E85', '#7B3B85': '#823B7C'}
+
+
+def fitted(seen):
+    """Frames in the approved colours, each pixel in the nearest one (KEEP stays exact)."""
+    parts = [[bytes.fromhex(h) for h in c.split('.')] for c in PALETTE.split()]
+    pal = np.array([[a + b / 256 for a, b in zip(*p)] for p in parts])
+    to = {c: c for c in KEEP} | ODD
+    new = sorted({c.upper() for f in seen for c in f.values()} - set(to))
+    for i in range(0, len(new), 4000):
+        some = np.array([rgb(c) for c in new[i:i + 4000]], float)
+        near = np.argmin(((some[:, None] - pal[None]) ** 2).sum(-1), axis=1)
+        to.update(zip(new[i:i + 4000], (hexc(pal[j]) for j in near)))
+    return [{q: to[c.upper()] for q, c in f.items()} for f in seen]
+
+
 @functools.lru_cache(maxsize=None)
 def prepare():
-    return sk.settle({art: frames(art) for art in (False, True)}, KEEP)
+    return sk.settle({art: fitted(frames(art)) for art in (False, True)}, KEEP)
 
 
 def paint(v):
