@@ -3,7 +3,7 @@
 The picture. We sit at a square mahjong table in a warm, lived-in living room of today and look across a jade felt to the player opposite: a girl
 of about nine in a striped jumper, kneeling up on her chair. The tiles are face down. Two walls are already built, each one straight row of 18
 stacks two high: ours along the near edge, and the girl's along the far edge, her two hands resting on it to keep it square. In the middle the
-last of the tiles are still being washed: a grandmother's right hand from the left (a lilac cardigan sleeve) and a father's left hand from the
+last of the tiles are still being washed: a grandmother's left hand from the left (a lilac cardigan sleeve) and a father's right hand from the
 right (a denim sleeve) push them round in circles. Their own walls, at the left and right edges, are not built yet. We are the fourth player,
 our hands off the panel. Tea steams in a small celadon cup on the table's far right corner. Behind the girl is a red-brown wall lit by a floor
 lamp at the right, and a ceiling fan with three cane blades turns slowly at the top left.
@@ -21,8 +21,8 @@ Scale, one pinhole camera in metres. Art: the eye 42 cm above the felt and 80 cm
 side, ivory side), across the view 4 by 3. A wall's stack is 3 px wide on the near wall and 2 px on the far one, so the walls are 54 and 36 px
 long (47 cm at 1.15 and 0.75 px a centimetre). Face: the eye 28 cm above the felt and 85 cm back, looking level, so that the girl's head
 stands below row 25 and the whole table fits in the 17 rows under her; tiles there are 2 by 3. Her face, about 1.6 m away, is 7 px wide; her
-hands 4 px. The grown-ups' hands, seen from above at the middle of the table, are 11 px long and 8 px wide with the thumb, drawn a little
-more from above than the camera sees them so that each reads as a flat hand. The fan hangs about four metres away over the room behind her;
+hands 4 px. The grown-ups' hands, seen from above at the middle of the table, are 12 px long with the wrist and 9 px wide with the thumb, drawn more
+from above than the camera sees them, fingers spread and tiles between them, so that each reads as a flat hand. The fan hangs about four metres away over the room behind her;
 its place on the panel is set by hand for each version, the one cheat in the picture.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat, 32 poses). Under each grown-up's palm a patch of tiles turns a
@@ -378,18 +378,19 @@ def wall(T, cam, near, built=STACKS):
     return x0, top, w
 
 
-# ---- hands: palm down, drawn by hand; l skin, L its lit knuckles, m its shade, t the thumb, w the darker wrist
+# ---- hands: palm down, drawn by hand; l skin, L its lit fingers and knuckles, m its shade, t the thumb, w the darker wrist
 
-SIDE_HAND = [                          # the grandmother's right hand reaching to the right, thumb on the inner (far) side, the middle finger longest
+SIDE_HAND = [                          # the grandmother's left hand reaching to the right, four fingers spread, the thumb on the near side
+    '.......lLLL..',
+    '...lllll.....',
+    'wwllllllLLLL.',
+    'wwllllll.....',
+    'wwllllllLLLL.',
+    '..mlllll.....',
+    '...mlllmlLL..',
     '....tt.......',
-    'ww..ltt......',
-    'wwmllllLllll.',
-    'wwlllllLlllll',
-    'wwlllllLlllll',
-    'wwlllllLllll.',
-    'wwmllllllll..',
-    '..mmmmmmm....']
-SIDE_WRIST = (0, 4)
+    '.....ttt.....']
+SIDE_WRIST = (0, 3)
 GIRL_HAND = [                          # the girl's hand resting on her wall's end, fingers toward us
     '.ww.',
     'mllm',
