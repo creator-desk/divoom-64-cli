@@ -5,37 +5,39 @@ from the print's composition: never copied, traced or downsampled from a scan or
 photograph.
 
 The picture. A tall waterfall pours over the top of a steep cliff. Near the top it is one
-broad pale sheet, faint blue lines running down it; part way down it strikes the rock and
-splits into five long fingers that spread like the fingers of a hand, the middle one
-longest, each pale blue-white and keylined in Prussian blue, the gaps opening first as pale
-lines in the water before the dark rock shows between them. They fall into a Prussian-blue
-pool. The cliff is built of rounded rocks in pine green, Prussian blue and indigo, the
-lower ones in front of the upper like scales, each with a dark keyline and a lit band along
+broad pale sheet, faint blue lines running down it; part way down it breaks into eight
+strands from one pixel wide to four, some joining and parting again, with thin blue-grey
+veils of spray between them. The water stays one body, and no rock shows inside it (dark
+islands read as eyes, dark gaps running down to the foot as a hand). Its outline, keylined in
+Prussian blue, is broken by steps of the cliff that bite in from the left and the right at
+unlike heights, the water leaping white off each. It ends in a lumpy heap of foam in a
+Prussian-blue pool. The cliff is built of rounded rocks in pine green, Prussian blue and
+indigo, the lower ones in front of the upper like scales, each with a dark keyline and a lit band along
 its rounded top: greener high up where flat-tufted pines stand on the crowns, bluer low
 down by the water. Above the crowns, in the upper corners, the sky is a Prussian bokashi
 thinning to Hokusai's grey-yellow. Bottom left, three small pilgrims in wide straw hats and
-pale robes stand on an ochre ledge and look up at the falls: one points, one leans on a
-staff, one carries an indigo bundle. Flat areas only: no grain, no dithering.
+pale robes stand on an ochre ledge before the falls: one holds a hand out before the chest,
+one leans on a staff, one carries an indigo bundle. Flat areas only: no grain, no dithering.
 
 The loop, 32 frames at 160 ms (5.12 s), calm and seamless. The water is a pale blue-white
 body with Hokusai's blue-grey lines in it: a few staggered lines down the broad sheet and
-one down the shaded side of each finger. Near-white streaks pour down every finger and
-lane of the sheet: each a soft lead, a bright core and a fading tail, 6-7 px long, 48
-luma over the body at its core and 28 at its edge; every third one is a weaker streak in
+the veils between the strands. Near-white streaks pour down every lane of the sheet and on
+down the strands under it: each a soft lead, a bright core and a fading tail, 6-7 px long,
+48 luma over the body at its core and 28 at its edge; every third one is a weaker streak in
 the edge tone only. They are 16 px apart and fall 1.5 px a frame at the lip, speeding to
-about 2 px a frame and drawing out longer at the foot, each finger at its own phase, so
-the fall never pulses as one. A line in the water lifts one step under a streak, so no
+about 2 px a frame and drawing out longer at the foot, each strand at its own phase, so
+the fall never pulses as one. A line or a veil lifts one step under a streak, so no
 streak crosses it. A pixel brightens once and fades once as a streak passes and is lit
 again only 1.7 s later. At the foot the spray swells once a loop, a puff swells twice a
-loop where each finger strikes the pool, each at its own phase, and a slow churn moves
+loop at five places along the foot, each at its own phase, and a slow churn moves
 through it; two slow ripple rings, one pixel thick, spread across the pool from the foot.
 The foot's colours are held at least three frames each, so nothing there flicks up and
 back. Nothing else moves.
 
 The face. The clock sits on the Prussian band over x 12-52, y 4-24. The cliff rises to the
 top only in the side columns, pines on its crowns; under the clock a rounded crown meets
-row 26 and the falls pour from there, a shorter sheet splitting into the same five
-fingers. The top two rows of water, beside the clock, are still; the streaks run from row
+row 26 and the falls pour from there between two dark rocks with green tops that hold the
+lip from row 28 down (`mouth`), a shorter sheet breaking into the same eight strands. The top two rows of water, beside the clock, are still; the streaks run from row
 28 down.
 
 The art version is the whole composition: the falls from the panel's top edge to the pool,
@@ -59,7 +61,7 @@ FRAMES = 32
 SPEED = 160
 META = {"title": "Kirifuri Falls", "category": "creative",
         "description": "After Katsushika Hokusai, Kirifuri Waterfall at Kurokami Mountain (c. 1832). "
-                       "Bright water pours down the falls' long fingers over the dark cliff while "
+                       "Bright water pours down the dark cliff in long veils while "
                        "the spray churns and ripples spread across the pool, and three pilgrims look up. "
                        "#ukiyoe #hokusai #pixelart"}
 
@@ -69,12 +71,13 @@ SKY = wk.SKY_YELLOW
 # The water, darkest first: Hokusai's blue-grey lines down the water, the fall's pale
 # blue-white body, and a streak's soft edge and its near-white core (luma about 165, 200,
 # 228 and 248: a streak stands 30 and 48 above the body round it).
-BAND = '#8DABC2'                              # the blue-grey lines along each finger and the sheet
+BAND = '#8DABC2'                              # the blue-grey lines down the sheet, the veils of spray
 WATER = ['#B6CEDD', '#D9E8F0', '#F4F9FB']     # body, a streak's edge, a streak's core
 POOL_RING = ['#3A6690', '#4A7499']            # a slow ripple ring on the pool: faint, fainter
 KEY = '#163258'                               # the falls' Prussian keyline
 POOL = ['#1F4776', '#2C5884']                 # the pool at the foot: deep, and its lighter top
 MIST = '#E4ECEC'
+FOAM = '#E4ECEC'
 
 ROCK = {
     # family: (keyline, shadow, flat, lit top)
@@ -146,6 +149,14 @@ def lobes_for(L, area):
     return out
 
 
+def boulder(px, cx, rx, fam):
+    """One rounded rock over the pixels px: {(x, y): colour}, a keyline along its top and a lit band under it."""
+    kl, sh, fl, lt = ROCK[fam]
+    rim = wk.edge(px, sides=('top',))
+    lit = {(x, y + 1) for (x, y) in rim if x + 0.5 < cx + rx * 0.3}
+    return {p: kl if p in rim else lt if p in lit else sh if (p[0] + 0.5 - cx) / rx > 0.7 else fl for p in px}
+
+
 def cliff(L):
     """The cliff: rounded rocks in pine green, Prussian blue and indigo, the lower ones in front
     of the upper like scales, each with its rounded top lit and keylined."""
@@ -155,24 +166,11 @@ def cliff(L):
     lobes = lobes_for(L, area)
     lobes.sort(key=lambda b: b[1])
     for (cx, cy, rx, ry, fam) in lobes:
-        kl, sh, fl, lt = ROCK[fam]
         px = {(x, y) for (x, y) in area
               if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1.0}
         if not px:
             continue
-        rim = wk.edge(px, sides=('top',))
-        lit = {(x, y + 1) for (x, y) in rim if x + 0.5 < cx + rx * 0.3}
-        for p in px:
-            x, y = p
-            u = (x + 0.5 - cx) / rx
-            if p in lit:
-                out[p] = lt
-            elif u > 0.7:
-                out[p] = sh
-            else:
-                out[p] = fl
-        for p in wk.edge(px, sides=('top',)):
-            out[p] = kl
+        out.update(boulder(px, cx, rx, fam))
     # the edge against the sky: a dark keyline
     for p in wk.edge(area, sides=('top',)):
         out[p] = ROCK['i'][0]
@@ -205,7 +203,7 @@ def pine(x0, y0, small=False):
 # ---- the falls
 
 class Strand:
-    """One finger of water: a smooth path from the lip down, its points with arc length, a
+    """One lane of the sheet: a smooth path from the lip down, its points with arc length, a
     half-width at each point, and its own phase for the streaks."""
 
     def __init__(self, pts, w0, w1, off):
@@ -223,14 +221,6 @@ class Strand:
         t = self.s[i] / self.len
         return d[i], self.s[i], self.w0 + (self.w1 - self.w0) * t
 
-    def side(self, x, y):
-        """Which side of the path the pixel's centre lies: + to the right going down."""
-        q = np.array([x + 0.5, y + 0.5])
-        i = int(np.argmin(((self.P - q) ** 2).sum(axis=1)))
-        a, b = self.P[max(0, i - 1)], self.P[min(len(self.P) - 1, i + 1)]
-        tx, ty = b - a
-        return float(tx * (q[1] - self.P[i][1]) - ty * (q[0] - self.P[i][0])) * -1.0
-
 
 def strands(L):
     out = []
@@ -246,16 +236,12 @@ def strands(L):
     return out
 
 
-def st_w(st, s):
-    return st.w0 + (st.w1 - st.w0) * s / st.len
-
-
 def falls_map(L):
-    """Every water pixel: {(x, y): (strand index, arc length)}, the strand lines on the broad
-    sheet, and the keyline round it."""
+    """Every pixel of the sheet above the split: {(x, y): (lane index, arc length)}, the lines
+    between its lanes, and the keyline round it."""
     S = strands(L)
     water, lines = {}, set()
-    for y in range(L['lip'], N):
+    for y in range(L['lip'], L['split'] + 1):       # one row more, for the keyline beside the last
         for x in range(N):
             hits = []
             for i, st in enumerate(S):
@@ -266,22 +252,80 @@ def falls_map(L):
                 continue
             hits.sort()
             i = hits[0][1]
-            water[(x, y)] = (i, hits[0][2], S[i].side(x, y) / max(0.5, st_w(S[i], hits[0][2])))
+            water[(x, y)] = (i, hits[0][2])
             if len(hits) > 1 and abs(hits[0][0] - hits[1][0]) < 0.5 and y > L['lip'] + 1:
                 lines.add((x, y))
     key = wk.ring(set(water))
     key = {p for p in key if p[1] >= L['lip'] and 0 <= p[0] < N and p[1] < N}
-    # where two fingers part, the gap opens as a pale line in the water before the rock
-    # shows between them, so the sheet parts and never has dark holes in it
-    parting = set()
-    for (x, y) in key:
-        if y >= L['split'] + L['part']:
-            continue
-        left = any((x - d, y) in water for d in (1, 2))
-        right = any((x + d, y) in water for d in (1, 2))
-        if left and right:
-            parting.add((x, y))
-    return S, water, lines | parting, key - parting
+    return S, water, lines, key
+
+
+class Lane:
+    """One strand of the broken water under the sheet: its centre and half-width at each row, how far
+    the water has come there, and the lane of the sheet it flows on from, whose streaks it carries
+    on; `late` moves its own streaks out of step with its neighbours', little by little."""
+
+    def __init__(self, L, S, finger, xs, ws, late=0.0, first=None):
+        self.parent = S[finger]
+        ys = L['lane_rows']
+        self.first = L['split'] if first is None else first
+        y = np.arange(L['split'], N) + 0.5
+        c = np.interp(y, ys, xs)
+        for _ in range(3):                                  # round the bends
+            c = np.convolve(np.pad(c, 1, mode='edge'), [0.25, 0.5, 0.25], 'valid')
+        self.x, self.w = c, np.interp(y, ys, ws)
+        s0 = L['split'] - L['lip'] + 4
+        self.s = s0 + np.cumsum(np.hypot(1.0, np.diff(c, prepend=c[0])))
+        self.late = late * np.clip((y - L['split']) / 16.0, 0, 1)
+
+    def at(self, y, L):
+        """(centre, half-width, place in the streaks' measure) at row y."""
+        j = y - L['split']
+        return self.x[j], self.w[j], fall_coord(self.parent, self.s[j], L) + self.late[j]
+
+
+def mouth(y0, rows, x0):
+    """The lip the fall pours over on the face: dark rocks with green tops that stand before its upper
+    corners, and the bend of the water between them. {(x, y): colour}"""
+    legend = {'g': ROCK['g'][3], 'G': ROCK['g'][2], 'k': ROCK['g'][0], 'w': FOAM}
+    return {(x0 + i, y0 + j): legend[ch] for j, row in enumerate(rows) for i, ch in enumerate(row) if ch in legend}
+
+
+def broken_water(L, S):
+    """The fall under the sheet, down to the pool: strands of unlike width that join and part, thin
+    veils of spray between them, and the steps of the cliff that bite into its edges. Returns the
+    strands' pixels {(x, y): (strand, place in the streaks' measure)}, the veils' (the same, by the
+    nearest strand), and the rocks' and the foam's {(x, y): colour}."""
+    lanes = [Lane(L, S, *a) for a in L['lanes']]
+    strand, veil, rock, foam, leap = {}, {}, {}, {}, set()
+    for (cx, cy, rx, ry, fam) in L['steps']:
+        px = {(x, y) for y in range(L['split'], L['pool']) for x in range(N)
+              if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1.0}
+        rock.update(boulder(px, cx, rx, fam))
+        # the water strikes the step's shoulder, leaps off its end and falls clear of it
+        side = 1 if cx < L['foam_foot'][0] else -1
+        end = max(x * side for x, _ in px) * side + side
+        leap |= {q for x, y in px if y < cy for q in ((x, y - 1), (x + side, y))} | {(end, int(cy) + j) for j in range(3)}
+    for y in range(L['split'], L['pool'] + 1):
+        here = [(ln,) + ln.at(y, L) for ln in lanes if y >= ln.first]
+        x0 = min(c - w for _, c, w, _ in here)
+        x1 = max(c + w for _, c, w, _ in here)
+        for x in range(N):
+            q = x + 0.5
+            if not x0 <= q <= x1 or (x, y) in rock:
+                continue
+            ln, c, w, m = min(here, key=lambda h: abs(q - h[1]) - h[2])
+            (strand if abs(q - c) <= w else veil)[(x, y)] = (ln.parent, m)
+    foam.update({q: FOAM for q in leap if q in strand or q in veil})
+    # the foot is a heap of foam, lumpy on top, that bulges into the pool, a shade darker underneath
+    heap = {(x, y) for (cx, up, rx, ry) in L['foam'] for y in range(L['pool'] - 4, L['pool'] + 1) for x in range(N)
+            if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - L['pool'] + up) / ry) ** 2 <= 1.0}
+    cx, rx, ry = L['foam_foot']
+    heap |= {(x, y) for y in range(L['pool'], N) for x in range(N)
+             if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - L['pool']) / ry) ** 2 <= 1.0}
+    for (x, y) in sorted(heap):
+        foam[(x, y)] = FOAM if (x, y + 1) in heap else WATER[0]
+    return strand, veil, rock, foam
 
 
 def fall_coord(st, s, L):
@@ -292,15 +336,14 @@ def fall_coord(st, s, L):
     return st.len / a * math.log(1 + a * s / st.len) if a else s
 
 
-def streak_level(S, i, s, k, n, L):
-    """The streak's level at arc length s of strand i in frame k: 0 the body, 1 a streak's
-    soft edge, 2 its near-white core. Streaks are `period` apart in the fall's measure and
+def streak_level(st, m, k, n, L):
+    """The streak's level at place m in the streaks' measure of strand st in frame k: 0 the
+    body, 1 a streak's soft edge, 2 its near-white core. Streaks are `period` apart in the fall's measure and
     slide `cycles` periods down a loop, each strand at its own phase. Going up a streak
     from below: a soft lead `lead` long, the bright core `core` long, a fading tail `tail`
     long. Every third streak of a strand is a weak one, its core only an edge tone."""
-    st = S[i]
     P = L['period']
-    pos = L['cycles'] * P * k / n + st.off * P - fall_coord(st, s, L)
+    pos = L['cycles'] * P * k / n + st.off * P - m
     j = math.floor(pos / P)
     rel = pos - j * P                  # 0 at a streak's head, growing up its tail
     if rel >= P - L['lead']:
@@ -320,17 +363,15 @@ def streak_level(S, i, s, k, n, L):
 
 # Three pilgrims in wide straw hats and pale robes, each its own shape: the brim wider than
 # the body, the robe keylined in a dark tone on its shadowed side, a dark sash at the waist and the hem flaring.
-# The first leans back with an arm raised, pointing up at the falls; the second stands
+# The first holds a hand out before the chest, the elbow bent; the second stands
 # straight with a staff taller than he is; the third stoops under an indigo bundle. Each is
 # (x offset, rows, bottom row on the ledge).
 PILGRIM_FIGS = [
-    (0, [".....f",
-         ".....r",
-         ".kkk.r",
-         "kkkkKr",
-         "..frrd",
-         ".rrrRd",
-         ".bbbd.",
+    (0, [".kkk..",
+         "kkkkK.",
+         "..frd.",
+         ".rrrRf",
+         ".bbrr.",
          ".rrRd.",
          "rrrrRd",
          ".l..l."]),
@@ -398,17 +439,35 @@ ART = dict(
     crowns=[(3, 27, 10), (14, 20, 8), (24, 9, 5), (32, 12, 8), (40, 7, 5), (51, 16, 8), (62, 21, 8)],
     rock_w=15, rock_h=9,
     pines=[(9, 1, False), (19, 1, True), (46, 1, False), (56, 1, True)],
-    lip=0, split=20, part=4,
+    lip=0, split=20,
     fingers=[(29.0, 0, 20.0, 52, -3.0, 1.6, 1.1), (31.0, 0, 25.0, 55, -1.5, 1.6, 1.2),
              (32.5, 0, 31.5, 57, 0.0, 1.6, 1.3), (34.0, 0, 38.0, 55, 1.5, 1.6, 1.2),
              (36.0, 0, 44.0, 51, 3.0, 1.6, 1.1)],
     pool=56, ledge=55, pilgrims=(0, 54),
+    feet=[(22.5, 0.0), (27.0, 0.55), (33.0, 0.2), (39.0, 0.75), (43.5, 0.4)],
     mist=(31.0, 55.0, 13.0, 4.0),
     phases=(0.0, 0.55, 0.2, 0.75, 0.4),
-    period=16.0, cycles=3, accel=0.35, lead=1.0, core=2.5, tail=3.0, band=0.55,
+    period=16.0, cycles=3, accel=0.35, lead=1.0, core=2.5, tail=3.0,
     rings=2, ring=(8.0, 34.0, 0.28),
     hold=3,
     sheet_lines=[(31, 1, 11), (34, 6, 15), (29, 11, 19)],
+    # the broken water's strands: (the lane of the sheet each flows on from, its centre and its
+    # half-width at each of lane_rows, how far its streaks fall behind, the row it starts at)
+    lane_rows=(20, 28, 31, 38, 43, 46, 57),
+    lanes=[(0, (27.0, 26.6, 24.6, 24.2, 24.0, 22.2, 21.8), (0.8, 0.8, 0.8, 0.9, 0.8, 0.8, 1.0), 2.0),
+           (0, (28.6, 28.6, 27.2, 26.4, 26.6, 25.4, 25.0), (1.0, 1.0, 1.3, 1.1, 1.1, 1.2, 1.5)),
+           (1, (30.6, 31.0, 30.4, 28.6, 28.4, 29.2, 29.4), (0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5), -3.0),
+           (2, (32.6, 33.2, 33.0, 32.4, 32.6, 33.2, 33.2), (1.2, 1.4, 1.6, 2.0, 1.7, 1.6, 2.1)),
+           (3, (34.8, 35.4, 35.8, 35.6, 36.0, 37.2, 36.8), (0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5), 3.0),
+           (3, (36.2, 36.6, 37.0, 39.0, 39.2, 39.8, 39.6), (0.8, 0.7, 0.7, 1.0, 1.1, 1.0, 1.1), -2.0),
+           (4, (37.4, 37.8, 38.0, 41.2, 41.6, 42.2, 42.2), (0.7, 0.7, 0.7, 0.6, 0.6, 0.6, 0.7), 2.0),
+           (4, (38.0, 38.0, 38.0, 41.5, 42.0, 43.8, 44.4), (0.5, 0.5, 0.5, 0.5, 0.5, 0.6, 0.6), 4.0, 45)],
+    foam=[(22.6, -1.3, 2.2, 1.3), (26.0, -0.4, 2.8, 2.6), (30.6, -1.3, 2.7, 1.6), (34.8, -0.4, 3.1, 3.2),
+          (39.4, -1.4, 2.4, 1.5), (43.0, -0.6, 2.6, 2.2), (46.6, -1.2, 1.6, 1.0)],
+    foam_foot=(34.4, 14.0, 3.0),
+    # the steps of the cliff that bite into the fall's edges: (centre, half-width, half-height, stone)
+    steps=[(40.6, 25.0, 4.6, 2.6, 'g'), (20.6, 34.0, 7.6, 5.0, 'b'), (45.0, 45.5, 7.6, 5.2, 'i'), (19.4, 49.5, 5.4, 2.8, 'g')],
+    mouth={},
 )
 
 FACE = dict(
@@ -416,17 +475,35 @@ FACE = dict(
     crowns=[(2, 13, 9), (61, 11, 8), (14, 38, 10), (32, 40, 14), (50, 38, 10)],
     rock_w=13, rock_h=8,
     pines=[(0, 1, False), (57, 1, True), (8, 1, True), (51, 1, False)],
-    lip=26, split=32, part=4,
+    lip=26, split=32,
     fingers=[(29.5, 26, 21.0, 54, -1.0, 1.5, 1.1), (31.0, 26, 26.0, 57, -0.5, 1.5, 1.2),
              (32.5, 26, 32.0, 59, 0.0, 1.5, 1.3), (34.0, 26, 38.0, 57, 0.5, 1.5, 1.2),
              (35.5, 26, 44.0, 54, 1.0, 1.5, 1.1)],
     pool=58, ledge=57, pilgrims=(0, 56),
+    feet=[(23.5, 0.0), (28.0, 0.55), (33.0, 0.2), (38.5, 0.75), (42.5, 0.4)],
     mist=(32.0, 57.0, 12.0, 3.0),
     phases=(0.0, 0.55, 0.2, 0.75, 0.4),
-    period=16.0, cycles=3, accel=0.35, lead=1.0, core=2.5, tail=3.0, band=0.55,
+    period=16.0, cycles=3, accel=0.35, lead=1.0, core=2.5, tail=3.0,
     rings=2, ring=(8.0, 34.0, 0.25),
     hold=3,
     sheet_lines=[(31, 28, 33), (34, 30, 36)],
+    lane_rows=(32, 36, 38, 43, 47, 50, 59),
+    lanes=[(0, (28.4, 27.8, 25.8, 25.4, 25.2, 23.4, 23.0), (0.8, 0.8, 0.8, 0.9, 0.8, 0.8, 1.0), 2.0),
+           (0, (29.8, 29.4, 28.2, 27.4, 27.6, 26.4, 26.0), (0.9, 0.9, 1.2, 1.0, 1.0, 1.1, 1.4)),
+           (1, (31.2, 31.4, 30.8, 29.4, 29.2, 29.8, 30.0), (0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5), -3.0),
+           (2, (32.8, 33.2, 33.0, 32.6, 32.8, 33.2, 33.4), (1.1, 1.2, 1.4, 1.8, 1.6, 1.5, 1.9)),
+           (3, (34.4, 34.8, 35.2, 35.4, 35.8, 36.6, 36.4), (0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5), 3.0),
+           (3, (35.6, 35.9, 36.2, 38.0, 38.4, 38.9, 38.8), (0.8, 0.6, 0.6, 0.9, 1.0, 0.9, 1.0), -2.0),
+           (4, (36.7, 36.9, 37.0, 40.0, 40.6, 41.2, 41.2), (0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.7), 2.0),
+           (4, (37.0, 37.0, 37.0, 40.2, 40.8, 42.6, 43.2), (0.5, 0.5, 0.5, 0.5, 0.5, 0.6, 0.6), 4.0, 49)],
+    foam=[(23.4, -1.2, 2.0, 1.2), (26.6, -0.4, 2.7, 2.4), (30.8, -1.3, 2.4, 1.4), (34.6, -0.4, 2.8, 2.9),
+          (38.8, -1.3, 2.2, 1.4), (41.9, -0.6, 2.4, 2.0), (45.2, -1.1, 1.5, 0.9)],
+    foam_foot=(34.2, 12.6, 3.0),
+    steps=[(21.8, 39.5, 7.8, 4.4, 'b'), (43.6, 47.5, 7.6, 5.0, 'i'), (20.6, 53.0, 5.4, 3.0, 'g')],
+    mouth=mouth(28, ["gggGw......wwgG..",
+                     "GGGGGw.....w.GGgg",
+                     "kGGGkk.......kGGG",
+                     ".kkk.........kkGk"], 24),
 )
 
 
@@ -450,23 +527,32 @@ def compose(L, stops, n, keep):
             if (x, y) in area:
                 base[(x, y)] = POOL[0] if y > L['pool'] + 3 else POOL[1]
     S, water, lines, key = falls_map(L)
+    # the sheet as far as the split, and the broken water under it
+    strand, veil, rock, foam = broken_water(L, S)
+    water = {p: (S[i], fall_coord(S[i], s, L)) for p, (i, s) in water.items() if p[1] < L['split']}
+    water.update(strand)
+    water.update(veil)
+    water = {p: at for p, at in water.items() if p not in foam and p not in L['mouth']}
+    lines = {p for p in lines if p[1] < L['split']}
+    key = {p for p in key if p[1] < L['split']} | {p for p in wk.ring(set(water)) if L['split'] <= p[1] < L['pool']}
+    key -= set(water) | set(rock) | set(foam) | set(L['mouth'])
     for p in key:
         if p in area:
             base[p] = KEY
-    # Hokusai's blue-grey lines: between the strands on the broad sheet, and down the
-    # shaded right side of each finger once it has parted from the others
+    base.update(rock)
+    base.update(foam)
+    base.update(L['mouth'])
+    # Hokusai's blue-grey lines on the broad sheet, and the same tone for the veils of spray
     sheet = {(x, y) for (x, y0, y1) in L['sheet_lines'] for y in range(y0, y1 + 1)}
+    sheet = {p for p in sheet if p[1] < L['split']}
     lines = {p for p in lines if p not in water} | (sheet & set(water))
-    bands = set(lines)
-    for p, (i, s, t) in water.items():
-        if p[1] >= L['split'] + L['part'] and t > L['band']:
-            bands.add(p)
+    bands = lines | set(veil)
     for p in water:
         base[p] = BAND if p in bands else WATER[0]
     for p in lines - set(water):
         base[p] = BAND
     pool = {(x, y) for y in range(L['pool'], N) for x in range(N)
-            if (x, y) in area and (x, y) not in water and (x, y) not in key}
+            if (x, y) in area and (x, y) not in water and (x, y) not in key and (x, y) not in foam}
     figures = pilgrims(*L['pilgrims'])       # the spray never veils the pilgrims
     front = dict(ledge(L))
     front.update(figures)
@@ -474,17 +560,17 @@ def compose(L, stops, n, keep):
     pool -= set(front)
     frames = []
     mx, my, rx, ry = L['mist']
-    feet = [tuple(st.P[-1]) for st in S]
+    feet = [(x, L['pool'] + 0.5, off) for x, off in L['feet']]
     r0, r1, flat = L['ring']
     for k in range(n):
         f = dict(base)
-        # the streaks pour down every finger; a line in the water lifts one step under one
-        for p, (i, s, t) in water.items():
-            if not keep(*p) or (p in lines and p not in water):
+        # the streaks pour down every strand; a line or a veil lifts one step under one
+        for p, (st, m) in water.items():
+            if not keep(*p):
                 continue
-            lv = streak_level(S, i, s, k, n, L)
+            lv = streak_level(st, m, k, n, L)
             if p in bands:
-                f[p] = BAND if lv == 0 else WATER[lv - 1]
+                f[p] = BAND if lv == 0 else WATER[0 if p in veil else lv - 1]
             else:
                 f[p] = WATER[lv]
         # slow ripple rings spread across the pool from where the water strikes it
@@ -503,8 +589,8 @@ def compose(L, stops, n, keep):
                         f[(x, y)] = POOL_RING[1]
                     elif fade > 0.2:
                         f[(x, y)] = POOL_RING[0]
-        # the spray at the foot: one slow swell a loop over the whole foot, a puff where each
-        # finger strikes the pool, swelling twice a loop at its own phase, and a slow churn
+        # the spray at the foot: one slow swell a loop over the whole foot, a puff at five
+        # places along it, swelling twice a loop at its own phase, and a slow churn
         breath = 0.5 - 0.5 * math.cos(2 * math.pi * k / n)
         for y in range(int(my - ry - 3), min(N, int(my + ry + 3))):
             for x in range(int(mx - rx - 3), int(mx + rx + 4)):
@@ -512,8 +598,8 @@ def compose(L, stops, n, keep):
                     continue
                 d = ((x + 0.5 - mx) / rx) ** 2 + ((y + 0.5 - my) / ry) ** 2
                 a = max(0.0, 1.0 - d) * (0.5 + 0.4 * breath)
-                for i, (fx, fy) in enumerate(feet):
-                    ph = 2 * math.pi * (2 * k / n + S[i].off)
+                for fx, fy, off in feet:
+                    ph = 2 * math.pi * (2 * k / n + off)
                     pr = 2.2 + 0.9 * math.sin(ph)
                     dd = ((x + 0.5 - fx) / pr) ** 2 + ((y + 0.5 - fy + 0.5) / (pr * 0.7)) ** 2
                     a = max(a, (1.0 - dd) * (0.55 + 0.25 * math.sin(ph)))
