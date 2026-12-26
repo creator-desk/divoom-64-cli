@@ -1,14 +1,14 @@
-"""Dojo Showdown: two friends spar in a courtyard of wooden training posts while autumn leaves whirl round them. Film IV: Summer Matinee.
+"""Dojo Showdown: two friends spar in a courtyard while autumn leaves whirl round them. Film IV: Summer Matinee.
 
-The picture: a low afternoon sun from the left. A plain timber hall with a slate-blue tiled roof and an open doorway, a low lime wall, one great maple in gold and crimson, swept earth, and a ring of round-topped training posts of unlike height, each bound with pale rope. In front of them two rivals who like each other: a tall woman in deep teal with a long black braid and an amber sash, and a stocky man in a warm white jacket and plum trousers with short chestnut hair and a coral sash.
+The picture: a low afternoon sun from the left. A plain timber hall with a slate-blue tiled roof and an open doorway, a low lime wall, one great maple in gold and crimson, swept earth, and at the left edge one round-topped training post bound with pale rope. In front two rivals who like each other: a tall woman in deep teal with a long black braid and an amber sash, and a stocky man in a warm white jacket and plum trousers with short chestnut hair and a blue sash. Both smile.
 
-The scale: 13 px to the metre where they fight, so she is 23 px tall and he is 21. The posts stand on a ring 2.9 m in radius, fourteen of them 25.7 degrees apart, seen by one small camera (post_at); six of them show behind the fighters and the front ones are out of the picture.
+The scale: 13 px to the metre where they fight, so she is 23 px tall and he is 21. The one post (post_at) stands clear of both all through the loop.
 
-The story, one a loop: on guard, one leaf falling; she steps in with a high sweeping kick and he leans away under it (frame 0); she turns on as he ducks past her, which swaps their sides; on guard again; she leaps high and he runs low beneath her, which brings both home; they land, turn and bow, she first and he after her; guard. The kick lifts sixty leaves, which climb in one turn of a spiral round the two and settle where they lay, so the loop closes by construction. No blow lands and nobody falls.
+The story, one a loop: each has an own half of the yard and they take turns. She kicks high into the air, he on guard well clear of it (frame 0); she leaps from both feet, splits her legs in the air and comes down where she stood, while he stands and watches; both on guard; then he does the same leap on his side while she stands and watches; both on guard; both stand straight, lean from the hip with a flat back and bow together, and come up the same way; guard. The kick lifts sixty leaves, which climb in one turn of a spiral round the two and settle where they lay, so the loop closes by construction. No blow lands, nobody falls, and there is always open ground between them; a foot on the ground keeps its place while the body moves over it.
 
 The beat: she changes pose on the even frames and he on the odd ones, half of the leaves with each. A pixel therefore never goes on, off and on again within half a second, and no step moves more than one figure.
 
-How the fighters are drawn: POSES holds sixteen poses by hand as joints in pixels; figure() draws each limb as a tapering rod on a fine grid and gives every pixel whole to the part that covers most of it, darkens the seam where one limb lies over another, and puts a hand-drawn head on top. The same poses serve the face and the art version.
+How the fighters are drawn: POSES holds the poses by hand as joints in pixels; figure() draws each limb as a tapering rod on a fine grid and gives every pixel whole to the part that covers most of it, darkens the seam where one limb lies over another, and puts a hand-drawn head on top. The same poses serve the face and the art version.
 
 The face: plain sky behind the clock and date, the maple in the right column, and nothing moving at columns 10 to 54 above row 28.
 """
@@ -25,7 +25,7 @@ from postcards_kit import N, rgb, hexc  # noqa: E402
 SLUG = 'dojo-showdown'
 FRAMES, SPEED = 48, 200
 META = {"title": "Dojo Showdown", "category": "creative",
-        "description": "Two friends spar in a courtyard of wooden training posts, gold and red leaves whirling round them, and finish with a bow. #martialarts #autumn #pixelart"}
+        "description": "Two friends spar in a courtyard, gold and red leaves whirling round them, and finish with a bow. #martialarts #autumn #pixelart"}
 TEXT = ('#1A1440', '#4C0826')
 
 pk.register_ramps({
@@ -49,6 +49,8 @@ pk.register_ramps({
     'fm_dojo_coral': pk.make_ramp(['#561030', '#8E1C3C', '#C83444', '#EC5A4C', '#FF9478', '#FFC8A8']),
     'fm_dojo_amber': pk.make_ramp(['#5A2A28', '#985028', '#D08428', '#F4B438', '#FFD868', '#FFF0B0']),
     'fm_dojo_dark': pk.make_ramp(['#160F24', '#261A34', '#3A2A44', '#5A465A', '#846C74', '#B49C94']),
+    # his sash
+    'fm_dojo_blue': pk.make_ramp(['#14204C', '#20387C', '#3058A4', '#4C80C4', '#84B0DC', '#C0D8EC']),
     # her brown skin and his tan skin share one ramp
     'fm_dojo_skin': pk.make_ramp(['#3A1C2A', '#68382E', '#96583C', '#C48258', '#E8AE80', '#FFD6AC']),
     'fm_dojo_chestnut': pk.make_ramp(['#2C1424', '#54242A', '#863E2C', '#B4602F', '#DC8E4C', '#F8C080']),
@@ -136,46 +138,42 @@ WIDE, HIGH, MID = 48, 40, 24          # the canvas a figure is drawn on, and the
 GX, GY = np.meshgrid((np.arange(WIDE * SUB) + 0.5) / SUB - MID, HIGH - (np.arange(HIGH * SUB) + 0.5) / SUB)
 
 HEADS = {
-    # her: black hair drawn back to a braid, brown skin; level, bowed, from behind
+    # her: black hair drawn back to a braid, brown skin, a small flat face over a neck; level, leaning, and bowed (face to the ground)
     'her': {
-        'level': ['.hhhh.', 'hhhhss', 'hhhsss', 'hhsses', 'hhssss', '..sss.'],
-        'bow': ['.hhhh..', 'hhhhhh.', 'hhhhhss', '.hhsses', '..hssss', '...sss.'],
-        'back': ['.hhhh.', 'hhhhhh', 'hhhhhh', 'hhhhhh', '.hhhh.', '..zz..'],
+        'level': ['.hhhh.', 'hhhhss', 'hhhses', 'hhssss', 'hhsms.', '..ss..', '..ss..'],
+        'lean': ['..hhh.', '.hhhhs', '.hhhss', 'hhhses', 'ssssss', 'sssm..'],
+        'bow': ['.hhhh.', 'hhhhhh', 'sshhhh', 'sssssh', '.msses'],
     },
     # him: short chestnut hair, tan skin, a broad jaw
     'him': {
-        'level': ['.hhhh.', 'hhhhhh', 'hhssss', 'hzsses', '.zssss', '.zsss.'],
-        'bow': ['.hhhh..', 'hhhhhh.', 'hhhhhss', '.hzsses', '..zssss', '...zss.'],
-        'back': ['.hhhh.', 'hhhhhh', 'hhhhhh', 'zhhhhz', '.zzzz.', '.zzzz.'],
-        'tip': ['.hhsss.', 'hhhsess', 'hhzssss', '.hzsss.', '..zz...'],
+        'level': ['.hhhh.', 'hhhhhh', 'hhsses', 'hzssss', '.zsms.', '.zsss.'],
+        'lean': ['..hhh.', '.hhhhs', '.hhhss', 'hhhses', 'ssssss', 'sssm..'],
+        'bow': ['.hhhh.', 'hhhhhh', 'sshhhh', 'sssssh', '.msses'],
     },
 }
 WHO = {
-    'her': dict(coat='fm_dojo_teal', main=5.6, shade=3.0, lit=7.0, legs=('fm_dojo_teal', 5.2, 2.8, 6.4), hair=('fm_dojo_dark', 0.6), skin=4.2, sash='fm_dojo_amber', shoe=('fm_dojo_dark', 1.0),
+    'her': dict(coat='fm_dojo_teal', main=5.6, shade=3.0, lit=7.0, legs=('fm_dojo_teal', 5.2, 2.8, 6.4), hair=('fm_dojo_dark', 0.6), skin=5.2, sash='fm_dojo_amber', shoe=('fm_dojo_dark', 1.0),
                 tall=1.0, trunk=(2.5, 2.1), arm=(1.25, 1.1), leg=(1.75, 1.35)),
-    'him': dict(coat='fm_dojo_white', main=6.4, shade=4.6, lit=8.4, legs=('fm_dojo_plum', 5.6, 3.6, 6.2), hair=('fm_dojo_chestnut', 2.6), skin=7.2, sash='fm_dojo_coral', shoe=('fm_dojo_dark', 1.6),
+    'him': dict(coat='fm_dojo_white', main=6.4, shade=4.6, lit=8.4, legs=('fm_dojo_plum', 5.6, 3.6, 6.2), hair=('fm_dojo_chestnut', 2.6), skin=7.2, sash='fm_dojo_blue', shoe=('fm_dojo_dark', 1.6),
                 tall=0.93, trunk=(3.2, 3.0), arm=(1.5, 1.3), leg=(2.05, 1.6)),
 }
 
 # hip, neck; near and far leg: knee, foot; near and far arm: elbow, hand; head: kind and where its middle lies from the neck;
-# up: how far the feet are off the ground; tail: the braid from the back of the head; toe: which way each shoe points
+# slim: how thick the trunk is seen from the side; up: how far the feet are off the ground; tail: the braid from the back of the head; toe: which way each shoe points
 POSES = {
-    'guard': dict(hip=(-0.8, 10), neck=(0, 17.2), near=((-3.2, 5.6), (-6, 1)), far=((3.6, 6), (4.6, 1)), arm=((1.6, 12.6), (5.2, 14.2)), off=((4.4, 14.4), (7.8, 17)), tail=((-3, 20), (-4.6, 17), (-4.4, 14))),
-    'guard2': dict(hip=(-0.8, 9.2), neck=(0, 16.3), near=((-3.4, 5.2), (-6, 1)), far=((3.9, 5.8), (4.6, 1)), arm=((1.4, 11.6), (5.2, 13)), off=((4.4, 13.2), (7.8, 16)), tail=((-3, 19), (-4.8, 16.4), (-5, 13.4))),
-    'chamber': dict(hip=(0, 11), neck=(-1.4, 18.4), near=((5.2, 13.4), (4.4, 8)), far=((0.2, 6), (-0.8, 1)), arm=((-4.6, 14.6), (-2.6, 12)), off=((2.2, 17), (4.4, 19.6)), tail=((-4.4, 21), (-6.8, 19), (-8, 16.4))),
-    'kick': dict(hip=(0, 11.6), neck=(-5, 17.4), near=((7.2, 14), (14.6, 16.8)), far=((0.6, 6), (-0.6, 1)), arm=((-8.6, 14), (-11.2, 11)), off=((-2.4, 19), (0.4, 21)), head=('level', (-0.4, 3.2)), tail=((-8, 20), (-10.6, 18.6), (-12.6, 15.8))),
-    'lean': dict(hip=(-3, 7), neck=(-9, 11), near=((-6.8, 6.2), (-5.4, 1)), far=((2.4, 5), (6.6, 1)), arm=((-10.6, 7), (-13, 4.4)), off=((-4.4, 9.4), (-1.2, 11)), head=('tip', (-2.2, 2.4)), tail=((-13, 11), (-14.6, 9), (-15, 6))),
-    'spin': dict(hip=(0, 10.8), neck=(0.6, 17.8), near=((2.4, 6), (3, 1)), far=((-3.4, 7), (-6.8, 4)), arm=((-3.2, 14), (-7, 13)), off=((4.4, 15.4), (7.6, 17)), head=('back', (0, 3.2)), tail=((-0.6, 18), (-2.6, 15.4), (-4.8, 13.6))),
-    'under': dict(hip=(-2.6, 7), neck=(3, 10.6), near=((1.8, 5), (3.6, 1)), far=((-5.4, 4), (-9, 1)), arm=((2.6, 6.4), (6, 5)), off=((6.6, 9.4), (9.4, 8)), head=('level', (2.6, 2.4)), tail=((1, 14), (-1.6, 14), (-4, 13))),
-    'crouch': dict(hip=(-2, 7), neck=(1.6, 13.2), near=((3.2, 5.8), (1.4, 1)), far=((-4.6, 4.4), (-6.4, 1)), arm=((-2.4, 10), (-5.8, 8.6)), off=((5, 10.4), (7.8, 12)), tail=((-1.4, 16), (-3.6, 14.6), (-5, 12))),
-    'spring': dict(hip=(0, 10), neck=(3, 16.6), near=((-3, 5.6), (-7, 2)), far=((5, 10), (5, 5)), arm=((0, 13), (-3.6, 12.4)), off=((6.6, 16), (9, 18.4)), up=2, tail=((0, 19), (-2.6, 17.6), (-4.6, 15))),
-    'fly': dict(hip=(0, 7), neck=(2, 13.4), near=((-4.6, 5.6), (-7.6, 9)), far=((5.2, 7.8), (10.6, 7.2)), arm=((-1.6, 10.2), (-5.2, 11.4)), off=((5.6, 12.6), (9, 14.4)), up=10, tail=((-1.4, 17), (-4.6, 16.6), (-7.4, 15.4))),
-    'dash': dict(hip=(-2.4, 8), neck=(3, 11.4), near=((1.8, 6.4), (3.8, 2)), far=((-5, 5.4), (-8.6, 3)), arm=((-0.4, 8), (-4, 8.6)), off=((6.6, 9.4), (9, 11.4)), head=('level', (2.2, 2.4)), tail=((1, 13), (-2, 13.4), (-5, 12.6))),
-    'bound': dict(hip=(-2.4, 7.8), neck=(3, 10.8), near=((-4.4, 5), (-8.2, 4.4)), far=((1.6, 5.6), (0.4, 1)), arm=((3.4, 7), (6.8, 7.4)), off=((-0.4, 9), (-3.6, 8.2)), head=('level', (2.2, 2.2)), tail=((1, 13), (-2, 13.4), (-5, 12.6))),
-    'land': dict(hip=(-1.6, 6.4), neck=(2.6, 12), near=((-5, 4), (-9, 1)), far=((4, 6), (3.6, 1)), arm=((-1.6, 9.6), (-5.4, 11)), off=((6, 9), (9, 7.4)), tail=((-0.4, 15), (-2.4, 16), (-4.4, 17))),
-    'stand': dict(hip=(0, 10.6), neck=(0.2, 18), near=((-1.4, 6), (-2.4, 1)), far=((1.8, 6), (2.2, 1)), arm=((-2.2, 13.6), (-1.4, 10)), off=((3.2, 13.6), (4, 10.4)), tail=((-2.8, 20.6), (-3.6, 17.6), (-3.2, 14.4))),
-    'nod': dict(hip=(-0.8, 10.6), neck=(2.4, 17), near=((-0.8, 6), (-1.8, 1)), far=((1.4, 6), (1.8, 1)), arm=((0.6, 12.8), (1.4, 9.6)), off=((3.4, 12.8), (3.4, 9.6)), head=('bow', (1.2, 2.6)), tail=((-0.4, 18.4), (-1.6, 17.4), (-2.2, 14))),
-    'bow': dict(hip=(-2, 10.6), neck=(4, 14.4), near=((-1, 6), (-1.8, 1)), far=((1.2, 6), (1.8, 1)), arm=((2, 11), (2, 8)), off=((4.4, 11.4), (3.8, 8.6)), head=('bow', (3, 0.8)), tail=((3, 17.4), (1, 16.4), (0.6, 14))),
+    'guard': dict(hip=(-0.8, 10), neck=(0, 17.2), near=((-3.2, 5.6), (-6, 1)), far=((3.6, 6), (4.6, 1)), arm=((1.2, 11.4), (3.8, 13.8)), off=((4.8, 13.6), (6, 18)), tail=((-3, 20), (-4.6, 17), (-4.4, 14))),
+    'guard2': dict(hip=(-0.8, 9.2), neck=(0, 16.3), near=((-3.4, 5.2), (-6, 1)), far=((3.9, 5.8), (4.6, 1)), arm=((1.2, 10.6), (3.8, 12.9)), off=((4.8, 12.7), (6, 17.1)), tail=((-3, 19), (-4.8, 16.4), (-5, 13.4))),
+    'chamber': dict(hip=(-1, 11), neck=(-2.6, 18.3), near=((4.2, 13.2), (3.6, 7.8)), far=((0, 6), (-0.6, 1)), arm=((-5.6, 14.4), (-3.4, 12)), off=((1.6, 14.8), (4.6, 16.8)), tail=((-5.6, 21), (-8, 19), (-9.2, 16.4))),
+    'kick': dict(hip=(0, 11.6), neck=(-5, 17.4), near=((5.4, 16.4), (10, 21)), far=((0.6, 6), (-0.6, 1)), arm=((-8.6, 14), (-11.2, 11)), off=((-1.2, 15.4), (2.2, 16.8)), head=('level', (-0.4, 3.2)), tail=((-8, 20), (-10.6, 18.6), (-12.6, 15.8))),
+    'ready': dict(hip=(-0.4, 9.8), neck=(-0.2, 16.9), near=((-3, 5.8), (-4.2, 1)), far=((3.7, 6), (4.6, 1)), arm=((1.6, 11.2), (4.8, 13.2)), off=((5, 13.4), (7.6, 17.8))),
+    'fly': dict(hip=(0, 7.4), neck=(2, 14), near=((-4.6, 5.6), (-7.6, 9)), far=((5.2, 7.8), (10.6, 7.2)), arm=((-1.6, 10.2), (-5.2, 11.4)), off=((5.6, 12.6), (9, 14.4)), up=10, tail=((-1.4, 17), (-4.6, 16.6), (-7.4, 15.4))),
+    'fall': dict(hip=(0, 7.4), neck=(2, 14), near=((-4.6, 5.6), (-7.6, 9)), far=((5.2, 7.8), (10.6, 7.2)), arm=((-1.6, 10.2), (-5.2, 11.4)), off=((5.6, 12.6), (9, 14.4)), up=7, tail=((-1.4, 17), (-4.6, 16.6), (-7.4, 15.4))),
+    # his: the coat hides more of the hip, so the rear leg reaches further back
+    'leap': dict(hip=(0, 7.4), neck=(2, 14), near=((-5.4, 5), (-9, 8.2)), far=((5.2, 7.8), (10.6, 7.2)), arm=((-1.6, 10.2), (-5.2, 11.4)), off=((5.6, 12.6), (9, 14.4)), up=10),
+    'land': dict(hip=(0, 7.4), neck=(2, 14), near=((-5.4, 5), (-9, 8.2)), far=((5.2, 7.8), (10.6, 7.2)), arm=((-1.6, 10.2), (-5.2, 11.4)), off=((5.6, 12.6), (9, 14.4)), up=7),
+    'stand': dict(hip=(0, 10.6), neck=(-0.1, 17.6), near=((-1.7, 6), (-2.7, 1)), far=((1.5, 6), (1.9, 1)), arm=((-3.4, 12.8), (-4.4, 8.8)), off=((3.3, 12.8), (4.3, 8.8)), tail=((-3, 21.4), (-4, 18.4), (-4, 15.2))),
+    'lean': dict(hip=(-1.4, 10.6), neck=(3.3, 16.3), near=((-1.7, 6), (-2.7, 1)), far=((1.4, 6), (1.9, 1)), arm=((-0.4, 11.8), (-3.6, 8.6)), off=((1, 11.2), (2.6, 8.2)), head=('lean', (2, 2.4)), slim=0.85, tail=((2.4, 18.6), (0.6, 16.6), (-1.4, 14.6))),
+    'bow': dict(hip=(-2, 10.4), neck=(4.7, 14), near=((-1.9, 6), (-2.7, 1)), far=((1.3, 6), (1.9, 1)), arm=((3.8, 10.4), (4, 6.8)), off=((5.8, 10.6), (6.2, 7)), head=('bow', (3, 0.9)), slim=0.78, tail=((4.6, 15.6), (2.8, 15), (0.4, 14))),
 }
 
 
@@ -206,7 +204,7 @@ def figure(who, pose, flip=False):
     hip, neck = at(P['hip']), at(P['neck'])
     a0, a1 = W['arm']
     l0, l1 = W['leg']
-    t0, t1 = W['trunk']
+    t0, t1 = (q * P.get('slim', 1) for q in W['trunk'])
     parts = []          # (samples, side, kind) back to front
 
     def leg(q, kind):
@@ -222,9 +220,14 @@ def figure(who, pose, flip=False):
 
     def arm(q, kind, shoulder):
         elbow, hand = at(q[0]), at(q[1])
-        near = (hand[0] + 0.25 * (elbow[0] - hand[0]), hand[1] + 0.25 * (elbow[1] - hand[1]))
+        cuff = 0.45 if who == 'her' else 0.5 if kind == 'arm' else 0.35
+        near = (hand[0] + cuff * (elbow[0] - hand[0]), hand[1] + cuff * (elbow[1] - hand[1]))
         parts.append((rod([hand, hand], 1.0, 1.0)[0], None, 'hand' if kind == 'arm' else 'hand2'))
-        parts.append((*rod([shoulder, elbow, near], a0, a1), kind))
+        if who == 'her':
+            parts.append((*rod([shoulder, elbow, near], a0, a1), kind))
+        else:                             # white on white: his forearm is a part of its own, so that it stands off the upper arm
+            parts.append((*rod([shoulder, elbow], a0, a1), kind))
+            parts.append((*rod([elbow, near], a1, 1.05), 'fore' if kind == 'arm' else 'fore2'))
     d = math.hypot(neck[0] - hip[0], neck[1] - hip[1])
     ux, uy = (neck[0] - hip[0]) / d, (neck[1] - hip[1]) / d
     top = (neck[0] - 1.6 * ux, neck[1] - 1.6 * uy)
@@ -233,7 +236,7 @@ def figure(who, pose, flip=False):
     leg(P['near'], 'leg')
     parts.append((*rod([(hip[0] - 0.8 * ux, hip[1] - 0.8 * uy), top], t1, t0), 'trunk'))
     along = (GX - hip[0]) * ux + (GY - hip[1]) * uy
-    band = parts[-1][0] & (np.abs(along - 1.2) < 0.75)
+    band = parts[-1][0] & (np.abs(GY - hip[1] - 1.1 if who == 'him' and 'slim' not in P else along - 1.2) < 0.75)          # his lies level but in the bow
     parts.append((band, None, 'sash'))
     arm(P['arm'], 'arm', (top[0] - 1.0 * uy * sx, top[1] + 0.6 * ux * sx))
     # a pixel goes to the part that shows most in it
@@ -255,7 +258,7 @@ def figure(who, pose, flip=False):
             i = int(count.argmax())
             grid[(c - MID, HIGH - 1 - r)] = (i, float(sides[r, c][b == i].mean()))
     out = {}
-    order = {'off': 0, 'far': 0, 'leg': 1, 'trunk': 2, 'arm': 3}
+    order = {'off': 0, 'far': 0, 'fore2': 0.5, 'leg': 1, 'trunk': 2, 'arm': 3, 'fore': 4}
     for (x, y), (i, sd) in grid.items():
         kind = parts[i][2]
         if kind == 'shoe':
@@ -268,27 +271,28 @@ def figure(who, pose, flip=False):
             back = kind in ('off', 'far')
             name, main, dark, lit = W['legs'] if kind in ('leg', 'far') else (W['coat'], W['main'], W['shade'], W['lit'])
             step = dark + 0.8 if back else main
-            if sd > 0.45 and not back:
+            if kind in ('fore', 'fore2'):
+                step = lit - (0.0 if kind == 'fore' else 1.0)
+            elif sd > 0.45 and not back:
                 step = lit
             elif sd < -0.45:
                 step = dark
             # a seam where a nearer part lies over this one
             for q in ((x, y + 1), (x - 1, y), (x + 1, y)):
                 if q in grid and parts[grid[q][0]][2] in order and order[parts[grid[q][0]][2]] > order[kind]:
-                    step = dark - (0.6 if back else 0.0)
+                    step = dark - (0.6 if back else 1.4 if who == 'him' and kind not in ('leg', 'far') else 0.0)
             out[(x, y)] = (name, step)
-    # the sash's loose end hangs from its front
+    # the sash's loose end hangs at the side of the hip, at her back
     knot = [q for q, v in out.items() if v[0] == W['sash']]
-    if knot and pose not in ('lean', 'spin', 'stand', 'nod'):
-        x = (min if flip else max)(q[0] for q in knot) - sx
-        y = min([q[1] for q in knot if q[0] == x] or [0])
+    if knot and who == 'her' and pose not in ('stand', 'lean', 'bow'):
+        x = (max if flip else min)(q[0] for q in knot)
+        y = min(q[1] for q in knot if q[0] == x)
         for p in ((x, y - 1), (x, y - 2)):
-            if p in out and out[p][0] in (W['coat'], W['legs'][0]):
-                out[p] = (W['sash'], 4.4)
+            out[p] = (W['sash'], 4.4)
     # the braid, then the head over it
     if who == 'her':
         pts = [at(q) for q in P['tail']]
-        head0 = (neck[0] + P.get('head', ('', (0.3, 3)))[1][0] * sx, neck[1] + 3 * s)
+        head0 = (neck[0] + P.get('head', ('', (0.3, 3)))[1][0] * sx, neck[1] + (P['head'][1][1] if 'slim' in P else 3) * s)
         chain = [head0] + pts
         for (ax, ay), (bx, by) in zip(chain, chain[1:]):
             for t in np.linspace(0, 1, 8):
@@ -297,7 +301,7 @@ def figure(who, pose, flip=False):
     kind, (hx, hy) = P.get('head', ('level', (0.4, 3.1)))
     rows = HEADS[who][kind]
     w = len(rows[0])
-    ink = dict(h=W['hair'], s=('fm_dojo_skin', W['skin']), z=('fm_dojo_skin', W['skin'] - 1.6), e=('fm_dojo_dark', 0.4))
+    ink = dict(h=W['hair'], s=('fm_dojo_skin', W['skin']), z=('fm_dojo_skin', W['skin'] - 1.6), m=('fm_dojo_skin', W['skin'] - 2.0), e=('fm_dojo_dark', 0.4))
     x0 = int(math.floor(neck[0] + hx * sx - w / 2 + 0.5))
     y0 = int(math.floor(neck[1] + hy * s + len(rows) / 2 - 0.5 + 0.5)) - 1
     for j, row in enumerate(rows):
@@ -309,16 +313,12 @@ def figure(who, pose, flip=False):
 
 # ---- the story
 
-# the story in 24 steps from frame 0: (pose, column, facing left, rows nearer to us). She moves on the even frames and he on
+# the story in 24 steps from frame 0: (pose, column, facing left). She moves on the even frames and he on
 # the odd ones, so that each holds a pose for two frames and the two never change together
-HER = [('kick', 27, 0, 0), ('kick', 27, 0, 0), ('spin', 28, 0, 0), ('spin', 38, 1, 0), ('guard2', 43, 1, 0), ('guard', 46, 1, 0),
-       ('crouch', 46, 1, 0), ('spring', 42, 1, 0), ('fly', 35, 1, 0), ('fly', 27, 1, 0), ('land', 18, 1, 0), ('land', 18, 1, 0),
-       ('crouch', 17, 1, 0), ('spin', 17, 0, 0), ('stand', 17, 0, 0), ('nod', 17, 0, 0), ('bow', 17, 0, 0),
-       ('bow', 17, 0, 0), ('stand', 17, 0, 0), ('guard', 17, 0, 0), ('guard', 17, 0, 0), ('guard', 17, 0, 0), ('guard2', 19, 0, 0), ('chamber', 23, 0, 0)]
-HIM = [('lean', 43, 1, 0), ('lean', 43, 1, 0), ('under', 38, 1, 1), ('under', 30, 1, 2), ('under', 23, 1, 1), ('guard', 17, 0, 0),
-       ('crouch', 17, 0, 0), ('dash', 21, 0, 1), ('bound', 29, 0, 2), ('dash', 39, 0, 1), ('land', 45, 0, 0), ('land', 46, 0, 0),
-       ('crouch', 47, 0, 0), ('spin', 47, 1, 0), ('stand', 47, 1, 0), ('stand', 47, 1, 0), ('nod', 47, 1, 0),
-       ('bow', 47, 1, 0), ('bow', 47, 1, 0), ('stand', 47, 1, 0), ('guard', 47, 1, 0), ('guard', 47, 1, 0), ('guard2', 47, 1, 0), ('lean', 43, 1, 0)]
+HER = [('kick', 24, 0), ('kick', 24, 0), ('guard2', 19, 0), ('fly', 19, 0), ('fall', 19, 0), ('guard2', 19, 0)] + [('guard', 19, 0)] * 8
+HER += [('stand', 21, 0), ('lean', 21, 0)] + [('bow', 21, 0)] * 4 + [('lean', 21, 0), ('stand', 21, 0), ('guard', 19, 0), ('chamber', 24, 0)]
+HIM = [('ready', 53, 1)] * 8 + [('guard2', 53, 1), ('leap', 53, 1), ('land', 53, 1), ('guard2', 53, 1), ('ready', 53, 1), ('ready', 53, 1)]
+HIM += [('stand', 55, 1), ('lean', 55, 1)] + [('bow', 55, 1)] * 4 + [('lean', 55, 1), ('stand', 55, 1), ('ready', 53, 1), ('ready', 53, 1)]
 
 
 # ---- the courtyard
@@ -335,7 +335,7 @@ PLAN = {
                 trunk=[(57, 44), (57, 40), (56, 34), (58, 24)], limb=[(56, 36), (52, 33), (49, 30)],
                 crown=[(61, 9, 7.5), (54, 14, 6), (63, 17, 7), (52, 21, 5.5), (59, 23, 6.5), (54, 27, 4.5), (48, 28, 4), (63, 29, 4)]),
 }
-TALL = (1.25, 1.7, 1.05, 1.5, 1.15, 1.75)          # the posts behind them, left to right, in metres
+TALL = 1.25          # the post, in metres
 
 
 def poly(pts):
@@ -396,32 +396,28 @@ def maple(T, P):
     T.step[stray], T.name[stray] = before.step[stray], before.name[stray]
 
 
-def post_at(P, i):
-    """Where post i of the six behind the fighters stands: a ring of fourteen, 2.9 m in radius, seen by one small camera."""
-    turn = math.radians(-64.3 + 25.7 * i)
-    far = 5.9 + 2.9 * math.cos(turn)
-    s = 13 * 5.9 / far
+def post_at(P):
+    """Where the post stands: 2.9 m from the middle of the yard, behind and to the left, seen by one small camera."""
+    turn = math.radians(-64.3)
+    s = 13 * 5.9 / (5.9 + 2.9 * math.cos(turn))
     return 32 + 2.9 * math.sin(turn) * s, P['horizon'] + (P['foot'] - P['horizon']) / 13 * s, s
 
 
-def posts(T, P, shade):
-    for i in (2, 3, 1, 4, 0, 5):
-        x, y, s = post_at(P, i)
-        w = 3 if i in (0, 5) else 2
-        x0, foot, tall = int(round(x - w / 2)), int(round(y)), int(round(TALL[i] * s))
-        for j in range(tall):
-            for c in range(w):
-                if j == tall - 1 and w == 3 and c != 1:
-                    continue
-                step = (6.6, 4.0)[c] if w == 2 else (7.4, 5.4, 2.6)[c]
-                name = 'fm_dojo_wood'
-                if tall - 6 <= j <= tall - 4:          # a band of pale rope
-                    name, step = 'fm_dojo_plaster', step - 1.0
-                T.dot(x0 + c, foot - j, name, step - 0.8 * (j == tall - 1 and w == 2 and c == 1))
-            for c in range(w):
-                q = (int(round(x0 + c + 0.95 * j)), int(round(foot + 0.2 * j)))
-                if 0 <= q[0] < N and 0 <= q[1] < N:
-                    shade[q[1], q[0]] = True
+def post(T, P, shade):
+    x, y, s = post_at(P)
+    x0, foot, tall = int(round(x - 1.5)), int(round(y)), int(round(TALL * s))
+    for j in range(tall):
+        for c in range(3):
+            if j == tall - 1 and c != 1:
+                continue
+            name, step = 'fm_dojo_wood', (7.4, 5.4, 2.6)[c]
+            if tall - 6 <= j <= tall - 4:          # a band of pale rope
+                name, step = 'fm_dojo_plaster', step - 1.0
+            T.dot(x0 + c, foot - j, name, step)
+        for c in range(3):
+            q = (int(round(x0 + c + 0.95 * j)), int(round(foot + 0.2 * j)))
+            if 0 <= q[0] < N and 0 <= q[1] < N:
+                shade[q[1], q[0]] = True
 
 
 def earth(T, P):
@@ -449,10 +445,10 @@ def still(art):
     T.put((YY > P['ground']) & (YY <= P['ground'] + np.where(XX < P['hall']['right'] - 2 + 2 * (YY - P['ground']), 4, 1)), 'fm_dojo_earth', 4.2)          # the hall's own shadow
     shade = np.zeros((N, N), bool)
     G = T.copy()
-    posts(G, P, shade)
+    post(G, P, shade)
     T.step = np.where(shade & (YY > P['ground'] + 1), T.step - 1.6, T.step)
     maple(T, P)
-    posts(T, P, shade)
+    post(T, P, shade)
     return T
 
 
@@ -480,8 +476,15 @@ def whirl(art):
     for i in range(LEAVES):
         u, v, w = (float(_hash(float(i), q, SEED)) for q in (1.0, 2.0, 3.0))
         j = (i + 0.7 * u) / LEAVES
-        out.append((2 * math.pi * (1.6 * j + 0.04 * v), 18 + 10 * j + 8 * (w - 0.5), (4 + 34 * j + 9 * (v - 0.5)) * (1.0 if art else 0.78), -6 + int(4 * u), 32 + int(4 * v), (8.4, 4.6, 7.8, 4.2, 8.6, 5.2)[i % 6]))
+        out.append((2 * math.pi * (1.6 * j + 0.04 * v), 18 + 10 * j + 8 * (w - 0.5), (4 + 34 * j + 9 * (v - 0.5)) * (1.0 if art else 0.78), -6 + int(4 * u), 32 + int(4 * v), (8.4, 6.4, 7.8, 4.6, 8.6, 6.8)[i % 6]))
     return out
+
+
+# leaves that would flash past just where one of the two is about to be: {art: {pixel: the frames without them}}
+LEFT_OUT = {
+    False: {(32, 41): (10,)},
+    True: {},
+}
 
 
 def leaf_at(art, L, p):
@@ -496,6 +499,32 @@ def leaf_at(art, L, p):
     return 32 + r * math.cos(a), foot - 2 + 0.20 * r * math.sin(a) + 5 * (r * 7.3 % 1 - 0.5) - up, 0 < t < 1, math.sin(a) < 0
 
 
+SHOES = {W['shoe'] for W in WHO.values()}
+_FEET = set()
+
+
+def feet():
+    """Where a foot stands at any time of the loop and three pixels round it, as (column, row from the feet's row): no leaf
+    lies there, so none comes and goes under a step."""
+    if not _FEET:
+        for who, track in (('her', HER), ('him', HIM)):
+            for pose, x, flip in set(track):
+                _FEET.update((x + c + a, b - r) for (c, r), v in figure(who, pose, bool(flip)).items() if v in SHOES and r < 3 for a in range(-3, 4) for b in range(-3, 4))
+    return _FEET
+
+
+def under(k):
+    """The pixels right below him while he is in the air, as (column, row from the feet's row): no leaf is there."""
+    pose, x, flip = HIM[(k - 1) // 2 % len(HIM)]
+    if pose not in ('leap', 'land'):
+        return set()
+    low = {}
+    for c, r in figure('him', pose, bool(flip)):
+        low[x + c] = min(r, low.get(x + c, r))
+    return {(x, -r) for x, top in low.items() for r in range(-3, top)}
+
+
+_UNDER = set().union(*(under(k) for k in range(FRAMES)))          # nor does one lie there at any time
 _STILL = {}
 
 
@@ -509,8 +538,8 @@ def scene(art, k):
     ground = T.name == T.index('fm_dojo_earth')
     people = []
     for who, track, step in (('her', HER, k // 2), ('him', HIM, (k - 1) // 2)):
-        pose, x, flip, near = track[step % len(track)]
-        people.append({(x + c, P['foot'] - r + near): v for (c, r), v in figure(who, pose, bool(flip)).items()})
+        pose, x, flip = track[step % len(track)]
+        people.append({(x + c, P['foot'] - r): v for (c, r), v in figure(who, pose, bool(flip)).items()})
     shade = np.zeros((N, N), bool)
     for f in people:
         for (x, y) in f:
@@ -520,13 +549,16 @@ def scene(art, k):
                 shade[q[1], q[0]] = True
     T.step = np.where(shade & ground, np.minimum(T.step, P['sun'] - 1.2), T.step)
     taken = set().union(*people)
+    for f in people:          # nor within three pixels of a hand or a foot
+        taken |= {(x + a, y + b) for (x, y), v in f.items() if v[0] == 'fm_dojo_skin' or v in SHOES for a in range(-3, 4) for b in range(-3, 4)}
     for f in people:          # no leaf beside a face
         top = min(y for _, y in f)
         taken |= {(x + a, y + b) for x, y in f if y < top + 6 for a in range(-3, 4) for b in range(-4, 4)}
     for x, y, s in lying:
-        if (x, y) not in taken:
+        if (x, y) not in taken and (x, y - P['foot']) not in feet() | _UNDER:
             T.dot(x, y, 'fm_dojo_maple', s)
     bare = T.copy()
+    below = under(k)
     for i, L in enumerate(flying):
         p = (k + i % 2) // 2 * 2 - i % 2          # half of the leaves move on even frames, half on odd ones
         p -= FRAMES * (p >= 36)
@@ -535,13 +567,13 @@ def scene(art, k):
         if not art and y < 29 and 9 < x < 55:
             continue
         for q in ([(x, y), (x + 1, y - (p // 2 % 2))] if air and i % 2 else [(x, y)]):
-            if q not in taken:
+            if q not in taken and (q[0], q[1] - P['foot']) not in (below if air else feet() | _UNDER) and k not in LEFT_OUT[art].get(q, ()):
                 T.dot(*q, 'fm_dojo_maple', L[5])
     q = (k - 30) % FRAMES // 2          # the one leaf that falls while they stand on guard
     if 0 <= q < 9:
         x, y = P['falls'][0] + int(round(2.2 * math.sin(0.9 * q))), P['falls'][1] + int(round(q * (P['foot'] + 2 - P['falls'][1]) / 8))
         for c in (0, 1):
-            if (x + c, y) not in taken:
+            if (x + c, y) not in taken and (x + c, y - P['foot']) not in below:
                 T.dot(x + c, y, 'fm_dojo_maple', 6.4 + c)
     for f in people:
         for (x, y), v in f.items():
