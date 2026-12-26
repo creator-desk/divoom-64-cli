@@ -12,8 +12,8 @@ dark at its frame, glowing brightest in its middle, every other tile a little di
 reads as a checkerboard; each row runs through magenta, amber, violet and teal, and the far
 rows fade into the haze. Over the floor's back edge the haze glows rose and violet with the
 floor's light, and three dancers of our own stand against it in silhouette, spaced across the
-floor with air round the ball: dark shapes, every limb at least two pixels thick and every
-head round on a narrow neck, each rimmed in the colour of the tile it stands on, strongly on
+floor with air round the ball: dark shapes, every limb at least two pixels thick (the small
+woman's upper arms one) and every head round on a narrow neck, each rimmed in the colour of the tile it stands on, strongly on
 the side toward the middle of the room and on top. At the front left a man in flared trousers
 with both arms up in a V, clear of his head; at the front right a woman turning, one arm raised
 clear of her head and the other held out level, her skirt and long hair swinging; at the back
@@ -30,8 +30,11 @@ The loop is two bars of the tune (20 frames of 200 ms, 120 bpm: a beat is 2.5 fr
 - each tile swaps to the colour two along and back once each in the loop (every 2 s), the
   change spreading outward from under the ball in slow rings, so no step changes more than 5
   of the 44 tiles; the haze, the ball's lower facets and the dancers' rims follow the tiles;
-- the dancers move a beat a pose, each pose held two or three frames: knees bent on beats one
-  and three, a step to one side on two and to the other on four; the woman at the front turns
+- the dancers move a beat a pose, each pose held two or three frames: on beats one and three
+  both feet are on the floor and one knee is bent, on two the weight is on one leg and the other
+  foot is lifted, on four the other way round, and a foot that is down stays on its pixels; two
+  legs show in every pose, the one toward the room rimmed and the other plain, at the front a
+  tone lighter than the floor's joints; the woman at the front turns
   once a bar (front, side on, her back, side on), and the woman at the back throws her arm up
   on the first beat of each bar (frames 0-1 and 10-11).
 No pixel changes faster than twice a second, over the loop or in a single flicker: the dancers'
@@ -463,8 +466,6 @@ def man_arms_up(k):
     hx = -0.35 * u
     sh = []
     for side in (-1, 1):
-        sh += limb('leg', [(side * 1.5 + hx, -11.2 + b), (side * 2.2 + 0.3 * hx, -5.8 + 0.6 * b),
-                           (side * 3.0, -0.7)], 1.3, 1.7)
         sh += limb('arm', [(side * 3.1 + u, -18.6 + b), (side * 4.5 + u, -22.2 + b),
                            (side * 5.7 + 1.1 * u, -26.3 + b)], 1.25, 1.2)
         sh.append(('disc', 'hand', side * 5.9 + 1.1 * u, -27.0 + b, 1.3, 1.35))
@@ -494,9 +495,6 @@ def woman_twirl(k):
     w = 0.66 if side_on else 1.0
     u = 0.4 * sw
     sh = []
-    for side in (-1, 1):
-        sh += limb('leg', [(side * 1.2 * w, -8.5), (side * 1.55 * w, -0.8)], 1.2, 1.15)
-        sh.append(('cap', 'leg', side * 1.5 * w, -0.6, side * 1.5 * w + 1.1, -0.4, 0.8, 0.8))
     hem = (5.2 + 1.0 * abs(sw)) * (0.8 if side_on else 1.0)
     sh.append(('poly', 'skirt', [(-2.0 * w + u, -14.0), (2.0 * w + u, -14.0), (hem + 1.8 * sw, -7.4),
                                  (1.2 * sw, -6.7), (-hem + 1.8 * sw, -7.4)]))
@@ -505,9 +503,10 @@ def woman_twirl(k):
     sh.append(('cap', 'body', u, -19.5, u, -20.9, 0.95, 0.95))
     sh.append(('disc', 'head', u + 0.2 * mx, -22.8, 2.0 * (0.92 if side_on else 1.0), 2.25))
     sh.append(('cap', 'hair', u - 0.2 * mx, -23.2, u - 1.0 * sw - 1.0 * mx, -18.4, 1.7, 1.35))
-    # the raised arm, on her left, a clear gap between it and her head
-    sh += limb('arm', [(-2.5 * w * mx + u, -19.0), (-4.9 * mx + u, -22.4), (-4.6 * mx + u, -27.6)], 1.25, 1.15)
-    sh.append(('disc', 'hand', -4.6 * mx + u, -28.2, 1.25, 1.3))
+    # the raised arm, on her left, its elbow well out and a clear gap between it and her head
+    ax = -2.5 * w * mx + u
+    sh += limb('arm', [(ax, -19.0), (ax - 4.0 * mx, -20.4), (ax - 1.8 * mx, -25.1)], 1.25, 1.15)
+    sh.append(('disc', 'hand', ax - 1.5 * mx, -25.9, 1.4, 1.3))
     # the other held out level at her right; side on it points at us, so it is short
     reach = 2.0 if side_on else REACH
     sh += limb('arm', [(2.5 * w * mx + u, -18.8), ((2.5 + 0.55 * reach) * mx + u, -19.4),
@@ -518,44 +517,90 @@ def woman_twirl(k):
 REACH = 4.4                       # how far the twirler's held-out arm reaches, facing us or away
 
 
-THROW = [1, 0, 0, 0]              # her arm goes up on the first beat of each bar (frames 0-1, 10-11)
-THROW_SIDE = -1                   # which arm goes up: 1 her right (our right), -1 her left (ours)
 SWAY_PHASE = 0                    # beats her step side to side runs behind the man's
 
 
 def woman_throw(k):
-    """A woman in a short dress with a big round head of hair, stepping side to side, who throws
-    one arm straight up, well clear of her head, on the first beat of each bar. She stands at the
+    """A woman in a short dress with a big round head of hair, stepping side to side. Her arms are
+    in ARMS: bent and clear of her body on every beat, one thrown up on the first of each bar. She stands at the
     back of the floor, drawn smaller, so her shapes are made thicker to stay two pixels wide, and
     her neck is narrow so her head stays round and clear."""
     s = SEG[k % BAR]
     u = STEP[(s + SWAY_PHASE) % 4] * 1.1
     b = DIP[s] * 0.8
-    t = THROW_SIDE
     sh = []
-    for side in (-1, 1):
-        sh += limb('leg', [(side * 1.3 - 0.3 * u, -9.0 + b), (side * 1.8, -0.7)], 1.55, 1.5)
     sh.append(('poly', 'skirt', [(-2.2 - 0.3 * u, -13.4 + b), (2.2 - 0.3 * u, -13.4 + b), (4.4 - 0.6 * u, -7.6 + b),
                                  (-4.4 - 0.6 * u, -7.6 + b)]))
     sh.append(('poly', 'body', [(-3.2 + u, -19.8 + b), (3.2 + u, -19.8 + b), (2.0, -12.8 + b), (-2.0, -12.8 + b)]))
     sh.append(('cap', 'body', u, -19.5 + b, u, -21.2 + b, 0.95, 0.95))
     sh.append(('disc', 'head', u, -24.0 + b, 2.95, 2.95))
-    for side in (-1, 1):
-        if THROW[s] and side == t:
-            sh += limb('arm', [(side * 3.0 + u, -19.2 + b), (side * 5.9 + u, -23.4 + b), (side * 6.3 + u, -29.0 + b)],
-                       1.55, 1.45)
-            sh.append(('disc', 'hand', side * 6.35 + u, -29.8 + b, 1.6, 1.7))
-        else:
-            sh += limb('arm', [(side * 2.9 + u, -18.9 + b), (side * 3.7 + 0.6 * u, -15.2 + b),
-                               (side * 3.5 + 0.3 * u, -11.4 + b)], 1.55, 1.45)
     return sh
 
+
+# The legs, drawn pixel by pixel in the panel's own columns, a pose a beat: from the first row
+# down, the columns of the leg on our left and of the one on our right. On two and
+# four the weight is on one leg, straight, and the other's foot is off the floor, its knee out;
+# on one and three that foot is down again, its knee still bent. A foot that is down is always
+# on the same pixels.
+def legs(first, *beats):
+    out = []
+    for beat in beats:
+        px = {}
+        for j, row in enumerate(beat.split('/')):
+            for part, leg in zip(('leg', 'leg2'), row.split('|')):
+                if leg.strip():
+                    a, b = (int(c) for c in leg.split('-'))
+                    px.update({(x, first + j): part for x in range(a, b + 1)})
+        out.append(px)
+    return out
+
+
+LEGS = {
+    man_arms_up: legs(
+        53,
+        '4-6|7-9/4-6|7-9/4-5|8-9/4-5|9-10/4-5|9-10/4-5|9-10/3-5|8-10/3-5|8-10/3-5|8-10/3-5|8-10/3-5|8-10',
+        '4-5|7-8/4-5|7-8/3-4|7-8/2-3|8-9/1-3|8-9/1-3|8-9/2-4|8-10/2-4|8-10/3-5|8-10/3-5|8-10/|8-10',
+        '4-6|7-9/4-6|7-9/4-5|8-9/3-4|8-9/3-4|8-9/3-4|8-9/3-5|8-10/3-5|8-10/3-5|8-10/3-5|8-10/3-5|8-10',
+        '5-6|8-9/5-6|8-9/5-6|9-10/4-5|10-11/4-5|10-12/4-5|10-12/3-5|9-11/3-5|9-11/3-5|8-10/3-5|8-10/3-5|'),
+    woman_twirl: legs(
+        57,
+        '54-55|58-59/55-56|59-60/55-56|59-60/54-55|58-59/54-55|58-59/53-55|58-60',
+        '53-55|58-59/52-54|58-59/52-53|58-59/52-53|58-59/51-53|58-59/|58-60',
+        '54-55|57-58/53-54|57-58/53-54|57-58/54-55|58-59/54-55|58-59/53-55|58-60',
+        '54-55|57-59/54-55|58-60/54-55|59-60/54-55|59-60/54-55|59-61/53-55|'),
+    woman_throw: legs(
+        43,
+        '16-17|20-21/16-17|21-22/16-17|21-22/16-17|21-22/16-17|20-21/15-17|20-22',
+        '16-17|20-21/15-16|20-21/14-15|20-21/15-16|20-21/15-17|20-21/|20-22',
+        '16-17|20-21/15-16|20-21/15-16|20-21/15-16|20-21/16-17|20-21/15-17|20-22',
+        '16-17|20-21/16-17|21-22/16-17|22-23/16-17|21-22/16-17|20-22/15-17|'),
+}
+
+# The arms of the woman at the back, drawn the same way: row by row from the shoulders (or a raised
+# hand) down, every span of columns, an r where the rim's light falls. The elbows are out, light shows between arm and body, and the
+# hands are at chest height beside her, but for the arm she throws up on the first beat.
+def arms(first, *rows):
+    out = {}
+    for j, row in enumerate(rows):
+        for span in row.split():
+            a, b = (int(c) for c in span.rstrip('r').split('-')) if '-' in span else [int(span[:-1])] * 2
+            out.update({(x, first + j): 'rim' if span[-1] == 'r' else 'arm2' for x in range(a, b + 1)})
+    return out
+
+
+ARMS = {woman_throw: [
+    arms(29, '13-14 15r', '13-14 15r', '13-13 14r', '12-12 13r', '12-12 13r', '12-15 23-23 24r',
+         '14-16 21-22 24r', '22-22 24r', '22-23', '22-23'),
+    arms(34, '12-13 14r 23-23 24r', '12-13 14r 16-17 22-22 24r', '13-13 14r 16-16 22-22 24r', '14-15 22-23', '15-15 22-23'),
+    arms(34, '11-12 13r 23-23 24r', '11-12 13r 15-16 21-22 24r', '12-12 13r 15-15 22-22 24r', '13-14 22-23', '14-14 22-23'),
+    arms(34, '11-12 13r 23-23 24r', '11-12 13r 15-15 20-22 24r', '12-12 13r 15-15 22-22 24r', '13-14 22-23', '14-14 22-23'),
+]}
 
 # (pose, feet x, feet y, scale)
 DANCERS = [(man_arms_up, 7.0, 63.0, 0.9), (woman_twirl, 56.5, 63.0, 0.9), (woman_throw, 19.0, 48.0, 0.69)]
 
-TONE = {'leg': '#0D0816', 'body': '#140C20', 'skirt': '#1A0E24', 'arm': '#120A1E', 'hand': '#120A1E',
-        'head': '#140C1E', 'hair': '#0C0612'}
+TONE = {'leg': '#0D0816', 'leg2': '#0D0816', 'body': '#140C20', 'skirt': '#1A0E24', 'arm': '#120A1E', 'arm2': '#120A1E',
+        'rim': '#120A1E', 'hand': '#120A1E', 'head': '#140C1E', 'hair': '#0C0612'}
 
 
 def dancers_frame(k):
@@ -563,10 +608,14 @@ def dancers_frame(k):
     out = []
     for (pose, fx, fy, s) in sorted(DANCERS, key=lambda d: d[2]):
         i, j, _, _ = tile_at(fx + 0.5, fy - 0.5)
-        out.append((raster(pose(k), fx, fy, s), (i, max(0, min(ROWS - 1, j)))))
+        px = dict(LEGS[pose][SEG[k % BAR]])
+        px.update(ARMS[pose][SEG[k % BAR]] if pose in ARMS else {})
+        px.update(raster(pose(k), fx, fy, s))
+        out.append((px, (i, max(0, min(ROWS - 1, j)))))
     return out
 
 
+OTHER = '#2C1D3E'
 RIM_IN, RIM_TOP, RIM_OUT = 0.72, 0.5, 0.32      # the rim's strength: toward the middle, on top, outside
 
 
@@ -576,7 +625,7 @@ def shade_dancers(figs, k):
     the room and on tops that face up (not the steps of a slanting arm, so an arm keeps a dark
     side), and fainter on the outer side where the shape is wide enough to keep its dark middle
     (never a head's, which would read as a ring); in front of the floor only a faint rim shows,
-    as the tiles behind outline the legs already."""
+    as the tiles behind outline the legs already. Of two legs only the one toward the middle is rimmed."""
     out = {}
     for px, (ti, tj) in figs:
         rim = TILE[tile_name(ti, tj, k)][2]
@@ -585,7 +634,11 @@ def shade_dancers(figs, k):
             inward = 1 if x < VX else -1
             toward, away = (x + inward, y), (x - inward, y)
             up = y <= FLOOR_TOP
-            if toward not in px:
+            if part == ('leg' if inward == 1 else 'leg2'):
+                c = OTHER if tj < 2 else c              # the other leg: no rim; at the front a tone lighter
+            elif part in ('arm2', 'rim'):
+                c = mix(c, rim, RIM_IN) if part == 'rim' else c
+            elif toward not in px:
                 c = mix(c, rim, RIM_IN if up else 0.3)
             elif up and not any((x + dx, y - 1) in px for dx in (-1, 0, 1)):
                 c = mix(c, lit(rim, 1.15), RIM_TOP)          # a top that faces up: heads, shoulders, hands
@@ -655,6 +708,14 @@ def sparkle_light(v, spots, drop=()):
 
 
 SPOT_C = '#FFF4E2'
+# The sparkles kept, by version: the first of the candidates that make no pixel blink too fast, as
+# they fell out for the approved picture. Written down, so that a changed dancer moves no sparkle.
+GLINTS = {False: [0, 2, 3, 4, 5, 6, 7, 9, 10, 12, 13, 15, 16, 17, 22, 23, 24, 25, 27, 28],
+          True: [0, 1, 3, 4, 5, 6, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 27, 28, 30, 34, 38, 39, 42,
+                 44, 45, 46, 49, 51, 53, 54, 56, 57, 59, 60, 64, 70]}
+HUSHED = {(31, 29), (26, 40), (33, 31), (28, 31), (35, 32),
+          (30, 8), (38, 14), (31, 9), (34, 15), (33, 11), (34, 11), (35, 11), (30, 11)}
+
 SPOTS = {False: 20, True: 40}      # the sparkles on the face and in the art version
 
 
@@ -937,7 +998,7 @@ def paint(v):
     unders = [under(k) for k in range(FRAMES)]
     star_light = [stars(flares[k]) for k in range(FRAMES)]
 
-    hushed = set()       # pixels where a glint's star arms would make the light blink too fast
+    hushed = HUSHED      # pixels where a glint's star arms would make the light blink too fast
 
     def sparkle_frames(drop):
         light, who = sparkle_light(v, spots, drop)
@@ -957,9 +1018,6 @@ def paint(v):
             out.append(f)
         return out, who
 
-    # drop any spot that makes a pixel blink faster than the limit (a pixel already that fast
-    # without the sparkles is the dancers' or the floor's, and no spot is blamed for it), then
-    # keep the first SPOTS of those left
     def composed(sp):
         comp = []
         for k in range(FRAMES):
@@ -971,17 +1029,7 @@ def paint(v):
 
     already = unsafe(composed([{}] * FRAMES))
     v.already = sorted(already)
-    drop = set()
-    for _ in range(16):
-        sparkle, who = sparkle_frames(drop)
-        fast = unsafe(composed(sparkle)) - already
-        bad = {si for p in fast for si in who.get(p, ())}
-        stars_bad = {p for p in fast if any(p in star_light[k] for k in range(FRAMES))} - hushed
-        if not bad and not stars_bad:
-            break
-        drop |= bad
-        hushed |= stars_bad
-    keep = [si for si in range(len(spots)) if si not in drop][:SPOTS[v.art]]
+    keep = GLINTS[v.art]
     drop = set(range(len(spots))) - set(keep)
     sparkle, who = sparkle_frames(drop)
     comp = composed(sparkle)
@@ -1064,8 +1112,79 @@ def crop(box, frames=tuple(range(FRAMES)), name='zoom-crop.png', scale=12, art=F
 KEEP = sorted({mk.stops_colour(mk.SKY_TOP, y).upper() for y in range(mk.SKY_TOP[-1][0] + 1)})
 
 
+# The approved picture's palette: the middle of each of its colours (red, green, blue), beside
+# KEEP. Every colour goes to the nearest, as the fit that found them did, so a change to one
+# figure leaves every other pixel as it was.
+PALETTE = """
+29.6 19.5 48.5, 254.4 254.3 254.4, 188.9 141.1 77.7, 90.3 88.5 115.4, 85.0 168.3 167.2, 132.4 70.2 19.9, 191.3
+52.6 150.4, 186.3 185.9 208.7, 116.2 76.2 197.7, 16.4 89.9 100.0, 56.0 48.4 72.3, 129.7 29.6 105.3, 142.9 142.3
+155.0, 82.1 40.4 21.8, 13.2 8.2 22.2, 81.2 45.1 155.2, 247.2 99.8 193.9, 74.0 16.6 65.9, 172.8 100.8 38.4, 162.0
+124.0 244.0, 232.3 208.5 169.3, 74.3 72.3 97.6, 129.4 74.6 123.8, 35.7 124.0 132.6, 85.9 62.4 43.9, 16.7 50.6
+65.8, 42.8 21.5 80.8, 139.9 107.2 73.9, 43.4 21.2 20.8, 43.2 73.6 81.1, 89.4 44.2 81.3, 109.0 62.1 106.4, 228.3
+164.4 86.6, 234.1 233.9 247.0, 198.4 171.4 144.4, 106.7 80.0 154.9, 62.5 32.7 116.8, 123.7 65.8 46.0, 98.1 196.0
+196.6, 112.6 114.8 130.7, 73.8 128.2 138.7, 157.0 48.6 127.6, 227.7 82.2 178.7, 130.5 100.0 191.2, 163.4 137.7
+114.3, 44.8 31.2 62.0, 188.8 79.4 152.2, 71.9 44.3 78.8, 24.7 14.7 36.5, 148.0 28.2 117.2, 64.3 31.5 25.9, 253.3
+243.1 223.2, 35.1 32.3 47.4, 56.6 151.6 160.9, 42.0 96.0 115.6, 101.7 50.8 13.8, 148.8 108.8 230.0, 88.4 58.0
+90.6, 39.4 79.5 104.3, 9.7 19.8 32.2, 159.1 103.4 65.0, 59.9 13.4 55.1, 35.6 17.4 66.5, 162.2 161.8 182.1, 230.1
+220.7 209.4, 68.9 51.8 97.9, 34.8 23.2 46.4, 185.6 121.8 53.9, 203.2 131.0 59.8, 120.2 77.8 111.8, 20.2 38.9
+56.6, 79.2 46.0 136.0, 119.1 173.2 178.2, 109.3 21.8 90.6, 31.2 58.7 80.9, 149.8 79.3 133.4, 170.6 114.2 79.0,
+141.2 78.1 105.4, 26.3 22.8 40.2, 94.0 79.6 98.4, 139.5 81.7 51.2, 213.6 142.9 181.4, 19.4 10.9 30.9, 89.4 145.9
+162.0, 11.8 70.6 80.8, 58.0 115.7 131.3, 149.0 81.4 26.5, 24.4 108.7 119.8, 34.8 9.0 35.5, 128.8 88.6 211.2,
+62.5 39.7 73.5, 217.8 217.5 232.7, 110.8 70.1 176.9, 92.6 57.6 149.3, 113.4 87.0 130.8, 204.2 181.9 160.8, 94.0
+48.8 38.2, 96.3 64.4 97.4, 45.6 135.5 142.6, 92.5 18.9 78.2, 180.6 43.4 142.0, 70.3 35.0 14.4, 205.8 63.2 161.4,
+52.6 27.1 94.3, 120.4 67.1 97.1, 107.6 78.3 54.8, 79.3 50.3 86.6, 63.2 44.2 34.8, 105.4 89.4 105.9, 76.2 63.0
+84.3, 121.4 86.3 183.5, 165.0 199.4 206.5, 33.2 52.8 63.0, 126.8 111.0 97.4, 9.3 43.0 53.2, 112.6 57.2 40.5,
+129.1 127.4 142.8, 146.0 65.2 127.3, 67.3 103.8 109.9, 63.3 28.6 56.7, 175.2 174.6 190.9, 54.5 90.8 104.0, 104.3
+74.0 123.2, 48.9 78.0 89.6, 93.2 66.7 51.6, 65.4 159.4 162.6, 22.1 11.9 42.3, 68.4 36.1 130.3, 122.0 70.2 118.8,
+202.6 202.1 217.9, 181.2 71.3 145.9, 198.6 111.0 165.1, 137.0 49.4 117.9, 96.4 27.1 87.0, 54.1 35.9 68.2, 37.1
+24.9 56.9, 132.6 80.0 113.3, 89.7 62.6 106.1, 99.7 65.1 160.8, 114.8 92.7 160.2, 120.8 62.3 17.2, 124.1 83.4
+119.0, 23.0 10.9 19.2, 149.7 105.8 138.2, 33.8 70.7 94.7, 85.3 70.9 91.1, 189.5 114.0 46.6, 189.4 134.0 61.5,
+226.3 180.3 131.3, 75.8 38.9 35.6, 75.8 120.3 125.8, 194.9 141.6 100.4, 65.7 34.4 103.6, 200.0 148.7 73.0, 57.1
+27.3 13.4, 167.2 159.9 162.4, 34.0 16.3 16.4, 109.0 76.9 117.3, 198.7 190.6 189.2, 130.3 68.8 107.1, 14.0 32.2
+45.6, 106.6 65.9 188.5, 126.2 86.2 192.4, 105.6 69.2 102.2, 136.5 90.7 126.9, 118.0 26.7 99.0, 66.3 54.6 78.1,
+112.8 73.8 107.9, 106.6 59.5 91.2, 101.1 56.7 100.5, 28.1 45.0 66.3, 128.3 111.7 124.6, 49.4 39.3 64.6, 213.4
+203.0 192.8, 11.4 62.8 73.8, 64.7 44.3 86.2, 48.1 11.6 45.8, 112.9 100.3 115.9, 50.6 27.3 82.2, 81.9 34.9 74.6,
+186.9 66.7 153.9, 174.1 112.7 45.6, 54.4 27.6 106.7, 13.7 81.1 91.7, 32.1 21.4 47.3, 100.6 161.4 167.2, 116.9
+66.1 112.5, 187.4 178.9 175.2, 121.2 102.9 86.3, 27.9 17.6 51.1, 64.5 122.3 137.8, 150.0 149.1 172.7, 139.4 70.4
+116.7, 86.6 55.3 96.4, 145.4 39.4 118.8, 10.4 5.2 18.0, 177.9 127.2 86.3, 162.6 97.8 34.2, 13.1 25.0 38.8, 79.4
+133.6 153.1, 118.6 75.9 128.9, 191.7 160.4 128.9, 166.2 149.1 147.9, 98.0 68.7 111.7, 173.9 55.9 143.8, 49.0
+104.6 122.0, 52.0 144.8 152.3, 169.0 130.0 249.6, 251.1 246.2 239.4, 102.6 79.9 142.1, 153.4 96.6 59.2, 96.2
+52.0 87.4, 40.1 60.5 72.9
+"""
+# the few colours halfway between two of them, which the figures above round to the other
+HALFWAY = {'#141D29': '#0D1927', '#1D1433': '#1C1233', '#1F1535': '#1C1233', '#211735': '#20152F',
+            '#251217': '#2B1515', '#322645': '#362444', '#322746': '#362444', '#323949': '#383048',
+            '#332240': '#312741', '#362D42': '#312741', '#382849': '#362444', '#3F2F4A': '#383048',
+            '#463359': '#453462', '#474758': '#4A4862', '#49395B': '#453462', '#4A4957': '#4A4862',
+            '#4C3151': '#4F3257', '#4E395D': '#573760', '#534157': '#4C3F54', '#5E4569': '#624570',
+            '#5E485F': '#5E5062', '#5F3A5A': '#603457', '#613D59': '#603457', '#67476C': '#624570',
+            '#6B3F64': '#6D3E6A', '#72A8A5': '#65A1A7', '#7A4D77': '#7A4677', '#7C5583': '#715783',
+            '#835879': '#7C5377', '#864A62': '#82456B', '#875181': '#885B7F', '#8A4D74': '#8B4675',
+            '#8B7984': '#80707D'}
+
+
+def fitted(v):
+    """Move every colour of a painted version to the palette."""
+    import numpy as np
+    inks = np.array([[float(a) for a in c.split()] for c in PALETTE.split(',')])
+    seen = dict(HALFWAY, **{c: c for c in KEEP})
+
+    def ink(c):
+        if c.upper() not in seen:
+            seen[c.upper()] = mk.hexc(inks[np.argmin(((inks - np.array(mk.rgb(c), float)) ** 2).sum(1))])
+        return seen[c.upper()]
+    for plane in (v.back, v.base):
+        for p, c in plane.px.items():
+            plane.px[p] = C(ink(c[1]))
+    for _, frames, _ in v.anims:
+        for f in frames:
+            for p in f:
+                f[p] = ink(f[p])
+
+
 def paint_noted(v):
     paint(v)
+    fitted(v)
     print('art' if v.art else 'face', 'sparkles:', v.notes, 'unsafe before the sparkles:', v.already,
           'pixel-frames held:', v.held)
 
