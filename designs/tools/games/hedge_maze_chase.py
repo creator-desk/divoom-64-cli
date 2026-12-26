@@ -1,13 +1,15 @@
-"""hedge-maze-chase: Hedge Maze, a maze game of our own, seen from above: a clipped hedge maze
-in a garden at night, its gravel paths indigo under the moon and lanterns glowing on the hedges.
-A brown field mouse races through it, eating the trail of crumbs that shows its way, and the
-maze goes by as it runs (5 px a frame, 100 px round, so the loop has no join). A ginger tabby
-sits in its lane: the mouse darts up a passage a nose short of it and comes out at a crossroads
-under a dark passage where a tuxedo cat waits, only its eyes showing. The tuxedo pounces and
-lands where the mouse was a moment before, looks after it, and slinks back up into the dark;
-the tabby watches it run along overhead and turns round to look for it when it drops back down
-behind; a calico pacing the next lane, beyond a hedge, never sees it go by. On the face the maze
-fades into the dark under the clock; in the art version it fills the panel, the tuxedo waits in
+"""hedge-maze-chase: Hedge Maze, a maze game of our own, seen from above: a clipped hedge maze in
+a garden at night, its gravel paths indigo under the moon and lanterns glowing on the hedges. A
+brown field mouse races through it, eating the trail of crumbs that shows its way, and the maze
+goes by as it runs (5 px a frame, 100 px round, so the loop has no join). A ginger tabby sits in
+its lane: the mouse darts up a passage a nose short of it and comes out at a crossroads under a
+dark passage where a tuxedo cat waits, only its eyes showing. The tuxedo crouches, its hips
+swaying behind its low head, and pounces with one paw after the other; the mouse is already past,
+untouched, and the cat lands where it was a moment before, looks after it, and slinks back up
+into the dark; the tabby watches the mouse run along overhead and turns round to look for it when
+it drops back down behind; a calico pacing the next lane, beyond a hedge, never sees it go by. On
+the face the maze fades into the dark under the clock, and of the pounce only the cat's head and
+the edge of its back come out of it; in the art version it fills the panel, the tuxedo waits in
 full view in the lane above, and the score line runs along the top.
 
 Everything in the maze is drawn as a strip of the world W px round and moved CAM px a frame;
@@ -188,16 +190,7 @@ TUX_SIT = {'ahead': ['.l.......l.',
                      'lkkkwwwkkkK',
                      'lkkwwkwwkkK',
                      'kkwwk.kwwkK']}
-POUNCE = ['.l.......l.',
-          '.lk.....kl.',
-          '.lkkkkkkkK.',
-          'lkgGkkkgGkK',
-          'lkkkkwkkkkK',
-          'wwkkwnwkkww',
-          'ww.kkwkkKww',
-          '...kkkkK...',
-          '....kkK....',
-          '....lK.....']
+# crouching to pounce: its head low, its back and hips behind it, higher up, its tail to the right
 CROUCH = ['l.........l',
           'lk.......kl',
           'lkkkkkkkkkK',
@@ -205,6 +198,52 @@ CROUCH = ['l.........l',
           'kkkkkwkkkkK',
           '.kkkwnwkkK.',
           'ww.kwwwkKww']
+HIPS = ['...llllK....kk',
+        '..lKKKKKK....Kk',
+        '.lKKKKKKKK...KK',
+        '.lKKKKKKKKKKKK.',
+        '.lKKKKKKKKKKK..',
+        '..KKKKKKK......',
+        '..KKKKKKK......']
+# the pounce, down out of the passage: its head foreshortened, its back and hips behind it on the
+# right with the tail up, and its front paws stretched out one after the other
+LEAP = ['l.......l',
+        'lk.....kl',
+        'lkkkkkkkK',
+        'kgGkkkgGK',
+        'kkkkwkkkK',
+        '.kkwnwkK.',
+        '..kwwwK..']
+LEAP_BODY = ['.........kk..',
+             '..........Kk.',
+             '..........KK.',
+             '...llllll.KK.',
+             '..lKKKKKKKKK.',
+             '..KKKKKKKKKKK',
+             '..KKKKKKKKKKK',
+             '..KKKKKKKKKKK',
+             '.......KKKKKK',
+             '.......KKKKKK',
+             '........KKKK.',
+             '........kkkk.']
+PAWS = {'first': ['........kww',
+                  '..kk.......',
+                  '..kk.......',
+                  '..kk.......',
+                  '..ww.......'],
+        'second': ['.kk....',
+                   '.kkkk..',
+                   '.kkww..',
+                   '.kk....',
+                   '.kk....',
+                   '.ww....']}
+# on the clock version, in the dark: beside its head only the moonlit edge of its back
+BACK_EDGE = ['.............',
+             '.........ll..',
+             '.........KKl.',
+             '.........KKKl',
+             '.........KKKl',
+             '.........KKK.']
 BACK = ['.l.......l.',
         '.lK.....Kl.',
         '.lkkkkkkkK.',
@@ -225,6 +264,7 @@ EYES = {'open': ['K.......K',
                  '.........',
                  '.gg...gg.',
                  '.GG...GG.'],
+        'slit': ['.gg...gg.'],
         'shut': ['K.......K',
                  'KK.....KK',
                  '.........',
@@ -234,6 +274,24 @@ EYES = {'open': ['K.......K',
 
 def tux(rows):
     return outlined(sprite(rows, TUX), OUTLINE)
+
+
+def crouching(sway, low):
+    """The tuxedo crouched, its hips swaying: sway px to the side, low px down."""
+    return merged(outlined(at(sprite(HIPS, TUX), sway, low - 5), OUTLINE), tux(CROUCH))
+
+
+def leaping(paw):
+    """The tuxedo in its pounce, its first or its second front paw ahead of the other. It fills the
+    passage: no outline where its hips meet the hedge."""
+    body = outlined(at(sprite(LEAP_BODY, TUX), 0, -6), OUTLINE)
+    return merged({p: c for p, c in body.items() if p[0] < len(LEAP_BODY[0])},
+                  outlined(at(sprite(PAWS[paw], TUX), 0, 5), OUTLINE), tux(LEAP))
+
+
+def leaning_out():
+    """The tuxedo's head out of the dark, and the edge of its back behind it."""
+    return merged(sprite(BACK_EDGE, TUX), tux(LEAP))
 
 
 # ---- the maze: the world goes by CAM px a frame and comes round every W px
@@ -479,25 +537,29 @@ def tux_at(k, lay):
     feet = lay.feet[1]
     if 9 <= k <= 11:
         return tux(TUX_SIT['right']), feet - 11
-    if k == 8:
-        return tux(POUNCE), feet - 10
+    if k in (7, 8) and not lay.art:
+        return leaning_out(), k + 20
+    if k in (7, 8):
+        return (leaping('first'), 26) if k == 7 else (leaping('second'), 28)
     if 12 <= k <= 14:
         return tux(BACK), feet - 2 - 6 * (k - 12) - 10
     if lay.art:
         top = lay.feet[2] - 11
-        if k == 7:
-            return tux(CROUCH), 27
         if k in (5, 6):
-            return tux(CROUCH), 23
+            return (crouching(0, 0), 23) if k == 5 else (crouching(-1, 1), 22)
         return tux(TUX_SIT['ahead']), top
-    if k == 7:
-        return tux(CROUCH), 28
-    eyes = 'shut' if k == 18 else 'wide' if 4 <= k <= 6 else 'open'
+    if k == 6:                            # clear of the mouse's nose
+        return sprite(EYES['slit'], TUX), 28
+    eyes = 'shut' if k == 18 else 'wide' if 4 <= k <= 5 else 'open'
     return sprite(EYES[eyes], TUX), 28
 
 
 GLOWS = {TUX['g'], TUX['G'], *LAMP_PAL.values()}
 DUST = ('#7078A8', '#4E5684')
+# Dimmed colours a level or two apart, drawn as one: the two versions together then stay within the
+# 240 colours a scene may have, and no colour is fitted anew.
+SAME = {'#120D1B': '#130D1B', '#EE84A5': '#EE85A5', '#93969E': '#B1B3BC',
+        '#111421': '#121523', '#AA617A': '#B45C7A', '#A2A5AE': '#B1B3BC'}
 
 
 def action(v, lay):
@@ -543,6 +605,7 @@ def action(v, lay):
         for (x, y), col in clip(d, 0, lay.top, N - 1, N - 1).items():
             if not v.art and y < 38 and col not in GLOWS:
                 col = mix(col, dark, 0.55 * min(1.0, (38 - y) / 10) ** 1.3)
+                col = SAME.get(col, col)
             f[(x, y)] = col
         out.append(f)
     return out
