@@ -14,7 +14,11 @@ distance in rows from eye level at the panel's edge, and line_y() gives its row 
 street in front, level, so one drawing of each player serves everywhere. On the face the street lies lower, the roofs
 stay under row 28, and the mountain rises at the right, beside the clock.
 
-How it is kept calm. Everything changes on even frames only, so each pose lasts two frames or more."""
+How the band marches. A step is 8 px long. The body holds for two frames: in the first the leg behind stands and the other
+swings by with its knee up, in the second that one is set down 8 px in front. Then the body moves on 8 px over the sole in
+front, which stays on its pixels.
+
+How it is kept calm. Everything but the marching legs changes on even frames only, so each pose lasts two frames or more."""
 import math
 import os
 import sys
@@ -315,7 +319,7 @@ def smoke(f, k):
 COAT = {'B': '#3462A8', 'b': '#22407A', 'J': '#5C8CCC', 'C': '#3462A8', 'c': '#1C2C54', 'T': '#8C7C78', 't': '#64565C',
         'k': '#2C2028', 'e': '#1C1420', 'g': '#F0AC28', 'G': '#FFE890', 'd': '#A8641C', 'D': '#FFF4DC', 'q': '#DCCCB0',
         'r': '#B43C38', 'm': '#7C3028', 'w': '#FFF8EC', 'a': '#F8F0E0', 'n': '#D0C8C4', 'p': '#6C4C34', 'P': '#4A3428',
-        'H': '#D09450', 'U': '#78583A', 'i': '#A8B0BC', 'I': '#6C7484', 'v': '#A04C3C', 'V': '#783430', 'z': '#5C8470'}
+        'H': '#D09450', 'U': '#78583A', 'i': '#A8B0BC', 'I': '#6C7484', 'v': '#A04C3C', 'V': '#783430', 'z': '#5C8470', 'K': '#5C464E'}
 LIGHT = {'S': '#F6C49C', 's': '#D8946C'}
 TAN = {'S': '#D89864', 's': '#AC6C44'}
 BROWN = {'S': '#9C6040', 's': '#74422E'}
@@ -332,36 +336,49 @@ BUST = [".JBBB..",
         "JBBBBb.",
         "JBBBBb.",
         ".BBBb.."]
+# the marching legs begin two columns left of the figure. N is the leg on the ground, F the other one: 'swing', its knee up,
+# then 'step', its sole 8 px before the first. 'low': the same two with the body a row lower and the knees more bent
 LEGS = {'stand': [".TTtt..",
                   ".TTtt..",
                   ".TT.tt.",
                   ".TT.tt.",
                   ".kk.kk."],
-        'a': [".TTTt..",
-              ".TTTtt.",
-              "tt..TT.",
-              "tt...TT",
-              "kk...kk"],
-        'b': [".TTtt..",
-              ".TTTt..",
-              "..TTt..",
-              "..TTt..",
-              "..kkk.."]}
+        'swing': ["...NNFF....",
+                  "..NNNFFFF..",
+                  "..NN..FFF..",
+                  ".NN....kk..",
+                  "kk........."],
+        'step': ["...NNFF....",
+                 "..NNNFFF...",
+                 "..NN..FF...",
+                 ".NN....FF..",
+                 "kk......kk."],
+        'low swing': ["...NNFF....",
+                      "..NNNFFFF..",
+                      "..NN...FF..",
+                      ".NN....kk..",
+                      "kk........."],
+        'low step': ["...NNFF....",
+                     "..NNNFFFF..",
+                     "..NN...FF..",
+                     ".NN....FF..",
+                     "kk......kk."]}
 SKIRT = {'stand': [".TTTt..",
                    ".TTTtt.",
                    ".TTTtt.",
                    "TTTTttt",
                    ".kk.kk."],
-         'a': [".TTTt..",
-               ".TTTtt.",
-               "TTTTttt",
-               "TTTTttt",
-               "kk...kk"],
-         'b': [".TTTt..",
-               ".TTTtt.",
-               ".TTTtt.",
-               "TTTTttt",
-               "..kkk.."]}
+         'swing': ["...TTTt....",
+                   "...TTTtt...",
+                   "..TTTTttt..",
+                   ".NNTTTtFF..",
+                   "NN........."],
+         'step': ["...TTTt....",
+                  "...TTTtt...",
+                  "..TTTTttt..",
+                  ".NNTTTttFF.",
+                  "NN......FF."]}
+SKIRT.update({'low ' + pose: SKIRT[pose] for pose in ('swing', 'step')})
 PEOPLE = {'trombone': (TAN | {'h': '#3C2820'}, LEGS), 'cornet': (BROWN | {'h': '#281C20'}, SKIRT),
           'tuba': (LIGHT | {'h': '#D4CCC4'}, LEGS), 'drum': (LIGHT | {'h': '#B8582C'}, LEGS)}
 
@@ -478,17 +495,28 @@ def raised(rows, x, y, rise):
     return {(x + i, y + j - round(i * rise / wide)): ch for j, r in enumerate(rows) for i, ch in enumerate(r) if ch != '.'}
 
 
-def player(kind, p):
-    """One player's characters, {(x, y): character}, from the top left of the head, in pose p."""
+def way(p):
+    """How many columns the band is from its place in pose p: a step of 8 each time. The last step on the way in ends with the
+    front foot where that foot stands in their place, and the first on the way out begins with the other one where it stood."""
+    return 0 if HALT <= p < GO else (p - HALT + 1) * STEP - 5 if p < HALT else (p - GO) * STEP + 6
+
+
+def player(kind, p, landed):
+    """One player's characters, {(x, y): character}, from the top left of the head, in pose p; landed: the pose's second frame.
+    On the march the leg behind keeps its sole on the ground while the other swings by and is set down 8 px before it; the body
+    then moves on by 8 px, so that the sole in front is the one behind, on the same columns."""
     playing, march = HALT < p < GO - 1, not HALT <= p < GO
-    legs = PEOPLE[kind][1][('a', 'b')[p % 2] if march else 'stand']
     dip = march and p % 2 == 0
+    legs = PEOPLE[kind][1]['stand' if not march else 'low ' * dip + ('step' if landed else 'swing')]
+    near = (p % 2 == 1) == (p < HALT)                   # the near leg is the one behind
+    pair = ('Kk' if near else 'kK') if kind == 'cornet' else ('Tt' if near else 'tT')
+    legs = [row.replace('N', pair[0]).replace('F', pair[1]) for row in legs]
     px = {}
 
     def put(rows, x, y, flip=False):
         chars = ak.sprite(rows, {ch: ch for r in rows for ch in r if ch != '.'})
         px.update(ak.moved(ak.mirror(chars, len(rows[0])) if flip else chars, x, y))
-    put(legs, 0, 12)
+    put(legs, -2 if march else 0, 12)
     put(BUST, 0, 7 + dip)
     put(HEAD, -1 if kind == 'drum' and p in (12, 13) else 0, dip, flip=kind == 'drum' and p in (12, 13))
     rise = 3 if playing else 0
@@ -524,7 +552,7 @@ def put_figure(f, worth, chars, colours, x, y):
             worth[p] = ak.EYES if ch == 'e' else ak.HEAD
 
 
-def people(f, worth, k, art):
+def people(f, worth, k, landed, art):
     p = k // 2
     left, right = (52, 47) if art else (54, 48)
     look = WAVING['down' if not 4 <= p < 20 else 'up' if p // 2 % 2 else 'out']
@@ -543,9 +571,11 @@ def people(f, worth, k, art):
         dog = DOG[pose]
         put_figure(f, worth, ak.sprite(dog, {ch: ch for r in dog for ch in r if ch != '.'}), COAT, x, FEET + 1 - len(dog))
     if COME <= p < CLEAR:
-        go = (p - HALT) * STEP if p < HALT else max(0, p - GO + 1) * STEP
         for kind, x in PLACES:
-            put_figure(f, worth, player(kind, p), COAT | PEOPLE[kind][0], x + go, FEET - 16)
+            if x + way(p) < N:
+                put_figure(f, worth, player(kind, p, landed), COAT | PEOPLE[kind][0], x + way(p), FEET - 16)
+    if HALT <= p < GO:                                  # calm() leaves the standing feet alone; a marching one gives way
+        worth.update({(x, y): ak.EYES for y in range(FEET - 4, FEET + 2) for x in range(N)})
 
 
 _STILL = {}
@@ -558,9 +588,36 @@ def frame(k, art):
     bunting(f, pose, art)
     if art:
         smoke(f, pose)
-    people(f, worth, pose, art)
+    people(f, worth, pose, k > pose, art)
     return f, worth
 
+
+# How the palette fit had these colours of the street before the band's march was drawn again; held, so that nothing else in
+# the picture moves by a level. ak.build() fits through hold_street().
+HELD = {'#98755A': '#9B775C', '#98755B': '#9B775C', '#98765B': '#9B775C', '#9A775B': '#9B775C', '#9A775C': '#9B775C',
+        '#9B775C': '#9B775C', '#9B785C': '#9B775C', '#9C785C': '#9B775C', '#9C795C': '#9B775C', '#9D795D': '#9E7A5D',
+        '#9D7A5D': '#9E7A5D', '#9E7A5D': '#9E7A5D', '#9E7B5D': '#9E7A5D', '#9F7B5D': '#9E7A5D', '#9F7B5E': '#9E7A5D',
+        '#9F7C5E': '#9E7A5D', '#A07C5E': '#A17D5F', '#A17D5E': '#A17D5F', '#A17D5F': '#A17D5F', '#A27E5F': '#A17D5F',
+        '#A27E60': '#A17D5F', '#A37F60': '#A48061', '#A37F61': '#A48061', '#A39284': '#A49385', '#A39285': '#A49385',
+        '#A48061': '#A48061', '#A58161': '#A48061', '#A58162': '#A48061', '#A68262': '#A78363', '#A68263': '#A78363',
+        '#A78363': '#A78363', '#A79687': '#A49385', '#A88463': '#A78363', '#A88464': '#A78363', '#A98564': '#A78363',
+        '#A98565': '#A78363', '#AA8665': '#AB8766', '#AA8666': '#AB8766', '#AB8766': '#AB8766', '#AC8866': '#AB8766',
+        '#AC8867': '#AB8766', '#AD8967': '#AB8766', '#AD8968': '#AF8B69', '#AE8A68': '#AF8B69', '#AF8B69': '#AF8B69',
+        '#B08C69': '#AF8B69', '#B08C6A': '#AF8B69', '#B4916D': '#B28E6B', '#B5916D': '#B7936E', '#B5926D': '#B7936E',
+        '#B5926E': '#B7936E', '#B6926E': '#B7936E', '#B6936E': '#B7936E', '#B7936E': '#B7936E', '#B7936F': '#B7936E',
+        '#B7946F': '#B7936E', '#B8946F': '#B7936E', '#B89570': '#B7936E', '#B99570': '#B7936E', '#C47B3B': '#C67F3D',
+        '#C67E3D': '#C67F3D', '#C8813E': '#C67F3D'}
+fit_palette = ak.fit_palette
+
+
+def hold_street(frames, colours, **kept):
+    held = [{p: HELD[c] for p, c in f.items() if c in HELD} for f in frames]
+    fit_palette(frames, colours, **kept)
+    for f, own in zip(frames, held):
+        f.update(own)
+
+
+ak.fit_palette = hold_street
 
 KEYS = [0, 8, 14, 20, 24, 28, 34, 42]
 
