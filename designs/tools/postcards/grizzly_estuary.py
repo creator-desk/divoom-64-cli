@@ -8,9 +8,9 @@ and lights one wide patch of the sedge.
 Something alive. A grizzly sow grazes with her head low, small in the valley, her shoulder hump higher than her rump. One cub is close behind
 her. The other, a little darker, feeds on its own in front. Two gulls stand on a low bar of mud in the channel and another sails over the wood.
 
-The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: all three graze. The mother takes two steps forward
-through the sedge. The cub wanders off behind her, stands up on its hind legs, looks to one side and the other, drops and bounds
-back to her side while she lifts her head; she steps back to it and grazes on. A gull lifts off the mud, climbs along the channel,
+The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: all three graze. The mother feeds where she stands all
+the while; only her head moves. The cub wanders off behind her, stands up on its hind legs, looks to one side and the other, drops and
+bounds back to its place at her side while she lifts her head, and both graze on. The gull at the far end of the mud lifts off, climbs over the channel,
 circles in front of the mountains and lands where it stood. The mist slides by in one slow swell.
 
 The face. The same flats drawn lower: the clock and the date sit on plain pale mist, the mountains reach above row 28 only toward the
@@ -285,12 +285,11 @@ HEAD = ['..rr.g',
         'mmgccb',
         'nmmcc.',
         '.nm...']
-WALK = ['.......dbbdkkbbd', '......dbbd.kbbd.', '.....kbbd.kkdbb.']
 
 
-def bear(low, walk=False):
-    """The mother with her head `low` rows down from level (4: in the grass), standing or in a stride."""
-    rows = [list(r) for r in (TRUNK[:9] + WALK if walk else TRUNK)]
+def bear(low):
+    """The mother, standing, with her head `low` rows down from level (4: in the grass)."""
+    rows = [list(r) for r in TRUNK]
     for j, r in enumerate(HEAD):
         for i, ch in enumerate(r):
             if ch != '.' and (rows[j + low][i] == '.' or i < 6):
@@ -298,7 +297,7 @@ def bear(low, walk=False):
     return [''.join(r) for r in rows]
 
 
-MOTHER = {'graze': bear(3), 'chew': bear(2), 'look': bear(1), 'step': bear(3, True), 'back': bear(1, True)}
+MOTHER = {'graze': bear(3), 'chew': bear(2), 'look': bear(1)}
 CUB = {
     'graze': ['....GGG.', '.r.Ggccg', '.Rgccccb', 'gccrcccb', 'mecrbbbb', 'nmb.db.d', '....kb.d'],
     'stand': ['.r.rGG..', '.Rgggcg.', 'gcccccgg', 'mecrcccb', 'nmcrbbbb', '...db.db', '...kb.kb'],
@@ -327,6 +326,7 @@ def animal(im, rows, x, foot, coat, flip=False):
 GULL = {
     'sit': ['.ww.....', 'bww.....', '.wwaaa..', '.wwwaaak', '..sss...', '...l....'],
     'crouch': ['........', '.ww.....', 'bwwwaa..', '.wwwwaak', '..sss...', '..l.....'],
+    'lift': ['k.......k', 'as.....sa', '.ws...sw.', '..wwwww..', '...www...', '..bww....'],
     'up': ['a.......a', '.s.....s.', '..ws.sw..', '...www...', '..bww....'],
     'level': ['.sw...ws.', 'a..www..a', '..bww....'],
     'down': ['...ww....', '.swwwwws.', 'a.bw....a'],
@@ -347,16 +347,17 @@ def gull(im, pose, x, foot, flip=False):
 
 # ---- the story: from this pose on, (pose, pixels from its place[, rows]); a pose that ends in > faces right
 
-MOTHERS = [(0, 'graze', 0), (3, 'chew', 0), (5, 'graze', 0), (7, 'step', -1), (8, 'graze', -2), (10, 'step', -3), (11, 'graze', -4), (14, 'look', -4),
-           (19, 'graze', -4), (22, 'back', -3), (23, 'chew', -2), (25, 'back', -1), (26, 'graze', 0), (28, 'chew', 0), (30, 'graze', 0)]
+MOTHERS = [(0, 'graze', 0), (3, 'chew', 0), (5, 'graze', 0), (9, 'chew', 0), (11, 'graze', 0), (14, 'look', 0), (21, 'graze', 0), (23, 'chew', 0),
+           (26, 'graze', 0), (28, 'chew', 0), (30, 'graze', 0)]
 CUBS = [(0, 'stand', 0), (2, 'graze', 0), (4, 'stand>', 1), (5, 'walk>', 3), (6, 'stand>', 5), (8, 'rise>', 5), (9, 'up>', 6), (12, 'up', 6), (15, 'up>', 6),
-        (17, 'rise', 5), (18, 'bound', 3), (19, 'land', 0), (20, 'bound', -2), (21, 'stand', -3), (23, 'graze', -3), (25, 'walk', -1), (26, 'stand', 0)]
+        (17, 'rise', 5), (18, 'bound', 3), (19, 'land', 1), (20, 'stand', 0), (23, 'graze', 0), (26, 'stand', 0)]
 DARKS = [(0, 'graze', 0), (12, 'stand', 0), (17, 'graze', 0), (27, 'stand', 0), (29, 'graze', 0)]
-# the gull that flies: its place at each pose from LIFT on, in pixels from where it stands, and its wings
+# the gull that flies: at each pose from LIFT on its wings and its place, in pixels from the near end of the mud. It goes up and comes
+# down along the panel's right edge, well clear of the standing cub; it crouches on its own perch
 LIFT = 10
-FLIGHT = [('crouch', 0, 0), ('up', -2, -5), ('down', 3, -11), ('up', 5, -17), ('level', 5, -23), ('down', 3, -28), ('level', -1, -31), ('up', -6, -33),
-          ('level', -11, -35), ('up', -14, -37), ('down', -10, -38), ('level', -5, -37), ('up', 0, -34), ('level', 3, -29), ('level', 5, -23), ('up', 2, -16),
-          ('up', -1, -9), ('up', -2, -3), ('crouch', 0, 0)]
+FLIGHT = [('crouch', 0, 0), ('lift', 5, -8), ('down', 5, -13), ('up', 5, -18), ('level', 5, -23), ('down', 3, -28), ('level', -1, -31), ('up', -6, -33),
+          ('level', -11, -35), ('up', -14, -37), ('down', -10, -38), ('level', -5, -37), ('up', 0, -34), ('level', 3, -29), ('level', 5, -23), ('up', 5, -16),
+          ('up', 5, -10), ('up', 5, -5), ('crouch', 0, 0)]
 
 
 def now(story, p):
@@ -380,7 +381,7 @@ PLAN = {
         green=5.9, sun=(34, 46, 34, 11),
         channel=[(2, 32, .5), (20, 33.2, .7), (40, 34.6, 1.1), (56, 37.6, 1.8), (61, 42.5, 3), (59, 49, 4.2), (54, 56, 6), (49, 66, 9)],
         bar=[([(67, 55), (59, 56), (51, 58), (49, 59.5), (53, 61), (60, 60.5), (67, 62), (67, 55)], 3.0)],
-        mother=(18, 51), cub=(36, 50), dark=(3, 57), gulls=[(57, 58)], lift=(50, 60), climb=1.0, far=(7, 23)),
+        mother=(18, 51), cub=(36, 50), dark=(3, 57), gulls=[(50, 60)], perch=(57, 58), lift=(50, 60), climb=1.0, far=(7, 23)),
     False: dict(
         hor=41, sky=[(0, 2.0), (12, 3.4), (24, 5.8), (41, 7.4)], warm=(40, 29, 22, 1.8),
         hills=[dict(line=[(28, 41), (34, 35), (42, 30), (48, 25), (54, 17), (58, 9), (61, 11), (64, 5)], foot=41, lit=7.4, shade=4.6, seed=8,
@@ -395,7 +396,7 @@ PLAN = {
         green=5.9, sun=(34, 54, 34, 9),
         channel=[(2, 43, .5), (20, 44, .7), (40, 45, 1.0), (56, 47.4, 1.6), (61, 51, 2.4), (60, 55.6, 3.6), (56, 61, 5), (53, 67, 7)],
         bar=[([(67, 58), (59, 59), (51, 61), (49, 62.5), (53, 64), (60, 64), (67, 64), (67, 58)], 3.0)],
-        mother=(18, 60), cub=(36, 59), dark=(3, 63), gulls=[(57, 61)], lift=(50, 63), climb=0.74, far=(7, 35)),
+        mother=(18, 60), cub=(36, 59), dark=(3, 63), gulls=[(50, 63)], perch=(57, 61), lift=(50, 63), climb=0.74, far=(7, 35)),
 }
 
 
@@ -418,12 +419,12 @@ def frame_at(p, art):
         animal(im, rows, x + dx, f, coat, flip=pose[-1] == '>')
     for x, f in P['gulls']:
         gull(im, 'sit', x, f)
-    x, f = P['lift']
-    if LIFT <= p < LIFT + len(FLIGHT):
-        pose, dx, dy = FLIGHT[p - LIFT]
-        gull(im, pose, x + dx, f + round(dy * P['climb']), flip=LIFT + 10 <= p < LIFT + 15)
+    pose, dx, dy = FLIGHT[p - LIFT] if LIFT <= p < LIFT + len(FLIGHT) else ('sit', 0, 0)
+    if pose in ('sit', 'crouch'):
+        gull(im, pose, *P['perch'])
     else:
-        gull(im, 'sit', x, f)
+        x, f = P['lift']
+        gull(im, pose, x + dx, f + round(dy * P['climb']), flip=p < LIFT + 5 or LIFT + 10 <= p < LIFT + 15)
     return im
 
 
@@ -456,9 +457,42 @@ def film(art):
     return _CACHE[art]
 
 
+# The palette the pictures were approved in. It was fitted to them once; it is written down so that a change to one bear cannot shift
+# a colour anywhere else. TIES holds the colours that lay between two of its entries.
+PALETTE = """
+    0F3340 123C46 18484B 1E5450 234550 264D55 2A6258 2B5759 31625E 31782F 357060 37565F 395E64 3B6F65 3E6768 428831 44716C 457C6D
+    463A40 48806A 4A9A38 4B686F 4B6D73 4D7583 4D7C73 4E6E73 507676 507D73 517074 539732 558779 564847 567986 578A76 59838C 598979
+    5A7E8A 5C8D9A 5C9074 5D8880 5D898E 5E818C 5F7D82 618485 618E91 628082 628B80 648795 64AE3A 659193 659286 659481 65A239 66564E
+    678183 678B98 6898A4 699696 69997F 6A8D98 6A9486 6C969C 6D948D 6D9897 6E909A 70968D 729A9F 738E91 739E8D 739F9B 74A2AE 7597A4
+    75988E 759D92 759EA1 769192 76A18A 77AD40 789AA6 78A29D 7A9B97 7AA1A2 7BA4A6 7BA59F 7C9492 7CA192 7D9FA8 7EA19A 7EA5AB 7EA6BE
+    7EC23C 80A893 80ACB6 81A39B 81A5A4 82A1AA 82A898 82A9A8 82A9C0 84A8AD 859EA0 86AA96 86ACC2 86ADA8 87A69B 87A8B4 87AA9F 88ACAF
+    88ADB6 8AB659 8BA2A1 8BB0B1 8BB0C4 8DADA7 8DADB6 8DB19E 8DB5BE 8EAAA5 8EB3AD 8FB3C6 90A4A1 90B0B1 90B2A4 92B0A8 92B0B8 92B3B9
+    92B49E 92B6BC 93B3B3 93B6C8 96B5A4 97AEAF 97B5AB 97B8B5 98B6BB 98B9C3 98BACA 99B3A8 99BAA9 99D044 9ABEC6 9CBDCC 9DB8AC 9DBAC4
+    9DBBBD 9EB9B4 9FB3B0 9FBCAF 9FBDA9 9FBDC6 A0C0CE A1BFC0 A2BCB5 A3BFC6 A4C2CF A5BBBD A5C0B2 A6B9B2 A6C8CE A7C1C0 A8BDBD A8BFB6
+    A8C2C8 A8C5D0 AAC3C0 ACC5B4 ACC8D2 ADC0BE ADC4B8 ADC4C1 ADC6CA B0C6C1 B0CAD3 B1CFD2 B2C8CA B2C9BB B3C8C2 B3CBCC B4CCD4 B4DE4C
+    B6CBC4 B7CDCD B8CBCB B8CDBE B8CFD6 B9CEC6 BBCECD BBD2D7 BCCCC3 BCD6D7 BED0C6 BED1CE BFD4D8 C1D2C7 C1D3CF C3D6D9 C6D6D0 C6D8DA
+    C7D6C9 C7DDDC CAD9D1 CADBDA CEDBD1 CEDDDB D1E96A D2DDD1 D2DFDC D2E4E0 D5E2DC D8E4DD DCE6DE DCE9E2 E0E8DE E6EEE3 E9ECDE F4F0DE
+""".split()
+TIES = {'84ABB5': '87A8B4', '74A196': '759D92', '4D7E7B': '507D73', '4C8177': '507D73', '538875': '578A76', '6C998B': '6D948D', '739A97':
+        '6D9897', 'ADC7C3': 'B0C6C1', '7CA692': '7CA192', '528089': '5A7E8A', 'B4C9CB': 'B3CBCC', '95B7BC': '98B6BB', 'B4C4C0': 'B3C8C2',
+        'BFCEC3': 'BED0C6', 'A0BAAC': '9FBCAF', '578879': '598979'}
+INKS = {c.upper() for ink in (COAT, DARK, GULL_INK) for c in ink.values()}
+_NEAR = {'#' + a: '#' + b for a, b in TIES.items()}
+
+
+def approved(c):
+    """A colour's place in the approved palette; the bears' and gulls' own inks stay as they are."""
+    if c.upper() in INKS:
+        return c
+    if c not in _NEAR:
+        here = rgb(c)
+        _NEAR[c] = '#' + min(PALETTE, key=lambda q: sum((a - b) ** 2 for a, b in zip(here, rgb(q))))
+    return _NEAR[c]
+
+
 def paint_version(v):
     fr = film(v.art)
-    pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'estuary')
+    pk.press(v, [{(x, y): approved(hexc(im[y, x])) for y in range(N) for x in range(N)} for im in fr], 'estuary')
 
 
 if __name__ == '__main__':
