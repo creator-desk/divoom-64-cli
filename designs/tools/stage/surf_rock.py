@@ -6,8 +6,8 @@ The art version raises the wave behind them, adds a third board and, across the 
 and a mustard jersey who taps a hand drum.
 
 The story, once a loop: she strums in held poses and nods, and the fire breathes. A wave rises behind, its pale
-lip curls over, and she lifts her arm; as it breaks she brings the arm down through the strings with her head
-back, and a few sparks float up. The water slides up the sand as a pale sheet, slides back, and all is calm.
+lip curls over, and she lifts her bent arm; as it breaks she brings the hand down through the strings with her
+head back, and a few sparks float up. The water slides up the sand as a pale sheet, slides back, and all is calm.
 
 The face keeps the dusk sky behind the clock, with one board in the column to its left and the wave low."""
 import math
@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw  # noqa: E402
 import stage_kit as sk  # noqa: E402
-from stage_kit import C, M, N, INK, lay, line, mix, moved, outlined, put, rect, sprite  # noqa: E402
+from stage_kit import C, M, N, INK, lay, line, mix, moved, outlined, put, rect, rgb, sprite  # noqa: E402
 
 SLUG = 'surf-rock'
 FRAMES = 48
@@ -131,13 +131,13 @@ def limb(points, ch, width=3):
     return out
 
 
-ARM = {     # the strumming arm: sleeve, forearm, hand
+ARM = {     # the strumming arm: sleeve, forearm, hand; 6 pixels to the elbow and 8 to 9 on to the hand in every pose
     'up': ([(0, 12), (-3, 15)], [(-3, 17), (3, 18)], (5, 17)),
-    'down': ([(0, 12), (-3, 15)], [(-3, 17), (2, 20)], (4, 21)),
-    'nod': ([(0, 12), (-3, 15)], [(-3, 17), (2, 20)], (4, 21)),
-    'raise': ([(0, 12), (-4, 12)], [(-6, 10), (-7, 4)], (-8, 0)),
-    'swing': ([(0, 12), (-4, 13)], [(-6, 14), (-5, 17)], (-4, 18)),
-    'big': ([(0, 12), (-3, 15)], [(-3, 17), (5, 22)], (7, 23)),
+    'down': ([(0, 12), (-3, 15)], [(-3, 17), (2, 19)], (4, 19)),
+    'nod': ([(0, 12), (-3, 15)], [(-3, 17), (2, 19)], (4, 19)),
+    'raise': ([(0, 12), (-5, 13)], [(-7, 12), (-9, 8)], (-10, 5)),
+    'swing': ([(0, 12), (-5, 13)], [(-5, 15), (0, 15)], (2, 14)),
+    'big': ([(0, 12), (-4, 14)], [(-5, 16), (0, 19)], (2, 19)),
 }
 
 
@@ -160,6 +160,7 @@ def guitarist(pose, art):
     arm.update(limb(sleeve, 'bw'))
     if pose == 'raise':                                                     # the plectrum between her fingers
         arm[(hx + 2, hy)] = G['t']
+        arm[(hx + 3, hy + 1)] = G['f']                                      # and her thumb
     fig.update(outlined(arm, C('#2A1A26')))
     fig = sk.rim(fig, (1, 0), 1.8)
     return outlined(moved(fig, GX[art], FEET + 1 - HIP - len(LEGS)))
@@ -557,12 +558,51 @@ def frames(art):
 KEEP = {INK}
 
 
+# The palette the pictures were approved in. It was fitted to them once; it is written down so that a change to one
+# figure cannot shift a colour anywhere else. TIES holds the colours that lay between two of its entries.
+PALETTE = """
+    0A1238 0B143C 0C1640 0C1945 0D1B49 0E1C4C 0E1E4F 0E2053 102256 10245A 11275C 122A5F 123E66 132C61 138487
+    142F63 148A8C 153266 163568 17386B 183D6F 184C70 188485 189090 198A8A 1A0C14 1A4172 1B4576 1C4878 1C5273
+    1C6484 1D908E 1F1621 1F9794 20527D 225B80 235E82 24121C 256484 261D2C 26607B 269E98 276A86 286D88 2A1A26
+    2A768B 2BA39C 2C1F2D 2C96A0 2E8090 2F6E83 312330 3551A4 367888 3953A1 3A2028 3A7E8C 3B57A8 3E848F 405DB0
+    414A73 42B5A4 44313D 447483 448F92 474353 48598B 49CAB7 4A2028 4CBAA5 4D7F88 4E323C 4E5F8F 4E9C9C 503C46
+    504957 52608D 544048 54CDB8 574E5A 59383F 596591 5A5361 5A9E92 5C9CAC 5DD2BC 5F9695 61545B 623E41 625C67
+    626B91 62C4B4 644144 669E99 67D6C0 69595F 6A636E 6B4747 6C4342 6D5F64 6DA69D 6E6269 6E7393 6E84AD 70AD93
+    713B27 736B71 744B49 746467 74AFA2 75676B 7689AF 7A4129 7B6869 7B7175 7E524A 7F6D6D 807678 828FAD 86BC94
+    87726E 885A4D 894E2E 8CC0C8 8D807F 8D96AF 915330 925F4C 95212D 958078 96303A 995A38 9A5732 9B644C 9CCCD0
+    9D887D 9E242F A04A38 A05F3A A09188 A0939A A35D35 A3694D A6663B A66D4F A6968B A6C791 A79183 A79A9F AC9586
+    ACEED2 AD714F AE2935 AEA0A4 AEA5A5 B16C41 B49A87 B57650 B5A6A7 B62C36 B67219 B7F1D5 B87244 B8753E B8A18D
+    BA8359 BBACAA BC7A50 BDABA6 BE2E38 BE791A BF7747 BF7940 C05A38 C0875B C0A690 C2B1AC C3343A C38051 C57C4A
+    C57F42 C68C5F C6D18F C83A3B C8801C C88553 C8B7AF CB814C CE3E3C CE8854 CEBDB2 CED6E1 CF413C D28C57 D4473E
+    D69059 D6CAC3 D6F2E2 D89D5A D8E4F4 D94D40 D9945B D99624 DE5242 DE9A5F DE9B28 E2B176 E3A02C E3A163 E4F4E8
+    E5D2C0 E6B579 E75A45 E7A830 E8542C E8D9C6 E9A66B E9D6C0 EA6248 EBB97C ECDECA ED674C EFC488 F1E2CE F37455
+    F3CA5A F4FCEE F5E1CA F8C249 FF9A34 FFA040 FFD65C FFE08A FFF0DC FFF3B6
+""".split()
+TIES = {'#9F674D': '#9B644C', '#C88150': '#CB814C', '#CE403C': '#CE3E3C'}
+
+
+def fitted(versions):
+    """What sk.settle does, with the approved palette: each colour to the nearest in it, then the calming."""
+    near = dict(TIES)
+    entries = [rgb(c) for c in PALETTE]
+    for frame in (f for frames_ in versions.values() for f in frames_):
+        for p, c in frame.items():
+            if c not in near:
+                here = rgb(c)
+                best = min(range(len(entries)), key=lambda i: sum((a - b) ** 2 for a, b in zip(here, entries[i])))
+                near[c] = c if c in KEEP else '#' + PALETTE[best]
+            frame[p] = near[c]
+    for art, frames_ in versions.items():
+        print('art' if art else 'face', 'pixels held back:', sk.calm(frames_))
+    return versions
+
+
 def paint(v):
     sk.press(v, FITTED[v.art])
 
 
 if __name__ == '__main__':
-    FITTED = sk.settle({art: frames(art) for art in (False, True)}, KEEP)
+    FITTED = fitted({art: frames(art) for art in (False, True)})
     _, problems, code = sk.build(SLUG, paint, META, n=FRAMES, speed_ms=SPEED, keep=KEEP, skies={'the blue dusk': SKY})
     for version in ('face', 'art'):
         sk.key_frames(SLUG, (0, 7, 17, RAISE + 2, RAISE + 5, BREAK + 2, 31, REST), version)
