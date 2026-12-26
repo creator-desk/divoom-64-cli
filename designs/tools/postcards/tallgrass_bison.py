@@ -8,7 +8,7 @@ and cream wild indigo. The sun is low on the left under long slate-blue bars of 
 Something alive. An eastern meadowlark sits on a stem at the right, yellow with a black band.
 
 The story, once a loop (48 frames at 200 ms, on the shared three-frame beat). Frame 0: all graze. One slow breath of wind runs through grass and flowers from left to right. The calf takes four
-steps to its mother, nudges her twice and steps back; she lifts her head, chews and lowers it. Then the meadowlark throws its head back and sings once. Eight drops of dew swell and fade, each once.
+steps to its mother, nudges her twice, turns, walks back and turns again; she lifts her head, chews and lowers it. Then the meadowlark throws its head back and sings once. Eight drops of dew swell and fade, each once.
 
 The face. Plain sunrise sky lies behind the clock and the date; the hills and the bison, drawn again at a smaller size, lie below. Nothing at x 10-54 above row 28 changes.
 
@@ -401,6 +401,27 @@ CALF_SMALL = {
     'walk': ['..o.......', '.qqnqq....', 'pqjqqrrqq.', 'mpqqqqqqqm', '.l.ppqpppo', '...ooooooo', '...pom.on.', '..o..m.ol.', '..o..m.o.l', '.n..l.n..l'],
     'nudge': ['...o......', '.qqqnq....', 'pqjqqrqqq.', 'mpqqqqqqqn', '...ppqpppo', '...ooooooo', '...po..on.', '...o.m.ol.', '...o.m.o.l', '...n.l.n.l'],
 }
+# on its way back the calf faces right. These are drawn facing left like the others and laid down turned over: 'lift' and 'swap' are the passing poses (one
+# diagonal pair of legs in the air), 'wide' the step between them, 'home' all four down. A hoof on the ground moves one column back in the drawing from pose
+# to pose, as the body goes one forward, so it keeps its pixel. 'turn': half way round, its
+# face to us and its body cut short
+CALF_BACK = {
+    'lift': ['....om..nol.', '...o.m...o.l', '...o..m..o.l', '....n.m...ol', '......l...n.'],
+    'wide': ['....om..nol.', '...o.m...ol.', '..o...m..lo.', '..o...m..l.o', '.n.....l.l.n'],
+    'swap': ['....om..nol.', '...o.m...ol.', '...o.m...ol.', '..o...l..nl.', '..n.......l.'],
+    'home': ['....om..nol.', '...o.m...o.l', '...o.m...o.l', '...o.m...o.l', '...n.l...n.l'],
+}
+CALF_BACK_SMALL = {
+    'lift': ['...om..nol.', '..o.m...o.l', '...n.m...ol', '.....l...n.'],
+    'wide': ['...om..nol.', '..o..m..lo.', '.o...m..l.o', 'n.....l.l.n'],
+    'swap': ['...om..nol.', '..o.m...ol.', '.o...l..nl.', '.n.......l.'],
+    'home': ['...om..nol.', '..o.m...o.l', '..o.m...o.l', '..n.l...n.l'],
+}
+for poses, legs in ((CALF, CALF_BACK), (CALF_SMALL, CALF_BACK_SMALL)):
+    wide = len(legs['home'][0])
+    poses.update({name: [row.ljust(wide, '.') for row in poses['stand'][:-len(rows)]] + rows for name, rows in legs.items()})
+CALF['turn'] = ['n..n....', 'oqrqo...', '.jqqjqq.', '.qrqqpqq', '.qqqqpqq', '.pmmpppm', '..oooooo', '..o.moon', '..o.mo.l', '..o.mo.l', '..n.ln.l']
+CALF_SMALL['turn'] = ['n..n...', 'qrqq...', 'jqqjqp.', 'qqqqppp', 'qmmqppm', '.oooooo', '.o.moon', '.o.mo.l', '.o.mo.l', '.n.ln.l']
 # the herd on the next rise, in unlike poses: grazing, walking with its head up, seen from behind a little, lying down
 HERD = {
     'graze': ['..pp.....',
@@ -896,9 +917,9 @@ def gust(p, x):
     return np.cos(np.clip((x + 24 - 5.6 * (p - 2)) / 22, -1, 1) * math.pi / 2) ** 2
 
 
-# the calf at each pose: (columns toward its mother, its drawing): four steps to her, two nudges, four steps back
+# the calf at each pose: (columns toward its mother, its drawing): four steps to her, two nudges, a turn, back in two long steps, and a turn
 CALF_WAY = {5: (1, 'walk'), 6: (2, 'stand'), 7: (3, 'walk'), 8: (4, 'stand'), 9: (4, 'nudge'), 10: (5, 'nudge'), 11: (4, 'nudge'), 12: (4, 'stand'), 13: (5, 'nudge'), 14: (5, 'nudge'),
-            15: (4, 'stand'), 16: (4, 'stand'), 17: (4, 'stand'), 18: (3, 'walk'), 19: (2, 'stand'), 20: (1, 'walk')}
+            15: (4, 'stand'), 16: (4, 'stand'), 17: (4, 'turn'), 18: (3, 'lift'), 19: (2, 'wide'), 20: (1, 'swap'), 21: (0, 'home'), 22: (0, 'home'), 23: (0, 'turn back')}
 COW_WAY = {12: 'half', 13: 'up', 14: 'up', 15: 'chew', 16: 'up', 17: 'chew', 18: 'up', 19: 'chew', 20: 'up', 21: 'up', 22: 'half'}
 LARK_WAY = {23: 'up', 24: 'sing', 25: 'sing', 26: 'sing', 27: 'sing', 28: 'up'}
 
@@ -961,7 +982,8 @@ def frame_at(p, art):
     go, pose = CALF_WAY.get(p, (0, 'stand'))
     x, f = P['calf']
     C.put(np.hypot((XX - x - 7 + go) / 7, (YY - f - 0.6) / 1.2) < 1, 'ok_prairie', 3)
-    C.sprite(calf[pose], x - go, f, inks('ok_rust', -0.8))
+    aside = 0 if pose in ('stand', 'walk', 'nudge') else 3 if art else 1       # so that it turns over its own hooves
+    C.sprite(calf[pose.split()[0]], x - go + aside, f, inks('ok_rust', -0.8), flip=pose in CALF_BACK or pose == 'turn back')
     bison(C, COW_WAY.get(p, 'graze'), *P['cow'], body, heads)
     for foot, coat in ((P['cow'][1], 'ok_umber'), (f, 'ok_rust')):   # blades in front of the hooves
         own = (C.name == C.index(coat)) & (YY > foot - (np.round(front) if coat == 'ok_umber' else np.minimum(1, np.round(front)))) & (YY <= foot)
