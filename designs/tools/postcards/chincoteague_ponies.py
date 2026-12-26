@@ -14,10 +14,11 @@ The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`b
 change and the third holds, so there are 32 poses. Frame 0: all three stand in the channel, heads up. They wade a few
 short steps, the foal last, and stop at a tussock of tall grass. The chestnut lowers her head into it, pulls, and
 lifts it again; the tall egret takes a step. Meanwhile the gold of the sun creeps over the water and a breath of air
-crosses the grass. Then, the foal first, they step back to where they began.
+crosses the grass. Then, the foal first, each turns round, wades back to where it began and turns again.
 
-The steps. Each body is one fixed hand-drawn shape in a few flat tones. Only its legs move, two by two, and a leg that
-stands keeps the same pixels of water while the body passes over it (see `STEPS`). The legs end at the waterline with a
+The steps. Each body is one fixed hand-drawn shape in a few flat tones, cut narrower while it turns. Only its
+legs move, two by two, and a leg that stands keeps the same pixels of water while the body passes
+over it (see `STEPS`). The legs end at the waterline with a
 short light ripple.
 
 The face. The scene is painted again with a lower horizon and smaller ponies; the clock and the date sit on open sky,
@@ -381,27 +382,51 @@ COAT = {
 # How far the body and each pair of legs (near fore with far hind, then the other two) have gone after each short
 # step, in pixels. A leg that stands keeps its place while the body passes over it.
 STEPS = [(0, 0, 0), (1, 2, 0), (2, 2, 3), (3, 4, 3), (4, 4, 5), (5, 6, 5), (6, 6, 6)]
-# the poses at which each makes its six steps, out and back: the foal last out, first back
-GOES = {'chestnut': (range(2, 8), range(22, 28)), 'pinto': (range(3, 9), range(21, 27)),
-        'foal': (range(4, 10), range(20, 26))}
+# the poses at which each makes its six steps, out and back: the foal last out, first back. Each turns in the two poses
+# before it goes back, and in two once it is home (AROUND).
+GOES = {'chestnut': (range(2, 8), range(22, 28)), 'pinto': (range(3, 9), range(19, 25)),
+        'foal': (range(4, 10), range(17, 23))}
+AROUND = {who: (back[0] - 2, back[-1] + 2) for who, (_, back) in GOES.items()}
 HEAD = {9: 'half', 17: 'half', **{p: 'low' for p in range(10, 17)}}
+
+
+# where a turning pony is cut narrower: from which column of its barrel, and by how many
+TURN = {'big': {'up': (3, 4), 'foal': (2, 1)}, 'mid': {'up': (3, 3), 'foal': (2, 1)}}
+
+
+def turned(rows, hips, at, cut):
+    """A pony half way round, narrower: `cut` columns of its barrel from column `at` are out of sight."""
+    a = cut // 2
+    h0, h1, f0, f1 = [h + a - (cut if h >= at + cut else 0) for h in hips]
+    f0 = f0 if f0 > h1 + 1 else f1                               # no room: the far foreleg is behind the near one
+    return ['.' * a + row[:at] + row[at + cut:] + '.' * (cut - a) for row in rows], (h0, h1, f0, f1)
 
 
 def pony(im, P, who, p):
     """One pony at pose p: its soft broken mirror, its legs down to the waterline with their ripples, then its body."""
     S, pal = SPRITE[P['size']], COAT[who]
     kind = 'foal' if who == 'foal' else 'up'
-    rows = S[HEAD.get(p, 'up')] if who == 'chestnut' else S[who]
+    rows, hips = S[HEAD.get(p, 'up')] if who == 'chestnut' else S[who], S['hips'][kind]
     out, back = GOES[who]
-    gone, near, far = STEPS[sum(q <= p for q in out) - sum(q <= p for q in back)]
+    there, home = AROUND[who]
+    if p - there in (0, 1) or p - home in (0, 1):
+        rows, hips = turned(rows, hips, *TURN[P['size']][kind])
+    right = there < p <= home                                    # facing the way back
+    steps = sum(q <= p for q in back)
+    gone, near, far = STEPS[steps or sum(q <= p for q in out)]
     x0, line = P['ponies'][who]
+    x0 += gone - STEPS[-1][0] if steps else -gone
     w, n = len(rows[0]), S['legs'][kind]
+
+    def col(i):
+        return x0 + (i if right else w - 1 - i)
+
     px = {}
-    h0, h1, f0, f1 = S['hips'][kind]
+    h0, h1, f0, f1 = hips
     for hip, pair, side in ((h1, near, 'far'), (f0, far, 'far'), (h0, far, 'near'), (f1, near, 'near')):
-        lean = pair - gone                                       # forward is to the left
+        lean = pair - gone                                       # forward is the way it faces
         for j in range(n):
-            x = x0 + (w - 1 - hip) - gone - int(round(lean * (j + 1) / n))
+            x = col(hip + int(round(lean * (j + 1) / n)))
             px[x, line - n + 1 + j] = pal[side]
             if j == n - 1 and side == 'near':
                 for d in (-1, 0, 1, 2, 3):                       # a short light ripple where the leg meets the water
@@ -410,7 +435,7 @@ def pony(im, P, who, p):
     for j, row in enumerate(rows):
         for i, ch in enumerate(row):
             if ch != '.':
-                body[x0 + (w - 1 - i) - gone, line - n - len(rows) + 1 + j] = pal[ch]
+                body[col(i), line - n - len(rows) + 1 + j] = pal[ch]
     px.update(body)
     for (x, y), c in px.items():                                 # the mirror: half height, broken on every third row
         d = int((line - y) * 0.6) + 1
@@ -513,13 +538,57 @@ def film(art):
     return _CACHE[art]
 
 
+# The colours the picture had when it was approved, each as whole.fraction (RRGGBB.rrggbb, the fraction in 256ths). The
+# kit fits a palette at every build, so a pony in a new place would shift sky and water by a level; with these the
+# scenery keeps the approved colours to the last pixel. KEEP stays exact.
+KEEP = {hexc(c) for c in sky(PLAN[False])[0:28, 32]} | {c for pal in COAT.values() for c in pal.values()}
+PALETTE = """
+9680BD.000000 807A3A.000000 FEBC97.FC0203 B9A248.000000 FEFAF0.000000 DC90AC.000000 463E42.000000 E0C365.000000
+B889B7.000000 9C8E3E.000000 FFE7B9.00F604 6F547F.000000 7674B9.000000 686539.000000 F1A79F.000000 CFD5E8.001CFB
+FFD8A2.000000 FCA63E.000000 D4B857.000000 916D92.000000 54513D.000000 F1D782.000000 CA8CB2.000000 5A63AD.000000
+D6B9A8.000000 7497D8.000000 C6AD50.000000 50737B.000000 E69CA6.000000 EBCE73.000000 AA9843.000000 BD7D7A.000000
+8E843C.000000 A784BA.000000 F7DADE.000000 913C3F.000000 6F8E8C.000000 F8B19B.00FD02 FFD099.000004 5F7DC7.000000
+885E80.A82C04 754968.000000 7368A5.00F500 74703A.000000 F7E092.000000 FFF0C6.000000 9173A6.04FFFE C98596.000000
+B85744.000000 867ABB.000000 FFC698.000000 FFE0AC.000000 EABFA7.000000 A4BFE4.000000 5E5B3B.000000 A5728F.000000
+D4A3A2.000000 65436F.000000 E7D9E7.000000 79608E.1FE13E 3A5A6D.000000 AE6C7A.3B4AD4 59528F.000000 B1819D.000000
+9588B4.28E001 E0BCA9.000000 5C8082.000000 7B597E.000000 4F3C43.F1F5F9 698AD1.000000 DEA7A4.000000 5671BD.000000
+7F76AC.F00010 446674.000000 E9B1A1.CDF60A 4D4840.000000 FBDBCD.000000 895263.000080 A376A3.BBDE00 836392.E7B419
+9E6980.000000 C89581.000000 997FAF.1600D3 A08AB8.000000 829D97.000000 F4C1A4.000000 806AA2.6A2300 66598E.000000
+9A7793.000000 86739E.005500 686CB3.000000 876EA7.06FDCC FDDEC1.A52C2F 8C82B5.BCBCD2 B0748C.000000 8C6790.0DDBEE
+DFD8EC.000000 B18FAD.000000 EFD9E3.000000 956C87.000000 B8CEE9.000000 FBE8A3.000000 E8AAA2.000000 726196.000000
+C38977.001600 824F65.1C47B9 C37E9A.000000 B47380.000000 6C63A0.9E8A00 B490B5.000000 9C8AAF.000000 B77675.000000
+D6D7EC.F619D8 AA8DB6.000000 98698E.000000 BC7E86.2B9515 E0B0A3.000000 8D6EA1.317259 624C79.000000 5A599B.000000
+756DAB.AA8472 FBC99F.E4568E F9DBD5.000000 94627E.002FBA D08D92.000000 A47085.000000 7C75B1.000000 8C75AF.000000
+A4667A.000000 7767A0.6ACE00 876898.C6CECE F8B99B.8D0BF0 99799E.000000 796496.000000 A06C8D.4AA258 B0C6E2.005555
+BC90B0.E080A0 7A4C67.B7607A 6C65A4.E5D303 F3AC9E.000000 C5D2DE.000000 715D8F.000000 966B95.E54CB4 9B6F91.000000
+83567E.2C009C 7C6FA5.000000 706BAC.000000 765780.000000 A18BB0.64CC00 6E5279.000000 7B5480.331100 71659F.877DB6
+695687.000000 F4B49E.000000 BD839A.000000 8C71A8.E6E600 A98EAE.EC00C5 DDDEE1.000000 9AB8E1.000000 9378AF.000000
+93668E.000019 9C627B.00BABA 6F4667.000000 7E6191.E17DC2 9183B2.46DD69 5E416E.000000 FFDC8E.000000 E5BEA8.000000
+C7D5EA.000000 9880B5.000000 B18CB3.000000 B47B9F.000000 C38783.000000 8E6C98.000000 786AA4.000000 C08278.000000
+8A587C.000080 856CA3.636C00 FBF5EB.000000 816599.808080 8C7191.000000 AA6D8C.000000 EFB3A0.000000 C690AC.80AB55
+9479A1.000000 E3A8A3.000000 9D688B.000000 EFC0A6.000000 F8C5A2.000000 835D82.000000 9E88B4.1D1DE3 7B4F6F.004000
+FBB699.000000 A66B7C.2B0095 926994.000000 DBBBA9.000000 EDABA0.000000 D6ACA2.000000 AD7F9B.000000 C0D2E9.663300
+7D5981.000000 AE708E.802BD5 D9A5A3.000000 B8787D.000000 C88E80.000000 9C8CB5.000000
+"""
+
+
+def fitted(fr):
+    """The film in the approved colours, each pixel in the nearest one."""
+    parts = [[bytes.fromhex(h) for h in c.split('.')] for c in PALETTE.split()]
+    pal = np.array([[a + b / 256 for a, b in zip(*p)] for p in parts])
+    cols, at = np.unique(fr.astype(int).reshape(-1, 3), axis=0, return_inverse=True)
+    near = pal[np.argmin(((cols[:, None] - pal[None]) ** 2).sum(-1), axis=1)].round()
+    kept = [i for i, c in enumerate(cols) if hexc(c) in KEEP]
+    near[kept] = cols[kept]
+    return near[at.reshape(-1)].reshape(fr.shape)
+
+
 def paint_version(v):
-    fr = film(v.art)
+    fr = fitted(film(v.art))
     pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'ponies')
 
 
 if __name__ == '__main__':
     skies = {'sunrise': [(y, ramp('va_sky', s)) for y, s in PLAN[False]['sky'][:4]]}
-    keep = {hexc(c) for c in sky(PLAN[False])[0:28, 32]} | {c for pal in COAT.values() for c in pal.values()}
-    _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT, skies=skies, keep=keep)
+    _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT, skies=skies, keep=KEEP)
     pk.finish(problems, code)
