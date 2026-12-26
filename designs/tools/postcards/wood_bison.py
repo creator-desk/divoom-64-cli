@@ -1,41 +1,43 @@
 """wood-bison: Wood Bison, a design of the Yukon series.
 
-The picture. Dusk at thirty below in late winter, on the snowy verge of the Alaska Highway. A small herd of wood bison,
-five grown animals and a calf, stands and grazes in a wide snowy meadow between the plowed road and a frozen river,
-spread in depth and unevenly: one large near the viewer, one in the middle ground on the left, a cow with her calf
-close by in the middle, and two small ones far off by the river, one standing apart on the right. Each bison is whole
-and seen side on: a high hump right over the front legs, peaking well above the big dark bearded head that hangs low
-and forward; a tawny shaggy cape over the hump and shoulders, against near-black slim hindquarters and rump; thin dark
-legs in two pairs with a gap under the belly; a short tail tuft; one pixel of horn; and frost only along the top of
-the hump, rimmed pink where the low sun catches it. Where they have swept the snow aside with their heads to graze,
-dark cleared patches of dry sedge show, and each animal throws a long blue shadow across the snow away from the sun.
-Beyond them the river lies frozen, blue ice streaked with blown snow and crossed by a crack, its banks broken by drifts.
-On the far bank stands a dark fringe of spruce, and behind it low rolling hills with forest on their flanks, lit pink on
-their sunward sides. The sun has just gone down behind the hills on the left; its rose and gold linger low on that side,
-and the sky rises through violet to the blue of the polar twilight. At both edges stands a narrow, irregular black
-spruce, different left and right: a ragged tip, short drooping boughs of unlike length with snow lying on them. In the
-foreground the plowed road runs along the bottom behind a low snowbank. No signs, lettering or people.
+The picture. Dusk at thirty below in late winter, on the snowy verge of the Alaska Highway. A small herd of wood
+bison, five grown animals and a calf, stands and grazes in a wide snowy meadow between the plowed road and a frozen
+river, spread in depth and unevenly: one large near the viewer, one in the middle ground on the left, a cow with her
+calf close by in the middle, and two small ones far off by the river, one standing apart on the right. Each bison is
+whole and seen side on: a high hump right over the front legs, peaking well above the big dark bearded head that hangs
+low and forward; a tawny shaggy cape over the hump and shoulders, against near-black slim hindquarters and rump; thin
+dark legs in two pairs with a gap under the belly; a thin tufted tail held against the leg; one pale pixel of horn and
+one dark one of eye; and frost only along the top of the hump, rimmed pink where the low sun catches it. Where they
+have swept the snow aside with their heads to graze, small cleared patches of frosted grass show, grey-green to straw,
+and each animal throws a long blue shadow across the snow away from the sun. Beyond them the river lies frozen, blue
+ice streaked with blown snow and crossed by a crack, its banks broken by drifts. On the far bank stands a dark fringe
+of spruce, and behind it low rolling hills with forest on their flanks, lit pink on their sunward sides. The sun has
+just gone down behind the hills on the left; its rose and gold linger low on that side, and the sky rises through
+violet to the blue of the polar twilight. At both edges stands a narrow, irregular black spruce, different left and
+right: a ragged tip, short drooping boughs of unlike length with snow lying on them. In the foreground the plowed road
+runs along the bottom behind a low snowbank. No signs, lettering or people.
 
 Something alive. One bison swings its head side to side, sweeping snow aside in little spurts, and lowers it again to
-graze; its cleared patch grows as it sweeps and fine snow sifts back into it later. Its breath and its neighbours' rise
-in turn as small clouds of frost in the pink light and fade. A calf grazing a little apart lifts its head, trots to
-its mother's side, stands there, then wanders back grazing. Fine ice crystals in the air catch the light one by one. The
-pink light deepens on the snow and the hills and eases back.
+graze; its cleared patch grows as it sweeps and fine snow sifts back into it later. Its breath and its neighbours'
+rise in turn as small clouds of frost in the pink light and fade. A calf grazing a little apart lifts its head, trots
+to its mother's muzzle, stands there, then turns and walks back. Fine ice crystals in the air catch the light one by
+one. The pink light deepens on the snow and the hills and eases back.
 
 The story, once a loop (48 frames at 200 ms), on the shared three-frame beat (`beat`): of every three frames two may
 change and the third holds, so there are 32 poses. Frame 0: the herd grazing quietly, the last of a breath fading. The
-sweeper lifts its head and sweeps (SWEEP), the calf trots to its mother (TROT), breaths puff in turn (PUFFS), the light
-deepens and eases (GLOW_RISE, GLOW_FALL), the calf wanders back (WANDER) and the snow sifts back into the
-sweeper's patch (REFILL). Then everything is as in frame 0. The animals are fixed hand-drawn sprites in three sizes
-for depth (BISON) and a calf (CALF), mirrored for direction and never rotated; each moves only on the beat's two
-changing frames and holds every sweep pose for two poses. No eye is drawn.
+sweeper lifts its head and sweeps (SWEEP), the calf trots to its mother (TROT), breaths puff in turn (PUFFS), the
+light deepens and eases (GLOW_RISE, GLOW_FALL), the calf turns and walks back (WANDER) and the snow sifts back into
+the sweeper's patch (REFILL). Then everything is as in frame 0. The mother stands with her head toward the calf, so
+that they meet muzzle to muzzle. The animals are fixed hand-drawn sprites in three sizes for depth (BISON) and a calf
+(CALF), mirrored for direction and never rotated; each moves only on the beat's two changing frames and holds every
+sweep pose for two poses.
 
-How it is drawn. Every material is a ramp: the Yukon series' shared ramps and warm_snow() (copied from aurora_tent.py),
-and this design's yk_bison_hide (the coat, near-black brown to tawny), yk_bison_sedge (dry sedge in the cleared
-patches) and yk_bison_dusk (the low sky behind the hills, violet through rose to gold). The still picture is made twice,
-in the quiet and in the deep pink light, and each pose blends the two in sixths. The sprites take their light by rule:
-any pixel open to the sky above or to the sun on the left gets a rim, frost on the hump and beard, so a mirrored animal
-is lit from the same side. A shadow is each sprite pixel laid along the snow away from the sun.
+How it is drawn. Every material is a ramp: the Yukon series' shared ramps and warm_snow() (copied from
+aurora_tent.py), and this design's yk_bison_hide (the coat, near-black brown to tawny) and yk_bison_dusk (the low sky
+behind the hills, violet through rose to gold). The still picture is made twice, in the quiet and in the deep pink
+light, and each pose blends the two in sixths. The sprites take their light by rule: any pixel open to the sky above
+or to the sun on the left gets a rim, frost on the hump and beard, so a mirrored animal is lit from the same side. A
+shadow is each sprite pixel laid along the snow away from the sun.
 
 The face. The clock and the date sit on the still deep-blue sky in the series' cream and pale gold pair. The hills and
 the far spruce stay below row 28 between the side columns; the tall spruces rise only in the side columns. The light's
@@ -82,8 +84,6 @@ pk.register_ramps({
 pk.register_ramps({
     # the bison's coat: near-black brown hindquarters through the shaggy front to a tawny lit edge
     'yk_bison_hide': pk.make_ramp(['#120A10', '#24141A', '#3A2220', '#583428', '#7A4C34', '#9C6A46', '#C4925E']),
-    # dry sedge where the snow is swept aside: plum-brown in shade to a dull straw
-    'yk_bison_sedge': pk.make_ramp(['#2A1C2E', '#46303A', '#664840', '#8A6A52', '#B09068']),
     # the low sky behind the hills: violet, rose, gold where the sun has just gone down
     'yk_bison_dusk': pk.make_ramp(['#4A4C96', '#7A5AA2', '#B468A0', '#E47E9E', '#FCA49E', '#FFC8A2',
                                    '#FFE2B0']),
@@ -139,7 +139,7 @@ SWEEP = {4: 'up', 5: 'up', 6: 'left', 7: 'left', 8: 'back', 9: 'back', 10: 'left
          13: 'back', 14: 'left', 15: 'left'}  # the sweeper's head; 'graze' on every other pose
 SPURTS = (6, 8, 10, 12, 14)                   # snow thrown aside as the head swings
 TROT = (8, 15)                                # the calf trots to its mother, one pixel a pose
-WANDER = (22, 31)                             # and wanders back grazing, a pixel every few poses
+WANDER = (22, 31)                             # turns, walks back a pixel a pose, turns again and grazes
 REFILL = (20, 31)                             # fine snow sifts back into the sweeper's patch
 # breaths: (which bison, the pose it starts); each rises and fades over PUFF_LIFE poses
 PUFFS = [(1, 26), (3, 4), (2, 9), (0, 14), (1, 19)]
@@ -417,116 +417,122 @@ def road(im, art, g):
 
 # ---- the bison: small, whole, side on; facing left here, mirrored for the others
 
-# K head (near black), S the tawny shaggy cape over hump and shoulders, s its shade, D the slim dark hindquarters,
-# B beard, h horn, L near leg, l far leg, T tail and its tuft. Three sizes for depth: 'near' (15 columns, 10 rows),
-# 'mid' (13 x 8) and 'far' (9 x 6), hooves on the last row. The hump peaks right over the front legs, well above the
-# head; the legs stand in two pairs with a gap under the belly. Frost is laid by rule along the hump's top only.
+# K head (dark brown, lighter than the hindquarters, so that its eye E shows), S the tawny shaggy cape over hump and
+# shoulders, s its shade, D the slim dark hindquarters, B the hanging beard, h the pale horn over the brow, L near
+# leg, l far leg, t the thin tail and T its tuft, held against the hind leg. Three sizes for depth: 'near' (15
+# columns, 10 rows), 'mid' (13 x 8) and 'far' (9 x 6), hooves on the last row. The hump peaks right over the front
+# legs, well above the head in every pose; the legs stand in two pairs with a gap under the belly. Frost is laid by
+# rule along the hump's top only.
 BISON = {
     'near': {
-        'graze': [".....SSS.......",
-                  "....SSSSSS.....",
-                  "...SSSSSSSDD...",
-                  "..hSSSSSSSDDDD.",
-                  "..KKSSSSSSDDDDD",
-                  ".KKKKSSSsDDDDDT",
-                  ".KKKKsSss.Ll..T",
-                  ".KKKBss.s.Ll...",
-                  ".KKBB.Ll..Ll...",
-                  ".KK...Ll..Ll..."],
-        'up':    [".....SSS.......",
-                  "....SSSSSS.....",
-                  "...SSSSSSSDD...",
-                  ".hKSSSSSSSDDDD.",
-                  "KKKKSSSSSSDDDDD",
-                  "KKKKKSSSsDDDDDT",
-                  ".KKBBsSss.Ll..T",
-                  "..BB.ss.s.Ll...",
-                  "......Ll..Ll...",
-                  "......Ll..Ll..."],
-        'left':  [".....SSS.......",
-                  "....SSSSSS.....",
-                  "...SSSSSSSDD...",
-                  "...SSSSSSSDDDD.",
-                  "..hSSSSSSSDDDDD",
-                  "..KKKSSSsDDDDDT",
-                  ".KKKKsSss.Ll..T",
-                  "KKKKBss.s.Ll...",
-                  "KKKB..Ll..Ll...",
-                  "KK....Ll..Ll..."],
-        'back':  [".....SSS.......",
-                  "....SSSSSS.....",
-                  "...SSSSSSSDD...",
-                  "...SSSSSSSDDDD.",
-                  "...SSSSSSSDDDDD",
-                  "...hSSSSsDDDDDT",
-                  "...KKsSss.Ll..T",
-                  "...KKKs.s.Ll...",
-                  "...KKBLl..Ll...",
-                  "....KBLl..Ll..."],
+        'graze':  [".....SSS.......",
+                   "....SSSSSS.....",
+                   "...SSSSSSSDD...",
+                   "...hSSSSSSDDDD.",
+                   "..KKSSSSSSDDDDD",
+                   ".KKKKSSSsDDDDD.",
+                   ".KEKKsSss..Llt.",
+                   ".KKKBss.s..LlT.",
+                   ".KKBB.Ll...Ll..",
+                   ".KK.B.Ll...Ll.."],
+        'up':     [".....SSS.......",
+                   "....SSSSSS.....",
+                   "...hSSSSSSDD...",
+                   ".KKKSSSSSSDDDD.",
+                   "KKEKSSSSSSDDDDD",
+                   "KKKKKSSSsDDDDD.",
+                   ".KKBBsSss..Llt.",
+                   "..BB.ss.s..LlT.",
+                   "...B..Ll...Ll..",
+                   "......Ll...Ll.."],
+        'left':   [".....SSS.......",
+                   "....SSSSSS.....",
+                   "...SSSSSSSDD...",
+                   "...hSSSSSSDDDD.",
+                   "..KKSSSSSSDDDDD",
+                   "..KKKSSSsDDDDD.",
+                   ".KEKKsSss..Llt.",
+                   "KKKKBss.s..LlT.",
+                   "KKKB..Ll...Ll..",
+                   "KK.B..Ll...Ll.."],
+        'back':   [".....SSS.......",
+                   "....SSSSSS.....",
+                   "...SSSSSSSDD...",
+                   "...SSSSSSSDDDD.",
+                   "...hSSSSSSDDDDD",
+                   "...KKSSSsDDDDD.",
+                   "...KEKss...Llt.",
+                   "...KKKs.s..LlT.",
+                   "...KKBLl...Ll..",
+                   "....KBLl...Ll.."],
     },
     'mid': {
-        'graze': ["....SSS......",
-                  "...SSSSSS....",
-                  "..hSSSSSSDDD.",
-                  "..KKSSSSDDDDD",
-                  ".KKKKsSsDDDDT",
-                  ".KKKBss..Ll.T",
-                  ".KKB.Ll..Ll..",
-                  ".K...Ll..Ll.."],
-        'up':    ["....SSS......",
-                  "...SSSSSS....",
-                  ".hKSSSSSSDDD.",
-                  "KKKKSSSSDDDDD",
-                  "KKKBsSsSDDDDT",
-                  ".BB.ss...Ll.T",
-                  ".....Ll..Ll..",
-                  ".....Ll..Ll.."],
+        'graze':  ["....SSS......",
+                   "...SSSSSS....",
+                   "...hSSSSSDDD.",
+                   "..KKSSSSDDDDD",
+                   ".KEKKsSsDDDD.",
+                   ".KKKBss..Llt.",
+                   ".KKB.Ll..LlT.",
+                   ".K.B.Ll..Ll.."],
     },
     'far': {
-        'graze': ["..SS.....",
-                  ".SSSSD...",
-                  "hSSSSDDD.",
-                  "KKSSsDDDT",
-                  "KK.Ll.Ll.",
-                  "K..Ll.Ll."],
-        'up':    ["..SS.....",
-                  "hSSSSD...",
-                  "KKSSSDDD.",
-                  "KBSSsDDDT",
-                  ".B.Ll.Ll.",
-                  "...Ll.Ll."],
+        'graze':  ["..SS.....",
+                   ".SSSSD...",
+                   ".hSSSDDD.",
+                   "KKSSsDDD.",
+                   "KE.Ll.Llt",
+                   "KB.Ll.LlT"],
+        'up':     ["..SS.....",
+                   ".hSSSD...",
+                   "KESSSDDD.",
+                   "KKSSsDDD.",
+                   ".B.Ll.Llt",
+                   "...Ll.LlT"],
     },
 }
-# the calf: smaller, a low hump, a lighter tawny coat; graze, stand and two trot phases
+# the calf: smaller, a low hump, a lighter tawny coat; graze, stand, and 'turn', shortened as it turns round;
+# E is its eye
 CALF = {
     'graze': ["...CC...",
               "..CCCcc.",
               ".kCCCccc",
-              "kkCCcccc",
+              "kECCcccc",
               "k..Ll.Ll",
               "k..Ll.Ll"],
     'stand': ["...CC...",
-              "kkCCCcc.",
+              "kECCCcc.",
               "kkCCCccc",
               ".kCCcccc",
               "...Ll.Ll",
               "...Ll.Ll"],
-    'trot0': ["...CC...",
-              "kkCCCcc.",
-              "kkCCCccc",
-              ".kCCcccc",
-              "...LlLl.",
-              "..L..l.L"],
-    'trot1': ["...CC...",
-              "kkCCCcc.",
-              "kkCCCccc",
-              ".kCCcccc",
-              "...lL.lL",
-              "...l.L.L"],
+    'turn':  ["...CC...",
+              ".kECCc..",
+              ".kkCCcc.",
+              "..kCccc.",
+              "..Ll.Ll.",
+              "..Ll.Ll."],
 }
-HIDE = {'K': 0.4, 'S': 7.7, 's': 6.0, 'D': 1.6, 'B': 1.4, 'L': 0.4, 'l': 1.2, 'T': 0.9,
+# the calf stepping, a pixel a pose: a wide pose, then a passing one, for each diagonal pair of legs in turn. L is a
+# near leg, l a far one. A hoof set down in front stands there for the next two poses while the body passes over it, and
+# every leg is two pixels long in every pose. Drawn facing left, and
+# mirrored on the way back.
+CALF_BODY = ["...CC....",
+             "kECCCcc..",
+             "kkCCCccc.",
+             ".kCCcccc."]
+CALF_STEPS = [["...Ll.lL.",
+               "..L.l.l.L"],
+              ["...Ll.Ll.",
+               "...Ll.Ll."],
+              ["...lL.Ll.",
+               "..l.L.L.l"],
+              ["...lL.lL.",
+               "...lL.lL."]]
+CALF.update({f'step{i}': CALF_BODY + legs for i, legs in enumerate(CALF_STEPS)})
+HIDE = {'E': 0.0, 'K': 4.4, 'S': 7.7, 's': 6.0, 'D': 1.6, 'B': 1.0, 'L': 0.4, 'l': 1.2, 't': 4.4, 'T': 0.4,
         'C': 8.2, 'c': 6.6, 'k': 4.4}
-HORN = '#4E4458'
+HORN = '#E3D5DD'
 
 
 def sprite_pixels(rows, x0, foot, flip, g):
@@ -568,29 +574,32 @@ def sprite_pixels(rows, x0, foot, flip, g):
 # left, the mother in the middle with her calf, and the sweeper near and largest. (left column, hoof row, faces right,
 # size, its head when not sweeping)
 HERD = [(47, 44, False, 'far', 'graze'), (25, 42, True, 'far', 'up'), (5, 48, True, 'mid', 'graze'),
-        (16, 57, False, 'near', 'graze'), (33, 51, False, 'mid', 'graze')]
+        (16, 57, False, 'near', 'graze'), (33, 51, True, 'mid', 'graze')]
 SWEEPER, MOTHER = 3, 4
 CALF_START = (54, 52)                          # the calf's left column and hoof row at frame 0, grazing apart
 CALF_END_X = 46                                # close beside its mother
 
 
 def calf_state(p):
-    """(left column, pose) of the calf at pose p."""
+    """(left column, pose, facing right) of the calf at pose p."""
     x0, _ = CALF_START
     a, b = TROT
     if p < a - 1:
-        return x0, 'graze'
+        return x0, 'graze', False
     if p == a - 1:
-        return x0, 'stand'
+        return x0, 'stand', False
     if p <= b:
         k = min(p - a + 1, x0 - CALF_END_X)
-        return x0 - k, ('trot0', 'trot1')[p % 2] if k < x0 - CALF_END_X else 'stand'
-    c, d = WANDER
+        return x0 - k, f'step{(k - 1) % 4}' if k < x0 - CALF_END_X else 'stand', False
+    c, _ = WANDER
     if p < c:
-        return CALF_END_X, 'stand'
-    steps = x0 - CALF_END_X
-    k = int((p - c + 1) * steps / (d - c + 1))
-    return CALF_END_X + k, 'graze'
+        return CALF_END_X, 'stand', False
+    k = p - c
+    if k in (0, x0 - CALF_END_X):
+        return CALF_END_X + k, 'turn', k == 0         # turning away from its mother, and round again at the end
+    if k < x0 - CALF_END_X:
+        return CALF_END_X + k - 1, f'step{(k - 1) % 4}', True     # the step sprites are a column wider at the rear
+    return x0, 'graze', False
 
 
 def head_pose(j, p):
@@ -636,6 +645,8 @@ def shadow(im, pix, g):
             put(im, int(round(sx)), int(round(sy)), ramp('yk_snow', 2.9 - 0.3 * g), 0.32)
 
 
+# frosted dry grass, grey-green to straw: exact colours, which fitted() keeps
+GRASS = ('#5C6A5A', '#7F8A6C', '#A8AC84')
 CRATER = ["..ooo...",
           ".xxxxo..",
           "xxxxxxx.",
@@ -643,7 +654,7 @@ CRATER = ["..ooo...",
 
 
 def patch(im, cx, cy, amount, seed):
-    """A cleared feeding patch at the muzzle (cx, cy): a low hollow of dry sedge where the snow is swept aside, its
+    """A cleared feeding patch at the muzzle (cx, cy): a low hollow of dry grass where the snow is swept aside, its
     back edge darkest, the thrown snow heaped pale behind it (CRATER). `amount` 0..1 of its full size: each pixel
     clears at its own place in order outward from the muzzle, so the patch grows and fills back without blinking."""
     for j, row in enumerate(CRATER):
@@ -655,7 +666,7 @@ def patch(im, cx, cy, amount, seed):
             if rank >= amount:
                 continue
             if ch == 'x':
-                put(im, x, y, ramp('yk_bison_sedge', 1.4 + 1.2 * noise(x, y, seed + 1) + 0.6 * j), 0.85)
+                put(im, x, y, GRASS[min(2, int(1.7 * noise(x, y, seed + 1) + 0.5 * j))])
             else:
                 put(im, x, y, warm_snow(0.6), 0.5)
 
@@ -729,8 +740,8 @@ def busy():
             pix = set()
             for j in range(len(HERD)):
                 pix |= set(bison_pixels(j, p, 0.0))
-            cx, cpose = calf_state(p)
-            pix |= set(sprite_pixels(CALF[cpose], cx, CALF_START[1], False, 0.0))
+            cx, cpose, cflip = calf_state(p)
+            pix |= set(sprite_pixels(CALF[cpose], cx, CALF_START[1], cflip, 0.0))
             im = np.zeros((N, N, 3))
             breath(im, p, 0.0)
             spurt(im, p, 0.0)
@@ -804,8 +815,8 @@ def frame_at(p, art):
     animals = []
     for j in range(len(HERD)):
         animals.append(bison_pixels(j, p, g))
-    cx, cpose = calf_state(p)
-    animals.append(sprite_pixels(CALF[cpose], cx, CALF_START[1], False, g))
+    cx, cpose, cflip = calf_state(p)
+    animals.append(sprite_pixels(CALF[cpose], cx, CALF_START[1], cflip, g))
     for pix in animals:
         shadow(im, pix, g)
     order = sorted(range(len(animals)), key=lambda i: max(y for _, y in animals[i]))
@@ -828,13 +839,62 @@ def film(art):
     return _CACHE[art]
 
 
+# ---- the approved picture's colours
+
+# The colours the picture had when it was approved, each as whole.fraction (RRGGBB.rrggbb, the fraction in 256ths). The
+# kit fits a palette at every build, so a figure in new colours would shift sky and light by a level; with these the
+# scenery keeps the approved colours to the last pixel, and a figure drawn again takes the nearest of them.
+KEEP = {sky_colour(y) for y in range(0, 30, 2)}
+PALETTE = """
+160C12.000000 B88EA8.5DEDBA 374087.2494F3 8E5E3F.FDFE0F 6A70B5.E7B597 4D2D25.000000 8A94D0.B14208 261F2F.98467D
+1C3A69.16CD90 5D4550.4FFA95 794C34.000000 C5787C.478E72 9379B3.9A303B 5E5391.75C9B2 3D5F94.D30507 E3D5DD.207030
+D7AEC2.A42050 A06589.47F572 AB8EBB.C9CCF3 B4779F.EF0A32 5463AD.18C7AA 37304B.AFF726 443F65.B4226B 7D5D9F.5E3B18
+241419.000000 4B4B8F.F0579D 996745.ECF95C 6C422F.000000 7B87C8.56760A 755C70.BB00EC 040E19.FF4E47 323A69.A23280
+25367B.A65250 4053A1.3BF108 A882A2.87EBF3 C3868B.0A10CE 4A4979.709C3E 938BC2.CEA37A 4D3C4E.990CAE 6B6796.F2C973
+B9819D.0C7A52 234879.8F9ECD 5D6CB5.2BDD4E A276AC.E2D19E 325588.9509BC 534869.5E6861 99679F.03B64F BBBBD6.9A0033
+856CA2.8CBAE9 312436.196CBE CE99B4.496CC9 19263E.18CC9A 828CCB.C7F158 9C82B0.936DD1 8077B6.C4179B 5F517E.586E5B
+6467AC.E70B87 506295.4DD19E 746CAD.B3D8E3 979CCE.21EFF2 40458C.68F182 B394B2.3D903C A6754C.E800E8 2B4383.91F654
+BAA7C9.6E006E 292B45.C3278D 8B83BE.1B0F65 7382B4.552332 73618C.BBBDAE 6A494C.06E122 B8778D.49A38E 413654.EF9758
+A294C6.5EF76E 0D1322.50D86E 3D589A.259FE5 9782BB.30390B 505CA5.072B2C 544F90.4C3ECD 845539.6464C8 5D3F47.1FCD4A
+BFB8BA.1A669A B083AE.3E9D3C 99959A.5DBA2F 8C629E.9AC7EC A37572.0080C0 C1715B.008000 757578.72AB00 6E5B94.451A3B
+6C5680.04A0D3 98798D.8A4FD9 5C63A6.E116B2 394C98.21645B 4F4258.576D36 AC7094.7B6351 9499CB.81DB5A 385B91.C4A264
+8E8DC7.22ACE1 816579.3EA89F 6B79BD.DEB945 555383.B900F8 20305F.C90012 D0C8D9.17E9D1 8270AC.0EC8C3 B76866.800080
+495492.0579A1 322A41.F60DC6 3F4D7E.BCD2AC 5E66AE.02B4A6 8B7AA5.923513 926A98.F6F97F 946863.008080 1F1117.C1C55F
+C37E9E.2209AF 6A6AAF.13310F 476295.2924D9 A8769C.E8C999 675165.C4BF9B BE8996.71BE35 534C77.BB02ED B17BA6.1EAE06
+2D3B81.A04FF7 796095.39F414 BB6E86.7DEC4B 946FA7.E4E4AA 535895.355EBA A17EB5.5F8D88 67609F.FEEB27 5F5786.4D7DAE
+153563.880000 A696C1.2AB27B 37242B.3535B5 9187C0.DB1404 7775B7.67AA88 AC719F.396096 8F6E81.004050 3B438A.F2327F
+9D7AA9.AC6D33 B0817F.009ACD B988A2.6BD79E 57404D.A51601 636595.61A84A E0C2D1.008000 846596.07AD03 998CBA.94714A
+76689E.A7B614 485080.BD8AD9 24263D.0054D8 987CB4.637ED0 858FCD.B5CA5C BC8191.012C5A CDAAC5.1284E6 8B74AD.9A06F0
+B1AAB6.ABAB00 AE7899.1EF674 2B4071.BBBB9E 6E67A9.06EDF1 5C5C9A.ECE7AE 48549B.84C430 4C4266.8F6DB0 6370B6.94CDB7
+443B5F.484DFB BF7C84.86789B A384AA.23CFBD 443447.4E6427 3B4D91.D8DC08 324377.5EBD75 A578A4.3AAD8E 7C6EA9.7E8D2B
+D4A2BA.EFC444 3E509B.757314 7A72B2.65E428 865A51.000000 5868B1.431EA5 4558A4.864B30 63454B.35843E 213664.90F718
+7E5038.78044E 4B5EA9.6A1A08 2A2237.56B0AD 45488E.A7742E 644951.73390A B27694.2CF824 3B3D65.812C5A 424472.E8B573
+392D41.20053A 665992.073B4F 314D8D.B6C0B6 303861.98D76A BA7A9C.3F0A81 878AC6.7A639A 9297D0.9DF1D7 1B203A.C4F098
+3C6499.85FB7B 8D7293.C64680 D2C9CE.805500 A26E9E.26039F 8777B4.AFDFF7 513A48.58080D 9192CA.B52117 9585B6.DD9A6F
+C07581.D507B4 C29EBE.32C000 70629C.C9BCE3 4A5FA0.F60185 586294.7C73D8 7171B3.262C60 AD95B8.647FB4 A89ECA.6666B3
+2B1C25.0CD1C6 917CB7.1CE5A4 9F8AB2.D3B547 BF93B0.5D2141 9776AE.D1AD25 D07B6D.000000 5D4D70.A3F083 B29EC4.E400E4
+AE849D.409EB8 6A6FB0.73C2E9 A1715E.000000 535B9F.DB1E53 B3718F.26A72B AE5E73.808080 9892C3.DF64B2 6466A4.DFE3CF
+C4B6CF.80E0E0
+"""
+
+
+def fitted(film):
+    """The film in the approved colours, each pixel in the nearest one (KEEP stays exact)."""
+    parts = [[bytes.fromhex(h) for h in c.split('.')] for c in PALETTE.split()]
+    pal = np.array([[a + b / 256 for a, b in zip(*p)] for p in parts])
+    cols, at = np.unique(film.round().astype(int).reshape(-1, 3), axis=0, return_inverse=True)
+    near = pal[np.argmin(((cols[:, None] - pal[None]) ** 2).sum(-1), axis=1)].round()
+    kept = [i for i, c in enumerate(cols) if hexc(c) in KEEP or hexc(c) in GRASS]
+    near[kept] = cols[kept]
+    return near[at.reshape(-1)].reshape(film.shape)
+
+
 def paint_version(v):
-    fr = film(v.art)
+    fr = fitted(film(v.art))
     pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'herd')
 
 
 if __name__ == '__main__':
-    keep = {sky_colour(y) for y in range(0, 30, 2)}
     _, problems, code = pk.build(SLUG, paint_version, META, n=FRAMES, speed_ms=SPEED, text=TEXT,
-                                 skies={'dusk': sky_stops()[:5]}, keep=keep)
+                                 skies={'dusk': sky_stops()[:5]}, keep=KEEP)
     pk.finish(problems, code)
