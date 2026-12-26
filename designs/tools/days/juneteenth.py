@@ -1,14 +1,15 @@
 """juneteenth: Juneteenth, Days to Mark (19 June 2027).
 
 A Black family's backyard cookout at dusk. The Juneteenth flag hangs from the porch, string lights cross the
-yard, and a long table carries red punch in a glass jug, a strawberry cake and cornbread. A grandmother in a
-yellow dress and a father with his daughter on his shoulders stand behind it, and the first fireworks open
-beyond the trees. The art version adds the mother, in turquoise, and a bowl of strawberries.
+yard, and a long table carries red punch in a glass jug, an iced cake and cornbread. A grandmother in a
+yellow dress and a father with his daughter on his shoulders, his hands round her shins, stand behind it,
+and the first fireworks open beyond the trees. The art version adds the mother, in turquoise, and a pie with a
+lattice crust.
 
-The loop (48 frames at 200 ms, 9.6 s) is one story. The child points at the sky and everybody looks up; a gold
-and red firework climbs slowly, opens and fades, and its light warms their faces. A smaller one follows, the
-grandmother lifts her glass, and the yard is quiet again. The flag's hem moves by a pixel in the breeze; the
-lights are steady.
+The loop (48 frames at 200 ms, 9.6 s) is one story. Everybody looks up; a gold and red firework climbs
+slowly, opens and fades, its light warms their faces, and the child waves at it with a bent elbow. A smaller one
+follows, the grandmother lifts her glass, and the yard is quiet again. The flag's hem moves by a pixel in the
+breeze; the lights are steady.
 
 The flag is blue above and red below, meeting in one wide curve, with a white five-pointed star in the middle
 and a burst outline round it, suggested by its points. Only its hem, free edge and folds move, so the star
@@ -117,7 +118,9 @@ def lay(f, fig, edge=INK):
 
 # ---- the story (frames)
 
-POINT = [(0, 0), (4, 1), (6, 2), (38, 1), (40, 0)]          # the child's arm: down, half way, pointing
+CHILD_UP = [(0, 0), (4, 1), (40, 0)]                        # the child looks up
+WAVE = [(0, 0), (4, 1), (6, 2), (27, 1), (30, 0)]           # her arm: on her knee, half way, waving at the first firework
+SWAY = 3                                                    # her hand moves a column every so many frames
 LOOK_UP = [(0, 0), (8, 1), (42, 0)]
 GLASS_UP = [(0, 0), (28, 1), (30, 2), (40, 1), (42, 0)]     # the grandmother's glass
 CLASP = [(0, 0), (14, 1), (16, 2), (42, 1), (44, 0)]        # the mother's hands: down, then together
@@ -429,44 +432,105 @@ def gran(f, cx, top, k, warm, turn):
     lay(f, {**arm, **cup, (hand[0], hand[1]): g['f'], (hand[0] + 1, hand[1]): g['f']})
 
 
-def father(f, cx, top, rise, k, warm, turn):
-    """The father with his daughter on his shoulders; `top` is his head's first row, `rise` how far hers is above."""
+DRESS, DRESS_D = '#F47C4C', '#CC5838'
+SHOE, SOLE = '#FFD45C', '#FFF8EC'
+DENIM, DENIM_L = '#4C80B4', '#74A8D4'
+SHIRT, SHIRT_D = '#F6ECD8', '#CCB8B4'
+
+
+def mirrored(cx, top, rows):
+    """{(x, y): colour} on both sides of cx, from (row, first column, last column, colour); columns count outwards."""
+    return {(x, top + y): c for y, a, b, c in rows for d in range(a, b + 1) for x in (cx - 1 - d, cx + d)}
+
+
+def rider_legs(cx, top, long):
+    """The child's legs in blue trousers, over his shoulders on both sides of his head, lit from the left, and her yellow
+    shoes with pale soles and the toes outwards."""
+    shoe = 12 if long else 11
+    legs = mirrored(cx, top, [(0, 4, 6, DENIM)] + [(y, 5, 7, DENIM) for y in range(1, shoe)])
+    legs.update({(x, top + y): DENIM_L for y in range(1, shoe) for x in (cx - 8, cx + 5)})
+    legs.update(mirrored(cx, top, [(shoe, 5, 7, SHOE), (shoe + 1, 5, 8, SHOE), (shoe + 2, 5, 8, SOLE)]))
+    return legs
+
+
+# his arm from column 5 outwards: hand (h) on her shin, forearm (f), dark line (i), sleeve (s) down to the elbow
+HOLDING = ['....ss..',
+           'hhhisss.',
+           'hhhfisss',
+           '...ffiss',
+           '....ffss',
+           '....fffs',
+           '.....ff.']
+
+
+def holding(cx, top, long, skin, palm):
+    """His arms outside her legs, (without the hands, with them): down to the elbow, then up and in to her shin, where each
+    hand lies across the leg just above the shoe."""
+    y0 = 9 if long else 8
+    ink = {'h': palm, 'f': skin, 'i': INK, 's': SHIRT}
+    rows = [(y0 + y, 5 + x, 5 + x, ch) for y, row in enumerate(HOLDING) for x, ch in enumerate(row) if ch != '.']
+    arm = {q: ink[ch] for q, ch in mirrored(cx, top, rows).items()}
+    return {q: c for q, c in arm.items() if c != palm}, arm
+
+
+def on_knees(cx, top, long, skin, palm, both):
+    """The child's arms down the outer edges of her legs, each hand on its own knee, with a dark line on the outside only;
+    without `both` only the left one, while the other waves."""
+    rows = [(-2, 5, 6, DRESS), (-1, 6, 7, DRESS), (0, 7, 8, DRESS)]
+    hand = 4 if long else 3
+    rows += [(y, 7, 8, skin) for y in range(1, hand)] + [(y, 6, 7, palm) for y in (hand, hand + 1)]
+    out = mirrored(cx, top, rows + [(y, b + 1, b + 1, INK) for y, _, b, _ in rows])
+    if long:                                              # the line between her top and the sleeve goes on
+        out.update(mirrored(cx, top, [(-2, 4, 4, INK)]))
+    return {q: c for q, c in out.items() if both or q[0] < cx}
+
+
+def waving(x, y, high, sway, skin, palm):
+    """The child's raised arm: the sleeve level from her shoulder at (x, y), a right angle at the elbow, the forearm straight
+    up and a small open hand, which moves `sway` columns with the top of the forearm (lower down there is a lamp).
+    Not `high`: only half way up."""
+    wrist = y - 4 if high else y - 1
+    arm = {(x + a, y + b): '#F47C4C' for a in range(3) for b in (0, 1)}
+    arm.update({(x + a + (sway if row < y - 3 else 0), row): skin for row in range(wrist, y + 2) for a in (3, 4)})
+    hand = ['h.h', 'hhh', 'hhh'][:3 if high else 2]
+    arm.update(stamp(hand, {'h': palm}, x + 3 + sway, wrist - len(hand)))
+    return arm
+
+
+def father(f, cx, top, rise, long, k, warm, turn):
+    """The father with his daughter on his shoulders; `top` is his head's first row, `rise` how far hers is above,
+    `long` is 0 on the face, where the table leaves room for less of his arms and her legs."""
     up = at_frame(k, LOOK_UP)
-    point = at_frame(k, POINT)
+    wave = at_frame(k, WAVE)
     kid = tones('child', warm)
     g = tones('father', warm)
+    palm = mix(kid['f'], '#FFD8A0', 0.34)
     sky = top - rise
-    lay(f, torso(cx, sky + 9, rise - 5, 5, '#F47C4C', '#CC5838'))
-    lay(f, torso(cx, top + 10, 16, 11, '#F6ECD8', '#CCB8B4'))
+    dress = torso(cx, sky + 9, rise - 5, 5, DRESS, DRESS_D)
+    lay(f, dress)
+    lay(f, torso(cx, top + 10, 16, 8, SHIRT, SHIRT))
     lay(f, {(x, top + 10): g['F'] for x in range(cx - 2, cx + 2)}, None)
     skull, _ = head('father', cx, top, warm, up, turn)
     lay(f, skull)
-    crown, _ = head('child', cx, sky, warm, 1 if point else 0, turn)
+    crown, _ = head('child', cx, sky, warm, at_frame(k, CHILD_UP), turn)
     shoulder = (cx + 4, sky + 11)
-    if point == 0:
-        arm = {**thick([shoulder, (cx + 5, sky + 12)], '#F47C4C'), **thick([(cx + 5, sky + 13), (cx + 4, top - 2)], kid['f'])}
+    if wave == 0:
+        arm = {**thick([shoulder, (cx + 5, sky + 12)], '#F47C4C'), **thick([(cx + 5, sky + 13), (cx + 4, sky + 13)], kid['f'])}
     else:
-        tip = (cx + 11, sky + 10) if point == 1 else (cx + 11, sky + 4)
-        arm = {**thick([shoulder, (cx + 10, sky + 10 if point == 1 else sky + 6)], kid['f']), **thick([shoulder, (cx + 5, sky + 10)], '#F47C4C')}
-        arm[tip] = kid['f']
-        if point == 2:
-            arm[(tip[0] + 1, tip[1] - 1)] = kid['f']
-        else:
-            arm[(tip[0] + 1, tip[1])] = kid['f']
+        # the light on it changes only when the hand moves, and the hand going up or down keeps clear of the lamp
+        glow = tones('child', max(shine(k // SWAY * SWAY, FIRST), 0.6 * shine(k // SWAY * SWAY, SECOND)))['f']
+        arm = waving(cx + 4, sky + 10, wave == 2, k // SWAY % 2 if wave == 2 else -1, glow, mix(glow, '#FFD8A0', 0.34))
+    gap = {q: f[q] for q in f if wave and q not in arm and (q[0] - 1, q[1]) in arm and (q[0] + 1, q[1]) in arm}
     lay(f, arm)
-    lay(f, {**thick([(cx - 6, sky + 11), (cx - 7, sky + 12)], '#F47C4C'), **thick([(cx - 7, sky + 13), (cx - 6, top - 2)], kid['f'])})
+    f.update(gap)                                         # the sky between her fingers
+    lay(f, {**thick([(cx - 6, sky + 11), (cx - 7, sky + 12)], '#F47C4C'), **thick([(cx - 7, sky + 13), (cx - 6, sky + 13)], kid['f'])})
     lay(f, crown)
-    for side in (-1, 1):                                  # her legs over his shoulders, and his hands on her shins
-        x = cx - 7 if side < 0 else cx + 5
-        leg = {**thick([(x, top + 8), (x, top + 10)], '#4C70B8'), **thick([(x, top + 12), (x, top + 15)], kid['f'])}
-        leg.update({(x + d, top + 17): '#F47C4C' for d in (0, 1)})
-        lay(f, leg)
-        out = (cx - 11, cx - 9) if side < 0 else (cx + 9, cx + 7)          # his forearm, up from the elbow
-        arm = thick([(out[0], top + 17), (out[1], top + 14)], g['f'])
-        arm.update({(x + d, top + 14): g['f'] for d in (0, 1)})
-        lay(f, arm, None)
-        for d in range(5):
-            put(f, out[0] + (-1 if side < 0 else 2), top + 14 + d, INK)
+    behind, arms = holding(cx, top, long, g['f'], kid['f'])      # his palms are as light as her skin
+    lay(f, behind)
+    lay(f, rider_legs(cx, top, long))
+    lay(f, arms, None)
+    lay(f, mirrored(cx, top, [(-1, 0, 6, DENIM)]), None)  # her lap, between her top and his hair
+    lay(f, on_knees(cx, top, long, kid['f'], palm, both=wave == 0), None)
 
 
 def mother(f, cx, top, k, warm, turn):
@@ -490,14 +554,14 @@ def mother(f, cx, top, k, warm, turn):
 # ---- the table
 
 FOOD = {'r': '#E8283C', 'R': '#B81834', 'w': '#FFF6EC', 'W': '#E0CCD4', 'p': '#FF9CAC', 'P': '#E87490', 's': '#A8C4DC', 'g': '#C8DCEC',
-        'i': '#7C92B0', 'l': '#FFD84C', 'k': '#401828', 'n': '#3C9C50', 'y': '#FFC850', 'Y': '#D8923C', 'N': '#7CC468'}
-CAKE = ['..n...n...n..',
-        '.rrr.rrr.rrr.',
-        '.wrwwwrwwwrw.',
+        'i': '#7C92B0', 'l': '#FFD84C', 'k': '#401828', 'y': '#FFC850', 'Y': '#D8923C', 'f': '#A8602C'}
+CAKE = ['..w...w...w..',
+        '.www.www.www.',
+        '.wpwwwpwwwpw.',
         'wwwwwwwwwwwww',
         'wpwwwpwwwpwwp',
         'ppppppppppppP',
-        'wwrwwwrwwwrwW',
+        'wwwwwwwwwwwwW',
         'ppppppppppPPP',
         '..sssssssss..',
         '.....sss.....',
@@ -513,20 +577,21 @@ JUG = ['.ggggg...',
        'grrrrRg..',
        'grrrRRg..',
        '.ggggg...']
-BERRIES = ['...n..n....',
-           '..rrrrrr.n.',
-           '.nrRrrRrrrr',
-           'rrrrnrrrrRr',
-           'wwwwwwwwwww',
-           '.wwwwwwwww.',
-           '..sssssss..']
+PIE = ['..yyyyyyy..',
+       '.yfyfyfyfy.',
+       'yyyyyyyyyyy',
+       'yfyfyfyfyfy',
+       'YYYYYYYYYYY',
+       'wwwwwwwwwww',
+       '.WWWWWWWWW.',
+       '..sssssss..']
 BREAD = ['.yyy.yyy.',
          '.YYY.YYY.',
          'yyyyyyyyy',
          'YYYYYYYYY',
          '.sssssss.']
 # (dish, its left column, its foot's row below the table's first)
-DISHES = {True: [(CAKE, 13, 3), (JUG, 39, 2), (BREAD, 2, 5), (BERRIES, 50, 4), (CUP, 31, 3)],
+DISHES = {True: [(CAKE, 13, 3), (JUG, 39, 2), (BREAD, 2, 5), (PIE, 50, 4), (CUP, 31, 3)],
           False: [(CAKE, 1, 2), (JUG, 16, 2), (BREAD, 39, 3), (CUP, 28, 3)]}
 CLOTH = ('#FFF4E4', '#E8D4D0', '#C8ACB8')
 
@@ -562,11 +627,11 @@ def picture(k, art):
     lay(f, flag(1, 9 if art else 29, k), None)
     if art:
         mother(f, 55, 25, k, warm, -1)
-        father(f, 34, 29, 15, k, warm, 1)
+        father(f, 34, 29, 15, 3, k, warm, 1)
         gran(f, 9, 28, k, warm, 1)
     else:
         gran(f, 53, 36, k, warm, 1)
-        father(f, 34, 42, 13, k, warm, 1)
+        father(f, 34, 42, 13, 0, k, warm, 1)
     table(f, art)
     return f
 
@@ -677,6 +742,18 @@ def settle(frames, swing=8.0):
 
 
 _FITTED = {}
+# How the palette fit had these colours of her hand, of the sky and of the hair in the firework's light before the child's legs, his
+# arms and the pie were drawn; held, so that nothing else in the picture moves by a level.
+HELD = {'#BE8A5F': '#BE8A5F', '#C08C60': '#C18D61', '#C18D61': '#C18D61', '#C28D61': '#C18D61', '#C48F61': '#C59061',
+        '#C59061': '#C59061', '#C69162': '#C59061', '#C89363': '#C89363',
+        '#201D54': '#201D54', '#201E52': '#201D54', '#221E56': '#211E55', '#231F55': '#241E56', '#241E56': '#241E56',
+        '#241F54': '#241E56', '#241F56': '#241E56', '#252054': '#241E56', '#262055': '#241E56', '#28205A': '#28205A',
+        '#633670': '#64376F', '#64376F': '#64376F', '#65376F': '#64376F', '#66386E': '#64376F', '#68396E': '#6A396D',
+        '#69396D': '#6A396D', '#6A3A6D': '#6A396D', '#6C3A6C': '#6A396D', '#715154': '#715154', '#755455': '#765455',
+        '#775555': '#765455', '#AC7043': '#AC7043', '#AD6F42': '#AC7043',
+        '#A3683F': '#A4683F', '#A56940': '#A4683F', '#4B2E64': '#4E2F64', '#4C2E64': '#4E2F64', '#4E2F63': '#4E2F64',
+        '#4F2F68': '#4E2F64', '#502F68': '#4E2F64', '#503063': '#4E2F64', '#513062': '#4E2F64', '#523067': '#4E2F64', '#5E356A': '#613669', '#5F3669': '#613669',
+        '#613668': '#613669', '#623768': '#613669', '#643768': '#613669', '#653867': '#613669'}
 
 
 def all_frames():
@@ -684,7 +761,11 @@ def all_frames():
     if not _FITTED:
         for art in (False, True):
             _FITTED[art] = frames_of(art)
-        fit_palette(_FITTED[False] + _FITTED[True], 236)
+        both = _FITTED[False] + _FITTED[True]
+        held = [{p: HELD[c] for p, c in f.items() if c in HELD} for f in both]
+        fit_palette(both, 236)
+        for f, own in zip(both, held):
+            f.update(own)
         for art, frames in _FITTED.items():
             print('art' if art else 'face', 'pixels held back:', calm(frames, 12), '+', settle(frames))
     return _FITTED
