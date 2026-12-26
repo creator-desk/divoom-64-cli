@@ -17,8 +17,10 @@ right-hand column, and the horizon, the lander and the astronaut lie below row 2
 the Earth is larger and higher, the horizon higher, and the lander and the astronaut larger.
 
 The loop, 48 frames at 200 ms. Frame 0: the astronaut is mid-step on the trail, walking out from the
-lander. A few slow floating steps; each boot presses its print fresh into the dust and lifts a small
-puff that hangs and settles. The astronaut stops, turns, and looks up at the Earth for a long moment;
+lander. A few slow steps, each as long as the body travels in it: a planted boot stays on its pixels while
+the body passes over it, and the other swings through a pixel above the dust. Each boot presses its print
+fresh into the dust, only where it stood, and lifts a small puff that hangs and settles as it leaves. The way
+back treads the same prints. The astronaut stops, turns, and looks up at the Earth for a long moment;
 the visor takes a soft blue glint. Then the walk goes on, back along the trail towards the lander,
 and the astronaut turns once more to set out again where the loop began. The trail is always there,
 from earlier walks; a print that a boot has just pressed is crisper and darker, and softens again
@@ -35,7 +37,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import outthere_kit as ok  # noqa: E402
-from outthere_kit import N, ease, glaze, mix, noise, ot  # noqa: E402
+from outthere_kit import N, ease, glaze, mix, noise, ot, rgb  # noqa: E402
 
 SLUG = 'moon-landing'
 FRAMES, SPEED = 48, 200
@@ -117,12 +119,12 @@ def at(art, s):
 # ---- the story, in ticks
 
 # (from tick, pose, facing, trail place): the walk out, the stop and the long look up, the walk back,
-# and the turn to set out again. Walking poses alternate by tick.
-P0, P1, BACK = 15.0, 28.0, 11.0
+# and the turn to set out again. Walking poses alternate by tick, one with both boots down and one passing.
+P0, P1, BACK = 15.25, 28.0, 11.0
 STORY = [(0, 'walk', 1, None), (6, 'stand', 1, P1), (7, 'turn', 1, P1), (8, 'look', 1, P1), (18, 'turn', 1, P1),
          (19, 'stand', -1, P1), (20, 'walk', -1, None), (27, 'stand', -1, BACK), (28, 'turn', -1, BACK),
          (29, 'stand', 1, BACK), (30, 'walk', 1, None)]
-WALKS = [(0, 6, P0, P1), (20, 27, P1, BACK), (30, 32, BACK, P0)]   # (from tick, to tick, from place, to place)
+WALKS = [(0, 6, P0, P1), (19, 27, P1, BACK), (30, 32, BACK, P0)]   # (from tick, to tick, from place, to place)
 
 
 def place_of(t):
@@ -331,8 +333,9 @@ def lander(f, pl):
     ok.lay(f, px)
 
 
-# ---- the astronaut: sprites in letters, facing right, lit from the left. The last row is the boots'
-# soles; the column marked in FEET is where the figure stands.
+# ---- the astronaut: sprites in letters, facing right, lit from the left. The last row is the
+# hips; the column marked in FEET is where the figure stands. The legs are drawn under them, from the hips to
+# wherever the boots stand.
 
 COL = {'H': '#F6F4EE', 'h': '#C2C4CC', 'n': '#8C909E', 'V': '#F6CC5C', 'v': '#C88E2C', 'u': '#6C4818',
        'P': '#ECEAE2', 'p': '#B0B2BC', 'W': '#F0EEE8', 'w': '#CDCDD2', 's': '#9498A6', 'k': '#5E6270',
@@ -361,37 +364,10 @@ FRONT = ['.PWWWWWWWWs.',
          '.WWsWWWWWsWs',
          '.WWsWWWWwsWs',
          '.WW.WWWwws.s',
-         '.ws.WWwwss..',
-         '....WWw.ws..',
-         '....WWw.ws..',
-         '....WW..ss..',
-         '...BBb..Bbb.']
+         '.ws.WWwwss..']
 SMALL = {
-    'walk0': TORSO_BACK + ['...WWWWss...',
-                           '..sWW..WWs..',
-                           '.ss.....WWs.',
-                           '.ss......Ws.',
-                           '.kb......BBb'],
-    'walk1': TORSO_BACK + ['...WWWWss...',
-                           '...sWWWws...',
-                           '...ss.WWs...',
-                           '..ss..WW....',
-                           '..kb..BBb...'],
-    'walk2': TORSO_FORE + ['...WWWWss...',
-                           '..WWW..ss...',
-                           '.WWs....ss..',
-                           '.Ws......ss.',
-                           'BBb......kb.'],
-    'walk3': TORSO_FORE + ['...WWWWss...',
-                           '...WWWss....',
-                           '...WW.ss....',
-                           '..WW..ss....',
-                           '..BBb.kb....'],
-    'stand': TORSO_BACK + ['...WWWWss...',
-                           '...WWWwss...',
-                           '...WWw.ss...',
-                           '...WWw.ss...',
-                           '...BBb.kb...'],
+    'back': TORSO_BACK + ['...WWWWss...'],
+    'fore': TORSO_FORE + ['...WWWWss...'],
     'turn':  ['....hHHHh...',
               '...HHHHHHh..',
               '..HHVVVVVhh.',
@@ -436,37 +412,10 @@ BIG_FRONT = ['.PWWWWWWWWWs.',
              '.WWsWWWWWwsWs',
              '.WW.WWWWwws.s',
              '.ws.WWWwwss..',
-             '....WWWw.ws..',
-             '....WWWw.ws..',
-             '....WWWw.ws..',
-             '....WWW..ss..',
-             '...BBBb..Bbb.']
+             '....WWWwss...']
 BIG = {
-    'walk0': BIG_BACK + ['....WWWWwss...',
-                         '...sWWW..WWs..',
-                         '..ss.....WWs..',
-                         '.ss.......WWs.',
-                         '.kbb......BBBb'],
-    'walk1': BIG_BACK + ['....WWWWwss...',
-                         '....sWWWWws...',
-                         '....ss..WWs...',
-                         '...ss...WW....',
-                         '...kbb..BBBb..'],
-    'walk2': BIG_FORE + ['....WWWWwss...',
-                         '...WWW...ss...',
-                         '..WWs.....ss..',
-                         '.WWs.......ss.',
-                         'BBBb.......kbb'],
-    'walk3': BIG_FORE + ['....WWWWwss...',
-                         '....WWWWss....',
-                         '....WW..ss....',
-                         '...WW...ss....',
-                         '..BBBb.kbb....'],
-    'stand': BIG_BACK + ['....WWWWwss...',
-                         '....WWWw.ss...',
-                         '....WWWw.ss...',
-                         '....WWWw.ss...',
-                         '....BBBb.kbb..'],
+    'back': BIG_BACK + ['....WWWWwss...'],
+    'fore': BIG_FORE + ['....WWWWwss...'],
     'turn': ['.....hHHHh...',
              '....HHHHHHh..',
              '...HHVVVVVhh.',
@@ -487,19 +436,94 @@ BIG = {
 BIG_FEET, BIG_GLINT = 7, (6, 2)
 
 
+# ---- the steps. Six places where a boot stands, 4 px apart, the right boot's and the left's by turns. The way
+# out treads them from the first to the last, on the way back from the last to the first, so each keeps its boot.
+
+HIPS = 4                      # how far the hips' row is above the ground
+
+
+@functools.lru_cache(maxsize=None)
+def treads(art):
+    """[(x of the boot's middle, row)] of the six places, from the lander outwards."""
+    x, y, _, _ = at(art, BACK + PLACES[art].ahead)
+    x, y = math.floor(x + 0.5) - 2, math.floor(y + 0.5)
+    return [(x + 4 * i, y + min(i, 4)) for i in range(6)]
+
+
+def footing(t):
+    """What the boots do at tick t: ({boot: place or None in the air}, the place it swings from), boot 0 the
+    right one and boot 1 the left. Each boot stands on the places of its own number, even or odd."""
+    t = int(t)
+    if 19 <= t < 28:                      # the way back, from tick 19
+        i = t - 19
+        rear, lead = 5 - i // 2, 4 - i // 2
+    else:                                 # the way out, from tick 30, and the long look at its end
+        i = max(0, t - 30) if t >= 28 else min(8, t + 2)
+        rear, lead = i // 2, i // 2 + 1
+    return {rear % 2: None if i % 2 else rear, lead % 2: lead}, rear
+
+
+# A leg by its rows under the hips: where it starts, in px in front of the body's middle (minus: behind). The last
+# row is the boot's, three wide. Seen from the side, by the leg's part in the step and its rows.
+LEGS = {('rear', 3): (-1, -2, -3), ('rear', 4): (-2, -2, -3, -3), ('rear', 5): (-2, -2, -3, -3, -3),
+        ('lead', 3): (1, 1, 1), ('lead', 4): (0, 2, 1, 1), ('lead', 5): (0, 1, 1, 1, 1),
+        ('stance', 6): (-1, -1, -1, -1, -1, -1), ('swing', 5): (0, 2, 2, 1, 1)}
+# the tones of a leg and its boot from the left, the near one's and then the far one's, a step darker
+TONES = (('WWw', 'BBb'), ('pps', 'ssk'))
+
+
+def legs(pl, t, pose, way, fx, hips):
+    """[(x, y, letter, the row of the ground under that boot)], the far leg first."""
+    out = []
+    thick = 2 + pl.big
+    spots, _ = footing(t)
+    if pose in ('turn', 'look'):          # from the front: a dark gap from the crotch to the boots
+        tones = (('WWw' if pl.big else 'Ww', 'BBb'), ('ww' if way > 0 else 'ss', 'BBb'))
+        lows = [treads(pl.art)[spots[boot]][1] for boot in (0, 1)]
+        for boot, (cloth, sole) in enumerate(tones):
+            for y in range(hips + 1, lows[boot]):
+                x0 = fx + (-len(cloth) if boot == 0 else 1)
+                out += [(x0 + i, y, c, lows[boot]) for i, c in enumerate(cloth)]
+            x0 = fx + (-3 if boot == 0 else 1)
+            out += [(x0 + i, lows[boot], c, lows[boot]) for i, c in enumerate(sole)]
+        return out + [(fx, y, 'k', lows[0]) for y in range(hips + 1, lows[0] + 1)]
+    near = 0 if way > 0 else 1
+    for boot in (1 - near, near):
+        cloth, sole = TONES[0 if boot == near else 1]
+        spot = spots[boot]
+        if spot is None:
+            part, low = 'swing', treads(pl.art)[spots[1 - boot]][1]
+            rows = low - 1 - hips
+        else:
+            x, low = treads(pl.art)[spot]
+            rows, ahead = low - hips, (x - fx) * way
+            part = 'stance' if ahead == 0 else 'lead' if ahead > 0 else 'rear'
+        for j, start in enumerate(LEGS[part, rows]):
+            last = j == rows - 1
+            wide = 3 if last else thick
+            x0 = fx + start if way > 0 else fx - start - wide + 1
+            shades = sole if last else cloth[-wide:]
+            out += [(x0 + i, hips + 1 + j, c, low) for i, c in enumerate(shades)]
+    return out
+
+
 def figure(pl, t):
     """The astronaut at tick t: {(x, y): colour}, the feet's place, and each pixel's height for the shadow."""
     pose, way = pose_of(t)
     s = place_of(t) + pl.ahead
     x, y, _, _ = at(pl.art, s)
     sheet, feet, gl = (BIG, BIG_FEET, BIG_GLINT) if pl.big else (SMALL, SMALL_FEET, SMALL_GLINT)
-    lift = 0
-    if pose == 'walk':
-        pose = 'walk%d' % (int(t) % 4)
-        lift = int(t) % 2
-    rows = sheet[pose]
-    px, high = {}, {}
     fx, fy = math.floor(x + 0.5), math.floor(y + 0.5)
+    hips = fy - HIPS
+    rows = sheet['back' if pose == 'stand' else pose if pose != 'walk' else 'back' if int(t) % 4 < 2 else 'fore']
+    if None in footing(t)[0].values():
+        hips -= 1                         # over the standing boot the body rises a pixel
+    elif t == 30:
+        hips += 1                         # knees bent, to set out
+    px, high = {}, {}
+    for xx, yy, c, low in legs(pl, t, pose, way, fx, hips):
+        px[(xx, yy)] = COL[c]
+        high[(xx, yy)] = low - yy
     for j, row in enumerate(rows):
         for i, c in enumerate(row):
             if c == '.':
@@ -509,13 +533,13 @@ def figure(pl, t):
                 xx = fx - (len(row) - 1 - feet) + i
             else:
                 xx = fx - feet + i
-            yy = fy - (len(rows) - 1 - j) - lift
+            yy = hips - (len(rows) - 1 - j)
             px[(xx, yy)] = COL[c]
-            high[(xx, yy)] = len(rows) - 1 - j + lift
+            high[(xx, yy)] = fy - yy
     if pose == 'look':
         v = glint(t)
         gx = fx - feet + gl[0] if way > 0 else fx + feet - gl[0]
-        gy = fy - (len(rows) - 1 - gl[1])
+        gy = hips - (len(rows) - 1 - gl[1])
         for q, share in (((gx, gy), 0.85), ((gx - way, gy), 0.4)):
             if q in px:
                 px[q] = mix(px[q], '#7CC4FF', share * v)
@@ -532,36 +556,44 @@ def figure_shadow(f, pl, high, feet):
                 f[r] = mix(f[r], '#0A0A0E', 0.7)
 
 
-# ---- the bootprints: a print every 2.4 px along the trail, left and right of it by turns
+# ---- the bootprints: on the walk one under each place where a boot stands; before and beyond it the older trail,
+# a print every 2.8 px, left and right of it by turns
 
 STRIDE = 2.8
 
 
-def stepped_at(s):
-    """The tick at which the astronaut last pressed the print at place s, walking either way."""
-    times = []
-    for a, b, sa, sb in WALKS:
-        lo, hi = min(sa, sb), max(sa, sb)
-        if lo - 1 <= s <= hi + 1:
-            u = (s - sa) / (sb - sa)
-            times.append(a + (b - a) * max(0.0, min(1.0, u)))
-    return times
+def lifted(i):
+    """The ticks at which a boot leaves place i: on the way out, on the way back."""
+    return [t for t in range(TICKS) if None in footing(t)[0].values() and footing(t)[1] == i]
 
 
-def prints(f, pl, t):
-    n = 0
-    s = 1.2
+def freshness(i, t):
+    """1 while a boot stands on place i and just after, then softening over the loop."""
+    if i in footing(t)[0].values():
+        return 1.0
+    return max([1 - ease(((t - when) % TICKS) / 22) for when in lifted(i)])
+
+
+def older(pl):
+    """The prints of earlier walks, [(x, y)], those left out where the astronaut now treads."""
+    walk = treads(pl.art)
+    out, n, s = [], 0, 1.2
     while True:
         x, y, dx, dy = at(pl.art, s)
         if y > N + 1:
-            break
+            return out
         side = 1 if n % 2 else -1
         x, y = x - dy * 0.9 * side, y + dx * 0.9 * side
-        fresh = 0.0
-        for when in stepped_at(s - pl.ahead):
-            age = (t - when) % TICKS
-            if 0 <= age < TICKS:
-                fresh = max(fresh, 1 - ease(age / 22))
+        if x < walk[0][0] - 3 or x > walk[-1][0] + 2:
+            out.append((x, y))
+        s += STRIDE
+        n += 1
+
+
+def prints(f, pl, t):
+    marks = [(x, y, 0.0) for x, y in older(pl)]
+    marks += [(x - 1, y, freshness(i, t)) for i, (x, y) in enumerate(treads(pl.art))]
+    for x, y, fresh in marks:
         near = (y - pl.horizon(x)) / 30            # 0 far, 1 near: prints grow towards us
         w = 3 if near > 0.95 else 2 if near > 0.4 else 1
         qx, qy = math.floor(x + 0.5), math.floor(y + 0.5)
@@ -573,27 +605,57 @@ def prints(f, pl, t):
         for r, share in (((qx + w, qy), rim), ((qx + w - 1, qy + 1), rim * 0.6)):
             if r in f:
                 f[r] = mix(f[r], '#F6F2E8', round(share * 12) / 12)
-        s += STRIDE
-        n += 1
 
 
 def puffs(f, pl, t):
-    """A small slow puff of dust behind each boot that pushes off: it hangs, swells and settles."""
-    for a, b, sa, sb in WALKS:
-        for i in range(b - a):
-            when = a + i
-            if when % 2:
-                continue            # a boot pushes off on every second tick
+    """A small slow puff of dust where a boot has just left the ground: it hangs, swells and settles."""
+    for i, (x, y) in enumerate(treads(pl.art)):
+        for when in lifted(i):
             age = (t - when) % TICKS
             if age > 6.5:
                 continue
-            s = sa + (sb - sa) * i / (b - a) + pl.ahead
-            x, y, dx, dy = at(pl.art, s)
-            back = -1 if sb > sa else 1
-            cx = x + back * 2.2 * abs(dx) * (1 if sb > sa else 1)
+            back = -1 if when < 7 or when > 27 else 1
             u = age / 6.5
-            ok.soft_disc(f, cx + back * 1.2 * u, y - 0.8 - 2.2 * math.sin(math.pi * min(1.0, u * 1.1) * 0.75) + 0.6 * u,
+            ok.soft_disc(f, x + back * (0.6 + 1.2 * u), y - 0.8 - 2.2 * math.sin(math.pi * min(1.0, u * 1.1) * 0.75) + 0.6 * u,
                          0.9 + 1.6 * u, '#E6E0D4', 0.8 * ease(age / 1.4) * (1 - ease((u - 0.35) / 0.65)), 1.6)
+
+
+# ---- the approved picture's colours. The kit fits a palette at every build, so an astronaut drawn again would shift
+# the sky and the dust by a level. These are the colours the approved picture was fitted to; every colour takes the
+# nearest of them, but for the few in ODD, which the fit had put in the next one.
+
+PALETTE = """
+020205 030307 030408 070910 080C17 081022 09152E 0A0A0E 0A1833 0B101A 0B1C3C 0C1528 0C1E43 0D0D11 0F1B34
+0F264A 101823 112E60 12161E 121C2D 141418 143561 14366A 143671 152136 161E27 163F83 19181C 19458D 1A2236
+1A2940 1A407D 1B212E 1B2727 1B4880 1B4B9C 1C50A3 1C52AB 1D1D20 1D304A 1D4C87 1E395B 1E406B 1E54A4 1E58B8
+20437A 204A7C 212737 213655 213D66 215BB1 222125 2260BE 233D5F 242427 244A8A 2466C3 252E41 25312C 262B38
+28282C 283334 283D5A 2860A1 286DC8 294973 296AB5 296EBD 2C2E38 2C77D0 2D2D30 2E415F 2F5EAC 306FC6 313F32
+323E54 333235 33394A 346CB2 364458 365074 366BC1 38373B 3970C3 3B6BAE 3C3F4A 3C659A 3F526E 3F73C5 403F44
+407DCE 416087 454445 45583B 4671B4 4676C5 474649 474F52 475364 486FAE 4980CE 4B5972 4C5869 4D4C51 4E4D4E
+505C6D 546454 565555 56667D 577345 586676 59575C 5D6A7B 5E6270 5E7C48 5E96DA 5F7189 605E60 616F7F 62646E
+636166 646872 667384 669ADB 676568 68768C 687F4D 6A7888 6B8352 6C4818 6E8761 6F6D6C 6F7C8C 727074 728657
+748290 767B84 76A2DD 779BD5 798695 7A7776 7CACE3 7E8B99 807E80 825012 83909D 83A5D9 848283 85B3E6 888687
+8894A1 8C909E 8D9AA6 8EC5E7 8F8C8B 929EAA 949190 9498A6 96C6DC 97A2AE 9A9694 9CA8B2 9D9A96 9F9C9A 9FC2EA
+A1ADB6 A26916 A3B1C5 A4A9AF A5A19D A5B79D A6B2BA A9B3C1 AAB6BD ABA7A2 ABB9A0 ADB3B6 AFC5E7 B0B2BC B1AEAA
+B1BCC2 B6B1AB B6C1C6 B8B4AD BAB7B3 BACDEA BBB7AF BC8220 BCC6D3 BEC6C2 BED5F0 C1BCB5 C2C4CC C2CBCE C4C4C8
+C5C99D C68E26 C6C1B8 C6D6EE C88E2C C99229 CBC8C1 CDCDD2 CDD5E3 CE982C D0CCC4 D0E0F3 D29C2E D4DCD8 D5A131
+D7E2F0 D9A533 D9D5CE D9DFDF DAE7F6 DCAA36 DECA7D DFEAF7 E0AE38 E3B340 E5B747 E6BA4C E9BF54 EBC45C ECEAE2
+F0CC69 F0EEE8 F1CE6D F3D375 F4D57A F6CC5C F6F4EE F7DA80 F8DD87 F9E08E FBE59C
+"""
+ODD = """
+020306:030307 09142A:09152E 091531:0A1833 030308:030408 9E9B98:9F9C9A EEECE5:F0EEE8 363537:38373B
+A9A59D:ABA7A2 94908A:8F8C8B B0ACA3:B1AEAA 090B11:0A0A0E B6B2AE:B6B1AB
+"""
+
+
+@functools.lru_cache(maxsize=None)
+def approved(colour):
+    odd = dict(pair.split(':') for pair in ODD.split())
+    c = colour.lstrip('#').upper()
+    near = [rgb('#' + p) for p in PALETTE.split()]
+    r, g, b = rgb(colour)
+    best = min(near, key=lambda q: (q[0] - r) ** 2 + (q[1] - g) ** 2 + (q[2] - b) ** 2)
+    return '#' + odd[c] if c in odd else '#%02X%02X%02X' % tuple(best)
 
 
 def frame(k, art):
@@ -606,7 +668,7 @@ def frame(k, art):
     lander(f, pl)
     ok.lay(f, px)
     puffs(f, pl, t)
-    return f
+    return {q: approved(c) for q, c in f.items()}
 
 
 if __name__ == '__main__':
