@@ -228,6 +228,8 @@ COLLECTIONS = [
      "Morocco in May: roses picked before the sun, blue boats, a shared oven and birds halfway to Europe."),
     ("indiana", "Indiana",
      "Indiana in May: a tree on a tower, a round barn, a wheel that leaves and a ball made of coats of paint."),
+    ("delaware", "Delaware",
+     "Delaware as the summer begins: horseshoe crabs, tea from a steam car and an umbrella that leaves."),
 ]
 
 MEMBERS = {
@@ -558,6 +560,9 @@ MEMBERS = {
     "indiana": ["round-barn", "runaway-wheel", "skyline-pinch", "owl-in-stone", "heavy-peonies",
                  "summer-santa", "tower-tree", "rocky-hollow", "trombone-maker", "duck-aqueduct",
                  "ball-of-paint", "mirror-cardinal", "sugar-cream-pie", "paper-plane-dome"],
+    "delaware": ["passing-ship", "one-awning", "red-knots-tide", "runaway-umbrella", "flip-the-crab",
+                 "cows-and-cones", "steam-car-tea", "horseshoe-moon", "inlet-bridge-night", "brandywine-tubes",
+                 "wavy-pavement", "woodland-ferry", "plover-chicks", "everybody-looks"],
 }
 
 # The gallery's categories (`pixoo --profile <NAME> publish --category`). A design's comes from its meta.json.
