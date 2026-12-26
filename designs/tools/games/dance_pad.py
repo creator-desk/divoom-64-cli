@@ -9,14 +9,15 @@ coral tee, periwinkle shorts and white sneakers, lit along her outline by the sc
 On the screen four lanes of chevrons rise to a row of dim ones waiting at the top, two lanes either
 side of her head. Each one that reaches the top is struck white and throws four sparks as her foot
 lands on its pad: the pad lights, its colour runs up her outline and across the steel, and both
-woofers thump. She steps left, forward, right, and back (hand on her hip, a finger to the ceiling,
-turning to grin at us over her shoulder), crouches, and jumps onto left and right together as two
-arrows strike at once, arms up in a V; then she turns back to the screen for the next phrase. Every
-step lands on a beat of her tune: one every four frames of 125 ms is 120 bpm, the jump on frame 0. Her
-pigtails swing the other way from each move. A mirror ball hangs in the corner of the face, its
-tiles catching the light in turn. The art version is the whole boombox: its carry handle over the
-top, tweeters over the woofers, and a taller screen with the score line along its top, where the
-arrows climb from far below."""
+woofers thump. She steps left, forward, right, and back (hand on her hip, an open hand up, turning
+to grin at us over her shoulder), stands tall, and jumps, landing in the middle in a cheer on
+straight legs, her arms up in a V, as two arrows strike at once and left and right light up
+together; then she turns back to the screen for the next phrase. Every step lands on a beat of her
+tune: one every four frames of 125 ms is 120 bpm, the jump on frame 0. Her pigtails swing the other
+way from each move. A mirror ball hangs in the corner of the face, its tiles catching the light in
+turn. The art version is the whole boombox: its carry handle over the top, tweeters over the
+woofers, and a taller screen with the score line along its top, where the arrows climb from far
+below."""
 import math
 import os
 import sys
@@ -121,74 +122,98 @@ EYE, MOUTH, BLUSH = '#2A1018', '#8A1C30', '#F48C8C'
 
 # Joints of each pose, facing away from us toward the screen, from the middle between the feet
 # (y up is negative). l: her left (our left), r: her right. PAD: how far the side pads are.
-PAD = 9.0
+# bend: how far each knee turns aside, of all it could (the rest of its bend is toward the screen);
+# below 0 it turns inward. leg_knee() puts the knee where thigh and shin keep their length.
+PAD = 8.0
 POSES = {
-    'lift_l': dict(foot_l=(-5.5, -2), knee_l=(-5.2, -5.6), hip_l=(-2.4, -9.0), foot_r=(2.8, 0), knee_r=(2.6, -4.6),
-                   hip_r=(1.2, -9.0), neck=(-0.6, -16.0), head=(-0.7, -19.8), sh_l=(-3.9, -15.4),
-                   elbow_l=(-6.6, -13.4), hand_l=(-8.2, -11.0), sh_r=(2.7, -15.4), elbow_r=(5.0, -13.6),
-                   hand_r=(5.6, -16.6)),
-    'step_l': dict(foot_l=(-PAD, 0), knee_l=(-8.0, -4.6), hip_l=(-4.2, -8.6), foot_r=(2.8, 0), knee_r=(1.4, -4.4),
-                   hip_r=(-0.6, -8.6), neck=(-2.2, -15.6), head=(-2.4, -19.4), sh_l=(-5.5, -15.0),
-                   elbow_l=(-8.6, -13.6), hand_l=(-11.0, -12.4), sh_r=(1.1, -15.0), elbow_r=(3.2, -18.2),
-                   hand_r=(3.6, -21.6)),
-    'step_u': dict(foot_l=(-2.8, 0), knee_l=(-2.8, -4.8), hip_l=(-1.8, -9.6), foot_r=(2.0, -5.5), knee_r=(3.4, -8.0),
-                   hip_r=(1.8, -10.0), neck=(0, -17.0), head=(0, -20.8), sh_l=(-3.3, -16.4), elbow_l=(-6.4, -17.4),
-                   hand_l=(-6.8, -20.6), sh_r=(3.3, -16.4), elbow_r=(6.4, -17.4), hand_r=(6.8, -20.6)),
-    'step_d': dict(foot_l=(-1.8, 5.5), knee_l=(-3.0, 1.0), hip_l=(-1.8, -7.6), foot_r=(2.8, 0), knee_r=(3.2, -4.0),
-                   hip_r=(1.8, -7.6), neck=(0, -14.6), head=(0, -18.4), sh_l=(-3.3, -14.0), elbow_l=(-5.8, -11.4),
-                   hand_l=(-3.6, -9.2), sh_r=(3.3, -14.0), elbow_r=(6.0, -16.6), hand_r=(8.4, -19.4)),
-    'crouch': dict(foot_l=(-2.8, 0), knee_l=(-4.2, -3.6), hip_l=(-1.8, -7.2), foot_r=(2.8, 0), knee_r=(4.2, -3.6),
-                   hip_r=(1.8, -7.2), neck=(0, -14.2), head=(0, -18.0), sh_l=(-3.3, -13.6), elbow_l=(-6.0, -11.0),
-                   hand_l=(-6.4, -8.0), sh_r=(3.3, -13.6), elbow_r=(6.0, -11.0), hand_r=(6.4, -8.0)),
-    'air': dict(foot_l=(-4.5, -3), knee_l=(-4.8, -7.0), hip_l=(-1.8, -11.0), foot_r=(4.5, -3), knee_r=(4.8, -7.0),
-                hip_r=(1.8, -11.0), neck=(0, -18.0), head=(0, -21.8), sh_l=(-3.3, -17.4), elbow_l=(-6.2, -20.0),
-                hand_l=(-7.4, -23.4), sh_r=(3.3, -17.4), elbow_r=(6.2, -20.0), hand_r=(7.4, -23.4)),
-    'jump': dict(foot_l=(-PAD, 0), knee_l=(-7.2, -4.4), hip_l=(-2.0, -8.4), foot_r=(PAD, 0), knee_r=(7.2, -4.4),
-                 hip_r=(2.0, -8.4), neck=(0, -15.4), head=(0, -19.2), sh_l=(-3.3, -14.8), elbow_l=(-6.6, -18.0),
-                 hand_l=(-8.6, -21.6), sh_r=(3.3, -14.8), elbow_r=(6.6, -18.0), hand_r=(8.6, -21.6)),
+    'lift_l': dict(foot_l=(-5.0, -2.2), hip_l=(-2.2, -9.0), foot_r=(2.8, 0), hip_r=(1.2, -9.0), bend=(1.0, 0.5),
+                   neck=(-0.6, -16.0), head=(-0.7, -19.8), sh_l=(-3.9, -15.4), elbow_l=(-6.6, -13.4),
+                   hand_l=(-8.2, -11.0), sh_r=(2.7, -15.4), elbow_r=(5.0, -13.6), hand_r=(5.6, -16.6)),
+    'step_l': dict(foot_l=(-PAD, 0), hip_l=(-5.4, -8.6), foot_r=(0.8, 0), hip_r=(-2.0, -8.6), bend=(0.6, 0.3),
+                   neck=(-3.4, -15.6), head=(-3.5, -19.4), sh_l=(-6.7, -15.0), elbow_l=(-9.8, -13.6),
+                   hand_l=(-12.2, -12.4), sh_r=(-0.1, -15.0), elbow_r=(2.0, -18.2), hand_r=(2.4, -21.6)),
+    # she steps onto the pad farthest from us: her right foot flat on it, that leg one line from hip to
+    # shoe, the other straight on the floor, her back leaning away from us a little
+    'step_u': dict(foot_l=(-6.8, -2.73), hip_l=(-6.5, -11.8), foot_r=(-0.3, -5.45), hip_r=(-3.4, -13.35), bend=(0, 0),
+                   neck=(-5.0, -17.4), head=(-5.0, -21.2), sh_l=(-8.3, -16.8), elbow_l=(-12.0, -17.8),
+                   hand_l=(-13.2, -21.0), sh_r=(-1.7, -16.8), elbow_r=(2.0, -17.8), hand_r=(3.2, -21.0)),
+    # her front foot lands on the pad before her, in its field: she sinks onto the other leg, its knee out
+    'step_d': dict(foot_l=(-1.8, 2.2), hip_l=(-1.8, -6.9), foot_r=(2.8, 0), hip_r=(1.8, -6.9), bend=(0.4, 0.8),
+                   neck=(0, -13.9), head=(0, -17.7), sh_l=(-3.3, -13.3), elbow_l=(-5.8, -10.7),
+                   hand_l=(-3.6, -8.5), sh_r=(3.3, -13.3), elbow_r=(6.0, -15.9), hand_r=(8.4, -18.7)),
+    # up again before the jump: standing tall, her arms going up
+    'ready': dict(foot_l=(-2.4, 0), hip_l=(-1.8, -9.1), foot_r=(2.4, 0), hip_r=(1.8, -9.1), bend=(0, 0),
+                  neck=(0, -16.0), head=(0, -19.8), sh_l=(-3.3, -15.4), elbow_l=(-7.4, -17.6),
+                  hand_l=(-10.1, -21.1), sh_r=(3.3, -15.4), elbow_r=(7.4, -17.6), hand_r=(10.1, -21.1)),
+    # the jump: both legs hanging straight down side by side, her feet together
+    'air': dict(foot_l=(-2.0, -2.4), hip_l=(-1.7, -11.4), foot_r=(2.0, -2.4), hip_r=(1.7, -11.4), bend=(0, 0),
+                neck=(0, -18.0), head=(0, -21.8), sh_l=(-3.3, -17.4), elbow_l=(-6.9, -19.8), hand_l=(-9.2, -23.4),
+                sh_r=(3.3, -17.4), elbow_r=(6.9, -19.8), hand_r=(9.2, -23.4)),
+    # and the cheer she lands in: standing tall on straight legs, her arms up in a V clear of her hair
+    'cheer': dict(foot_l=(-2.4, 0), hip_l=(-1.8, -9.1), foot_r=(2.4, 0), hip_r=(1.8, -9.1), bend=(0, 0),
+                  neck=(0, -16.0), head=(0, -19.8), sh_l=(-3.6, -16.0), elbow_l=(-7.5, -18.6),
+                  hand_l=(-10.2, -22.2), sh_r=(3.6, -16.0), elbow_r=(7.5, -18.6), hand_r=(10.2, -22.2)),
     # rests between steps: weight in the middle, one fist pumped up by her shoulder
-    'groove': dict(foot_l=(-2.8, 0), knee_l=(-3.0, -4.5), hip_l=(-1.6, -8.8), foot_r=(2.8, 0), knee_r=(3.4, -4.3),
-                   hip_r=(2.0, -8.6), neck=(0.3, -15.8), head=(0.4, -19.6), sh_l=(-3.0, -15.2), elbow_l=(-5.8, -12.6),
+    'groove': dict(foot_l=(-2.8, 0), hip_l=(-1.6, -8.8), foot_r=(2.8, 0), hip_r=(2.0, -8.7), bend=(0.4, 0.4),
+                   neck=(0.3, -15.8), head=(0.4, -19.6), sh_l=(-3.0, -15.2), elbow_l=(-5.8, -12.6),
                    hand_l=(-6.4, -9.6), sh_r=(3.6, -15.2), elbow_r=(6.4, -14.0), hand_r=(5.8, -17.6)),
-    # the knee coming up before she steps forward, and the foot coming back before she steps back
-    'lift_u': dict(foot_l=(-2.8, 0), knee_l=(-3.0, -4.6), hip_l=(-1.8, -9.0), foot_r=(2.6, -3.4), knee_r=(3.2, -7.0),
-                   hip_r=(1.8, -9.2), neck=(0, -16.2), head=(0, -20.0), sh_l=(-3.3, -15.6), elbow_l=(-6.0, -14.6),
-                   hand_l=(-6.6, -17.4), sh_r=(3.3, -15.6), elbow_r=(6.0, -14.6), hand_r=(6.6, -17.4)),
-    'lift_d': dict(foot_l=(-2.4, -2.4), knee_l=(-3.6, -5.2), hip_l=(-1.8, -8.8), foot_r=(2.8, 0), knee_r=(3.2, -4.4),
-                   hip_r=(1.8, -8.8), neck=(0, -15.8), head=(0, -19.6), sh_l=(-3.3, -15.2), elbow_l=(-5.8, -12.4),
+    # on her way to the pad behind: both feet down, her weight going over to the left
+    'lift_u': dict(foot_l=(-5.2, 0), hip_l=(-4.2, -9.0), foot_r=(0.8, -0.9), hip_r=(-0.6, -9.7), bend=(0, 0),
+                   neck=(-2.4, -16.2), head=(-2.4, -20.0), sh_l=(-5.7, -15.6), elbow_l=(-8.4, -14.6),
+                   hand_l=(-9.0, -17.4), sh_r=(0.9, -15.6), elbow_r=(3.6, -14.6), hand_r=(4.2, -17.4)),
+    # the foot coming back before she steps back
+    'lift_d': dict(foot_l=(-2.8, -2.4), hip_l=(-1.8, -8.8), foot_r=(2.6, 0), hip_r=(1.8, -8.8), bend=(0.9, 0.4),
+                   neck=(0, -15.8), head=(0, -19.6), sh_l=(-3.3, -15.2), elbow_l=(-5.8, -12.4),
                    hand_l=(-4.2, -10.0), sh_r=(3.3, -15.2), elbow_r=(5.8, -15.0), hand_r=(7.2, -17.2)),
 }
 for name, a in (('lift_r', 'lift_l'), ('step_r', 'step_l'), ('groove_l', 'groove')):
-    POSES[name] = {k.replace('_l', '_R').replace('_r', '_l').replace('_R', '_r'): (-x, y)
-                   for k, (x, y) in POSES[a].items()}
+    POSES[name] = {k.replace('_l', '_R').replace('_r', '_l').replace('_R', '_r'):
+                   v[::-1] if k == 'bend' else (-v[0], v[1]) for k, v in POSES[a].items()}
 
 # The steps: the frame each lands, the pads it lands on. Arrows reach the top of the screen then. A step
 # every 4 frames of 125 ms is one beat at 120 bpm, and frame 0 is the tune's first beat, so every step
-# lands on a beat: left, up, right, down, and the jump onto left and right together on frame 0.
+# lands on a beat: left, up, right, down, and left and right together on frame 0, as she lands.
 STEPS = [(4, 'L'), (8, 'U'), (12, 'R'), (16, 'D'), (0, 'L'), (0, 'R')]
+TOES = -1            # a bob upward: she goes up on her toes
 # (pose, bob) each frame; LOOK: the frames she looks back at us over her shoulder, grinning
-PLAN = [('jump', 1), ('jump', 0), ('jump', 0), ('lift_l', 0), ('step_l', 1), ('step_l', 0), ('groove', 1),
-        ('lift_u', 0), ('step_u', 1), ('step_u', 0), ('groove_l', 1), ('lift_r', 0), ('step_r', 1), ('step_r', 0),
-        ('groove', 1), ('lift_d', 0), ('step_d', 1), ('step_d', 0), ('crouch', 0), ('air', 0)]
+PLAN = [('cheer', 0), ('cheer', TOES), ('cheer', 0), ('lift_l', 0), ('step_l', 1), ('step_l', 0), ('groove', 1),
+        ('lift_u', 0), ('step_u', 0), ('step_u', 0), ('groove_l', 1), ('lift_r', 0), ('step_r', 1), ('step_r', 0),
+        ('groove', 1), ('lift_d', 0), ('step_d', 1), ('step_d', 0), ('ready', 0), ('air', 0)]
 LOOK = {16, 17, 18, 19, 0, 1, 2}
 
 
 SCALE = 1.1         # the poses are drawn for a dancer 25 px tall; she stands a little taller
 
 
+THIGH = SHIN = 5.1  # px, the same in every pose: with the shoe, 11 to 12 px from hip to sole
+
+
+def leg_knee(hip, foot, side, bend):
+    """Where the knee is, half way along the leg and out to `side` (-1 left, 1 right) by `bend` of what
+    thigh and shin leave over; no foot is ever farther from its hip than the leg is long."""
+    dx, dy = foot[0] - hip[0], foot[1] - hip[1]
+    d = math.hypot(dx, dy)
+    if d > THIGH + SHIN:
+        raise ValueError(f'the leg from {hip} to {foot} is {d:.1f} px, too long')
+    out = side * bend * math.sqrt(THIGH ** 2 - (d / 2) ** 2)
+    return hip[0] + dx / 2 + out * dy / d, hip[1] + dy / 2 - out * dx / d
+
+
 def joints(pose, x0, y0, bob):
-    return {k: (x0 + SCALE * v[0], y0 + SCALE * v[1] + (0 if k.startswith(('foot', 'knee')) else bob))
-            for k, v in POSES[pose].items()}
+    p = POSES[pose]
+    j = {k: (x0 + SCALE * v[0], y0 + SCALE * v[1] + (min(0, bob) if k.startswith('foot') else bob))
+         for k, v in p.items() if k != 'bend'}
+    for s, side, bend in (('l', -1, p['bend'][0]), ('r', 1, p['bend'][1])):
+        j['knee_' + s] = leg_knee(j['hip_' + s], j['foot_' + s], side, bend)
+    return j
 
 
-def leg(px, hip, knee, foot, glow, line):
-    """A leg: the shorts' leg over the thigh, a bare shin, a white sock and a sneaker, its heel to us."""
-    thigh = capsule(hip, knee, 1.7, 1.4)
-    shorts_to = hip[1] + 0.55 * (knee[1] - hip[1])
-    for p, n in thigh.items():
-        edge = any((p[0] + dx, p[1] + dy) not in thigh for dx, dy in NEAR4)
-        px[p] = line if edge and p in px else tone(n, SHORTS if p[1] <= shorts_to else SKIN)
+def leg(px, hip, knee, foot, glow, line, toes=False):
+    """A leg: the shorts to just above the knee, a bare knee and shin, a white sock and a sneaker, its
+    heel to us."""
     put_part(px, capsule(knee, foot, 1.3, 1.1), shaded(SKIN), line)
+    for p, n in capsule(hip, knee, 1.8, 1.5).items():
+        px[p] = SHORTS[1] if along(hip, knee, *p)[0] < 0.8 else tone(n, SKIN)
     fx, fy = foot
     sock = capsule((fx, fy - 2.0), (fx, fy - 1.0), 1.2)
     for p, n in sock.items():
@@ -199,13 +224,15 @@ def leg(px, hip, knee, foot, glow, line):
         if n[1] > 0.75:
             c = SOLE
         px[p] = c
+    if toes:
+        px.update({(int(round(fx)) + d, int(round(fy)) + 2): SOLE for d in (0, 1)})
     if glow:
         colour, a = glow
         for p in list(shoe) + list(sock):
             px[p] = mix(px[p], colour, a)
 
 
-def arm(px, sh, elbow, hand, line):
+def arm(px, sh, elbow, hand, line, flat=False):
     put_part(px, capsule(sh, elbow, 1.2, 1.05), lambda n: tone(n, SKIN), line)
     sleeve = capsule(sh, (sh[0] + 0.45 * (elbow[0] - sh[0]), sh[1] + 0.45 * (elbow[1] - sh[1])), 1.5)
     for p, n in sleeve.items():
@@ -216,6 +243,9 @@ def arm(px, sh, elbow, hand, line):
         px[p] = BAND[0] if lit(n) > 0.3 else BAND[1]
     for p, n in blob(*hand, 1.3).items():
         px[p] = tone(n, SKIN)
+    if flat:                             # an open hand, as wide at its fingertips as at its palm
+        x, y = int(round(hand[0])), int(round(hand[1]))
+        px.update({(x + i, y + j): SKIN[0 if i < 1 else 1] for i in (-1, 0, 1) for j in (-1, 0, 1)})
 
 
 # Her head, 7 x 7 from its top left: from behind, hair parted down the middle; looking back over her
@@ -267,21 +297,32 @@ def dancer(pose, x0, y0, bob, look, glows, swing=(0, 0)):
     seam = SHORTS[2]
     order = sorted(('l', 'r'), key=lambda s: j['foot_' + s][1])     # the farther foot first
     for s in order:
-        leg(px, j['hip_' + s], j['knee_' + s], j['foot_' + s], glows.get(s), seam)
+        leg(px, j['hip_' + s], j['knee_' + s], j['foot_' + s], glows.get(s), seam, bob == TOES)
+    for s in order:                                           # the shorts over both shins
+        a, b = j['hip_' + s], j['knee_' + s]
+        px.update({p: SHORTS[1] for p in capsule(a, b, 1.8, 1.5) if along(a, b, *p)[0] < 0.8})
     hipc = ((j['hip_l'][0] + j['hip_r'][0]) / 2, (j['hip_l'][1] + j['hip_r'][1]) / 2)
     for p, n in capsule((hipc[0] - 1.6, hipc[1] + 0.4), (hipc[0] + 1.6, hipc[1] + 0.4), 2.1).items():
-        px[p] = tone(n, SHORTS)
+        px[p] = SHORTS[1]
+    closed = 6 if POSES[pose]['bend'] == (0, 0) else 4
+    for y in range(int(hipc[1]), int(hipc[1]) + closed):      # the shorts are closed between the legs
+        row = [x for (x, yy), c in px.items() if yy == y and c == SHORTS[1]]
+        px.update({(x, y): SHORTS[1] for x in range(min(row), max(row) + 1)} if row else {})
     hx, hy = j['head']
     for p, n in capsule((hx, hy + 2.5), (hx, hy + 4.5), 1.2).items():
         px[p] = tone(n, SKIN)
     body = capsule(hipc, (j['neck'][0], j['neck'][1] + 1.0), 3.0, 3.5)
     for p, n in body.items():
-        px[p] = tone(n, TEE, (0.55, 0.05)) if p[1] < hipc[1] - 0.6 else tone(n, SHORTS)
+        px[p] = tone(n, TEE, (0.55, 0.05)) if p[1] < hipc[1] - 0.6 else SHORTS[1]
     for s in ('l', 'r'):
-        arm(px, j['sh_' + s], j['elbow_' + s], j['hand_' + s], TEE[2])
+        up = pose.startswith('step') and j['hand_' + s][1] < j['sh_' + s][1]
+        arm(px, j['sh_' + s], j['elbow_' + s], j['hand_' + s], TEE[2], flat=up)
     head(px, j['head'], look, swing)
+    plain = {(x, y) for (x, y), c in px.items() if c == SHORTS[1]
+             and all(any((x + d * i, y) in px for i in range(1, 20)) for d in (-1, 1))}
     for side, a in (((0, -1), 0.45), ((-1, 0), 0.3), ((1, 0), 0.3)):
         px = gk.rimmed(px, RIM, side=side, amount=a)
+    px.update({p: SHORTS[1] for p in plain})                  # one colour across, lit only at its sides
     return outlined(px, INK)
 
 
@@ -716,21 +757,25 @@ def paint(v):
         pad_frames.append(d)
     v.anim('pads', pad_frames, role='light', lit=False)
     v.anim('action', action(v, lay, mids, pad_frames), lit=False)
+    layers = v.layers()
+    v.layers = lambda: [(name, role, [fitted(f) for f in frames], sky) for name, role, frames, sky in layers]
 
 
-def pad_light(fig, cx, cy, rx, colour, a):
+def pad_light(fig, cx, cy, rx, colour, a, foot=None):
     """A lit pad's colour on the dancer: along her outline and the edge inside it, strongest low down
-    and over the pad."""
+    and over the pad; with foot, only on the outline close to that foot."""
     out = dict(fig)
     for p, c in fig.items():
         up = cy - p[1]
         side = abs(p[0] - cx) - rx
-        if not (-3 <= up <= 10 and side < 3):
+        if not (-3 <= up <= 10 and side < 3) or foot and math.dist(p, foot) > 3:
             continue
         s = a * (1 - max(0, up) / 11) * (1.0 if side < 0 else 0.5)
+        if c == SHORTS[1]:
+            continue
         if c == INK:
             out[p] = mix(INK, colour, 0.8 * s)
-        elif any(fig.get((p[0] + dx, p[1] + dy)) == INK for dx, dy in NEAR4):
+        elif not foot and any(fig.get((p[0] + dx, p[1] + dy)) == INK for dx, dy in NEAR4):
             out[p] = mix(c, colour, 0.4 * s)
     return out
 
@@ -745,7 +790,7 @@ def shadow(k, lay):
     feet = [j['foot_l'], j['foot_r']] if pose != 'air' else [(fx, fy)]
     for x, y in feet:
         y = fy + (y - fy if pose != 'air' else 0)
-        for (px, py), n in blob(x + 0.3, y + 1.4, 2.6 if pose != 'air' else 4.5, 1.0).items():
+        for (px, py), n in blob(x + 0.3, y + 1.4, *((2.6, 1.0) if pose != 'air' else (4.5, 1.9))).items():
             out[(px, py)] = max(out.get((px, py), 0.0), 0.5 if abs(n[0]) < 0.6 else 0.3)
     return out
 
@@ -762,16 +807,55 @@ def action(v, lay, mids, pad_frames):
             d[p] = mix(pad_frames[k].get(p) or gk.under(v, *p, k), '#000000', a)
         glows = {}
         for s, way in (('l', 'L'), ('r', 'R')):
-            if pad_level(way, k) and PLAN[k][0] in ('step_' + s, 'jump'):
+            if pad_level(way, k) and PLAN[k][0] == 'step_' + s:
                 glows[s] = (LANE[way], 0.3 * pad_level(way, k))
         fig = figure_at(k, lay, glows)
         for way, (cx, cy, rx, ry) in mids.items():
             a = pad_level(way, k)
             if a:
-                fig = pad_light(fig, cx, cy, rx, LANE[way], a)
+                # the pad behind her lights the foot she puts on it, not her back
+                foot = joints(PLAN[k][0], *lay.feet, PLAN[k][1])['foot_r'] if way == 'U' else None
+                fig = pad_light(fig, cx, cy, rx, LANE[way], a, foot)
         d.update(fig)
         out.append(d)
     return out
+
+
+# The picture's palette. Every colour goes to the nearest of these (those in TIES, which lie between
+# two, to the one named) instead of to a palette fitted anew at each build, so that a change to one
+# pose leaves the machine, its lights and every other pose exactly as they are.
+PALETTE = """
+#05081E #06050D #080711 #090814 #0A1240 #0B0A18 #0E0C1D #0E2834 #100B20 #101049 #101420 #111851 #120E24 #13465A
+#141756 #17102C #18165B #181830 #18202E #194863 #196773 #1A2918 #1A2D46 #1B1236 #1C5379 #1D1B3A #1D678C #1F576A
+#201640 #213254 #221D43 #2386A9 #241747 #251317 #2594A6 #272E3F #294223 #2A3C9C #2AA0B3 #2B8897 #2C393B #2CAABE
+#2E2014 #2F0F2B #2F295A #30BCD3 #311F5E #31C9E0 #324276 #335340 #362C67 #372245 #374D85 #375C28 #38669C #39E4FF
+#3A2F6E #3A4163 #3A4258 #3BA2B3 #3C6E21 #3D6A43 #3E2A19 #3E44A8 #40ADBF #42C1D5 #433358 #43515B #444A6B #49163D
+#497F2F #4E3C6B #4E4DA2 #4E8E46 #4EE6FF #516963 #525C76 #52745E #52C3D5 #54423A #549034 #552362 #568DD4 #575E80
+#5A220E #5A3812 #5B455A #5C1A4C #5C9A3D #5CD9FF #5EAA34 #60E9FF #611C54 #614B67 #6269C2 #64B738 #64D6E8 #67481E
+#68708C #6A5889 #6B77B2 #6C2771 #6C5238 #6C78E8 #6D949D #6DC43F #6DE0C7 #707C98 #71EBFF #7265C2 #72B94B #732056
+#735014 #74375F #745157 #74A3E5 #75576D #76D741 #77E6A0 #79C0F4 #7B80AA #8083B7 #8087A2 #80A4AF #82677B #848DEE
+#85DBFC #8690DD #86F44A #8786C3 #88ECFF #8A1C30 #8E4626 #8F6F89 #912F86 #916A35 #9184A1 #92F55C #965DC1 #966B65
+#96A2BC #96A3CF #96A7ED #973074 #98E170 #996F26 #9CF2FF #9EC0FF #9EF66E #A1808A #A2ABC3 #A3B396 #A3C7AB #A3E4F5
+#A45F3D #A62E7D #A793AD #A8E897 #A97C76 #AAB7FF #ABCDE0 #AC7B67 #ADE1B0 #B0283A #B15675 #B1AEF0 #B27D1F #B33488
+#B3438D #B385B3 #B3C178 #B56F90 #B5F695 #B7BDD6 #BDA4B8 #BE3790 #BE4A97 #BE6669 #BF8621 #BF989B #C08E38 #C0B385
+#C0CAE0 #C1CBF7 #C28E81 #C2F9A5 #C3AFC5 #C4F7FF #C8784A #CB9158 #CE9027 #CEC6DA #D0A195 #D0D7FE #D0D8EF #D1B2D0
+#D2B8F0 #D43CA1 #D54CA6 #D55BAB #D8C5C9 #D9829D #D9FBC9 #DC9568 #DEACBB #DF7280 #E03EA9 #E09CE5 #E09D27 #E4C6B9
+#E7E4BC #E7ECFF #E86EBE #E8A7A9 #E8B65D #E8CD76 #EBFDE1 #ECA992 #F0F6FF #F1A9DD #F1CCF1 #F2504A #F48C8C #F7C89C
+#FF48C1 #FF5BC7 #FF6BCD #FF7AD2 #FF9024 #FF9C84 #FF9FDF #FFB22C #FFBA41 #FFC156 #FFD180 #FFD23C #FFD896 #FFE23C
+#FFF4A0 #FFFFFF
+""".split()
+TIES = {'#07060F': '#080711', '#1A1B35': '#181830', '#1D163C': '#1D1B3A', '#20183C': '#1D1B3A',
+        '#21152F': '#1B1236', '#23233B': '#221D43', '#261C47': '#221D43', '#2C2343': '#221D43',
+        '#3A3367': '#3A2F6E', '#4AC2D5': '#52C3D5', '#555D7B': '#525C76', '#8479A1': '#8087A2',
+        '#A0713E': '#916A35', '#B3BBF5': '#B1AEF0', '#C0D9FF': '#D0D7FE'}
+
+
+def fitted(f, seen={}):
+    """A frame {(x, y): colour} in the palette's colours."""
+    for c in f.values():
+        if c not in seen:
+            seen[c] = TIES.get(c) or min(PALETTE, key=lambda q: sum((a - b) ** 2 for a, b in zip(gk.rgb(c), gk.rgb(q))))
+    return {p: seen[c] for p, c in f.items()}
 
 
 if __name__ == '__main__':
