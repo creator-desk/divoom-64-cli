@@ -3,7 +3,7 @@
 After Joaquín Sorolla, Strolling along the Seashore (1909), drawn by us from the painting's
 composition: never copied, traced or sampled.
 
-The picture. We stand low on a bright beach. Two women in long white summer dresses walk briskly
+The picture. We stand low on a bright beach. Two women in long white summer dresses are out walking
 side by side along the sand towards us and a little to the left, leaning into their walk, their
 skirts swinging out to the right in the wind with the hems lifted at the back. The one at the
 right, a step ahead, rests a cream parasol on her shoulder: a smooth dome tilted back, warm in the
@@ -22,20 +22,21 @@ sea. On the face they stand lower, and the sea's deep far band runs from the top
 the clock, its strokes still and close in tone; the glints there keep to the side columns.
 
 The loop, 48 frames at 200 ms, on the shared three-frame beat. Frame 0 is the painting: the veil
-streaming, the two mid-stride. All the time they walk on the spot, a step every 1.2 s: a foot
-comes forward under each hem by turns and the hems and free arms swing a pixel, and glints of
-light swell and fade on the water one by one. Once a loop a gust comes off the sea: the veil
+streaming, the two halted in their stroll. Their shoes stand still on the sand all the time, one
+showing under each hem; in the breeze the hems and free arms swing a pixel every 1.2 s, and glints
+of light swell and fade on the water one by one. Once a loop a gust comes off the sea: the veil
 lifts higher and ripples, the skirts swing further out, the woman behind puts a hand to her hat,
 the parasol tips, and two small waves break in thin white lines along the shore. Then the gust
 passes, the hand comes down, and the veil settles back where it began.
 """
+import functools
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import painters_kit as pk  # noqa: E402
-from painters_kit import N, noise, pt, mix, near_calm, ease  # noqa: E402
+from painters_kit import N, noise, pt, mix, near_calm, ease, rgb  # noqa: E402
 
 SLUG = 'sorolla-seashore'
 FRAMES, SPEED = 48, 200
@@ -210,8 +211,8 @@ class Woman:
         return self.hem - round((1.4 + 1.0 * billow) * self.s * max(0.0, (t - 0.15) / 0.85) ** 1.3)
 
     def body(self, sway, step, billow=0.0):
-        """The dress: {(x, y): colour}. sway: how far the hem swings (px); step: which foot is
-        forward, -1 (her right, our left) or 1."""
+        """The dress: {(x, y): colour}. sway: how far the hem swings (px); step: which foot stands
+        in front, -1 (her right, our left) or 1. The shoes stay where they are, whatever the hem does."""
         f, s = {}, self.s
         for y in range(self.shoulder, self.hem + 1):
             if y < self.waist:
@@ -253,8 +254,9 @@ class Woman:
                 if y == self.waist and self.who == 'b':
                     c = mix(c, '#C8B4E0', 0.3)        # a sash
                 f[(x, y)] = c
-        # the forward foot steps out under the hem; the other is a shadow behind it
-        mid, hl, hr = self.skirt_edges(self.hem, sway, billow)
+        # the front shoe shows under the hem, the other is a shadow behind it. Both stand where the hem of
+        # frame 0 puts them: swung out a pixel over her left foot, hanging straight over her right
+        mid, hl, hr = self.skirt_edges(self.hem, max(0, step))
         front = round(mid + (0.3 * hr if step > 0 else -0.45 * hl))
         back = round(mid + (-0.3 * hl if step > 0 else 0.2 * hr))
         foot = 3 if s > 0.85 else 2
@@ -331,6 +333,9 @@ def leant(w, q):
     return (q[0] + w.lean(q[1]), q[1])
 
 
+GRIP = 2                      # px her holding hand is to the left, so that the handle passes the hat's edge
+
+
 def arms(w, pose, swing=0):
     """The sleeves and hands. For a: the near hand holds the parasol at her chest, the other hangs.
     For b: the arm at the left hangs, or (pose 1, 2) rises to hold her hat."""
@@ -339,6 +344,8 @@ def arms(w, pose, swing=0):
     lx, rx = w.cx - w.half['shoulder'] + 0.3, w.cx + w.half['shoulder'] + 0.3
     if w.who == 'a':
         hand = leant(w, (w.cx - 1.4 * s, w.shoulder + 3.6 * s))
+        aim = (round(hand[0]) + 1, round(hand[1]))           # what the parasol leans towards
+        hand = (hand[0] - GRIP, hand[1])                     # her grip, clear of the hat and the face
         pts = [leant(w, q) for q in ((lx, w.shoulder + 1), (lx - 0.6 * s, w.shoulder + 4.6 * s))] + [hand]
         for q in arm_line(pts):
             f[q] = sd if q[0] <= round(lx) - 1 else sl
@@ -353,7 +360,7 @@ def arms(w, pose, swing=0):
         f[(hx + 1, hy)] = SKIN_LIT
         f[(round(hand[0]), round(hand[1]))] = SKIN
         f[(round(hand[0]) + 1, round(hand[1]))] = SKIN_LIT
-        return f, (round(hand[0]) + 1, round(hand[1]))
+        return f, (aim, (round(hand[0]) + 1, round(hand[1])))
     # b
     brim = (w.cx - 5.2 * s, w.brim)
     poses = [[(lx, w.shoulder + 1), (lx - 0.8 * s, w.waist), (lx - 0.4 * s, w.waist + 4.0 * s)],
@@ -389,8 +396,7 @@ def parasol(pl, hand, tip):
     """The parasol on her shoulder, tilted back to the left, seen from a little below and behind:
     a smooth, slightly flat dome above a clean curved rim, a thin strip of its shaded inside
     under the rim, dipping a little between six ribs, the hub and its short tip at the top
-    centre, three faint seams curving down from it, and the handle from the middle of the
-    underside down to her hand. The sun at the upper right warms the cloth on that side and
+    centre, and three faint seams curving down from it. It leans towards hand. The sun at the upper right warms the cloth on that side and
     lights its edge; the far side is a soft lilac. tip, 0 to 1: it tips back by a few degrees."""
     hx, hy, a, h, c = pl.parasol
     hx, hy = hx - 1.0 * tip, hy - 0.6 * tip
@@ -426,13 +432,19 @@ def parasol(pl, hand, tip):
             else:
                 continue
             f[(x, y)] = col
-    # the handle, from the middle of the underside down to her hand
-    for q in pk.line(round(hx - 0.6 * ax), round(hy - 0.6 * ay), hand[0], hand[1])[:-1]:
-        if q not in f or f[q] != pt(WHITE, 10):
-            f[q] = SHAFT
     # the hub's short tip at the top
     tx, ty = hx + (h + 0.4) * ax, hy + (h + 0.4) * ay
     f[(math.floor(tx + 0.5), math.floor(ty + 0.5))] = '#8C6C5C'
+    return f, (round(hx - 0.6 * ax), round(hy - 0.6 * ay))
+
+
+def handle(top, hand):
+    """The parasol's handle, from the middle of its underside down past the edge of her hat into her hand,
+    in front of hat and dress; a pixel of it shows below the hand."""
+    f = {q: SHAFT for q in pk.line(*top, *hand)}
+    f[hand] = SKIN
+    f[(hand[0] + 1, hand[1])] = SKIN_LIT
+    f[(hand[0], hand[1] + 1)] = SHAFT
     return f
 
 
@@ -500,24 +512,25 @@ def picture(k, art):
             y = pl.shore + row + round(0.8 * math.sin(x / 7.0 + 1) + 0.6 * math.sin(x / 3.1)) - 1
             if (x, y) in f:
                 f[(x, y)] = mix(f[(x, y)], '#FFFFF8', round(0.9 * b * 8) / 8)
-    # one step every 1.2 s: a foot forward under the hem by turns, the hems and free arms swinging
+    # every 1.2 s the breeze swings the hems and free arms a pixel; the shoes stand still
     stride = 1 if (4 * u + 0.125) % 1.0 < 0.5 else 0
     a, b_ = WOMEN[art]
     sway_a, sway_b = stride, 1 - stride
-    step_a = 1 if stride else -1
     pose_b = 2 if g > 0.62 else 1 if g > 0.3 else 0
     tip = round(2 * swell_tip(u)) / 2
     lift = round(8 * g) / 8
     ripple = u
     # the figures: both shadows on the sand, then b, the parasol, a and her veil
     arm_b, _ = arms(b_, pose_b, 1 - stride)
-    fb = {**b_.body(sway_b, -step_a, g), **b_.head_and_hat({}), **arm_b}
-    arm_a, hand = arms(a, 0, stride)
-    fa = a.body(sway_a, step_a, g)
+    fb = {**b_.body(sway_b, -1, g), **b_.head_and_hat({}), **arm_b}
+    arm_a, (aim, hand) = arms(a, 0, stride)
+    fa = a.body(sway_a, 1, g)
     close(fa, arm_a, a)
     fa.update(arm_a)
     fa.update(a.head_and_hat({}))
-    par = parasol(pl, hand, tip)
+    par, top = parasol(pl, aim, tip)
+    grip = handle(top, (hand[0] - 1, hand[1]))
+    fa.update(grip)
     shadow(f, pl, fb, b_.hem + 1)
     shadow(f, pl, {**par, **fa}, a.hem + 1)
     pk.lay(f, fb, par, fa)
@@ -535,12 +548,52 @@ WOMEN = {art: (Woman(*p.a, 'a'), Woman(*p.b, 'b')) for art, p in PLACES.items()}
 STILL = picture(0, False)
 
 
+# ---- the approved picture's colours. The kit fits a palette at every build, so a shoe moved would shift the
+# sea and the sand by a level. These are the colours the approved picture was fitted to; every colour takes
+# the nearest of them, but for the few in ODD, which the fit had put in the next one.
+
+PALETTE = """
+11415C 124661 124C66 13526B 14586E 155D72 164868 164D6C 166276 17526F 176879 185772 195867 195C6A
+196E7D 1A4C6F 1A5173 1A606E 1A6570 1B5677 1B6A75 1C5B7A 1C5F7C 1C7482 1D6280 1D7179 1E6782 1E767C
+1E7B86 206C86 207A80 20818A 22718A 227F82 23878E 24768D 248486 257B90 268888 268E93 288093 288E8C
+295B74 299498 2A627C 2A8697 2A9290 2C8A9B 2C9693 2C9A9C 2D6882 2F6A86 2F8F9E 349C97 357480 36A1A1
+376783 3795A2 387E86 388590 39768E 3BA19A 3E9AA6 3F9495 3FA8A6 43A69E 45A0AA 48AFAA 49ACA1 4A2C26
+4A9EA5 4D7486 4DA6AE 528791 52B0A7 52B6AF 537C93 559196 56899D 56AAB2 58A8AB 58AD9E 5AA1A0 5C3C4C
+5DB3A6 5DBCB4 60B19F 61AEB0 67BDB2 68B9AB 68C3B9 69B2B4 6A969F 6CAFAE 6CB39F 6D9BA4 6E68BC 6FAEA9
+72A1A8 72BFB0 72C4B7 76BDA9 7A72B9 7BC4B5 7C6CA0 7CC0AD 7DA6AB 7EB8A1 81B4AA 81BDA6 84CBB8 85ADB1
+85BAB3 85C5B2 87C1AA 887DB4 8983C2 8AC1BC 8BBEB6 8C6C5C 8EB1B4 8EC9C6 8FC4AC 9085B8 946C70 94C0B3
+94CAC4 95BFBF 96B6B8 96C2A5 96CBB2 96D1C9 978BBA 9C98D0 9CC4DC 9EBEBB 9EC3C3 9ECFB5 A094C0 A0D3C9
+A4C4B3 A6C9AC A6CADE A6D4BB A8645A A8886C A8A5D6 A8C3C1 A996AC A99EC5 AB9CB3 ADD5CE AEC9C6 AED3B6
+B0D0E1 B2DDD3 B3B2DD B5AAC9 B7D6BA B8CEC9 BAD6E4 BE7C68 BEB5CE BEBFE4 BED5D0 BEDDC6 C1DBD7 C1E3DA
+C4826B C4DCE5 C7BFD4 CACCEA CBEFE2 CCDAD3 CDE1E6 D0B68E D1CAD9 D4D4EC D5E6E5 D8C7A0 D9CCA4 D9D0DB
+DAC398 DCE5DD DDC08F DDD2A9 DDE9E6 DEDDED DFCC9F E0A07C E1C797 E2BC8B E2C38A E2D8DC E3EEE6 E4BA82
+E5CE9E E6BE86 E6C291 E7CA96 E7F4EB E8A082 E8E6EE E9C28A EADFDC EBBF8D EBC68E EBF0E5 ECD09C ECE4E8
+EDCA92 EEC392 EEE6DE F0C695 F0CE96 F0F1E4 F2CA98 F2D29A F2EEF0 F3CD9B F3E7DD F4C49A F4D69E F5D0A2
+F5F1EE F5F2E3 F6DAA5 F7DDAC F8E4B0 F8F4ED F9EEDD FAF4E2 FCF8EC FDF2DB FFFBEA FFFFF4
+"""
+ODD = """
+CAE4DD:CDE1E6 E7EEE3:E3EEE6 91B5B6:96B6B8 DBEDDF:DDE9E6 CEE7D7:CBEFE2 AFCBBC:AEC9C6 8CA8B4:8EB1B4
+C6D6CF:CCDAD3 8BAFAE:8EB1B4 9388BA:978BBA D4E0D7:DCE5DD ACC6C2:AEC9C6 96CCC8:96D1C9 CAE6DE:CDE1E6
+B2CDC8:B8CEC9 C8DFD8:CCDAD3
+"""
+
+
+@functools.lru_cache(maxsize=None)
+def approved(colour):
+    odd = dict(pair.split(':') for pair in ODD.split())
+    c = colour.lstrip('#').upper()
+    near = [rgb('#' + p) for p in PALETTE.split()]
+    r, g, b = rgb(colour)
+    best = min(near, key=lambda q: (q[0] - r) ** 2 + (q[1] - g) ** 2 + (q[2] - b) ** 2)
+    return '#' + odd[c] if c in odd else '#%02X%02X%02X' % tuple(best)
+
+
 def frame(k, art):
     """Frame k. On the face nothing beside the clock changes: it keeps frame 0's pixels there."""
     f = picture(k, art)
     if not art:
         f.update({q: c for q, c in STILL.items() if near_calm(*q)})
-    return f
+    return {q: approved(c) for q, c in f.items()}
 
 
 if __name__ == '__main__':
