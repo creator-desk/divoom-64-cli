@@ -15,8 +15,11 @@ How it is drawn. `stump` builds each stump, knee and the snag from a hand-placed
 run down to the toes, lit on the side toward the sun; `mirrored` turns it over in the water. The eagle is a set of
 hand-drawn poses (`EAGLE`), placed pose by pose (`FLIGHT`).
 
-The face. The same lake lower down, with plain pale sky behind the text and the snag in the right-hand column; the eagle
-flies below row 28, and nothing at x 10-54 above that row changes.
+The face. The same lake lower down, with plain pale sky behind the text and the snag in the right-hand column. Here the
+eagle rests on the sawn stump in front of the snag, where it has room to land and rise: it comes down to it with its
+wings open and its feet forward, stands, folds its wings, turns, crouches and is up with one stroke, so that frame 0
+finds it just off the stump. The angler looks round at it with a small smile while it lands, rests and leaves, sitting
+still with both hands at the rod, and by frame 0 watches the float again. The eagle keeps 2 px clear of the rod. It stays below row 28, and nothing at x 10-54 above that row changes.
 
 The text pair, the tn_* ramps and the small helpers (Tones, curve, beat, vn, ease, whole, colours) are the series' own,
 from its opener, Trillium Creek.
@@ -325,7 +328,22 @@ MAN = ['..ccc..',
        'ssvvvvb',
        '..vvvvb',
        '.nnnnn.']
-MAN_INK = {'c': '#2E5C8C', 'b': '#1E3A66', 's': '#E8A878', 'a': '#8A4A34', 'v': '#F0702C', 'n': '#2A3A5C'}
+# On the face the angler lifts the head and turns it to the eagle on the stump: half way, then all the way, with an eye (e)
+# and a small closed smile; the body, the hands and the rod stay as they are. LOOKS: the poses.
+HEADS = {
+    'half': ['..ccc..',
+             '.bccccb',
+             '..sesa.',
+             '..sssa.',
+             '..smsa.'],
+    'bird': ['..ccc..',
+             '..ccccb',
+             '..ases.',
+             '..amsss',
+             '..asms.'],
+}
+LOOKS = {22: 'half', 23: 'half', **{p: 'bird' for p in range(24, 31)}, 31: 'half'}
+MAN_INK = {'c': '#2E5C8C', 'b': '#1E3A66', 's': '#E8A878', 'a': '#8A4A34', 'v': '#F0702C', 'n': '#2A3A5C', 'e': '#1E1626', 'm': '#9C5E48'}
 
 
 def boat(im, base, P, p):
@@ -344,10 +362,11 @@ def boat(im, base, P, p):
                     im[foot + y, q] = colours('tn_reelfoot_water', np.array([min(9.0, base[foot + y, q] + 1.4)]))[0]
     T.lay(im)
     mx, my = x0 + P['man'], foot + dip - 4
-    for j, row in enumerate(MAN):
+    man = HEADS[LOOKS[p]] + MAN[4:] if P.get('watch') and p in LOOKS else MAN
+    for j, row in enumerate(man):
         for i, ch in enumerate(row):
             if ch in MAN_INK:
-                im[my - len(MAN) + 1 + j, mx + i] = arr(MAN_INK[ch])
+                im[my - len(man) + 1 + j, mx + i] = arr(MAN_INK[ch])
     hx, hy = mx - 1, my - 3                                           # the rod leaves his hands up and out
     for i in range(P['rod']):
         x, y = hx - i, int(round(hy - 0.5 * i))
@@ -360,7 +379,7 @@ def boat(im, base, P, p):
 
 # ---- the eagle
 
-INK = {'b': '#33202E', 'm': '#54363A', 'l': '#80543E', 'W': '#FFFFF6', 'w': '#C2D2DE', 'y': '#FFB81E', 'e': '#1E1626'}
+INK = {'b': '#33202E', 'm': '#54363A', 'l': '#80543E', 'W': '#FFFFF6', 'w': '#C2D2DE', 'y': '#FFB81E', 'e': '#1E1626', 'f': '#D8A878'}
 EAGLE = {                                                              # all face left
     'up': ['...........b..b...',
            '.m..m.....bb.bb.b.',
@@ -439,16 +458,66 @@ EAGLE = {                                                              # all fac
              '....lbbbbbbbWWW..',
              '.....lbbbb.wWWWw.',
              '......yy....www..'],
+    # the stump on the face: feet just down, wings still open; wings half folded; at rest; ready to spring
+    'touch': ['..........b.b....',
+              '.m.......bb.bb...',
+              '.mm.....bbbbbb...',
+              '..mm...bbbbbl....',
+              '..WWWmbbbbbl.....',
+              '.WeWWmbbbbb......',
+              'yyWWWbbbbbb......',
+              'y.wWbbbbbb.......',
+              '...lbbbbbbb......',
+              '...lbbbbbbb......',
+              '....lbbbbbWW.....',
+              '....yylbbWWWw....',
+              '....yy..wWWw.....'],
+    'fold': ['..WWW......',
+             '.WeWWW..bb.',
+             'yyWWWWbbbbb',
+             'y.wWWbbbbbb',
+             '..bbbbbbbl.',
+             '..bbbbbbl..',
+             '..bbbbbb...',
+             '..lbbbbb...',
+             '...lbbbb...',
+             '...lbbbb...',
+             '....yybbW..',
+             '....yyWWw..'],
+    'perch': ['..WWW...',
+              '.WeWWW..',
+              'yyWWWW..',
+              'y.wWWbb.',
+              '..bbbbb.',
+              '..bbbbbb',
+              '..lbbbbb',
+              '..lbbbbb',
+              '...lbbbb',
+              '...lbbbb',
+              '....yybW',
+              '....yyWw'],
+    'crouch': ['.........bb..',
+               '.WWW...bbbbb.',
+               'WWeWWbbbbbbbb',
+               'yyWWWbbbbbbb.',
+               'y..wbbbbbbb..',
+               '...lbbbbbbWW.',
+               '....lbbbbbWWW',
+               '.....yy..wWw.',
+               '.....yy......'],
 }
 
 
-def lay_eagle(im, name, x0, y0, right):
+def lay_eagle(im, name, x0, y0, right, trunk=None):
+    """The eagle in a pose. Where a wing ends on the dark `trunk` (a mask), its last feathers there are light (f)."""
     rows = EAGLE[name]
     for j, row in enumerate(rows):
         for i, ch in enumerate(row[::-1] if right else row):
             x, y = x0 + i, y0 + j
             if ch in INK and 0 <= x < N and 0 <= y < N:
-                im[y, x] = arr(INK[ch])
+                ends = not (row[::-1] if right else row)[i + 1:i + 2].strip('.')
+                edge = trunk is not None and ch in 'bml' and ends and x + 1 < N and trunk[y, x + 1]
+                im[y, x] = arr(INK['f' if edge else ch])
 
 
 def lay_shadow(im, name, x0, row, right):
@@ -476,29 +545,34 @@ def flight(art):
                 ('mid', 22, 10), ('flare', 27, 5), ('flare', 31, 1)]
         perch, surf = (42, 1), 36
     else:
-        way = [('up', 37, 29), ('up', 37, 29), ('mid', 33, 30), ('down', 29, 31), ('up', 24, 30), ('mid', 19, 31), ('down', 14, 32),
-               ('up', 9, 31), ('mid', 4, 31), ('down', 0, 32), ('up', -4, 31)]
-        back = [('down', -6, 31), ('up', -1, 30), ('mid', 5, 30), ('down', 9, 31), ('up', 15, 30), ('mid', 21, 30),
-                ('down', 27, 31), ('up', 33, 29), ('flare', 41, 28)]
-        perch, surf = (55, 16), 46
+        way = [('up', 37, 29), ('up', 37, 29), ('mid', 33, 30), ('down', 29, 31), ('up', 24, 30), ('mid', 19, 31), ('down', 14, 31),
+               ('up', 9, 31), ('mid', 4, 31), ('down', 0, 32), ('up', -4, 29)]
+        back = [('down', -6, 30), ('up', -1, 29), ('mid', 5, 30), ('down', 9, 31), ('up', 15, 30), ('mid', 21, 30),
+                ('down', 27, 31), ('up', 33, 29)]
+        surf = 46
+        # down to the stump, at rest on it, and off again: the feet stay on two columns of the wood while it stands
+        rest = {21: ('flare', 35, 35, True), 22: ('flare', 38, 39, True), 23: ('touch', 40, 43, True), 24: ('fold', 46, 44, True),
+                25: ('perch', 49, 44, True), 26: ('perch', 49, 44, True), 27: ('perch', 47, 44, False),
+                28: ('perch', 47, 44, False), 29: ('crouch', 46, 47, False), 30: ('up', 42, 38, False), 31: ('down', 40, 39, False)}
     for i, (n, x, y) in enumerate(way):
         F[i] = n, x, y, False
     first = 13
     for i, (n, x, y) in enumerate(back):
         F[first + i] = n, x, y, True
-    here = first + len(back)
-    for p in range(here, 30):
-        F[p] = 'sit', perch[0] + 2 * (art and p < here + 2), perch[1], p < here + 2
-    for p in (30, 31):
-        F[p] = ('lean', perch[0] - 4, perch[1] + 4, False) if art else ('sit', perch[0], perch[1], False)
+    if art:
+        rest = {p: ('sit', perch[0] + 2 * (p < 24), perch[1], p < 24) for p in range(first + len(back), 30)}
+        rest.update({p: ('lean', perch[0] - 4, perch[1] + 4, False) for p in (30, 31)})
+    F.update(rest)
     out = {}
     for p, (n, x, y, r) in F.items():
         low = y + len(EAGLE[n])
-        out[p] = n, x, y, r, (surf + max(1, (surf - low) // 3) if n not in ('sit', 'lean', 'flare') and low > surf - 14 else None)
+        out[p] = n, x, y, r, (surf + max(1, (surf - low) // 3) if p not in rest and n != 'flare' and low > surf - 14 else None)
     return out
 
 
 ROCK = {True: (10, 11, 12), False: (10, 11)}                                        # poses at which the ripple lowers the boat a row
+
+ON_STUMP = range(21, 32)                                              # poses at which the face's eagle is in front of the stump and the knee
 
 PLAN = {
     True: dict(
@@ -526,7 +600,7 @@ PLAN = {
         wisps=[(25, 41, 28, 2.4), (30, 46, 29, 2.8)],
         woods=[([(0, 4.2), (12, 3.8), (26, 3.8), (44, 4.4), (64, 5.0)], 5.6, 1),
                ([(0, 2.6), (12, 2.0), (24, 1.8), (40, 2.2), (52, 2.8), (64, 3.4)], 2.8, 2)],
-        boat=(11, 58), man=12, rod=13, over=51,
+        boat=(11, 58), man=12, rod=13, over=51, stump=63, watch=True,
         small=[('nub', 27, 41, 1.2), ('stub', 1, 42, 0.9), ('nub', 1, 51, 0.4), ('tall', 42, 52, 0.2), ('big', 35, 63, 0),
                ('nub', 4, 61, 0)],
         wood=[
@@ -593,8 +667,9 @@ def frame_at(p, art):
         mirrored(im, T, foot, p, 0.85 * h + 2, int(foot + 3 * x0))
     stage = sorted([(q[0], i, q) for i, q in enumerate(things)] + [(P['boat'][1], -1, None)], key=lambda q: q[:2])
     flown = bird is None
+    over = P['stump'] if not art and p in ON_STUMP else P['over']
     for foot, i, thing in stage:
-        if not flown and foot > P['over']:
+        if not flown and foot > over:
             lay_eagle(im, *bird[:4])
             flown = True
         if i < 0:
@@ -603,6 +678,8 @@ def frame_at(p, art):
         _, h, x0, x1, T = thing
         ripple(im, base, x0, x1, foot, 3 if foot > P['shore'] + 8 else 0)
         T.lay(im)
+    if not flown:
+        lay_eagle(im, *bird[:4], trunk=things[[q[0] for q in things].index(P['wood'][0]['foot'])][4].step >= 0)
     return im
 
 
@@ -616,9 +693,60 @@ def film(art):
     return _CACHE[art]
 
 
+# The colours the picture had when it was approved, each as whole.fraction (RRGGBB.rrggbb, the fraction in 256ths). The
+# kit fits a palette at every build, so the eagle in a new place would shift sky and water by a level; with these the
+# scenery keeps the approved colours to the last pixel.
+PALETTE = """
+7FB99F.FEFF00 33202E.000000 FFFFF6.000000 FFB81E.000000 F7D886.FC091C B27844.000000 478981.000000 BBD19A.FEFF00
+58A69D.1A0CFF 2D4F5C.26CCD6 F0702C.000000 C2D2DE.000000 80543E.000000 54363A.000000 E8A878.000000 E0E0A8.000000
+2E5C8C.000000 94C4A0.000000 AEA075.000000 729181.14D8BF 72AD8E.000000 A8CFA0.020000 5C6863.622F61 FCE6A5.000000
+4A9795.FEFEFF D0D493.000000 E8C07F.080001 CE9662.000000 34767A.000000 5A9C88.000000 6BAF9E.FFFF00 E3D68C.F40006
+C8DCAA.000000 9A623C.000000 432538.000000 FADF96.00040D FFFBE2.000000 8ABE94.000000 4C8A3C.000000 909D7F.000000
+445D61.78C1B1 96B444.000000 FFC08E.000000 A7BC8F.000000 2A3A5C.000000 624446.000000 7B7D69.7A9C43 3E8A8D.000000
+AFD0AA.D0A030 865C4C.000000 BCD6AA.000000 BE895C.000000 1E1626.000000 98C5AA.0BFC00 246E7C.000000 67766E.375C30
+FDD198.1ACC00 5D8780.6E256E A4CBAA.10F010 8BAD8A.F3E604 8DC0A9.000000 214657.9C65A0 DDA468.000000 317C84.000000
+EEDFA5.BD5F5B 433040.000000 8A4A34.000000 B5C18A.A52500 1E3A66.000000 DBC78C.000000 4B6F71.ABB710 BAD8A2.000000
+6EA18C.00FCFF EECB8E.000000 2E616D.F2C780 A2CB9B.000000 4A2C38.000000 8E5638.000000 FBEAB7.000000 34545F.2986EF
+395E68.40DADA 516665.89007D 415458.4CEA6C 82A586.2F002F 7BB2AB.000000 D6DFAB.00A040 FDDBA1.B98C45 34253A.000000
+97BE94.19E20C 8E896F.6B4604 583D44.000000 80957B.4FF6A7 241A34.000000 417C80.B0DE32 6C4A48.000000 D9C27F.000000
+81B694.000000 79534A.000000 3B777E.BF5916 577673.63595C 78A38A.49C900 56807D.7E0003 3D5962.A7EF02 9DC8BA.000000
+999D7C.4C8878 CFDDAA.3EBEA7 C8C084.000000 6F8274.A4AEB3 8BB691.0AEC33 E7E3AB.7C8A1A A06E50.000000 9FB98A.000000
+869C82.000000 688C81.000000 255967.D427C5 82B9A8.000000 78AC90.000000 96C0B5.000000 F2E4AA.19F5BE 639F92.F8FCFC
+B6C692.000000 95B88E.000000 F7DA9F.33868D B2D1BB.008743 82AD8D.000000 678076.021117 A4A078.000000 43656C.000000
+3A6972.31BB00 C7DDBB.000000 4F908D.000000 559893.7EE07C B7CA9A.000000 F8E5AA.2241D3 AEA47D.000000 85BCB2.000000
+5C918A.05F6F1 538885.1F2F00 FCD69C.B77214 FEDFA5.1D636B 245060.720000 486166.64C41F FDE5AA.FA9999 7C9782.000000
+85A89E.000000 4C8381.7846C5 F4E0A5.4E15E8 FFC490.00EBF6 F2DCA2.000000 A8CDBA.000000 A2CBB2.000000 BEDAB3.000000
+2A5563.9B0000 5E6E69.1C02F5 BBB082.000000 B1B396.4D9A80 ECE3A9.82A3F7 90B9B1.000000 719B9A.000000 B0D2B3.000000
+75A894.000000 C4D8AB.00DE22 4E3642.000000 254A5A.CAC05E 3C2A3D.000000 368288.000000 B8CDA1.000000 838C75.DB7A0C
+51605F.46656D 9FA880.000000 85B093.8FCFC8 92A785.000000 D8DFA9.000000 ABC28D.000000 566764.000000 32515C.339B3A
+509E99.000000 969976.000000 A9BA87.000000 456A6E.30E8C4 6C786D.F9A858 204154.17EF27 2E6974.CB5873 5E7A74.B5E65A
+357078.65E5E7 738878.291100 FECC95.000000 99C7A0.A2D100 2F717B.0AE6E6 526F6F.000000 3A7E83.C66363 305966.FC8B00
+D8D590.000000 F9DFA3.372E3D 3E7076.000000 95B994.BCBC00 958F71.000080 DCE0AA.9EA7B7 D5E4C6.000000 E2E2AA.DC3B5F
+628E83.000000 498C8C.305918 1F4B5D.000000 A1C090.000000 6AA495.000000 448184.09EF2E D1DEB8.000000 779580.000000
+4C5F60.000000 F1E7BB.D1E98C FBE2A8.000000 98A086.000000 4C6468.99E648 3A747B.000000 FDE3A8.88E5AF 509591.8A4545
+6B9483.F60F19 38535A.4852B6 33757E.030100 405D65.76763B FBE29C.000000 ECD78A.000000 2A4D5B.00B947 53696A.251C13
+8A9E8F.000000 395861.082977 7C806E.CF0A1E 3A656C.A110BC 72A8A5.000000 BCD7BB.000000 E8E1A7.F4FAFA F9DB8C.000000
+588983.000000 8C9879.000000 7BAC95.000000 BAD3AB.02FE02 1F6272.000000 717C6E.E5A0DA B0D09D.000000 93C4B2.000000
+"""
+
+
+def approved(dicts):
+    """Give every pixel of `dicts` ({(x, y): colour} each, edited in place) the approved colour nearest to its own."""
+    parts = [[bytes.fromhex(h) for h in c.split('.')] for c in PALETTE.split()]
+    pal = np.array([[a + b / 256 for a, b in zip(*p)] for p in parts])
+    to = {c: hexc(pal[np.argmin(((pal - arr(c)) ** 2).sum(-1))]) for c in {c for d in dicts for c in d.values()}}
+    for d in dicts:
+        d.update({q: to[c] for q, c in d.items()})
+
+
 def paint_version(v):
     fr = film(v.art)
-    pk.press(v, [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr], 'reelfoot')
+    frames = [{(x, y): hexc(im[y, x]) for y in range(N) for x in range(N)} for im in fr]
+    pk.press(v, frames, 'reelfoot')
+    back = {q: p[1] for q, p in v.back.px.items()}
+    approved([back] + [f for _, moving, _ in v.anims for f in moving])
+    for q, c in back.items():
+        v.back.put(*q, pk.C(c))
 
 
 if __name__ == '__main__':
